@@ -34,7 +34,6 @@ RIPv2 用跳数发布 IPv4 路由。可调整更新计时、默认开销及等�
 ```{toctree}
 :maxdepth: 1
 
-rip/cases/example-1
 rip/cases/example-2
 ```
 

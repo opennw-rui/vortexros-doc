@@ -35,7 +35,6 @@ nav_feature: true
 :maxdepth: 1
 
 dhcpv4-server/cases/example-1
-dhcpv4-server/cases/example-2
 dhcpv4-server/cases/vpn-static-lease
 ```
 

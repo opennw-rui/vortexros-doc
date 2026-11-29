@@ -1,72 +1,107 @@
 ---
-nav_title: 文件成员与URL成员
+nav_title: 从本地文件读取路由组
 ---
 
+# 从本地文件读取路由组
 
-# 文件成员与URL成员
+## 拓扑与配置条件
 
-## 拓扑
+![从本地文件读取路由组的设备互联](example-2.svg)
 
-![R1、前缀清单服务器 的设备互联](example-2.svg)
+R1的Ethernet0连接终端A，Ethernet1连接终端B或服务器。R1已按[数据面激活步骤](../../../../installation/05-vpp-startup.md)完成接口准备。两端使用Linux，下面的终端网卡名Ethernet0应按实际系统替换。地址、桥域与VPN须与既有业务分开。
 
-## 配置条件
+## 完整配置
 
-提前准备源文件或 URL、下一跳和 VPN。大批量变更前准备可用的回退配置。
+**R1**：在系统视图逐层录入后执行`commit`、`return`。确认实际业务后再`save`。
 
-路由组的外部列表统一存放在：
-
-## 配置步骤
-
-```text
-/vortexros/route-static-groupd
-```
-
-管理员可先把每行一个CIDR的文件放到该目录，再在路由组视图中选择。`?`和Tab只列出目录顶层的普通文件，不接受子目录、符号链接或包含路径分隔符的名称：
-
-```text
+```vortexros-config
+interface Ethernet0
+ ipv6 enable
+ ip address 192.0.2.1 255.255.255.0
+ ipv6 address 2001:db8:10::1 64
+#
+interface Ethernet1
+ ipv6 enable
+ ip address 198.51.100.1 255.255.255.0
+ ipv6 address 2001:db8:20::1 64
+#
 route-static group name CDN
  source file cdn-v4.txt
+#
+ip route-static group CDN 192.0.2.2 preference 60 tag 100
+#
+return
 ```
 
-直接修改原文件不会立即改变已生效的路由。执行下面的命令才会重新读取、显示进度并增量更新路由：
+**终端A（Linux）**：
 
-```vortexros-cli
-reset route-static group name CDN
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 192.0.2.2/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:10::2/64 dev Ethernet0
+sudo ip route replace default via 192.0.2.1
+sudo ip -6 route replace default via 2001:db8:10::1
+sudo ip address add 198.18.1.1/32 dev lo
+sudo ip address add 198.18.0.1/32 dev lo
 ```
 
-URL与本地文件互斥。URL下载后的原始物化结果和元数据也由系统存放在同一目录的受管子目录中：
+**终端B / 服务器（Linux）**：
+
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 198.51.100.2/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:20::2/64 dev Ethernet0
+sudo ip route replace default via 198.51.100.1
+sudo ip -6 route replace default via 2001:db8:20::1
+```
+
+**本地前缀文件**：先用SCP将以下内容保存到R1的`/vortexros/route-static-groupd/cdn-v4.txt`，再提交上面的路由组配置。每行一个前缀，文件需能被设备读取。
 
 ```text
-route-static group name CDN
- source url https://lists.example.net/cdn-v4.txt vpn-instance BLUE
- auto-refresh enable
- auto-refresh interval 4320
+198.18.0.0/24
+198.18.1.1/32
 ```
 
-URL默认必须使用HTTPS。只有明确接受明文传输的受控环境才可配置
-`source url http://192.0.2.10/routes.txt insecure`；HTTPS来源不允许经重定向降级为HTTP。
+修改文件后执行`reset route-static group name CDN`才重新读取；直接编辑文件不会自动替换活动路由。URL来源的准备和互斥关系见[静态路由组](../../static-route-groups.md)。
 
-两种来源的内容均为每行一个CIDR，空行和整行`#`注释跳过；任一非法行使新版本整体失效。手工与外部成员取并集。本地文件不支持`auto-refresh`；URL可按配置定时刷新。
+## Display实测结果
 
-首次配置URL后，执行全局 `commit` 会显示连接、下载、检查、应用和完成等进度；只有文件下载并检查成功后配置才会生效。后续普通commit不会重复下载：
+以下结果对应上面的配置和端口；运行计数、采样时间及接口状态会随实际设备变化。
 
-```vortexros-cli
-reset route-static group name CDN
-display route-static group name CDN verbose
-display ip routing-table group name CDN verbose
+```text
+<VortexROS> display route-static group name CDN verbose
+Group            AF   Members Bind Config  Apply Install  Fail State
+CDN              IPv4       2    1      2      2       2     0 installed
+  Members: manual 0  external 2  effective 2
+  Source file: cdn-v4.txt  Load: complete
+  Version: 0768e399b60b2eb16a582cf61712390adb8a6edc9473700de3b7017697458e92  Last load: 2026-11-29T11:52:31Z
+  Running generation: 22  Last sample: 2026-11-29T11:52:37Z
+  Last transaction: routes 2  batches 1  batch-paths 2  batch-bytes 0  edit-window 0
+  ZAPI timing: prepare 0ms  encode 0ms  enqueue 0ms  converge -  total 1ms
+  Route operations: add success 2  failed 0  delete success 0  failed 0
 ```
 
-Ctrl+C只停止当前终端的进度显示，不取消设备正在执行的更新，也不关闭SSH。
-
-## 验证方法
-
-对照{ref}`本功能页的实测结果 <recorded-result-04-ip-routing-static-route-groups>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
-
-对照以下命令和预期结果核对设备状态。
-
-```vortexros-cli
-display route-static group name CDN verbose
-display ip routing-table group name CDN verbose
+```text
+<VortexROS> display ip routing-table group name CDN verbose
+Group            VPN-Instance NextHop                Interface      Pref    Tag
+CDN              default      192.0.2.2              -                60    100
 ```
 
-核对当前活动来源和成员数。以有效更新替换列表后验证新增前缀和撤销前缀。
+## 实际业务验证
+
+在R1或对应终端执行的查询与业务结果：
+
+```text
+PING 198.18.1.1 (198.18.1.1) 56(84) bytes of data.
+64 bytes from 198.18.1.1: icmp_seq=1 ttl=64 time=2.23 ms
+64 bytes from 198.18.1.1: icmp_seq=2 ttl=64 time=1.01 ms
+64 bytes from 198.18.1.1: icmp_seq=3 ttl=64 time=1.04 ms
+
+--- 198.18.1.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 1.010/1.424/2.227/0.567 ms
+```
+
+## 撤销与复查
+
+用对应的`undo`命令撤销本例新增的功能配置并提交，重新查询相同对象及业务。删除桥域、VLAN或VPN之前，先解除接口和策略引用；不要删除仍被其他业务使用的对象。

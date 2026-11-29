@@ -1,12 +1,10 @@
----
-orphan: true
-nosearch: true
----
+# SSH、STelnet 与 SCP
 
-# 登录与认证
+AAA 决定本地账户权限和允许的服务；SSH 负责认证方式、远程终端与文件传输。先配置账户，再配置 SSH 用户并启用所需服务。
 
-配置本地用户、权限、远程 CLI 会话和 SSH 公钥。
+```{toctree}
+:maxdepth: 1
 
-- [本地 AAA 与用户权限](/operator/02-system-services/local-aaa.md)
-- [STelnet、VTY 与 SCP](/operator/02-system-services/stelnet.md)
-- [SSH 公钥认证](/operator/02-system-services/ssh-public-key.md)
+/operator/02-system-services/stelnet
+/operator/02-system-services/ssh-public-key
+```

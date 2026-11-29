@@ -64,17 +64,17 @@ display health
 <span id="observed"></span>
 
 (section-installation-software-upgrade-6)=
-### r4 正常试启动的实测回显
+### r14 正常试启动的实测回显
 
-r3 安排 r4 正常试启动并确认后，运行、默认和下次启动均显示 r4，r3 留作备份。
+从 `0.1.0-dev-amd64-ssh-rss-r13` 导入并确认 r14 后，运行、默认和下次启动均显示 r14，r13 留作后备。
 
 ```text
 <VortexROS> display startup
 LocalDevice:
-  Configured startup system software:      0.1.0-dev-amd64-resource-recovery-r4
-  Startup system software:                 0.1.0-dev-amd64-resource-recovery-r4
-  Next startup system software:            0.1.0-dev-amd64-resource-recovery-r4
-  Backup system software:                  0.1.0-dev-amd64-resource-recovery-r3
+  Configured startup system software:      0.1.0-dev-amd64-routing-r14
+  Startup system software:                 0.1.0-dev-amd64-routing-r14
+  Next startup system software:            0.1.0-dev-amd64-routing-r14
+  Backup system software:                  0.1.0-dev-amd64-ssh-rss-r13
   Startup saved-configuration file:        /vortexros/config/config.cfg
   Next startup saved-configuration file:   /vortexros/config/config.cfg
 ```

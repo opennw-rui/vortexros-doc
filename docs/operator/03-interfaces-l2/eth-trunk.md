@@ -34,7 +34,6 @@ nav_feature: true
 ```{toctree}
 :maxdepth: 1
 
-eth-trunk/cases/example-1
 eth-trunk/cases/example-2
 ```
 

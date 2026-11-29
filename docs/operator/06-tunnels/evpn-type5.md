@@ -46,6 +46,7 @@ PE1 与 PE2 的 Ethernet0 以 192.0.2.0/24 相连，均使用租户 BLUE 和 L3V
 **PE1**
 
 ```vortexros-config
+enable switch
 interface Ethernet 0
  ip address 192.0.2.1 255.255.255.0
 #
@@ -90,6 +91,7 @@ return
 **PE2**
 
 ```vortexros-config
+enable switch
 interface Ethernet 0
  ip address 192.0.2.2 255.255.255.0
 #
@@ -145,6 +147,229 @@ display ipv6 routing-table vpn-instance BLUE
 ```
 
 EVPN 邻居应建立，远端 Type-5 的下一跳是对端 VTEP。PE1 的 BLUE 应有 198.51.100.2/32 与 2001:db8:2::1/128，PE2 应有反向前缀。从 BLUE 测试双栈连通。撤销 PE2 相应地址族的 `advertise l2vpn evpn` 并提交后，PE1 应撤掉该地址族的远端前缀。
+
+
+## 对应配置的 r20 实测结果
+
+以下结果对应本页地址和端口。动态计数、时间和隧道编号以实际设备为准。
+
+**R1**
+
+```text
+<VortexROS> ping -vpn-instance BLUE -c 3 198.51.100.2
+PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.
+64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=1.94 ms
+64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.966 ms
+64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.883 ms
+
+--- 198.51.100.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 0.883/1.262/1.937/0.478 ms
+```
+
+**R1**
+
+```text
+<VortexROS> ping ipv6 vpn-instance BLUE -c 3 2001:db8:2::1
+PING 2001:db8:2::1 (2001:db8:2::1) 56 data bytes
+64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=1.27 ms
+64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.862 ms
+64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=0.832 ms
+
+--- 2001:db8:2::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2016ms
+rtt min/avg/max/mdev = 0.832/0.987/1.267/0.198 ms
+```
+
+**R2**
+
+```text
+<VortexROS> ping -vpn-instance BLUE -c 3 198.51.100.1
+PING 198.51.100.1 (198.51.100.1) 56(84) bytes of data.
+64 bytes from 198.51.100.1: icmp_seq=1 ttl=64 time=0.738 ms
+64 bytes from 198.51.100.1: icmp_seq=2 ttl=64 time=0.857 ms
+64 bytes from 198.51.100.1: icmp_seq=3 ttl=64 time=0.859 ms
+
+--- 198.51.100.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2062ms
+rtt min/avg/max/mdev = 0.738/0.818/0.859/0.056 ms
+```
+
+**R2**
+
+```text
+<VortexROS> ping ipv6 vpn-instance BLUE -c 3 2001:db8:1::1
+PING 2001:db8:1::1 (2001:db8:1::1) 56 data bytes
+64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=0.842 ms
+64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.864 ms
+64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=0.737 ms
+
+--- 2001:db8:1::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2074ms
+rtt min/avg/max/mdev = 0.737/0.814/0.864/0.055 ms
+```
+
+**R1**
+
+```text
+<VortexROS> display bgp evpn peer
+BGP local router ID : 192.0.2.1
+ Local AS number : 65000
+ Total number of peers : 1                 Peers in established state : 1
+
+  Peer            V          AS  MsgRcvd  MsgSent  OutQ  Up/Down       State       PrefRcv
+  192.0.2.2       4       65000       21       18     0  00:03:02      Established       2
+```
+
+**R1**
+
+```text
+<VortexROS> display bgp evpn all routing-table prefix-route
+Local AS number : 65000
+ BGP Local router ID is 192.0.2.1
+ Status codes: * - valid, > - best, i - internal
+ EVPN address family:
+
+ Route Distinguisher: 65000:50101
+       Network(EthTagId/IpPrefix/IpPrefixLen)                         NextHop
+ *>    0:198.51.100.1:32                                              192.0.2.1
+ *>    0:[2001:db8:1::1]:128                                          192.0.2.1
+
+ Route Distinguisher: 65000:50201
+       Network(EthTagId/IpPrefix/IpPrefixLen)                         NextHop
+ *>i   0:198.51.100.2:32                                              192.0.2.2
+ *>i   0:[2001:db8:2::1]:128                                          192.0.2.2
+
+ Total Number of IP Prefix Routes: 4
+```
+
+**R1**
+
+```text
+<VortexROS> display bgp evpn vpn-instance BLUE vni
+EVPN VPN Instance VNI Information
+VNI    Type  Route distinguisher  Source VTEP  Local L2 VNI
+-------------------------------------------------------------------------------
+50000  L3    65000:50101          192.0.2.1    -
+-------------------------------------------------------------------------------
+Total: 1
+```
+
+**R1**
+
+```text
+<VortexROS> display ip routing-table vpn-instance BLUE
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : BLUE
+         Destinations : 2         Routes : 2
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+ 198.51.100.1/32   Direct  0    0         D    -                LoopBack100     BLUE
+ 198.51.100.2/32   BGP     254  0         D    192.0.2.2        -               BLUE
+```
+
+**R1**
+
+```text
+<VortexROS> display ipv6 routing-table vpn-instance BLUE
+Routing Table : BLUE
+         Destinations : 2         Routes : 2
+
+Destination  : 2001:db8:1::1                           PrefixLength : 128
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : LoopBack100                             VPN-Instance : BLUE
+
+Destination  : 2001:db8:2::1                           PrefixLength : 128
+NextHop      : ::ffff:192.0.2.2                        Preference   : 254
+Cost         : 0                                       Protocol     : BGP
+RelayNextHop : ::ffff:192.0.2.2                        Flags        : D
+Interface    : -                                       VPN-Instance : BLUE
+```
+
+**R2**
+
+```text
+<VortexROS> display bgp evpn peer
+BGP local router ID : 192.0.2.2
+ Local AS number : 65000
+ Total number of peers : 1                 Peers in established state : 1
+
+  Peer            V          AS  MsgRcvd  MsgSent  OutQ  Up/Down       State       PrefRcv
+  192.0.2.1       4       65000       18       21     0  00:03:05      Established       2
+```
+
+**R2**
+
+```text
+<VortexROS> display bgp evpn all routing-table prefix-route
+Local AS number : 65000
+ BGP Local router ID is 192.0.2.2
+ Status codes: * - valid, > - best, i - internal
+ EVPN address family:
+
+ Route Distinguisher: 65000:50101
+       Network(EthTagId/IpPrefix/IpPrefixLen)                         NextHop
+ *>i   0:198.51.100.1:32                                              192.0.2.1
+ *>i   0:[2001:db8:1::1]:128                                          192.0.2.1
+
+ Route Distinguisher: 65000:50201
+       Network(EthTagId/IpPrefix/IpPrefixLen)                         NextHop
+ *>    0:198.51.100.2:32                                              192.0.2.2
+ *>    0:[2001:db8:2::1]:128                                          192.0.2.2
+
+ Total Number of IP Prefix Routes: 4
+```
+
+**R2**
+
+```text
+<VortexROS> display bgp evpn vpn-instance BLUE vni
+EVPN VPN Instance VNI Information
+VNI    Type  Route distinguisher  Source VTEP  Local L2 VNI
+-------------------------------------------------------------------------------
+50000  L3    65000:50201          192.0.2.2    -
+-------------------------------------------------------------------------------
+Total: 1
+```
+
+**R2**
+
+```text
+<VortexROS> display ip routing-table vpn-instance BLUE
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : BLUE
+         Destinations : 2         Routes : 2
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+ 198.51.100.1/32   BGP     254  0         D    192.0.2.1        -               BLUE
+ 198.51.100.2/32   Direct  0    0         D    -                LoopBack100     BLUE
+```
+
+**R2**
+
+```text
+<VortexROS> display ipv6 routing-table vpn-instance BLUE
+Routing Table : BLUE
+         Destinations : 2         Routes : 2
+
+Destination  : 2001:db8:1::1                           PrefixLength : 128
+NextHop      : ::ffff:192.0.2.1                        Preference   : 254
+Cost         : 0                                       Protocol     : BGP
+RelayNextHop : ::ffff:192.0.2.1                        Flags        : D
+Interface    : -                                       VPN-Instance : BLUE
+
+Destination  : 2001:db8:2::1                           PrefixLength : 128
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : LoopBack100                             VPN-Instance : BLUE
+```
 
 <span id="observed"></span>
 

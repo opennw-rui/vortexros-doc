@@ -49,7 +49,18 @@ dataplane
 return
 ```
 
-保存本次数据面配置后，在用户视图执行 `reset dataplane`。该操作可能短时中断相关链路及业务。启用 CPU 隔离等引导参数时，按 CLI 提示安排重启，并在重启后核对线程和实际接口归属。
+录入后依次执行`commit`、`return`、`save`并确认保存，再执行`reset dataplane`。该操作可能短时中断相关链路及业务。
+
+```vortexros-cli
+commit
+return
+save
+reset dataplane
+```
+
+遇到`Saved boot settings ... Reboot is required before these settings can be used`时，本次只完成了引导参数暂存，尚不能据此认定端口已接管。在Console执行`reboot`，重新登录后再次执行`reset dataplane`。初次从Linux模式切换到DPDK时尤其要核对这一阶段；只改变配置文件后先重启，并不等于已经通过激活命令写入所需引导参数。
+
+只有`display dataplane interfaces topological`中目标端口的`Active`为DPDK、驱动为实际使用的DPDK绑定驱动，并且`display interface brief`与实际收发均正确，才完成接管。`Desired=dpdk`只表示配置目标。
 
 (case-verification-installation-05-vpp-startup)=
 ### 验证方法

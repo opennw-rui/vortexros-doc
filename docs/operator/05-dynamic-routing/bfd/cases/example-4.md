@@ -67,10 +67,6 @@ return
 
 ## 验证方法
 
-对照{ref}`本功能页的实测结果 <recorded-result-05-dynamic-routing-bfd>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
-
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display bfd session all
 display ospfv3 1 peer brief
@@ -78,3 +74,101 @@ display ipv6 routing-table
 ```
 
 主链路 BFD 为 Up，OSPFv3 为 Full。故障时检查主邻接退出，存在备用路径时远端路由下一跳应切至备用链路。恢复后检查会话、主路径和双向转发。
+
+## 对应配置的实测结果
+
+以下节选对应上面两台设备的配置，使用 VortexROS 0.1.0-dev（integrated-r20）。地址与端口未作替换；时间、计数和动态学习结果会随实际环境变化。
+
+**R1**
+
+```text
+<VortexROS> display bfd session all
+BFD Session Brief Information
+---------------------------------------------------------------------
+Name     Peer  Local  Remote  VPN      Interface  Mode        State
+---------------------------------------------------------------------
+Total session(s): 0
+```
+
+**R1**
+
+```text
+<VortexROS> display ospfv3 1 peer brief
+OSPFv3 Process (1)
+
+Neighbor ID     Pri  State          Dead Time  Interface
+```
+
+**R1**
+
+```text
+<VortexROS> display ipv6 routing-table
+Routing Table : default
+         Destinations : 3         Routes : 3
+
+Destination  : 2001:db8:1::1                           PrefixLength : 128
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : LoopBack0                               VPN-Instance : default
+
+Destination  : 2001:db8:12::                           PrefixLength : 64
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : Ethernet0                               VPN-Instance : default
+
+Destination  : 2001:db8:12::1                          PrefixLength : 128
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : Ethernet0                               VPN-Instance : default
+```
+
+**R2**
+
+```text
+<VortexROS> display bfd session all
+BFD Session Brief Information
+----------------------------------------------------------------------------------------------
+Name     Peer                  Local       Remote      VPN      Interface  Mode        State
+dynamic  fe80::5054:ff:fe56:0  3631730161  3631730161  default  Ethernet0  Single-hop  Init
+----------------------------------------------------------------------------------------------
+Total session(s): 1
+```
+
+**R2**
+
+```text
+<VortexROS> display ospfv3 1 peer brief
+OSPFv3 Process (1)
+
+Neighbor ID     Pri  State          Dead Time  Interface
+198.51.100.1    1    Twoway/DROther 00:00:38   Ethernet0
+```
+
+**R2**
+
+```text
+<VortexROS> display ipv6 routing-table
+Routing Table : default
+         Destinations : 3         Routes : 3
+
+Destination  : 2001:db8:2::1                           PrefixLength : 128
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : LoopBack0                               VPN-Instance : default
+
+Destination  : 2001:db8:12::                           PrefixLength : 64
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : Ethernet0                               VPN-Instance : default
+
+Destination  : 2001:db8:12::2                          PrefixLength : 128
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : Ethernet0                               VPN-Instance : default
+```

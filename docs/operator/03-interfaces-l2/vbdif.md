@@ -85,6 +85,8 @@ Bridge-domain: 101 (bvi)
 
 Vbdif 和 BD 编号必须对应。确认至少存在可用成员，再检查网关地址和三层路径。
 
+Vbdif 归属显式桥域。同编号的 Vlanif 仍归属普通 VLAN。撤销显式桥域前，先解除其 Vbdif 和二层成员的引用。以同编号的 BD 100 和 VLAN 100 为例，撤销 BD 后用 `display bridge-domain 100` 核对桥域已清理，再用 `display interface Vlanif 100` 检查 VLAN 网关。
+
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-03-interfaces-l2-vbdif">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>

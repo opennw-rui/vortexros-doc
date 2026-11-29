@@ -26,6 +26,12 @@ Vbdif 可在 EVPN 中通告网关 MAC/IP。配置分布式网关时，提供该�
 (section-operator-06-tunnels-evpn-gateway-3)=
 ## 配置与验证
 
+```{toctree}
+:maxdepth: 1
+
+evpn-gateway/cases/two-pe
+```
+
 (section-operator-06-tunnels-evpn-gateway-4)=
 ### 拓扑
 

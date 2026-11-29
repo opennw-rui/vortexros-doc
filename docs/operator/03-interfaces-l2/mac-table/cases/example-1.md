@@ -2,52 +2,88 @@
 nav_title: 调整动态 MAC 老化时间
 ---
 
-
 # 调整动态 MAC 老化时间
 
-## 拓扑
+## 拓扑与配置条件
 
-![终端 A、SW1、终端 B 的设备互联](example-1.svg)
+![调整动态 MAC 老化时间的设备互联](example-1.svg)
 
-## 配置条件
+R1的Ethernet0连接终端A，Ethernet1连接终端B或服务器。R1已按[数据面激活步骤](../../../../installation/05-vpp-startup.md)完成接口准备。两端使用Linux，下面的终端网卡名Ethernet0应按实际系统替换。地址、桥域与VPN须与既有业务分开。
 
-在已经可以收发流量的 VLAN 上观察动态学习。全局老化时间调整会影响已有 VLAN。
+## 完整配置
 
-启用交换功能后，每个VLAN对应的转发域默认采用以下行为：
+**R1**：在系统视图逐层录入后执行`commit`、`return`。确认实际业务后再`save`。
 
-## 配置步骤
+```vortexros-config
+enable switch
+vlan 100
+#
+interface Ethernet0
+ portswitch
+ port link-type access
+ port default vlan 100
+#
+interface Ethernet1
+ portswitch
+ port link-type access
+ port default vlan 100
+#
+mac-address aging-time 900
+#
+return
+```
 
-- 动态MAC学习：开启；
-- 广播和组播泛洪：开启；
-- 未知单播泛洪：开启；
-- 二层转发：开启；
-- 动态MAC老化时间：300秒。
+**终端A（Linux）**：
 
-动态MAC老化时间是全局参数。需要修改时，在系统视图执行：
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 192.0.2.11/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:10::11/64 dev Ethernet0
+```
+
+**终端B / 服务器（Linux）**：
+
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 192.0.2.22/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:10::22/64 dev Ethernet0
+```
+
+## Display实测结果
+
+以下结果对应上面的配置和端口；运行计数、采样时间及接口状态会随实际设备变化。
 
 ```text
-mac-address aging-time 600
-commit
+<VortexROS> display mac-address
+-------------------------------------------------------------------------------
+MAC Address       VLAN/VSI/BD                    Learned-From        Type
+-------------------------------------------------------------------------------
+5254-0056-0100    100/-/-                        Ethernet0           dynamic
+5254-0056-0101    100/-/-                        Ethernet1           dynamic
+-------------------------------------------------------------------------------
+Total items displayed = 2
 ```
-
-提交后，所有VLAN对应转发域的动态MAC老化时间变为600秒。恢复默认值：
 
 ```text
-undo mac-address aging-time
-commit
+<VortexROS> display current-configuration | include mac-address aging-time
+mac-address aging-time 900
 ```
 
-默认值不显示在配置中；只有非默认值才进入 `display current-configuration`。配置值必须是 60 秒的整数倍。
+## 实际业务验证
 
-## 验证方法
+在R1或对应终端执行的查询与业务结果：
 
-对照{ref}`本功能页的实测结果 <recorded-result-03-interfaces-l2-mac-table>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
+```text
+PING 192.0.2.22 (192.0.2.22) 56(84) bytes of data.
+64 bytes from 192.0.2.22: icmp_seq=1 ttl=64 time=1.60 ms
+64 bytes from 192.0.2.22: icmp_seq=2 ttl=64 time=0.814 ms
+64 bytes from 192.0.2.22: icmp_seq=3 ttl=64 time=0.991 ms
 
-对照以下命令和预期结果核对设备状态。
-
-```vortexros-cli
-display mac-address
-display current-configuration
+--- 192.0.2.22 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2016ms
+rtt min/avg/max/mdev = 0.814/1.133/1.595/0.334 ms
 ```
 
-确认配置记录为 600 秒。让终端停止发包后观察动态表项老化，静态表项不应因此删除。
+## 撤销与复查
+
+用对应的`undo`命令撤销本例新增的功能配置并提交，重新查询相同对象及业务。删除桥域、VLAN或VPN之前，先解除接口和策略引用；不要删除仍被其他业务使用的对象。

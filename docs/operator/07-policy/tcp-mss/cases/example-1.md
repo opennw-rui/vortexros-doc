@@ -1,53 +1,143 @@
 ---
-nav_title: 选择自动或固定 MSS
+nav_title: 自动与固定 TCP MSS
 ---
 
+# 自动与固定 TCP MSS
 
-# 选择自动或固定 MSS
+## 拓扑与配置条件
 
-## 拓扑
+![客户端、R1 与服务器的设备互联](example-1.svg)
 
-![客户端、R1、R2、TCP 服务器 的设备互联](example-1.svg)
+客户端通过 R1 Ethernet0 访问 Ethernet1 后面的服务器。R1 已完成数据面激活，使用独立 Console 配置。两端 Linux 终端的网卡名为 Ethernet0；实际系统的名称不同时相应替换。需要吞吐或 TCP 握手验证时，两端提前安装 iperf3，服务器安装 tcpdump。
 
-## 配置条件
+## 完整配置
 
-仅在三层接口或受支持的隧道上配置。核对路径 MTU，以及 TCP 流量的实际入口和出口。
+**R1**，在系统视图录入，最后 `commit`、`return`：
 
-TCP MSS Clamp只处理包含MSS选项的TCP SYN报文。报文中的MSS大于出接口MTU允许的上限时才会被改小；原值已经足够小或报文不是SYN时不会修改。
-
-## 配置步骤
-
-自动模式随接口MTU变化重新计算上限：
-
-```text
-interface Tunnel 1
+```vortexros-config
+interface Ethernet0
+ ipv6 enable
+ ip address 192.0.2.1 255.255.255.0
+ ipv6 address 2001:db8:10::1 64
+#
+interface Ethernet1
+ ipv6 enable
+ ip address 198.51.100.1 255.255.255.0
+ ipv6 address 2001:db8:20::1 64
+#
+interface Ethernet1
+ mtu 1400
  tcp mss clamp
+#
+return
 ```
 
-也可以指定固定MSS：
+**客户端（Linux）**：
+
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 192.0.2.2/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:10::2/64 dev Ethernet0
+sudo ip route replace default via 192.0.2.1
+sudo ip -6 route replace default via 2001:db8:10::1
+```
+
+**服务器（Linux）**：
+
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 198.51.100.2/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:20::2/64 dev Ethernet0
+sudo ip route replace default via 198.51.100.1
+sudo ip -6 route replace default via 2001:db8:20::1
+```
+
+服务器执行 `iperf3 -s -p 12345`。在服务器抓取新连接的 SYN，再从客户端分别用 IPv4、IPv6 建立连接。
+
+```sh
+sudo tcpdump -i Ethernet0 -nn -v "tcp dst port 12345 and tcp dst port 12345"
+iperf3 -c 198.51.100.2 -p 12345 -t 8
+iperf3 -c 2001:db8:20::2 -p 12345 -t 8
+```
+
+自动模式按出口 MTU 扣除各地址族的 IP/TCP 头部。本例 MTU 1400 对应 IPv4 MSS 1360、IPv6 MSS 1340；已有更小的 MSS 不会被提高。要对照固定值，在 R1 Ethernet1 下改为 `tcp mss 1200` 并提交，再建立新的连接。
+
+## Display 实测结果
+
+以下节选对应本页配置及 integrated-r20。
 
 ```text
-interface Tunnel 1
- tcp mss 1360
+<VortexROS> display interface Ethernet1
+Ethernet1 current state : UP
+Line protocol current state : UP
+Description:
+Route Port,The Maximum Transmit Unit is 1400
+Internet Address is 198.51.100.1/24
+IPv6 Address is 2001:db8:20::1/64
+IPv6 Address is fe80::5054:ff:fe56:1/64 Sub
+IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 5254-0056-0001
+Last physical up time   : 2026-11-29 12:06:13 UTC+00:00
+Last physical down time : 2026-11-29 12:06:11 UTC+00:00
+Port Mode: COMMON VIRTUAL
+Speed : -,    Loopback: NONE
+Duplex: FULL
+Physical is DPDK virtual interface
+VPN-Instance Name is default
+Port BW: -, Duplex: FULL
+Current system time: 2026-11-29 12:19:07+00:00
+Current input rate 0 bits/sec, 0 packets/sec
+Current output rate 0 bits/sec, 0 packets/sec
+Last 300 seconds input rate 269728 bits/sec, 481 packets/sec
+Last 300 seconds output rate 56929248 bits/sec, 5104 packets/sec
+
+Input:  198750 packets, 13712564 bytes
+  Unicast:                        -    Multicast:                      -
+  Broadcast:                      -    Discard:                        0
+  Total Error:                    0    CRC:                           --
+
+Output: 2001971 packets, 2843559373 bytes
+  Unicast:                        -    Multicast:                      -
+  Broadcast:                      -    Total Error:                    0
+    Input bandwidth utilization  : --
+    Output bandwidth utilization : --
+
+Dataplane statistics:
+  Detailed counters     : disabled
+  Flow steering         : disabled
+  Dropped packets       : 113
+  Punted packets        : 0
+  Receive errors        : 0
+  Transmit errors       : 0
 ```
 
-接口MTU变化后，自动模式无需重新配置。使用 `display this` 和接口统计检查配置及报文变化。删除：
+## 实际业务结果
+
+**自动模式 IPv4 SYN**（抓包节选）
 
 ```text
-interface Tunnel 1
- undo tcp mss
-commit
+reading from file /tmp/manual-mss4.pcap, link-type EN10MB (Ethernet), snapshot length 128
+12:18:12.783997 IP (tos 0x0, ttl 63, id 14403, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.2.40344 > 198.51.100.2.12345: Flags [S], cksum 0x38bf (correct), seq 2206250350, win 64240, options [mss 1360,sackOK,TS val 3494859113 ecr 0,nop,wscale 9], length 0
+12:18:12.784698 IP (tos 0x0, ttl 63, id 14404, offset 0, flags [DF], proto TCP (6), length 52)
 ```
 
-## 验证方法
+**自动模式 IPv6 SYN**（抓包节选）
 
-对照{ref}`本功能页的实测结果 <recorded-result-07-policy-tcp-mss>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
-
-对照以下命令和预期结果核对设备状态。
-
-```vortexros-cli
-display interface Tunnel 1
-display current-configuration
+```text
+reading from file /tmp/manual-mss6.pcap, link-type EN10MB (Ethernet), snapshot length 128
+12:18:33.040945 IP6 (flowlabel 0x06ac9, hlim 63, next-header TCP (6) payload length: 40) 2001:db8:10::2.53288 > 2001:db8:20::2.12345: Flags [S], cksum 0x2b52 (correct), seq 2503314314, win 64800, options [mss 1340,sackOK,TS val 2648769882 ecr 0,nop,wscale 9], length 0
+12:18:33.042254 IP6 (flowlabel 0x06ac9, hlim 63, next-header TCP (6) payload length: 32) 2001:db8:10::2.53288 > 2001:db8:20::2.12345: Flags [.], cksum 0xdd98 (correct), ack 2540643145, win 127, options [nop,nop,TS val 2648769883 ecr 1805865540], length 0
 ```
 
-核对隧道 MTU 和 MSS 配置。在新连接的 SYN 上检查报文段大小，确认无需调整的小值保留。
+**固定 1200 的 IPv4 SYN**（抓包节选）
+
+```text
+reading from file /tmp/manual-mss4.pcap, link-type EN10MB (Ethernet), snapshot length 128
+12:18:53.706360 IP (tos 0x0, ttl 63, id 45381, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.2.59524 > 198.51.100.2.12345: Flags [S], cksum 0x0ed6 (correct), seq 2993010582, win 64240, options [mss 1200,sackOK,TS val 1657826680 ecr 0,nop,wscale 9], length 0
+12:18:53.707219 IP (tos 0x0, ttl 63, id 45382, offset 0, flags [DF], proto TCP (6), length 52)
+```
+
+## 撤销与注意事项
+
+在 Ethernet1 下执行 `undo tcp mss`；不再需要较小 MTU 时再恢复接口 MTU，提交后用同样的流量重新验证。删除 ACL 或流量对象之前先解除引用；不要从正在受限制的远程管理链路修改其唯一放行条件。确认实际业务后再保存。

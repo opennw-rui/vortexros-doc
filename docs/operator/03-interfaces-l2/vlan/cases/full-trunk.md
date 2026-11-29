@@ -41,6 +41,34 @@ commit
 return
 ```
 
+## 终端完整配置
+
+两端先使用干净的 Linux Ethernet0，分别创建带标签的测试子接口。不要在生产主机上清除已有地址。
+
+**终端 A**：
+
+```sh
+sudo ip link set Ethernet0 up
+sudo ip link add link Ethernet0 name Ethernet0.2 type vlan id 2
+sudo ip link add link Ethernet0 name Ethernet0.4094 type vlan id 4094
+sudo ip link set Ethernet0.2 up
+sudo ip link set Ethernet0.4094 up
+sudo ip address add 198.51.100.1/24 dev Ethernet0.2
+sudo ip address add 203.0.113.1/24 dev Ethernet0.4094
+```
+
+**终端 B**：
+
+```sh
+sudo ip link set Ethernet0 up
+sudo ip link add link Ethernet0 name Ethernet0.2 type vlan id 2
+sudo ip link add link Ethernet0 name Ethernet0.4094 type vlan id 4094
+sudo ip link set Ethernet0.2 up
+sudo ip link set Ethernet0.4094 up
+sudo ip address add 198.51.100.2/24 dev Ethernet0.2
+sudo ip address add 203.0.113.2/24 dev Ethernet0.4094
+```
+
 ## 验证
 
 ```vortexros-cli

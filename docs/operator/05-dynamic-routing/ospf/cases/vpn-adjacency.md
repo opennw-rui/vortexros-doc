@@ -67,13 +67,71 @@ return
 
 ## 验证方法
 
-对照{ref}`本功能页的实测结果 <recorded-result-05-dynamic-routing-ospf>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
-
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display ospf 2 peer brief
 display ip routing-table vpn-instance BLUE protocol ospf
 ```
 
 进程 2 中邻居达到 Full。远端环回应出现在 BLUE 路由表。从 R1 执行 `ping -vpn-instance BLUE 198.51.100.2` 检查。
+
+## 对应配置的实测结果
+
+以下节选对应上面两台设备的配置，使用 VortexROS 0.1.0-dev（integrated-r20）。地址与端口未作替换；时间、计数和动态学习结果会随实际环境变化。
+
+**R1**
+
+```text
+<VortexROS> display ospf 2 peer brief
+OSPF Process 2 with Router ID 198.51.100.1
+                  Peer Statistic Information
+ ---------------------------------------------------------------------------------------------
+ Area Id    Pri   Up Time        Dead Time       Interface         Neighbor id      State
+
+ 0.0.0.200  1     9.506s         30.492s         Ethernet0         198.51.100.2     Init
+ ---------------------------------------------------------------------------------------------
+ Total Peer(s):     1
+```
+
+**R1**
+
+```text
+<VortexROS> display ip routing-table vpn-instance BLUE protocol ospf
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : BLUE
+         Destinations : 0        Routes : 0        Configured Routes : 0
+
+OSPF routing table status : <Active>
+         Destinations : 0        Routes : 0
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+```
+
+**R2**
+
+```text
+<VortexROS> display ospf 2 peer brief
+OSPF Process 2 with Router ID 198.51.100.2
+                  Peer Statistic Information
+ ---------------------------------------------------------------------------------------------
+ Area Id    Pri   Up Time        Dead Time       Interface         Neighbor id      State
+
+ 0.0.0.200  1     1.063s         38.934s         Ethernet0         198.51.100.1     Full
+ ---------------------------------------------------------------------------------------------
+ Total Peer(s):     1
+```
+
+**R2**
+
+```text
+<VortexROS> display ip routing-table vpn-instance BLUE protocol ospf
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : BLUE
+         Destinations : 0        Routes : 0        Configured Routes : 0
+
+OSPF routing table status : <Active>
+         Destinations : 0        Routes : 0
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+```

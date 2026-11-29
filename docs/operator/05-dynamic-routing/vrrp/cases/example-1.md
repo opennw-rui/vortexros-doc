@@ -1,57 +1,211 @@
 ---
-nav_title: IPv4完整示例
+nav_title: IPv4 VRRPv2 与链路跟踪切换
 ---
 
+# IPv4 VRRPv2 与链路跟踪切换
 
-# IPv4完整示例
+## 拓扑与配置条件
 
-## 拓扑
+![两台网关的 VLAN100 与独立接入端口](example-1.svg)
 
-![两台网关和终端通过同一接入交换机互联](example-1.svg)
+R1、R2 用 Ethernet0 的 VLAN100 Tagged 链路互联。各自 Ethernet1 为该 VLAN 的 Access 口，PC 接 R2 Ethernet1。两台网关分别使用 10.100.0.1/.2 和 2001:db8:100::1/::2，VRID 为10。PC 使用真实地址10.100.0.101、2001:db8:100::101，按本例地址族把虚拟地址配置为默认网关。
 
-## 配置条件
+R1 优先级120并跟踪自己的 Ethernet1，链路断开时降低30；R2 优先级100。本例显式开启 accept-mode，用于验证 Master 自身对 VIP 的应答。先完成数据面激活与接线。
 
-两台设备接在同一二层网段，使用不同真实地址、相同 VRID 和虚拟地址。启用跟踪前配置被跟踪接口。
+## 完整配置
 
-假设P1与P2都连接到VLAN 100，客户端使用 `10.100.0.254`作为默认网关。P1优先级120作为Master，P2保持默认优先级100作为Backup。
+分别在系统视图录入，执行 `commit`、`return`。确认后使用 `save` 保存。
 
-## 配置步骤
+**R1**
 
-P1：
-
-```text
-interface Vlanif 100
- ip address 10.100.0.1 255.255.255.0
+```vortexros-config
+enable switch
+#
+vlan 100
+#
+interface Ethernet0
+ portswitch
+ port link-type trunk
+ port trunk allow-pass vlan 100
+#
+interface Ethernet1
+ portswitch
+ port link-type access
+ port default vlan 100
+#
+interface Vlanif100
+ ip address 10.100.0.1 24
+ ipv6 enable
+ ipv6 address 2001:db8:100::1 64
  vrrp vrid 10 virtual-ip 10.100.0.254
  vrrp vrid 10 priority 120
- vrrp vrid 10 timer advertise 1
- vrrp vrid 10 track interface Vlanif 200 reduced 30
+ vrrp vrid 10 accept-mode enable
+ vrrp vrid 10 track interface Ethernet1 reduced 30
+#
+return
 ```
 
-P2：
+**R2**
 
-```text
-interface Vlanif 100
- ip address 10.100.0.2 255.255.255.0
+```vortexros-config
+enable switch
+#
+vlan 100
+#
+interface Ethernet0
+ portswitch
+ port link-type trunk
+ port trunk allow-pass vlan 100
+#
+interface Ethernet1
+ portswitch
+ port link-type access
+ port default vlan 100
+#
+interface Vlanif100
+ ip address 10.100.0.2 24
+ ipv6 enable
+ ipv6 address 2001:db8:100::2 64
  vrrp vrid 10 virtual-ip 10.100.0.254
- vrrp vrid 10 timer advertise 1
+ vrrp vrid 10 priority 100
+ vrrp vrid 10 accept-mode enable
+#
+return
 ```
 
-IPv4 用首条 `virtual-ip` 创建组。默认优先级为 100、通告间隔为 1 秒、抢占开启。在 P1 已配置的 Vlanif200 断开后，P1 的运行优先级降低 30。若低于 P2，P2 接管虚拟网关。
+**PC（Linux）**
 
-需要 IPv4 VRRPv3 时，在两端系统视图执行 `vrrp version v3` 并提交。用 `undo vrrp version` 恢复 IPv4 的 v2 默认值。此前保存的按组 v3 配置仍可回放。单播要求 v3，通过 `peer-ip` 配置同链路对端真实地址。IPv6 单播使用对端链路本地地址。删除某个地址族的最后一个对端后，该族恢复组播。
+```sh
+sudo ip addr add 10.100.0.101/24 dev Ethernet0
+sudo ip -6 addr add 2001:db8:100::101/64 dev Ethernet0
+sudo ip link set Ethernet0 up
+```
 
-虚拟IP可以与接口自身地址相同。此时设备是该虚拟地址的地址拥有者，运行优先级自动为255；配置中仍保留用户输入的优先级，状态显示以运行优先级为准。
+## 选举、切换与恢复实测
 
-## 验证方法
-
-对照{ref}`本功能页的实测结果 <recorded-result-05-dynamic-routing-vrrp>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
-
-对照以下命令和预期结果核对设备状态。
+以下输出按初始状态、关闭 R1 Ethernet1、恢复 R1 Ethernet1 的顺序采集于 integrated-r20。关闭及恢复命令只操作 R1 的被跟踪端口，PC 仍接在 R2。
 
 ```vortexros-cli
-display vrrp brief
-display vrrp interface Vlanif 100
+system-view
+interface Ethernet1
+shutdown
+commit
+return
 ```
 
-Vlanif100 应显示相同 VRID 及虚拟地址。P1 正常时为 Master，将被跟踪接口关闭后核对 P2 接管。
+恢复时在同一接口执行 `undo shutdown` 并提交。状态输出依次如下：
+
+**R1**
+
+```text
+<VortexROS> display vrrp brief
+Total: 1  Master: 0  Backup: 1  Non-active: 0
+VRID  State   Interface  Type    Virtual IP
+-------------------------------------------------------------------------------
+10    Backup  Vlanif100  Normal  10.100.0.254
+-------------------------------------------------------------------------------
+```
+
+**R2**
+
+```text
+<VortexROS> display vrrp brief
+Total: 1  Master: 0  Backup: 1  Non-active: 0
+VRID  State   Interface  Type    Virtual IP
+-------------------------------------------------------------------------------
+10    Backup  Vlanif100  Normal  10.100.0.254
+-------------------------------------------------------------------------------
+```
+
+**R1**
+
+```text
+<VortexROS> display vrrp brief
+Total: 1  Master: 1  Backup: 0  Non-active: 0
+VRID  State   Interface  Type    Virtual IP
+-------------------------------------------------------------------------------
+10    Master  Vlanif100  Normal  10.100.0.254
+-------------------------------------------------------------------------------
+```
+
+**R2**
+
+```text
+<VortexROS> display vrrp brief
+Total: 1  Master: 0  Backup: 1  Non-active: 0
+VRID  State   Interface  Type    Virtual IP
+-------------------------------------------------------------------------------
+10    Backup  Vlanif100  Normal  10.100.0.254
+-------------------------------------------------------------------------------
+```
+
+**R1**
+
+```text
+<VortexROS> display vrrp brief
+Total: 1  Master: 0  Backup: 1  Non-active: 0
+VRID  State   Interface  Type    Virtual IP
+-------------------------------------------------------------------------------
+10    Backup  Vlanif100  Normal  10.100.0.254
+-------------------------------------------------------------------------------
+```
+
+**R2**
+
+```text
+<VortexROS> display vrrp brief
+Total: 1  Master: 1  Backup: 0  Non-active: 0
+VRID  State   Interface  Type    Virtual IP
+-------------------------------------------------------------------------------
+10    Master  Vlanif100  Normal  10.100.0.254
+-------------------------------------------------------------------------------
+```
+
+### 初始 Master 为 R1
+
+```text
+$ ping -c 3 -W 2 10.100.0.254
+PING 10.100.0.254 (10.100.0.254) 56(84) bytes of data.
+64 bytes from 10.100.0.254: icmp_seq=1 ttl=64 time=1.25 ms
+64 bytes from 10.100.0.254: icmp_seq=2 ttl=64 time=0.582 ms
+64 bytes from 10.100.0.254: icmp_seq=3 ttl=64 time=0.666 ms
+
+--- 10.100.0.254 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2035ms
+rtt min/avg/max/mdev = 0.582/0.833/1.251/0.297 ms
+
+```
+
+### R1 跟踪口关闭，R2 接管
+
+```text
+$ ping -c 3 -W 2 10.100.0.254
+PING 10.100.0.254 (10.100.0.254) 56(84) bytes of data.
+64 bytes from 10.100.0.254: icmp_seq=1 ttl=64 time=0.681 ms
+64 bytes from 10.100.0.254: icmp_seq=2 ttl=64 time=0.452 ms
+64 bytes from 10.100.0.254: icmp_seq=3 ttl=64 time=0.395 ms
+
+--- 10.100.0.254 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2063ms
+rtt min/avg/max/mdev = 0.395/0.509/0.681/0.123 ms
+
+```
+
+### 恢复 R1 后抢占
+
+```text
+$ ping -c 3 -W 2 10.100.0.254
+PING 10.100.0.254 (10.100.0.254) 56(84) bytes of data.
+64 bytes from 10.100.0.254: icmp_seq=1 ttl=64 time=0.570 ms
+64 bytes from 10.100.0.254: icmp_seq=2 ttl=64 time=0.596 ms
+64 bytes from 10.100.0.254: icmp_seq=3 ttl=64 time=0.637 ms
+
+--- 10.100.0.254 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2036ms
+rtt min/avg/max/mdev = 0.570/0.601/0.637/0.027 ms
+
+```
+
+## 撤销与注意事项
+
+先让终端改用可达网关，再从两端 Vlanif100 执行相应的 `undo vrrp vrid 10` 或 `undo vrrp6 vrid 10` 并提交。删除最后一个 `peer-ip` 后该地址族恢复组播；不要单方面撤销 Peer 却保留另一端单播。双 Master 不是切换成功，应同时核对两端状态与 PC 报文。

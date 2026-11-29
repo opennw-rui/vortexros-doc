@@ -2,42 +2,89 @@
 nav_title: 设置 IPv4 与 IPv6 时间源
 ---
 
-
 # 设置 IPv4 与 IPv6 时间源
 
-## 拓扑
+## 拓扑与配置条件
 
-![IPv4 时间服务器、R1、IPv6 时间服务器 的设备互联](example-1.svg)
+![设置 IPv4 与 IPv6 时间源的设备互联](example-1.svg)
 
-## 配置条件
+R1的Ethernet0连接终端A，Ethernet1连接终端B或服务器。R1已按[数据面激活步骤](../../../../installation/05-vpp-startup.md)完成接口准备。两端使用Linux，下面的终端网卡名Ethernet0应按实际系统替换。地址、桥域与VPN须与既有业务分开。
 
-确认时间源可达。使用 vpn-instance 前先创建相应的 VPN 并准备到服务器的路由。
+## 完整配置
 
-在系统视图用 `ntp-service unicast-server` 配置 IPv4，IPv6 使用 `ntp-service ipv6 unicast-server`。可指定 `vpn-instance`、`version 3` 或 `version 4`，以及 `preference`。未指定 VPN 时使用默认路由表，指定时先配置对应的 VPN 并确认服务器可达。
+**R1**：在系统视图逐层录入后执行`commit`、`return`。确认实际业务后再`save`。
 
-## 配置步骤
+```vortexros-config
+interface Ethernet0
+ ipv6 enable
+ ip address 192.0.2.1 255.255.255.0
+ ipv6 address 2001:db8:10::1 64
+#
+interface Ethernet1
+ ipv6 enable
+ ip address 198.51.100.1 255.255.255.0
+ ipv6 address 2001:db8:20::1 64
+#
+ntp-service unicast-server 198.51.100.2 version 4
+ntp-service ipv6 unicast-server 2001:db8:20::2 version 4
+#
+return
+```
+
+**终端A（Linux）**：
+
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 192.0.2.2/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:10::2/64 dev Ethernet0
+sudo ip route replace default via 192.0.2.1
+sudo ip -6 route replace default via 2001:db8:10::1
+```
+
+**终端B / 服务器（Linux）**：
+
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 198.51.100.2/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:20::2/64 dev Ethernet0
+sudo ip route replace default via 198.51.100.1
+sudo ip -6 route replace default via 2001:db8:20::1
+```
+
+**时间服务器**：使用可达且时间正确的NTP服务。要复现本例的隔离环境，可在服务器安装Chrony并创建`/tmp/example-ntp.conf`：
 
 ```text
-system-view
-ntp-service unicast-server 192.0.2.123 version 4
-ntp-service ipv6 unicast-server 2001:db8::123 vpn-instance MGMT version 4
-commit
-return
-display ntp-service status
-display ntp-service sessions
+local stratum 8
+pidfile /tmp/example-ntp.pid
+allow 0.0.0.0/0
+allow ::/0
+port 123
+cmdport 0
 ```
 
-设备配置只有管理实例 `MGMT` 已存在时，才可使用示例中的 VPN 参数。`display ntp-service sessions` 可核对地址、VPN、可达性和选源。用含相同地址和 VPN 的 `undo` 命令删除时间源。用 `ntp-service disable` 暂停同步，已设置的时间源会保留。用 `ntp-service enable` 恢复。
+执行`sudo chronyd -x -f /tmp/example-ntp.conf`。`local stratum 8`仅用于没有外部时间源的独立示例，生产时间源应有准确授时。
 
-## 验证方法
+## Display实测结果
 
-对照{ref}`本功能页的实测结果 <recorded-result-02-system-services-ntp>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
+以下结果对应上面的配置和端口；运行计数、采样时间及接口状态会随实际设备变化。
 
-对照以下命令和预期结果核对设备状态。
-
-```vortexros-cli
-display ntp-service status
-display ntp-service sessions
+```text
+<VortexROS> display ntp-service status
+Clock status: synchronized
+Clock stratum: 9
+Reference clock: 2001:db8:20::2
+Clock offset: -0.016858188 s
+Root delay: 0.000728509 s
+Root dispersion: 0.000171377 s
 ```
 
-两种地址族的时间源应分别列出，IPv6 条目显示 MGMT。等待设备选源后查看实际使用的参考源。
+```text
+<VortexROS> display ntp-service sessions
+Clock source    VPN-Instance  State  Stratum  Poll  Reach
+198.51.100.2    default       -      8        6     17
+2001:db8:20::2  default       *      8        6     17
+```
+
+## 撤销与复查
+
+用对应的`undo`命令撤销本例新增的功能配置并提交，重新查询相同对象及业务。删除桥域、VLAN或VPN之前，先解除接口和策略引用；不要删除仍被其他业务使用的对象。

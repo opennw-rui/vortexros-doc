@@ -73,10 +73,6 @@ return
 
 ## 验证方法
 
-对照{ref}`本功能页的实测结果 <recorded-result-06-tunnels-vxlan-static>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
-
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display vxlan tunnel
 display bridge-domain 11
@@ -84,3 +80,133 @@ display mac-address
 ```
 
 每端只有一个远端 VTEP，VNI 为 1011。终端互相 ping 后，检查桥域本地口和远端 MAC 出口，确认隧道计数增长。撤去静态列表条目后，相应远端应从该 VNI 消失。
+
+## 对应配置的实测结果
+
+以下节选对应上面两台设备的配置，使用 VortexROS 0.1.0-dev（integrated-r20）。地址与端口未作替换；时间、计数和动态学习结果会随实际环境变化。
+
+**R1**
+
+```text
+<VortexROS> display vxlan tunnel
+Tunnel ID   Source                                    Destination                               State     Type
+----------------------------------------------------------------------------------------------------------------
+7           192.0.2.1                                 192.0.2.2                                 up        static
+----------------------------------------------------------------------------------------------------------------
+ Number of vxlan tunnel :
+ Total: 1    Static: 1    L2 dynamic: 0    L3 dynamic: 0    Unmanaged: 0
+```
+
+**R1**
+
+```text
+<VortexROS> display bridge-domain 11
+Forwarding      : on    Unknown unicast flood : off    Learning      : on
+ARP termination : off   ARP unicast forward   : off    MAC aging (s) : 0
+
+VNI: 1011
+
+BDID        State       Flood       Description
+-------------------------------------------------------------------------------
+11          up          enable      --
+-------------------------------------------------------------------------------
+
+Ports  State  SHG
+-------------------------------------------------------------------------------
+--     --     --
+-------------------------------------------------------------------------------
+
+VLANIDs  State
+-------------------------------------------------------------------------------
+100      up
+-------------------------------------------------------------------------------
+Total number of ports: 0
+```
+
+**R1**
+
+```text
+<VortexROS> display mac-address
+-------------------------------------------------------------------------------
+MAC Address       VLAN/VSI/BD                    Learned-From        Type
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Total items displayed = 0
+```
+
+**R2**
+
+```text
+<VortexROS> display vxlan tunnel
+Tunnel ID   Source                                    Destination                               State     Type
+----------------------------------------------------------------------------------------------------------------
+7           192.0.2.2                                 192.0.2.1                                 up        static
+----------------------------------------------------------------------------------------------------------------
+ Number of vxlan tunnel :
+ Total: 1    Static: 1    L2 dynamic: 0    L3 dynamic: 0    Unmanaged: 0
+```
+
+**R2**
+
+```text
+<VortexROS> display bridge-domain 11
+Forwarding      : on    Unknown unicast flood : off    Learning      : on
+ARP termination : off   ARP unicast forward   : off    MAC aging (s) : 0
+
+VNI: 1011
+
+BDID        State       Flood       Description
+-------------------------------------------------------------------------------
+11          up          enable      --
+-------------------------------------------------------------------------------
+
+Ports  State  SHG
+-------------------------------------------------------------------------------
+--     --     --
+-------------------------------------------------------------------------------
+
+VLANIDs  State
+-------------------------------------------------------------------------------
+100      up
+-------------------------------------------------------------------------------
+Total number of ports: 0
+```
+
+**R2**
+
+```text
+<VortexROS> display mac-address
+-------------------------------------------------------------------------------
+MAC Address       VLAN/VSI/BD                    Learned-From        Type
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Total items displayed = 0
+```
+
+**R1**
+
+```text
+<VortexROS> ping -c 3 192.0.2.2
+PING 192.0.2.2 (192.0.2.2) 56(84) bytes of data.
+64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=2.10 ms
+64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=0.668 ms
+64 bytes from 192.0.2.2: icmp_seq=3 ttl=64 time=0.651 ms
+
+--- 192.0.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2065ms
+rtt min/avg/max/mdev = 0.651/1.138/2.095/0.676 ms
+```
+
+**R2**
+
+```text
+<VortexROS> ping -c 3 192.0.2.1
+PING 192.0.2.1 (192.0.2.1) 56(84) bytes of data.
+64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=0.812 ms
+64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.556 ms
+64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.627 ms
+
+--- 192.0.2.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2089ms
+rtt min/avg/max/mdev = 0.556/0.665/0.812/0.107 ms
+```

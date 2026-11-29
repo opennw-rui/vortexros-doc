@@ -2,22 +2,29 @@
 nav_title: 标记 TCP 流量并原位修改匹配条件
 ---
 
-
 # 标记 TCP 流量并原位修改匹配条件
 
-## 拓扑
+## 拓扑与配置条件
 
-![客户端、R1、服务器 的设备互联](example-3.svg)
+![客户端经R1的Ethernet0和Ethernet1访问服务器](example-3.svg)
 
-## 配置条件
+R1两口均为三层接口，已完成数据面激活。客户端和服务器分别位于两个网段，使用Linux终端并安装iperf3、tcpdump。以下终端网卡名均为Ethernet0，按实际系统替换；服务器接R1的Ethernet1。用独立Console操作R1。
 
-先建立案例使用的 ACL WEB-IN 和 VPN BLUE，检查目标 VPN 有正确路由。
+## 完整配置
 
-客户端经 Ethernet0 进入设备，通过已有三层路由到达对端服务器。只对目的端口 12345–12346 的 TCP 流量标记 DSCP 16。把同一连接与一个未命中连接作对照。
-
-## 配置步骤
+**R1**：在系统视图逐层录入以下配置，再执行`commit`和`return`。地址或VPN变化时先完成绑定，再配置接口地址。
 
 ```vortexros-config
+interface Ethernet0
+ ipv6 enable
+ ip address 192.0.2.1 255.255.255.0
+ ipv6 address 2001:db8:10::1 64
+#
+interface Ethernet1
+ ipv6 enable
+ ip address 198.51.100.1 255.255.255.0
+ ipv6 address 2001:db8:20::1 64
+#
 traffic classifier WEB-MARK operator and
  if-match protocol-number 6
  if-match destination-port 12345 to 12346
@@ -29,40 +36,125 @@ traffic behavior SET-DSCP
 traffic policy MARK-IN
  classifier WEB-MARK behavior SET-DSCP precedence 20
 #
-interface Ethernet 0
+interface Ethernet0
  traffic-policy MARK-IN inbound
 #
 return
 ```
 
+**客户端（Linux）**：
+
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 192.0.2.2/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:10::2/64 dev Ethernet0
+sudo ip route replace default via 192.0.2.1
+sudo ip -6 route replace default via 2001:db8:10::1
+```
+
+**服务器（Linux）**：
+
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 198.51.100.2/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:20::2/64 dev Ethernet0
+sudo ip route replace default via 198.51.100.1
+sudo ip -6 route replace default via 2001:db8:20::1
+```
+
+## 查询与业务验证
+
 ```vortexros-cli
 display traffic classifier user-defined WEB-MARK
 display traffic behavior user-defined SET-DSCP
 display traffic policy user-defined MARK-IN
 ```
 
-设备应显示协议、端口条件和标记动作。提交后令客户端发起两种流量，从服务器侧检查报文。命中流量的 DSCP 应为 16，未命中流量保持原值。若要改成按来源端口 12000–12001 匹配，在原分类器执行以下命令，接口保持绑定。
+目的端口12345和12346的TCP流量在Ethernet1出口DSCP为16；使用其他端口的对照流保持原DSCP。
+
+服务器执行`iperf3 -s -p 12345`并在接收接口抓包，客户端用`iperf3 -c 198.51.100.2 -p 12345 -t 3`创建新连接。用TCP/5201作未命中对照。
+
+保持接口绑定，在分类器视图执行`undo if-match destination-port`和`if-match source-port 12000 to 12001`后提交。客户端使用`iperf3 --cport 12000`创建新连接，再读回分类条件及线侧DSCP。
+
+
+
+### 对应配置的 r20 实测结果
 
 ```text
-traffic classifier WEB-MARK
- undo if-match destination-port
- if-match source-port 12000 to 12001
-quit
-commit
+<VortexROS> display traffic classifier user-defined WEB-MARK
+User Defined Classifier Information:
+    Classifier: WEB-MARK
+      Description:
+      Operator: and
+      Rule(s):
+        if-match protocol-number 6
+        if-match destination-port 12345 to 12346
 ```
 
-再次查询分类器应看到来源端口，并用新连接确认标记效果。
-
-## 验证方法
-
-对照{ref}`本功能页的实测结果 <recorded-result-07-policy-mqc>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
-
-对照以下命令和预期结果核对设备状态。
-
-```vortexros-cli
-display traffic classifier user-defined WEB-MARK
-display traffic behavior user-defined SET-DSCP
-display traffic policy user-defined MARK-IN
+```text
+<VortexROS> display traffic behavior user-defined SET-DSCP
+User Defined Behavior Information:
+    Behavior: SET-DSCP
+      Description:
+      Remark:
+        dscp cs2(16)
+      Filter:
+        permit
 ```
 
-检查显示中的动作 DSCP 16 和匹配方向。改为按源端口匹配后建立新流，只有命中流的标记改变。
+```text
+<VortexROS> display traffic policy user-defined MARK-IN
+User Defined Traffic Policy Information:
+    Policy: MARK-IN
+      Description:
+      Step: 1
+      Share-mode
+      Classifier: WEB-MARK Precedence: 20
+        Behavior: SET-DSCP
+        Remark:
+          dscp cs2(16)
+        Filter:
+          permit
+
+      Classifier: default-class Precedence: 65535
+        Behavior: be
+        -none-
+```
+
+
+**按目的端口匹配，服务器抓包节选**：
+
+```text
+reading from file /tmp/manual-mark.pcap, link-type EN10MB (Ethernet), snapshot length 128
+11:38:18.512868 IP (tos 0x40, ttl 63, id 24645, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.2.36234 > 198.51.100.2.12345: Flags [S], cksum 0xc838 (correct), seq 2042521661, win 64240, options [mss 1460,sackOK,TS val 2957527188 ecr 0,nop,wscale 9], length 0
+11:38:19.536508 IP (tos 0x40, ttl 63, id 24646, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.2.36234 > 198.51.100.2.12345: Flags [S], cksum 0xc438 (correct), seq 2042521661, win 64240, options [mss 1460,sackOK,TS val 2957528212 ecr 0,nop,wscale 9], length 0
+```
+
+**原位修改为源端口 12000 后，服务器抓包节选**：
+
+```text
+reading from file /tmp/manual-hot.pcap, link-type EN10MB (Ethernet), snapshot length 128
+11:41:14.642348 IP (tos 0x40, ttl 63, id 26747, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.2.12000 > 198.51.100.2.12345: Flags [S], cksum 0xe865 (correct), seq 246553870, win 64240, options [mss 1460,sackOK,TS val 2223270161 ecr 0,nop,wscale 9], length 0
+11:41:14.642917 IP (tos 0x40, ttl 63, id 26748, offset 0, flags [DF], proto TCP (6), length 52)
+    192.0.2.2.12000 > 198.51.100.2.12345: Flags [.], cksum 0xe623 (correct), ack 1451488467, win 126, options [nop,nop,TS val 2223270161 ecr 849587576], length 0
+```
+
+**撤销策略后，服务器抓包节选**：
+
+```text
+reading from file /tmp/manual-unmarked.pcap, link-type EN10MB (Ethernet), snapshot length 128
+11:41:31.819420 IP (tos 0x0, ttl 63, id 46069, offset 0, flags [DF], proto TCP (6), length 60)
+    192.0.2.2.37924 > 198.51.100.2.12345: Flags [S], cksum 0x006b (correct), seq 1933005604, win 64240, options [mss 1460,sackOK,TS val 773498774 ecr 0,nop,wscale 9], length 0
+11:41:31.820376 IP (tos 0x0, ttl 63, id 46070, offset 0, flags [DF], proto TCP (6), length 52)
+    192.0.2.2.37924 > 198.51.100.2.12345: Flags [.], cksum 0xed74 (correct), ack 2367428536, win 126, options [nop,nop,TS val 773498775 ecr 2874272767], length 0
+```
+
+`tos 0x40` 表示 DSCP 16、ECN 0；撤销后的 `tos 0x0` 表示恢复原始标记。修改分类器时保留接口绑定，再用新的匹配条件发流，不能只看配置是否存在。
+
+
+## 撤销与复查
+
+在R1的Ethernet0视图执行`undo traffic-policy inbound`，退出接口后`commit`。再次发送相同业务，核对该方向不再受该策略影响。需要删除对象时，依次解除策略关联、删除策略、行为和分类器，最后删除已无引用的ACL；不要先删仍被引用的对象。

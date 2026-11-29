@@ -19,6 +19,12 @@ nav_feature: true
 
 可按服务和记录数查询历史。实时监视可按终端控制，也可由设备配置启停。
 
+历史查询默认最新在前。加 `reverse` 可对相同查询范围按旧到新查看，例如 `display logbuffer service control last 30 reverse`。`service`、`last`、`since` 与 `reverse` 可以组合，最近记录数和时间范围不变。实时通知仍按发生顺序显示。
+
+接口状态包括显式配置的 Vlanif、Vbdif、LoopBack 和 Tunnel。运行中新接口满足启用条件时显示一次 UP，随后显示关闭、依赖失效及恢复；启动初次读取状态不伪造一次故障恢复。内部派生接口不会作为用户接口通知。
+
+NTP 首次校时可能使系统时间跳变。`WARN vpp CLOCK_SAMPLE_REJECTED` 表示本次频率校准样本被拒绝、继续使用原频率；`change_percent` 是样本偏差，不是 CPU 频率实际变化。偶发记录需结合校时事件判断，持续出现时应核对时钟来源与实际转发。
+
 <span id="examples"></span>
 
 (section-operator-operations-logs-3)=
@@ -32,7 +38,6 @@ nav_feature: true
 ```{toctree}
 :maxdepth: 1
 
-logs/cases/example-1
 logs/cases/example-2
 ```
 
@@ -47,6 +52,13 @@ display alarm active
 ```
 
 核对事件涉及的接口或邻居、状态及本地时间。跨日期或跨启动周期时，在获准的系统维护环境查看带日期的 journal。
+
+VPP 正常停止时的实测节选。开启 `terminal monitor` 的终端可看到同一条通知。每条记录只显示一次设备时间。
+
+```text
+<VortexROS> display logbuffer service vpp since 2 last 100 | include SIGTERM
+06:39:17.131+00:00 NOTICE vpp SERVICE_MESSAGE -- received SIGTERM from PID 1 UID 0, exiting...
+```
 
 <span id="observed"></span>
 

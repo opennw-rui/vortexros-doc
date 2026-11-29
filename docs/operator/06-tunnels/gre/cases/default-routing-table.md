@@ -55,10 +55,6 @@ return
 
 ## 验证方法
 
-对照{ref}`本功能页的实测结果 <recorded-result-06-tunnels-gre>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
-
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display interface Tunnel 1
 display ip routing-table protocol direct
@@ -73,3 +69,151 @@ Internet Address is 10.0.12.1/30
 ```
 
 两端隧道为 up，10.0.12.0/30 为直连。R1 ping 10.0.12.2，R2 ping 10.0.12.1。撤掉某端底层可达路径后检查状态变化，恢复路径时复查双向流量。
+
+## 对应配置的实测结果
+
+以下节选对应上面两台设备的配置，使用 VortexROS 0.1.0-dev（integrated-r20）。地址与端口未作替换；时间、计数和动态学习结果会随实际环境变化。
+
+**R1**
+
+```text
+<VortexROS> display interface Tunnel 1
+Tunnel1 current state : UP
+Line protocol current state : UP
+Description:
+Route Port,The Maximum Transmit Unit is 1472
+Internet Address is 10.0.12.1/30
+IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 0000-0000-0000
+Last physical up time   : 2026-11-29 11:38:05 UTC+00:00
+Last physical down time : -
+Physical is GRE tunnel
+VPN-Instance Name is default
+Tunnel protocol: gre
+Source: 192.0.2.1
+Destination: 192.0.2.2
+GRE key: 100
+Current system time: 2026-11-29 11:38:15+00:00
+Current input rate 0 bits/sec, 0 packets/sec
+Current output rate 0 bits/sec, 0 packets/sec
+Last 300 seconds input rate -- bits/sec, -- packets/sec
+Last 300 seconds output rate -- bits/sec, -- packets/sec
+
+Input:  3 packets, 228 bytes
+Output: 3 packets, 312 bytes
+
+    Input bandwidth utilization  : --
+    Output bandwidth utilization : --
+
+Dataplane statistics:
+  Detailed counters     : disabled
+  Flow steering         : disabled
+  Dropped packets       : 3
+  Receive errors        : 0
+  Transmit errors       : 0
+```
+
+**R1**
+
+```text
+<VortexROS> display ip routing-table protocol direct
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : default
+         Destinations : 4        Routes : 4        Configured Routes : 4
+
+Direct routing table status : <Active>
+         Destinations : 4        Routes : 4
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+    10.0.12.0/30   Direct  0    0         D    -                Tunnel1         default
+    10.0.12.1/32   Direct  0    0         D    -                Tunnel1         default
+    192.0.2.0/24   Direct  0    0         D    -                Ethernet0       default
+    192.0.2.1/32   Direct  0    0         D    -                Ethernet0       default
+```
+
+**R2**
+
+```text
+<VortexROS> display interface Tunnel 1
+Tunnel1 current state : UP
+Line protocol current state : UP
+Description:
+Route Port,The Maximum Transmit Unit is 1472
+Internet Address is 10.0.12.2/30
+IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 0000-0000-0000
+Last physical up time   : 2026-11-29 11:38:05 UTC+00:00
+Last physical down time : -
+Physical is GRE tunnel
+VPN-Instance Name is default
+Tunnel protocol: gre
+Source: 192.0.2.2
+Destination: 192.0.2.1
+GRE key: 100
+Current system time: 2026-11-29 11:38:17+00:00
+Current input rate 0 bits/sec, 0 packets/sec
+Current output rate 0 bits/sec, 0 packets/sec
+Last 300 seconds input rate -- bits/sec, -- packets/sec
+Last 300 seconds output rate -- bits/sec, -- packets/sec
+
+Input:  1 packets, 76 bytes
+Output: 3 packets, 312 bytes
+
+    Input bandwidth utilization  : --
+    Output bandwidth utilization : --
+
+Dataplane statistics:
+  Detailed counters     : disabled
+  Flow steering         : disabled
+  Dropped packets       : 1
+  Receive errors        : 0
+  Transmit errors       : 0
+```
+
+**R2**
+
+```text
+<VortexROS> display ip routing-table protocol direct
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : default
+         Destinations : 4        Routes : 4        Configured Routes : 4
+
+Direct routing table status : <Active>
+         Destinations : 4        Routes : 4
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+    10.0.12.0/30   Direct  0    0         D    -                Tunnel1         default
+    10.0.12.2/32   Direct  0    0         D    -                Tunnel1         default
+    192.0.2.0/24   Direct  0    0         D    -                Ethernet0       default
+    192.0.2.2/32   Direct  0    0         D    -                Ethernet0       default
+```
+
+**R1**
+
+```text
+<VortexROS> ping -c 3 10.0.12.2
+PING 10.0.12.2 (10.0.12.2) 56(84) bytes of data.
+64 bytes from 10.0.12.2: icmp_seq=1 ttl=64 time=1.91 ms
+64 bytes from 10.0.12.2: icmp_seq=2 ttl=64 time=0.868 ms
+64 bytes from 10.0.12.2: icmp_seq=3 ttl=64 time=0.873 ms
+
+--- 10.0.12.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2045ms
+rtt min/avg/max/mdev = 0.868/1.217/1.912/0.490 ms
+```
+
+**R2**
+
+```text
+<VortexROS> ping -c 3 10.0.12.1
+PING 10.0.12.1 (10.0.12.1) 56(84) bytes of data.
+64 bytes from 10.0.12.1: icmp_seq=1 ttl=64 time=0.920 ms
+64 bytes from 10.0.12.1: icmp_seq=2 ttl=64 time=0.722 ms
+64 bytes from 10.0.12.1: icmp_seq=3 ttl=64 time=0.785 ms
+
+--- 10.0.12.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2006ms
+rtt min/avg/max/mdev = 0.722/0.809/0.920/0.082 ms
+```

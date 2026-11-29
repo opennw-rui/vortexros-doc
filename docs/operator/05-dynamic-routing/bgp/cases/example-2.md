@@ -1,65 +1,175 @@
 ---
-nav_title: 邻居组与TCP MD5认证
+nav_title: 邻居组与 TCP MD5 认证
 ---
 
+# 邻居组与 TCP MD5 认证
 
-# 邻居组与TCP MD5认证
+## 拓扑与配置条件
 
-## 拓扑
+![R1 与 R2 的设备互联](example-2.svg)
 
-![R1、R2 的设备互联](example-2.svg)
+Ethernet0 直连两个不同 AS。组配置认证，成员继承；双方的共享密钥必须一致。示例口令应替换。已完成[数据面激活](../../../../installation/05-vpp-startup.md)，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。
 
-## 配置条件
+## 完整配置
 
-确保邻居地址可达，规划两端 AS、Router ID 以及要交换的前缀。部署应用策略前检查现有会话。
+分别在系统视图录入以下配置，执行 `commit`、`return`，验证后再 `save`。
 
-具有相同属性的邻居可以加入同一个邻居组。内部组继承本地AS；外部组必须先指定对端AS，再加入成员：
+**R1**
 
-## 配置步骤
-
-```text
+```vortexros-config
+interface Ethernet0
+ ip address 192.0.2.1 255.255.255.0
+ ipv6 enable
+ ipv6 address 2001:db8:12::1 64
+#
+interface LoopBack0
+ ip address 198.51.100.1 255.255.255.255
+#
 bgp 64512
- group IBGP-RR internal
- peer IBGP-RR password simple Lab-Password-01
- peer IBGP-RR connect-interface LoopBack 0
- peer 10.0.0.2 group IBGP-RR
- peer 10.0.0.3 group IBGP-RR
+ router-id 198.51.100.1
  group TRANSIT external
  peer TRANSIT as-number 64513
- peer TRANSIT password simple Transit-Password-01
+ peer TRANSIT password simple Example-BGP-2026
  peer 192.0.2.2 group TRANSIT
  ipv4-family unicast
-  peer IBGP-RR reflect-client
-  peer TRANSIT route-policy RP-IN import
+  peer TRANSIT enable
+  network 198.51.100.1 255.255.255.255
+#
+return
 ```
 
-命令关键字不区分大小写，邻居组名称按输入原样保存并区分大小写；`TRANSIT`与`transit`是两个不同对象。成员继承组的AS、认证、源接口及地址族策略。邻居可以用`peer ADDRESS password simple PASSWORD`设置自己的认证密码，以覆盖组密码。已经加入邻居组的成员不能再单独配置AS；需要改变归属时，应先执行`undo peer ADDRESS`，再重新创建。
+**R2**
 
-BFD 计时器按字段继承。成员单独配置的计时字段覆盖组值，其余字段继续继承。`peer ADDRESS bfd disable` 停用该成员继承的 BFD，`undo peer ADDRESS bfd disable` 恢复继承。
+```vortexros-config
+interface Ethernet0
+ ip address 192.0.2.2 255.255.255.0
+ ipv6 enable
+ ipv6 address 2001:db8:12::2 64
+#
+interface LoopBack0
+ ip address 198.51.100.2 255.255.255.255
+#
+bgp 64513
+ router-id 198.51.100.2
+ group TRANSIT external
+ peer TRANSIT as-number 64512
+ peer TRANSIT password simple Example-BGP-2026
+ peer 192.0.2.1 group TRANSIT
+ ipv4-family unicast
+  peer TRANSIT enable
+  network 198.51.100.2 255.255.255.255
+#
+return
+```
 
-BGP 使用 TCP MD5，两端应配置同一共享密钥。交互配置使用 `password simple`，保存的 CFG 使用设备密钥加密。跨设备迁移时在目标设备重新录入共享密钥。密码长度为 1–80 个非空格可打印字符。
+## Display 与业务实测结果
 
-邻居组不能在仍有成员引用时删除。可按以下顺序撤销：
+以下节选来自上述配置的 integrated-r20 实测。端口与地址未替换，动态计时和计数以自己的设备为准。
+
+**R1**
 
 ```text
-bgp 64512
- undo peer 192.0.2.2
- undo peer TRANSIT password
- undo group TRANSIT
-commit
+<VortexROS> ping -c 3 198.51.100.2
+PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.
+64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=0.995 ms
+64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.717 ms
+64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.707 ms
+
+--- 198.51.100.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2057ms
+rtt min/avg/max/mdev = 0.707/0.806/0.995/0.133 ms
 ```
 
-`display bgp group` 用于查看邻居组状态，`display current-configuration configuration bgp` 用于核对设备配置。普通 BGP 会话状态不显示密码。
+**R2**
 
-## 验证方法
+```text
+<VortexROS> ping -c 3 198.51.100.1
+PING 198.51.100.1 (198.51.100.1) 56(84) bytes of data.
+64 bytes from 198.51.100.1: icmp_seq=1 ttl=64 time=0.817 ms
+64 bytes from 198.51.100.1: icmp_seq=2 ttl=64 time=0.624 ms
+64 bytes from 198.51.100.1: icmp_seq=3 ttl=64 time=0.776 ms
 
-对照{ref}`本功能页的实测结果 <recorded-result-05-dynamic-routing-bgp>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
-
-对照以下命令和预期结果核对设备状态。
-
-```vortexros-cli
-display bgp group
-display bgp peer
+--- 198.51.100.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2055ms
+rtt min/avg/max/mdev = 0.624/0.739/0.817/0.083 ms
 ```
 
-核对邻居加入指定组，组和对端使用相符的共享密钥，邻居会话应为 Established。
+**R1**
+
+```text
+<VortexROS> display bgp group
+BGP Peer-group Information
+Peer-group       Type       Remote AS    Members  Address Family
+TRANSIT          external   64513        1        IPv4 Unicast
+  192.0.2.2      Established
+```
+
+**R1**
+
+```text
+<VortexROS> display bgp peer
+BGP local router ID : 198.51.100.1
+ Local AS number : 64512
+ Total number of peers : 1                 Peers in established state : 1
+
+  Peer            V          AS  MsgRcvd  MsgSent  OutQ  Up/Down       State       PrefRcv
+  192.0.2.2       4       64513        5        5     0  00:00:19      Established       1
+```
+
+**R1**
+
+```text
+<VortexROS> display bgp routing-table
+BGP Local router ID is 198.51.100.1
+ Status codes: * - valid, > - best, d - damped, x - best external, a - add path,
+               h - history, i - internal, s - suppressed, S - stale
+ Origin codes: i - IGP, e - EGP, ? - incomplete
+
+     Network            NextHop             MED     LocPrf Path/Ogn
+ *>  198.51.100.1/32    0.0.0.0               0            i
+ *>  198.51.100.2/32    192.0.2.2             0            64513 i
+
+ Total Number of Routes: 2
+```
+
+**R2**
+
+```text
+<VortexROS> display bgp group
+BGP Peer-group Information
+Peer-group       Type       Remote AS    Members  Address Family
+TRANSIT          external   64512        1        IPv4 Unicast
+  192.0.2.1      Established
+```
+
+**R2**
+
+```text
+<VortexROS> display bgp peer
+BGP local router ID : 198.51.100.2
+ Local AS number : 64513
+ Total number of peers : 1                 Peers in established state : 1
+
+  Peer            V          AS  MsgRcvd  MsgSent  OutQ  Up/Down       State       PrefRcv
+  192.0.2.1       4       64512        5        5     0  00:00:22      Established       1
+```
+
+**R2**
+
+```text
+<VortexROS> display bgp routing-table
+BGP Local router ID is 198.51.100.2
+ Status codes: * - valid, > - best, d - damped, x - best external, a - add path,
+               h - history, i - internal, s - suppressed, S - stale
+ Origin codes: i - IGP, e - EGP, ? - incomplete
+
+     Network            NextHop             MED     LocPrf Path/Ogn
+ *>  198.51.100.1/32    192.0.2.1             0            64512 i
+ *>  198.51.100.2/32    0.0.0.0               0            i
+
+ Total Number of Routes: 2
+```
+
+## 撤销与注意事项
+
+撤销本例协议或接口功能后提交，重新查询同一邻居、路由或地址。先解除仍在引用的对象，再删除接口或 VPN。不要用进程已运行替代路由和实际业务验证。

@@ -35,7 +35,6 @@ LLDP 发现直连设备与端口，可查询本端和邻居信息。
 :maxdepth: 1
 
 lldp/cases/example-1
-lldp/cases/example-2
 ```
 
 (case-verification-08-network-services-lldp)=

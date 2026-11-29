@@ -36,7 +36,6 @@ BGP 按地址族建立路由交换，支持邻居组、策略和受支持的 VPN
 ```{toctree}
 :maxdepth: 1
 
-bgp/cases/example-1
 bgp/cases/example-2
 bgp/cases/example-3
 bgp/cases/example-4

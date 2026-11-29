@@ -26,6 +26,12 @@ ACL 规则按顺序匹配。绑定至接口方向或给其它策略引用后才�
 (section-operator-07-policy-acl-3)=
 ## 配置与验证
 
+```{toctree}
+:maxdepth: 1
+
+acl/cases/tcp-permit-deny
+```
+
 (section-operator-07-policy-acl-4)=
 ### 拓扑
 
@@ -45,7 +51,7 @@ acl name WEB-IN advance
  rule 20 deny ip
 ```
 
-ACL可被接口traffic-filter、MQC classifier和SSH源地址保护等功能引用。删除ACL前必须先解除所有引用。
+ACL可被接口traffic-filter和MQC classifier引用。Linux本机流量的保护使用[控制面策略](control-plane-policy.md)；BGP邻居保护独立生效。删除ACL前必须先解除所有引用。
 
 直接绑定到接口：
 

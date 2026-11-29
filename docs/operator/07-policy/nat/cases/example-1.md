@@ -2,116 +2,123 @@
 nav_title: 使用接口地址进行 PAT
 ---
 
-
 # 使用接口地址进行 PAT
 
-## 拓扑
+## 拓扑与配置条件
 
-![内部客户端、R1、外部目标 的设备互联](example-1.svg)
+![内部客户端、R1和外部服务器](example-1.svg)
 
-## 配置条件
+PC-A Ethernet0使用192.0.2.2/24，经R1 Ethernet0的192.0.2.1访问服务器PC-B。R1 Ethernet1为198.51.100.1/24，PC-B为198.51.100.2/24。TCP服务使用5201端口，策略只匹配该协议和端口。本例为IPv4 NAT。
 
-规划内外网接口、地址池和规则顺序。确认地址池的回程能到达设备。
+## 完整配置
 
-在`display nat-policy name ?`中，`<NAT-POLICY>`表示可输入策略名，后续各行列出当前待提交配置中已有的策略名；Tab和`?`使用相同的大小写无关字母顺序。
+R1完成数据面激活，在系统视图录入后 `commit`、`return`。
 
-## 配置步骤
-
-```text
-nat-policy address-set name INSIDE
- address 10.0.0.0/8
+```vortexros-config
+interface Ethernet0
+ ipv6 enable
+ ip address 192.0.2.1 255.255.255.0
+ ipv6 address 2001:db8:10::1 64
 #
-nat-policy port-set name WEB
- port 80
- port 443
+interface Ethernet1
+ ipv6 enable
+ ip address 198.51.100.1 255.255.255.0
+ ipv6 address 2001:db8:20::1 64
+#
+nat-policy address-set name LAN
+ address 192.0.2.0/24
 #
 nat-policy name INTERNET
  statistic enable
- rule 10
-  source address-set name INSIDE
-  destination port-set name WEB
+ rule 100
+  priority 10
+  source address-set name LAN
+  destination port 5201
+  protocol tcp
   action snat pat interface
+#
+interface Ethernet1
+ nat-policy INTERNET outbound
+#
+return
 ```
 
-接口绑定：
+**PC-A（Linux）**
+
+```sh
+sudo ip addr add 192.0.2.2/24 dev Ethernet0
+sudo ip link set Ethernet0 up
+sudo ip route replace default via 192.0.2.1
+```
+
+**PC-B（Linux）**
+
+```sh
+sudo ip addr add 198.51.100.2/24 dev Ethernet0
+sudo ip link set Ethernet0 up
+sudo ip route replace default via 198.51.100.1
+```
+
+在 PC-B 运行 `iperf3 -s -p 5201`。PC-A 使用 `iperf3 -c 198.51.100.2 -p 5201 -t 25` 建立连接。连接存续期间查询会话，PC-B用 `sudo tcpdump -i Ethernet0 -nn "tcp dst port 5201"` 核对真正收到的源地址。
+
+## Display 实测结果
+
+以下来自上述配置的 integrated-r20，动态端口、计数和会话剩余时间以实际设备为准。
 
 ```text
-interface Vlanif 100
- nat-policy INTERNET inbound
+<VortexROS> display nat-policy sessions protocol tcp destination-port 5201 name INTERNET
+NAT policy sessions
+Total: 2  TCP:2  UDP:0  ICMP:0  SCTP:0  Other:0
+Scope: active stateful NAT translations; no-NAT and static NAT are stateless and are not listed
+Session packet/byte statistics: disabled
+
+Session 1  TCP(6) ESTABLISHED  Worker:1  Core:2  Expires:7434.180s  Packets:--  Bytes:--
+    Ethernet1/outbound  FIB:0 -> FIB:0  Policy:INTERNET(2169947512)/100  Action:SNAT-PAT
+    192.0.2.2:47656 -> 198.51.100.2:5201  =>  198.51.100.1:49021 -> 198.51.100.2:5201
+
+Session 2  TCP(6) ESTABLISHED  Worker:1  Core:2  Expires:7439.935s  Packets:--  Bytes:--
+    Ethernet1/outbound  FIB:0 -> FIB:0  Policy:INTERNET(2169947512)/100  Action:SNAT-PAT
+    192.0.2.2:47658 -> 198.51.100.2:5201  =>  198.51.100.1:13893 -> 198.51.100.2:5201
 ```
-
-统计默认关闭；只有在policy或rule下显式配置 `statistic enable` 后才更新对应计数。未启用统计时，display会明确显示统计关闭。
-
-```vortexros-cli
-display nat-policy name INTERNET
-display nat-policy statistics name INTERNET
-clear nat-policy counters
-display nat-policy sessions
-clear nat-policy sessions
-```
-
-`display nat-policy sessions`不带参数时展示全部活动会话。也可以任意组合下列条件；多个条件采用AND语义，并由数据面按原始（转换前）五元组直接筛选：
 
 ```text
-display nat-policy sessions [protocol { tcp | udp | icmp | sctp | 0..255 }]
- [source-ip IPV4] [destination-ip IPV4]
- [source-port PORT] [destination-port PORT]
- [worker INDEX] [core CPU-ID] [name POLICY] [rule RULE-ID]
- [action { no-nat | static-nat | snat-no-pat | snat-pat | dnat | twice-nat }]
- [hairpin { enable | disable }]
+<VortexROS> display nat-policy name INTERNET
+Rule ID               Description           STATE           Action
+-------------------------------------------------------------------------------
+100                   --                    enable          snat-pat
+-------------------------------------------------------------------------------
 ```
-
-例如，查看`INTERNET`策略中由CPU 6处理、目的端口为443的TCP PAT会话：
-
-```vortexros-cli
-display nat-policy sessions protocol tcp destination-port 443 core 6 name INTERNET action snat-pat
-```
-
-会话按块显示。首行是协议、状态、worker、CPU核心、剩余时间和计数，第二行是接口、方向、FIB、policy/rule和动作，第三行显示原始五元组到转换后五元组。TCP、UDP和SCTP显示端口；ICMP显示identifier；GRE、ESP、AH、OSPF等无端口协议只显示地址，避免把内部零值误当成端口。
-
-NAT回流默认关闭。需要先开启全局开关，再在包含DNAT、twice-NAT或静态NAT发布规则的policy中开启：
 
 ```text
-nat-policy hairpin enable
-nat-policy name INTERNET
- hairpin enable
-commit
+<VortexROS> display nat-policy interfaces
+Interface  Index  Inbound policy  Outbound policy
+-------------------------------------------------------------------------------
+Ethernet1  2      --              2169947512
+-------------------------------------------------------------------------------
 ```
-
-关闭时可撤销policy或全局开关：
 
 ```text
-nat-policy name INTERNET
- undo hairpin enable
-quit
-undo nat-policy hairpin enable
-commit
+<VortexROS> display nat-policy statistics name INTERNET
+Policy      Rule  Priority  Statistics  Packets  Bytes
+-------------------------------------------------------------------------------
+2169947512  100   10        policy      4496057  6743100364
+-------------------------------------------------------------------------------
 ```
 
-两个开关必须同时开启。显式NO_NAT和本接口的显式转换决定优先；回流只使用同一FIB中的唯一发布映射。开关不会强制清除已有会话。验证时应同时测试客户端到公网映射地址的正向连接、服务端回包恢复、同一端口多连接、会话清除后端口复用，以及关闭后已有会话不断、新会话不再回流。
-
-新增、修改或删除规则后，只影响相关policy和接口绑定。已有会话继续按会话状态处理，新连接使用新的规则。
-
-解除接口绑定后再删除policy和对象：
+**PC-B 线路抓包**
 
 ```text
-interface Vlanif 100
- undo nat-policy INTERNET inbound
-undo nat-policy name INTERNET
-undo nat-policy port-set name WEB
-undo nat-policy address-set name INSIDE
-commit
+reading from file /tmp/manual-nat.pcap, link-type EN10MB (Ethernet), snapshot length 262144
+13:05:44.126843 IP 198.51.100.1.49021 > 198.51.100.2.5201: Flags [S], seq 3965051023, win 64240, options [mss 1460,sackOK,TS val 2889218572 ecr 0,nop,wscale 9], length 0
+13:05:44.127671 IP 198.51.100.1.49021 > 198.51.100.2.5201: Flags [.], ack 597121390, win 126, options [nop,nop,TS val 2889218574 ecr 3775894625], length 0
+13:05:44.127671 IP 198.51.100.1.49021 > 198.51.100.2.5201: Flags [P.], seq 0:37, ack 1, win 126, options [nop,nop,TS val 2889218574 ecr 3775894625], length 37
+13:05:44.128239 IP 198.51.100.1.49021 > 198.51.100.2.5201: Flags [.], ack 2, win 126, options [nop,nop,TS val 2889218574 ecr 3775894626], length 0
 ```
 
-## 验证方法
+本轮TCP接收字节数为 `6508249088`。源地址与策略一致。会话结束后表项可能清除，空会话表不能单独证明活动连接没有做转换。
 
-对照{ref}`本功能页的实测结果 <recorded-result-07-policy-nat>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
+## 撤销和统计
 
-对照以下命令和预期结果核对设备状态。
+在R1 Ethernet1下执行 `undo nat-policy INTERNET outbound` 并提交，重新建立连接。撤销绑定后本轮新连接仍成功，接收字节数为 `1755054080`，使用原始路由，不再依赖该策略。删除策略与地址对象前先解除接口引用。
 
-```vortexros-cli
-display nat-policy statistics name INTERNET
-display nat-policy sessions
-```
-
-发起匹配连接后，规则计数应增加，并能看到原始和转换后的地址、端口。对照非匹配连接，确认其未使用本策略映射。
+统计默认关闭，本例显式执行 `statistic enable`。需要重新观察命中时，可执行 `clear nat-policy counters`，确认后重建业务，再执行 `display nat-policy statistics name INTERNET`。已有连接按会话状态处理，规则热改后的验证应另建新连接。

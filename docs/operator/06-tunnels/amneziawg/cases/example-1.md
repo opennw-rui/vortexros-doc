@@ -1,28 +1,45 @@
 ---
-nav_title: 使用指定握手参数的对端
+nav_title: 双端 AmneziaWG 2.0 参数与业务前缀
 ---
 
+# 双端 AmneziaWG 2.0 参数与业务前缀
 
-# 使用指定握手参数的对端
+## 拓扑与配置条件
 
-## 拓扑
+![R1、R2 的物理链路与加密隧道](example-1.svg)
 
-![R1、R2 的设备互联](example-1.svg)
+R1 Ethernet0 为 192.0.2.1/24，R2 Ethernet0 为 192.0.2.2/24。两端以 UDP/51820 建立 Tunnel10，隧道内为 10.44.0.0/30、2001:db8:44::/64。各自的 LoopBack0 模拟远端业务，额外使用静态路由指向隧道。先完成数据面激活及底层连通，再配置加密隧道。
 
-## 配置条件
+## 准备密钥
 
-为两端准备独立密钥、可达的外层路径及相同的协议参数。外层 UDP 监听端口应符合部署规划。
+两端分别准备一对 WireGuard 格式密钥，私钥只留在相应设备，交换公钥。可在安装了 WireGuard 工具的安全管理终端执行：
 
-AmneziaWG使用独立的数据面插件、接口和peer对象，不替换WireGuard；两类隧道可以同时配置。Profile除peer外，还保存握手前垃圾包、报文前置填充、消息头范围、内容填充、随机尾部和定时参数。两端必须使用一致的协议参数。
+```sh
+umask 077
+wg genkey > private.key
+wg pubkey < private.key > public.key
+```
 
-## 配置步骤
+分别保存 R1、R2 的密钥，替换下面所有 `<R1_PRIVATE_KEY>`、`<R2_PRIVATE_KEY>`、`<R1_PUBLIC_KEY>`、`<R2_PUBLIC_KEY>`。它们是占位符，不能原样输入。接口上的 `privatekey auto` 也可生成本机密钥，查询本机公钥后仍须将实际公钥交给对端。
 
-下面示例启用3个随机垃圾包、不同消息头范围和固定前置填充。启用header protection时，四类报文的前置填充都必须不少于12字节。
+## 完整配置
 
-```text
-amneziawg profile AWG-PROFILE
- junk size 16 48
+分别在系统视图录入，最后执行 `commit`、`return`。配置中的 `#` 是视图分节；逐行交互时用 `quit` 返回正确层级。
+
+**R1**
+
+```vortexros-config
+interface Ethernet0
+ ip address 192.0.2.1 255.255.255.0
+#
+interface LoopBack0
+ ip address 198.51.100.1 32
+ ipv6 enable
+ ipv6 address 2001:db8:1::1 128
+#
+amneziawg profile LINK
  junk count 3
+ junk size 16 48
  padding init 24
  padding response 28
  padding cookie 20
@@ -31,61 +48,287 @@ amneziawg profile AWG-PROFILE
  header response 200 210
  header cookie 300 310
  header transport 400 410
- padding content 4 16
- timing rekey-timeout 4 6
- header-protection BASE64-32-BYTE-KEY
- random-trailers enable
- junk-packet 1 expression "<b 0x160301><c><t><r 32><rc 16><rd 8>"
- #
- peer SITE-B
-  publickey BASE64-PUBLIC-KEY
-  allowd-ip 10.30.0.0 16
-  destination 198.51.100.2 port 51820
-  keepalive 25
+ peer REMOTE
+  publickey <R2_PUBLIC_KEY>
+  allowd-ip 10.44.0.0 30
+  allowd-ip 2001:db8:44:: 64
+  allowd-ip 198.51.100.2 32
+  allowd-ip 2001:db8:2::1 128
+  destination 192.0.2.2 port 51820
+  keepalive 5
 #
-interface Tunnel 20
+interface Tunnel10
  tunnel-protocol amneziawg
- privatekey auto
+ privatekey <R1_PRIVATE_KEY>
  source vpn-instance default
- amneziawg-profile AWG-PROFILE
- mtu 1500
- ip address 10.255.20.1 255.255.255.252
-commit
+ source-port 51820
+ amneziawg-profile LINK
+ mtu 1320
+ ip address 10.44.0.1 255.255.255.252
+ ipv6 enable
+ ipv6 address 2001:db8:44::1 64
+#
+ip route-static 198.51.100.2 32 10.44.0.2 Tunnel10
+ipv6 route-static 2001:db8:2::1 128 2001:db8:44::2 Tunnel10
+#
+return
 ```
 
-`junk-packet SLOT BASE64`用于配置1至5号静态原始报文槽位；`junk-packet SLOT expression "EXPRESSION"`用于动态生成握手前报文。表达式支持：`<b 0x...>`固定字节、`<c>`每次握手随机起始且逐槽递增的32位网络序计数、`<t>`当前Unix秒、`<r N>`随机字节、`<rc N>`随机英文字母和`<rd N>`随机数字。表达式最多4096字节，展开后的单个报文最多4096字节，动态标签最多128个Jc/Jmin/Jmax产生的随机垃圾包与这些槽位相互独立。
+**R2**
 
-Allowed IP、underlay VPN、动态客户端源端口、固定服务端监听端口和漫游endpoint的语义与WireGuard相同。Tunnel直连前缀会按Allowed IP最长前缀映射到peer，非直连业务网段仍由路由配置决定。修改协议参数时，已存在的peer会被最小化重建；修改单个peer只影响该peer。
-
-验证命令：
-
-```vortexros-cli
-display amneziawg profile AWG-PROFILE
-display amneziawg peer AWG-PROFILE SITE-B
-display amneziawg interface Tunnel 20
-display interface Tunnel 20
-ping 10.255.20.2
+```vortexros-config
+interface Ethernet0
+ ip address 192.0.2.2 255.255.255.0
+#
+interface LoopBack0
+ ip address 198.51.100.2 32
+ ipv6 enable
+ ipv6 address 2001:db8:2::1 128
+#
+amneziawg profile LINK
+ junk count 3
+ junk size 16 48
+ padding init 24
+ padding response 28
+ padding cookie 20
+ padding transport 16
+ header init 100 110
+ header response 200 210
+ header cookie 300 310
+ header transport 400 410
+ peer REMOTE
+  publickey <R1_PUBLIC_KEY>
+  allowd-ip 10.44.0.0 30
+  allowd-ip 2001:db8:44:: 64
+  allowd-ip 198.51.100.1 32
+  allowd-ip 2001:db8:1::1 128
+  destination 192.0.2.1 port 51820
+  keepalive 5
+#
+interface Tunnel10
+ tunnel-protocol amneziawg
+ privatekey <R2_PRIVATE_KEY>
+ source vpn-instance default
+ source-port 51820
+ amneziawg-profile LINK
+ mtu 1320
+ ip address 10.44.0.2 255.255.255.252
+ ipv6 enable
+ ipv6 address 2001:db8:44::2 64
+#
+ip route-static 198.51.100.1 32 10.44.0.1 Tunnel10
+ipv6 route-static 2001:db8:1::1 128 2001:db8:44::1 Tunnel10
+#
+return
 ```
 
-删除时先解除Tunnel引用，再删除profile：
+Allowed IP 包含隧道直连前缀与对端业务主机路由。它负责 Peer 的地址归属，不能替代到其他业务网段的系统路由。本例另配了双栈静态业务路由，并在对端提供反向配置。省略显式底层源地址时，设备按对端目的地址在相应底层 VPN 中选源。
+
+本例采用 2.0 的四类填充和范围 Header，未开启 3.x 专属机制。其他代际的配置差异与当前限制见[版本参数对照](../versions.md)。J 报文不承载用户数据；对端只需按它的角色配置发送参数，真正影响解析的 Header 与前置填充必须兼容。
+
+## Display 与业务实测结果
+
+以下为上述拓扑在 integrated-r20 上的实际节选，公钥来自本轮设备，不是通用部署凭据。`display amneziawg interface` 和 Profile/Peer 查询用于核对声明的配置；这些输出没有提供最近握手时间，不能当作握手运行状态。接口和双向业务另外核对。
+
+**R1**
 
 ```text
-interface Tunnel 20
- undo amneziawg-profile
-quit
-undo amneziawg profile AWG-PROFILE
-commit
+<VortexROS> ping -c 3 10.44.0.2
+PING 10.44.0.2 (10.44.0.2) 56(84) bytes of data.
+64 bytes from 10.44.0.2: icmp_seq=1 ttl=64 time=0.778 ms
+64 bytes from 10.44.0.2: icmp_seq=2 ttl=64 time=0.766 ms
+64 bytes from 10.44.0.2: icmp_seq=3 ttl=64 time=0.967 ms
+
+--- 10.44.0.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2038ms
+rtt min/avg/max/mdev = 0.766/0.837/0.967/0.092 ms
 ```
 
-## 验证方法
+**R1**
 
-对照{ref}`本功能页的实测结果 <recorded-result-06-tunnels-amneziawg>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
+```text
+<VortexROS> ping ipv6 -c 3 2001:db8:44::2
+PING 2001:db8:44::2 (2001:db8:44::2) 56 data bytes
+64 bytes from 2001:db8:44::2: icmp_seq=1 ttl=64 time=0.901 ms
+64 bytes from 2001:db8:44::2: icmp_seq=2 ttl=64 time=0.852 ms
+64 bytes from 2001:db8:44::2: icmp_seq=3 ttl=64 time=0.899 ms
 
-对照以下命令和预期结果核对设备状态。
-
-```vortexros-cli
-display amneziawg interface Tunnel 20
-display amneziawg peer AWG-PROFILE SITE-B
+--- 2001:db8:44::2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2036ms
+rtt min/avg/max/mdev = 0.852/0.884/0.901/0.022 ms
 ```
 
-两端参数一致后向远端业务发送流量，预期出现握手以及收发计数，并验证 Tunnel 与远端业务都可达。
+**R1**
+
+```text
+<VortexROS> ping -c 3 198.51.100.2
+PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.
+64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=0.700 ms
+64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.852 ms
+64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.846 ms
+
+--- 198.51.100.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2036ms
+rtt min/avg/max/mdev = 0.700/0.799/0.852/0.070 ms
+```
+
+**R1**
+
+```text
+<VortexROS> ping ipv6 -c 3 2001:db8:2::1
+PING 2001:db8:2::1 (2001:db8:2::1) 56 data bytes
+64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=0.792 ms
+64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.796 ms
+64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=0.756 ms
+
+--- 2001:db8:2::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2082ms
+rtt min/avg/max/mdev = 0.756/0.781/0.796/0.018 ms
+```
+
+**R1**
+
+```text
+<VortexROS> display amneziawg interface Tunnel10
+Interface : Tunnel10
+  Source :
+  Underlay VPN : default
+  Source Port : 51820
+  Public Key : 7uPF7LJiLyq9qkaLyUwkOV4vTIutpImp/RSvo21Nmik=
+  Profile : LINK
+```
+
+**R1**
+
+```text
+<VortexROS> display amneziawg peer LINK REMOTE
+AmneziaWG Profile : LINK
+  Junk : count 3, size 16-48
+  Padding : init 24, response 28, cookie 20, transport 16, content 0-0
+  Headers : init 100-110, response 200-210, cookie 300-310, transport 400-410
+  Timing : rekey-after 0-0, rekey-timeout 0-0, reject-after 0-0, keepalive-timeout 0-0, handshake-attempts 0-0
+  Header Protection : disabled
+  Random Trailers : disabled
+  Disable Cookies : disabled
+  Peer : REMOTE
+    Source :
+    Destination : 192.0.2.2
+    Underlay VPN : inherit
+    Port : 51820
+    Keepalive : 5
+    Allowed-IP : 10.44.0.0/30,198.51.100.2/32,2001:db8:2::1/128,2001:db8:44::/64
+```
+
+**R2**
+
+```text
+<VortexROS> ping -c 3 10.44.0.1
+PING 10.44.0.1 (10.44.0.1) 56(84) bytes of data.
+64 bytes from 10.44.0.1: icmp_seq=1 ttl=64 time=0.942 ms
+64 bytes from 10.44.0.1: icmp_seq=2 ttl=64 time=0.845 ms
+64 bytes from 10.44.0.1: icmp_seq=3 ttl=64 time=0.660 ms
+
+--- 10.44.0.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2037ms
+rtt min/avg/max/mdev = 0.660/0.815/0.942/0.116 ms
+```
+
+**R2**
+
+```text
+<VortexROS> ping ipv6 -c 3 2001:db8:44::1
+PING 2001:db8:44::1 (2001:db8:44::1) 56 data bytes
+64 bytes from 2001:db8:44::1: icmp_seq=1 ttl=64 time=0.731 ms
+64 bytes from 2001:db8:44::1: icmp_seq=2 ttl=64 time=0.694 ms
+64 bytes from 2001:db8:44::1: icmp_seq=3 ttl=64 time=0.857 ms
+
+--- 2001:db8:44::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2032ms
+rtt min/avg/max/mdev = 0.694/0.760/0.857/0.069 ms
+```
+
+**R2**
+
+```text
+<VortexROS> ping -c 3 198.51.100.1
+PING 198.51.100.1 (198.51.100.1) 56(84) bytes of data.
+64 bytes from 198.51.100.1: icmp_seq=1 ttl=64 time=0.777 ms
+64 bytes from 198.51.100.1: icmp_seq=2 ttl=64 time=0.677 ms
+64 bytes from 198.51.100.1: icmp_seq=3 ttl=64 time=0.710 ms
+
+--- 198.51.100.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2084ms
+rtt min/avg/max/mdev = 0.677/0.721/0.777/0.041 ms
+```
+
+**R2**
+
+```text
+<VortexROS> ping ipv6 -c 3 2001:db8:1::1
+PING 2001:db8:1::1 (2001:db8:1::1) 56 data bytes
+64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=0.923 ms
+64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.771 ms
+64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=0.735 ms
+
+--- 2001:db8:1::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2088ms
+rtt min/avg/max/mdev = 0.735/0.809/0.923/0.081 ms
+```
+
+**R2**
+
+```text
+<VortexROS> display amneziawg interface Tunnel10
+Interface : Tunnel10
+  Source :
+  Underlay VPN : default
+  Source Port : 51820
+  Public Key : ri69qnRnmrqEEab6ulPLYytkedP/qxXej5WSTuoV9wg=
+  Profile : LINK
+```
+
+**R2**
+
+```text
+<VortexROS> display amneziawg peer LINK REMOTE
+AmneziaWG Profile : LINK
+  Junk : count 3, size 16-48
+  Padding : init 24, response 28, cookie 20, transport 16, content 0-0
+  Headers : init 100-110, response 200-210, cookie 300-310, transport 400-410
+  Timing : rekey-after 0-0, rekey-timeout 0-0, reject-after 0-0, keepalive-timeout 0-0, handshake-attempts 0-0
+  Header Protection : disabled
+  Random Trailers : disabled
+  Disable Cookies : disabled
+  Peer : REMOTE
+    Source :
+    Destination : 192.0.2.1
+    Underlay VPN : inherit
+    Port : 51820
+    Keepalive : 5
+    Allowed-IP : 10.44.0.0/30,198.51.100.1/32,2001:db8:1::1/128,2001:db8:44::/64
+```
+
+**R1**
+
+```text
+<VortexROS> display amneziawg profile LINK
+AmneziaWG Profile : LINK
+  Junk : count 3, size 16-48
+  Padding : init 24, response 28, cookie 20, transport 16, content 0-0
+  Headers : init 100-110, response 200-210, cookie 300-310, transport 400-410
+  Timing : rekey-after 0-0, rekey-timeout 0-0, reject-after 0-0, keepalive-timeout 0-0, handshake-attempts 0-0
+  Header Protection : disabled
+  Random Trailers : disabled
+  Disable Cookies : disabled
+  Peer : REMOTE
+    Source :
+    Destination : 192.0.2.2
+    Underlay VPN : inherit
+    Port : 51820
+    Keepalive : 5
+    Allowed-IP : 10.44.0.0/30,198.51.100.2/32,2001:db8:2::1/128,2001:db8:44::/64
+```
+
+## 撤销与注意事项
+
+先撤销指向 Tunnel10 的业务静态路由，再从接口解除 Profile 引用或删除 Tunnel10，最后删除已无引用的 Profile。重新应用后用新流量验证双方可达。MTU 1320 是本例选择，生产值应按底层路径及封装开销确定。PHY/Protocol 为 UP 不能替代 Peer 已认证及实际转发；维护后仍须重测两族业务。

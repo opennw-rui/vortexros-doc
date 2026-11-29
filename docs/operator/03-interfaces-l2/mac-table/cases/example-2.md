@@ -2,36 +2,91 @@
 nav_title: 配置静态 MAC 表项
 ---
 
-
 # 配置静态 MAC 表项
 
-## 拓扑
+## 拓扑与配置条件
 
-![固定 MAC 终端直接接入 R1 的 Ethernet0，归属 BD 11](example-2.svg)
+![配置静态 MAC 表项的设备互联](example-2.svg)
 
-## 配置条件
+R1的Ethernet0连接终端A，Ethernet1连接终端B或服务器。R1已按[数据面激活步骤](../../../../installation/05-vpp-startup.md)完成接口准备。两端使用Linux，下面的终端网卡名Ethernet0应按实际系统替换。地址、桥域与VPN须与既有业务分开。
 
-在已经可以收发流量的 VLAN 上观察动态学习。全局老化时间调整会影响已有 VLAN。
+## 完整配置
 
-已知终端的固定接入口时，可在对应桥域中配置静态表项。以下示例要求 Ethernet0 已属于 BD 11。
+**R1**：在系统视图逐层录入后执行`commit`、`return`。确认实际业务后再`save`。
 
-## 配置步骤
+```vortexros-config
+enable switch
+bridge-domain 100
+#
+interface Ethernet0
+ bridge-domain 100
+#
+interface Ethernet1
+ bridge-domain 100
+#
+mac-address static 5254-0056-0101 Ethernet1 bridge-domain 100
+#
+return
+```
+
+**终端A（Linux）**：
+
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 192.0.2.11/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:10::11/64 dev Ethernet0
+```
+
+**终端B / 服务器（Linux）**：
+
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 192.0.2.22/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:10::22/64 dev Ethernet0
+```
+
+静态表项使用本例终端MAC：A为`5254-0056-0100`，B为`5254-0056-0101`。在实际终端用`ip link show Ethernet0`查询MAC，并同步替换R1的静态配置，不能照抄一个不属于对端的MAC。
+
+## Display实测结果
+
+以下结果对应上面的配置和端口；运行计数、采样时间及接口状态会随实际设备变化。
 
 ```text
-mac-address static 02:11:22:33:44:55 Ethernet0 bridge-domain 11
-commit
+<VortexROS> display mac-address bridge-domain 100
+-------------------------------------------------------------------------------
+MAC Address       VLAN/VSI/BD                    Learned-From        Type
+-------------------------------------------------------------------------------
+5254-0056-0100    -/-/100                        Ethernet0           dynamic
+5254-0056-0101    -/-/100                        Ethernet1           static
+-------------------------------------------------------------------------------
+Total items displayed = 2
 ```
 
-提交后检查该 MAC 的固定出口。搬迁终端时先更新或撤销该表项，再验证流量到达新位置。
-
-## 验证方法
-
-对照{ref}`本功能页的实测结果 <recorded-result-03-interfaces-l2-mac-table>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
-
-对照以下命令和预期结果核对设备状态。
-
-```vortexros-cli
-display mac-address
+```text
+<VortexROS> display mac-address 5254-0056-0101
+-------------------------------------------------------------------------------
+MAC Address       VLAN/VSI/BD                    Learned-From        Type
+-------------------------------------------------------------------------------
+5254-0056-0101    -/-/100                        Ethernet1           static
+-------------------------------------------------------------------------------
+Total items displayed = 1
 ```
 
-核对指定 MAC 在 BD 11 指向 Ethernet0，终端收到实际业务后再验证迁移或撤销。
+## 实际业务验证
+
+在R1或对应终端执行的查询与业务结果：
+
+```text
+PING 192.0.2.22 (192.0.2.22) 56(84) bytes of data.
+64 bytes from 192.0.2.22: icmp_seq=1 ttl=64 time=3.46 ms
+64 bytes from 192.0.2.22: icmp_seq=2 ttl=64 time=0.786 ms
+64 bytes from 192.0.2.22: icmp_seq=3 ttl=64 time=1.03 ms
+
+--- 192.0.2.22 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2011ms
+rtt min/avg/max/mdev = 0.786/1.761/3.464/1.208 ms
+```
+
+## 撤销与复查
+
+用对应的`undo`命令撤销本例新增的功能配置并提交，重新查询相同对象及业务。删除桥域、VLAN或VPN之前，先解除接口和策略引用；不要删除仍被其他业务使用的对象。

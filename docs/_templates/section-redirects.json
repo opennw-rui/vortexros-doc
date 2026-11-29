@@ -994,5 +994,81 @@
   "operator/operations/logs/notes": [
     "operator/operations/logs",
     "precautions"
+  ],
+  "operator/03-interfaces-l2/eth-trunk/cases/example-1": [
+    "operator/03-interfaces-l2/eth-trunk/cases/example-2",
+    ""
+  ],
+  "operator/04-ip-routing/static-routes/cases/example-1": [
+    "operator/04-ip-routing/static-routes/cases/example-2",
+    ""
+  ],
+  "operator/05-dynamic-routing/bfd/cases/example-1": [
+    "operator/05-dynamic-routing/bfd/cases/example-3",
+    ""
+  ],
+  "operator/05-dynamic-routing/bfd/cases/example-2": [
+    "operator/05-dynamic-routing/bfd/cases/example-4",
+    ""
+  ],
+  "operator/05-dynamic-routing/bgp/cases/example-1": [
+    "operator/05-dynamic-routing/bgp/cases/example-4",
+    ""
+  ],
+  "operator/05-dynamic-routing/ospf/cases/example-1": [
+    "operator/05-dynamic-routing/ospf/cases/area-zero-adjacency",
+    ""
+  ],
+  "operator/05-dynamic-routing/rip/cases/example-1": [
+    "operator/05-dynamic-routing/rip/cases/example-2",
+    ""
+  ],
+  "operator/06-tunnels/vxlan-static/cases/example-1": [
+    "operator/06-tunnels/vxlan-static/cases/two-vteps",
+    ""
+  ],
+  "operator/06-tunnels/vxlan-evpn/cases/example-1": [
+    "operator/06-tunnels/vxlan-evpn/cases/example-2",
+    ""
+  ],
+  "operator/08-network-services/dhcpv4-server/cases/example-2": [
+    "operator/08-network-services/dhcpv4-server/cases/example-1",
+    ""
+  ],
+  "operator/08-network-services/lldp/cases/example-2": [
+    "operator/08-network-services/lldp/cases/example-1",
+    ""
+  ],
+  "operator/04-ip-routing/ipv6-router-advertisement/cases/example-2": [
+    "operator/04-ip-routing/ipv6-router-advertisement/cases/example-1",
+    ""
+  ],
+  "operator/05-dynamic-routing/ospfv3/cases/example-1": [
+    "operator/05-dynamic-routing/ospfv3/cases/example-2",
+    ""
+  ],
+  "operator/08-network-services/dhcpv4-relay/cases/example-1": [
+    "operator/08-network-services/dhcpv4-relay/cases/example-2",
+    ""
+  ],
+  "operator/10-mpls-l3vpn/l3vpn/cases/example-1": [
+    "operator/10-mpls-l3vpn/l3vpn/cases/example-2",
+    ""
+  ],
+  "operator/10-mpls-l3vpn/l3vpn/cases/example-3": [
+    "operator/10-mpls-l3vpn/l3vpn/cases/ipv4-core-ring",
+    ""
+  ],
+  "operator/10-mpls-l3vpn/ldp/cases/example-1": [
+    "operator/10-mpls-l3vpn/ldp/cases/example-2",
+    ""
+  ],
+  "operator/10-mpls-l3vpn/mpls/cases/example-1": [
+    "operator/10-mpls-l3vpn/ldp/cases/example-2",
+    ""
+  ],
+  "operator/operations/logs/cases/example-1": [
+    "operator/operations/logs/cases/example-2",
+    ""
   ]
 }

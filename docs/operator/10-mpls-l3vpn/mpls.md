@@ -34,7 +34,6 @@ MPLS 转发设备按标签决定出接口和标签动作。核心下一跳由底
 ```{toctree}
 :maxdepth: 1
 
-mpls/cases/example-1
 mpls/cases/example-2
 ```
 
@@ -65,8 +64,28 @@ display mpls forwarding-table
 
 ```text
 <P1> display mpls forwarding-table
-path:63  labels:[[19 uniform ttl:0 exp:0]]
-lcp-mpls-payload:[6] ip4-fib:1 ip6-fib:1 uniform
+Table  Incoming label      Bottom of stack  Forwarding action
+-------------------------------------------------------------------------------
+0      ip4-explicit-null   no               MPLS lookup
+0      ip4-explicit-null   yes              IPv4 lookup
+0      router-alert        no               Local delivery
+0      router-alert        yes              Local delivery
+0      ipv6-explicit-null  no               MPLS lookup
+0      ipv6-explicit-null  yes              IPv6 lookup
+0      16                  no               Pop
+0      16                  yes              Pop
+0      17                  no               Pop
+0      17                  yes              Pop
+0      18                  no               Swap to 17
+0      18                  yes              Swap to 17
+0      19                  no               Swap to 18
+0      19                  yes              Swap to 18
+0      20                  no               Swap to 19
+0      20                  yes              Swap to 19
+0      80                  yes              Pop, IPv4/IPv6 lookup
+0      81                  yes              Pop, IPv4/IPv6 lookup
+-------------------------------------------------------------------------------
+Total: 18
 ```
 
 <span id="precautions"></span>

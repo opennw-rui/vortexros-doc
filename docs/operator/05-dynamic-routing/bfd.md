@@ -36,8 +36,6 @@ BFD可建立独立会话，也可由OSPF、IS-IS、RIP和BGP邻居调用。协�
 ```{toctree}
 :maxdepth: 1
 
-bfd/cases/example-1
-bfd/cases/example-2
 bfd/cases/example-3
 bfd/cases/example-4
 ```

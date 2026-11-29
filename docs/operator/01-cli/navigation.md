@@ -57,7 +57,7 @@ display current-configuration | include ospf
 display interface brief | include eth
 ```
 
-表格过滤保留必要的标题、分隔线和汇总行。
+表格过滤只选择数据行，保留标题、图例、列名、分隔线和表尾；没有分隔线的接口简表也保留列名。`include`、`exclude` 和 `begin` 可以连续使用。没有数据匹配时仍显示原表格式，合计代表筛选前的范围。配置和普通文本仍按行筛选，配置节使用 `section`。不支持的过滤关键字会在该词下方标出错误位置。
 
 (case-verification-01-cli-navigation)=
 ### 验证方法

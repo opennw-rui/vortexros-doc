@@ -1,44 +1,69 @@
 ---
-nav_title: 建立分类、动作与接口绑定
+nav_title: 基于 ACL 的分类、CAR 与接口绑定
 ---
 
+# 基于 ACL 的分类、CAR 与接口绑定
 
-# 建立分类、动作与接口绑定
+## 拓扑与配置条件
 
-## 拓扑
+![客户端经R1的Ethernet0和Ethernet1访问服务器](example-1.svg)
 
-![客户端、R1、目标服务器 的设备互联](example-1.svg)
+R1两口均为三层接口，已完成数据面激活。客户端和服务器分别位于两个网段，使用Linux终端并安装iperf3、tcpdump。以下终端网卡名均为Ethernet0，按实际系统替换；服务器接R1的Ethernet1。用独立Console操作R1。
 
-## 配置条件
+## 完整配置
 
-先建立案例使用的 ACL WEB-IN 和 VPN BLUE，检查目标 VPN 有正确路由。
+**R1**：在系统视图逐层录入以下配置，再执行`commit`和`return`。地址或VPN变化时先完成绑定，再配置接口地址。
 
-## 配置步骤
-
-```text
+```vortexros-config
+interface Ethernet0
+ ipv6 enable
+ ip address 192.0.2.1 255.255.255.0
+ ipv6 address 2001:db8:10::1 64
+#
+interface Ethernet1
+ ipv6 enable
+ ip address 198.51.100.1 255.255.255.0
+ ipv6 address 2001:db8:20::1 64
+#
+acl name WEB-IN advance
+ rule 10 permit udp destination-port eq 5201
+#
 traffic classifier WEB-CLASS operator and
  if-match acl WEB-IN
 #
 traffic behavior WEB-BEHAVIOR
- car cir 100000 pir 100000 cbs 18750000 pbs 31250000 green pass yellow pass red discard
- redirect vpn-instance BLUE
+ car cir 10000 pir 10000 cbs 125000 pbs 125000 green pass yellow pass red discard
 #
 traffic policy WEB-POLICY
  classifier WEB-CLASS behavior WEB-BEHAVIOR precedence 10
 #
-interface Vlanif 100
+interface Ethernet0
  traffic-policy WEB-POLICY inbound
+#
+return
 ```
 
-`redirect vpn-instance BLUE`不改目的地址，IPv4/IPv6分别进入BLUE对应FIB查目的地址，支持直连、静态、动态、递归、ECMP和默认路由；无匹配时按FIB miss丢弃，不回退原VPN。table-only、next-hop和interface三种redirect互斥。
+**客户端（Linux）**：
 
-同一behavior可以同时执行CAR、remark和redirect。重定向到VPN后，报文只在目标VPN中重新查找一次路由，不会反复执行同一重定向形成循环。
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 192.0.2.2/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:10::2/64 dev Ethernet0
+sudo ip route replace default via 192.0.2.1
+sudo ip -6 route replace default via 2001:db8:10::1
+```
 
-## 验证方法
+**服务器（Linux）**：
 
-对照{ref}`本功能页的实测结果 <recorded-result-07-policy-mqc>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 198.51.100.2/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:20::2/64 dev Ethernet0
+sudo ip route replace default via 198.51.100.1
+sudo ip -6 route replace default via 2001:db8:20::1
+```
 
-对照以下命令和预期结果核对设备状态。
+## 查询与业务验证
 
 ```vortexros-cli
 display traffic classifier user-defined WEB-CLASS
@@ -46,4 +71,69 @@ display traffic behavior user-defined WEB-BEHAVIOR
 display traffic policy user-defined WEB-POLICY
 ```
 
-修改被MQC引用的ACL后，新的匹配规则在本次commit成功后生效；无需解除并重新绑定traffic policy。
+UDP/5201 的接收速率应受到10 Mbit/s限制；TCP控制连接和其他未匹配端口不受这一条CAR限制。发送时间覆盖起始突发，比较接收端稳定区间。
+
+服务器执行`iperf3 -s`，客户端执行`iperf3 -c 198.51.100.2 -u -b 50M -t 15`。再以低于10 Mbit/s的速率发送，并比较撤销策略后的同一方向。记录接收端速率，不能用发送速率替代。
+
+
+
+### 对应配置的 r20 实测结果
+
+```text
+<VortexROS> display traffic classifier user-defined WEB-CLASS
+User Defined Classifier Information:
+    Classifier: WEB-CLASS
+      Description:
+      Operator: and
+      Rule(s):
+        if-match acl name WEB-IN
+```
+
+```text
+<VortexROS> display traffic behavior user-defined WEB-BEHAVIOR
+User Defined Behavior Information:
+    Behavior: WEB-BEHAVIOR
+      Description:
+      Committed Access Rate:
+        CIR 10000 (Kbps), PIR 10000 (Kbps), CBS 125000 (byte), PBS 125000 (byte)
+        Conform Action: pass
+        Yellow  Action: pass
+        Exceed  Action: discard
+        Color-aware: no
+```
+
+```text
+<VortexROS> display traffic policy user-defined WEB-POLICY
+User Defined Traffic Policy Information:
+    Policy: WEB-POLICY
+      Description:
+      Step: 1
+      Share-mode
+      Classifier: WEB-CLASS Precedence: 10
+        Behavior: WEB-BEHAVIOR
+        Committed Access Rate:
+          CIR 10000 (Kbps), PIR 10000 (Kbps), CBS 125000 (byte), PBS 125000 (byte)
+          Conform Action: pass
+          Yellow  Action: pass
+          Exceed  Action: discard
+          Color-aware: no
+
+      Classifier: default-class Precedence: 65535
+        Behavior: be
+        -none-
+```
+
+客户端以 50 Mbit/s 发送 8 秒，接收端结果如下。数值来自接收端，未用发送速率代替。
+
+| 条件 | 接收端平均速率 |
+| --- | ---: |
+| UDP/5201，命中 CAR | 9.917 Mbit/s |
+| UDP/5202，未命中 | 49.993 Mbit/s |
+| 撤销入方向策略后 UDP/5201 | 49.994 Mbit/s |
+
+可复现的命令为 `iperf3 -c 198.51.100.2 -p 5201 -u -b 50M -t 8 -J`；对照服务另以 `iperf3 -s -p 5202` 监听并把客户端端口改为 5202。
+
+
+## 撤销与复查
+
+在R1的Ethernet0视图执行`undo traffic-policy inbound`，退出接口后`commit`。再次发送相同业务，核对该方向不再受该策略影响。需要删除对象时，依次解除策略关联、删除策略、行为和分类器，最后删除已无引用的ACL；不要先删仍被引用的对象。

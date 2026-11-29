@@ -34,7 +34,6 @@ LDP 交换标签绑定，配合底层 IGP 建立到远端 LSR 的标签转发路
 ```{toctree}
 :maxdepth: 1
 
-ldp/cases/example-1
 ldp/cases/example-2
 ```
 

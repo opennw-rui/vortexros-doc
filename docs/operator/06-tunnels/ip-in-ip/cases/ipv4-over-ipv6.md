@@ -53,10 +53,6 @@ return
 
 ## 验证方法
 
-对照{ref}`本功能页的实测结果 <recorded-result-06-tunnels-ip-in-ip>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
-
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display interface Tunnel 2
 display ip interface brief
@@ -64,3 +60,183 @@ display ip routing-table protocol direct
 ```
 
 隧道接口应为 up，直连前缀 10.0.12.0/30 指向 Tunnel2。分别从两端 ping 对端的隧道 IPv4 地址。
+
+## 对应配置的实测结果
+
+以下节选对应上面两台设备的配置，使用 VortexROS 0.1.0-dev（integrated-r20）。地址与端口未作替换；时间、计数和动态学习结果会随实际环境变化。
+
+**R1**
+
+```text
+<VortexROS> ping -c 3 10.0.12.2
+PING 10.0.12.2 (10.0.12.2) 56(84) bytes of data.
+64 bytes from 10.0.12.2: icmp_seq=1 ttl=64 time=0.918 ms
+64 bytes from 10.0.12.2: icmp_seq=2 ttl=64 time=0.668 ms
+64 bytes from 10.0.12.2: icmp_seq=3 ttl=64 time=0.624 ms
+
+--- 10.0.12.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2034ms
+rtt min/avg/max/mdev = 0.624/0.736/0.918/0.129 ms
+```
+
+**R2**
+
+```text
+<VortexROS> ping -c 3 10.0.12.1
+PING 10.0.12.1 (10.0.12.1) 56(84) bytes of data.
+64 bytes from 10.0.12.1: icmp_seq=1 ttl=64 time=1.56 ms
+64 bytes from 10.0.12.1: icmp_seq=2 ttl=64 time=0.627 ms
+64 bytes from 10.0.12.1: icmp_seq=3 ttl=64 time=0.575 ms
+
+--- 10.0.12.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2008ms
+rtt min/avg/max/mdev = 0.575/0.921/1.561/0.453 ms
+```
+
+**R1**
+
+```text
+<VortexROS> display interface Tunnel 2
+Tunnel2 current state : UP
+Line protocol current state : UP
+Description:
+Route Port,The Maximum Transmit Unit is 1460
+Internet Address is 10.0.12.1/30
+IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 0000-0000-0000
+Last physical up time   : 2026-11-29 11:43:33 UTC+00:00
+Last physical down time : 2026-11-29 11:43:32 UTC+00:00
+Physical is IP tunnel
+VPN-Instance Name is default
+Tunnel protocol: ipv4-ipv6
+Source: 2001:db8:12::1
+Destination: 2001:db8:12::2
+Current system time: 2026-11-29 11:44:07+00:00
+Current input rate 671 bits/sec, 0 packets/sec
+Current output rate 991 bits/sec, 0 packets/sec
+Last 300 seconds input rate -- bits/sec, -- packets/sec
+Last 300 seconds output rate -- bits/sec, -- packets/sec
+
+Input:  7 packets, 588 bytes
+Output: 13 packets, 1580 bytes
+
+    Input bandwidth utilization  : --
+    Output bandwidth utilization : --
+
+Dataplane statistics:
+  Detailed counters     : disabled
+  Flow steering         : disabled
+  Dropped packets       : 0
+  Punted packets        : 0
+  Transmit errors       : 0
+```
+
+**R1**
+
+```text
+<VortexROS> display ip interface brief
+*down: administratively down
+^down: standby down
+(s): spoofing
+
+The number of interface that is UP in Physical is 3
+The number of interface that is DOWN in Physical is 0
+The number of interface that is UP in Protocol is 1
+The number of interface that is DOWN in Protocol is 2
+
+Interface               IP Address/Mask     Physical  Protocol  VPN-Instance
+Ethernet0               unassigned          up        down      default
+Ethernet1               unassigned          up        down      default
+Tunnel2                 10.0.12.1/30        up        up        default
+```
+
+**R1**
+
+```text
+<VortexROS> display ip routing-table protocol direct
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : default
+         Destinations : 2        Routes : 2        Configured Routes : 2
+
+Direct routing table status : <Active>
+         Destinations : 2        Routes : 2
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+    10.0.12.0/30   Direct  0    0         D    -                Tunnel2         default
+    10.0.12.1/32   Direct  0    0         D    -                Tunnel2         default
+```
+
+**R2**
+
+```text
+<VortexROS> display interface Tunnel 2
+Tunnel2 current state : UP
+Line protocol current state : UP
+Description:
+Route Port,The Maximum Transmit Unit is 1460
+Internet Address is 10.0.12.2/30
+IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 0000-0000-0000
+Last physical up time   : 2026-11-29 11:43:33 UTC+00:00
+Last physical down time : 2026-11-29 11:43:32 UTC+00:00
+Physical is IP tunnel
+VPN-Instance Name is default
+Tunnel protocol: ipv4-ipv6
+Source: 2001:db8:12::2
+Destination: 2001:db8:12::1
+Current system time: 2026-11-29 11:44:09+00:00
+Current input rate 0 bits/sec, 0 packets/sec
+Current output rate 0 bits/sec, 0 packets/sec
+Last 300 seconds input rate -- bits/sec, -- packets/sec
+Last 300 seconds output rate -- bits/sec, -- packets/sec
+
+Input:  8 packets, 672 bytes
+Output: 12 packets, 1456 bytes
+
+    Input bandwidth utilization  : --
+    Output bandwidth utilization : --
+
+Dataplane statistics:
+  Detailed counters     : disabled
+  Flow steering         : disabled
+  Dropped packets       : 0
+  Punted packets        : 0
+  Transmit errors       : 0
+```
+
+**R2**
+
+```text
+<VortexROS> display ip interface brief
+*down: administratively down
+^down: standby down
+(s): spoofing
+
+The number of interface that is UP in Physical is 3
+The number of interface that is DOWN in Physical is 0
+The number of interface that is UP in Protocol is 1
+The number of interface that is DOWN in Protocol is 2
+
+Interface               IP Address/Mask     Physical  Protocol  VPN-Instance
+Ethernet0               unassigned          up        down      default
+Ethernet1               unassigned          up        down      default
+Tunnel2                 10.0.12.2/30        up        up        default
+```
+
+**R2**
+
+```text
+<VortexROS> display ip routing-table protocol direct
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : default
+         Destinations : 2        Routes : 2        Configured Routes : 2
+
+Direct routing table status : <Active>
+         Destinations : 2        Routes : 2
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+    10.0.12.0/30   Direct  0    0         D    -                Tunnel2         default
+    10.0.12.2/32   Direct  0    0         D    -                Tunnel2         default
+```

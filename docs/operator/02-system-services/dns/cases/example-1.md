@@ -2,36 +2,91 @@
 nav_title: 配置本机 DNS 服务器
 ---
 
-
 # 配置本机 DNS 服务器
 
-## 拓扑
+## 拓扑与配置条件
 
-![R1、DNS 服务器 的设备互联](example-1.svg)
+![配置本机 DNS 服务器的设备互联](example-1.svg)
 
-## 配置条件
+R1的Ethernet0连接终端A，Ethernet1连接终端B或服务器。R1已按[数据面激活步骤](../../../../installation/05-vpp-startup.md)完成接口准备。两端使用Linux，下面的终端网卡名Ethernet0应按实际系统替换。地址、桥域与VPN须与既有业务分开。
 
-确认 DNS 服务器在默认路由表中可达。192.0.2.53 是示例地址。
+## 完整配置
 
-## 配置步骤
+**R1**：在系统视图逐层录入后执行`commit`、`return`。确认实际业务后再`save`。
 
 ```vortexros-config
+interface Ethernet0
+ ipv6 enable
+ ip address 192.0.2.1 255.255.255.0
+ ipv6 address 2001:db8:10::1 64
+#
+interface Ethernet1
+ ipv6 enable
+ ip address 198.51.100.1 255.255.255.0
+ ipv6 address 2001:db8:20::1 64
+#
 dns resolve
-dns server 192.0.2.53
+dns server 198.51.100.2
 #
 return
 ```
 
-在系统视图录入后提交。撤销时用 `undo dns server 192.0.2.53` 删除该服务地址，用 `undo dns resolve` 关闭动态解析，随后提交。
+**终端A（Linux）**：
 
-## 验证方法
-
-对照{ref}`本功能页的实测结果 <recorded-result-02-system-services-dns>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
-
-对照以下命令和预期结果核对设备状态。
-
-```vortexros-cli
-display dns server
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 192.0.2.2/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:10::2/64 dev Ethernet0
+sudo ip route replace default via 192.0.2.1
+sudo ip -6 route replace default via 2001:db8:10::1
 ```
 
-确认配置地址为 192.0.2.53，从设备使用真实可解析的主机名发起访问，检查能得到预期目标地址。
+**终端B / 服务器（Linux）**：
+
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 198.51.100.2/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:20::2/64 dev Ethernet0
+sudo ip route replace default via 198.51.100.1
+sudo ip -6 route replace default via 2001:db8:20::1
+```
+
+**独立DNS服务器**：终端B提前安装SmartDNS。在终端B创建`/tmp/example-dns.conf`：
+
+```text
+bind :53
+server 1.1.1.1
+address /router.example.test/198.51.100.2
+```
+
+执行`sudo smartdns -c /tmp/example-dns.conf -p /tmp/example-dns.pid`后再查询。这里启动的是示例服务器；R1本机只配置解析客户端，不会自动启动默认禁用的SmartDNS。`router.example.test`由本地记录应答；其他名称使用上游1.1.1.1，实际部署应替换为自己的可用上游。
+
+## Display实测结果
+
+以下结果对应上面的配置和端口；运行计数、采样时间及接口状态会随实际设备变化。
+
+```text
+<VortexROS> display dns server
+DNS resolution : enabled
+No.   IP address
+1     198.51.100.2
+```
+
+## 实际业务验证
+
+在R1或对应终端执行的查询与业务结果：
+
+```text
+PING router.example.test (198.51.100.2) 56(84) bytes of data.
+64 bytes from VortexROS (198.51.100.2): icmp_seq=1 ttl=64 time=1.10 ms
+64 bytes from VortexROS (198.51.100.2): icmp_seq=2 ttl=64 time=1.06 ms
+64 bytes from VortexROS (198.51.100.2): icmp_seq=3 ttl=64 time=0.986 ms
+
+--- router.example.test ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 0.986/1.048/1.096/0.046 ms
+```
+
+## 撤销与复查
+
+用对应的`undo`命令撤销本例新增的功能配置并提交，重新查询相同对象及业务。删除桥域、VLAN或VPN之前，先解除接口和策略引用；不要删除仍被其他业务使用的对象。

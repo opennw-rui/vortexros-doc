@@ -1,60 +1,136 @@
-# Hybrid 接口同时发送带标签和无标签流量
+---
+nav_title: Hybrid 接口的带标签与无标签业务
+---
 
-用 Hybrid 端口分别控制入端无标签分类、出端标签和允许成员。此例让两个对端以不同的标签约定接入同一二层设备。
+# Hybrid 接口的带标签与无标签业务
 
 ## 拓扑与配置条件
 
-![终端 A、SW1、终端 B 的 Hybrid 设备互联](hybrid.svg)
+![终端 A、R1 和终端 B 的设备互联](hybrid.svg)
 
-终端 A 接 SW1 Ethernet0，终端 B 接 SW1 Ethernet1。准备可发送和识别 802.1Q 标签的测试终端。无标签入端使用各自端口的 PVID。
+终端 A 接 R1 Ethernet0，终端 B 接 R1 Ethernet1。R1 已完成数据面激活；两端使用支持 802.1Q 的 Linux 网卡，下文均记为 Ethernet0。对照标签层次创建终端子接口，不要把 R1 的业务子接口号当作线上标签的唯一依据。
 
-| SW1 端口 | 无标签入端 PVID | 出端带标签 | 出端去标签 |
-| --- | --- | --- | --- |
-| Ethernet0 | 681 | 682 | 681 |
-| Ethernet1 | 682 | 681 | 682 |
+终端 A 的无标签流量属于 VLAN681，终端 B 的无标签流量属于 VLAN682；另一侧对应业务使用带标签子接口。VLAN681 与 VLAN682 分别保持独立。
 
-## 配置步骤
+## 完整配置
 
-```vortexros-cli
-system-view
+**R1**，系统视图录入，最后执行 `commit`、`return`：
+
+```vortexros-config
 enable switch
 vlan batch 681 682
-interface Ethernet 0
+#
+interface Ethernet0
  portswitch
  port link-type hybrid
  undo port hybrid untagged vlan 1
  port hybrid pvid vlan 681
  port hybrid untagged vlan 681
  port hybrid tagged vlan 682
- quit
-interface Ethernet 1
+#
+interface Ethernet1
  portswitch
  port link-type hybrid
  undo port hybrid untagged vlan 1
  port hybrid pvid vlan 682
  port hybrid tagged vlan 681
  port hybrid untagged vlan 682
- quit
-commit
+#
 return
 ```
 
-## 验证
+**终端 A（Linux，使用干净测试接口）**：
 
-```vortexros-cli
-display vlan 681
-display vlan 682
-display mac-address vlan 681
-display mac-address vlan 682
+```sh
+sudo ip link set Ethernet0 up
+sudo ip link add link Ethernet0 name Ethernet0.682 type vlan id 682
+sudo ip link set Ethernet0.682 up
+sudo ip addr add 192.0.2.11/24 dev Ethernet0
+sudo ip addr add 198.51.100.11/24 dev Ethernet0.682
 ```
 
-预期 VLAN 681 显示 Ethernet0 为 `UT`、Ethernet1 为 `TG`。VLAN 682 的标签方式相反。已用以下类型的报文在进、出端验证实际行为。
+**终端 B（Linux，使用干净测试接口）**：
 
-| 从 Ethernet0 进入 | Ethernet1 上的实测结果 |
-| --- | --- |
-| 无标签帧 | 带标签 VID 681。 |
-| 带标签 VID 681、PCP 5、DEI 1 | 保留 VID 681、PCP 5 和 DEI 1。 |
-| 带标签 VID 682 | 去除 VLAN 标签。 |
-| 带标签 VID 683 | 没有收到该帧。 |
+```sh
+sudo ip link set Ethernet0 up
+sudo ip link add link Ethernet0 name Ethernet0.681 type vlan id 681
+sudo ip link set Ethernet0.681 up
+sudo ip addr add 198.51.100.22/24 dev Ethernet0
+sudo ip addr add 192.0.2.22/24 dev Ethernet0.681
+```
 
-反向从 Ethernet1 发送带标签 VID 682 时，Ethernet0 的出端保留 VID 682。上线前核对两边对同一业务 VID 的标签约定。撤销或更改前先记录原成员与 PVID，恢复后用上述命令和两端流量复查。
+## Display 实测结果
+
+以下为上述配置在 integrated-r20 上的实际回显，端口与地址保持一致。
+
+```text
+<VortexROS> display vlan 681
+----------------------------------------------------------------------
+U: Up;         D: Down;         TG: Tagged;         UT: Untagged;
+----------------------------------------------------------------------
+
+VID    Type      Status    MAC-LRN    Description      Ports
+----------------------------------------------------------------------
+681    common    enable    enable     VLAN 681         UT:Ethernet0(U)
+                                                       TG:Ethernet1(U)
+----------------------------------------------------------------------
+```
+
+```text
+<VortexROS> display vlan 682
+----------------------------------------------------------------------
+U: Up;         D: Down;         TG: Tagged;         UT: Untagged;
+----------------------------------------------------------------------
+
+VID    Type      Status    MAC-LRN    Description      Ports
+----------------------------------------------------------------------
+682    common    enable    enable     VLAN 682         UT:Ethernet1(U)
+                                                       TG:Ethernet0(U)
+----------------------------------------------------------------------
+```
+
+```text
+<VortexROS> display mac-address
+-------------------------------------------------------------------------------
+MAC Address       VLAN/VSI/BD                    Learned-From        Type
+-------------------------------------------------------------------------------
+5254-0056-0100    681/-/-                        Ethernet0           dynamic
+5254-0056-0101    681/-/-                        Ethernet1           dynamic
+5254-0056-0100    682/-/-                        Ethernet0           dynamic
+5254-0056-0101    682/-/-                        Ethernet1           dynamic
+-------------------------------------------------------------------------------
+Total items displayed = 4
+```
+
+## 终端业务实测
+
+对应业务探测：
+
+```text
+PING 192.0.2.22 (192.0.2.22) 56(84) bytes of data.
+64 bytes from 192.0.2.22: icmp_seq=1 ttl=64 time=1.89 ms
+64 bytes from 192.0.2.22: icmp_seq=2 ttl=64 time=0.834 ms
+64 bytes from 192.0.2.22: icmp_seq=3 ttl=64 time=0.937 ms
+
+--- 192.0.2.22 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 0.834/1.219/1.887/0.473 ms
+```
+
+对应业务探测：
+
+```text
+sudo -n ip netns exec client ping -c 3 -W 1 198.51.100.22 2
+PING 198.51.100.22 (198.51.100.22) 56(84) bytes of data.
+64 bytes from 198.51.100.22: icmp_seq=1 ttl=64 time=6.78 ms
+64 bytes from 198.51.100.22: icmp_seq=2 ttl=64 time=0.776 ms
+64 bytes from 198.51.100.22: icmp_seq=3 ttl=64 time=1.16 ms
+
+--- 198.51.100.22 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2008ms
+rtt min/avg/max/mdev = 0.776/2.904/6.776/2.742 ms
+```
+
+## 撤销与注意事项
+
+先停用终端的测试流，撤销 R1 的子接口或 VLAN/BD 关联并提交，再删除未被其他业务引用的对象。终端上的 VLAN 子接口按内层、外层顺序删除。QinQ 的物理路径 MTU应容纳两层标签；`rewrite pop none`保留标签，并不表示把报文当作无标签三层流量处理。

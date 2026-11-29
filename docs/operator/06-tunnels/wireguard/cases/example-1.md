@@ -1,94 +1,323 @@
 ---
-nav_title: 使用固定对端和业务前缀
+nav_title: 双端 WireGuard 与业务前缀
 ---
 
+# 双端 WireGuard 与业务前缀
 
-# 使用固定对端和业务前缀
+## 拓扑与配置条件
 
-## 拓扑
+![R1、R2 的物理链路与加密隧道](example-1.svg)
 
-![R1、R2 的设备互联](example-1.svg)
+R1 Ethernet0 为 192.0.2.1/24，R2 Ethernet0 为 192.0.2.2/24。两端以 UDP/51820 建立 Tunnel10，隧道内为 10.44.0.0/30、2001:db8:44::/64。各自的 LoopBack0 模拟远端业务，额外使用静态路由指向隧道。先完成数据面激活及底层连通，再配置加密隧道。
 
-## 配置条件
+## 准备密钥
 
-交换公钥，规划内层地址、外层路由及监听 UDP 端口。准备每端独立生成的私钥。
+两端分别准备一对 WireGuard 格式密钥，私钥只留在相应设备，交换公钥。可在安装了 WireGuard 工具的安全管理终端执行：
 
-Profile只保存peer集合；Tunnel保存private key、underlay、监听端口和profile引用。
-
-## 配置步骤
-
-```text
-wireguard profile WG-PROFILE
- peer SITE-B
-  publickey BASE64-PUBLIC-KEY
-  allowd-ip 10.20.0.0 16
-  destination 198.51.100.2 port 51820
-  keepalive 25
-#
-interface Tunnel 10
- tunnel-protocol wireguard
- privatekey auto
- source vpn-instance default
- wireguard-profile WG-PROFILE
- mtu 1500
- ip address 10.255.0.1 255.255.255.252
+```sh
+umask 077
+wg genkey > private.key
+wg pubkey < private.key > public.key
 ```
 
-`source vpn-instance NAME [IP]`选择underlay VPN；最后的源IP可以省略，省略时VPP按peer endpoint在该VPN中的路由自动选源。客户端省略`source-port`，每次创建接口时使用随机临时源端口。只有作为监听端的服务端才配置固定`source-port`。
+分别保存 R1、R2 的密钥，替换下面所有 `<R1_PRIVATE_KEY>`、`<R2_PRIVATE_KEY>`、`<R1_PUBLIC_KEY>`、`<R2_PUBLIC_KEY>`。它们是占位符，不能原样输入。接口上的 `privatekey auto` 也可生成本机密钥，查询本机公钥后仍须将实际公钥交给对端。
 
-Allowed IP限制该peer允许收发的地址范围。Tunnel自身配置的直连前缀如果被某个Allowed IP覆盖，数据面会自动把这个直连前缀映射到最长前缀匹配的peer，因此纯L3 Tunnel上的`/24`等直连网段不需要ARP，也不需要为对端再补`/32`静态路由。Allowed IP不会为Tunnel之外的任意业务网段自动创建系统路由；这些网段仍需静态或动态路由。
+## 完整配置
 
-Tunnel显式source与所有已配置的peer destination必须使用同一外层地址族。IPv6 overlay可以与IPv4或IPv6 underlay组合，需为peer显式配置IPv6 `allowd-ip`；未配置任何`allowd-ip`时默认仅为`0.0.0.0/0`。不同peer可以配置嵌套的Allowed IP，数据面按最长前缀选择peer；完全相同的前缀不能由两个peer同时拥有。
+分别在系统视图录入，最后执行 `commit`、`return`。配置中的 `#` 是视图分节；逐行交互时用 `quit` 返回正确层级。
 
-服务端peer可以不配置`destination`，首个通过认证的报文会学习并更新该peer的漫游endpoint；这种模式必须在Tunnel上配置固定监听端口：
+**R1**
 
-```text
-wireguard profile WG-SERVER
- peer ROAMING-CLIENT
-  publickey BASE64-PUBLIC-KEY
-  allowd-ip 10.40.0.0 24
+```vortexros-config
+interface Ethernet0
+ ip address 192.0.2.1 255.255.255.0
 #
-interface Tunnel 11
+interface LoopBack0
+ ip address 198.51.100.1 32
+ ipv6 enable
+ ipv6 address 2001:db8:1::1 128
+#
+wireguard profile LINK
+ peer REMOTE
+  publickey <R2_PUBLIC_KEY>
+  allowd-ip 10.44.0.0 30
+  allowd-ip 2001:db8:44:: 64
+  allowd-ip 198.51.100.2 32
+  allowd-ip 2001:db8:2::1 128
+  destination 192.0.2.2 port 51820
+  keepalive 5
+#
+interface Tunnel10
  tunnel-protocol wireguard
- privatekey auto
+ privatekey <R1_PRIVATE_KEY>
  source vpn-instance default
  source-port 51820
- wireguard-profile WG-SERVER
- ip address 10.40.0.1 255.255.255.0
+ wireguard-profile LINK
+ mtu 1320
+ ip address 10.44.0.1 255.255.255.252
+ ipv6 enable
+ ipv6 address 2001:db8:44::1 64
+#
+ip route-static 198.51.100.2 32 10.44.0.2 Tunnel10
+ipv6 route-static 2001:db8:2::1 128 2001:db8:44::2 Tunnel10
+#
+return
 ```
 
-- 新增或删除peer只影响该peer；
-- 修改密钥、目的地址或监听参数时，相关Tunnel可能短暂重新建立；
-- profile仍被Tunnel引用时不能删除；
-- 修改underlay source或VPN后，应重新检查到peer公网地址的路由。
+**R2**
+
+```vortexros-config
+interface Ethernet0
+ ip address 192.0.2.2 255.255.255.0
+#
+interface LoopBack0
+ ip address 198.51.100.2 32
+ ipv6 enable
+ ipv6 address 2001:db8:2::1 128
+#
+wireguard profile LINK
+ peer REMOTE
+  publickey <R1_PUBLIC_KEY>
+  allowd-ip 10.44.0.0 30
+  allowd-ip 2001:db8:44:: 64
+  allowd-ip 198.51.100.1 32
+  allowd-ip 2001:db8:1::1 128
+  destination 192.0.2.1 port 51820
+  keepalive 5
+#
+interface Tunnel10
+ tunnel-protocol wireguard
+ privatekey <R2_PRIVATE_KEY>
+ source vpn-instance default
+ source-port 51820
+ wireguard-profile LINK
+ mtu 1320
+ ip address 10.44.0.2 255.255.255.252
+ ipv6 enable
+ ipv6 address 2001:db8:44::2 64
+#
+ip route-static 198.51.100.1 32 10.44.0.1 Tunnel10
+ipv6 route-static 2001:db8:1::1 128 2001:db8:44::1 Tunnel10
+#
+return
+```
+
+Allowed IP 包含隧道直连前缀与对端业务主机路由。它负责 Peer 的地址归属，不能替代到其他业务网段的系统路由。本例另配了双栈静态业务路由，并在对端提供反向配置。省略显式底层源地址时，设备按对端目的地址在相应底层 VPN 中选源。
+
+## Display 与业务实测结果
+
+以下为上述拓扑在 integrated-r20 上的实际节选，公钥来自本轮设备，不是通用部署凭据。`display wireguard interface` 和 Profile/Peer 查询用于核对声明的配置；这些输出没有提供最近握手时间，不能当作握手运行状态。接口和双向业务另外核对。
+
+**R1**
 
 ```text
-interface Tunnel 10
- undo wireguard-profile
- undo source
-quit
-undo wireguard profile WG-PROFILE
-commit
+<VortexROS> ping -c 3 10.44.0.2
+PING 10.44.0.2 (10.44.0.2) 56(84) bytes of data.
+64 bytes from 10.44.0.2: icmp_seq=1 ttl=64 time=0.845 ms
+64 bytes from 10.44.0.2: icmp_seq=2 ttl=64 time=0.705 ms
+64 bytes from 10.44.0.2: icmp_seq=3 ttl=64 time=0.713 ms
+
+--- 10.44.0.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2071ms
+rtt min/avg/max/mdev = 0.705/0.754/0.845/0.064 ms
 ```
 
-```vortexros-cli
-display wireguard interface
-display interface Tunnel 10
-display ip routing-table
-ping -vpn-instance BLUE 10.255.0.2
+**R1**
+
+```text
+<VortexROS> ping ipv6 -c 3 2001:db8:44::2
+PING 2001:db8:44::2 (2001:db8:44::2) 56 data bytes
+64 bytes from 2001:db8:44::2: icmp_seq=1 ttl=64 time=1.29 ms
+64 bytes from 2001:db8:44::2: icmp_seq=2 ttl=64 time=0.717 ms
+64 bytes from 2001:db8:44::2: icmp_seq=3 ttl=64 time=0.833 ms
+
+--- 2001:db8:44::2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2047ms
+rtt min/avg/max/mdev = 0.717/0.945/1.286/0.245 ms
 ```
 
-除接口状态外，还应从对端确认握手、收发计数和业务路由。只有Tunnel地址可达而业务前缀没有路由时，WireGuard不会自动补充路由。
+**R1**
 
-## 验证方法
+```text
+<VortexROS> ping -c 3 198.51.100.2
+PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.
+64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=0.717 ms
+64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.867 ms
+64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.802 ms
 
-对照{ref}`本功能页的实测结果 <recorded-result-06-tunnels-wireguard>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
-
-对照以下命令和预期结果核对设备状态。
-
-```vortexros-cli
-display wireguard interface
-display interface Tunnel 10
+--- 198.51.100.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2030ms
+rtt min/avg/max/mdev = 0.717/0.795/0.867/0.061 ms
 ```
 
-用实际业务触发握手，检查对端最近握手时间与流量计数并验证回程。
+**R1**
+
+```text
+<VortexROS> ping ipv6 -c 3 2001:db8:2::1
+PING 2001:db8:2::1 (2001:db8:2::1) 56 data bytes
+64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=0.811 ms
+64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.826 ms
+64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=0.842 ms
+
+--- 2001:db8:2::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2057ms
+rtt min/avg/max/mdev = 0.811/0.826/0.842/0.012 ms
+```
+
+**R1**
+
+```text
+<VortexROS> display wireguard interface
+Interface : Tunnel10
+  Source :
+  Underlay VPN : default
+  Source Port : 51820
+  Public Key : 7uPF7LJiLyq9qkaLyUwkOV4vTIutpImp/RSvo21Nmik=
+  Profile : LINK
+```
+
+**R1**
+
+```text
+<VortexROS> display interface Tunnel10
+Tunnel10 current state : UP
+Line protocol current state : UP
+Description:
+Route Port,The Maximum Transmit Unit is 1320
+Internet Address is 10.44.0.1/30
+IPv6 Address is 2001:db8:44::1/64
+IPv6 Address is fe80::b499:a353:536e:c9e8/64 Sub
+IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 0000-0000-0000
+Last physical up time   : 2026-11-29 12:29:09 UTC+00:00
+Last physical down time : -
+Physical is Tunnel
+VPN-Instance Name is default
+Tunnel protocol: wireguard
+Current system time: 2026-11-29 12:29:24+00:00
+Current input rate 0 bits/sec, 0 packets/sec
+Current output rate 0 bits/sec, 0 packets/sec
+Last 300 seconds input rate -- bits/sec, -- packets/sec
+Last 300 seconds output rate -- bits/sec, -- packets/sec
+
+Input:  13 packets, 1128 bytes
+Output: 12 packets, 1848 bytes
+
+    Input bandwidth utilization  : --
+    Output bandwidth utilization : --
+
+Dataplane statistics:
+  Detailed counters     : disabled
+  Flow steering         : disabled
+  Dropped packets       : 0
+  Punted packets        : 0
+  Transmit errors       : 0
+```
+
+**R2**
+
+```text
+<VortexROS> ping -c 3 10.44.0.1
+PING 10.44.0.1 (10.44.0.1) 56(84) bytes of data.
+64 bytes from 10.44.0.1: icmp_seq=1 ttl=64 time=2.20 ms
+64 bytes from 10.44.0.1: icmp_seq=2 ttl=64 time=0.821 ms
+64 bytes from 10.44.0.1: icmp_seq=3 ttl=64 time=0.748 ms
+
+--- 10.44.0.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2017ms
+rtt min/avg/max/mdev = 0.748/1.256/2.200/0.667 ms
+```
+
+**R2**
+
+```text
+<VortexROS> ping ipv6 -c 3 2001:db8:44::1
+PING 2001:db8:44::1 (2001:db8:44::1) 56 data bytes
+64 bytes from 2001:db8:44::1: icmp_seq=1 ttl=64 time=0.830 ms
+64 bytes from 2001:db8:44::1: icmp_seq=2 ttl=64 time=0.807 ms
+64 bytes from 2001:db8:44::1: icmp_seq=3 ttl=64 time=0.743 ms
+
+--- 2001:db8:44::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2084ms
+rtt min/avg/max/mdev = 0.743/0.793/0.830/0.036 ms
+```
+
+**R2**
+
+```text
+<VortexROS> ping -c 3 198.51.100.1
+PING 198.51.100.1 (198.51.100.1) 56(84) bytes of data.
+64 bytes from 198.51.100.1: icmp_seq=1 ttl=64 time=0.873 ms
+64 bytes from 198.51.100.1: icmp_seq=2 ttl=64 time=0.739 ms
+64 bytes from 198.51.100.1: icmp_seq=3 ttl=64 time=0.741 ms
+
+--- 198.51.100.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2045ms
+rtt min/avg/max/mdev = 0.739/0.784/0.873/0.062 ms
+```
+
+**R2**
+
+```text
+<VortexROS> ping ipv6 -c 3 2001:db8:1::1
+PING 2001:db8:1::1 (2001:db8:1::1) 56 data bytes
+64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=0.808 ms
+64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.811 ms
+64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=0.763 ms
+
+--- 2001:db8:1::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2045ms
+rtt min/avg/max/mdev = 0.763/0.794/0.811/0.021 ms
+```
+
+**R2**
+
+```text
+<VortexROS> display wireguard interface
+Interface : Tunnel10
+  Source :
+  Underlay VPN : default
+  Source Port : 51820
+  Public Key : ri69qnRnmrqEEab6ulPLYytkedP/qxXej5WSTuoV9wg=
+  Profile : LINK
+```
+
+**R2**
+
+```text
+<VortexROS> display interface Tunnel10
+Tunnel10 current state : UP
+Line protocol current state : UP
+Description:
+Route Port,The Maximum Transmit Unit is 1320
+Internet Address is 10.44.0.2/30
+IPv6 Address is 2001:db8:44::2/64
+IPv6 Address is fe80::2795:7d4b:49e0:9535/64 Sub
+IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 0000-0000-0000
+Last physical up time   : 2026-11-29 12:29:09 UTC+00:00
+Last physical down time : -
+Physical is Tunnel
+VPN-Instance Name is default
+Tunnel protocol: wireguard
+Current system time: 2026-11-29 12:29:37+00:00
+Current input rate 0 bits/sec, 0 packets/sec
+Current output rate 0 bits/sec, 0 packets/sec
+Last 300 seconds input rate -- bits/sec, -- packets/sec
+Last 300 seconds output rate -- bits/sec, -- packets/sec
+
+Input:  25 packets, 2256 bytes
+Output: 24 packets, 3696 bytes
+
+    Input bandwidth utilization  : --
+    Output bandwidth utilization : --
+
+Dataplane statistics:
+  Detailed counters     : disabled
+  Flow steering         : disabled
+  Dropped packets       : 0
+  Punted packets        : 0
+  Transmit errors       : 0
+```
+
+## 撤销与注意事项
+
+先撤销指向 Tunnel10 的业务静态路由，再从接口解除 Profile 引用或删除 Tunnel10，最后删除已无引用的 Profile。重新应用后用新流量验证双方可达。MTU 1320 是本例选择，生产值应按底层路径及封装开销确定。PHY/Protocol 为 UP 不能替代 Peer 已认证及实际转发；维护后仍须重测两族业务。

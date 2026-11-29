@@ -1,58 +1,65 @@
-# IPv4 骨干上的 6PE、6VPE 与链路切换
+---
+nav_title: IPv4 骨干环网、双栈业务与链路切换
+---
 
-同一组 IPv4 MPLS 骨干同时传送公网 6PE 流量和租户 6VPE 流量。正常情况下，两端 PE 经 P2 和 P3 转发。断开 P2 与 P3 之间的链路后，两端改用 PE 之间的高成本链路。
+# IPv4 骨干环网、双栈业务与链路切换
 
-## 拓扑
+## 拓扑与配置条件
 
-![CE1、P1、P2、P3、P4、CE2 的物理接线及 P1 至 P4 的备用链路](ipv4-core-ring.svg)
+![四节点 MPLS 骨干连接两个客户站点](ipv4-core-ring.svg)
 
-| 链路或地址 | 一端 | 另一端 |
-| --- | --- | --- |
-| P1–P2 | P1 Ethernet0，`10.0.12.1/30` | P2 Ethernet0，`10.0.12.2/30` |
-| P2–P3 | P2 Ethernet1，`10.0.23.1/30` | P3 Ethernet0，`10.0.23.2/30` |
-| P3–P4 | P3 Ethernet1，`10.0.34.1/30` | P4 Ethernet0，`10.0.34.2/30` |
-| 备用 P1–P4 | P1 Ethernet2，`10.0.14.1/30` | P4 Ethernet2，`10.0.14.2/30` |
-| 租户左站点 | P1 Ethernet1，`2001:db8:1::1/64` | CE1 Ethernet0，`2001:db8:1::2/64` |
-| 租户右站点 | P4 Ethernet1，`2001:db8:4::1/64` | CE2 Ethernet0，`2001:db8:4::2/64` |
-| 6PE 业务环回 | P1 LoopBack1，`2001:db8:101::1/128` | P4 LoopBack1，`2001:db8:104::1/128` |
+| 设备 | LoopBack0 / LSR ID | 核心链路 | 客户侧或备用链路 |
+| --- | --- | --- | --- |
+| P1 | 1.1.1.1/32 | Ethernet0 10.0.12.1/30 | Ethernet1 192.0.2.1/24，2001:db8:1::1/64 |
+| P2 | 2.2.2.2/32 | Ethernet0 10.0.12.2/30；Ethernet1 10.0.23.1/30 | 无客户 VPN |
+| P3 | 3.3.3.3/32 | Ethernet0 10.0.23.2/30；Ethernet1 10.0.34.1/30 | 无客户 VPN |
+| P4 | 4.4.4.4/32 | Ethernet0 10.0.34.2/30 | Ethernet1 198.51.100.1/24，2001:db8:4::1/64 |
 
-## 配置条件
+两端客户接口属于 CUST-A；两个地址族使用 RT65000:100，RD 按 PE 和地址族区分。PE 的 LoopBack1 用于公网 6PE 业务，分别是 2001:db8:101::1/128、2001:db8:104::1/128。底层核心只有 IPv4 路由和 LDP，不依赖核心口 IPv6 地址。
 
-四台骨干设备运行 OSPF Area 0 与 LDP。P1 至 P4 的 LSR ID 和 LoopBack0 IPv4 地址分别为 `1.1.1.1`、`2.2.2.2`、`3.3.3.3`、`4.4.4.4`，掩码均为 /32。骨干物理端口只配置 IPv4，保留原生 IPv6 关闭状态。两端客户设备经各自 PE 地址出站。
+各设备已完成接口准备和数据面激活。线性网络各节点至少需要两口；环网两端 PE 另需 Ethernet2。先开通 OSPF 与 LDP，再核对 MP-BGP 和两个客户地址族。别把公网 IPv6 前缀与 CUST-A 的 VPNv6 前缀混为同一张表。
 
-## 配置步骤
+P1 Ethernet2 为10.0.14.1/30，P4 Ethernet2 为10.0.14.2/30，OSPF成本1000。正常优先走三段主链路，主路中间链路失效后使用备用直连链路。
 
-### 骨干与备用链路
+## 全部设备配置
 
-按 [LDP 配置](../../ldp.md)启用各骨干链路的 MPLS 与 LDP，按上表配置 IPv4 地址，将 LoopBack0 和链路地址加入 OSPF。主路只使用普通接口成本。P1 的备用口按以下增量配置，P4 的 LSR ID 为 `4.4.4.4`，两处接口地址改为 `10.0.14.2`。
+PE 和 P 节点分别录入相应配置后执行 `commit`、`return`，再配置 CE。图中使用产品物理端口名；省略了无关的空接口段。
+
+**P1**
 
 ```vortexros-config
+#
+sysname P1
+#
+#
 mpls lsr-id 1.1.1.1
 mpls
 #
 mpls ldp
 #
-interface Ethernet 2
+interface LoopBack0
+ ip address 1.1.1.1 255.255.255.255
+#
+interface Ethernet0
+ ip address 10.0.12.1 255.255.255.252
+ mpls
+ mpls ldp
+ ospf network-type p2p
+#
+interface Ethernet2
  ip address 10.0.14.1 255.255.255.252
  mpls
  mpls ldp
-#
-ospf 1
- area 0.0.0.0
-  network 10.0.14.1 0.0.0.0
-#
-interface Ethernet 2
- ospf network-type p2p
  ospf cost 1000
+ ospf network-type p2p
 #
-return
-```
-
-### 两端 PE 的 MP-BGP
-
-在 P1 和 P4 建立同 AS 的 IPv4 MP-BGP 会话。P1 增量如下。P4 对端使用 `1.1.1.1`，在 `ipv6-family unicast` 发布 `2001:db8:104::1/128`。两端都在 LoopBack0 额外配置 IPv6 地址供 PE 使用，P1 为 `2001:db8:1ff::1/128`，P4 为 `2001:db8:4ff::1/128`。
-
-```vortexros-config
+ospf 1 router-id 1.1.1.1
+ area 0.0.0.0
+  network 1.1.1.1 0.0.0.0 description LSR-ID
+  network 10.0.12.1 0.0.0.0 description Core
+  network 10.0.14.1 0.0.0.0 description Core
+#
+#
 interface LoopBack0
  ipv6 enable
  ipv6 address 2001:db8:1ff::1 128
@@ -61,54 +68,321 @@ interface LoopBack1
  ipv6 enable
  ipv6 address 2001:db8:101::1 128
 #
+enable vpn-instance
+#
+ip vpn-instance CUST-A
+ ipv4-family
+  route-distinguisher 65000:101
+  vpn-target 65000:100 both
+ ipv6-family
+  route-distinguisher 65000:201
+  vpn-target 65000:100 both
+#
+interface Ethernet1
+ ip binding vpn-instance CUST-A
+ ip address 192.0.2.1 255.255.255.0
+ ipv6 enable
+ ipv6 address 2001:db8:1::1 64
+#
 bgp 65000
  router-id 1.1.1.1
  peer 4.4.4.4 as-number 65000
  peer 4.4.4.4 connect-interface LoopBack0
+ peer 4.4.4.4 timer connect-retry 3
+ #
  ipv4-family unicast
   undo peer 4.4.4.4 enable
+ #
+ ipv4-family vpnv4
+  peer 4.4.4.4 enable
+ #
+ ipv6-family vpnv6
+  peer 4.4.4.4 enable
  #
  ipv6-family unicast
   peer 4.4.4.4 enable
   peer 4.4.4.4 label-route-capability
   network 2001:db8:101::1 128
  #
- ipv6-family vpnv6
-  peer 4.4.4.4 enable
+ ipv4-family vpn-instance CUST-A
+  import-route direct
+ #
+ ipv6-family vpn-instance CUST-A
+  import-route direct
 #
 return
 ```
 
-### 租户 VPN
+**P2**
 
-参照 [VPN 实例配置](../../../04-ip-routing/vpn-instance.md)在两端创建 `CUST-A`，在 IPv6 地址族设置 RT `65000:100 both`。P1 和 P4 的 IPv6 RD 分别为 `65000:201`、`65000:204`。Ethernet1 绑入该实例后，再启用 IPv6 并配置上表的客户地址。在 BGP 的 `ipv6-family vpn-instance CUST-A` 执行 `import-route direct`。在各台设备提交配置。
-
-## 验证与恢复
-
-```vortexros-cli
-display ospf peer
-display mpls ldp peer
-display bgp ipv6 routing-table
-display ipv6 routing-table vpn-instance CUST-A
-display mpls forwarding-table
+```vortexros-config
+#
+sysname P2
+#
+mpls lsr-id 2.2.2.2
+mpls
+#
+mpls ldp
+#
+interface Ethernet0
+ ip address 10.0.12.2 255.255.255.252
+ mpls
+ mpls ldp
+ ospf network-type p2p
+#
+interface Ethernet1
+ ip address 10.0.23.1 255.255.255.252
+ mpls
+ mpls ldp
+ ospf network-type p2p
+#
+interface LoopBack0
+ ip address 2.2.2.2 255.255.255.255
+#
+ospf 1 router-id 2.2.2.2
+ area 0.0.0.0
+  network 10.0.12.2 0.0.0.0 description Core
+  network 10.0.23.1 0.0.0.0 description Core
+  network 2.2.2.2 0.0.0.0 description LSR-ID
+#
+return
 ```
 
-在 PE 检查公网 IPv6 和租户 IPv6 的目标前缀。在 P1 的实测 BGP 路由中，公网地址仍以对端 PE 的 IPv4 环回为逻辑下一跳，骨干故障时由 IGP 和 LDP 改变实际传输路径。
+**P3**
+
+```vortexros-config
+#
+sysname P3
+#
+mpls lsr-id 3.3.3.3
+mpls
+#
+mpls ldp
+#
+interface Ethernet0
+ ip address 10.0.23.2 255.255.255.252
+ mpls
+ mpls ldp
+ ospf network-type p2p
+#
+interface Ethernet1
+ ip address 10.0.34.1 255.255.255.252
+ mpls
+ mpls ldp
+ ospf network-type p2p
+#
+interface LoopBack0
+ ip address 3.3.3.3 255.255.255.255
+#
+ospf 1 router-id 3.3.3.3
+ area 0.0.0.0
+  network 10.0.23.2 0.0.0.0 description Core
+  network 10.0.34.1 0.0.0.0 description Core
+  network 3.3.3.3 0.0.0.0 description LSR-ID
+#
+return
+```
+
+**P4**
+
+```vortexros-config
+#
+sysname P4
+#
+#
+mpls lsr-id 4.4.4.4
+mpls
+#
+mpls ldp
+#
+interface LoopBack0
+ ip address 4.4.4.4 255.255.255.255
+#
+interface Ethernet0
+ ip address 10.0.34.2 255.255.255.252
+ mpls
+ mpls ldp
+ ospf network-type p2p
+#
+interface Ethernet2
+ ip address 10.0.14.2 255.255.255.252
+ mpls
+ mpls ldp
+ ospf cost 1000
+ ospf network-type p2p
+#
+ospf 1 router-id 4.4.4.4
+ area 0.0.0.0
+  network 4.4.4.4 0.0.0.0 description LSR-ID
+  network 10.0.34.2 0.0.0.0 description Core
+  network 10.0.14.2 0.0.0.0 description Core
+#
+#
+interface LoopBack0
+ ipv6 enable
+ ipv6 address 2001:db8:4ff::1 128
+#
+interface LoopBack1
+ ipv6 enable
+ ipv6 address 2001:db8:104::1 128
+#
+enable vpn-instance
+#
+ip vpn-instance CUST-A
+ ipv4-family
+  route-distinguisher 65000:104
+  vpn-target 65000:100 both
+ ipv6-family
+  route-distinguisher 65000:204
+  vpn-target 65000:100 both
+#
+interface Ethernet1
+ ip binding vpn-instance CUST-A
+ ip address 198.51.100.1 255.255.255.0
+ ipv6 enable
+ ipv6 address 2001:db8:4::1 64
+#
+bgp 65000
+ router-id 4.4.4.4
+ peer 1.1.1.1 as-number 65000
+ peer 1.1.1.1 connect-interface LoopBack0
+ peer 1.1.1.1 timer connect-retry 3
+ #
+ ipv4-family unicast
+  undo peer 1.1.1.1 enable
+ #
+ ipv4-family vpnv4
+  peer 1.1.1.1 enable
+ #
+ ipv6-family vpnv6
+  peer 1.1.1.1 enable
+ #
+ ipv6-family unicast
+  peer 1.1.1.1 enable
+  peer 1.1.1.1 label-route-capability
+  network 2001:db8:104::1 128
+ #
+ ipv4-family vpn-instance CUST-A
+  import-route direct
+ #
+ ipv6-family vpn-instance CUST-A
+  import-route direct
+#
+return
+```
+
+**CE1（Linux 终端）**：
+
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 192.0.2.2/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:1::2/64 dev Ethernet0
+sudo ip route replace default via 192.0.2.1
+sudo ip -6 route replace default via 2001:db8:1::1
+```
+
+**CE4（Linux 终端）**：
+
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 198.51.100.2/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:4::2/64 dev Ethernet0
+sudo ip route replace default via 198.51.100.1
+sudo ip -6 route replace default via 2001:db8:4::1
+```
+
+## Display 实测结果
+
+以下节选来自 integrated-r20 的上述业务拓扑。原始记录中的物理端口名按图整理为 EthernetX，地址、标签、计数和状态保留实测值；标签编号与邻居运行时间可能随启动顺序变化。
+
+**P1**
 
 ```text
-<P1> display bgp ipv6 routing-table
-Total Number of Routes: 2
-  Network             NextHop                MED     LocPrf Path/Ogn
- *>  2001:db8:101::1/128 ::                       0            i
- *>  2001:db8:104::1/128 ::ffff:4.4.4.4           0        100 i
+<P1> display ip routing-table 4.4.4.4
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : default
+         Destinations : 1         Routes : 1
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+      4.4.4.4/32   OSPF    10   40        D    10.0.12.2        Ethernet0       default
 ```
 
-用两端 LoopBack1 测试 6PE，从 CE1 和 CE2 分别向另一端发起 IPv6 探测测试 6VPE。断开 P2 Ethernet1 与 P3 Ethernet0，等路由收敛后重复探测，再接回该链路复查。
+断开 P2 Ethernet1 — P3 Ethernet0，等待路由收敛后重查：
 
-| 实测阶段 | P1 实际下一跳 | P4 实际下一跳 | 6PE 双向 | 6VPE 双向 |
+**P1**
+
+```text
+<P1> display ip routing-table 4.4.4.4
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : default
+         Destinations : 1         Routes : 1
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+      4.4.4.4/32   OSPF    10   1010      D    10.0.14.2        Ethernet2       default
+```
+
+**P1**
+
+```text
+<P1> display mpls ldp peer
+Peer ID          Address-Family  Transport Address                State         Uptime
+4.4.4.4          ipv4            4.4.4.4                          OPERATIONAL   00:00:16
+Total: 1
+```
+
+## 实际业务验证
+
+| 阶段 | P1 核心下一跳 | P4 核心下一跳 | 公网6PE两向 | VPNv6两向 |
 | --- | --- | --- | --- | --- |
-| 主路 | `10.0.12.2` | `10.0.34.1` | 各 3/3 | 各 3/3 |
-| P2–P3 断链并收敛 | `10.0.14.2` | `10.0.14.1` | 各 3/3 | 各 3/3 |
-| 主路恢复并收敛 | `10.0.12.2` | `10.0.34.1` | 各 3/3 | 各 3/3 |
+| 主链路 | 10.0.12.2 | 10.0.34.1 | 各3/3 | 各3/3 |
+| 中间断链并收敛 | 10.0.14.2 | 10.0.14.1 | 各3/3 | 各3/3 |
+| 主链路恢复并收敛 | 10.0.12.2 | 10.0.34.1 | 各3/3 | 各3/3 |
 
-测试结束后可在两端撤销备用口对应的 OSPF 发布和 MPLS/LDP 配置，再检查两端仍经主路双向可达。
+**断链后的6PE**
+
+```text
+PING 2001:db8:104::1 (2001:db8:104::1) from 2001:db8:101::1 : 56 data bytes
+64 bytes from 2001:db8:104::1: icmp_seq=1 ttl=62 time=10.8 ms
+64 bytes from 2001:db8:104::1: icmp_seq=2 ttl=62 time=9.00 ms
+64 bytes from 2001:db8:104::1: icmp_seq=3 ttl=62 time=8.33 ms
+
+--- 2001:db8:104::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 8.328/9.361/10.761/1.026 ms
+```
+
+**断链后的VPNv6**
+
+```text
+PING 2001:db8:4::2 (2001:db8:4::2) 56 data bytes
+64 bytes from 2001:db8:4::2: icmp_seq=1 ttl=62 time=11.9 ms
+64 bytes from 2001:db8:4::2: icmp_seq=2 ttl=62 time=14.0 ms
+64 bytes from 2001:db8:4::2: icmp_seq=3 ttl=62 time=13.5 ms
+
+--- 2001:db8:4::2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 11.904/13.139/13.986/0.893 ms
+```
+
+**恢复后的反向VPNv6**
+
+```text
+PING 2001:db8:1::2 (2001:db8:1::2) 56 data bytes
+64 bytes from 2001:db8:1::2: icmp_seq=1 ttl=62 time=38.8 ms
+64 bytes from 2001:db8:1::2: icmp_seq=2 ttl=62 time=30.6 ms
+64 bytes from 2001:db8:1::2: icmp_seq=3 ttl=62 time=29.2 ms
+
+--- 2001:db8:1::2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 29.191/32.875/38.846/4.260 ms
+```
+
+## 撤销与注意事项
+
+先停止不再需要的业务发布，确认远端客户路由撤销，再删除客户接口、VPN和MP-BGP地址族。LDP和核心MPLS承载上层业务，应最后撤销。业务RT不匹配时，相应租户路由不能导入；不要通过修改默认表绕过VPN隔离。
+
+撤销备用链路时，先确保主路恢复，在两端撤销 Ethernet2 对应的 OSPF 发布和 MPLS/LDP，再检查客户双栈仍可达。只删除备用链路配置，不删除客户VPN。

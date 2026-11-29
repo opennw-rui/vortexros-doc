@@ -10,7 +10,7 @@
 | 动态路由和保存配置恢复 | [三节点 OSPF](../05-dynamic-routing/ospf.md) · [运行配置重置与恢复](operational-reset.md) | 复查两侧路由邻接和 VPN 路由，确认同一启动配置仍可加载并恢复业务。 |
 | BFD 与双栈 VRRP | [路由邻接故障检测](../05-dynamic-routing/bfd.md) · [Vlanif 双栈网关](../05-dynamic-routing/vrrp.md) | 分别核对 BFD `Up`、VRRP `Master/Backup` 和虚拟地址可达。 |
 | 双栈单播 VRRP | [双机同广播域单播选举](../05-dynamic-routing/vrrp/cases/dual-stack-vrrp-unicast.md) | 两端交换双栈单播通告，切换和恢复后从客户端探测虚拟网关。 |
-| DHCPv4/v6 直连与中继 | [IPv4 直连](../08-network-services/dhcpv4-server/cases/example-2.md) · [IPv4 中继](../08-network-services/dhcpv4-relay.md) · [IPv6 三节点中继](../08-network-services/dhcpv6-relay/cases/example-2.md) | 客户端取得对应链路的租约，检查服务端、中继和客户端的状态。 |
+| DHCPv4/v6 直连与中继 | [IPv4 直连](../08-network-services/dhcpv4-server/cases/example-1.md) · [IPv4 中继](../08-network-services/dhcpv4-relay.md) · [IPv6 三节点中继](../08-network-services/dhcpv6-relay/cases/example-2.md) | 客户端取得对应链路的租约，检查服务端、中继和客户端的状态。 |
 | VPN 内 DHCPv4 | [实例内分配固定租约](../08-network-services/dhcpv4-server/cases/vpn-static-lease.md) | 在 VPN 实例 `ALL` 下取得 `10.253.10.105/24`，确认回显的实例列。 |
 | QoS 限速与恢复 | [二层成员口和 Vlanif 限速](../07-policy/interface-qos.md) · [VPP 恢复后的接口复查](operational-reset/cases/example-2.md) | 限速生效，撤销后释放，恢复配置后重新生效。 |
 | EVPN All-Active 多归属 | [两台本地 PE 与一台远端 PE](../06-tunnels/evpn-multihoming.md) | 检查 Ethernet Segment、DF 角色、成员故障和业务恢复。 |

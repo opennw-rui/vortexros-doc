@@ -10,7 +10,7 @@ nav_title: 用 Compose 发布容器端口
 
 ## 配置条件
 
-在 Linux 维护终端操作。预先加载 `busybox:1.37`，并确保本机 TCP 8080 可用。此案例使用 Docker 的原生防火墙规则管理。
+通过 `run bash` 进入 Linux 维护终端，执行 `sudo systemctl start docker`。预先加载 `busybox:1.37`，并确保本机 TCP 8080 可用。此案例使用 Docker 的原生防火墙规则管理。
 
 ## 配置步骤
 
@@ -37,9 +37,7 @@ services:
 sudo docker compose up -d
 ```
 
-## 验证方法
-
-对照{ref}`本功能页的实测结果 <recorded-result-11-applications-application-network>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
+## 验证方法与实测结果
 
 ```sh
 sudo docker compose port web 8080
@@ -47,3 +45,26 @@ curl -fsS http://127.0.0.1:8080/
 ```
 
 第一条命令应显示 `127.0.0.1:8080`，HTTP 正文应为 `ready`。执行 `sudo docker compose down` 后，从本机再次访问该地址应无法建立连接。
+
+## r20 实测回显
+
+以下是本案例在 integrated-r20 上的实际输出。Docker 使用原生命令查询，不提供 `display application` 命令。
+
+```text
+$ docker compose port web 8080
+127.0.0.1:8080
+```
+
+```text
+$ curl -fsS --max-time 3 http://127.0.0.1:8080/
+ready
+```
+
+执行 `sudo docker compose down` 后，同一地址的实际结果为：
+
+```text
+$ curl -fsS --max-time 2 http://127.0.0.1:8080/
+curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Could not connect to server
+```
+
+本例只绑定回环地址，供本机访问。需要外部访问时显式指定发布地址，并配置相应的路由与防火墙策略。完成后按原部署需要恢复 Docker 防火墙选项。

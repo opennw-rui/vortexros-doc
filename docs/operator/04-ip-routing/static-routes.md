@@ -34,7 +34,6 @@ nav_feature: true
 ```{toctree}
 :maxdepth: 1
 
-static-routes/cases/example-1
 static-routes/cases/example-2
 ```
 

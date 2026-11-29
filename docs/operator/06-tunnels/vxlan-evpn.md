@@ -34,7 +34,6 @@ EVPN Type-3 让同一 VNI 的 VTEP 发现彼此。Type-2 通告客户 MAC，携�
 ```{toctree}
 :maxdepth: 1
 
-vxlan-evpn/cases/example-1
 vxlan-evpn/cases/example-2
 vxlan-evpn/cases/example-3
 vxlan-evpn/cases/two-bridge-domains

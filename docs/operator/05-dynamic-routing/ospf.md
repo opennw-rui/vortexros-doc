@@ -34,7 +34,6 @@ OSPF 路由器通过 Hello 发现同链路邻居，再在区域内同步链路�
 ```{toctree}
 :maxdepth: 1
 
-ospf/cases/example-1
 ospf/cases/example-2
 ospf/cases/example-3
 ospf/cases/area-zero-adjacency

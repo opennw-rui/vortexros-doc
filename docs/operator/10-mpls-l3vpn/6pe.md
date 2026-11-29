@@ -127,6 +127,8 @@ Total Number of Routes: 2
 
 先验证 IGP、LDP 和 PE 环回可达。确认带标签 IPv6 路径再测试实际双向流量。
 
+6PE 的 IPv4 映射下一跳适用于带标签 IPv6 路由。普通 IPv6 单播的原生下一跳条件与它不同，不能仅因二者都使用 IPv6 前缀就互换配置。BGP 源环回与待发布的 IPv6 业务环回可以是不同接口。
+
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-10-mpls-l3vpn-6pe">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>

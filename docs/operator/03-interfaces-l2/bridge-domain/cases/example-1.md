@@ -1,40 +1,160 @@
 ---
-nav_title: 将 VLAN 和 VXLAN 加入普通 BD
+nav_title: 普通 VLAN 接入桥域与 Vbdif 网关
 ---
 
+# 普通 VLAN 接入桥域与 Vbdif 网关
 
-# 将 VLAN 和 VXLAN 加入普通 BD
+## 拓扑与配置条件
 
-## 拓扑
+![终端 A、R1 和终端 B 的设备互联](example-1.svg)
 
-![普通桥域以 VLAN 接入并跨 VXLAN 延伸](example-1.svg)
+终端 A 接 R1 Ethernet0，终端 B 接 R1 Ethernet1。R1 已完成数据面激活；两端使用支持 802.1Q 的 Linux 网卡，下文均记为 Ethernet0。对照标签层次创建终端子接口，不要把 R1 的业务子接口号当作线上标签的唯一依据。
 
-## 配置条件
+两端无标签进入 VLAN100，VLAN100 与显式 BD11 关联，Vbdif11 提供 192.0.2.1 网关。本例表示同一二层业务的显式绑定，不是让同号普通 VLAN 与独立 BD 隐式共用状态。
 
-普通 VLAN 的可用 VID 为 1–4094。高位 BD 可使用 4096–4294967294，适用于显式引用桥域的业务。普通 STP、RSTP 和 MSTP 的适用范围不变。
+## 完整配置
 
-## 配置步骤
+**R1**，系统视图录入，最后执行 `commit`、`return`：
 
-```text
+```vortexros-config
+enable switch
+vlan 100
+#
 bridge-domain 11
  l2 binding vlan 100
- vxlan vni 1011
-interface Vbdif 11
- ip address 10.11.0.1 255.255.255.0
+#
+interface Ethernet0
+ portswitch
+ port link-type access
+ port default vlan 100
+#
+interface Ethernet1
+ portswitch
+ port link-type access
+ port default vlan 100
+#
+interface Vbdif11
+ ip address 192.0.2.1 24
+#
+return
 ```
 
-验证BD、VNI、MAC学习和L3网关：
+**终端 A（Linux，使用干净测试接口）**：
 
-## 验证方法
-
-对照{ref}`本功能页的实测结果 <recorded-result-03-interfaces-l2-bridge-domain>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
-
-对照以下命令和预期结果核对设备状态。
-
-```vortexros-cli
-display bridge-domain 11
-display mac-address
-display interface Vbdif 11
+```sh
+sudo ip link set Ethernet0 up
+sudo ip addr add 192.0.2.11/24 dev Ethernet0
 ```
 
-删除前先解除Vbdif、VNI和VLAN绑定，避免业务仍在引用BD。
+**终端 B（Linux，使用干净测试接口）**：
+
+```sh
+sudo ip link set Ethernet0 up
+sudo ip addr add 192.0.2.22/24 dev Ethernet0
+```
+
+## Display 实测结果
+
+以下为上述配置在 integrated-r20 上的实际回显，端口与地址保持一致。
+
+```text
+<VortexROS> display vlan 100
+------------------------------------------------------------------------------------
+U: Up;         D: Down;         TG: Tagged;         UT: Untagged;
+------------------------------------------------------------------------------------
+
+VID    Type      Status    MAC-LRN    Description      Ports
+------------------------------------------------------------------------------------
+100    common    enable    enable     VLAN 100         UT:Ethernet0(U)  Ethernet1(U)
+------------------------------------------------------------------------------------
+```
+
+```text
+<VortexROS> display bridge-domain 11
+Forwarding      : on    Unknown unicast flood : off    Learning      : on
+ARP termination : off   ARP unicast forward   : off    MAC aging (s) : 0
+
+BVI: Vbdif11
+
+BDID        State       Flood       Description
+-------------------------------------------------------------------------------
+11          up          enable      --
+-------------------------------------------------------------------------------
+
+Ports  State  SHG
+-------------------------------------------------------------------------------
+--     --     --
+-------------------------------------------------------------------------------
+
+VLANIDs  State
+-------------------------------------------------------------------------------
+100      up
+-------------------------------------------------------------------------------
+Total number of ports: 0
+```
+
+```text
+<VortexROS> display interface Vbdif11
+Vbdif11 current state : UP
+Line protocol current state : UP
+Description:
+VLAN Port,The Maximum Transmit Unit is 1500
+Internet Address is 192.0.2.1/24
+IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is aac5-c0eb-d42d
+Last physical up time   : 2026-11-29 12:37:56 UTC+00:00
+Last physical down time : -
+Physical is BVI
+VPN-Instance Name is default
+Bridge-domain: 11 (bvi)
+Current system time: 2026-11-29 12:38:20+00:00
+Current input rate 0 bits/sec, 0 packets/sec
+Current output rate 0 bits/sec, 0 packets/sec
+Last 300 seconds input rate -- bits/sec, -- packets/sec
+Last 300 seconds output rate -- bits/sec, -- packets/sec
+
+Input:  10 packets, 640 bytes
+Output: 16 packets, 1368 bytes
+
+    Input bandwidth utilization  : --
+    Output bandwidth utilization : --
+
+Dataplane statistics:
+  Detailed counters     : disabled
+  Flow steering         : disabled
+  Dropped packets       : 7
+  Punted packets        : 0
+  Receive errors        : 0
+  Transmit errors       : 0
+```
+
+## 终端业务实测
+
+对应业务探测：
+
+```text
+PING 192.0.2.22 (192.0.2.22) 56(84) bytes of data.
+64 bytes from 192.0.2.22: icmp_seq=1 ttl=64 time=2.32 ms
+64 bytes from 192.0.2.22: icmp_seq=2 ttl=64 time=1.01 ms
+64 bytes from 192.0.2.22: icmp_seq=3 ttl=64 time=0.903 ms
+
+--- 192.0.2.22 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 0.903/1.411/2.316/0.641 ms
+```
+
+对应业务探测：
+
+```text
+PING 192.0.2.1 (192.0.2.1) 56(84) bytes of data.
+64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=2.43 ms
+64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.773 ms
+64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.827 ms
+
+--- 192.0.2.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2062ms
+rtt min/avg/max/mdev = 0.773/1.341/2.425/0.766 ms
+```
+
+## 撤销与注意事项
+
+先停用终端的测试流，撤销 R1 的子接口或 VLAN/BD 关联并提交，再删除未被其他业务引用的对象。终端上的 VLAN 子接口按内层、外层顺序删除。QinQ 的物理路径 MTU应容纳两层标签；`rewrite pop none`保留标签，并不表示把报文当作无标签三层流量处理。

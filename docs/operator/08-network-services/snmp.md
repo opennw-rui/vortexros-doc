@@ -17,9 +17,15 @@ SNMP 允许网管系统读取设备状态并接收通知。只读轮询支持 SN
 (section-operator-08-network-services-snmp-2)=
 ## 工作原理
 
+管理站访问设备 UDP/161。设备内部通过本机 UDP/1161 转交给 SNMP 主代理，该端口不作为管理站的查询入口。AgentX 使用本地连接，系统不需要旧 SMUX 的 TCP/199 监听。
+
 查询返回设备当前的管理对象，通知用于主动上报事件。固定源接口与 VPN 会影响接收请求和发送通知的路径。检查访问方式、采集端实际应答及接口计数。
 
 SNMP 可用只读轮询查询设备信息，并支持通知。v3 支持 authPriv 和按管理实例绑定源接口。
+
+接口以 `ifIndex` 标识，`ifName` 是接口名，`ifAlias` 是接口描述。修改或撤销 description 会更新 `ifAlias`，不会更换同一接口的 `ifIndex`。接口改名属于接口身份变更；监控模板不应使用描述作为监控项的唯一键。
+
+物理接口提供有可信来源的入向丢弃计数；当前不提供 `ifOutDiscards`。网管将该项显示为不可用或无数据，不能将其解释为零丢包，也不能用它判断出向是否发生拥塞。
 
 <span id="examples"></span>
 
@@ -71,6 +77,8 @@ display process udp listen
 ## 注意事项
 
 将监听限制在所需管理接口，保护团体名及 v3 口令。应从真实网管终端核对请求和响应。
+
+修改描述后，若 Zabbix 同时出现带旧描述和新描述的图表，应先比较两图引用的监控项和 SNMP 索引。图表名称变化与接口索引变化是两回事；同一组监控项可以被多个图表引用。Zabbix 的已丢失图表会按发现规则的保留期清理，部分版本另有图表改名后重复创建的[已报告问题](https://support.zabbix.com/browse/ZBX-28189)。不要仅因重复图表就删除接口或重建监控项，否则会影响监控历史的连续性。
 
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-08-network-services-snmp">配置准备</a></p>

@@ -35,7 +35,6 @@ nav_feature: true
 :maxdepth: 1
 
 ipv6-router-advertisement/cases/example-1
-ipv6-router-advertisement/cases/example-2
 ```
 
 (case-verification-04-ip-routing-ipv6-router-advertisement)=

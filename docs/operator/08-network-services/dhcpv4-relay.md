@@ -34,7 +34,6 @@ DHCPv4 中继将本地客户端的请求转发到其他子网的 DHCPv4 服务�
 ```{toctree}
 :maxdepth: 1
 
-dhcpv4-relay/cases/example-1
 dhcpv4-relay/cases/example-2
 ```
 

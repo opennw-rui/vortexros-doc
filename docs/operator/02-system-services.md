@@ -1,16 +1,11 @@
-# 系统设置与远程管理
+# 基本系统设置
 
-设置设备身份与本机环境，并管理本地账户和远程登录。
+设置设备名称、时区和软件授权。认证、SSH、DNS 与 NTP 在左侧各自的功能入口查阅。
 
 ```{toctree}
 :maxdepth: 1
 
 02-system-services/identity
 02-system-services/timezone
-02-system-services/dns
-02-system-services/ntp
-02-system-services/local-aaa
-02-system-services/ssh-public-key
-02-system-services/stelnet
 02-system-services/licensing
 ```

@@ -27,6 +27,8 @@ Bridge Domain 为独立的二层业务提供转发域。可连接本地接入口
 
 需要在桥域上提供三层网关时，使用 [Vbdif](vbdif.md)。
 
+普通 VLAN 与显式桥域可以使用相同的编号，仍各自学习和转发。以 VLAN 100 和 BD 100 为例，Vlanif100 是 VLAN 100 的网关，Vbdif100 是 BD 100 的网关。使用 `display mac-address` 时，`VLAN/VSI/BD` 列中的 `100/-/-` 表示 VLAN 100，`-/-/100` 表示 BD 100。
+
 <span id="examples"></span>
 
 (section-operator-03-interfaces-l2-bridge-domain-3)=
@@ -35,7 +37,7 @@ Bridge Domain 为独立的二层业务提供转发域。可连接本地接入口
 (case-conditions-03-interfaces-l2-bridge-domain)=
 ### 配置条件
 
-普通 VLAN 的可用 VID 为 1–4094。高位 BD 可使用 4096–4294967294，适用于显式引用桥域的业务。普通 STP、RSTP 和 MSTP 的适用范围不变。
+普通 VLAN 的可用 VID 为 1–4094。显式 BD 的配置编号为 1–4294950910，高位 BD 从 4096 起，适用于显式引用桥域的业务。普通 STP、RSTP 和 MSTP 的适用范围不变。
 
 ```{toctree}
 :maxdepth: 1

@@ -21,10 +21,14 @@ OSPFv3 使用 IPv6 链路本地地址建立邻接，发布待转发的 IPv6 前�
 
 按三层接口建立 IPv6 邻接，可用独立 VPN 的进程和不同区域组织路由。
 
+NSSA 中的外部路由通过 Type-7 通告，由区域边界路由器转换为 Type-5 后传到普通区域。需要向区域外传播的 Type-7 必须携带全局 IPv6 转发地址；仅有链路本地地址足以建立 OSPFv3 邻接，却不足以完成这种外部路由通告。转发地址位于直连网段时，它是外部路由的下一跳，远端目的前缀本身不属于该直连网段。
+
 <span id="examples"></span>
 
 (section-operator-05-dynamic-routing-ospfv3-3)=
 ## 配置与验证
+
+跨区域发布外部路由的完整双栈配置及实际回显见[三节点 NSSA](ospf/cases/example-3.md)。
 
 (case-conditions-05-dynamic-routing-ospfv3)=
 ### 配置条件
@@ -34,7 +38,6 @@ OSPFv3 使用 IPv6 链路本地地址建立邻接，发布待转发的 IPv6 前�
 ```{toctree}
 :maxdepth: 1
 
-ospfv3/cases/example-1
 ospfv3/cases/example-2
 ```
 
@@ -86,8 +89,14 @@ Neighbor ID     Pri  State          Dead Time  Interface
 
 检查两端 IPv6 与区域，VPN 内接口和进程必须一致。同一 VPN 仅建立一个 OSPFv3 进程。
 
+修改区域类型时，两端都要修改并提交，邻接可能重新同步。区域边界的 Full、外部前缀的路由和端点实际通信应分别检查。不要把临时重新绑定 `import-route` 或重启协议当作常规配置步骤。
+
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-05-dynamic-routing-ospfv3">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-05-dynamic-routing-ospfv3">验证配置</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="cases/example-2/">双节点 OSPFv3 发布 IPv6 环回</a></p>
+
+### 进程和区域选项
+
+进程可以配置 `maximum load-balancing`、`bandwidth-reference`、`import-route`。VPN 进程创建时指定 `vpn-instance`，接口必须属于同一 VPN。区域下 `stub` 与 `nssa` 互斥；`nssa no-summary` 限制区域间摘要。`abr-summary PREFIX LENGTH not-advertise` 控制指定范围的摘要发布。默认路由通告是否依赖本机已有默认路由由 `default-route-advertise` 的 `always` 选项决定。`silent-interface` 保留前缀发布但不在该接口建立邻接。完整跨区域双栈案例见上方 NSSA 链接。

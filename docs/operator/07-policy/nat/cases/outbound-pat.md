@@ -1,34 +1,32 @@
 ---
-nav_title: 用地址池做出方向 PAT
+nav_title: 使用地址池进行 PAT
 ---
 
+# 使用地址池进行 PAT
 
-# 用地址池做出方向 PAT
+## 拓扑与配置条件
 
-## 拓扑
+![内部客户端、R1和外部服务器](outbound-pat.svg)
 
-![客户端、R1、HTTPS 服务器 的设备互联](outbound-pat.svg)
+PC-A Ethernet0使用192.0.2.2/24，经R1 Ethernet0的192.0.2.1访问服务器PC-B。R1 Ethernet1为198.51.100.1/24，PC-B为198.51.100.2/24。TCP服务使用5201端口，策略只匹配该协议和端口。本例为IPv4 NAT。
 
-## 配置条件
+## 完整配置
 
-规划内外网接口、地址池和规则顺序。确认地址池的回程能到达设备。
-
-客户端 192.0.2.10/24 接 Ethernet0，默认网关 192.0.2.1。外部 HTTPS 服务 198.51.100.2/24 接 Ethernet1，上游需把 203.0.113.10/32 指向 198.51.100.1。录入后提交。
-
-## 配置步骤
+R1完成数据面激活，在系统视图录入后 `commit`、`return`。
 
 ```vortexros-config
-interface Ethernet 0
+interface Ethernet0
+ ipv6 enable
  ip address 192.0.2.1 255.255.255.0
+ ipv6 address 2001:db8:10::1 64
 #
-interface Ethernet 1
+interface Ethernet1
+ ipv6 enable
  ip address 198.51.100.1 255.255.255.0
+ ipv6 address 2001:db8:20::1 64
 #
 nat-policy address-set name LAN
  address 192.0.2.0/24
-#
-nat-policy port-set name WEB
- port 443
 #
 nat-policy address-pool name PUBLIC
  address 203.0.113.10
@@ -36,41 +34,104 @@ nat-policy address-pool name PUBLIC
 #
 nat-policy name INTERNET
  statistic enable
- session-limit 100000
  rule 100
   priority 10
   source address-set name LAN
-  destination port-set name WEB
+  destination port 5201
   protocol tcp
   action snat pat address-pool PUBLIC
 #
-interface Ethernet 1
+interface Ethernet1
  nat-policy INTERNET outbound
 #
 return
 ```
 
-## 验证方法
+**PC-A（Linux）**
 
-三节点实测中，P1 的内网源地址为 `10.201.12.1`，P2 出口为 `10.201.23.2`，P3 的目标为 `10.201.23.3`。按此组地址配置出站 PAT 时，在 P2 的出接口绑定策略。P3 收到转换后的源地址 `10.201.23.2`，P2 的会话表同时匹配原源地址和转换地址。
+```sh
+sudo ip addr add 192.0.2.2/24 dev Ethernet0
+sudo ip link set Ethernet0 up
+sudo ip route replace default via 192.0.2.1
+```
 
-进一步按 UDP 源端口 `65016`、目标端口 `65017` 限定查询，实测回显节选如下。
+**PC-B（Linux）**
+
+```sh
+sudo ip addr add 198.51.100.2/24 dev Ethernet0
+sudo ip link set Ethernet0 up
+sudo ip route replace default via 198.51.100.1
+sudo ip route replace 203.0.113.10/32 via 198.51.100.1
+```
+
+在 PC-B 运行 `iperf3 -s -p 5201`。PC-A 使用 `iperf3 -c 198.51.100.2 -p 5201 -t 25` 建立连接。连接存续期间查询会话，PC-B用 `sudo tcpdump -i Ethernet0 -nn "tcp dst port 5201"` 核对真正收到的源地址。
+
+## Display 实测结果
+
+以下来自上述配置的 integrated-r20，动态端口、计数和会话剩余时间以实际设备为准。
 
 ```text
-Total: 1  TCP:0  UDP:1  ICMP:0  SCTP:0  Other:0
+<VortexROS> display nat-policy sessions protocol tcp destination-port 5201 name INTERNET
+NAT policy sessions
+Total: 2  TCP:2  UDP:0  ICMP:0  SCTP:0  Other:0
+Scope: active stateful NAT translations; no-NAT and static NAT are stateless and are not listed
+Session packet/byte statistics: disabled
+
+Session 1  TCP(6) ESTABLISHED  Worker:1  Core:2  Expires:7435.898s  Packets:--  Bytes:--
+    Ethernet1/outbound  FIB:0 -> FIB:0  Policy:INTERNET(2169947512)/100  Action:SNAT-PAT
+    192.0.2.2:47930 -> 198.51.100.2:5201  =>  203.0.113.10:31684 -> 198.51.100.2:5201
+
+Session 2  TCP(6) ESTABLISHED  Worker:1  Core:2  Expires:7439.902s  Packets:--  Bytes:--
+    Ethernet1/outbound  FIB:0 -> FIB:0  Policy:INTERNET(2169947512)/100  Action:SNAT-PAT
+    192.0.2.2:47946 -> 198.51.100.2:5201  =>  203.0.113.10:41582 -> 198.51.100.2:5201
 ```
 
-修改或撤销规则后，用新连接重新测试并与未匹配流量对照。
-
-对照{ref}`本功能页的实测结果 <recorded-result-07-policy-nat>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
-
-对照以下命令和预期结果核对设备状态。
-
-```vortexros-cli
-display nat-policy address-pool PUBLIC
-display nat-policy interfaces
-display nat-policy statistics name INTERNET
-display nat-policy sessions protocol tcp destination-port 443 name INTERNET
+```text
+<VortexROS> display nat-policy name INTERNET
+Rule ID               Description           STATE           Action
+-------------------------------------------------------------------------------
+100                   --                    enable          snat-pat
+-------------------------------------------------------------------------------
 ```
 
-客户端连接服务的 443 端口后，规则 100 应有命中，原始来源为 192.0.2.10，转换后来源为 203.0.113.10 和池中的端口。对端应看到转换后的来源。再建立不匹配的连接，确认其不使用此 PAT。端口池、会话限额改动后可用 `display nat-policy runtime`、`display nat-policy workers` 核对。
+```text
+<VortexROS> display nat-policy interfaces
+Interface  Index  Inbound policy  Outbound policy
+-------------------------------------------------------------------------------
+Ethernet1  2      --              2169947512
+-------------------------------------------------------------------------------
+```
+
+```text
+<VortexROS> display nat-policy statistics name INTERNET
+Policy      Rule  Priority  Statistics  Packets  Bytes
+-------------------------------------------------------------------------------
+2169947512  100   10        policy      3888544  5831858737
+-------------------------------------------------------------------------------
+```
+
+```text
+<VortexROS> display nat-policy address-pool PUBLIC
+Name    Address          PAT range
+-------------------------------------------------------------------------------
+PUBLIC  203.0.113.10/32  20000-65535
+-------------------------------------------------------------------------------
+```
+
+**PC-B 线路抓包**
+
+```text
+reading from file /tmp/manual-nat.pcap, link-type EN10MB (Ethernet), snapshot length 262144
+13:07:06.596972 IP 203.0.113.10.31684 > 198.51.100.2.5201: Flags [S], seq 374074257, win 64240, options [mss 1460,sackOK,TS val 1967324562 ecr 0,nop,wscale 9], length 0
+13:07:06.597652 IP 203.0.113.10.31684 > 198.51.100.2.5201: Flags [.], ack 424791423, win 126, options [nop,nop,TS val 1967324563 ecr 2030918391], length 0
+13:07:06.597728 IP 203.0.113.10.31684 > 198.51.100.2.5201: Flags [P.], seq 0:37, ack 1, win 126, options [nop,nop,TS val 1967324563 ecr 2030918391], length 37
+13:07:06.598075 IP 203.0.113.10.31684 > 198.51.100.2.5201: Flags [.], ack 2, win 126, options [nop,nop,TS val 1967324563 ecr 2030918391], length 0
+```
+
+本轮TCP接收字节数为 `5629542400`。源地址与策略一致。会话结束后表项可能清除，空会话表不能单独证明活动连接没有做转换。
+
+## 撤销和统计
+
+在R1 Ethernet1下执行 `undo nat-policy INTERNET outbound` 并提交，重新建立连接。撤销绑定后本轮新连接仍成功，接收字节数为 `1902772224`，使用原始路由，不再依赖该策略。删除策略与地址对象前先解除接口引用。
+
+统计默认关闭，本例显式执行 `statistic enable`。需要重新观察命中时，可执行 `clear nat-policy counters`，确认后重建业务，再执行 `display nat-policy statistics name INTERNET`。已有连接按会话状态处理，规则热改后的验证应另建新连接。

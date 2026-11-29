@@ -21,6 +21,8 @@ MP-BGP 通告 VPN 前缀、Route Target 及业务标签，核心转发表用传�
 
 使用不同 VPN 实例隔离客户地址。PE 可在同一 MPLS 核心上同时运行 VPNv4 与 VPNv6。
 
+在 IPv4 MPLS 核心上，VPNv6 通告使用 IPv4 映射的 IPv6 下一跳，例如 `::ffff:192.0.2.13`，对应远端 PE 的 IPv4 地址。客户接口使用 IPv6，核心 IGP、LDP 和 MP-BGP 传输仍可只用 IPv4；不需要为这种 MPLS 传输给 BGP 源环回额外配置原生 IPv6 地址。会话 Established 后仍需检查 VPN 导入、标签和双向业务。
+
 <span id="examples"></span>
 
 (section-operator-10-mpls-l3vpn-l3vpn-3)=
@@ -34,9 +36,7 @@ MP-BGP 通告 VPN 前缀、Route Target 及业务标签，核心转发表用传�
 ```{toctree}
 :maxdepth: 1
 
-l3vpn/cases/example-1
 l3vpn/cases/example-2
-l3vpn/cases/example-3
 l3vpn/cases/ipv4-core-ring
 ```
 

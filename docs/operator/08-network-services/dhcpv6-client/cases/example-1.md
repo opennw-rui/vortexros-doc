@@ -1,47 +1,61 @@
 ---
-nav_title: 获取 IPv6 地址并续租
+nav_title: 从直连服务器获取 IPv6 地址
 ---
 
+# 从直连服务器获取 IPv6 地址
 
-# 获取 IPv6 地址并续租
+## 拓扑与配置条件
 
-## 拓扑
+![R1 Ethernet0 — Ethernet0 R2](example-1.svg)
 
-![R1、DHCPv6 服务器 的设备互联](example-1.svg)
+R1 Ethernet0 — Ethernet0 R2。所有接口均为三层口。R1 提供地址池，R2 作为客户端。先完成[接口准备和激活](../../../../installation/05-vpp-startup.md)，再按服务端、客户端顺序提交。只有 R1 需要启用全局 DHCP 服务器；不要在二层接入口配置 DHCP 客户端或中继。
 
-## 配置条件
+## 完整配置
 
-确认上游支持有状态地址分配或前缀委派。如果还需要默认路由，请准备 RA。
+**R1**，在系统视图录入，最后执行 `commit`、`return`：
 
-有状态地址、前缀委派以及立即续租的示例：
+```vortexros-config
+enable dhcp server
+dhcpv6 pool P123-V6-DIRECT
+address prefix 2001:db8:252:10::/120 life-time 3600 1800
+excluded-address 2001:db8:252:10::1
+quit
+interface Ethernet0
+ipv6 enable
+ipv6 address 2001:db8:252:10::1 120
+dhcpv6 server P123-V6-DIRECT
+quit
+return
+```
 
-## 配置步骤
+**R2**，在系统视图录入，最后执行 `commit`、`return`：
+
+```vortexros-config
+interface Ethernet0
+ipv6 enable
+ipv6 address auto dhcp
+quit
+ipv6 route-static 2001:db8:252:10:: 120 Ethernet0
+return
+```
+
+## Display 实测结果
+
+以下为该组配置的实际租约回显。物理端口名统一整理为上图的 EthernetX，地址、租约类型、VPN 和状态保留原始值。记录使用与 r20 相同的 DHCP 配置语义；不把另一套地址规划的结果拼入本例。
 
 ```text
-interface Ethernet 1
- ipv6 address auto dhcp
- dhcpv6 client pd CPE-PREFIX
-commit
-display dhcpv6 client interface Ethernet 1
-display dhcpv6 client prefix name CPE-PREFIX
-# 在接口视图立即请求续租：
-interface Ethernet 1
- dhcpv6 client renew
+<R2> display dhcpv6 client interface Ethernet0
+Interface   Address-Family  Role    Pool/Servers  VPN-Instance  State    Address                 Delegated-Prefix
+Ethernet0  IPv6            client                default       running  2001:db8:252:10::3/128  -
 ```
 
-`display dhcpv6 client`分别显示IA_NA地址和IA_PD委派前缀，不会用其中一个字段遮盖另一个字段。`dhcpv6 client renew`是立即执行的运行命令，不进入待提交配置或保存配置。
-
-如需在同一接口通过 RA 接受默认路由，可在接口配置 `ipv6 nd ra default-route enable`。用对应的 undo 命令撤销地址获取、前缀委派或 RA 设置。
-
-## 验证方法
-
-对照{ref}`本功能页的实测结果 <recorded-result-08-network-services-dhcpv6-client>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
-
-对照以下命令和预期结果核对设备状态。
+`running` 及实际地址说明客户端已取得租约；还需检查服务器和链路。该组实测包含客户端到网关的 ICMP 探测、续租和撤销后的地址清理。按下面的命令在自己的部署复查：
 
 ```vortexros-cli
-display dhcpv6 client interface Ethernet 1
-display dhcpv6 client prefix name CPE-PREFIX
+display dhcpv6 client interface Ethernet0
+ping ipv6 -n -c 3 -t 1000 2001:db8:252:10::1
 ```
 
-分别检查 IA_NA 和 IA_PD 的租约状态。续租后确认相应租约和业务仍可用。
+## 撤销与注意事项
+
+先在客户端撤销 `ipv6 address auto dhcp`，提交并确认地址消失，再撤销中继和服务端监听，最后删除不再引用的地址池。客户端的自动地址不会自动提供所有远端网段的路由；本例显式配置的链路路由或停用的 DHCP 路由选项应结合真实网络调整。保存前核对租约、网关和实际连通性。

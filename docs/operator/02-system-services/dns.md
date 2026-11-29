@@ -71,6 +71,8 @@ No.   IP address
 (section-operator-02-system-services-dns-4)=
 ## 注意事项
 
+系统预装 SmartDNS Release48.5，默认不启动，不影响本机 DNS 配置。本页的 `dns` 命令不配置 SmartDNS。需要使用时由管理员按原生 SmartDNS 配置及 systemd 管理；先确认监听地址和端口。
+
 配置 DHCP 地址池的 DNS 选项只影响客户端。本机解析失败时，先验证默认路由表能到达 DNS 服务器。
 
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>

@@ -36,7 +36,6 @@ NVE 指定本端 VTEP 地址，并为每个 VNI 配置远端 VTEP 列表。发�
 ```{toctree}
 :maxdepth: 1
 
-vxlan-static/cases/example-1
 vxlan-static/cases/two-vteps
 ```
 

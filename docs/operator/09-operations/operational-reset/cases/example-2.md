@@ -1,42 +1,144 @@
 ---
-nav_title: 恢复 VPP 与核对接口状态
+nav_title: 恢复 VPP 并核对转发
 ---
 
+# 恢复 VPP 并核对转发
 
-# 恢复 VPP 与核对接口状态
+## 拓扑与配置条件
 
-## 操作流程
+![R1与R2直连并发布业务环回](example-2.svg)
 
-![R1、R2 的设备互联](example-2.svg)
+先使用独立 Console 管理，确保重启服务不会失去唯一的操作入口。两端由Ethernet0直连，BGP发布各自的业务LoopBack0。恢复命令会中断对应服务，维护前确认当前配置已保存。
 
-## 配置条件
+## 完整基线配置
 
-选择影响范围最小的操作。清空动态表项或重启服务前确认业务窗口和可用的 Console。
+分别在系统视图录入以下配置并提交。
 
-在独立 Console 上操作。记录当前接口归属、管理接入和可达的业务目的。确认计划重启数据面的影响范围后执行。
+**R1**
 
-## 配置步骤
-
-```vortexros-cli
-display vpp api compatibility verbose
-display vpp interface-ownership verbose
-display vpp takeover transaction
-display service verbose
-reset service vpp
+```vortexros-config
+interface Ethernet 0
+ ip address 192.0.2.1 255.255.255.0
+#
+interface LoopBack 0
+ ip address 198.51.100.1 255.255.255.255
+#
+bgp 64512
+ router-id 198.51.100.1
+ peer 192.0.2.2 as-number 64513
+ ipv4-family unicast
+  peer 192.0.2.2 enable
+  network 198.51.100.1 255.255.255.255
+#
+return
 ```
 
-恢复后重新查看 VPP 服务、接口和最近一次接管状态。正常时原有 DPDK 接口应恢复归属，接口地址和转发表应恢复。最后从隔离对端验证双向转发。需要重新学习 MAC 时，可在维护窗口用 `reset mac-address` 清理动态表项，随后用 `display mac-address` 核对重新学习。
+**R2**
 
-## 验证方法
-
-对照{ref}`本功能页的实测结果 <recorded-result-09-operations-operational-reset>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
-
-对照以下命令和预期结果核对设备状态。
-
-```vortexros-cli
-display service verbose
-display vpp interface-ownership verbose
-display vpp takeover transaction
+```vortexros-config
+interface Ethernet 0
+ ip address 192.0.2.2 255.255.255.0
+#
+interface LoopBack 0
+ ip address 198.51.100.2 255.255.255.255
+#
+bgp 64513
+ router-id 198.51.100.2
+ peer 192.0.2.1 as-number 64512
+ ipv4-family unicast
+  peer 192.0.2.1 enable
+  network 198.51.100.2 255.255.255.255
+#
+return
 ```
 
-重启后核对服务已恢复、DPDK 接口归属正确及接管已完成，再实际测试双向转发。
+## 操作与实测结果
+
+以下是在 integrated-r20 中采集的实际结果。先确认初始邻居和业务正常，再执行最小范围的服务恢复操作。
+
+### 操作前
+
+```text
+<VortexROS> display bgp peer
+BGP local router ID : 198.51.100.1
+ Local AS number : 64512
+ Total number of peers : 1                 Peers in established state : 1
+
+  Peer            V          AS  MsgRcvd  MsgSent  OutQ  Up/Down       State       PrefRcv
+  192.0.2.2       4       64513        5        5     0  00:00:08      Established       1
+```
+
+```text
+<VortexROS> display health
+Health state              : not-ready
+Running/Actual generation : 31/31
+Reconcile state           : in-sync
+VPP API state             : connected
+Interface dataplane owner : vpp
+Takeover phase            : complete
+Active alarms             : 0
+Foundation recovery       : ready
+Routing recovery          : not-ready
+Services recovery         : not-ready
+```
+
+```text
+<VortexROS> ping -c 3 198.51.100.2
+PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.
+64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=0.541 ms
+64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.601 ms
+64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.613 ms
+
+--- 198.51.100.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2039ms
+rtt min/avg/max/mdev = 0.541/0.585/0.613/0.031 ms
+```
+
+### 操作后
+
+```text
+<VortexROS> reset service vpp
+Warning: vpp will restart. Continue? [Y/N]:
+apply complete
+Info: VPP restarted and current running configuration reconciled by vortexrosd.
+```
+
+```text
+<VortexROS> display bgp peer
+BGP local router ID : 198.51.100.1
+ Local AS number : 64512
+ Total number of peers : 1                 Peers in established state : 1
+
+  Peer            V          AS  MsgRcvd  MsgSent  OutQ  Up/Down       State       PrefRcv
+  192.0.2.2       4       64513       10       10     0  00:00:07      Established       1
+```
+
+```text
+<VortexROS> display health
+Health state              : ready
+Running/Actual generation : 31/31
+Reconcile state           : in-sync
+VPP API state             : connected
+Interface dataplane owner : vpp
+Takeover phase            : complete
+Active alarms             : 0
+Foundation recovery       : ready
+Routing recovery          : ready
+Services recovery         : ready
+```
+
+```text
+<VortexROS> ping -c 3 198.51.100.2
+PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.
+64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=0.700 ms
+64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.564 ms
+64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.776 ms
+
+--- 198.51.100.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2052ms
+rtt min/avg/max/mdev = 0.564/0.680/0.776/0.087 ms
+```
+
+## 注意事项
+
+服务启动不等于邻居和转发已经恢复。本例同时确认BGP重新 Established、健康状态和远端业务探测。真实维护还应重查设备实际使用的VPN、隧道或网关。不要把重启服务当作每次配置后必须执行的步骤。
