@@ -1,0 +1,2531 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vbdif 网关通告 &mdash; VortexROS 用户手册</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/manual.css?v=b00d9107" />
+
+  
+    <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/examples/06-tunnels-evpn-gateway/" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=c7b72b5c"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex/" />
+    <link rel="search" title="搜索" href="../../search/" />
+    <link rel="next" title="双 VTEP 的桥域网关" href="../../operator/06-tunnels/evpn-gateway/cases/two-pe/" />
+    <link rel="prev" title="三PE、独立RR与双归CE的完整配置" href="../../operator/06-tunnels/evpn-multihoming/cases/all-active-rr/" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+<a class="manual-brand" href="../../">VortexROS 用户手册</a>
+<div class="manual-release">v0.1.0-dev</div>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div>
+<div class="manual-menu" role="navigation" aria-label="功能目录">
+  
+<a href="../../">首页</a>
+
+  
+  
+  
+  <details class="manual-category" open>
+    <summary>配置案例</summary>
+    <div class="manual-children">
+      
+<a href="../">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>接口</summary>
+    <div class="manual-children">
+      
+<a href="../interfaces/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>Eth-Trunk 链路聚合</summary>
+    <div class="manual-children">
+      
+<a href="../03-interfaces-l2-eth-trunk/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/eth-trunk/cases/example-2/">两台设备双链路 LACP</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>802.1Q 与 QinQ 三层子接口</summary>
+    <div class="manual-children">
+      
+<a href="../03-interfaces-l2-subinterfaces/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/subinterfaces/cases/example-1/">双标签 QinQ 三层终结</a>
+
+  
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/subinterfaces/cases/example-2/">两端的 802.1Q 三层子接口</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>二层交换</summary>
+    <div class="manual-children">
+      
+<a href="../layer2-switching/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>VLAN 二层交换</summary>
+    <div class="manual-children">
+      
+<a href="../03-interfaces-l2-vlan/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/vlan/cases/hybrid/">Hybrid 接口的带标签与无标签业务</a>
+
+  
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/vlan/cases/full-trunk/">让两条 Trunk 同时承载 4094 个 VLAN</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>QinQ 二层接入</summary>
+    <div class="manual-children">
+      
+<a href="../03-interfaces-l2-qinq/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/subinterfaces/cases/example-3/">灵活 QinQ 二层接入与不匹配流量</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MAC 地址表</summary>
+    <div class="manual-children">
+      
+<a href="../03-interfaces-l2-mac-table/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/mac-table/cases/example-1/">调整动态 MAC 老化时间</a>
+
+  
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/mac-table/cases/example-2/">配置静态 MAC 表项</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>Bridge Domain</summary>
+    <div class="manual-children">
+      
+<a href="../03-interfaces-l2-bridge-domain/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/bridge-domain/cases/example-1/">普通 VLAN 接入桥域与 Vbdif 网关</a>
+
+  
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/bridge-domain/cases/example-2/">桥域与 Vbdif 网关</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>ARP</summary>
+    <div class="manual-children">
+      
+<a href="../topics-arp/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>ARP</summary>
+    <div class="manual-children">
+      
+<a href="../03-interfaces-l2-arp/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/arp/cases/example-2/">桥域静态 ARP 与超时撤销</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>ARP-Proxy</summary>
+    <div class="manual-children">
+      
+<a href="../03-interfaces-l2-arp-proxy/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/arp/cases/example-1/">配置代理 ARP 地址范围</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>IPv6</summary>
+    <div class="manual-children">
+      
+<a href="../topics-ipv6/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>IPv6 邻居发现与静态邻居</summary>
+    <div class="manual-children">
+      
+<a href="../03-interfaces-l2-ipv6-neighbor-discovery/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/ipv6-neighbor-discovery/cases/example-1/">设置静态 IPv6 邻居与老化</a>
+
+  
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/ipv6-neighbor-discovery/cases/example-2/">按 VPN 或接口定位邻居</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>IPv6 路由通告与 SLAAC</summary>
+    <div class="manual-children">
+      
+<a href="../04-ip-routing-ipv6-router-advertisement/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/04-ip-routing/ipv6-router-advertisement/cases/example-1/">接收 RA 并取得 SLAAC 地址</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>静态路由</summary>
+    <div class="manual-children">
+      
+<a href="../static-routing/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>IPv4 与 IPv6 静态路由</summary>
+    <div class="manual-children">
+      
+<a href="../04-ip-routing-static-routes/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/04-ip-routing/static-routes/cases/example-2/">双栈主机路由与回程</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>静态路由组</summary>
+    <div class="manual-children">
+      
+<a href="../04-ip-routing-static-route-groups/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/04-ip-routing/static-route-groups/cases/example-1/">创建手工路由组</a>
+
+  
+  
+  
+  
+<a href="../../operator/04-ip-routing/static-route-groups/cases/example-2/">从本地文件读取路由组</a>
+
+  
+  
+  
+  
+<a href="../../operator/04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>动态路由</summary>
+    <div class="manual-children">
+      
+<a href="../05-dynamic-routing/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>OSPF（IPv4）</summary>
+    <div class="manual-children">
+      
+<a href="../05-dynamic-routing-ospf/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/ospf/cases/example-2/">使用接口命令激活 OSPF</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/ospf/cases/example-3/">三节点 NSSA 与双栈外部路由</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/ospf/cases/area-zero-adjacency/">两台设备建立 Area 0 邻接</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/ospf/cases/vpn-adjacency/">在管理 VPN 内建立独立 OSPF 邻居</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>OSPFv3（IPv6）</summary>
+    <div class="manual-children">
+      
+<a href="../05-dynamic-routing-ospfv3/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/ospfv3/cases/example-2/">双节点 OSPFv3 发布 IPv6 环回</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>IS-IS</summary>
+    <div class="manual-children">
+      
+<a href="../05-dynamic-routing-isis/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/isis/cases/example-1/">在指定 VPN 启用双栈 IS-IS</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/isis/cases/example-2/">Level-2 双栈邻接与路由</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>RIP（IPv4）</summary>
+    <div class="manual-children">
+      
+<a href="../05-dynamic-routing-rip/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/rip/cases/example-2/">RIPv2 两端交换 IPv4 前缀</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>RIPng（IPv6）</summary>
+    <div class="manual-children">
+      
+<a href="../05-dynamic-routing-ripng/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/ripng/cases/example-1/">配置 VPN 实例的 RIPng</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/ripng/cases/example-2/">RIPng 两端交换 IPv6 环回</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>BGP 与 MP-BGP</summary>
+    <div class="manual-children">
+      
+<a href="../05-dynamic-routing-bgp/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/bgp/cases/example-2/">邻居组与 TCP MD5 认证</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/bgp/cases/example-3/">VPN 内的双栈 BGP 邻居与前缀</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/bgp/cases/example-4/">直连 eBGP 双向发布环回地址</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>VRRP</summary>
+    <div class="manual-children">
+      
+<a href="../05-dynamic-routing-vrrp/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>VRRP</summary>
+    <div class="manual-children">
+      
+<a href="../05-dynamic-routing-vrrp-ipv4/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/vrrp/cases/example-1/">IPv4 VRRPv2 与链路跟踪切换</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/vrrp/cases/dual-stack-vrrp-unicast/">双栈 VRRPv3 单播与恢复</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>VRRP6</summary>
+    <div class="manual-children">
+      
+<a href="../05-dynamic-routing-vrrp-ipv6/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/vrrp/cases/example-2/">IPv6 VRRP 与链路跟踪切换</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>BFD 快速故障检测</summary>
+    <div class="manual-children">
+      
+<a href="../05-dynamic-routing-bfd/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/bfd/cases/example-3/">直连双端独立 BFD 会话</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/bfd/cases/example-4/">OSPFv3 联动 BFD</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>IP Tunnel</summary>
+    <div class="manual-children">
+      
+<a href="../topics-ip-tunnel/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>GRE Tunnel</summary>
+    <div class="manual-children">
+      
+<a href="../06-tunnels-gre/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/06-tunnels/gre/cases/default-routing-table/">默认路由表中的双端 GRE</a>
+
+  
+  
+  
+  
+<a href="../../operator/06-tunnels/gre/cases/vpn-underlay/">使用 VPN 实例作为 GRE 底层</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>IPIP Tunnel</summary>
+    <div class="manual-children">
+      
+<a href="../06-tunnels-ip-in-ip/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/06-tunnels/ip-in-ip/cases/ipv4-over-ipv4/">IPv4 业务经 IPv4 底层</a>
+
+  
+  
+  
+  
+<a href="../../operator/06-tunnels/ip-in-ip/cases/ipv6-over-ipv4/">IPv6 业务经 IPv4 底层</a>
+
+  
+  
+  
+  
+<a href="../../operator/06-tunnels/ip-in-ip/cases/ipv4-over-ipv6/">IPv4 业务经 IPv6 底层</a>
+
+  
+  
+  
+  
+<a href="../../operator/06-tunnels/ip-in-ip/cases/ipv6-over-ipv6/">IPv6 业务经 IPv6 底层</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>静态 VXLAN</summary>
+    <div class="manual-children">
+      
+<a href="../06-tunnels-vxlan-static/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/06-tunnels/vxlan-static/cases/two-vteps/">两个 VTEP 的静态二层互通</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>WireGuard</summary>
+    <div class="manual-children">
+      
+<a href="../06-tunnels-wireguard/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/06-tunnels/wireguard/cases/example-1/">双端 WireGuard 与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../../operator/06-tunnels/wireguard/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>AmneziaWG</summary>
+    <div class="manual-children">
+      
+<a href="../06-tunnels-amneziawg/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/06-tunnels/amneziawg/cases/example-1/">双端 AmneziaWG 2.0 参数与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../../operator/06-tunnels/amneziawg/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MPLS</summary>
+    <div class="manual-children">
+      
+<a href="../10-mpls-l3vpn/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>L3VPN</summary>
+    <div class="manual-children">
+      
+<a href="../topics-mpls-services/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>MPLS 核心转发</summary>
+    <div class="manual-children">
+      
+<a href="../10-mpls-l3vpn-mpls/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/10-mpls-l3vpn/mpls/cases/example-2/">MPLS Uniform 与 Pipe TTL</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>LDP 标签分发</summary>
+    <div class="manual-children">
+      
+<a href="../10-mpls-l3vpn-ldp/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/10-mpls-l3vpn/ldp/cases/example-2/">两端建立 MPLS 与 LDP 标签路径</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MPLS L3VPN、VPNv4 与 VPNv6</summary>
+    <div class="manual-children">
+      
+<a href="../10-mpls-l3vpn-l3vpn/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/10-mpls-l3vpn/l3vpn/cases/example-2/">IPv4 核心上的 VPNv4、VPNv6 与 6PE</a>
+
+  
+  
+  
+  
+<a href="../../operator/10-mpls-l3vpn/l3vpn/cases/ipv4-core-ring/">IPv4 骨干环网、双栈业务与链路切换</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category" open>
+    <summary>EVPN</summary>
+    <div class="manual-children">
+      
+<a href="../06-tunnels-evpn/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>动态 VXLAN 与二层学习</summary>
+    <div class="manual-children">
+      
+<a href="../06-tunnels-vxlan-evpn/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/06-tunnels/vxlan-evpn/cases/example-2/">两个 VTEP 的BD 与动态学习</a>
+
+  
+  
+  
+  
+<a href="../../operator/06-tunnels/vxlan-evpn/cases/example-3/">普通 VLAN 与BD 并存、隔离及恢复</a>
+
+  
+  
+  
+  
+<a href="../../operator/06-tunnels/vxlan-evpn/cases/two-bridge-domains/">双 BD 的接入与独立撤销</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>All-Active 多归属</summary>
+    <div class="manual-children">
+      
+<a href="../06-tunnels-evpn-multihoming/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/06-tunnels/evpn-multihoming/cases/all-active-rr/">三PE、独立RR与双归CE的完整配置</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category" open>
+    <summary>Vbdif 网关通告</summary>
+    <div class="manual-children">
+      
+<a href="#" aria-current="page">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/06-tunnels/evpn-gateway/cases/two-pe/">双 VTEP 的桥域网关</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>ACL</summary>
+    <div class="manual-children">
+      
+<a href="../07-policy-acl/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/07-policy/acl/cases/tcp-permit-deny/">按 TCP 端口允许与拒绝访问</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>接口 QoS 限速</summary>
+    <div class="manual-children">
+      
+<a href="../07-policy-interface-qos/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/07-policy/interface-qos/cases/outbound-car/">三层出口限速与撤销</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>TCP MSS</summary>
+    <div class="manual-children">
+      
+<a href="../07-policy-tcp-mss/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/07-policy/tcp-mss/cases/example-1/">自动与固定 TCP MSS</a>
+
+  
+  
+  
+  
+<a href="../../operator/07-policy/tcp-mss/cases/example-2/">双端 GRE 的 IPv4/IPv6 MSS 调整</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MQC</summary>
+    <div class="manual-children">
+      
+<a href="../07-policy-mqc/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/07-policy/mqc/cases/example-1/">基于 ACL 的分类、CAR 与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../operator/07-policy/mqc/cases/example-2/">按 TCP 端口选择 VPN 的出口</a>
+
+  
+  
+  
+  
+<a href="../../operator/07-policy/mqc/cases/example-3/">标记 TCP 流量并原位修改匹配条件</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>NAT</summary>
+    <div class="manual-children">
+      
+<a href="../07-policy-nat/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/07-policy/nat/cases/example-1/">使用接口地址进行 PAT</a>
+
+  
+  
+  
+  
+<a href="../../operator/07-policy/nat/cases/outbound-pat/">使用地址池进行 PAT</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>Control-Plane Policy</summary>
+    <div class="manual-children">
+      
+<a href="../07-policy-control-plane-policy/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/07-policy/control-plane-policy/cases/dual-stack-input/">双栈本机访问控制与过境转发</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCP</summary>
+    <div class="manual-children">
+      
+<a href="../topics-dhcp/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv4</summary>
+    <div class="manual-children">
+      
+<a href="../topics-dhcpv4/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv4 服务器</summary>
+    <div class="manual-children">
+      
+<a href="../08-network-services-dhcpv4-server/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/08-network-services/dhcpv4-server/cases/example-1/">接口地址池与直连客户端</a>
+
+  
+  
+  
+  
+<a href="../../operator/08-network-services/dhcpv4-server/cases/vpn-static-lease/">在 VPN 实例内分配固定 IPv4 租约</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv4 中继</summary>
+    <div class="manual-children">
+      
+<a href="../08-network-services-dhcpv4-relay/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/08-network-services/dhcpv4-relay/cases/example-2/">全局地址池、三节点中继与回程</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
+    <div class="manual-children">
+      
+<a href="../topics-dhcpv6/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6 客户端与前缀委派</summary>
+    <div class="manual-children">
+      
+<a href="../08-network-services-dhcpv6-client/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/08-network-services/dhcpv6-client/cases/example-1/">从直连服务器获取 IPv6 地址</a>
+
+  
+  
+  
+  
+<a href="../../operator/08-network-services/dhcpv6-client/cases/example-2/">PD-only 前缀委派与下游地址</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6 中继</summary>
+    <div class="manual-children">
+      
+<a href="../08-network-services-dhcpv6-relay/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/08-network-services/dhcpv6-relay/cases/example-1/">指定地址中继的完整租约案例</a>
+
+  
+  
+  
+  
+<a href="../../operator/08-network-services/dhcpv6-relay/cases/example-2/">上联接口模式与三节点租约</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>本机 DNS 解析</summary>
+    <div class="manual-children">
+      
+<a href="../02-system-services-dns/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/02-system-services/dns/cases/example-1/">配置本机 DNS 服务器</a>
+
+  
+  
+  
+  
+<a href="../../operator/02-system-services/dns/cases/example-2/">使用管理域名及搜索后缀</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>NTP 时间同步</summary>
+    <div class="manual-children">
+      
+<a href="../02-system-services-ntp/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/02-system-services/ntp/cases/example-1/">设置 IPv4 与 IPv6 时间源</a>
+
+  
+  
+  
+  
+<a href="../../operator/02-system-services/ntp/cases/example-2/">在不同 VPN 使用相同时间源地址</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>LLDP 邻居发现</summary>
+    <div class="manual-children">
+      
+<a href="../08-network-services-lldp/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/08-network-services/lldp/cases/example-1/">启用 LLDP 并识别两条直连链路</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>SNMP 监控</summary>
+    <div class="manual-children">
+      
+<a href="../08-network-services-snmp/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/08-network-services/snmp/cases/example-1/">用 SNMPv2c 核对监听</a>
+
+  
+  
+  
+  
+<a href="../../operator/08-network-services/snmp/cases/example-2/">管理 VPN 内的 SNMPv3 轮询</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>日志中心</summary>
+    <div class="manual-children">
+      
+<a href="../operations-logs/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/operations/logs/cases/example-2/">用接口变更核对日志与告警</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>运行监控与维护</summary>
+    <div class="manual-children">
+      
+<a href="../09-operations/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>清理运行状态与服务恢复</summary>
+    <div class="manual-children">
+      
+<a href="../09-operations-operational-reset/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/09-operations/operational-reset/cases/example-1/">恢复 BGP 并核对邻居和业务</a>
+
+  
+  
+  
+  
+<a href="../../operator/09-operations/operational-reset/cases/example-2/">恢复 VPP 并核对转发</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>Docker</summary>
+    <div class="manual-children">
+      
+<a href="../11-applications/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>Docker 网络与端口发布</summary>
+    <div class="manual-children">
+      
+<a href="../11-applications-application-network/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/11-applications/application-network/cases/example-1/">创建内部双栈网络</a>
+
+  
+  
+  
+  
+<a href="../../operator/11-applications/application-network/cases/example-2/">用 Compose 发布容器端口</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>安装、升级与救援</summary>
+    <div class="manual-children">
+      
+<a href="../../installation/">概览</a>
+
+      
+  
+  
+  
+<a href="../../installation/00-planning/">部署规划</a>
+
+  
+  
+  
+  
+<a href="../../installation/01-management-safety/">管理通道与控制台</a>
+
+  
+  
+  
+  
+<a href="../../installation/02-backends/">系统与数据面组件</a>
+
+  
+  
+  
+  
+<a href="../../installation/03-install-vortexros/">从 Live ISO 安装</a>
+
+  
+  
+  
+  
+<a href="../../installation/06-first-start/">快速入门：首次启动与管理接入</a>
+
+  
+  
+  
+  
+<a href="../../installation/04-system-services/">系统服务与状态</a>
+
+  
+  
+  
+  
+<a href="../../installation/05-vpp-startup/">配置和激活数据面</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>验签、升级、回退与救援</summary>
+    <div class="manual-children">
+      
+<a href="../../installation/07-upgrade-uninstall/">概览</a>
+
+      
+  
+  
+  
+<a href="../../installation/software-upgrade/">签名镜像升级</a>
+
+  
+  
+  
+  
+<a href="../../installation/software-rollback/">回退与删除系统镜像</a>
+
+  
+  
+  
+  
+<a href="../../installation/system-recovery/">通过控制台进入救援</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../installation/08-hardware-acceptance/">真机验收</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>命令行与配置管理</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/01-cli/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/01-cli/navigation/">命令行视图、帮助与过滤</a>
+
+  
+  
+  
+  
+<a href="../../operator/01-cli/configuration/">提交与保存配置</a>
+
+  
+  
+  
+  
+<a href="../../operator/01-cli/configuration-files/">配置备份、导入与启动文件</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>基本系统设置</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/02-system-services/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/02-system-services/identity/">设备名称与登录提示</a>
+
+  
+  
+  
+  
+<a href="../../operator/02-system-services/timezone/">系统时区</a>
+
+  
+  
+  
+  
+<a href="../../operator/02-system-services/licensing/">离线设备授权</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../operator/02-system-services/local-aaa/">本地 AAA 与用户权限</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>OpenSSH</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/topics/management-access/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/02-system-services/ssh/">SSH</a>
+
+  
+  
+  
+  
+<a href="../../operator/02-system-services/stelnet/">STelnet</a>
+
+  
+  
+  
+  
+<a href="../../operator/02-system-services/scp/">SCP</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>接口</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/interfaces/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/interfaces/features/">功能特性</a>
+
+  
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/physical-interfaces/">物理接口与硬件卸载</a>
+
+  
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/eth-trunk/">Eth-Trunk 链路聚合</a>
+
+  
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/loopback/">LoopBack 接口</a>
+
+  
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/subinterfaces/">802.1Q 与 QinQ 三层子接口</a>
+
+  
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/vlanif/">Vlanif 三层网关</a>
+
+  
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/vbdif/">Vbdif 三层网关</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>二层交换</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/layer2-switching/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/vlan/">VLAN 二层交换</a>
+
+  
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/qinq/">QinQ 二层接入</a>
+
+  
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/mac-table/">MAC 地址表</a>
+
+  
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/bridge-domain/">Bridge Domain</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>IP 接入</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/ip-access/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/04-ip-routing/ip-addresses/">IPv4 与 IPv6 接口地址</a>
+
+  
+  
+  
+  
+<a href="../../operator/04-ip-routing/vpn-instance/">VPN 实例与路由隔离</a>
+
+  
+  
+  
+  
+<a href="../../operator/04-ip-routing/urpf/">uRPF 反向路径检查</a>
+
+  
+  
+  
+  
+<a href="../../operator/04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>ARP</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/topics/arp/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/arp/">ARP</a>
+
+  
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/arp-proxy/">ARP-Proxy</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>IPv6</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/topics/ipv6/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/03-interfaces-l2/ipv6-neighbor-discovery/">IPv6 邻居发现与静态邻居</a>
+
+  
+  
+  
+  
+<a href="../../operator/04-ip-routing/ipv6-router-advertisement/">IPv6 路由通告与 SLAAC</a>
+
+  
+  
+  
+  
+<a href="../../operator/04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>静态路由</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/static-routing/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/04-ip-routing/static-routes/">IPv4 与 IPv6 静态路由</a>
+
+  
+  
+  
+  
+<a href="../../operator/04-ip-routing/static-route-groups/">静态路由组</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>动态路由</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/05-dynamic-routing/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/ospf/">OSPF（IPv4）</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/ospfv3/">OSPFv3（IPv6）</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/isis/">IS-IS</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/rip/">RIP（IPv4）</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/ripng/">RIPng（IPv6）</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/bgp/">BGP 与 MP-BGP</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/route-policy/">前缀列表与路由策略</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>VRRP</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/05-dynamic-routing/vrrp/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/vrrp/ipv4/">VRRP</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/vrrp/ipv6/">VRRP6</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/bfd/">BFD 快速故障检测</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>IP Tunnel</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/topics/ip-tunnel/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/06-tunnels/gre/">GRE Tunnel</a>
+
+  
+  
+  
+  
+<a href="../../operator/06-tunnels/ip-in-ip/">IPIP Tunnel</a>
+
+  
+  
+  
+  
+<a href="../../operator/06-tunnels/vxlan-static/">静态 VXLAN</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../operator/06-tunnels/wireguard/">WireGuard</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>AmneziaWG</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/06-tunnels/amneziawg/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../operator/06-tunnels/amneziawg/versions/">版本差异与参数对照</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MPLS</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/10-mpls-l3vpn/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>L3VPN</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/topics/mpls-services/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/10-mpls-l3vpn/mpls/">MPLS 核心转发</a>
+
+  
+  
+  
+  
+<a href="../../operator/10-mpls-l3vpn/ldp/">LDP 标签分发</a>
+
+  
+  
+  
+  
+<a href="../../operator/10-mpls-l3vpn/l3vpn/">MPLS L3VPN、VPNv4 与 VPNv6</a>
+
+  
+  
+  
+  
+<a href="../../operator/10-mpls-l3vpn/6pe/">6PE IPv6 标签路由</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>EVPN</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/06-tunnels/evpn/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/06-tunnels/vxlan-evpn/">动态 VXLAN 与二层学习</a>
+
+  
+  
+  
+  
+<a href="../../operator/06-tunnels/evpn-type5/">Type-5 租户路由</a>
+
+  
+  
+  
+  
+<a href="../../operator/06-tunnels/evpn-multihoming/">All-Active 多归属</a>
+
+  
+  
+  
+  
+<a href="../../operator/06-tunnels/evpn-gateway/">Vbdif 网关通告</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../operator/07-policy/acl/">ACL</a>
+
+  
+  
+  
+  
+<a href="../../operator/07-policy/interface-qos/">接口 QoS 限速</a>
+
+  
+  
+  
+  
+<a href="../../operator/07-policy/tcp-mss/">TCP MSS</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>MQC</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/07-policy/mqc/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../operator/07-policy/mqc/classifier/">流分类</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>流行为</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/07-policy/mqc/behavior/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/07-policy/mqc/car/">CAR 分类限速</a>
+
+  
+  
+  
+  
+<a href="../../operator/07-policy/mqc/remark/">DSCP 重标记</a>
+
+  
+  
+  
+  
+<a href="../../operator/07-policy/mqc/redirect/">策略重定向与跨 VPN 查路</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../operator/07-policy/mqc/policy/">流策略</a>
+
+  
+  
+  
+  
+<a href="../../operator/07-policy/mqc/policy-attachment/">接口与 VLAN 应用</a>
+
+  
+  
+  
+  
+<a href="../../operator/07-policy/mqc/verification/">查询与维护</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../operator/07-policy/nat/">NAT</a>
+
+  
+  
+  
+  
+<a href="../../operator/07-policy/control-plane-policy/">Control-Plane Policy</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCP</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/topics/dhcp/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv4</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/topics/dhcpv4/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/08-network-services/dhcpv4-server/">DHCPv4 服务器</a>
+
+  
+  
+  
+  
+<a href="../../operator/08-network-services/dhcpv4-client/">DHCPv4 客户端</a>
+
+  
+  
+  
+  
+<a href="../../operator/08-network-services/dhcpv4-relay/">DHCPv4 中继</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/topics/dhcpv6/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/08-network-services/dhcpv6-server/">DHCPv6 服务器</a>
+
+  
+  
+  
+  
+<a href="../../operator/08-network-services/dhcpv6-client/">DHCPv6 客户端与前缀委派</a>
+
+  
+  
+  
+  
+<a href="../../operator/08-network-services/dhcpv6-relay/">DHCPv6 中继</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../operator/02-system-services/dns/">本机 DNS 解析</a>
+
+  
+  
+  
+  
+<a href="../../operator/02-system-services/ntp/">NTP 时间同步</a>
+
+  
+  
+  
+  
+<a href="../../operator/08-network-services/lldp/">LLDP 邻居发现</a>
+
+  
+  
+  
+  
+<a href="../../operator/08-network-services/snmp/">SNMP 监控</a>
+
+  
+  
+  
+  
+<a href="../../operator/operations/logs/">日志中心</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>运行监控与维护</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/09-operations/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/09-operations/service-health/">服务状态与监听端口</a>
+
+  
+  
+  
+  
+<a href="../../operator/09-operations/resource-usage/">CPU、内存与数据面资源</a>
+
+  
+  
+  
+  
+<a href="../../operator/09-operations/connectivity/">Ping、Tracert 与 MTR 连通性诊断</a>
+
+  
+  
+  
+  
+<a href="../../operator/09-operations/backup-support/">脱敏支持包与加密备份</a>
+
+  
+  
+  
+  
+<a href="../../operator/09-operations/operational-reset/">清理运行状态与服务恢复</a>
+
+  
+  
+  
+  
+<a href="../../operator/09-operations/factory-reset/">配置恢复与出厂重置</a>
+
+  
+  
+  
+  
+<a href="../../operator/09-operations/power/">重启与关机</a>
+
+  
+  
+  
+  
+<a href="../../operator/09-operations/network-scenarios/">组网与验证案例索引</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>Docker</summary>
+    <div class="manual-children">
+      
+<a href="../../operator/11-applications/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/11-applications/installed-apps/">Docker 与 Compose</a>
+
+  
+  
+  
+  
+<a href="../../operator/11-applications/application-network/">Docker 网络与端口发布</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../operator/reference/commands/">VortexROS 全命令参考</a>
+
+  
+  
+
+</div>
+<details class="manual-resources">
+  <summary>版本与资源 <span>v0.1.0-dev</span></summary>
+  <ul>
+    <li><a href="../../">当前手册（简体中文）</a></li>
+    <li><a href="../../installation/">安装与升级</a></li>
+    <li><a href="../../operator/reference/commands/">全命令参考</a></li>
+  </ul>
+</details>
+
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../">VortexROS 用户手册</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../">配置案例</a></li>
+          <li class="breadcrumb-item"><a href="../06-tunnels-evpn/">EVPN</a></li>
+      <li class="breadcrumb-item active">Vbdif 网关通告</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="vbdif">
+<h1>Vbdif 网关通告<a class="headerlink" href="#vbdif" title="Link to this heading"></a></h1>
+<p>本节收录Vbdif 网关通告的完整组网案例。每个案例说明设备互联、地址与接口、配置条件、完整配置和实际验证结果。 功能原理、通用配置项与注意事项见 <a class="reference internal" href="../../operator/06-tunnels/evpn-gateway/"><span class="std std-doc">Vbdif 网关通告</span></a>。</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../operator/06-tunnels/evpn-gateway/cases/two-pe/">双 VTEP 的桥域网关</a></li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="../../operator/06-tunnels/evpn-multihoming/cases/all-active-rr/" class="btn btn-neutral float-left" title="三PE、独立RR与双归CE的完整配置" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../../operator/06-tunnels/evpn-gateway/cases/two-pe/" class="btn btn-neutral float-right" title="双 VTEP 的桥域网关" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ 
+<script>
+  const legacySection = Array.from(document.querySelectorAll('[data-section-moved]'))
+    .find(section => (section.dataset.legacyId || section.id) === location.hash.slice(1));
+  if (legacySection) {
+    location.replace(legacySection.querySelector('a').href);
+  }
+  const currentFeature = document.querySelector('.manual-menu [aria-current]');
+  if (currentFeature) {
+    currentFeature.scrollIntoView({ block: 'nearest' });
+  }
+</script>
+
+
+</body>
+</html>
