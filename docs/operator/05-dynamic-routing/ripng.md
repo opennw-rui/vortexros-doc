@@ -31,12 +31,7 @@ RIPng 根据跳数发布 IPv6 路由，可在独立 VPN 内运行。
 
 准备已配置 IPv6 的链路。如果使用 BLUE，先创建并配置相应的 IPv6 VPN 实例。
 
-```{toctree}
-:maxdepth: 1
-
-ripng/cases/example-1
-ripng/cases/example-2
-```
+[查看配置案例](/examples/05-dynamic-routing-ripng.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-05-dynamic-routing-ripng)=
 ### 通用验证

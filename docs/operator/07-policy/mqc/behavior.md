@@ -1,9 +1,8 @@
 ---
-nav_title: 流行为与动作组合
-nav_feature: true
+nav_title: 流行为
 ---
 
-# 流行为与动作组合
+# 流行为
 
 ## 功能介绍
 
@@ -34,6 +33,16 @@ display traffic policy user-defined WEB-POLICY
 
 逐项检查 CAR、Marking、Redirecting 与策略关联。显示的参数正确之后，继续检查实际丢弃、速率或线侧标记。
 
+## 行为配置
+
+```{toctree}
+:maxdepth: 1
+
+car
+remark
+redirect
+```
+
 ## 注意事项
 
-`undo remark dscp`、`undo redirect` 或 `undo car` 只撤销相应动作。删除整个行为之前，先在策略中解除分类器与行为的关联。撤销与修改都需要提交。
+`undo remark dscp`、`undo redirect` 或 `undo car` 只撤销相应动作。删除整个行为之前，先在策略中解除分类器与行为的关联。撤销与修改都需要提交。动作组合的先后见 [接口功能特性](../../interfaces/features.md)。

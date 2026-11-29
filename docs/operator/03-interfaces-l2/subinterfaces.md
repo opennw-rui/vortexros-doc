@@ -31,12 +31,7 @@ nav_feature: true
 
 确保父接口按三层模式工作。对端须发送与相应子接口匹配的单标签或双标签。
 
-```{toctree}
-:maxdepth: 1
-
-subinterfaces/cases/example-1
-subinterfaces/cases/example-2
-```
+[查看配置案例](/examples/03-interfaces-l2-subinterfaces.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 按双标签条件做二层桥接时，参见 [QinQ 二层接入](qinq.md)中的灵活 QinQ 案例。
 

@@ -1,12 +1,12 @@
 ---
-nav_title: TCP MSS 调整
+nav_title: TCP MSS
 nav_overview: 介绍
 nav_feature: true
 ---
 
 
 (section-operator-07-policy-tcp-mss-1)=
-# TCP MSS 调整
+# TCP MSS
 
 <span id="overview"></span>
 
@@ -31,12 +31,7 @@ MSS 约束 TCP 对端可发送的最大数据段，主要在 SYN 协商时出现
 
 仅在三层接口或受支持的隧道上配置。核对路径 MTU，以及 TCP 流量的实际入口和出口。
 
-```{toctree}
-:maxdepth: 1
-
-tcp-mss/cases/example-1
-tcp-mss/cases/example-2
-```
+[查看配置案例](/examples/07-policy-tcp-mss.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-07-policy-tcp-mss)=
 ### 通用验证

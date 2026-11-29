@@ -31,13 +31,7 @@ nav_feature: true
 
 提前准备源文件或 URL、下一跳和 VPN。大批量变更前准备可用的回退配置。
 
-```{toctree}
-:maxdepth: 1
-
-static-route-groups/cases/example-1
-static-route-groups/cases/example-2
-static-route-groups/cases/example-3
-```
+[查看配置案例](/examples/04-ip-routing-static-route-groups.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-04-ip-routing-static-route-groups)=
 ### 通用验证

@@ -21,6 +21,17 @@ IPv6 用邻居请求与通告解析同链路地址、维护可达性。解析状
 
 可按接口和 VPN 查询动态 IPv6 邻居，并可配置静态 IPv6 到 MAC 映射及邻居表老化。
 
+### 邻居发现与地址配置的边界
+
+| 过程 | 作用 | 验证重点 |
+| --- | --- | --- |
+| NS/NA | 邻居请求与通告，用于链路层解析和可达性维护 | IPv6、MAC、接口、VPN 与邻居状态相互对应。 |
+| DAD | 在链路上检查地址是否重复 | 不能把地址配置已提交当作地址已可用于业务。 |
+| 邻居可达性 | 随请求、反馈和老化改变状态 | 看到 STALE 不等于已经断链，应结合后续探测与流量。 |
+| 链路本地作用域 | `fe80::` 地址只在具体链路有意义 | 同时指定或读取接口，不能跨接口仅按地址判断下一跳。 |
+| 静态邻居 | 固定 IPv6、MAC 与接口的关联 | 不证明对端在线；撤销静态项后再检查动态解析是否恢复。 |
+| RA 与 SLAAC | 通告路由器、前缀并用于无状态地址配置 | 不属于静态邻居配置；从 IPv6 下的 RA/SLAAC 页面单独配置。 |
+
 <span id="examples"></span>
 
 (section-operator-03-interfaces-l2-ipv6-neighbor-discovery-3)=
@@ -31,12 +42,7 @@ IPv6 用邻居请求与通告解析同链路地址、维护可达性。解析状
 
 选定三层接口并确认对端 IPv6 和单播 MAC 地址。动态表项由流量学习。
 
-```{toctree}
-:maxdepth: 1
-
-ipv6-neighbor-discovery/cases/example-1
-ipv6-neighbor-discovery/cases/example-2
-```
+[查看配置案例](/examples/03-interfaces-l2-ipv6-neighbor-discovery.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-03-interfaces-l2-ipv6-neighbor-discovery)=
 ### 通用验证

@@ -31,12 +31,7 @@ nav_feature: true
 
 准备三层接口及可用地址范围。一个地址池只绑定同一 VPN 内的一个服务接口。交换端口所在的网段应使用对应 Vlanif 提供 DHCP。
 
-```{toctree}
-:maxdepth: 1
-
-dhcpv4-server/cases/example-1
-dhcpv4-server/cases/vpn-static-lease
-```
+[查看配置案例](/examples/08-network-services-dhcpv4-server.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-08-network-services-dhcpv4-server)=
 ### 通用验证

@@ -1,12 +1,12 @@
 ---
-nav_title: WireGuard 隧道
+nav_title: WireGuard
 nav_overview: 介绍
 nav_feature: true
 ---
 
 
 (section-operator-06-tunnels-wireguard-1)=
-# WireGuard 隧道
+# WireGuard
 
 <span id="overview"></span>
 
@@ -35,12 +35,7 @@ PHY up 要求 profile 和密钥就绪且隧道已启用，Protocol up 还需要�
 
 交换两端公钥，规划底层 VPN、业务前缀及 UDP 端口。配置备份可能含有密钥，按凭据保护。
 
-```{toctree}
-:maxdepth: 1
-
-wireguard/cases/example-1
-wireguard/cases/example-2
-```
+[查看配置案例](/examples/06-tunnels-wireguard.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-06-tunnels-wireguard)=
 ### 通用验证

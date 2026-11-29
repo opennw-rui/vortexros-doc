@@ -31,11 +31,7 @@ MPLS 转发设备按标签决定出接口和标签动作。核心下一跳由底
 
 为每台设备准备唯一 LSR ID，通过 IGP 交换其地址，并在核心接口准备对端连通。
 
-```{toctree}
-:maxdepth: 1
-
-mpls/cases/example-2
-```
+[查看配置案例](/examples/10-mpls-l3vpn-mpls.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-10-mpls-l3vpn-mpls)=
 ### 通用验证

@@ -31,11 +31,7 @@ LLDP 发现直连设备与端口，可查询本端和邻居信息。
 
 在需观察的链路两端启用 LLDP，并确认物理链路已连接。
 
-```{toctree}
-:maxdepth: 1
-
-lldp/cases/example-1
-```
+[查看配置案例](/examples/08-network-services-lldp.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-08-network-services-lldp)=
 ### 通用验证

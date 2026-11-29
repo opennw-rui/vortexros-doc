@@ -16,12 +16,12 @@ orphan: true
 - [高可用与故障检测](high-availability.md)
 - [隧道与 Overlay 网络](06-tunnels.md)，含 [EVPN](06-tunnels/evpn.md)
 - [访问控制列表](topics/traffic-access.md)
-- [QoS](topics/traffic-qos.md)
+- [接口 QoS](07-policy/interface-qos.md) · [MQC](07-policy/mqc.md) · [TCP MSS](07-policy/tcp-mss.md)
 - [NAT](nat.md)
 - [网络服务与管理协议](08-network-services.md)
 - [运行监控与故障处理](09-operations.md)
 - [MPLS](10-mpls-l3vpn.md)
-- [应用部署与网络](11-applications.md)
+- [Docker](11-applications.md)
 - [全命令参考](reference/commands.md)
 
 ## 使用约定

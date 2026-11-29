@@ -31,11 +31,7 @@ nav_feature: true
 
 示例使用 Ethernet1 和 Ethernet2。先移除成员上独立的二三层业务配置，并确保对端采用相同模式及 MTU。
 
-```{toctree}
-:maxdepth: 1
-
-eth-trunk/cases/example-2
-```
+[查看配置案例](/examples/03-interfaces-l2-eth-trunk.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-03-interfaces-l2-eth-trunk)=
 ### 通用验证

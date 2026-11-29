@@ -1,16 +1,16 @@
 ---
-nav_title: ARP 与代理 ARP
+nav_title: ARP
 nav_overview: 介绍
 nav_feature: true
 ---
 
 
 (section-operator-03-interfaces-l2-arp-1)=
-# ARP 与代理 ARP
+# ARP
 
 <span id="overview"></span>
 
-ARP 用于查询同链路 IPv4 下一跳的 MAC 地址。代理 ARP 由设备代指定目标响应，用于终端无法直接解析目标但设备有正确转发路径的场景。
+ARP 用于解析同链路 IPv4 下一跳的 MAC 地址。可查询动态学习结果、配置静态映射和调整邻居老化时间。需要代其他目标应答时参见 [ARP-Proxy](arp-proxy.md)。
 
 <span id="principles"></span>
 
@@ -20,6 +20,17 @@ ARP 用于查询同链路 IPv4 下一跳的 MAC 地址。代理 ARP 由设备代
 设备对选定的 IPv4 下一跳解析 MAC，再在正确接口向该 MAC 发送。相同 IP 在不同 VPN 或桥域中可以有不同的邻居关系。排查时先定位路由和出接口，再查 ARP 所属域。
 
 支持查询动态邻居、配置桥域静态映射，以及在具备 MAC 的三层接口上为指定地址范围提供代理 ARP。
+
+### 动态与静态表项
+
+| 类型 | 产生方式 | 生命周期与用途 |
+| --- | --- | --- |
+| 接口项 | 本机接口的 IPv4 与 MAC | 用于区分本机地址，不代表已经学习到对端。 |
+| 动态邻居 | 对下一跳发送 ARP 并收到有效响应 | 随流量更新、老化或重新解析；查询时同时定位接口和 VPN。 |
+| 桥域静态映射 | 管理员指定 IPv4、MAC 和桥域 | 不依靠动态老化撤销，需显式删除；配置存在不证明目标在线。 |
+| ARP-Proxy | 设备代其他目标响应 | 是代理应答配置，不是预先填满所有动态下一跳，单独见 ARP-Proxy 页面。 |
+
+解析顺序为 **目的路由 → 选定下一跳与接口 → 在对应链路解析 MAC → 发送**。远端目的通常解析的是下一跳网关，而不是远端目的自己的 MAC。重复 IPv4 地址在不同 VPN 内独立解释，排查时不能脱离接口与 VPN 只查地址。
 
 <span id="examples"></span>
 
@@ -31,19 +42,13 @@ ARP 用于查询同链路 IPv4 下一跳的 MAC 地址。代理 ARP 由设备代
 
 选定具备 MAC、可以发送 ARP 的三层接口。先核对路由和实际可达性。
 
-```{toctree}
-:maxdepth: 1
-
-arp/cases/example-1
-arp/cases/example-2
-```
+[查看配置案例](/examples/03-interfaces-l2-arp.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-03-interfaces-l2-arp)=
 ### 通用验证
 
 ```vortexros-cli
 display arp
-display arp proxy
 display arp interface Vlanif 100
 ```
 

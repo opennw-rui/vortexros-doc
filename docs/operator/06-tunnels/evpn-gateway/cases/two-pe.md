@@ -1,8 +1,8 @@
 ---
-nav_title: 双 VTEP 的高位桥域网关
+nav_title: 双 VTEP 的桥域网关
 ---
 
-# 双 VTEP 的高位桥域网关
+# 双 VTEP 的桥域网关
 
 ## 拓扑与配置条件
 

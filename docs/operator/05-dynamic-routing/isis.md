@@ -21,6 +21,18 @@ IS-IS 在链路上建立邻接并同步链路状态数据库。Level-1 负责区
 
 IS-IS 支持 Level-1、Level-2 以及 IPv4、IPv6 路由交换。端口可指定邻接级别和开销。
 
+### 邻接与双栈路由
+
+| 对象 | 协议作用 | 配置要点 |
+| --- | --- | --- |
+| NET 与 System ID | 标识区域和路由器 | 每台设备使用唯一 System ID，Level-1 邻接检查区域部分。 |
+| Level-1 | 维护区域内链路状态与路径 | 两端存在共同级别；区域规划与业务范围一致。 |
+| Level-2 | 维护区域间路径 | 连接区域时检查连续的 Level-2 拓扑。 |
+| IPv4/IPv6 | 根据启用的地址族发布前缀 | 邻接建立不代表两个地址族的业务前缀都已发布。 |
+| 开销与策略 | 影响路径选择及路由导入、导出 | 修改后同时核对对端前缀、下一跳、撤销与流量。 |
+
+IS-IS 直接使用链路层协议建立邻接，不依赖先用 IP 路由到达邻居；转发 IPv4/IPv6 业务仍然需要相应的接口地址和目的路由。
+
 <span id="examples"></span>
 
 (section-operator-05-dynamic-routing-isis-3)=
@@ -31,12 +43,7 @@ IS-IS 支持 Level-1、Level-2 以及 IPv4、IPv6 路由交换。端口可指定
 
 为每台设备分配唯一 NET 与 System ID，统一链路两端的 Level、计时和认证。
 
-```{toctree}
-:maxdepth: 1
-
-isis/cases/example-1
-isis/cases/example-2
-```
+[查看配置案例](/examples/05-dynamic-routing-isis.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-05-dynamic-routing-isis)=
 ### 通用验证

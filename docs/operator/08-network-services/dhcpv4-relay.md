@@ -31,11 +31,7 @@ DHCPv4 中继将本地客户端的请求转发到其他子网的 DHCPv4 服务�
 
 在客户端网段准备三层接口与地址。确认服务器有该网段的地址池，并能路由回中继地址。
 
-```{toctree}
-:maxdepth: 1
-
-dhcpv4-relay/cases/example-2
-```
+[查看配置案例](/examples/08-network-services-dhcpv4-relay.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-08-network-services-dhcpv4-relay)=
 ### 通用验证

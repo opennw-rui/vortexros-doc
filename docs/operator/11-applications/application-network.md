@@ -29,12 +29,7 @@ Docker 提供原生网络驱动、地址配置与端口发布。VortexROS 默认
 
 在 Linux 维护终端启动 Docker。准备案例使用的容器镜像。
 
-```{toctree}
-:maxdepth: 1
-
-application-network/cases/example-1
-application-network/cases/example-2
-```
+[查看配置案例](/examples/11-applications-application-network.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-11-applications-application-network)=
 ### 通用验证

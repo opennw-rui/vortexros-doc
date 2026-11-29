@@ -26,11 +26,7 @@ nav_feature: true
 (section-operator-07-policy-interface-qos-3)=
 ## 配置与验证
 
-```{toctree}
-:maxdepth: 1
-
-interface-qos/cases/outbound-car
-```
+[查看配置案例](/examples/07-policy-interface-qos.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (section-operator-07-policy-interface-qos-4)=
 ### 拓扑

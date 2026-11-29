@@ -31,12 +31,7 @@ nav_feature: true
 
 在已经可以收发流量的 VLAN 上观察动态学习。全局老化时间调整会影响已有 VLAN。
 
-```{toctree}
-:maxdepth: 1
-
-mac-table/cases/example-1
-mac-table/cases/example-2
-```
+[查看配置案例](/examples/03-interfaces-l2-mac-table.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-03-interfaces-l2-mac-table)=
 ### 通用验证

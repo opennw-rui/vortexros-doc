@@ -21,6 +21,19 @@ nav_feature: true
 
 可在指定上联接收 RA 并获取 SLAAC 地址或默认路由，也可向下游通告前缀。
 
+### RA 字段与终端结果
+
+| 字段或机制 | 作用 | 容易混淆的条件 |
+| --- | --- | --- |
+| 前缀与 A 标志 | 允许终端按前缀进行 SLAAC | 终端可形成地址，不等于已经学习到默认路由。 |
+| 前缀与 L 标志 | 告诉终端哪些目的在本链路 | 地址生成与目的是否 on-link 是不同判断。 |
+| Router Lifetime | 通告本设备作为默认路由器的有效期 | 为零时不作为默认路由器，并不自动删除通告中的所有地址前缀。 |
+| Preferred/Valid Lifetime | 控制地址的优选期和有效期 | 优选期结束与地址失效不是同一个时刻。 |
+| M/O 标志 | 引导终端使用 DHCPv6 获取地址或其他参数 | 实际行为还受终端支持及 DHCPv6 服务可用性影响。 |
+| DHCPv6 | 提供地址、前缀或其他参数 | 不替代 RA 的 IPv6 默认网关发现。 |
+
+配置后分别验证终端的 **IPv6 地址、默认路由、下一跳邻居、实际业务**。撤销前缀或停止通告时考虑旧地址与路由的有效期，不能仅凭服务端配置消失推定客户端立即清理。
+
 <span id="examples"></span>
 
 (section-operator-04-ip-routing-ipv6-router-advertisement-3)=
@@ -31,11 +44,7 @@ nav_feature: true
 
 确认上游在指定链路提供路由通告。独立使用 DHCPv6 时，仍需为默认路由准备 RA 或静态路由。
 
-```{toctree}
-:maxdepth: 1
-
-ipv6-router-advertisement/cases/example-1
-```
+[查看配置案例](/examples/04-ip-routing-ipv6-router-advertisement.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-04-ip-routing-ipv6-router-advertisement)=
 ### 通用验证

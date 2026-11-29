@@ -19,4 +19,6 @@ sphinx-build -b dirhtml -W docs _site
 
 构建依赖包含中文检索所需的 `jieba`。完整安装 `docs/requirements.txt` 后再构建，才能为“中继”“聚合”等中文关键词生成全文索引。
 
+手册分为功能说明和独立的“配置案例”。功能页说明原理、配置条件与注意事项；案例按业务大类、协议或功能逐层展开，包含拓扑、完整配置和实际查询结果。原案例 URL 保持可用。
+
 GitHub Pages 从 `gh-pages` 分支发布静态输出。构建产物根目录须有 `.nojekyll`。

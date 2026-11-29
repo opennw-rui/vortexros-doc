@@ -1,10 +1,10 @@
 ---
-nav_title: 控制面策略
+nav_title: Control-Plane Policy
 nav_overview: 介绍
 nav_feature: true
 ---
 
-# 控制面策略
+# Control-Plane Policy
 
 ## 功能介绍
 
@@ -28,11 +28,7 @@ IPv4 用 `control-plane policy ip`，IPv6 用 `control-plane policy ipv6`。每�
 
 ## 配置与验证
 
-```{toctree}
-:maxdepth: 1
-
-control-plane-policy/cases/dual-stack-input
-```
+[查看配置案例](/examples/07-policy-control-plane-policy.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 从 Console 配置。例中管理终端经管理网络接入 R1 的 `Ethernet0`，R1 已启用 SSH 并监听 TCP/2222。把示例网段换成实际允许的管理网段。
 

@@ -1,11 +1,11 @@
 ---
-nav_title: AmneziaWG 隧道
+nav_title: AmneziaWG
 nav_overview: 介绍
 ---
 
 
 (section-operator-06-tunnels-amneziawg-1)=
-# AmneziaWG 隧道
+# AmneziaWG
 
 <span id="overview"></span>
 
@@ -34,12 +34,12 @@ AmneziaWG 为站点间提供加密隧道及可配置的握手与报文格式。�
 
 两端使用一致的协议参数，交换公钥，确认 VPN 路由和 UDP 端口可达。使用独立设备密钥。
 
+[查看配置案例](/examples/06-tunnels-amneziawg.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
+
 ```{toctree}
 :maxdepth: 1
 
-amneziawg/versions
-amneziawg/cases/example-1
-amneziawg/cases/example-2
+/operator/06-tunnels/amneziawg/versions
 ```
 
 (case-verification-06-tunnels-amneziawg)=

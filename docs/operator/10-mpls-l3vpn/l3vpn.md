@@ -33,12 +33,7 @@ MP-BGP 通告 VPN 前缀、Route Target 及业务标签，核心转发表用传�
 
 预先建立 PE 之间的 MPLS/LDP 与 MP-BGP 会话，准备客户接口、独立 RD 及两端匹配的 RT。
 
-```{toctree}
-:maxdepth: 1
-
-l3vpn/cases/example-2
-l3vpn/cases/ipv4-core-ring
-```
+[查看配置案例](/examples/10-mpls-l3vpn-l3vpn.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-10-mpls-l3vpn-l3vpn)=
 ### 通用验证

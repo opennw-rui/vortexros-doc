@@ -1,11 +1,11 @@
 ---
-nav_title: MQC 分类与流量策略
+nav_title: MQC
 nav_overview: 介绍
 ---
 
 
 (section-operator-07-policy-mqc-1)=
-# MQC 分类、流量策略与重定向
+# MQC
 
 <span id="overview"></span>
 
@@ -30,16 +30,16 @@ MQC 将匹配、动作和应用位置分开。可按业务流分类，对匹配�
 
 根据业务选择分类条件、动作和应用位置。只有跨 VPN 案例需要 BLUE；普通分类、CAR 和重标记不需要额外创建 VPN。完整案例均给出两端地址、接口配置与验证结果。
 
+[查看配置案例](/examples/07-policy-mqc.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
+
 ```{toctree}
 :maxdepth: 1
 
-mqc/classifier
-mqc/behavior
-mqc/car
-mqc/remark
-mqc/redirect
-mqc/policy-attachment
-mqc/verification
+/operator/07-policy/mqc/classifier
+/operator/07-policy/mqc/behavior
+/operator/07-policy/mqc/policy
+/operator/07-policy/mqc/policy-attachment
+/operator/07-policy/mqc/verification
 ```
 
 (case-verification-07-policy-mqc)=
@@ -97,11 +97,3 @@ User Defined Traffic Policy Information:
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-07-policy-mqc">验证配置</a></p>
 <p data-legacy-id="tcp-vpn" class="manual-previous-section" data-section-moved><a href="cases/example-2/">按 TCP 端口选择 VPN 的出口</a></p>
 <p data-legacy-id="tcp" class="manual-previous-section" data-section-moved><a href="cases/example-3/">标记 TCP 流量并原位修改匹配条件</a></p>
-
-```{toctree}
-:hidden:
-
-mqc/cases/example-1
-mqc/cases/example-2
-mqc/cases/example-3
-```

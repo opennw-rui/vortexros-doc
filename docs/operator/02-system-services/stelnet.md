@@ -1,12 +1,12 @@
 ---
-nav_title: STelnet、VTY 与 SCP
+nav_title: STelnet
 nav_overview: 介绍
 nav_feature: true
 ---
 
 
 (section-operator-02-system-services-stelnet-1)=
-# STelnet、VTY 与 SCP
+# STelnet
 
 <span id="overview"></span>
 
@@ -75,29 +75,7 @@ display ssh user login-info succeeded
 
 确认端口 2222 处于监听状态。从另一终端登录后，VTY 行应显示 SSH、远端地址和用户名。通过后执行 save。
 
-### 为同一用户开启 SCP
-
-在 Console 进入系统视图，将该用户的 SSH 服务设为 `all`，并独立开启 SCP。
-
-```text
-system-view
-ssh user vortexros service-type all
-scp server enable
-commit
-return
-display ssh server status
-display ssh user-information vortexros
-```
-
-预期两个服务器字段都显示 `Enable`，用户的 `Service type` 显示 `stelnet | scp`。在管理终端使用 `scp -O` 选择 SCP 协议。以下命令假定设备的管理地址为 `192.0.2.1`、监听端口为 2222，并且本机存在 `test.txt`。
-
-```bash
-scp -O -P 2222 test.txt vortexros@192.0.2.1:./test.txt
-scp -O -P 2222 vortexros@192.0.2.1:./test.txt test-returned.txt
-cmp test.txt test-returned.txt
-```
-
-文件传输使用该账户的 Linux 文件权限。相对路径从账户家目录解析。执行 `undo scp server enable` 并提交后，新 SCP 请求会被拒绝。STelnet 和 SCP 都关闭时，SSH 停止监听。 [OpenSSH scp 手册](https://man.openbsd.org/scp)
+文件传输单独配置，见 [SCP](scp.md)。
 
 [本地 AAA 与用户权限](local-aaa.md) · [SSH 公钥认证](ssh-public-key.md)
 
@@ -105,16 +83,6 @@ cmp test.txt test-returned.txt
 
 (query-result-02-system-services-stelnet)=
 ### 命令回显实测节选
-
-启用 SCP、保持 STelnet 关闭时，设备的端口和服务状态如下。管理终端上传文件并下载到另一文件名，两份文件的 SHA-256 一致。
-
-```text
-<VortexROS> display ssh server status
-SSH version               : 2.0
-SSH server port           : 2222
-STelnet server            : Disable
-SCP server                : Enable
-```
 
 r5 实测两把公钥均能建立管理会话。成功记录的 Method 为 publickey。另一次 SSH 请求使用有效公钥，但请求执行远程命令，历史将该会话记为 failed 并保留原因。
 

@@ -5,6 +5,7 @@
 ```{toctree}
 :maxdepth: 1
 
+interfaces/features
 03-interfaces-l2/physical-interfaces
 03-interfaces-l2/eth-trunk
 03-interfaces-l2/loopback

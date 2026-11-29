@@ -7,6 +7,6 @@
 
 04-ip-routing/ip-addresses
 04-ip-routing/vpn-instance
-04-ip-routing/ipv6-path-mtu
+04-ip-routing/urpf
 04-ip-routing/icmp-send
 ```

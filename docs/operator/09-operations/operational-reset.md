@@ -29,12 +29,7 @@ nav_feature: true
 
 选择影响范围最小的操作。清空动态表项或重启服务前确认业务窗口和可用的 Console。
 
-```{toctree}
-:maxdepth: 1
-
-operational-reset/cases/example-1
-operational-reset/cases/example-2
-```
+[查看配置案例](/examples/09-operations-operational-reset.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-09-operations-operational-reset)=
 ### 通用验证

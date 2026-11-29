@@ -31,12 +31,7 @@ nav_feature: true
 
 确认 DNS 服务器在默认路由表中可达。192.0.2.53 是示例地址。
 
-```{toctree}
-:maxdepth: 1
-
-dns/cases/example-1
-dns/cases/example-2
-```
+[查看配置案例](/examples/02-system-services-dns.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-02-system-services-dns)=
 ### 通用验证

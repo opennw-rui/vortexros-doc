@@ -1,14 +1,14 @@
 ---
-nav_title: 高位桥域与 Vbdif 网关
+nav_title: 桥域与 Vbdif 网关
 ---
 
-# 高位桥域与 Vbdif 网关
+# 桥域与 Vbdif 网关
 
 ## 拓扑与配置条件
 
 ![R1 与 R2 的设备互联](example-2.svg)
 
-Ethernet0 是桥域的二层成员，三层地址配置在同号 Vbdif。高位桥域不占用普通 VLAN ID；不为高位桥域配置 STP/MSTP。已完成[数据面激活](../../../../installation/05-vpp-startup.md)，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。
+Ethernet0 是桥域的二层成员，三层地址配置在同号 Vbdif。桥域不占用普通 VLAN ID；不为桥域配置 STP/MSTP。已完成[数据面激活](../../../../installation/05-vpp-startup.md)，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。
 
 ## 完整配置
 

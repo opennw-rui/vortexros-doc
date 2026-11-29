@@ -31,11 +31,7 @@ RIPv2 用跳数发布 IPv4 路由。可调整更新计时、默认开销及等�
 
 在同一 IPv4 链路上配置兼容的 RIP 版本并准备要通告的网段。
 
-```{toctree}
-:maxdepth: 1
-
-rip/cases/example-2
-```
+[查看配置案例](/examples/05-dynamic-routing-rip.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-05-dynamic-routing-rip)=
 ### 通用验证

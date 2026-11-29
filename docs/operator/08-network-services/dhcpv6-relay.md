@@ -31,12 +31,7 @@ nav_feature: true
 
 在客户端所在的三层接口配置中继，确认目标服务器可达并为接入链路准备 IPv6 地址池。
 
-```{toctree}
-:maxdepth: 1
-
-dhcpv6-relay/cases/example-1
-dhcpv6-relay/cases/example-2
-```
+[查看配置案例](/examples/08-network-services-dhcpv6-relay.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-08-network-services-dhcpv6-relay)=
 ### 通用验证

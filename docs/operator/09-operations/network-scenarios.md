@@ -17,7 +17,7 @@
 | EVPN 两个二层 VNI | [双站点 EVPN 二层与网关](../06-tunnels/vxlan-evpn/cases/two-bridge-domains.md) | 独立学习 MAC/IP，撤销一个 VNI 时另一业务域保持可达。 |
 | IPv4 MPLS 骨干 | [四节点 6PE 与 6VPE 环网](../10-mpls-l3vpn/l3vpn/cases/ipv4-core-ring.md) | 骨干口保持关闭 IPv6，在主路、备路和主路恢复后三个阶段验证双向 IPv6。 |
 | 出站 NAT | [单边界路由器出站 PAT](../07-policy/nat/cases/outbound-pat.md) · [静态发布及回流](../07-policy/nat/cases/example-1.md) | 分别核对命中规则、转换会话和远端收到的源地址。 |
-| 高位 Bridge Domain | [高位 BD 动态 EVPN](../03-interfaces-l2/bridge-domain/cases/example-2.md) | 不同 BD 内同地址设备各自通信，验证迁移、撤销以及两域隔离。 |
+| Bridge Domain | [BD 动态 EVPN](../03-interfaces-l2/bridge-domain/cases/example-2.md) | 不同 BD 内同地址设备各自通信，验证迁移、撤销以及两域隔离。 |
 
 ## 同一网络中的其他组合
 

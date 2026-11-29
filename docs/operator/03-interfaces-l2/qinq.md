@@ -60,11 +60,7 @@ display mac-address vlan 691
 
 ### 灵活 QinQ 按标签范围接入桥域
 
-```{toctree}
-:maxdepth: 1
-
-subinterfaces/cases/example-3
-```
+[查看配置案例](/examples/03-interfaces-l2-qinq.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 ## 注意事项
 

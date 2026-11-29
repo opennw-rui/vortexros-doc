@@ -1,10 +1,12 @@
-# 接口 QoS 与 TCP MSS
+---
+orphan: true
+---
 
-接口限速约束整条接口或 VLAN 的方向速率；TCP MSS 约束三层链路上的 TCP 分段。按业务分类、标记或重定向请使用独立的 MQC 专题。
+# QoS 与 TCP MSS
 
-```{toctree}
-:maxdepth: 1
+接口限速、业务分类与 TCP 分段属于不同功能，分别从以下入口配置。原有功能页面与案例地址保持可用。
 
-/operator/07-policy/interface-qos
-/operator/07-policy/tcp-mss
-```
+- [接口 QoS](../07-policy/interface-qos.md)：对整接口或 VLAN 的指定方向限速。
+- [MQC](../07-policy/mqc.md)：按业务分类执行 CAR、标记和重定向。
+- [TCP MSS](../07-policy/tcp-mss.md)：调整三层 TCP 握手通告的最大数据段。
+- [接口功能特性](../interfaces/features.md)：挂载位置、处理顺序和组合限制。

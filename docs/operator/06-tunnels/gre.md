@@ -29,6 +29,18 @@ GRE 用于在可达的三层网络上承载另一条三层逻辑链路。隧道�
 
 GRE 的 up 反映本端条件。两端配置是否一致、业务是否可用，以隧道内的双向流量为准。
 
+### 封装与路径检查
+
+| 层次 | 处理 | 部署条件 |
+| --- | --- | --- |
+| 内层 | 业务报文根据路由进入 Tunnel | 两端内层地址及业务前缀、返回路径正确。 |
+| GRE | 为业务报文增加 GRE 头；需要时按配置区分 Key | Key 等识别参数两端对应；GRE 本身不提供加密。 |
+| 外层 | 用本端 source 和对端 destination 通过底层 IP 网络发送 | 外层源地址在所选底层表中存在，对端目的可达。 |
+| 接收 | 对端识别外层和 GRE 后还原内层报文 | 底层放行对应协议，不以 TCP/UDP 端口发布代替 GRE 放行。 |
+| MTU | 外层与 GRE 头占用路径容量 | 按实际封装核对 MTU；需要时在三层 Tunnel 配置 TCP MSS。 |
+
+**外层可达 → 本端 Tunnel 就绪 → 内层路由正确 → 内层双向业务通过** 是四个不同条件。链路状态与三层路由策略的作用位置参见 [接口功能特性](../interfaces/features.md)。
+
 <span id="examples"></span>
 
 (section-operator-06-tunnels-gre-3)=
@@ -39,12 +51,7 @@ GRE 的 up 反映本端条件。两端配置是否一致、业务是否可用，
 
 准备两台三层设备。各端的本机外层地址必须存在，且能在选定底层路由表中到达对端地址。规划独立的隧道内层网段。
 
-```{toctree}
-:maxdepth: 1
-
-gre/cases/default-routing-table
-gre/cases/vpn-underlay
-```
+[查看配置案例](/examples/06-tunnels-gre.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-06-tunnels-gre)=
 

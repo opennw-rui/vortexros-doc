@@ -1,5 +1,5 @@
 ---
-nav_title: ACL 访问控制
+nav_title: ACL
 nav_overview: 介绍
 nav_feature: true
 ---
@@ -21,16 +21,25 @@ ACL 规则按顺序匹配。绑定至接口方向或给其它策略引用后才�
 
 规则按序匹配，接口绑定时用首条命中决定允许或拒绝。ACL 还可供流量分类引用。
 
+### 匹配、引用与默认结果
+
+| 情况 | 处理结果 |
+| --- | --- |
+| 只创建 ACL，未应用 | 不改变任何接口的业务转发。 |
+| 接口按方向应用 | 对该方向和对应地址族按规则序号从小到大检查，第一条命中决定 permit/deny。 |
+| 对应地址族没有规则命中 | 按接口 ACL 的隐式拒绝处理；“只拒绝一类，其余允许”需要末尾放行规则。 |
+| IPv4 ACL 与 IPv6 报文 | 不把某一地址族的规则解释为另一地址族的匹配条件。 |
+| ACL 被 MQC 分类器引用 | 用于分类条件，不等于已经把同一 ACL 作为接口过滤器绑定。 |
+| `established` 条件 | 按 TCP 标志进行匹配，不代表建立了有状态防火墙连接追踪。 |
+
+匹配 NAT 转换前还是转换后的地址，取决于应用的入/出方向，见 [接口功能特性](../interfaces/features.md)。本机 Linux 服务的控制策略在独立的 Control-Plane Policy 中配置，不以接口业务 ACL 代替。
+
 <span id="examples"></span>
 
 (section-operator-07-policy-acl-3)=
 ## 配置与验证
 
-```{toctree}
-:maxdepth: 1
-
-acl/cases/tcp-permit-deny
-```
+[查看配置案例](/examples/07-policy-acl.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (section-operator-07-policy-acl-4)=
 ### 拓扑

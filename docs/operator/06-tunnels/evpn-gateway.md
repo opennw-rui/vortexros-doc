@@ -26,11 +26,7 @@ Vbdif 可在 EVPN 中通告网关 MAC/IP。配置分布式网关时，提供该�
 (section-operator-06-tunnels-evpn-gateway-3)=
 ## 配置与验证
 
-```{toctree}
-:maxdepth: 1
-
-evpn-gateway/cases/two-pe
-```
+[查看配置案例](/examples/06-tunnels-evpn-gateway.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (section-operator-06-tunnels-evpn-gateway-4)=
 ### 拓扑
@@ -40,7 +36,7 @@ evpn-gateway/cases/two-pe
 (case-conditions-06-tunnels-evpn-gateway)=
 ### 配置条件
 
-沿用[高位 BD 的动态 VXLAN](vxlan-evpn.md) 双端配置。PE1 承载 Vbdif65536，PE2 的终端与它使用同一业务前缀。
+沿用[BD 的动态 VXLAN](vxlan-evpn.md) 双端配置。PE1 承载 Vbdif65536，PE2 的终端与它使用同一业务前缀。
 
 (section-operator-06-tunnels-evpn-gateway-5)=
 ### 配置步骤

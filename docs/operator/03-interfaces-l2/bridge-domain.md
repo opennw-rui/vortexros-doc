@@ -1,12 +1,12 @@
 ---
-nav_title: Bridge Domain 与高位桥域
+nav_title: Bridge Domain
 nav_overview: 介绍
 nav_feature: true
 ---
 
 
 (section-operator-03-interfaces-l2-bridge-domain-1)=
-# Bridge Domain 与高位桥域
+# Bridge Domain
 
 <span id="overview"></span>
 
@@ -23,7 +23,7 @@ Bridge Domain 为独立的二层业务提供转发域。可连接本地接入口
 | --- | --- |
 | 普通接入、Trunk 与二层广播域划分 | 使用 [VLAN](vlan.md) 管理端口的 VID 和标签。 |
 | 本地接入口与 VXLAN 延伸使用同一业务二层域 | 配置 BD 并关联接入口和对应的 VNI。 |
-| 同一客户 VID 复用到多个隔离的覆盖网络业务 | 为各业务配置独立的高位 BD，按各自 VNI 学习和转发。 |
+| 同一客户 VID 复用到多个隔离的覆盖网络业务 | 为各业务配置独立的BD，按各自 VNI 学习和转发。 |
 
 需要在桥域上提供三层网关时，使用 [Vbdif](vbdif.md)。
 
@@ -37,14 +37,9 @@ Bridge Domain 为独立的二层业务提供转发域。可连接本地接入口
 (case-conditions-03-interfaces-l2-bridge-domain)=
 ### 配置条件
 
-普通 VLAN 的可用 VID 为 1–4094。显式 BD 的配置编号为 1–4294950910，高位 BD 从 4096 起，适用于显式引用桥域的业务。普通 STP、RSTP 和 MSTP 的适用范围不变。
+普通 VLAN 的可用 VID 为 1–4094。Bridge Domain 的可用编号为 1–4294950910，与 VLAN VID 分别配置。普通 STP、RSTP 和 MSTP 的 VLAN 范围不变；桥域编号不是 MSTP 的 VLAN 参数。
 
-```{toctree}
-:maxdepth: 1
-
-bridge-domain/cases/example-1
-bridge-domain/cases/example-2
-```
+[查看配置案例](/examples/03-interfaces-l2-bridge-domain.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-03-interfaces-l2-bridge-domain)=
 ### 通用验证
@@ -56,7 +51,7 @@ display mac-address
 display vxlan tunnel
 ```
 
-确认本地接口、VNI 与远端 VTEP 归属。高位域之间可以重复使用客户 VID 或 MAC，分别验证域内连通、域间隔离，并确认迁移后的旧远端条目已撤销。
+确认本地接口、VNI 与远端 VTEP 归属。桥域之间可以重复使用客户 VID 或 MAC，分别验证域内连通、域间隔离，并确认迁移后的旧远端条目已撤销。
 
 [Vbdif 网关](vbdif.md) · [VXLAN EVPN](../06-tunnels/vxlan-evpn.md)
 
@@ -86,9 +81,9 @@ Ports  State  SHG
 ```
 
 (section-operator-03-interfaces-l2-bridge-domain-4)=
-### 高位桥域的实测结果
+### 桥域的实测结果
 
-三台 VTEP 验证了两个高位桥域使用同一组播组时互相隔离。每个桥域按本域订阅和来源选择出口，未订阅流量不会送往该出口。双栈 MAC/IP 可学习、迁移和独立撤销。已知地址的 ARP/ND 可由本地应答，未知请求继续转发。
+三台 VTEP 验证了两个桥域使用同一组播组时互相隔离。每个桥域按本域订阅和来源选择出口，未订阅流量不会送往该出口。双栈 MAC/IP 可学习、迁移和独立撤销。已知地址的 ARP/ND 可由本地应答，未知请求继续转发。
 
 <span id="precautions"></span>
 
@@ -101,4 +96,4 @@ Ports  State  SHG
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-03-interfaces-l2-bridge-domain">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-03-interfaces-l2-bridge-domain">验证配置</a></p>
-<p data-legacy-id="bd-evpn" class="manual-previous-section" data-section-moved><a href="cases/example-2/">高位 BD 动态 EVPN 配置</a></p>
+<p data-legacy-id="bd-evpn" class="manual-previous-section" data-section-moved><a href="cases/example-2/">BD 动态 EVPN 配置</a></p>

@@ -31,11 +31,7 @@ nav_feature: true
 
 确认下一跳在正确的路由表内可达。使用跨 VPN 下一跳时先创建相应 VPN。
 
-```{toctree}
-:maxdepth: 1
-
-static-routes/cases/example-2
-```
+[查看配置案例](/examples/04-ip-routing-static-routes.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-04-ip-routing-static-routes)=
 ### 通用验证

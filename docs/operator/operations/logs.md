@@ -35,11 +35,7 @@ NTP 首次校时可能使系统时间跳变。`WARN vpp CLOCK_SAMPLE_REJECTED` �
 
 先确定是临时调整当前终端，还是调整所有终端。查询历史记录可使用下面的 display 命令。
 
-```{toctree}
-:maxdepth: 1
-
-logs/cases/example-2
-```
+[查看配置案例](/examples/operations-logs.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-operations-logs)=
 ### 通用验证

@@ -21,6 +21,19 @@ VXLAN 在 IP 网络上延伸二层业务。静态模式从 NVE 手动指定远�
 
 NVE 指定本端 VTEP 地址，并为每个 VNI 配置远端 VTEP 列表。发送广播、未知单播或组播时，本端向该 VNI 中的静态对端复制报文。用 `display vxlan tunnel` 查看实际隧道，用 `display vxlan statistics` 查看对应 VNI 和对端的收发量。
 
+### 本地接入与远端延伸
+
+| 对象 | 作用 | 必须一致或独立的参数 |
+| --- | --- | --- |
+| 接入口 | 把客户帧归入本地二层业务 | Access/Trunk、客户 VLAN 与本端业务绑定一致。 |
+| Bridge Domain | 限定 MAC 学习、泛洪与本地转发范围 | 不同业务各自隔离；不把 BD 编号当作客户 VLAN。 |
+| VNI | 标识跨 IP 网络的 VXLAN 服务 | 同一业务两端 VNI 一致，本地 VLAN 号不必与 VNI 相同。 |
+| VTEP | 封装和解封装 VXLAN 的端点 | 本端 source 存在，远端 VTEP 在底层可达。 |
+| 静态远端列表 | 确定由谁接收该业务的封装流量 | 两端按实际拓扑建立对应关系；不使用 BGP EVPN 自动发现。 |
+| 客户 MAC | 在所属业务内决定已知单播转发 | 分别检查本地接入口与远端 VTEP，再用客户报文验证。 |
+
+底层链路传输外层 IP/UDP/VXLAN，客户以太帧在其中承载。检查外层 Ping 只证明底层可达；完整验收还包括客户同域互通、不同业务隔离、撤销远端后的停止及恢复。
+
 <span id="examples"></span>
 
 (section-operator-06-tunnels-vxlan-static-3)=
@@ -33,11 +46,7 @@ NVE 指定本端 VTEP 地址，并为每个 VNI 配置远端 VTEP 列表。发�
 
 为两台设备规划可达的 VTEP 地址，预建相同的 VNI 与本地桥域。
 
-```{toctree}
-:maxdepth: 1
-
-vxlan-static/cases/two-vteps
-```
+[查看配置案例](/examples/06-tunnels-vxlan-static.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-06-tunnels-vxlan-static)=
 ### 通用验证

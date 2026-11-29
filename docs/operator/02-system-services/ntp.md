@@ -33,12 +33,7 @@ NTP 通过多个时间戳估算本机与服务端之间的偏移和延迟，再�
 
 确认时间源可达。使用 vpn-instance 前先创建相应的 VPN 并准备到服务器的路由。
 
-```{toctree}
-:maxdepth: 1
-
-ntp/cases/example-1
-ntp/cases/example-2
-```
+[查看配置案例](/examples/02-system-services-ntp.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-02-system-services-ntp)=
 ### 通用验证

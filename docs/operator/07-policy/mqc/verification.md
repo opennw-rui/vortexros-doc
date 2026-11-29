@@ -1,9 +1,9 @@
 ---
-nav_title: MQC 查询、业务验证与撤销
+nav_title: 查询与维护
 nav_feature: true
 ---
 
-# MQC 查询、业务验证与撤销
+# 查询与维护
 
 ## 功能介绍
 

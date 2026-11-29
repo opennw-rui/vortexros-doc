@@ -19,7 +19,7 @@ EVPN 通过 BGP 发布二层业务的远端信息，适用于无需逐个填写 
 
 动态 VXLAN 使用 EVPN 的 Type-3 路由发现同一 VNI 的远端 VTEP，用 Type-2 路由通告端点 MAC 及可用的 IP。看到会话 Established 后，还要检查 VNI、MAC 路由与实际远端转发。
 
-EVPN Type-3 让同一 VNI 的 VTEP 发现彼此。Type-2 通告客户 MAC，携带 IP 时还可用于 ARP/ND 抑制。高位 BD 使用独立域编号，可和普通 VLAN 并行运行。
+EVPN Type-3 让同一 VNI 的 VTEP 发现彼此。Type-2 通告客户 MAC，携带 IP 时还可用于 ARP/ND 抑制。BD 使用独立域编号，可和普通 VLAN 并行运行。
 
 <span id="examples"></span>
 
@@ -31,13 +31,7 @@ EVPN Type-3 让同一 VNI 的 VTEP 发现彼此。Type-2 通告客户 MAC，携�
 
 先配置两端底层接口、BGP EVPN 邻居和 VTEP 源。两个站点的 VNI 与 RT 相同，RD 分别配置。
 
-```{toctree}
-:maxdepth: 1
-
-vxlan-evpn/cases/example-2
-vxlan-evpn/cases/example-3
-vxlan-evpn/cases/two-bridge-domains
-```
+[查看配置案例](/examples/06-tunnels-vxlan-evpn.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-06-tunnels-vxlan-evpn)=
 ### 通用验证
@@ -155,11 +149,11 @@ Total items displayed = 2
 (section-operator-06-tunnels-vxlan-evpn-5)=
 ## 注意事项
 
-RD 按设备区分，同一 VNI 的 RT 必须匹配。高位 BD 与普通 VLAN 独立，测试 MAC 迁移和重复地址时按实际 BD 查询。
+RD 按设备区分，同一 VNI 的 RT 必须匹配。BD 与普通 VLAN 独立，测试 MAC 迁移和重复地址时按实际 BD 查询。
 
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#principles">功能特性</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-06-tunnels-vxlan-evpn">验证配置</a></p>
-<p data-legacy-id="vtep-bd" class="manual-previous-section" data-section-moved><a href="cases/example-2/">两个 VTEP 的高位 BD 与动态学习</a></p>
-<p data-legacy-id="mac-ip" class="manual-previous-section" data-section-moved><a href="cases/example-3/">高位域隔离、组播订阅与 MAC/IP 迁移</a></p>
+<p data-legacy-id="vtep-bd" class="manual-previous-section" data-section-moved><a href="cases/example-2/">两个 VTEP 的BD 与动态学习</a></p>
+<p data-legacy-id="mac-ip" class="manual-previous-section" data-section-moved><a href="cases/example-3/">桥域隔离、组播订阅与 MAC/IP 迁移</a></p>

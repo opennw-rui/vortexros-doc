@@ -41,11 +41,7 @@ All-Active 允许多个 PE 承载同一 Ethernet Segment。DF 和不同路径的
 
 完整接线、三台VortexROS PE配置、FRR RR配置和Linux客户配置见下面的案例。
 
-```{toctree}
-:maxdepth: 1
-
-evpn-multihoming/cases/all-active-rr
-```
+[查看配置案例](/examples/06-tunnels-evpn-multihoming.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-06-tunnels-evpn-multihoming)=
 ### 验证方法

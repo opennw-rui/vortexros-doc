@@ -12,7 +12,7 @@
 
 {% macro feature_rows(entries, level=0) %}
   {% for entry in entries %}
-  {% if entry.children and level == 0 %}
+  {% if entry.children %}
   <details class="manual-category"{% if entry.active %} open{% endif %}>
     <summary>{{ entry.title }}</summary>
     <div class="manual-children">
@@ -20,11 +20,6 @@
       {{ feature_rows(entry.children, level + 1) }}
     </div>
   </details>
-  {% elif entry.children %}
-  <div class="manual-subtopic">
-    {{ page_link(entry.doc, entry.title) }}
-    <div class="manual-children">{{ feature_rows(entry.children, level + 1) }}</div>
-  </div>
   {% else %}
   {{ page_link(entry.doc, entry.title, entry.feature and entry.active) }}
   {% endif %}

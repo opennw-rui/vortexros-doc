@@ -44,14 +44,7 @@ IP-in-IP 用 IP 包封装另一个 IP 包，连接跨底层网络的三层网段
 
 配置前确认两个外层地址互相可达。以下四个单栈案例独立使用。需要共用一对外层端点转发双栈业务时，在同一 Tunnel 选择双栈模式。
 
-```{toctree}
-:maxdepth: 1
-
-ip-in-ip/cases/ipv4-over-ipv4
-ip-in-ip/cases/ipv6-over-ipv4
-ip-in-ip/cases/ipv4-over-ipv6
-ip-in-ip/cases/ipv6-over-ipv6
-```
+[查看配置案例](/examples/06-tunnels-ip-in-ip.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 ### 同一条隧道承载双栈业务
 

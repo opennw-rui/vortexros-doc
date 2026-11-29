@@ -1,9 +1,9 @@
 ---
-nav_title: 策略关联、优先级与接口绑定
+nav_title: 接口与 VLAN 应用
 nav_feature: true
 ---
 
-# 策略关联、优先级与接口绑定
+# 接口与 VLAN 应用
 
 ## 功能介绍
 

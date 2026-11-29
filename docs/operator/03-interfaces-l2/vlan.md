@@ -25,7 +25,7 @@ VLAN 把同一台设备上的二层交换范围分开。Access 端口连接无�
 | Trunk | 交换机之间或与能够收发标签的设备互联。 | `port trunk allow-pass vlan` 控制放行列表。另核对两端对无标签帧的 PVID 约定。 |
 | Hybrid | 同一个端口需要对部分 VLAN 保留标签、对另一部分去标签。 | 分别配置 PVID、Tagged 和 Untagged。 |
 
-启用交换后默认 VLAN 1 存在。Trunk 默认放行 VLAN 1，可按业务要求显式撤销。低位普通 VLAN 的配置范围为 1–4094。
+启用交换后默认 VLAN 1 存在。Trunk 默认放行 VLAN 1，可按业务要求显式撤销。普通 VLAN 的配置范围为 1–4094。
 
 <span id="examples"></span>
 
@@ -113,12 +113,7 @@ VID    Type      Status    MAC-LRN    Description      Ports
 
 ### 其他配置案例
 
-```{toctree}
-:maxdepth: 1
-
-vlan/cases/hybrid
-vlan/cases/full-trunk
-```
+[查看配置案例](/examples/03-interfaces-l2-vlan.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 <span id="precautions"></span>
 

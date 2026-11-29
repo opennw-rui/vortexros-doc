@@ -1,9 +1,9 @@
 ---
-nav_title: 流分类器与匹配条件
+nav_title: 流分类
 nav_feature: true
 ---
 
-# 流分类器与匹配条件
+# 流分类
 
 ## 功能介绍
 
@@ -22,7 +22,7 @@ nav_feature: true
 | 地址前缀 | `if-match source-ip 192.0.2.0/24`、`if-match destination-ip 198.51.100.0/24` | 支持 IPv4/IPv6 前缀。 |
 | 端口或范围 | `if-match destination-port 12345 to 12346`、`if-match source-port 12000` | 与 TCP/UDP 协议条件一起使用。 |
 | DSCP | `if-match dscp ef` | 接受名称或0–63的数值。 |
-| VLAN | `if-match vlan-id 100` | 普通 VLAN ID，不使用高位 BD 编号。 |
+| VLAN | `if-match vlan-id 100` | 普通 VLAN ID，不使用BD 编号。 |
 | 报文长度 | `if-match packet-length 128 to 1500` | 对长度区间分类。 |
 | TCP 标志 | `if-match tcp syn-flag`、`if-match tcp-flags 0x02 mask 0x12` | 按 TCP 标志值和掩码匹配。 |
 | VXLAN | `if-match vxlan-vni 5010` | 匹配 VNI，不能与 BD 编号混用。 |

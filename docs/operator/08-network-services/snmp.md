@@ -37,12 +37,7 @@ SNMP 可用只读轮询查询设备信息，并支持通知。v3 支持 authPriv
 
 准备管理站和设备管理接口。下例使用 v2c 联调，请将 COMMUNITY 替换为设备专用的团体名。
 
-```{toctree}
-:maxdepth: 1
-
-snmp/cases/example-1
-snmp/cases/example-2
-```
+[查看配置案例](/examples/08-network-services-snmp.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-08-network-services-snmp)=
 ### 通用验证

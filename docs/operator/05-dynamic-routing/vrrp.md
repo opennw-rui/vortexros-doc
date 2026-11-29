@@ -1,12 +1,11 @@
 ---
-nav_title: VRRP 与 VRRP6 网关冗余
+nav_title: VRRP
 nav_overview: 介绍
-nav_feature: true
 ---
 
 
 (section-operator-05-dynamic-routing-vrrp-1)=
-# VRRP 与 VRRP6 网关冗余
+# VRRP
 
 <span id="overview"></span>
 
@@ -36,9 +35,8 @@ VRRP 让两台或多台设备共享一个网关地址。可在三层 Ethernet、
 ```{toctree}
 :maxdepth: 1
 
-vrrp/cases/example-1
-vrrp/cases/example-2
-vrrp/cases/dual-stack-vrrp-unicast
+vrrp/ipv4
+vrrp/ipv6
 ```
 
 (case-verification-05-dynamic-routing-vrrp)=

@@ -9,50 +9,52 @@
 - [提交与保存配置](operator/01-cli/configuration.md)
 - [签名镜像升级](installation/software-upgrade.md)
 
+## 配置案例
+
+[按功能选择组网案例](examples/index.md)
+
 ## 按功能查找
 
 - [安装、升级与救援](installation/index.md)
 - [命令行与配置管理](operator/01-cli.md)
 - [基本系统设置](operator/02-system-services.md)
-- [AAA 本地认证与用户权限](operator/02-system-services/local-aaa.md)
-- [SSH、STelnet 与 SCP](operator/topics/management-access.md)
+- [本地 AAA 与用户权限](operator/02-system-services/local-aaa.md)
+- [OpenSSH](operator/topics/management-access.md)
 - [接口](operator/interfaces.md)
 - [二层交换](operator/layer2-switching.md)
 - [IP 接入](operator/ip-access.md)
-- [ARP 与代理 ARP](operator/03-interfaces-l2/arp.md)
-- [IPv6 邻居发现](operator/03-interfaces-l2/ipv6-neighbor-discovery.md)
-- [IPv6 路由通告与 SLAAC](operator/04-ip-routing/ipv6-router-advertisement.md)
+- [ARP](operator/topics/arp.md)
+- [IPv6](operator/topics/ipv6.md)
 - [静态路由](operator/static-routing.md)
 - [动态路由](operator/05-dynamic-routing.md)
-- [VRRP 网关冗余](operator/05-dynamic-routing/vrrp.md)
+- [VRRP](operator/05-dynamic-routing/vrrp.md)
 - [BFD 快速故障检测](operator/05-dynamic-routing/bfd.md)
-- [GRE Tunnel](operator/06-tunnels/gre.md)
-- [IP-in-IP Tunnel](operator/06-tunnels/ip-in-ip.md)
+- [IP Tunnel](operator/topics/ip-tunnel.md)
 - [WireGuard](operator/06-tunnels/wireguard.md)
 - [AmneziaWG](operator/06-tunnels/amneziawg.md)
-- [静态 VXLAN](operator/06-tunnels/vxlan-static.md)
+- [MPLS](operator/10-mpls-l3vpn.md)
 - [EVPN](operator/06-tunnels/evpn.md)
-- [访问控制列表](operator/topics/traffic-access.md)
-- [接口 QoS 与 TCP MSS](operator/topics/traffic-qos.md)
-- [MQC 分类与流量策略](operator/07-policy/mqc.md)
-- [NAT](operator/nat.md)
-- [双栈控制面策略](operator/07-policy/control-plane-policy.md)
-- [DHCPv4](operator/topics/dhcpv4.md)
-- [DHCPv6](operator/topics/dhcpv6.md)
+- [ACL](operator/07-policy/acl.md)
+- [接口 QoS](operator/07-policy/interface-qos.md)
+- [TCP MSS](operator/07-policy/tcp-mss.md)
+- [MQC](operator/07-policy/mqc.md)
+- [NAT](operator/07-policy/nat.md)
+- [Control-Plane Policy](operator/07-policy/control-plane-policy.md)
+- [DHCP](operator/topics/dhcp.md)
 - [本机 DNS 解析](operator/02-system-services/dns.md)
 - [NTP 时间同步](operator/02-system-services/ntp.md)
-- [LLDP 链路发现](operator/08-network-services/lldp.md)
+- [LLDP 邻居发现](operator/08-network-services/lldp.md)
 - [SNMP 监控](operator/08-network-services/snmp.md)
 - [日志中心](operator/operations/logs.md)
 - [运行监控与维护](operator/09-operations.md)
-- [MPLS](operator/10-mpls-l3vpn.md)
-- [Docker 与 Compose](operator/11-applications.md)
+- [Docker](operator/11-applications.md)
 - [全命令参考](operator/reference/commands.md)
 
 ```{toctree}
-:maxdepth: 3
+:maxdepth: 4
 :hidden:
 
+examples/index
 installation/index
 operator/01-cli
 operator/02-system-services
@@ -61,33 +63,30 @@ operator/topics/management-access
 operator/interfaces
 operator/layer2-switching
 operator/ip-access
-operator/03-interfaces-l2/arp
-operator/03-interfaces-l2/ipv6-neighbor-discovery
-operator/04-ip-routing/ipv6-router-advertisement
+operator/topics/arp
+operator/topics/ipv6
 operator/static-routing
 operator/05-dynamic-routing
 operator/05-dynamic-routing/vrrp
 operator/05-dynamic-routing/bfd
-operator/06-tunnels/gre
-operator/06-tunnels/ip-in-ip
+operator/topics/ip-tunnel
 operator/06-tunnels/wireguard
 operator/06-tunnels/amneziawg
-operator/06-tunnels/vxlan-static
+operator/10-mpls-l3vpn
 operator/06-tunnels/evpn
-operator/topics/traffic-access
-operator/topics/traffic-qos
+operator/07-policy/acl
+operator/07-policy/interface-qos
+operator/07-policy/tcp-mss
 operator/07-policy/mqc
-operator/nat
+operator/07-policy/nat
 operator/07-policy/control-plane-policy
-operator/topics/dhcpv4
-operator/topics/dhcpv6
+operator/topics/dhcp
 operator/02-system-services/dns
 operator/02-system-services/ntp
 operator/08-network-services/lldp
 operator/08-network-services/snmp
 operator/operations/logs
 operator/09-operations
-operator/10-mpls-l3vpn
 operator/11-applications
 operator/reference/commands
 ```

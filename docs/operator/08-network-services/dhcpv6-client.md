@@ -31,12 +31,7 @@ DHCPv6 客户端可请求 IPv6 地址或可委派前缀。前缀委派用于给�
 
 确认上游支持有状态地址分配或前缀委派。如果还需要默认路由，请准备 RA。
 
-```{toctree}
-:maxdepth: 1
-
-dhcpv6-client/cases/example-1
-dhcpv6-client/cases/example-2
-```
+[查看配置案例](/examples/08-network-services-dhcpv6-client.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-08-network-services-dhcpv6-client)=
 ### 通用验证

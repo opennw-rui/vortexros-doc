@@ -21,6 +21,30 @@ OSPF 路由器通过 Hello 发现同链路邻居，再在区域内同步链路�
 
 支持通过 area 的 network 或接口命令激活。不同区域类型和接口开销用于控制拓扑与路由发布。
 
+### 邻接、区域与路由的关系
+
+| 阶段或对象 | 协议作用 | 操作时应检查的内容 |
+| --- | --- | --- |
+| Hello 与邻居 | 在链路上发现对端、维持存活关系 | 区域、认证、Hello/Dead 参数和网络类型匹配；Router ID 不重复。 |
+| DR/BDR | 在广播等多接入网络上减少同步关系 | 两台非 DR/BDR 之间停留 2-Way 可以是正常状态，不应要求所有邻居都 Full。 |
+| 数据库同步 | 通过数据库描述与链路状态交换形成区域内 LSDB | 目标邻接达到 Full，再检查相关链路与前缀通告。 |
+| SPF 与区域内路由 | 按链路开销计算到目的的路径 | 邻接正常但没有目的前缀时，核对接口激活、前缀与开销。 |
+| ABR 与多区域 | 在骨干区域与其他区域之间传递区域间可达性 | 规划 Area 0 连通性；区域类型在同链路两端一致。 |
+| ASBR 与外部路由 | 将其他来源路由按导入策略发布进 OSPF | 源路由存在、策略允许和导入命令是三个独立条件。 |
+| NSSA | 在区域内使用 Type-7 表达外部路由，再按条件转换到其他区域 | 查看 NSSA 与外部 LSA，并在撤销导入、变更区域后复查旧前缀是否消失。 |
+
+配置 `network` 或接口 `ospf enable` 用于选择参与协议的接口；不是把任意未配置的地址直接发布出去。先确认接口所在 VPN，再选择对应的进程和区域。路由策略热修改后，除了显示新参数，还要核对对端旧路由的撤销及实际转发。
+
+### 验证顺序
+
+| 顺序 | 查询或操作 | 通过条件 |
+| --- | --- | --- |
+| 1 | `display ospf 1 interface` | 目标接口进入正确进程、区域与网络类型。 |
+| 2 | `display ospf 1 peer brief` | 应同步的邻接为 Full；其他状态结合 DR/BDR 判断。 |
+| 3 | `display ospf 1 lsdb` | 目的前缀所需的链路状态或外部通告存在。 |
+| 4 | `display ospf 1 routing`、IP 路由表 | 下一跳与出接口符合拓扑。 |
+| 5 | 从业务端发送报文，随后撤销或切换再复查 | 路由和实际流量随配置改变，恢复后再次可用。 |
+
 <span id="examples"></span>
 
 (section-operator-05-dynamic-routing-ospf-3)=
@@ -31,14 +55,7 @@ OSPF 路由器通过 Hello 发现同链路邻居，再在区域内同步链路�
 
 为每台路由器选独立的 Router ID。检查链路地址、区域、网络类型和计时两端一致。
 
-```{toctree}
-:maxdepth: 1
-
-ospf/cases/example-2
-ospf/cases/example-3
-ospf/cases/area-zero-adjacency
-ospf/cases/vpn-adjacency
-```
+[查看配置案例](/examples/05-dynamic-routing-ospf.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-05-dynamic-routing-ospf)=
 ### 通用验证

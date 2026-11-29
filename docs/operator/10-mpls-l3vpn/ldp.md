@@ -31,11 +31,7 @@ LDP 交换标签绑定，配合底层 IGP 建立到远端 LSR 的标签转发路
 
 先规划两端 LSR ID、核心三层链路和 IGP 路由。以下配置包含 PE1 的接口、IGP 和 LDP。
 
-```{toctree}
-:maxdepth: 1
-
-ldp/cases/example-2
-```
+[查看配置案例](/examples/10-mpls-l3vpn-ldp.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-10-mpls-l3vpn-ldp)=
 ### 通用验证

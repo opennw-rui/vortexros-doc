@@ -1,10 +1,11 @@
-# SSH、STelnet 与 SCP
+# OpenSSH
 
-AAA 决定本地账户权限和允许的服务；SSH 负责认证方式、远程终端与文件传输。先配置账户，再配置 SSH 用户并启用所需服务。
+VortexROS 使用 OpenSSH 提供加密传输与用户认证。SSH 页面说明认证方式、密钥和监听端口；STelnet 页面配置远程 CLI 与 VTY；SCP 页面配置文件传输。AAA 负责本地账户权限与允许的服务，服务开关彼此独立。
 
 ```{toctree}
 :maxdepth: 1
 
+/operator/02-system-services/ssh
 /operator/02-system-services/stelnet
-/operator/02-system-services/ssh-public-key
+/operator/02-system-services/scp
 ```
