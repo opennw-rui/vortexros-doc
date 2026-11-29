@@ -17,4 +17,6 @@ python -m pip install -r docs/requirements.txt
 sphinx-build -b dirhtml -W docs _site
 ```
 
+构建依赖包含中文检索所需的 `jieba`。完整安装 `docs/requirements.txt` 后再构建，才能为“中继”“聚合”等中文关键词生成全文索引。
+
 GitHub Pages 从 `gh-pages` 分支发布静态输出。构建产物根目录须有 `.nojekyll`。

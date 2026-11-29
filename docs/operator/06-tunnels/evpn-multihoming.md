@@ -29,178 +29,43 @@ All-Active 允许多个 PE 承载同一 Ethernet Segment。DF 和不同路径的
 (section-operator-06-tunnels-evpn-multihoming-4)=
 ### 拓扑
 
-![CE1 双归 PE1 和 PE2，CE2 单归 PE3，三台 PE 通过底层交换机互联](evpn-multihoming/cases.svg)
+![三台PE、独立RR、静态双归CE和单归终端](evpn-multihoming/cases/all-active-rr.svg)
 
 (case-conditions-06-tunnels-evpn-multihoming)=
 ### 配置条件
 
-三台 PE 通过 Ethernet0 接同一个 IPv4 底层网段 192.0.2.0/24，建立全互联 EVPN 邻居。CE1 用静态双活聚合，一端接 PE1 的 Ethernet1，另一端接 PE2 的 Ethernet1。CE2 接 PE3 的 Ethernet1。两个客户位于同一 VLAN 和网段。
+两台接入PE的ESI、客户VLAN、VNI和RT匹配，RD各自唯一。CE使用同一个静态聚合连接两台PE；远端H3接入第三台PE。PE间先有三层底层和VTEP地址可达，再建立EVPN会话。本例的P4为独立FRR路由反射器，RR与PE配置分别说明。
 
 (section-operator-06-tunnels-evpn-multihoming-5)=
 ### 配置步骤
 
-分别录入以下配置并提交。PE1、PE2 使用相同 ESI。PE3 用普通接入口。
+完整接线、三台VortexROS PE配置、FRR RR配置和Linux客户配置见下面的案例。
 
-**PE1**
+```{toctree}
+:maxdepth: 1
 
-```vortexros-config
-interface Ethernet 0
- ip address 192.0.2.1 255.255.255.0
-#
-enable switch
-#
-vlan 101
-#
-evpn-overlay enable
-#
-bridge-domain 101
- l2 binding vlan 101
- vxlan vni 5010
- evpn
-  route-distinguisher 65000:101
-  vpn-target 65000:5010 export-extcommunity
-  vpn-target 65000:5010 import-extcommunity
-#
-interface Nve 1
- source 192.0.2.1
- vni 5010 head-end peer-list protocol bgp
-#
-interface Eth-Trunk 1
- mode manual
- trunkport Ethernet 1
- portswitch
- port link-type trunk
- port trunk allow-pass vlan 101
- port trunk pvid vlan 101
- esi 0000.0000.0000.0000.0001
-#
-bgp 65000
- router-id 192.0.2.1
- peer 192.0.2.2 as-number 65000
- peer 192.0.2.3 as-number 65000
- l2vpn-family evpn
-  peer 192.0.2.2 enable
-  peer 192.0.2.3 enable
-#
-return
-```
-
-**PE2**
-
-```vortexros-config
-interface Ethernet 0
- ip address 192.0.2.2 255.255.255.0
-#
-enable switch
-#
-vlan 101
-#
-evpn-overlay enable
-#
-bridge-domain 101
- l2 binding vlan 101
- vxlan vni 5010
- evpn
-  route-distinguisher 65000:201
-  vpn-target 65000:5010 export-extcommunity
-  vpn-target 65000:5010 import-extcommunity
-#
-interface Nve 1
- source 192.0.2.2
- vni 5010 head-end peer-list protocol bgp
-#
-interface Eth-Trunk 1
- mode manual
- trunkport Ethernet 1
- portswitch
- port link-type trunk
- port trunk allow-pass vlan 101
- port trunk pvid vlan 101
- esi 0000.0000.0000.0000.0001
-#
-bgp 65000
- router-id 192.0.2.2
- peer 192.0.2.1 as-number 65000
- peer 192.0.2.3 as-number 65000
- l2vpn-family evpn
-  peer 192.0.2.1 enable
-  peer 192.0.2.3 enable
-#
-return
-```
-
-**PE3**
-
-```vortexros-config
-interface Ethernet 0
- ip address 192.0.2.3 255.255.255.0
-#
-enable switch
-#
-vlan 101
-#
-evpn-overlay enable
-#
-bridge-domain 101
- l2 binding vlan 101
- vxlan vni 5010
- evpn
-  route-distinguisher 65000:301
-  vpn-target 65000:5010 export-extcommunity
-  vpn-target 65000:5010 import-extcommunity
-#
-interface Nve 1
- source 192.0.2.3
- vni 5010 head-end peer-list protocol bgp
-#
-interface Ethernet 1
- portswitch
- port link-type access
- port default vlan 101
-#
-bgp 65000
- router-id 192.0.2.3
- peer 192.0.2.1 as-number 65000
- peer 192.0.2.2 as-number 65000
- l2vpn-family evpn
-  peer 192.0.2.1 enable
-  peer 192.0.2.2 enable
-#
-return
+evpn-multihoming/cases/all-active-rr
 ```
 
 (case-verification-06-tunnels-evpn-multihoming)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
+先核对EVPN会话，再查看相同ESI的本地接入、DF角色和远端路由。最后从客户终端发流，并逐路验证故障与恢复。
 
 ```vortexros-cli
 display bgp evpn peer
 display bgp evpn ethernet-segment verbose
 display bgp evpn all routing-table ad-route
 display bgp evpn all routing-table es-route
-display mac-address
+display mac-address bridge-domain 101
 ```
-
-PE1 和 PE2 应看到同一 Ethernet Segment，其中一台为 DF。PE3 应收到两台的 Ethernet A-D 和 Ethernet Segment 路径。CE1 与 CE2 应互通。关闭 PE1 的客户成员后重新查询，PE3 应保留 PE2 路径并继续转发；恢复成员后确认双路径恢复。
 
 <span id="observed"></span>
 
 (section-operator-06-tunnels-evpn-multihoming-6)=
-### 同一站点两台 PE 的实测结果
+### 当前镜像实测
 
-四节点拓扑使用两台 PE 接入同一个站点、第三台 PE 作远端，第四台作路由反射器。两端识别到同一个 ESI。多归属详情用 `Location` 区分本地和远端，`Access state` 表示本地接入状态，`DF role` 给出本地选举角色。远端应为同一个站点 MAC 安装两个可用下一跳。
-
-下面是 P2 接入正常、P1 担任 DF 时的实测回显节选。
-
-```text
-<VortexROS> display bgp evpn ethernet-segment verbose
-EVPN Ethernet Segment Detail Information
-ESI                            Location       Access state  DF role  DF preference  VNI count  Remote VTEPs
-00:00:11:11:22:22:11:11:11:11  local, remote  Up            Non-DF   32767          1          10.255.0.1
-```
-
-在验证中只断开 CE 到 P1 的一路接入，P2 接任 DF，远端 CE 与双归 CE 间的探测通过。修复 P1 的接入后再检查原有两条下一跳，核对 Type-1 和 Type-4 路由及 P1、P2 的 DF 状态。等待服务恢复后再进行下一次断链，以便区分单成员故障和节点恢复。
+integrated-r20在上述四节点拓扑通过：Type-1/Type-4、DF状态、客户实际转发、分别关闭P1/P2接入成员，以及两台PE的独立VPP重启恢复。完整公开查询与三个阶段的3/3业务回显在[同一案例](evpn-multihoming/cases/all-active-rr.md)中，不使用另一套全互联拓扑的回显替代。
 
 <span id="precautions"></span>
 
