@@ -173,8 +173,8 @@
   
   
   
-  <details class="manual-category" open>
-    <summary>系统设置与远程管理</summary>
+  <details class="manual-category">
+    <summary>基本系统设置</summary>
     <div class="manual-children">
       
 <a href="../">概览</a>
@@ -195,14 +195,13 @@
   
   
   
-<a href="../dns/">本机 DNS 解析</a>
+<a href="../licensing/">离线设备授权</a>
 
   
   
-  
-  
-<a href="#" aria-current="page">NTP 时间同步</a>
 
+    </div>
+  </details>
   
   
   
@@ -212,10 +211,13 @@
   
   
   
-  
-<a href="../ssh-public-key/">SSH 公钥认证</a>
+  <details class="manual-category">
+    <summary>SSH、STelnet 与 SCP</summary>
+    <div class="manual-children">
+      
+<a href="../../topics/management-access/">概览</a>
 
-  
+      
   
   
   
@@ -225,7 +227,7 @@
   
   
   
-<a href="../licensing/">离线设备授权</a>
+<a href="../ssh-public-key/">SSH 公钥认证</a>
 
   
   
@@ -345,6 +347,23 @@
   
   
   
+<a href="../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
 <a href="../../03-interfaces-l2/arp/">ARP 与代理 ARP</a>
 
   
@@ -359,23 +378,6 @@
   
 <a href="../../04-ip-routing/ipv6-router-advertisement/">IPv6 路由通告与 SLAAC</a>
 
-  
-  
-  
-  
-<a href="../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
-
-  
-  
-  
-  
-<a href="../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
-
-  
-  
-
-    </div>
-  </details>
   
   
   
@@ -461,15 +463,6 @@
   
   
   
-  <details class="manual-category">
-    <summary>高可用与故障检测</summary>
-    <div class="manual-children">
-      
-<a href="../../high-availability/">概览</a>
-
-      
-  
-  
   
 <a href="../../05-dynamic-routing/vrrp/">VRRP 与 VRRP6 网关冗余</a>
 
@@ -480,20 +473,6 @@
 <a href="../../05-dynamic-routing/bfd/">BFD 快速故障检测</a>
 
   
-  
-
-    </div>
-  </details>
-  
-  
-  
-  <details class="manual-category">
-    <summary>隧道与 Overlay 网络</summary>
-    <div class="manual-children">
-      
-<a href="../../06-tunnels/">概览</a>
-
-      
   
   
   
@@ -514,9 +493,35 @@
   
   
   
-  
-<a href="../../06-tunnels/amneziawg/">AmneziaWG 隧道</a>
+  <details class="manual-category">
+    <summary>AmneziaWG 隧道</summary>
+    <div class="manual-children">
+      
+<a href="../../06-tunnels/amneziawg/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../06-tunnels/amneziawg/versions/">版本差异与参数对照</a>
+
+  
+  
+  
+  
+<a href="../../06-tunnels/amneziawg/cases/example-1/">双端 AmneziaWG 2.0 参数与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../../06-tunnels/amneziawg/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -526,11 +531,13 @@
   
   
   
-  <div class="manual-subtopic">
-    
-<a href="../../06-tunnels/evpn/">EVPN</a>
-
+  <details class="manual-category">
+    <summary>EVPN</summary>
     <div class="manual-children">
+      
+<a href="../../06-tunnels/evpn/">概览</a>
+
+      
   
   
   
@@ -554,10 +561,6 @@
   
 <a href="../../06-tunnels/evpn-gateway/">Vbdif 网关通告</a>
 
-  
-  
-</div>
-  </div>
   
   
 
@@ -593,7 +596,7 @@
   
   
   <details class="manual-category">
-    <summary>QoS</summary>
+    <summary>接口 QoS 与 TCP MSS</summary>
     <div class="manual-children">
       
 <a href="../../topics/traffic-qos/">概览</a>
@@ -608,13 +611,81 @@
   
   
   
-<a href="../../07-policy/mqc/">MQC 分类、流量策略与重定向</a>
+<a href="../../07-policy/tcp-mss/">TCP MSS 调整</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MQC 分类与流量策略</summary>
+    <div class="manual-children">
+      
+<a href="../../07-policy/mqc/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../07-policy/mqc/classifier/">流分类器与匹配条件</a>
 
   
   
   
   
-<a href="../../07-policy/tcp-mss/">TCP MSS 调整</a>
+<a href="../../07-policy/mqc/behavior/">流行为与动作组合</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/mqc/car/">CAR 分类限速</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/mqc/remark/">DSCP 重标记</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/mqc/redirect/">策略重定向与跨 VPN 查路</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/mqc/policy-attachment/">策略关联、优先级与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/mqc/verification/">MQC 查询、业务验证与撤销</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/mqc/cases/example-1/">基于 ACL 的分类、CAR 与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/mqc/cases/example-2/">按 TCP 端口选择 VPN 的出口</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/mqc/cases/example-3/">标记 TCP 流量并原位修改匹配条件</a>
 
   
   
@@ -644,20 +715,19 @@
   
   
   
+  
+<a href="../../07-policy/control-plane-policy/">控制面策略</a>
+
+  
+  
+  
   <details class="manual-category">
-    <summary>网络服务与管理协议</summary>
+    <summary>DHCPv4</summary>
     <div class="manual-children">
       
-<a href="../../08-network-services/">概览</a>
+<a href="../../topics/dhcpv4/">概览</a>
 
       
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../topics/dhcpv4/">DHCPv4</a>
-
-    <div class="manual-children">
   
   
   
@@ -677,16 +747,19 @@
 
   
   
-</div>
-  </div>
-  
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../topics/dhcpv6/">DHCPv6</a>
 
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
     <div class="manual-children">
+      
+<a href="../../topics/dhcpv6/">概览</a>
+
+      
   
   
   
@@ -706,8 +779,21 @@
 
   
   
-</div>
-  </div>
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../dns/">本机 DNS 解析</a>
+
+  
+  
+  
+  
+<a href="#" aria-current="page">NTP 时间同步</a>
+
   
   
   
@@ -722,14 +808,15 @@
 
   
   
+  
+  
+<a href="../../operations/logs/">日志中心</a>
 
-    </div>
-  </details>
   
   
   
   <details class="manual-category">
-    <summary>运行监控与故障处理</summary>
+    <summary>运行监控与维护</summary>
     <div class="manual-children">
       
 <a href="../../09-operations/">概览</a>
@@ -739,12 +826,6 @@
   
   
 <a href="../../09-operations/service-health/">服务状态与监听端口</a>
-
-  
-  
-  
-  
-<a href="../../operations/logs/">日志中心</a>
 
   
   
@@ -876,12 +957,6 @@
 
   
   
-  
-  
-<a href="../../">配置指南</a>
-
-  
-  
 
 </div>
 <details class="manual-resources">
@@ -906,7 +981,6 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../">系统设置与远程管理</a></li>
       <li class="breadcrumb-item active">NTP 时间同步</li>
       <li class="wy-breadcrumbs-aside">
       </li>
@@ -923,6 +997,7 @@
 <p><span id="principles"></span></p>
 <section id="section-operator-02-system-services-ntp-2">
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-02-system-services-ntp-2" title="Link to this heading"></a></h2>
+<p>设备使用 Chrony 同步时间。<code class="docutils literal notranslate"><span class="pre">timedatectl</span> <span class="pre">status</span></code> 展示该同步服务及内核同步状态；查询实际时间源、层级和偏移使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ntp-service</span> <span class="pre">status</span></code> 和 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ntp-service</span> <span class="pre">sessions</span></code>。<code class="docutils literal notranslate"><span class="pre">timedatectl</span> <span class="pre">timesync-status</span></code> 是 systemd-timesyncd 的专用命令，不用于查询本设备的 Chrony 来源。配置及撤销统一通过 NTP CLI，VPN-instance 语义不变。</p>
 <p>NTP 通过多个时间戳估算本机与服务端之间的偏移和延迟，再选择可用来源处理系统时间。同一个地址位于不同 VPN 时，应按指定 VPN 独立核对可达性。配置了来源还需确认它已被选中。</p>
 <p>支持 IPv4 和 IPv6 单播客户端及按 VPN 选择时间源。同一个源地址可在多个 VPN 中分别配置。</p>
 <p><span id="examples"></span></p>
@@ -970,9 +1045,29 @@ Clock source    VPN-Instance  State  Stratum  Poll  Reach
 </div>
 <p><span id="precautions"></span></p>
 </section>
+<section id="id7">
+<h3>首次校时与日志<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>以下为时间源 <code class="docutils literal notranslate"><span class="pre">198.18.81.2</span></code> 的实际同步结果。同步完成后，设备层级为 2，参考源与配置一致。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ntp-service status
+Clock status: synchronized
+Clock stratum: 2
+Reference clock: 198.18.81.2
+Clock offset: -0.000000000 s
+Root delay: 0.000400749 s
+Root dispersion: 0.001599483 s
+</pre></div>
+</div>
+<p>该次首次同步将时钟前移约 9 秒，终端显示如下通知。随后拒绝一次频率校准样本，仍保留原有频率估计。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>09:30:22.351+00:00 WARN ntp SERVICE_MESSAGE -- System clock wrong by 9.213670 seconds
+09:30:22.351+00:00 WARN ntp SERVICE_MESSAGE -- System clock was stepped by 9.213670 seconds
+09:30:34.911+00:00 WARN vpp CLOCK_SAMPLE_REJECTED change_percent=38.15 -- Clock frequency sample rejected; previous rate retained
+</pre></div>
+</div>
+<p>本次校时期间连续 450 个跨两接口转发的探测包全部收到回复。偶发的样本拒绝应结合校时通知判断；持续出现时核对时间源、设备时钟和实际业务。</p>
+</section>
 </section>
 <section id="section-operator-02-system-services-ntp-4">
-<span id="id7"></span><h2>注意事项<a class="headerlink" href="#section-operator-02-system-services-ntp-4" title="Link to this heading"></a></h2>
+<span id="id8"></span><h2>注意事项<a class="headerlink" href="#section-operator-02-system-services-ntp-4" title="Link to this heading"></a></h2>
 <p>确认 UDP 123 的回程经过相同 VPN。禁用同步保留已配置时间源，撤销单个源需匹配其地址和 VPN。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-02-system-services-ntp">配置准备</a></p>

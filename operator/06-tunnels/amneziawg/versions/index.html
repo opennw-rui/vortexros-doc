@@ -1,0 +1,1401 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AmneziaWG 版本差异与参数对照 &mdash; VortexROS 用户手册</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=54407de2" />
+
+  
+    <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/06-tunnels/amneziawg/versions/" />
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=c7b72b5c"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/translations.js?v=beaddf03"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../../../genindex/" />
+    <link rel="search" title="搜索" href="../../../../search/" />
+    <link rel="next" title="双端 AmneziaWG 2.0 参数与业务前缀" href="../cases/example-1/" />
+    <link rel="prev" title="AmneziaWG 隧道" href="../" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+<a class="manual-brand" href="../../../../">VortexROS 用户手册</a>
+<div class="manual-release">v0.1.0-dev</div>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search/" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div>
+<div class="manual-menu" role="navigation" aria-label="功能目录">
+  
+<a href="../../../../">首页</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>安装、升级与救援</summary>
+    <div class="manual-children">
+      
+<a href="../../../../installation/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../../installation/00-planning/">部署规划</a>
+
+  
+  
+  
+  
+<a href="../../../../installation/01-management-safety/">管理通道与控制台</a>
+
+  
+  
+  
+  
+<a href="../../../../installation/02-backends/">系统与数据面组件</a>
+
+  
+  
+  
+  
+<a href="../../../../installation/03-install-vortexros/">从 Live ISO 安装</a>
+
+  
+  
+  
+  
+<a href="../../../../installation/06-first-start/">快速入门：首次启动与管理接入</a>
+
+  
+  
+  
+  
+<a href="../../../../installation/04-system-services/">系统服务与状态</a>
+
+  
+  
+  
+  
+<a href="../../../../installation/05-vpp-startup/">配置和激活数据面</a>
+
+  
+  
+  
+  <div class="manual-subtopic">
+    
+<a href="../../../../installation/07-upgrade-uninstall/">验签、升级、回退与救援</a>
+
+    <div class="manual-children">
+  
+  
+  
+<a href="../../../../installation/software-upgrade/">签名镜像升级</a>
+
+  
+  
+  
+  
+<a href="../../../../installation/software-rollback/">回退与删除系统镜像</a>
+
+  
+  
+  
+  
+<a href="../../../../installation/system-recovery/">通过控制台进入救援</a>
+
+  
+  
+</div>
+  </div>
+  
+  
+  
+  
+<a href="../../../../installation/08-hardware-acceptance/">真机验收</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>命令行与配置管理</summary>
+    <div class="manual-children">
+      
+<a href="../../../01-cli/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../01-cli/navigation/">命令行视图、帮助与过滤</a>
+
+  
+  
+  
+  
+<a href="../../../01-cli/configuration/">提交与保存配置</a>
+
+  
+  
+  
+  
+<a href="../../../01-cli/configuration-files/">配置备份、导入与启动文件</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>基本系统设置</summary>
+    <div class="manual-children">
+      
+<a href="../../../02-system-services/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../02-system-services/identity/">设备名称与登录提示</a>
+
+  
+  
+  
+  
+<a href="../../../02-system-services/timezone/">系统时区</a>
+
+  
+  
+  
+  
+<a href="../../../02-system-services/licensing/">离线设备授权</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../02-system-services/local-aaa/">本地 AAA 与用户权限</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>SSH、STelnet 与 SCP</summary>
+    <div class="manual-children">
+      
+<a href="../../../topics/management-access/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../02-system-services/stelnet/">STelnet、VTY 与 SCP</a>
+
+  
+  
+  
+  
+<a href="../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>接口</summary>
+    <div class="manual-children">
+      
+<a href="../../../interfaces/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../03-interfaces-l2/physical-interfaces/">物理接口与硬件卸载</a>
+
+  
+  
+  
+  
+<a href="../../../03-interfaces-l2/eth-trunk/">Eth-Trunk 链路聚合</a>
+
+  
+  
+  
+  
+<a href="../../../03-interfaces-l2/loopback/">LoopBack 接口</a>
+
+  
+  
+  
+  
+<a href="../../../03-interfaces-l2/subinterfaces/">802.1Q 与 QinQ 三层子接口</a>
+
+  
+  
+  
+  
+<a href="../../../03-interfaces-l2/vlanif/">Vlanif 三层网关</a>
+
+  
+  
+  
+  
+<a href="../../../03-interfaces-l2/vbdif/">Vbdif 三层网关</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>二层交换</summary>
+    <div class="manual-children">
+      
+<a href="../../../layer2-switching/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../03-interfaces-l2/vlan/">VLAN 二层交换</a>
+
+  
+  
+  
+  
+<a href="../../../03-interfaces-l2/qinq/">QinQ 二层接入</a>
+
+  
+  
+  
+  
+<a href="../../../03-interfaces-l2/mac-table/">MAC 地址表</a>
+
+  
+  
+  
+  
+<a href="../../../03-interfaces-l2/bridge-domain/">Bridge Domain 与高位桥域</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>IP 接入</summary>
+    <div class="manual-children">
+      
+<a href="../../../ip-access/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../04-ip-routing/ip-addresses/">IPv4 与 IPv6 接口地址</a>
+
+  
+  
+  
+  
+<a href="../../../04-ip-routing/vpn-instance/">VPN 实例与路由隔离</a>
+
+  
+  
+  
+  
+<a href="../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
+
+  
+  
+  
+  
+<a href="../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../03-interfaces-l2/arp/">ARP 与代理 ARP</a>
+
+  
+  
+  
+  
+<a href="../../../03-interfaces-l2/ipv6-neighbor-discovery/">IPv6 邻居发现与静态邻居</a>
+
+  
+  
+  
+  
+<a href="../../../04-ip-routing/ipv6-router-advertisement/">IPv6 路由通告与 SLAAC</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>静态路由</summary>
+    <div class="manual-children">
+      
+<a href="../../../static-routing/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../04-ip-routing/static-routes/">IPv4 与 IPv6 静态路由</a>
+
+  
+  
+  
+  
+<a href="../../../04-ip-routing/static-route-groups/">静态路由组</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>动态路由</summary>
+    <div class="manual-children">
+      
+<a href="../../../05-dynamic-routing/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../05-dynamic-routing/ospf/">OSPF（IPv4）</a>
+
+  
+  
+  
+  
+<a href="../../../05-dynamic-routing/ospfv3/">OSPFv3（IPv6）</a>
+
+  
+  
+  
+  
+<a href="../../../05-dynamic-routing/isis/">IS-IS</a>
+
+  
+  
+  
+  
+<a href="../../../05-dynamic-routing/rip/">RIP（IPv4）</a>
+
+  
+  
+  
+  
+<a href="../../../05-dynamic-routing/ripng/">RIPng（IPv6）</a>
+
+  
+  
+  
+  
+<a href="../../../05-dynamic-routing/bgp/">BGP 与 MP-BGP</a>
+
+  
+  
+  
+  
+<a href="../../../05-dynamic-routing/route-policy/">前缀列表与路由策略</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../05-dynamic-routing/vrrp/">VRRP 与 VRRP6 网关冗余</a>
+
+  
+  
+  
+  
+<a href="../../../05-dynamic-routing/bfd/">BFD 快速故障检测</a>
+
+  
+  
+  
+  
+<a href="../../gre/">GRE Tunnel</a>
+
+  
+  
+  
+  
+<a href="../../ip-in-ip/">IPIP Tunnel</a>
+
+  
+  
+  
+  
+<a href="../../wireguard/">WireGuard 隧道</a>
+
+  
+  
+  
+  <details class="manual-category" open>
+    <summary>AmneziaWG 隧道</summary>
+    <div class="manual-children">
+      
+<a href="../">介绍</a>
+
+      
+  
+  
+  
+<a href="#" aria-current="page">版本差异与参数对照</a>
+
+  
+  
+  
+  
+<a href="../cases/example-1/">双端 AmneziaWG 2.0 参数与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../vxlan-static/">静态 VXLAN</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>EVPN</summary>
+    <div class="manual-children">
+      
+<a href="../../evpn/">概览</a>
+
+      
+  
+  
+  
+<a href="../../vxlan-evpn/">动态 VXLAN 与二层学习</a>
+
+  
+  
+  
+  
+<a href="../../evpn-type5/">Type-5 租户路由</a>
+
+  
+  
+  
+  
+<a href="../../evpn-multihoming/">All-Active 多归属</a>
+
+  
+  
+  
+  
+<a href="../../evpn-gateway/">Vbdif 网关通告</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>访问控制列表</summary>
+    <div class="manual-children">
+      
+<a href="../../../topics/traffic-access/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../07-policy/acl/">ACL 访问控制</a>
+
+  
+  
+  
+  
+<a href="../../../04-ip-routing/urpf/">uRPF 反向路径检查</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>接口 QoS 与 TCP MSS</summary>
+    <div class="manual-children">
+      
+<a href="../../../topics/traffic-qos/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../07-policy/interface-qos/">接口 QoS 限速</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MQC 分类与流量策略</summary>
+    <div class="manual-children">
+      
+<a href="../../../07-policy/mqc/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../../07-policy/mqc/classifier/">流分类器与匹配条件</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/mqc/behavior/">流行为与动作组合</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/mqc/car/">CAR 分类限速</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/mqc/remark/">DSCP 重标记</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/mqc/redirect/">策略重定向与跨 VPN 查路</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/mqc/policy-attachment/">策略关联、优先级与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/mqc/verification/">MQC 查询、业务验证与撤销</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/mqc/cases/example-1/">基于 ACL 的分类、CAR 与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/mqc/cases/example-2/">按 TCP 端口选择 VPN 的出口</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/mqc/cases/example-3/">标记 TCP 流量并原位修改匹配条件</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>NAT</summary>
+    <div class="manual-children">
+      
+<a href="../../../nat/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../07-policy/nat/">NAT 地址与端口转换</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../07-policy/control-plane-policy/">控制面策略</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv4</summary>
+    <div class="manual-children">
+      
+<a href="../../../topics/dhcpv4/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../08-network-services/dhcpv4-server/">DHCPv4 服务器</a>
+
+  
+  
+  
+  
+<a href="../../../08-network-services/dhcpv4-client/">DHCPv4 客户端</a>
+
+  
+  
+  
+  
+<a href="../../../08-network-services/dhcpv4-relay/">DHCPv4 中继</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
+    <div class="manual-children">
+      
+<a href="../../../topics/dhcpv6/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../08-network-services/dhcpv6-server/">DHCPv6 服务器</a>
+
+  
+  
+  
+  
+<a href="../../../08-network-services/dhcpv6-client/">DHCPv6 客户端与前缀委派</a>
+
+  
+  
+  
+  
+<a href="../../../08-network-services/dhcpv6-relay/">DHCPv6 中继</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../02-system-services/dns/">本机 DNS 解析</a>
+
+  
+  
+  
+  
+<a href="../../../02-system-services/ntp/">NTP 时间同步</a>
+
+  
+  
+  
+  
+<a href="../../../08-network-services/lldp/">LLDP 邻居发现</a>
+
+  
+  
+  
+  
+<a href="../../../08-network-services/snmp/">SNMP 监控</a>
+
+  
+  
+  
+  
+<a href="../../../operations/logs/">日志中心</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>运行监控与维护</summary>
+    <div class="manual-children">
+      
+<a href="../../../09-operations/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../09-operations/service-health/">服务状态与监听端口</a>
+
+  
+  
+  
+  
+<a href="../../../09-operations/resource-usage/">CPU、内存与数据面资源</a>
+
+  
+  
+  
+  
+<a href="../../../09-operations/connectivity/">Ping、Tracert 与 MTR 连通性诊断</a>
+
+  
+  
+  
+  
+<a href="../../../09-operations/backup-support/">脱敏支持包与加密备份</a>
+
+  
+  
+  
+  
+<a href="../../../09-operations/operational-reset/">清理运行状态与服务恢复</a>
+
+  
+  
+  
+  
+<a href="../../../09-operations/factory-reset/">配置恢复与出厂重置</a>
+
+  
+  
+  
+  
+<a href="../../../09-operations/power/">重启与关机</a>
+
+  
+  
+  
+  
+<a href="../../../09-operations/network-scenarios/">组网与验证案例索引</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MPLS</summary>
+    <div class="manual-children">
+      
+<a href="../../../10-mpls-l3vpn/">概览</a>
+
+      
+  
+  
+  <div class="manual-subtopic">
+    
+<a href="../../../topics/mpls-services/">L3VPN</a>
+
+    <div class="manual-children">
+  
+  
+  
+<a href="../../../10-mpls-l3vpn/mpls/">MPLS 核心转发</a>
+
+  
+  
+  
+  
+<a href="../../../10-mpls-l3vpn/ldp/">LDP 标签分发</a>
+
+  
+  
+  
+  
+<a href="../../../10-mpls-l3vpn/l3vpn/">MPLS L3VPN、VPNv4 与 VPNv6</a>
+
+  
+  
+  
+  
+<a href="../../../10-mpls-l3vpn/6pe/">6PE IPv6 标签路由</a>
+
+  
+  
+</div>
+  </div>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>应用部署与网络</summary>
+    <div class="manual-children">
+      
+<a href="../../../11-applications/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../11-applications/installed-apps/">Docker 与 Compose</a>
+
+  
+  
+  
+  
+<a href="../../../11-applications/application-network/">Docker 网络与端口发布</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../reference/commands/">VortexROS 全命令参考</a>
+
+  
+  
+
+</div>
+<details class="manual-resources">
+  <summary>版本与资源 <span>v0.1.0-dev</span></summary>
+  <ul>
+    <li><a href="../../../../">当前手册（简体中文）</a></li>
+    <li><a href="../../../../installation/">安装与升级</a></li>
+    <li><a href="../../../reference/commands/">全命令参考</a></li>
+  </ul>
+</details>
+
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../">VortexROS 用户手册</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../">AmneziaWG 隧道</a></li>
+      <li class="breadcrumb-item active">AmneziaWG 版本差异与参数对照</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="amneziawg">
+<h1>AmneziaWG 版本差异与参数对照<a class="headerlink" href="#amneziawg" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2>功能介绍<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>AmneziaWG 的协议代际、客户端应用版本和 VortexROS 系统版本是三个不同的编号。对接时以对端实际使用的报文参数为准，不能只看应用名称。VortexROS <code class="docutils literal notranslate"><span class="pre">0.1.0-dev</span></code> 的 r20 提供以下参数能力；本机没有 <code class="docutils literal notranslate"><span class="pre">amneziawg</span> <span class="pre">version</span></code> 命令，通过不同 Profile 表达所需的参数组合。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>协议代际</p></th>
+<th class="head"><p>配置上的主要区别</p></th>
+<th class="head"><p>r20 对应能力</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1.0 / Legacy</p></td>
+<td><p>Jc、Jmin/Jmax、S1/S2，以及固定的 H1–H4</p></td>
+<td><p>支持。H 的下限和上限配置为同一个数；Cookie、Transport 额外填充保持为零。</p></td>
+</tr>
+<tr class="row-odd"><td><p>1.5</p></td>
+<td><p>在早期参数上增加 I1–I5 握手前报文</p></td>
+<td><p>支持 1–5 号静态报文槽和 CPS 表达式。其余参数沿用双方约定。</p></td>
+</tr>
+<tr class="row-even"><td><p>2.0</p></td>
+<td><p>增加 S3/S4，H1–H4 可以是范围</p></td>
+<td><p>支持四类前置填充及各自的 Header 范围。</p></td>
+</tr>
+<tr class="row-odd"><td><p>3.0</p></td>
+<td><p>增加 Header Protection、Content Padding 和会话定时范围</p></td>
+<td><p>提供对应的 Profile 命令。Peer 的持久 Keepalive 仍是单一秒数。</p></td>
+</tr>
+<tr class="row-even"><td><p>3.1</p></td>
+<td><p>在 3.x 参数上增加 RandomTrailers、DisableCookies</p></td>
+<td><p>提供对应开关，按对端配置启用；默认关闭。</p></td>
+</tr>
+</tbody>
+</table>
+<p>代际差异参考<a class="reference external" href="https://github.com/amnezia-vpn/amneziawg-tools/releases">官方工具发布记录</a>、<a class="reference external" href="https://docs.amnezia.org/documentation/amnezia-wg/">官方协议说明</a>和<a class="reference external" href="https://github.com/amnezia-vpn/amneziawg-go#configuration">官方 3.x 参数说明</a>。上表的“支持”表示 r20 提供对应的配置与报文机制，并不代表任意版本的手机、桌面客户端都已逐个互通验证。对端还须支持实际启用的参数、地址族与取值。</p>
+</section>
+<section id="cli">
+<h2>参数与 CLI 对照<a class="headerlink" href="#cli" title="Link to this heading"></a></h2>
+<p>下面的 Profile 命令均在 <code class="docutils literal notranslate"><span class="pre">amneziawg</span> <span class="pre">profile</span> <span class="pre">NAME</span></code> 视图使用。方括号内的 <code class="docutils literal notranslate"><span class="pre">.conf</span></code> 字段属于外部 AmneziaWG 配置文件，不能原样当作 VortexROS 命令录入。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>外部配置字段</p></th>
+<th class="head"><p>VortexROS 命令</p></th>
+<th class="head"><p>用途与范围</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Jc</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">junk</span> <span class="pre">count</span> <span class="pre">COUNT</span></code></p></td>
+<td><p>握手前随机报文数量，0–128。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Jmin / Jmax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">junk</span> <span class="pre">size</span> <span class="pre">MIN</span> <span class="pre">MAX</span></code></p></td>
+<td><p>随机报文长度范围，单位字节。</p></td>
+</tr>
+<tr class="row-even"><td><p>S1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">padding</span> <span class="pre">init</span> <span class="pre">BYTES</span></code></p></td>
+<td><p>Initiation 前置填充，0–1024 字节。</p></td>
+</tr>
+<tr class="row-odd"><td><p>S2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">padding</span> <span class="pre">response</span> <span class="pre">BYTES</span></code></p></td>
+<td><p>Response 前置填充，0–1024 字节。</p></td>
+</tr>
+<tr class="row-even"><td><p>S3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">padding</span> <span class="pre">cookie</span> <span class="pre">BYTES</span></code></p></td>
+<td><p>Cookie 前置填充，0–1024 字节。</p></td>
+</tr>
+<tr class="row-odd"><td><p>S4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">padding</span> <span class="pre">transport</span> <span class="pre">BYTES</span></code></p></td>
+<td><p>Transport 前置填充，0–1024 字节。</p></td>
+</tr>
+<tr class="row-even"><td><p>H1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">header</span> <span class="pre">init</span> <span class="pre">LOW</span> <span class="pre">HIGH</span></code></p></td>
+<td><p>Initiation 消息类型范围。</p></td>
+</tr>
+<tr class="row-odd"><td><p>H2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">header</span> <span class="pre">response</span> <span class="pre">LOW</span> <span class="pre">HIGH</span></code></p></td>
+<td><p>Response 消息类型范围。</p></td>
+</tr>
+<tr class="row-even"><td><p>H3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">header</span> <span class="pre">cookie</span> <span class="pre">LOW</span> <span class="pre">HIGH</span></code></p></td>
+<td><p>Cookie 消息类型范围。</p></td>
+</tr>
+<tr class="row-odd"><td><p>H4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">header</span> <span class="pre">transport</span> <span class="pre">LOW</span> <span class="pre">HIGH</span></code></p></td>
+<td><p>Transport 消息类型范围。</p></td>
+</tr>
+<tr class="row-even"><td><p>I1–I5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">junk-packet</span> <span class="pre">SLOT</span> <span class="pre">expression</span> <span class="pre">&quot;EXPRESSION&quot;</span></code></p></td>
+<td><p>1–5 号 CPS 表达式；静态原始数据使用 <code class="docutils literal notranslate"><span class="pre">junk-packet</span> <span class="pre">SLOT</span> <span class="pre">BASE64</span></code>。</p></td>
+</tr>
+<tr class="row-odd"><td><p>HeaderProtectionKey</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">header-protection</span> <span class="pre">BASE64-KEY</span></code></p></td>
+<td><p>双方一致的 32 字节密钥；与接口私钥、Peer 公钥分别管理。</p></td>
+</tr>
+<tr class="row-even"><td><p>ContentPaddingAddition</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">padding</span> <span class="pre">content</span> <span class="pre">MIN</span> <span class="pre">MAX</span></code></p></td>
+<td><p>解密后内容的追加填充范围，单位字节。</p></td>
+</tr>
+<tr class="row-odd"><td><p>RekeyAfterTime</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">timing</span> <span class="pre">rekey-after</span> <span class="pre">LOW</span> <span class="pre">HIGH</span></code></p></td>
+<td><p>会话重新握手时间范围，单位秒。</p></td>
+</tr>
+<tr class="row-even"><td><p>RekeyTimeout</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">timing</span> <span class="pre">rekey-timeout</span> <span class="pre">LOW</span> <span class="pre">HIGH</span></code></p></td>
+<td><p>握手重试间隔范围，单位秒。</p></td>
+</tr>
+<tr class="row-odd"><td><p>RejectAfterTime</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">timing</span> <span class="pre">reject-after</span> <span class="pre">LOW</span> <span class="pre">HIGH</span></code></p></td>
+<td><p>会话有效期相关计时范围，单位秒。</p></td>
+</tr>
+<tr class="row-even"><td><p>KeepaliveTimeout</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">timing</span> <span class="pre">keepalive</span> <span class="pre">LOW</span> <span class="pre">HIGH</span></code></p></td>
+<td><p>会话活动超时范围，单位秒。</p></td>
+</tr>
+<tr class="row-odd"><td><p>MaxHandshakeAttempts</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">timing</span> <span class="pre">max-handshakes</span> <span class="pre">LOW</span> <span class="pre">HIGH</span></code></p></td>
+<td><p>最大握手尝试次数范围。</p></td>
+</tr>
+<tr class="row-even"><td><p>RandomTrailers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">random-trailers</span> <span class="pre">enable</span></code></p></td>
+<td><p>启用报文尾部填充。</p></td>
+</tr>
+<tr class="row-odd"><td><p>DisableCookies</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">disable-cookies</span> <span class="pre">enable</span></code></p></td>
+<td><p>关闭 Cookie Reply 发送，改变握手保护行为。</p></td>
+</tr>
+<tr class="row-even"><td><p>Peer 的 PersistentKeepalive</p></td>
+<td><p>Peer 视图下 <code class="docutils literal notranslate"><span class="pre">keepalive</span> <span class="pre">SECONDS</span></code></p></td>
+<td><p>持久保活间隔；当前不接受 <code class="docutils literal notranslate"><span class="pre">25-35</span></code> 这样的范围。</p></td>
+</tr>
+</tbody>
+</table>
+<p>H 的下限和上限均为 1–4294967295，四种消息范围不能重叠。Profile 的内容填充和定时范围使用 0–65535，并要求下限不大于上限。不要把外部程序允许的更大取值直接推定为本机 CLI 也允许。</p>
+</section>
+<section id="id2">
+<h2>按版本选择参数<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="legacy">
+<h3>对接 1.0 / Legacy<a class="headerlink" href="#legacy" title="Link to this heading"></a></h3>
+<p>在一个新建的 Profile 上配置双方一致的固定 Header 和 S1/S2。例如，对端 <code class="docutils literal notranslate"><span class="pre">H1</span> <span class="pre">=</span> <span class="pre">100</span></code> 对应本机 <code class="docutils literal notranslate"><span class="pre">header</span> <span class="pre">init</span> <span class="pre">100</span> <span class="pre">100</span></code>，不是 <code class="docutils literal notranslate"><span class="pre">header</span> <span class="pre">init</span> <span class="pre">100</span></code>。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>amneziawg profile LEGACY
+ junk count 3
+ junk size 16 48
+ padding init 24
+ padding response 28
+ header init 100 100
+ header response 200 200
+ header cookie 300 300
+ header transport 400 400
+#
+return
+</pre></div>
+</div>
+<p>本段只说明代际参数，Peer、公私钥、监听端口、接口地址和路由按<a class="reference internal" href="../cases/example-1/"><span class="std std-doc">完整双端案例</span></a>配置。新 Profile 的 S3/S4、Header Protection、内容填充和尾部填充默认关闭。复用已有 3.x Profile 时，必须明确撤销额外机制，不能只修改 H1–H4。</p>
+</section>
+<section id="id3">
+<h3>对接 1.5<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>保留对端约定的 Legacy 参数，在主动端按需要加入 I1–I5 对应的报文。I 报文和 J 随机报文不是数据报文的封装，两端不要求使用相同的发送数量与内容。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>amneziawg profile LEGACY15
+ junk-packet 1 expression "&lt;b 0x0102&gt;&lt;t&gt;&lt;r 16&gt;&lt;rc 8&gt;&lt;rd 8&gt;"
+#
+return
+</pre></div>
+</div>
+<p>这段表达式仅演示字段映射，不代表一个完整的应用协议。CPS 的固定字节、时间、随机字节、字母、数字分别使用 <code class="docutils literal notranslate"><span class="pre">b</span></code>、<code class="docutils literal notranslate"><span class="pre">t</span></code>、<code class="docutils literal notranslate"><span class="pre">r</span></code>、<code class="docutils literal notranslate"><span class="pre">rc</span></code>、<code class="docutils literal notranslate"><span class="pre">rd</span></code>。本机另外提供 <code class="docutils literal notranslate"><span class="pre">c</span></code> 计数标签，不能假设其他客户端也接受该标签。</p>
+</section>
+<section id="id4">
+<h3>对接 2.0<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>除了 S1/S2，按对端配置填写 S3/S4。Header 范围有两个端点；外部 <code class="docutils literal notranslate"><span class="pre">H1</span> <span class="pre">=</span> <span class="pre">100-110</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">header</span> <span class="pre">init</span> <span class="pre">100</span> <span class="pre">110</span></code>。不要额外开启对端没有配置的 Header Protection 或 RandomTrailers。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>amneziawg profile AWG20
+ junk count 3
+ junk size 16 48
+ padding init 24
+ padding response 28
+ padding cookie 20
+ padding transport 16
+ header init 100 110
+ header response 200 210
+ header cookie 300 310
+ header transport 400 410
+#
+return
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h3>对接 3.0 / 3.1<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>需要 Header Protection 时，双方使用相同的密钥，S1–S4 均至少 12 字节。以官方当前推荐的兼容 Header 值 1、2、3、4 对接；<code class="docutils literal notranslate"><span class="pre">RandomTrailers</span></code> 启用时采用相同的 S1–S4 长度，减少消息分类歧义。<a class="reference external" href="https://docs.amnezia.org/documentation/amnezia-wg/#how-it-works">官方参数约束</a></p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>amneziawg profile AWG31
+ padding init 16
+ padding response 16
+ padding cookie 16
+ padding transport 16
+ header init 1 1
+ header response 2 2
+ header cookie 3 3
+ header transport 4 4
+ header-protection &lt;SHARED-HEADER-PROTECTION-KEY&gt;
+ padding content 4 16
+ timing rekey-timeout 4 6
+ random-trailers enable
+#
+return
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;SHARED-HEADER-PROTECTION-KEY&gt;</span></code> 必须替换为双方共同持有的实际 Base64 密钥。对端仅使用 3.0 参数时，不配置 3.1 的尾部填充和 Cookie 开关。<code class="docutils literal notranslate"><span class="pre">RandomTrailers</span></code> 会影响接收报文格式，两端应一致；<code class="docutils literal notranslate"><span class="pre">DisableCookies</span></code> 是本地 Cookie Reply 行为，不要求为了对齐版本而一律启用。<a class="reference external" href="https://github.com/amnezia-vpn/amneziawg-go#configuration">官方接收约定</a></p>
+</section>
+</section>
+<section id="id6">
+<h2>验证与注意事项<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display amneziawg profile AWG31
+display amneziawg interface Tunnel20
+display amneziawg peer AWG31 REMOTE
+display interface Tunnel20
+</pre></div>
+</div>
+<p>先核对 Profile 的填充、Header 范围和开关，再用新流量触发握手，核对接口收发和两端业务。Tunnel 为 UP、配置可见或客户端显示已连接，都不能替代双向内层业务验证。完整的外层、内层与对端配置见<a class="reference internal" href="../cases/example-1/"><span class="std std-doc">固定对端案例</span></a>和<a class="reference internal" href="../cases/example-2/"><span class="std std-doc">主动端与漫游应答端</span></a>。</p>
+<p>普通 WireGuard 使用独立的 <code class="docutils literal notranslate"><span class="pre">tunnel-protocol</span> <span class="pre">wireguard</span></code>。需要与普通 WireGuard 对接时，优先按该功能页配置，不要依靠遗留 Profile 中的默认值猜测是否已关闭全部额外机制。</p>
+</section>
+<section id="r20">
+<h2>r20 参数组合实测<a class="headerlink" href="#r20" title="Link to this heading"></a></h2>
+<p>同一对设备分别应用下列代际的参数组合。每组均双向测试隧道地址和远端 LoopBack0，IPv4、IPv6 每次各发送3个请求。它验证本机按这些参数收发，不扩大为所有第三方应用版本的认证清单。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>参数组合</p></th>
+<th class="head"><p>隧道 IPv4 / IPv6</p></th>
+<th class="head"><p>业务环回 IPv4 / IPv6</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1.0</p></td>
+<td><p>两向各 3/3</p></td>
+<td><p>两向各 3/3</p></td>
+</tr>
+<tr class="row-odd"><td><p>1.5</p></td>
+<td><p>两向各 3/3</p></td>
+<td><p>两向各 3/3</p></td>
+</tr>
+<tr class="row-even"><td><p>2.0</p></td>
+<td><p>两向各 3/3</p></td>
+<td><p>两向各 3/3</p></td>
+</tr>
+<tr class="row-odd"><td><p>3.0</p></td>
+<td><p>两向各 3/3</p></td>
+<td><p>两向各 3/3</p></td>
+</tr>
+<tr class="row-even"><td><p>3.1</p></td>
+<td><p>两向各 3/3</p></td>
+<td><p>两向各 3/3</p></td>
+</tr>
+</tbody>
+</table>
+<p>各组合的 Profile 查询实测如下。为方便比较，本组均用名称 <code class="docutils literal notranslate"><span class="pre">LINK</span></code>；在自己的网络中可以按代际使用不同 Profile 名称。</p>
+<section id="id7">
+<h3>1.0 参数回显<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display amneziawg profile LINK
+AmneziaWG Profile : LINK
+  Junk : count 3, size 16-48
+  Padding : init 24, response 28, cookie 0, transport 0, content 0-0
+  Headers : init 100-100, response 200-200, cookie 300-300, transport 400-400
+  Timing : rekey-after 0-0, rekey-timeout 0-0, reject-after 0-0, keepalive-timeout 0-0, handshake-attempts 0-0
+  Header Protection : disabled
+  Random Trailers : disabled
+  Disable Cookies : disabled
+  Peer : REMOTE
+    Source :
+    Destination : 192.0.2.2
+    Underlay VPN : inherit
+    Port : 51820
+    Keepalive : 5
+    Allowed-IP : 10.44.0.0/30,198.51.100.2/32,2001:db8:2::1/128,2001:db8:44::/64
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h3>1.5 参数回显<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display amneziawg profile LINK
+AmneziaWG Profile : LINK
+  Junk : count 3, size 16-48
+  Padding : init 24, response 28, cookie 0, transport 0, content 0-0
+  Headers : init 100-100, response 200-200, cookie 300-300, transport 400-400
+  Timing : rekey-after 0-0, rekey-timeout 0-0, reject-after 0-0, keepalive-timeout 0-0, handshake-attempts 0-0
+  Header Protection : disabled
+  Random Trailers : disabled
+  Disable Cookies : disabled
+  Junk Packet 1 : expression &lt;b 0x0102&gt;&lt;t&gt;&lt;r 16&gt;&lt;rc 8&gt;&lt;rd 8&gt;
+  Peer : REMOTE
+    Source :
+    Destination : 192.0.2.2
+    Underlay VPN : inherit
+    Port : 51820
+    Keepalive : 5
+    Allowed-IP : 10.44.0.0/30,198.51.100.2/32,2001:db8:2::1/128,2001:db8:44::/64
+</pre></div>
+</div>
+</section>
+<section id="id9">
+<h3>2.0 参数回显<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display amneziawg profile LINK
+AmneziaWG Profile : LINK
+  Junk : count 3, size 16-48
+  Padding : init 24, response 28, cookie 20, transport 16, content 0-0
+  Headers : init 100-110, response 200-210, cookie 300-310, transport 400-410
+  Timing : rekey-after 0-0, rekey-timeout 0-0, reject-after 0-0, keepalive-timeout 0-0, handshake-attempts 0-0
+  Header Protection : disabled
+  Random Trailers : disabled
+  Disable Cookies : disabled
+  Peer : REMOTE
+    Source :
+    Destination : 192.0.2.2
+    Underlay VPN : inherit
+    Port : 51820
+    Keepalive : 5
+    Allowed-IP : 10.44.0.0/30,198.51.100.2/32,2001:db8:2::1/128,2001:db8:44::/64
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h3>3.0 参数回显<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display amneziawg profile LINK
+AmneziaWG Profile : LINK
+  Junk : count 3, size 16-48
+  Padding : init 16, response 16, cookie 16, transport 16, content 4-16
+  Headers : init 1-1, response 2-2, cookie 3-3, transport 4-4
+  Timing : rekey-after 0-0, rekey-timeout 4-6, reject-after 0-0, keepalive-timeout 0-0, handshake-attempts 0-0
+  Header Protection : enabled
+  Random Trailers : disabled
+  Disable Cookies : disabled
+  Peer : REMOTE
+    Source :
+    Destination : 192.0.2.2
+    Underlay VPN : inherit
+    Port : 51820
+    Keepalive : 5
+    Allowed-IP : 10.44.0.0/30,198.51.100.2/32,2001:db8:2::1/128,2001:db8:44::/64
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h3>3.1 参数回显<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display amneziawg profile LINK
+AmneziaWG Profile : LINK
+  Junk : count 3, size 16-48
+  Padding : init 16, response 16, cookie 16, transport 16, content 4-16
+  Headers : init 1-1, response 2-2, cookie 3-3, transport 4-4
+  Timing : rekey-after 0-0, rekey-timeout 4-6, reject-after 0-0, keepalive-timeout 0-0, handshake-attempts 0-0
+  Header Protection : enabled
+  Random Trailers : enabled
+  Disable Cookies : enabled
+  Peer : REMOTE
+    Source :
+    Destination : 192.0.2.2
+    Underlay VPN : inherit
+    Port : 51820
+    Keepalive : 5
+    Allowed-IP : 10.44.0.0/30,198.51.100.2/32,2001:db8:2::1/128,2001:db8:44::/64
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="../" class="btn btn-neutral float-left" title="AmneziaWG 隧道" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../cases/example-1/" class="btn btn-neutral float-right" title="双端 AmneziaWG 2.0 参数与业务前缀" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ 
+<script>
+  const legacySection = Array.from(document.querySelectorAll('[data-section-moved]'))
+    .find(section => (section.dataset.legacyId || section.id) === location.hash.slice(1));
+  if (legacySection) {
+    location.replace(legacySection.querySelector('a').href);
+  }
+  const currentFeature = document.querySelector('.manual-menu [aria-current]');
+  if (currentFeature) {
+    currentFeature.scrollIntoView({ block: 'nearest' });
+  }
+</script>
+
+
+</body>
+</html>

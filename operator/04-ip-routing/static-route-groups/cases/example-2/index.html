@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>文件成员与URL成员 &mdash; VortexROS 用户手册</title>
+  <title>从本地文件读取路由组 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=54407de2" />
@@ -174,7 +174,7 @@
   
   
   <details class="manual-category">
-    <summary>系统设置与远程管理</summary>
+    <summary>基本系统设置</summary>
     <div class="manual-children">
       
 <a href="../../../../02-system-services/">概览</a>
@@ -195,14 +195,13 @@
   
   
   
-<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+<a href="../../../../02-system-services/licensing/">离线设备授权</a>
 
   
   
-  
-  
-<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
 
+    </div>
+  </details>
   
   
   
@@ -212,10 +211,13 @@
   
   
   
-  
-<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
+  <details class="manual-category">
+    <summary>SSH、STelnet 与 SCP</summary>
+    <div class="manual-children">
+      
+<a href="../../../../topics/management-access/">概览</a>
 
-  
+      
   
   
   
@@ -225,7 +227,7 @@
   
   
   
-<a href="../../../../02-system-services/licensing/">离线设备授权</a>
+<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
 
   
   
@@ -345,6 +347,23 @@
   
   
   
+<a href="../../../ipv6-path-mtu/">IPv6 路径 MTU</a>
+
+  
+  
+  
+  
+<a href="../../../icmp-send/">IPv4 ICMP 发送控制</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
 <a href="../../../../03-interfaces-l2/arp/">ARP 与代理 ARP</a>
 
   
@@ -359,23 +378,6 @@
   
 <a href="../../../ipv6-router-advertisement/">IPv6 路由通告与 SLAAC</a>
 
-  
-  
-  
-  
-<a href="../../../ipv6-path-mtu/">IPv6 路径 MTU</a>
-
-  
-  
-  
-  
-<a href="../../../icmp-send/">IPv4 ICMP 发送控制</a>
-
-  
-  
-
-    </div>
-  </details>
   
   
   
@@ -461,15 +463,6 @@
   
   
   
-  <details class="manual-category">
-    <summary>高可用与故障检测</summary>
-    <div class="manual-children">
-      
-<a href="../../../../high-availability/">概览</a>
-
-      
-  
-  
   
 <a href="../../../../05-dynamic-routing/vrrp/">VRRP 与 VRRP6 网关冗余</a>
 
@@ -480,20 +473,6 @@
 <a href="../../../../05-dynamic-routing/bfd/">BFD 快速故障检测</a>
 
   
-  
-
-    </div>
-  </details>
-  
-  
-  
-  <details class="manual-category">
-    <summary>隧道与 Overlay 网络</summary>
-    <div class="manual-children">
-      
-<a href="../../../../06-tunnels/">概览</a>
-
-      
   
   
   
@@ -514,9 +493,35 @@
   
   
   
-  
-<a href="../../../../06-tunnels/amneziawg/">AmneziaWG 隧道</a>
+  <details class="manual-category">
+    <summary>AmneziaWG 隧道</summary>
+    <div class="manual-children">
+      
+<a href="../../../../06-tunnels/amneziawg/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/versions/">版本差异与参数对照</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-1/">双端 AmneziaWG 2.0 参数与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -526,11 +531,13 @@
   
   
   
-  <div class="manual-subtopic">
-    
-<a href="../../../../06-tunnels/evpn/">EVPN</a>
-
+  <details class="manual-category">
+    <summary>EVPN</summary>
     <div class="manual-children">
+      
+<a href="../../../../06-tunnels/evpn/">概览</a>
+
+      
   
   
   
@@ -554,10 +561,6 @@
   
 <a href="../../../../06-tunnels/evpn-gateway/">Vbdif 网关通告</a>
 
-  
-  
-</div>
-  </div>
   
   
 
@@ -593,7 +596,7 @@
   
   
   <details class="manual-category">
-    <summary>QoS</summary>
+    <summary>接口 QoS 与 TCP MSS</summary>
     <div class="manual-children">
       
 <a href="../../../../topics/traffic-qos/">概览</a>
@@ -608,13 +611,81 @@
   
   
   
-<a href="../../../../07-policy/mqc/">MQC 分类、流量策略与重定向</a>
+<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MQC 分类与流量策略</summary>
+    <div class="manual-children">
+      
+<a href="../../../../07-policy/mqc/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../../../07-policy/mqc/classifier/">流分类器与匹配条件</a>
 
   
   
   
   
-<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+<a href="../../../../07-policy/mqc/behavior/">流行为与动作组合</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/car/">CAR 分类限速</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/remark/">DSCP 重标记</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/redirect/">策略重定向与跨 VPN 查路</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/policy-attachment/">策略关联、优先级与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/verification/">MQC 查询、业务验证与撤销</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-1/">基于 ACL 的分类、CAR 与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-2/">按 TCP 端口选择 VPN 的出口</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-3/">标记 TCP 流量并原位修改匹配条件</a>
 
   
   
@@ -644,20 +715,19 @@
   
   
   
+  
+<a href="../../../../07-policy/control-plane-policy/">控制面策略</a>
+
+  
+  
+  
   <details class="manual-category">
-    <summary>网络服务与管理协议</summary>
+    <summary>DHCPv4</summary>
     <div class="manual-children">
       
-<a href="../../../../08-network-services/">概览</a>
+<a href="../../../../topics/dhcpv4/">概览</a>
 
       
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv4/">DHCPv4</a>
-
-    <div class="manual-children">
   
   
   
@@ -677,16 +747,19 @@
 
   
   
-</div>
-  </div>
-  
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv6/">DHCPv6</a>
 
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
     <div class="manual-children">
+      
+<a href="../../../../topics/dhcpv6/">概览</a>
+
+      
   
   
   
@@ -706,8 +779,21 @@
 
   
   
-</div>
-  </div>
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+
+  
+  
+  
+  
+<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
+
   
   
   
@@ -722,14 +808,15 @@
 
   
   
+  
+  
+<a href="../../../../operations/logs/">日志中心</a>
 
-    </div>
-  </details>
   
   
   
   <details class="manual-category">
-    <summary>运行监控与故障处理</summary>
+    <summary>运行监控与维护</summary>
     <div class="manual-children">
       
 <a href="../../../../09-operations/">概览</a>
@@ -739,12 +826,6 @@
   
   
 <a href="../../../../09-operations/service-health/">服务状态与监听端口</a>
-
-  
-  
-  
-  
-<a href="../../../../operations/logs/">日志中心</a>
 
   
   
@@ -876,12 +957,6 @@
 
   
   
-  
-  
-<a href="../../../../">配置指南</a>
-
-  
-  
 
 </div>
 <details class="manual-resources">
@@ -908,7 +983,7 @@
       <li><a href="../../../../../" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../../../static-routing/">静态路由</a></li>
           <li class="breadcrumb-item"><a href="../../">静态路由组</a></li>
-      <li class="breadcrumb-item active">文件成员与URL成员</li>
+      <li class="breadcrumb-item active">从本地文件读取路由组</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -917,58 +992,97 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="url">
-<h1>文件成员与URL成员<a class="headerlink" href="#url" title="Link to this heading"></a></h1>
-<section id="id1">
-<h2>拓扑<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="R1、前缀清单服务器 的设备互联" src="../../../../../_images/example-29.svg" /></p>
-</section>
+  <section id="id1">
+<h1>从本地文件读取路由组<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
-<h2>配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>提前准备源文件或 URL、下一跳和 VPN。大批量变更前准备可用的回退配置。</p>
-<p>路由组的外部列表统一存放在：</p>
+<h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p><img alt="从本地文件读取路由组的设备互联" src="../../../../../_images/example-28.svg" /></p>
+<p>R1的Ethernet0连接终端A，Ethernet1连接终端B或服务器。R1已按<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活步骤</span></a>完成接口准备。两端使用Linux，下面的终端网卡名Ethernet0应按实际系统替换。地址、桥域与VPN须与既有业务分开。</p>
 </section>
 <section id="id3">
-<h2>配置步骤<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/vortexros/route-static-groupd
-</pre></div>
-</div>
-<p>管理员可先把每行一个CIDR的文件放到该目录，再在路由组视图中选择。<code class="docutils literal notranslate"><span class="pre">?</span></code>和Tab只列出目录顶层的普通文件，不接受子目录、符号链接或包含路径分隔符的名称：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>route-static group name CDN
+<h2>完整配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p><strong>R1</strong>：在系统视图逐层录入后执行<code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>。确认实际业务后再<code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+ ipv6 enable
+ ip address 192.0.2.1 255.255.255.0
+ ipv6 address 2001:db8:10::1 64
+#
+interface Ethernet1
+ ipv6 enable
+ ip address 198.51.100.1 255.255.255.0
+ ipv6 address 2001:db8:20::1 64
+#
+route-static group name CDN
  source file cdn-v4.txt
+#
+ip route-static group CDN 192.0.2.2 preference 60 tag 100
+#
+return
 </pre></div>
 </div>
-<p>直接修改原文件不会立即改变已生效的路由。执行下面的命令才会重新读取、显示进度并增量更新路由：</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>reset route-static group name CDN
+<p><strong>终端A（Linux）</strong>：</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.2/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:10::2/64<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">192</span>.0.2.1
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">2001</span>:db8:10::1
+sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">198</span>.18.1.1/32<span class="w"> </span>dev<span class="w"> </span>lo
+sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">198</span>.18.0.1/32<span class="w"> </span>dev<span class="w"> </span>lo
 </pre></div>
 </div>
-<p>URL与本地文件互斥。URL下载后的原始物化结果和元数据也由系统存放在同一目录的受管子目录中：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>route-static group name CDN
- source url https://lists.example.net/cdn-v4.txt vpn-instance BLUE
- auto-refresh enable
- auto-refresh interval 4320
+<p><strong>终端B / 服务器（Linux）</strong>：</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">198</span>.51.100.2/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:20::2/64<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">198</span>.51.100.1
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">2001</span>:db8:20::1
 </pre></div>
 </div>
-<p>URL默认必须使用HTTPS。只有明确接受明文传输的受控环境才可配置
-<code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">url</span> <span class="pre">http://192.0.2.10/routes.txt</span> <span class="pre">insecure</span></code>；HTTPS来源不允许经重定向降级为HTTP。</p>
-<p>两种来源的内容均为每行一个CIDR，空行和整行<code class="docutils literal notranslate"><span class="pre">#</span></code>注释跳过；任一非法行使新版本整体失效。手工与外部成员取并集。本地文件不支持<code class="docutils literal notranslate"><span class="pre">auto-refresh</span></code>；URL可按配置定时刷新。</p>
-<p>首次配置URL后，执行全局 <code class="docutils literal notranslate"><span class="pre">commit</span></code> 会显示连接、下载、检查、应用和完成等进度；只有文件下载并检查成功后配置才会生效。后续普通commit不会重复下载：</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>reset route-static group name CDN
-display route-static group name CDN verbose
-display ip routing-table group name CDN verbose
+<p><strong>本地前缀文件</strong>：先用SCP将以下内容保存到R1的<code class="docutils literal notranslate"><span class="pre">/vortexros/route-static-groupd/cdn-v4.txt</span></code>，再提交上面的路由组配置。每行一个前缀，文件需能被设备读取。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>198.18.0.0/24
+198.18.1.1/32
 </pre></div>
 </div>
-<p>Ctrl+C只停止当前终端的进度显示，不取消设备正在执行的更新，也不关闭SSH。</p>
+<p>修改文件后执行<code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">name</span> <span class="pre">CDN</span></code>才重新读取；直接编辑文件不会自动替换活动路由。URL来源的准备和互斥关系见<a class="reference internal" href="../../"><span class="std std-doc">静态路由组</span></a>。</p>
+</section>
+<section id="display">
+<h2>Display实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
+<p>以下结果对应上面的配置和端口；运行计数、采样时间及接口状态会随实际设备变化。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display route-static group name CDN verbose
+Group            AF   Members Bind Config  Apply Install  Fail State
+CDN              IPv4       2    1      2      2       2     0 installed
+  Members: manual 0  external 2  effective 2
+  Source file: cdn-v4.txt  Load: complete
+  Version: 0768e399b60b2eb16a582cf61712390adb8a6edc9473700de3b7017697458e92  Last load: 2026-11-29T11:52:31Z
+  Running generation: 22  Last sample: 2026-11-29T11:52:37Z
+  Last transaction: routes 2  batches 1  batch-paths 2  batch-bytes 0  edit-window 0
+  ZAPI timing: prepare 0ms  encode 0ms  enqueue 0ms  converge -  total 1ms
+  Route operations: add success 2  failed 0  delete success 0  failed 0
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table group name CDN verbose
+Group            VPN-Instance NextHop                Interface      Pref    Tag
+CDN              default      192.0.2.2              -                60    100
+</pre></div>
+</div>
 </section>
 <section id="id4">
-<h2>验证方法<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>对照<a class="reference internal" href="../../#recorded-result-04-ip-routing-static-route-groups"><span class="std std-ref">本功能页的实测结果</span></a>可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。</p>
-<p>对照以下命令和预期结果核对设备状态。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display route-static group name CDN verbose
-display ip routing-table group name CDN verbose
+<h2>实际业务验证<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>在R1或对应终端执行的查询与业务结果：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>PING 198.18.1.1 (198.18.1.1) 56(84) bytes of data.
+64 bytes from 198.18.1.1: icmp_seq=1 ttl=64 time=2.23 ms
+64 bytes from 198.18.1.1: icmp_seq=2 ttl=64 time=1.01 ms
+64 bytes from 198.18.1.1: icmp_seq=3 ttl=64 time=1.04 ms
+
+--- 198.18.1.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 1.010/1.424/2.227/0.567 ms
 </pre></div>
 </div>
-<p>核对当前活动来源和成员数。以有效更新替换列表后验证新增前缀和撤销前缀。</p>
+</section>
+<section id="id5">
+<h2>撤销与复查<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>用对应的<code class="docutils literal notranslate"><span class="pre">undo</span></code>命令撤销本例新增的功能配置并提交，重新查询相同对象及业务。删除桥域、VLAN或VPN之前，先解除接口和策略引用；不要删除仍被其他业务使用的对象。</p>
 </section>
 </section>
 

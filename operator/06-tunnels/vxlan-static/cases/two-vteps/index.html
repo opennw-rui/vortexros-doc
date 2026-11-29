@@ -23,7 +23,7 @@
     <link rel="index" title="索引" href="../../../../../genindex/" />
     <link rel="search" title="搜索" href="../../../../../search/" />
     <link rel="next" title="EVPN" href="../../../evpn/" />
-    <link rel="prev" title="为已有桥域添加一个静态对端" href="../example-1/" /> 
+    <link rel="prev" title="静态 VXLAN" href="../../" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -174,7 +174,7 @@
   
   
   <details class="manual-category">
-    <summary>系统设置与远程管理</summary>
+    <summary>基本系统设置</summary>
     <div class="manual-children">
       
 <a href="../../../../02-system-services/">概览</a>
@@ -195,14 +195,13 @@
   
   
   
-<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+<a href="../../../../02-system-services/licensing/">离线设备授权</a>
 
   
   
-  
-  
-<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
 
+    </div>
+  </details>
   
   
   
@@ -212,10 +211,13 @@
   
   
   
-  
-<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
+  <details class="manual-category">
+    <summary>SSH、STelnet 与 SCP</summary>
+    <div class="manual-children">
+      
+<a href="../../../../topics/management-access/">概览</a>
 
-  
+      
   
   
   
@@ -225,7 +227,7 @@
   
   
   
-<a href="../../../../02-system-services/licensing/">离线设备授权</a>
+<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
 
   
   
@@ -345,6 +347,23 @@
   
   
   
+<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
 <a href="../../../../03-interfaces-l2/arp/">ARP 与代理 ARP</a>
 
   
@@ -359,23 +378,6 @@
   
 <a href="../../../../04-ip-routing/ipv6-router-advertisement/">IPv6 路由通告与 SLAAC</a>
 
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
-
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
-
-  
-  
-
-    </div>
-  </details>
   
   
   
@@ -461,15 +463,6 @@
   
   
   
-  <details class="manual-category">
-    <summary>高可用与故障检测</summary>
-    <div class="manual-children">
-      
-<a href="../../../../high-availability/">概览</a>
-
-      
-  
-  
   
 <a href="../../../../05-dynamic-routing/vrrp/">VRRP 与 VRRP6 网关冗余</a>
 
@@ -480,20 +473,6 @@
 <a href="../../../../05-dynamic-routing/bfd/">BFD 快速故障检测</a>
 
   
-  
-
-    </div>
-  </details>
-  
-  
-  
-  <details class="manual-category" open>
-    <summary>隧道与 Overlay 网络</summary>
-    <div class="manual-children">
-      
-<a href="../../../">概览</a>
-
-      
   
   
   
@@ -514,9 +493,35 @@
   
   
   
-  
-<a href="../../../amneziawg/">AmneziaWG 隧道</a>
+  <details class="manual-category">
+    <summary>AmneziaWG 隧道</summary>
+    <div class="manual-children">
+      
+<a href="../../../amneziawg/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../../amneziawg/versions/">版本差异与参数对照</a>
+
+  
+  
+  
+  
+<a href="../../../amneziawg/cases/example-1/">双端 AmneziaWG 2.0 参数与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../../../amneziawg/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -526,11 +531,13 @@
   
   
   
-  <div class="manual-subtopic">
-    
-<a href="../../../evpn/">EVPN</a>
-
+  <details class="manual-category">
+    <summary>EVPN</summary>
     <div class="manual-children">
+      
+<a href="../../../evpn/">概览</a>
+
+      
   
   
   
@@ -554,10 +561,6 @@
   
 <a href="../../../evpn-gateway/">Vbdif 网关通告</a>
 
-  
-  
-</div>
-  </div>
   
   
 
@@ -593,7 +596,7 @@
   
   
   <details class="manual-category">
-    <summary>QoS</summary>
+    <summary>接口 QoS 与 TCP MSS</summary>
     <div class="manual-children">
       
 <a href="../../../../topics/traffic-qos/">概览</a>
@@ -608,13 +611,81 @@
   
   
   
-<a href="../../../../07-policy/mqc/">MQC 分类、流量策略与重定向</a>
+<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MQC 分类与流量策略</summary>
+    <div class="manual-children">
+      
+<a href="../../../../07-policy/mqc/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../../../07-policy/mqc/classifier/">流分类器与匹配条件</a>
 
   
   
   
   
-<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+<a href="../../../../07-policy/mqc/behavior/">流行为与动作组合</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/car/">CAR 分类限速</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/remark/">DSCP 重标记</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/redirect/">策略重定向与跨 VPN 查路</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/policy-attachment/">策略关联、优先级与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/verification/">MQC 查询、业务验证与撤销</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-1/">基于 ACL 的分类、CAR 与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-2/">按 TCP 端口选择 VPN 的出口</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-3/">标记 TCP 流量并原位修改匹配条件</a>
 
   
   
@@ -644,20 +715,19 @@
   
   
   
+  
+<a href="../../../../07-policy/control-plane-policy/">控制面策略</a>
+
+  
+  
+  
   <details class="manual-category">
-    <summary>网络服务与管理协议</summary>
+    <summary>DHCPv4</summary>
     <div class="manual-children">
       
-<a href="../../../../08-network-services/">概览</a>
+<a href="../../../../topics/dhcpv4/">概览</a>
 
       
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv4/">DHCPv4</a>
-
-    <div class="manual-children">
   
   
   
@@ -677,16 +747,19 @@
 
   
   
-</div>
-  </div>
-  
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv6/">DHCPv6</a>
 
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
     <div class="manual-children">
+      
+<a href="../../../../topics/dhcpv6/">概览</a>
+
+      
   
   
   
@@ -706,8 +779,21 @@
 
   
   
-</div>
-  </div>
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+
+  
+  
+  
+  
+<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
+
   
   
   
@@ -722,14 +808,15 @@
 
   
   
+  
+  
+<a href="../../../../operations/logs/">日志中心</a>
 
-    </div>
-  </details>
   
   
   
   <details class="manual-category">
-    <summary>运行监控与故障处理</summary>
+    <summary>运行监控与维护</summary>
     <div class="manual-children">
       
 <a href="../../../../09-operations/">概览</a>
@@ -739,12 +826,6 @@
   
   
 <a href="../../../../09-operations/service-health/">服务状态与监听端口</a>
-
-  
-  
-  
-  
-<a href="../../../../operations/logs/">日志中心</a>
 
   
   
@@ -876,12 +957,6 @@
 
   
   
-  
-  
-<a href="../../../../">配置指南</a>
-
-  
-  
 
 </div>
 <details class="manual-resources">
@@ -906,7 +981,6 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../../" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../../">隧道与 Overlay 网络</a></li>
           <li class="breadcrumb-item"><a href="../../">静态 VXLAN</a></li>
       <li class="breadcrumb-item active">两个 VTEP 的静态二层互通</li>
       <li class="wy-breadcrumbs-aside">
@@ -982,8 +1056,6 @@ return
 </section>
 <section id="id4">
 <h2>验证方法<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>对照<a class="reference internal" href="../../#recorded-result-06-tunnels-vxlan-static"><span class="std std-ref">本功能页的实测结果</span></a>可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。</p>
-<p>对照以下命令和预期结果核对设备状态。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display vxlan tunnel
 display bridge-domain 11
 display mac-address
@@ -991,13 +1063,127 @@ display mac-address
 </div>
 <p>每端只有一个远端 VTEP，VNI 为 1011。终端互相 ping 后，检查桥域本地口和远端 MAC 出口，确认隧道计数增长。撤去静态列表条目后，相应远端应从该 VNI 消失。</p>
 </section>
+<section id="id5">
+<h2>对应配置的实测结果<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>以下节选对应上面两台设备的配置，使用 VortexROS 0.1.0-dev（integrated-r20）。地址与端口未作替换；时间、计数和动态学习结果会随实际环境变化。</p>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display vxlan tunnel
+Tunnel ID   Source                                    Destination                               State     Type
+----------------------------------------------------------------------------------------------------------------
+7           192.0.2.1                                 192.0.2.2                                 up        static
+----------------------------------------------------------------------------------------------------------------
+ Number of vxlan tunnel :
+ Total: 1    Static: 1    L2 dynamic: 0    L3 dynamic: 0    Unmanaged: 0
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bridge-domain 11
+Forwarding      : on    Unknown unicast flood : off    Learning      : on
+ARP termination : off   ARP unicast forward   : off    MAC aging (s) : 0
+
+VNI: 1011
+
+BDID        State       Flood       Description
+-------------------------------------------------------------------------------
+11          up          enable      --
+-------------------------------------------------------------------------------
+
+Ports  State  SHG
+-------------------------------------------------------------------------------
+--     --     --
+-------------------------------------------------------------------------------
+
+VLANIDs  State
+-------------------------------------------------------------------------------
+100      up
+-------------------------------------------------------------------------------
+Total number of ports: 0
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display mac-address
+-------------------------------------------------------------------------------
+MAC Address       VLAN/VSI/BD                    Learned-From        Type
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Total items displayed = 0
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display vxlan tunnel
+Tunnel ID   Source                                    Destination                               State     Type
+----------------------------------------------------------------------------------------------------------------
+7           192.0.2.2                                 192.0.2.1                                 up        static
+----------------------------------------------------------------------------------------------------------------
+ Number of vxlan tunnel :
+ Total: 1    Static: 1    L2 dynamic: 0    L3 dynamic: 0    Unmanaged: 0
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bridge-domain 11
+Forwarding      : on    Unknown unicast flood : off    Learning      : on
+ARP termination : off   ARP unicast forward   : off    MAC aging (s) : 0
+
+VNI: 1011
+
+BDID        State       Flood       Description
+-------------------------------------------------------------------------------
+11          up          enable      --
+-------------------------------------------------------------------------------
+
+Ports  State  SHG
+-------------------------------------------------------------------------------
+--     --     --
+-------------------------------------------------------------------------------
+
+VLANIDs  State
+-------------------------------------------------------------------------------
+100      up
+-------------------------------------------------------------------------------
+Total number of ports: 0
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display mac-address
+-------------------------------------------------------------------------------
+MAC Address       VLAN/VSI/BD                    Learned-From        Type
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+Total items displayed = 0
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 192.0.2.2
+PING 192.0.2.2 (192.0.2.2) 56(84) bytes of data.
+64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=2.10 ms
+64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=0.668 ms
+64 bytes from 192.0.2.2: icmp_seq=3 ttl=64 time=0.651 ms
+
+--- 192.0.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2065ms
+rtt min/avg/max/mdev = 0.651/1.138/2.095/0.676 ms
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 192.0.2.1
+PING 192.0.2.1 (192.0.2.1) 56(84) bytes of data.
+64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=0.812 ms
+64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.556 ms
+64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.627 ms
+
+--- 192.0.2.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2089ms
+rtt min/avg/max/mdev = 0.556/0.665/0.812/0.107 ms
+</pre></div>
+</div>
+</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="../example-1/" class="btn btn-neutral float-left" title="为已有桥域添加一个静态对端" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../../" class="btn btn-neutral float-left" title="静态 VXLAN" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
         <a href="../../../evpn/" class="btn btn-neutral float-right" title="EVPN" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

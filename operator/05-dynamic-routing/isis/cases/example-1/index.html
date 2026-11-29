@@ -174,7 +174,7 @@
   
   
   <details class="manual-category">
-    <summary>系统设置与远程管理</summary>
+    <summary>基本系统设置</summary>
     <div class="manual-children">
       
 <a href="../../../../02-system-services/">概览</a>
@@ -195,14 +195,13 @@
   
   
   
-<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+<a href="../../../../02-system-services/licensing/">离线设备授权</a>
 
   
   
-  
-  
-<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
 
+    </div>
+  </details>
   
   
   
@@ -212,10 +211,13 @@
   
   
   
-  
-<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
+  <details class="manual-category">
+    <summary>SSH、STelnet 与 SCP</summary>
+    <div class="manual-children">
+      
+<a href="../../../../topics/management-access/">概览</a>
 
-  
+      
   
   
   
@@ -225,7 +227,7 @@
   
   
   
-<a href="../../../../02-system-services/licensing/">离线设备授权</a>
+<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
 
   
   
@@ -345,6 +347,23 @@
   
   
   
+<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
 <a href="../../../../03-interfaces-l2/arp/">ARP 与代理 ARP</a>
 
   
@@ -359,23 +378,6 @@
   
 <a href="../../../../04-ip-routing/ipv6-router-advertisement/">IPv6 路由通告与 SLAAC</a>
 
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
-
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
-
-  
-  
-
-    </div>
-  </details>
   
   
   
@@ -461,15 +463,6 @@
   
   
   
-  <details class="manual-category">
-    <summary>高可用与故障检测</summary>
-    <div class="manual-children">
-      
-<a href="../../../../high-availability/">概览</a>
-
-      
-  
-  
   
 <a href="../../../vrrp/">VRRP 与 VRRP6 网关冗余</a>
 
@@ -480,20 +473,6 @@
 <a href="../../../bfd/">BFD 快速故障检测</a>
 
   
-  
-
-    </div>
-  </details>
-  
-  
-  
-  <details class="manual-category">
-    <summary>隧道与 Overlay 网络</summary>
-    <div class="manual-children">
-      
-<a href="../../../../06-tunnels/">概览</a>
-
-      
   
   
   
@@ -514,9 +493,35 @@
   
   
   
-  
-<a href="../../../../06-tunnels/amneziawg/">AmneziaWG 隧道</a>
+  <details class="manual-category">
+    <summary>AmneziaWG 隧道</summary>
+    <div class="manual-children">
+      
+<a href="../../../../06-tunnels/amneziawg/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/versions/">版本差异与参数对照</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-1/">双端 AmneziaWG 2.0 参数与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -526,11 +531,13 @@
   
   
   
-  <div class="manual-subtopic">
-    
-<a href="../../../../06-tunnels/evpn/">EVPN</a>
-
+  <details class="manual-category">
+    <summary>EVPN</summary>
     <div class="manual-children">
+      
+<a href="../../../../06-tunnels/evpn/">概览</a>
+
+      
   
   
   
@@ -554,10 +561,6 @@
   
 <a href="../../../../06-tunnels/evpn-gateway/">Vbdif 网关通告</a>
 
-  
-  
-</div>
-  </div>
   
   
 
@@ -593,7 +596,7 @@
   
   
   <details class="manual-category">
-    <summary>QoS</summary>
+    <summary>接口 QoS 与 TCP MSS</summary>
     <div class="manual-children">
       
 <a href="../../../../topics/traffic-qos/">概览</a>
@@ -608,13 +611,81 @@
   
   
   
-<a href="../../../../07-policy/mqc/">MQC 分类、流量策略与重定向</a>
+<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MQC 分类与流量策略</summary>
+    <div class="manual-children">
+      
+<a href="../../../../07-policy/mqc/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../../../07-policy/mqc/classifier/">流分类器与匹配条件</a>
 
   
   
   
   
-<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+<a href="../../../../07-policy/mqc/behavior/">流行为与动作组合</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/car/">CAR 分类限速</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/remark/">DSCP 重标记</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/redirect/">策略重定向与跨 VPN 查路</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/policy-attachment/">策略关联、优先级与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/verification/">MQC 查询、业务验证与撤销</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-1/">基于 ACL 的分类、CAR 与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-2/">按 TCP 端口选择 VPN 的出口</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-3/">标记 TCP 流量并原位修改匹配条件</a>
 
   
   
@@ -644,20 +715,19 @@
   
   
   
+  
+<a href="../../../../07-policy/control-plane-policy/">控制面策略</a>
+
+  
+  
+  
   <details class="manual-category">
-    <summary>网络服务与管理协议</summary>
+    <summary>DHCPv4</summary>
     <div class="manual-children">
       
-<a href="../../../../08-network-services/">概览</a>
+<a href="../../../../topics/dhcpv4/">概览</a>
 
       
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv4/">DHCPv4</a>
-
-    <div class="manual-children">
   
   
   
@@ -677,16 +747,19 @@
 
   
   
-</div>
-  </div>
-  
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv6/">DHCPv6</a>
 
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
     <div class="manual-children">
+      
+<a href="../../../../topics/dhcpv6/">概览</a>
+
+      
   
   
   
@@ -706,8 +779,21 @@
 
   
   
-</div>
-  </div>
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+
+  
+  
+  
+  
+<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
+
   
   
   
@@ -722,14 +808,15 @@
 
   
   
+  
+  
+<a href="../../../../operations/logs/">日志中心</a>
 
-    </div>
-  </details>
   
   
   
   <details class="manual-category">
-    <summary>运行监控与故障处理</summary>
+    <summary>运行监控与维护</summary>
     <div class="manual-children">
       
 <a href="../../../../09-operations/">概览</a>
@@ -739,12 +826,6 @@
   
   
 <a href="../../../../09-operations/service-health/">服务状态与监听端口</a>
-
-  
-  
-  
-  
-<a href="../../../../operations/logs/">日志中心</a>
 
   
   
@@ -876,12 +957,6 @@
 
   
   
-  
-  
-<a href="../../../../">配置指南</a>
-
-  
-  
 
 </div>
 <details class="manual-resources">
@@ -920,64 +995,257 @@
   <section id="vpn-is-is">
 <h1>在指定 VPN 启用双栈 IS-IS<a class="headerlink" href="#vpn-is-is" title="Link to this heading"></a></h1>
 <section id="id1">
-<h2>拓扑<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="R1、R2 的设备互联" src="../../../../../_images/example-113.svg" /></p>
+<h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p><img alt="R1 与 R2 的设备互联" src="../../../../../_images/example-19.svg" /></p>
+<p>两台设备的 Ethernet0 直连，接口和业务环回都属于 BLUE，协议也在同一 VPN 中运行。两个 VPN 名称在各自设备本地使用，无需让默认表学习业务路由。已完成<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活</span></a>，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。</p>
 </section>
 <section id="id2">
-<h2>配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>为每台设备分配唯一 NET 与 System ID，统一链路两端的 Level、计时和认证。</p>
-<p>进程号在设备内全局唯一。一个进程只能绑定一个VPN，一个VPN最多配置一个IS-IS进程；接口所属VPN必须与进程VPN一致。</p>
-</section>
-<section id="id3">
-<h2>配置步骤<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>isis 10 vpn-instance BLUE
+<h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>分别在系统视图录入以下配置，执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>，验证后再 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
+<p><strong>R1</strong></p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ip vpn-instance BLUE
+ ipv4-family
+ ipv6-family
+#
+isis 10 vpn-instance BLUE
  network-entity 49.0001.0100.0000.0001.00
  is-level level-2
  cost-style wide
- log-adjacency-changes
-interface Vlanif 100
+#
+interface Ethernet 0
+ ip binding vpn-instance BLUE
+ ip address 192.0.2.1 255.255.255.0
+ ipv6 enable
+ ipv6 address 2001:db8:12::1 64
  isis enable 10
  isis ipv6-enable 10
  isis circuit-type p2p
  isis circuit-level level-2
- isis cost 20
+#
+interface LoopBack 0
+ ip binding vpn-instance BLUE
+ ip address 198.51.100.1 255.255.255.255
+ ipv6 enable
+ ipv6 address 2001:db8:1::1 128
+ isis enable 10
+ isis ipv6-enable 10
+#
+return
 </pre></div>
 </div>
-<p>提交后，IPv4和IPv6在同一进程中运行。接口VPN不一致、同一接口引用另一个进程或同一VPN已存在其他进程时，命令会被拒绝。</p>
-<p><code class="docutils literal notranslate"><span class="pre">import-route</span></code>用于导入IPv4路由，<code class="docutils literal notranslate"><span class="pre">ipv6</span> <span class="pre">import-route</span></code>用于导入IPv6路由：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>isis 10
- import-route static
- ipv6 import-route static
- ipv6 import-route ospfv3
+<p><strong>R2</strong></p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ip vpn-instance BLUE
+ ipv4-family
+ ipv6-family
+#
+isis 10 vpn-instance BLUE
+ network-entity 49.0001.0100.0000.0002.00
+ is-level level-2
+ cost-style wide
+#
+interface Ethernet 0
+ ip binding vpn-instance BLUE
+ ip address 192.0.2.2 255.255.255.0
+ ipv6 enable
+ ipv6 address 2001:db8:12::2 64
+ isis enable 10
+ isis ipv6-enable 10
+ isis circuit-type p2p
+ isis circuit-level level-2
+#
+interface LoopBack 0
+ ip binding vpn-instance BLUE
+ ip address 198.51.100.2 255.255.255.255
+ ipv6 enable
+ ipv6 address 2001:db8:2::1 128
+ isis enable 10
+ isis ipv6-enable 10
+#
+return
 </pre></div>
 </div>
-<p>重分发按 IS-IS 进程的级别生效。默认的 Level-1-2 进程可向两个级别重分发。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display isis 10 brief
-display isis 10 peer
-display isis 10 interface
-display isis 10 lsdb
-display isis 10 route
-</pre></div>
-</div>
-<p>撤销示例：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface Vlanif 100
- undo isis ipv6-enable 10
- undo isis enable
-undo isis 10
-commit
-</pre></div>
-</div>
-<p>如果需要把进程迁移到另一个VPN，应先删除进程，再使用新VPN重新创建。</p>
 </section>
-<section id="id4">
-<h2>验证方法<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>对照<a class="reference internal" href="../../#recorded-result-05-dynamic-routing-isis"><span class="std std-ref">本功能页的实测结果</span></a>可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。</p>
-<p>对照以下命令和预期结果核对设备状态。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display isis 10 peer
-display isis 10 interface
+<section id="display">
+<h2>Display 与业务实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
+<p>以下节选来自上述配置的 integrated-r20 实测。端口与地址未替换，动态计时和计数以自己的设备为准。</p>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -vpn-instance BLUE -c 3 198.51.100.2
+PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.
+64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=1.47 ms
+64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.628 ms
+64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.652 ms
+
+--- 198.51.100.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2014ms
+rtt min/avg/max/mdev = 0.628/0.915/1.466/0.389 ms
 </pre></div>
 </div>
-<p>邻居应为 Level-2、Up，接口状态显示 IPv4 和 IPv6 可用。从 BLUE 路由表核对对应远端前缀。</p>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 vpn-instance BLUE -c 3 2001:db8:2::1
+PING 2001:db8:2::1 (2001:db8:2::1) 56 data bytes
+64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=1.16 ms
+64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.556 ms
+64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=0.627 ms
+
+--- 2001:db8:2::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2036ms
+rtt min/avg/max/mdev = 0.556/0.782/1.164/0.271 ms
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -vpn-instance BLUE -c 3 198.51.100.1
+PING 198.51.100.1 (198.51.100.1) 56(84) bytes of data.
+64 bytes from 198.51.100.1: icmp_seq=1 ttl=64 time=0.605 ms
+64 bytes from 198.51.100.1: icmp_seq=2 ttl=64 time=0.617 ms
+64 bytes from 198.51.100.1: icmp_seq=3 ttl=64 time=0.571 ms
+
+--- 198.51.100.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2066ms
+rtt min/avg/max/mdev = 0.571/0.597/0.617/0.019 ms
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 vpn-instance BLUE -c 3 2001:db8:1::1
+PING 2001:db8:1::1 (2001:db8:1::1) 56 data bytes
+64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=1.14 ms
+64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.661 ms
+64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=0.659 ms
+
+--- 2001:db8:1::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2062ms
+rtt min/avg/max/mdev = 0.659/0.819/1.137/0.224 ms
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display isis 10 peer
+Peer information for ISIS(10)
+                          ------------------------------
+ System Id        Interface       Circuit Id   State HoldTime Type PRI
+ VortexROS        Ethernet0       2020.2020.2020 Up    29s      2    -
+ Total Peer(s): 1
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display isis 10 interface
+Interface information for ISIS(10)
+                       -----------------------------------
+ Interface       Id      IPV4.State IPV6.State   MTU  Type  DIS
+ Ethernet0       0x0     Up         Up         1497 p2p   --
+ LoopBack0       0x0     Up         Up         1497 lan   No
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ipv6 routing-table vpn-instance BLUE
+Routing Table : BLUE
+         Destinations : 4         Routes : 4
+
+Destination  : 2001:db8:1::1                           PrefixLength : 128
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : LoopBack0                               VPN-Instance : BLUE
+
+Destination  : 2001:db8:2::1                           PrefixLength : 128
+NextHop      : fe80::5054:ff:fe56:100                  Preference   : 15
+Cost         : 20                                      Protocol     : ISIS
+RelayNextHop : fe80::5054:ff:fe56:100                  Flags        : D
+Interface    : Ethernet0                               VPN-Instance : BLUE
+
+Destination  : 2001:db8:12::                           PrefixLength : 64
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : Ethernet0                               VPN-Instance : BLUE
+
+Destination  : 2001:db8:12::1                          PrefixLength : 128
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : Ethernet0                               VPN-Instance : BLUE
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table vpn-instance BLUE
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : BLUE
+         Destinations : 4         Routes : 4
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+    192.0.2.0/24   Direct  0    0         D    -                Ethernet0       BLUE
+    192.0.2.1/32   Direct  0    0         D    -                Ethernet0       BLUE
+ 198.51.100.1/32   Direct  0    0         D    -                LoopBack0       BLUE
+ 198.51.100.2/32   ISIS    15   20        D    192.0.2.2        Ethernet0       BLUE
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display isis 10 peer
+Peer information for ISIS(10)
+                          ------------------------------
+ System Id        Interface       Circuit Id   State HoldTime Type PRI
+ VortexROS        Ethernet0       2020.2020.2020 Up    29s      2    -
+ Total Peer(s): 1
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display isis 10 interface
+Interface information for ISIS(10)
+                       -----------------------------------
+ Interface       Id      IPV4.State IPV6.State   MTU  Type  DIS
+ Ethernet0       0x0     Up         Up         1497 p2p   --
+ LoopBack0       0x0     Up         Up         1497 lan   No
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ipv6 routing-table vpn-instance BLUE
+Routing Table : BLUE
+         Destinations : 4         Routes : 4
+
+Destination  : 2001:db8:1::1                           PrefixLength : 128
+NextHop      : fe80::5054:ff:fe56:0                    Preference   : 15
+Cost         : 20                                      Protocol     : ISIS
+RelayNextHop : fe80::5054:ff:fe56:0                    Flags        : D
+Interface    : Ethernet0                               VPN-Instance : BLUE
+
+Destination  : 2001:db8:2::1                           PrefixLength : 128
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : LoopBack0                               VPN-Instance : BLUE
+
+Destination  : 2001:db8:12::                           PrefixLength : 64
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : Ethernet0                               VPN-Instance : BLUE
+
+Destination  : 2001:db8:12::2                          PrefixLength : 128
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : Ethernet0                               VPN-Instance : BLUE
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table vpn-instance BLUE
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : BLUE
+         Destinations : 4         Routes : 4
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+    192.0.2.0/24   Direct  0    0         D    -                Ethernet0       BLUE
+    192.0.2.2/32   Direct  0    0         D    -                Ethernet0       BLUE
+ 198.51.100.1/32   ISIS    15   20        D    192.0.2.1        Ethernet0       BLUE
+ 198.51.100.2/32   Direct  0    0         D    -                LoopBack0       BLUE
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2>撤销与注意事项<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>撤销本例协议或接口功能后提交，重新查询同一邻居、路由或地址。先解除仍在引用的对象，再删除接口或 VPN。不要用进程已运行替代路由和实际业务验证。</p>
 </section>
 </section>
 

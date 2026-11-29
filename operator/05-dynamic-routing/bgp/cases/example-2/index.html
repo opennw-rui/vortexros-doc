@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>邻居组与TCP MD5认证 &mdash; VortexROS 用户手册</title>
+  <title>邻居组与 TCP MD5 认证 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=54407de2" />
@@ -22,8 +22,8 @@
     <script src="../../../../../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../../../../../genindex/" />
     <link rel="search" title="搜索" href="../../../../../search/" />
-    <link rel="next" title="VPN与IPv6地址族" href="../example-3/" />
-    <link rel="prev" title="建立IPv4邻居" href="../example-1/" /> 
+    <link rel="next" title="VPN 内的双栈 BGP 邻居与前缀" href="../example-3/" />
+    <link rel="prev" title="BGP 与 MP-BGP" href="../../" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -174,7 +174,7 @@
   
   
   <details class="manual-category">
-    <summary>系统设置与远程管理</summary>
+    <summary>基本系统设置</summary>
     <div class="manual-children">
       
 <a href="../../../../02-system-services/">概览</a>
@@ -195,14 +195,13 @@
   
   
   
-<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+<a href="../../../../02-system-services/licensing/">离线设备授权</a>
 
   
   
-  
-  
-<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
 
+    </div>
+  </details>
   
   
   
@@ -212,10 +211,13 @@
   
   
   
-  
-<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
+  <details class="manual-category">
+    <summary>SSH、STelnet 与 SCP</summary>
+    <div class="manual-children">
+      
+<a href="../../../../topics/management-access/">概览</a>
 
-  
+      
   
   
   
@@ -225,7 +227,7 @@
   
   
   
-<a href="../../../../02-system-services/licensing/">离线设备授权</a>
+<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
 
   
   
@@ -345,6 +347,23 @@
   
   
   
+<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
 <a href="../../../../03-interfaces-l2/arp/">ARP 与代理 ARP</a>
 
   
@@ -359,23 +378,6 @@
   
 <a href="../../../../04-ip-routing/ipv6-router-advertisement/">IPv6 路由通告与 SLAAC</a>
 
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
-
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
-
-  
-  
-
-    </div>
-  </details>
   
   
   
@@ -461,15 +463,6 @@
   
   
   
-  <details class="manual-category">
-    <summary>高可用与故障检测</summary>
-    <div class="manual-children">
-      
-<a href="../../../../high-availability/">概览</a>
-
-      
-  
-  
   
 <a href="../../../vrrp/">VRRP 与 VRRP6 网关冗余</a>
 
@@ -480,20 +473,6 @@
 <a href="../../../bfd/">BFD 快速故障检测</a>
 
   
-  
-
-    </div>
-  </details>
-  
-  
-  
-  <details class="manual-category">
-    <summary>隧道与 Overlay 网络</summary>
-    <div class="manual-children">
-      
-<a href="../../../../06-tunnels/">概览</a>
-
-      
   
   
   
@@ -514,9 +493,35 @@
   
   
   
-  
-<a href="../../../../06-tunnels/amneziawg/">AmneziaWG 隧道</a>
+  <details class="manual-category">
+    <summary>AmneziaWG 隧道</summary>
+    <div class="manual-children">
+      
+<a href="../../../../06-tunnels/amneziawg/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/versions/">版本差异与参数对照</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-1/">双端 AmneziaWG 2.0 参数与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -526,11 +531,13 @@
   
   
   
-  <div class="manual-subtopic">
-    
-<a href="../../../../06-tunnels/evpn/">EVPN</a>
-
+  <details class="manual-category">
+    <summary>EVPN</summary>
     <div class="manual-children">
+      
+<a href="../../../../06-tunnels/evpn/">概览</a>
+
+      
   
   
   
@@ -554,10 +561,6 @@
   
 <a href="../../../../06-tunnels/evpn-gateway/">Vbdif 网关通告</a>
 
-  
-  
-</div>
-  </div>
   
   
 
@@ -593,7 +596,7 @@
   
   
   <details class="manual-category">
-    <summary>QoS</summary>
+    <summary>接口 QoS 与 TCP MSS</summary>
     <div class="manual-children">
       
 <a href="../../../../topics/traffic-qos/">概览</a>
@@ -608,13 +611,81 @@
   
   
   
-<a href="../../../../07-policy/mqc/">MQC 分类、流量策略与重定向</a>
+<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MQC 分类与流量策略</summary>
+    <div class="manual-children">
+      
+<a href="../../../../07-policy/mqc/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../../../07-policy/mqc/classifier/">流分类器与匹配条件</a>
 
   
   
   
   
-<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+<a href="../../../../07-policy/mqc/behavior/">流行为与动作组合</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/car/">CAR 分类限速</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/remark/">DSCP 重标记</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/redirect/">策略重定向与跨 VPN 查路</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/policy-attachment/">策略关联、优先级与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/verification/">MQC 查询、业务验证与撤销</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-1/">基于 ACL 的分类、CAR 与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-2/">按 TCP 端口选择 VPN 的出口</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-3/">标记 TCP 流量并原位修改匹配条件</a>
 
   
   
@@ -644,20 +715,19 @@
   
   
   
+  
+<a href="../../../../07-policy/control-plane-policy/">控制面策略</a>
+
+  
+  
+  
   <details class="manual-category">
-    <summary>网络服务与管理协议</summary>
+    <summary>DHCPv4</summary>
     <div class="manual-children">
       
-<a href="../../../../08-network-services/">概览</a>
+<a href="../../../../topics/dhcpv4/">概览</a>
 
       
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv4/">DHCPv4</a>
-
-    <div class="manual-children">
   
   
   
@@ -677,16 +747,19 @@
 
   
   
-</div>
-  </div>
-  
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv6/">DHCPv6</a>
 
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
     <div class="manual-children">
+      
+<a href="../../../../topics/dhcpv6/">概览</a>
+
+      
   
   
   
@@ -706,8 +779,21 @@
 
   
   
-</div>
-  </div>
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+
+  
+  
+  
+  
+<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
+
   
   
   
@@ -722,14 +808,15 @@
 
   
   
+  
+  
+<a href="../../../../operations/logs/">日志中心</a>
 
-    </div>
-  </details>
   
   
   
   <details class="manual-category">
-    <summary>运行监控与故障处理</summary>
+    <summary>运行监控与维护</summary>
     <div class="manual-children">
       
 <a href="../../../../09-operations/">概览</a>
@@ -739,12 +826,6 @@
   
   
 <a href="../../../../09-operations/service-health/">服务状态与监听端口</a>
-
-  
-  
-  
-  
-<a href="../../../../operations/logs/">日志中心</a>
 
   
   
@@ -876,12 +957,6 @@
 
   
   
-  
-  
-<a href="../../../../">配置指南</a>
-
-  
-  
 
 </div>
 <details class="manual-resources">
@@ -908,7 +983,7 @@
       <li><a href="../../../../../" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../../">动态路由</a></li>
           <li class="breadcrumb-item"><a href="../../">BGP 与 MP-BGP</a></li>
-      <li class="breadcrumb-item active">邻居组与TCP MD5认证</li>
+      <li class="breadcrumb-item active">邻居组与 TCP MD5 认证</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -918,55 +993,155 @@
            <div itemprop="articleBody">
              
   <section id="tcp-md5">
-<h1>邻居组与TCP MD5认证<a class="headerlink" href="#tcp-md5" title="Link to this heading"></a></h1>
+<h1>邻居组与 TCP MD5 认证<a class="headerlink" href="#tcp-md5" title="Link to this heading"></a></h1>
 <section id="id1">
-<h2>拓扑<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="R1、R2 的设备互联" src="../../../../../_images/example-212.svg" /></p>
+<h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p><img alt="R1 与 R2 的设备互联" src="../../../../../_images/example-210.svg" /></p>
+<p>Ethernet0 直连两个不同 AS。组配置认证，成员继承；双方的共享密钥必须一致。示例口令应替换。已完成<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活</span></a>，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。</p>
 </section>
 <section id="id2">
-<h2>配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>确保邻居地址可达，规划两端 AS、Router ID 以及要交换的前缀。部署应用策略前检查现有会话。</p>
-<p>具有相同属性的邻居可以加入同一个邻居组。内部组继承本地AS；外部组必须先指定对端AS，再加入成员：</p>
-</section>
-<section id="id3">
-<h2>配置步骤<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bgp 64512
- group IBGP-RR internal
- peer IBGP-RR password simple Lab-Password-01
- peer IBGP-RR connect-interface LoopBack 0
- peer 10.0.0.2 group IBGP-RR
- peer 10.0.0.3 group IBGP-RR
+<h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>分别在系统视图录入以下配置，执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>，验证后再 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
+<p><strong>R1</strong></p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+ ip address 192.0.2.1 255.255.255.0
+ ipv6 enable
+ ipv6 address 2001:db8:12::1 64
+#
+interface LoopBack0
+ ip address 198.51.100.1 255.255.255.255
+#
+bgp 64512
+ router-id 198.51.100.1
  group TRANSIT external
  peer TRANSIT as-number 64513
- peer TRANSIT password simple Transit-Password-01
+ peer TRANSIT password simple Example-BGP-2026
  peer 192.0.2.2 group TRANSIT
  ipv4-family unicast
-  peer IBGP-RR reflect-client
-  peer TRANSIT route-policy RP-IN import
+  peer TRANSIT enable
+  network 198.51.100.1 255.255.255.255
+#
+return
 </pre></div>
 </div>
-<p>命令关键字不区分大小写，邻居组名称按输入原样保存并区分大小写；<code class="docutils literal notranslate"><span class="pre">TRANSIT</span></code>与<code class="docutils literal notranslate"><span class="pre">transit</span></code>是两个不同对象。成员继承组的AS、认证、源接口及地址族策略。邻居可以用<code class="docutils literal notranslate"><span class="pre">peer</span> <span class="pre">ADDRESS</span> <span class="pre">password</span> <span class="pre">simple</span> <span class="pre">PASSWORD</span></code>设置自己的认证密码，以覆盖组密码。已经加入邻居组的成员不能再单独配置AS；需要改变归属时，应先执行<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">peer</span> <span class="pre">ADDRESS</span></code>，再重新创建。</p>
-<p>BFD 计时器按字段继承。成员单独配置的计时字段覆盖组值，其余字段继续继承。<code class="docutils literal notranslate"><span class="pre">peer</span> <span class="pre">ADDRESS</span> <span class="pre">bfd</span> <span class="pre">disable</span></code> 停用该成员继承的 BFD，<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">peer</span> <span class="pre">ADDRESS</span> <span class="pre">bfd</span> <span class="pre">disable</span></code> 恢复继承。</p>
-<p>BGP 使用 TCP MD5，两端应配置同一共享密钥。交互配置使用 <code class="docutils literal notranslate"><span class="pre">password</span> <span class="pre">simple</span></code>，保存的 CFG 使用设备密钥加密。跨设备迁移时在目标设备重新录入共享密钥。密码长度为 1–80 个非空格可打印字符。</p>
-<p>邻居组不能在仍有成员引用时删除。可按以下顺序撤销：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bgp 64512
- undo peer 192.0.2.2
- undo peer TRANSIT password
- undo group TRANSIT
-commit
+<p><strong>R2</strong></p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+ ip address 192.0.2.2 255.255.255.0
+ ipv6 enable
+ ipv6 address 2001:db8:12::2 64
+#
+interface LoopBack0
+ ip address 198.51.100.2 255.255.255.255
+#
+bgp 64513
+ router-id 198.51.100.2
+ group TRANSIT external
+ peer TRANSIT as-number 64512
+ peer TRANSIT password simple Example-BGP-2026
+ peer 192.0.2.1 group TRANSIT
+ ipv4-family unicast
+  peer TRANSIT enable
+  network 198.51.100.2 255.255.255.255
+#
+return
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">group</span></code> 用于查看邻居组状态，<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">current-configuration</span> <span class="pre">configuration</span> <span class="pre">bgp</span></code> 用于核对设备配置。普通 BGP 会话状态不显示密码。</p>
 </section>
-<section id="id4">
-<h2>验证方法<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>对照<a class="reference internal" href="../../#recorded-result-05-dynamic-routing-bgp"><span class="std std-ref">本功能页的实测结果</span></a>可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。</p>
-<p>对照以下命令和预期结果核对设备状态。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display bgp group
-display bgp peer
+<section id="display">
+<h2>Display 与业务实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
+<p>以下节选来自上述配置的 integrated-r20 实测。端口与地址未替换，动态计时和计数以自己的设备为准。</p>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 198.51.100.2
+PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.
+64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=0.995 ms
+64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.717 ms
+64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.707 ms
+
+--- 198.51.100.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2057ms
+rtt min/avg/max/mdev = 0.707/0.806/0.995/0.133 ms
 </pre></div>
 </div>
-<p>核对邻居加入指定组，组和对端使用相符的共享密钥，邻居会话应为 Established。</p>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 198.51.100.1
+PING 198.51.100.1 (198.51.100.1) 56(84) bytes of data.
+64 bytes from 198.51.100.1: icmp_seq=1 ttl=64 time=0.817 ms
+64 bytes from 198.51.100.1: icmp_seq=2 ttl=64 time=0.624 ms
+64 bytes from 198.51.100.1: icmp_seq=3 ttl=64 time=0.776 ms
+
+--- 198.51.100.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2055ms
+rtt min/avg/max/mdev = 0.624/0.739/0.817/0.083 ms
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp group
+BGP Peer-group Information
+Peer-group       Type       Remote AS    Members  Address Family
+TRANSIT          external   64513        1        IPv4 Unicast
+  192.0.2.2      Established
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp peer
+BGP local router ID : 198.51.100.1
+ Local AS number : 64512
+ Total number of peers : 1                 Peers in established state : 1
+
+  Peer            V          AS  MsgRcvd  MsgSent  OutQ  Up/Down       State       PrefRcv
+  192.0.2.2       4       64513        5        5     0  00:00:19      Established       1
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp routing-table
+BGP Local router ID is 198.51.100.1
+ Status codes: * - valid, &gt; - best, d - damped, x - best external, a - add path,
+               h - history, i - internal, s - suppressed, S - stale
+ Origin codes: i - IGP, e - EGP, ? - incomplete
+
+     Network            NextHop             MED     LocPrf Path/Ogn
+ *&gt;  198.51.100.1/32    0.0.0.0               0            i
+ *&gt;  198.51.100.2/32    192.0.2.2             0            64513 i
+
+ Total Number of Routes: 2
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp group
+BGP Peer-group Information
+Peer-group       Type       Remote AS    Members  Address Family
+TRANSIT          external   64512        1        IPv4 Unicast
+  192.0.2.1      Established
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp peer
+BGP local router ID : 198.51.100.2
+ Local AS number : 64513
+ Total number of peers : 1                 Peers in established state : 1
+
+  Peer            V          AS  MsgRcvd  MsgSent  OutQ  Up/Down       State       PrefRcv
+  192.0.2.1       4       64512        5        5     0  00:00:22      Established       1
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp routing-table
+BGP Local router ID is 198.51.100.2
+ Status codes: * - valid, &gt; - best, d - damped, x - best external, a - add path,
+               h - history, i - internal, s - suppressed, S - stale
+ Origin codes: i - IGP, e - EGP, ? - incomplete
+
+     Network            NextHop             MED     LocPrf Path/Ogn
+ *&gt;  198.51.100.1/32    192.0.2.1             0            64512 i
+ *&gt;  198.51.100.2/32    0.0.0.0               0            i
+
+ Total Number of Routes: 2
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2>撤销与注意事项<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>撤销本例协议或接口功能后提交，重新查询同一邻居、路由或地址。先解除仍在引用的对象，再删除接口或 VPN。不要用进程已运行替代路由和实际业务验证。</p>
 </section>
 </section>
 
@@ -974,8 +1149,8 @@ display bgp peer
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="../example-1/" class="btn btn-neutral float-left" title="建立IPv4邻居" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="../example-3/" class="btn btn-neutral float-right" title="VPN与IPv6地址族" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../" class="btn btn-neutral float-left" title="BGP 与 MP-BGP" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../example-3/" class="btn btn-neutral float-right" title="VPN 内的双栈 BGP 邻居与前缀" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -1,0 +1,1155 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>按 TCP 端口允许与拒绝访问 &mdash; VortexROS 用户手册</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=54407de2" />
+
+  
+    <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/acl/cases/tcp-permit-deny/" />
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=c7b72b5c"></script>
+      <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../../_static/translations.js?v=beaddf03"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../../../../genindex/" />
+    <link rel="search" title="搜索" href="../../../../../search/" />
+    <link rel="next" title="uRPF 反向路径检查" href="../../../../04-ip-routing/urpf/" />
+    <link rel="prev" title="ACL 访问控制" href="../../" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+<a class="manual-brand" href="../../../../../">VortexROS 用户手册</a>
+<div class="manual-release">v0.1.0-dev</div>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search/" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div>
+<div class="manual-menu" role="navigation" aria-label="功能目录">
+  
+<a href="../../../../../">首页</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>安装、升级与救援</summary>
+    <div class="manual-children">
+      
+<a href="../../../../../installation/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../../../installation/00-planning/">部署规划</a>
+
+  
+  
+  
+  
+<a href="../../../../../installation/01-management-safety/">管理通道与控制台</a>
+
+  
+  
+  
+  
+<a href="../../../../../installation/02-backends/">系统与数据面组件</a>
+
+  
+  
+  
+  
+<a href="../../../../../installation/03-install-vortexros/">从 Live ISO 安装</a>
+
+  
+  
+  
+  
+<a href="../../../../../installation/06-first-start/">快速入门：首次启动与管理接入</a>
+
+  
+  
+  
+  
+<a href="../../../../../installation/04-system-services/">系统服务与状态</a>
+
+  
+  
+  
+  
+<a href="../../../../../installation/05-vpp-startup/">配置和激活数据面</a>
+
+  
+  
+  
+  <div class="manual-subtopic">
+    
+<a href="../../../../../installation/07-upgrade-uninstall/">验签、升级、回退与救援</a>
+
+    <div class="manual-children">
+  
+  
+  
+<a href="../../../../../installation/software-upgrade/">签名镜像升级</a>
+
+  
+  
+  
+  
+<a href="../../../../../installation/software-rollback/">回退与删除系统镜像</a>
+
+  
+  
+  
+  
+<a href="../../../../../installation/system-recovery/">通过控制台进入救援</a>
+
+  
+  
+</div>
+  </div>
+  
+  
+  
+  
+<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>命令行与配置管理</summary>
+    <div class="manual-children">
+      
+<a href="../../../../01-cli/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../../01-cli/navigation/">命令行视图、帮助与过滤</a>
+
+  
+  
+  
+  
+<a href="../../../../01-cli/configuration/">提交与保存配置</a>
+
+  
+  
+  
+  
+<a href="../../../../01-cli/configuration-files/">配置备份、导入与启动文件</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>基本系统设置</summary>
+    <div class="manual-children">
+      
+<a href="../../../../02-system-services/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../../02-system-services/identity/">设备名称与登录提示</a>
+
+  
+  
+  
+  
+<a href="../../../../02-system-services/timezone/">系统时区</a>
+
+  
+  
+  
+  
+<a href="../../../../02-system-services/licensing/">离线设备授权</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../02-system-services/local-aaa/">本地 AAA 与用户权限</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>SSH、STelnet 与 SCP</summary>
+    <div class="manual-children">
+      
+<a href="../../../../topics/management-access/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../../02-system-services/stelnet/">STelnet、VTY 与 SCP</a>
+
+  
+  
+  
+  
+<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>接口</summary>
+    <div class="manual-children">
+      
+<a href="../../../../interfaces/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../../03-interfaces-l2/physical-interfaces/">物理接口与硬件卸载</a>
+
+  
+  
+  
+  
+<a href="../../../../03-interfaces-l2/eth-trunk/">Eth-Trunk 链路聚合</a>
+
+  
+  
+  
+  
+<a href="../../../../03-interfaces-l2/loopback/">LoopBack 接口</a>
+
+  
+  
+  
+  
+<a href="../../../../03-interfaces-l2/subinterfaces/">802.1Q 与 QinQ 三层子接口</a>
+
+  
+  
+  
+  
+<a href="../../../../03-interfaces-l2/vlanif/">Vlanif 三层网关</a>
+
+  
+  
+  
+  
+<a href="../../../../03-interfaces-l2/vbdif/">Vbdif 三层网关</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>二层交换</summary>
+    <div class="manual-children">
+      
+<a href="../../../../layer2-switching/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../../03-interfaces-l2/vlan/">VLAN 二层交换</a>
+
+  
+  
+  
+  
+<a href="../../../../03-interfaces-l2/qinq/">QinQ 二层接入</a>
+
+  
+  
+  
+  
+<a href="../../../../03-interfaces-l2/mac-table/">MAC 地址表</a>
+
+  
+  
+  
+  
+<a href="../../../../03-interfaces-l2/bridge-domain/">Bridge Domain 与高位桥域</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>IP 接入</summary>
+    <div class="manual-children">
+      
+<a href="../../../../ip-access/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../../04-ip-routing/ip-addresses/">IPv4 与 IPv6 接口地址</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/vpn-instance/">VPN 实例与路由隔离</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../03-interfaces-l2/arp/">ARP 与代理 ARP</a>
+
+  
+  
+  
+  
+<a href="../../../../03-interfaces-l2/ipv6-neighbor-discovery/">IPv6 邻居发现与静态邻居</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/ipv6-router-advertisement/">IPv6 路由通告与 SLAAC</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>静态路由</summary>
+    <div class="manual-children">
+      
+<a href="../../../../static-routing/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../../04-ip-routing/static-routes/">IPv4 与 IPv6 静态路由</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/static-route-groups/">静态路由组</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>动态路由</summary>
+    <div class="manual-children">
+      
+<a href="../../../../05-dynamic-routing/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../../05-dynamic-routing/ospf/">OSPF（IPv4）</a>
+
+  
+  
+  
+  
+<a href="../../../../05-dynamic-routing/ospfv3/">OSPFv3（IPv6）</a>
+
+  
+  
+  
+  
+<a href="../../../../05-dynamic-routing/isis/">IS-IS</a>
+
+  
+  
+  
+  
+<a href="../../../../05-dynamic-routing/rip/">RIP（IPv4）</a>
+
+  
+  
+  
+  
+<a href="../../../../05-dynamic-routing/ripng/">RIPng（IPv6）</a>
+
+  
+  
+  
+  
+<a href="../../../../05-dynamic-routing/bgp/">BGP 与 MP-BGP</a>
+
+  
+  
+  
+  
+<a href="../../../../05-dynamic-routing/route-policy/">前缀列表与路由策略</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../05-dynamic-routing/vrrp/">VRRP 与 VRRP6 网关冗余</a>
+
+  
+  
+  
+  
+<a href="../../../../05-dynamic-routing/bfd/">BFD 快速故障检测</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/gre/">GRE Tunnel</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/ip-in-ip/">IPIP Tunnel</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/wireguard/">WireGuard 隧道</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>AmneziaWG 隧道</summary>
+    <div class="manual-children">
+      
+<a href="../../../../06-tunnels/amneziawg/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/versions/">版本差异与参数对照</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-1/">双端 AmneziaWG 2.0 参数与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../06-tunnels/vxlan-static/">静态 VXLAN</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>EVPN</summary>
+    <div class="manual-children">
+      
+<a href="../../../../06-tunnels/evpn/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../../06-tunnels/vxlan-evpn/">动态 VXLAN 与二层学习</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/evpn-type5/">Type-5 租户路由</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/evpn-multihoming/">All-Active 多归属</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/evpn-gateway/">Vbdif 网关通告</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category" open>
+    <summary>访问控制列表</summary>
+    <div class="manual-children">
+      
+<a href="../../../../topics/traffic-access/">概览</a>
+
+      
+  
+  
+  
+<a href="../../" aria-current="location">ACL 访问控制</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/urpf/">uRPF 反向路径检查</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>接口 QoS 与 TCP MSS</summary>
+    <div class="manual-children">
+      
+<a href="../../../../topics/traffic-qos/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../interface-qos/">接口 QoS 限速</a>
+
+  
+  
+  
+  
+<a href="../../../tcp-mss/">TCP MSS 调整</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MQC 分类与流量策略</summary>
+    <div class="manual-children">
+      
+<a href="../../../mqc/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../../mqc/classifier/">流分类器与匹配条件</a>
+
+  
+  
+  
+  
+<a href="../../../mqc/behavior/">流行为与动作组合</a>
+
+  
+  
+  
+  
+<a href="../../../mqc/car/">CAR 分类限速</a>
+
+  
+  
+  
+  
+<a href="../../../mqc/remark/">DSCP 重标记</a>
+
+  
+  
+  
+  
+<a href="../../../mqc/redirect/">策略重定向与跨 VPN 查路</a>
+
+  
+  
+  
+  
+<a href="../../../mqc/policy-attachment/">策略关联、优先级与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../mqc/verification/">MQC 查询、业务验证与撤销</a>
+
+  
+  
+  
+  
+<a href="../../../mqc/cases/example-1/">基于 ACL 的分类、CAR 与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../mqc/cases/example-2/">按 TCP 端口选择 VPN 的出口</a>
+
+  
+  
+  
+  
+<a href="../../../mqc/cases/example-3/">标记 TCP 流量并原位修改匹配条件</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>NAT</summary>
+    <div class="manual-children">
+      
+<a href="../../../../nat/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../nat/">NAT 地址与端口转换</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../control-plane-policy/">控制面策略</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv4</summary>
+    <div class="manual-children">
+      
+<a href="../../../../topics/dhcpv4/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../../08-network-services/dhcpv4-server/">DHCPv4 服务器</a>
+
+  
+  
+  
+  
+<a href="../../../../08-network-services/dhcpv4-client/">DHCPv4 客户端</a>
+
+  
+  
+  
+  
+<a href="../../../../08-network-services/dhcpv4-relay/">DHCPv4 中继</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
+    <div class="manual-children">
+      
+<a href="../../../../topics/dhcpv6/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../../08-network-services/dhcpv6-server/">DHCPv6 服务器</a>
+
+  
+  
+  
+  
+<a href="../../../../08-network-services/dhcpv6-client/">DHCPv6 客户端与前缀委派</a>
+
+  
+  
+  
+  
+<a href="../../../../08-network-services/dhcpv6-relay/">DHCPv6 中继</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+
+  
+  
+  
+  
+<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
+
+  
+  
+  
+  
+<a href="../../../../08-network-services/lldp/">LLDP 邻居发现</a>
+
+  
+  
+  
+  
+<a href="../../../../08-network-services/snmp/">SNMP 监控</a>
+
+  
+  
+  
+  
+<a href="../../../../operations/logs/">日志中心</a>
+
+  
+  
+  
+  <details class="manual-category">
+    <summary>运行监控与维护</summary>
+    <div class="manual-children">
+      
+<a href="../../../../09-operations/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../../09-operations/service-health/">服务状态与监听端口</a>
+
+  
+  
+  
+  
+<a href="../../../../09-operations/resource-usage/">CPU、内存与数据面资源</a>
+
+  
+  
+  
+  
+<a href="../../../../09-operations/connectivity/">Ping、Tracert 与 MTR 连通性诊断</a>
+
+  
+  
+  
+  
+<a href="../../../../09-operations/backup-support/">脱敏支持包与加密备份</a>
+
+  
+  
+  
+  
+<a href="../../../../09-operations/operational-reset/">清理运行状态与服务恢复</a>
+
+  
+  
+  
+  
+<a href="../../../../09-operations/factory-reset/">配置恢复与出厂重置</a>
+
+  
+  
+  
+  
+<a href="../../../../09-operations/power/">重启与关机</a>
+
+  
+  
+  
+  
+<a href="../../../../09-operations/network-scenarios/">组网与验证案例索引</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MPLS</summary>
+    <div class="manual-children">
+      
+<a href="../../../../10-mpls-l3vpn/">概览</a>
+
+      
+  
+  
+  <div class="manual-subtopic">
+    
+<a href="../../../../topics/mpls-services/">L3VPN</a>
+
+    <div class="manual-children">
+  
+  
+  
+<a href="../../../../10-mpls-l3vpn/mpls/">MPLS 核心转发</a>
+
+  
+  
+  
+  
+<a href="../../../../10-mpls-l3vpn/ldp/">LDP 标签分发</a>
+
+  
+  
+  
+  
+<a href="../../../../10-mpls-l3vpn/l3vpn/">MPLS L3VPN、VPNv4 与 VPNv6</a>
+
+  
+  
+  
+  
+<a href="../../../../10-mpls-l3vpn/6pe/">6PE IPv6 标签路由</a>
+
+  
+  
+</div>
+  </div>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>应用部署与网络</summary>
+    <div class="manual-children">
+      
+<a href="../../../../11-applications/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../../11-applications/installed-apps/">Docker 与 Compose</a>
+
+  
+  
+  
+  
+<a href="../../../../11-applications/application-network/">Docker 网络与端口发布</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../reference/commands/">VortexROS 全命令参考</a>
+
+  
+  
+
+</div>
+<details class="manual-resources">
+  <summary>版本与资源 <span>v0.1.0-dev</span></summary>
+  <ul>
+    <li><a href="../../../../../">当前手册（简体中文）</a></li>
+    <li><a href="../../../../../installation/">安装与升级</a></li>
+    <li><a href="../../../../reference/commands/">全命令参考</a></li>
+  </ul>
+</details>
+
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../">VortexROS 用户手册</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../topics/traffic-access/">访问控制列表</a></li>
+          <li class="breadcrumb-item"><a href="../../">ACL 访问控制</a></li>
+      <li class="breadcrumb-item active">按 TCP 端口允许与拒绝访问</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="tcp">
+<h1>按 TCP 端口允许与拒绝访问<a class="headerlink" href="#tcp" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p><img alt="客户端、R1 与服务器的设备互联" src="../../../../../_images/tcp-permit-deny.svg" /></p>
+<p>客户端通过 R1 Ethernet0 访问 Ethernet1 后面的服务器。R1 已完成数据面激活，使用独立 Console 配置。两端 Linux 终端的网卡名为 Ethernet0；实际系统的名称不同时相应替换。需要吞吐或 TCP 握手验证时，两端提前安装 iperf3，服务器安装 tcpdump。</p>
+</section>
+<section id="id2">
+<h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p><strong>R1</strong>，在系统视图录入，最后 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>：</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+ ipv6 enable
+ ip address 192.0.2.1 255.255.255.0
+ ipv6 address 2001:db8:10::1 64
+#
+interface Ethernet1
+ ipv6 enable
+ ip address 198.51.100.1 255.255.255.0
+ ipv6 address 2001:db8:20::1 64
+#
+acl name WEB-IN advance
+ rule 10 permit tcp destination-port eq 5201
+ rule 20 deny ip
+#
+interface Ethernet0
+ traffic-filter inbound acl WEB-IN
+#
+return
+</pre></div>
+</div>
+<p><strong>客户端（Linux）</strong>：</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.2/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:10::2/64<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">192</span>.0.2.1
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">2001</span>:db8:10::1
+</pre></div>
+</div>
+<p><strong>服务器（Linux）</strong>：</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">198</span>.51.100.2/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:20::2/64<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">198</span>.51.100.1
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">2001</span>:db8:20::1
+</pre></div>
+</div>
+<p>服务器执行 <code class="docutils literal notranslate"><span class="pre">iperf3</span> <span class="pre">-s</span> <span class="pre">-p</span> <span class="pre">5201</span></code>。另开一个终端执行 <code class="docutils literal notranslate"><span class="pre">iperf3</span> <span class="pre">-s</span> <span class="pre">-p</span> <span class="pre">5202</span></code>，作为拒绝端口的对照。客户端依次测试两个端口。</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>iperf3<span class="w"> </span>-c<span class="w"> </span><span class="m">198</span>.51.100.2<span class="w"> </span>-p<span class="w"> </span><span class="m">5201</span><span class="w"> </span>-t<span class="w"> </span><span class="m">8</span>
+timeout<span class="w"> </span><span class="m">3</span><span class="w"> </span>iperf3<span class="w"> </span>-c<span class="w"> </span><span class="m">198</span>.51.100.2<span class="w"> </span>-p<span class="w"> </span><span class="m">5202</span><span class="w"> </span>-t<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+</section>
+<section id="display">
+<h2>Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
+<p>以下节选对应本页配置及 integrated-r20。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display acl name WEB-IN
+acl name WEB-IN advance
+ rule 10 permit tcp destination-port eq 5201
+ rule 20 deny ip
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface Ethernet0
+Ethernet0 current state : UP
+Line protocol current state : UP
+Description:
+Route Port,The Maximum Transmit Unit is 1500
+Internet Address is 192.0.2.1/24
+IPv6 Address is 2001:db8:10::1/64
+IPv6 Address is fe80::5054:ff:fe56:0/64 Sub
+IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 5254-0056-0000
+Last physical up time   : 2026-11-29 12:07:46 UTC+00:00
+Last physical down time : 2026-11-29 12:07:44 UTC+00:00
+Port Mode: COMMON VIRTUAL
+Speed : -,    Loopback: NONE
+Duplex: FULL
+Physical is DPDK virtual interface
+VPN-Instance Name is default
+Port BW: -, Duplex: FULL
+Traffic-filter: inbound acl WEB-IN
+Current system time: 2026-11-29 12:17:29+00:00
+Current input rate 0 bits/sec, 0 packets/sec
+Current output rate 0 bits/sec, 0 packets/sec
+Last 300 seconds input rate 14236531 bits/sec, 1175 packets/sec
+Last 300 seconds output rate 79820 bits/sec, 151 packets/sec
+
+Input:  846535 packets, 1278481332 bytes
+  Unicast:                        -    Multicast:                      -
+  Broadcast:                      -    Discard:                        0
+  Total Error:                    0    CRC:                           --
+
+Output: 99562 packets, 6578124 bytes
+  Unicast:                        -    Multicast:                      -
+
+    Input bandwidth utilization  : --
+    Output bandwidth utilization : --
+
+Dataplane statistics:
+  Detailed counters     : disabled
+  Flow steering         : disabled
+  Dropped packets       : 27807
+  Punted packets        : 0
+  Receive errors        : 0
+  Transmit errors       : 218
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2>实际业务结果<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>允许的 TCP/5201 会话在接收端收到 <strong>519045120 字节</strong>。TCP/5202 在三秒观察窗口未建立连接。绑定前确认两个服务均运行，避免把未监听误认为 ACL 拒绝。</p>
+</section>
+<section id="id4">
+<h2>撤销与注意事项<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>在 Ethernet0 下执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">traffic-filter</span> <span class="pre">inbound</span></code>，提交后用同样的流量重新验证。删除 ACL 或流量对象之前先解除引用；不要从正在受限制的远程管理链路修改其唯一放行条件。确认实际业务后再保存。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="../../" class="btn btn-neutral float-left" title="ACL 访问控制" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../../../../04-ip-routing/urpf/" class="btn btn-neutral float-right" title="uRPF 反向路径检查" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 。</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ 
+<script>
+  const legacySection = Array.from(document.querySelectorAll('[data-section-moved]'))
+    .find(section => (section.dataset.legacyId || section.id) === location.hash.slice(1));
+  if (legacySection) {
+    location.replace(legacySection.querySelector('a').href);
+  }
+  const currentFeature = document.querySelector('.manual-menu [aria-current]');
+  if (currentFeature) {
+    currentFeature.scrollIntoView({ block: 'nearest' });
+  }
+</script>
+
+
+</body>
+</html>

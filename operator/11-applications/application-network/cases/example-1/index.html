@@ -174,7 +174,7 @@
   
   
   <details class="manual-category">
-    <summary>系统设置与远程管理</summary>
+    <summary>基本系统设置</summary>
     <div class="manual-children">
       
 <a href="../../../../02-system-services/">概览</a>
@@ -195,14 +195,13 @@
   
   
   
-<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+<a href="../../../../02-system-services/licensing/">离线设备授权</a>
 
   
   
-  
-  
-<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
 
+    </div>
+  </details>
   
   
   
@@ -212,10 +211,13 @@
   
   
   
-  
-<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
+  <details class="manual-category">
+    <summary>SSH、STelnet 与 SCP</summary>
+    <div class="manual-children">
+      
+<a href="../../../../topics/management-access/">概览</a>
 
-  
+      
   
   
   
@@ -225,7 +227,7 @@
   
   
   
-<a href="../../../../02-system-services/licensing/">离线设备授权</a>
+<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
 
   
   
@@ -345,6 +347,23 @@
   
   
   
+<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
 <a href="../../../../03-interfaces-l2/arp/">ARP 与代理 ARP</a>
 
   
@@ -359,23 +378,6 @@
   
 <a href="../../../../04-ip-routing/ipv6-router-advertisement/">IPv6 路由通告与 SLAAC</a>
 
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
-
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
-
-  
-  
-
-    </div>
-  </details>
   
   
   
@@ -461,15 +463,6 @@
   
   
   
-  <details class="manual-category">
-    <summary>高可用与故障检测</summary>
-    <div class="manual-children">
-      
-<a href="../../../../high-availability/">概览</a>
-
-      
-  
-  
   
 <a href="../../../../05-dynamic-routing/vrrp/">VRRP 与 VRRP6 网关冗余</a>
 
@@ -480,20 +473,6 @@
 <a href="../../../../05-dynamic-routing/bfd/">BFD 快速故障检测</a>
 
   
-  
-
-    </div>
-  </details>
-  
-  
-  
-  <details class="manual-category">
-    <summary>隧道与 Overlay 网络</summary>
-    <div class="manual-children">
-      
-<a href="../../../../06-tunnels/">概览</a>
-
-      
   
   
   
@@ -514,9 +493,35 @@
   
   
   
-  
-<a href="../../../../06-tunnels/amneziawg/">AmneziaWG 隧道</a>
+  <details class="manual-category">
+    <summary>AmneziaWG 隧道</summary>
+    <div class="manual-children">
+      
+<a href="../../../../06-tunnels/amneziawg/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/versions/">版本差异与参数对照</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-1/">双端 AmneziaWG 2.0 参数与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -526,11 +531,13 @@
   
   
   
-  <div class="manual-subtopic">
-    
-<a href="../../../../06-tunnels/evpn/">EVPN</a>
-
+  <details class="manual-category">
+    <summary>EVPN</summary>
     <div class="manual-children">
+      
+<a href="../../../../06-tunnels/evpn/">概览</a>
+
+      
   
   
   
@@ -554,10 +561,6 @@
   
 <a href="../../../../06-tunnels/evpn-gateway/">Vbdif 网关通告</a>
 
-  
-  
-</div>
-  </div>
   
   
 
@@ -593,7 +596,7 @@
   
   
   <details class="manual-category">
-    <summary>QoS</summary>
+    <summary>接口 QoS 与 TCP MSS</summary>
     <div class="manual-children">
       
 <a href="../../../../topics/traffic-qos/">概览</a>
@@ -608,13 +611,81 @@
   
   
   
-<a href="../../../../07-policy/mqc/">MQC 分类、流量策略与重定向</a>
+<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MQC 分类与流量策略</summary>
+    <div class="manual-children">
+      
+<a href="../../../../07-policy/mqc/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../../../07-policy/mqc/classifier/">流分类器与匹配条件</a>
 
   
   
   
   
-<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+<a href="../../../../07-policy/mqc/behavior/">流行为与动作组合</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/car/">CAR 分类限速</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/remark/">DSCP 重标记</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/redirect/">策略重定向与跨 VPN 查路</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/policy-attachment/">策略关联、优先级与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/verification/">MQC 查询、业务验证与撤销</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-1/">基于 ACL 的分类、CAR 与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-2/">按 TCP 端口选择 VPN 的出口</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-3/">标记 TCP 流量并原位修改匹配条件</a>
 
   
   
@@ -644,20 +715,19 @@
   
   
   
+  
+<a href="../../../../07-policy/control-plane-policy/">控制面策略</a>
+
+  
+  
+  
   <details class="manual-category">
-    <summary>网络服务与管理协议</summary>
+    <summary>DHCPv4</summary>
     <div class="manual-children">
       
-<a href="../../../../08-network-services/">概览</a>
+<a href="../../../../topics/dhcpv4/">概览</a>
 
       
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv4/">DHCPv4</a>
-
-    <div class="manual-children">
   
   
   
@@ -677,16 +747,19 @@
 
   
   
-</div>
-  </div>
-  
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv6/">DHCPv6</a>
 
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
     <div class="manual-children">
+      
+<a href="../../../../topics/dhcpv6/">概览</a>
+
+      
   
   
   
@@ -706,8 +779,21 @@
 
   
   
-</div>
-  </div>
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+
+  
+  
+  
+  
+<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
+
   
   
   
@@ -722,14 +808,15 @@
 
   
   
+  
+  
+<a href="../../../../operations/logs/">日志中心</a>
 
-    </div>
-  </details>
   
   
   
   <details class="manual-category">
-    <summary>运行监控与故障处理</summary>
+    <summary>运行监控与维护</summary>
     <div class="manual-children">
       
 <a href="../../../../09-operations/">概览</a>
@@ -739,12 +826,6 @@
   
   
 <a href="../../../../09-operations/service-health/">服务状态与监听端口</a>
-
-  
-  
-  
-  
-<a href="../../../../operations/logs/">日志中心</a>
 
   
   
@@ -876,12 +957,6 @@
 
   
   
-  
-  
-<a href="../../../../">配置指南</a>
-
-  
-  
 
 </div>
 <details class="manual-resources">
@@ -921,11 +996,11 @@
 <h1>创建内部双栈网络<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
 <h2>拓扑<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><img alt="两个容器接入同一台 VortexROS 的内部双栈网桥" src="../../../../../_images/example-136.svg" /></p>
+<p><img alt="两个容器接入同一台 VortexROS 的内部双栈网桥" src="../../../../../_images/example-123.svg" /></p>
 </section>
 <section id="id3">
 <h2>配置条件<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>在 Linux 维护终端使用运行中的原生 Docker。预先加载包含 <code class="docutils literal notranslate"><span class="pre">busybox:1.37</span></code> 的镜像。为容器选取不与设备现有网段重叠的 IPv4 和 IPv6 子网。</p>
+<p>通过 <code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">bash</span></code> 进入 Linux 维护终端，执行 <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">systemctl</span> <span class="pre">start</span> <span class="pre">docker</span></code>。使用运行中的原生 Docker。预先加载包含 <code class="docutils literal notranslate"><span class="pre">busybox:1.37</span></code> 的镜像。为容器选取不与设备现有网段重叠的 IPv4 和 IPv6 子网。</p>
 </section>
 <section id="id4">
 <h2>配置步骤<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
@@ -939,8 +1014,7 @@ sudo<span class="w"> </span>docker<span class="w"> </span>run<span class="w"> </
 </div>
 </section>
 <section id="id5">
-<h2>验证方法<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>对照<a class="reference internal" href="../../#recorded-result-11-applications-application-network"><span class="std std-ref">本功能页的实测结果</span></a>可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。</p>
+<h2>验证方法与实测结果<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>docker<span class="w"> </span>network<span class="w"> </span>inspect<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Internal}} {{.EnableIPv6}}'</span><span class="w"> </span>example-net
 sudo<span class="w"> </span>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>box-a<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">172</span>.25.40.11
 sudo<span class="w"> </span>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>box-a<span class="w"> </span>ping6<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>fd42:40::11
@@ -952,6 +1026,35 @@ sudo<span class="w"> </span>docker<span class="w"> </span>rm<span class="w"> </s
 sudo<span class="w"> </span>docker<span class="w"> </span>network<span class="w"> </span>rm<span class="w"> </span>example-net
 </pre></div>
 </div>
+</section>
+<section id="r20">
+<h2>r20 实测回显<a class="headerlink" href="#r20" title="Link to this heading"></a></h2>
+<p>以下是本案例在 integrated-r20 上的实际输出。Docker 使用原生命令查询，不提供 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">application</span></code> 命令。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ docker network inspect --format '{{.Internal}} {{.EnableIPv6}}' example-net
+true true
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ docker exec box-a ping -c 2 172.25.40.11
+PING 172.25.40.11 (172.25.40.11): 56 data bytes
+64 bytes from 172.25.40.11: seq=0 ttl=64 time=0.788 ms
+64 bytes from 172.25.40.11: seq=1 ttl=64 time=0.092 ms
+
+--- 172.25.40.11 ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.092/0.440/0.788 ms
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ docker exec box-a ping6 -c 2 fd42:40::11
+PING fd42:40::11 (fd42:40::11): 56 data bytes
+64 bytes from fd42:40::11: seq=0 ttl=64 time=0.127 ms
+64 bytes from fd42:40::11: seq=1 ttl=64 time=0.089 ms
+
+--- fd42:40::11 ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.089/0.108/0.127 ms
+</pre></div>
+</div>
+<p>本例在 Docker 的 <code class="docutils literal notranslate"><span class="pre">iptables</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ip6tables</span></code> 均为 <code class="docutils literal notranslate"><span class="pre">false</span></code> 的默认设置下完成。<code class="docutils literal notranslate"><span class="pre">--internal</span></code> 配置可见不等于主机所有转发边界已经受控；隔离需求仍须核对主机防火墙与路由。</p>
 </section>
 </section>
 

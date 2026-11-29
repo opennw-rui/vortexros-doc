@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>使用全局或接口地址池 &mdash; VortexROS 用户手册</title>
+  <title>接口地址池与直连客户端 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=54407de2" />
@@ -22,7 +22,7 @@
     <script src="../../../../../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../../../../../genindex/" />
     <link rel="search" title="搜索" href="../../../../../search/" />
-    <link rel="next" title="使用一台 VortexROS 作为租约客户端" href="../example-2/" />
+    <link rel="next" title="在 VPN 实例内分配固定 IPv4 租约" href="../vpn-static-lease/" />
     <link rel="prev" title="DHCPv4 服务器" href="../../" /> 
 </head>
 
@@ -174,7 +174,7 @@
   
   
   <details class="manual-category">
-    <summary>系统设置与远程管理</summary>
+    <summary>基本系统设置</summary>
     <div class="manual-children">
       
 <a href="../../../../02-system-services/">概览</a>
@@ -195,14 +195,13 @@
   
   
   
-<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+<a href="../../../../02-system-services/licensing/">离线设备授权</a>
 
   
   
-  
-  
-<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
 
+    </div>
+  </details>
   
   
   
@@ -212,10 +211,13 @@
   
   
   
-  
-<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
+  <details class="manual-category">
+    <summary>SSH、STelnet 与 SCP</summary>
+    <div class="manual-children">
+      
+<a href="../../../../topics/management-access/">概览</a>
 
-  
+      
   
   
   
@@ -225,7 +227,7 @@
   
   
   
-<a href="../../../../02-system-services/licensing/">离线设备授权</a>
+<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
 
   
   
@@ -345,6 +347,23 @@
   
   
   
+<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
 <a href="../../../../03-interfaces-l2/arp/">ARP 与代理 ARP</a>
 
   
@@ -359,23 +378,6 @@
   
 <a href="../../../../04-ip-routing/ipv6-router-advertisement/">IPv6 路由通告与 SLAAC</a>
 
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
-
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
-
-  
-  
-
-    </div>
-  </details>
   
   
   
@@ -461,15 +463,6 @@
   
   
   
-  <details class="manual-category">
-    <summary>高可用与故障检测</summary>
-    <div class="manual-children">
-      
-<a href="../../../../high-availability/">概览</a>
-
-      
-  
-  
   
 <a href="../../../../05-dynamic-routing/vrrp/">VRRP 与 VRRP6 网关冗余</a>
 
@@ -480,20 +473,6 @@
 <a href="../../../../05-dynamic-routing/bfd/">BFD 快速故障检测</a>
 
   
-  
-
-    </div>
-  </details>
-  
-  
-  
-  <details class="manual-category">
-    <summary>隧道与 Overlay 网络</summary>
-    <div class="manual-children">
-      
-<a href="../../../../06-tunnels/">概览</a>
-
-      
   
   
   
@@ -514,9 +493,35 @@
   
   
   
-  
-<a href="../../../../06-tunnels/amneziawg/">AmneziaWG 隧道</a>
+  <details class="manual-category">
+    <summary>AmneziaWG 隧道</summary>
+    <div class="manual-children">
+      
+<a href="../../../../06-tunnels/amneziawg/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/versions/">版本差异与参数对照</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-1/">双端 AmneziaWG 2.0 参数与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -526,11 +531,13 @@
   
   
   
-  <div class="manual-subtopic">
-    
-<a href="../../../../06-tunnels/evpn/">EVPN</a>
-
+  <details class="manual-category">
+    <summary>EVPN</summary>
     <div class="manual-children">
+      
+<a href="../../../../06-tunnels/evpn/">概览</a>
+
+      
   
   
   
@@ -554,10 +561,6 @@
   
 <a href="../../../../06-tunnels/evpn-gateway/">Vbdif 网关通告</a>
 
-  
-  
-</div>
-  </div>
   
   
 
@@ -593,7 +596,7 @@
   
   
   <details class="manual-category">
-    <summary>QoS</summary>
+    <summary>接口 QoS 与 TCP MSS</summary>
     <div class="manual-children">
       
 <a href="../../../../topics/traffic-qos/">概览</a>
@@ -608,13 +611,81 @@
   
   
   
-<a href="../../../../07-policy/mqc/">MQC 分类、流量策略与重定向</a>
+<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MQC 分类与流量策略</summary>
+    <div class="manual-children">
+      
+<a href="../../../../07-policy/mqc/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../../../07-policy/mqc/classifier/">流分类器与匹配条件</a>
 
   
   
   
   
-<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+<a href="../../../../07-policy/mqc/behavior/">流行为与动作组合</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/car/">CAR 分类限速</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/remark/">DSCP 重标记</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/redirect/">策略重定向与跨 VPN 查路</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/policy-attachment/">策略关联、优先级与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/verification/">MQC 查询、业务验证与撤销</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-1/">基于 ACL 的分类、CAR 与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-2/">按 TCP 端口选择 VPN 的出口</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-3/">标记 TCP 流量并原位修改匹配条件</a>
 
   
   
@@ -644,20 +715,19 @@
   
   
   
+  
+<a href="../../../../07-policy/control-plane-policy/">控制面策略</a>
+
+  
+  
+  
   <details class="manual-category" open>
-    <summary>网络服务与管理协议</summary>
+    <summary>DHCPv4</summary>
     <div class="manual-children">
       
-<a href="../../../">概览</a>
+<a href="../../../../topics/dhcpv4/">概览</a>
 
       
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv4/">DHCPv4</a>
-
-    <div class="manual-children">
   
   
   
@@ -677,16 +747,19 @@
 
   
   
-</div>
-  </div>
-  
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv6/">DHCPv6</a>
 
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
     <div class="manual-children">
+      
+<a href="../../../../topics/dhcpv6/">概览</a>
+
+      
   
   
   
@@ -706,8 +779,21 @@
 
   
   
-</div>
-  </div>
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+
+  
+  
+  
+  
+<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
+
   
   
   
@@ -722,14 +808,15 @@
 
   
   
+  
+  
+<a href="../../../../operations/logs/">日志中心</a>
 
-    </div>
-  </details>
   
   
   
   <details class="manual-category">
-    <summary>运行监控与故障处理</summary>
+    <summary>运行监控与维护</summary>
     <div class="manual-children">
       
 <a href="../../../../09-operations/">概览</a>
@@ -739,12 +826,6 @@
   
   
 <a href="../../../../09-operations/service-health/">服务状态与监听端口</a>
-
-  
-  
-  
-  
-<a href="../../../../operations/logs/">日志中心</a>
 
   
   
@@ -876,12 +957,6 @@
 
   
   
-  
-  
-<a href="../../../../">配置指南</a>
-
-  
-  
 
 </div>
 <details class="manual-resources">
@@ -906,10 +981,9 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../../" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../../">网络服务与管理协议</a></li>
           <li class="breadcrumb-item"><a href="../../../../topics/dhcpv4/">DHCPv4</a></li>
           <li class="breadcrumb-item"><a href="../../">DHCPv4 服务器</a></li>
-      <li class="breadcrumb-item active">使用全局或接口地址池</li>
+      <li class="breadcrumb-item active">接口地址池与直连客户端</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -919,88 +993,52 @@
            <div itemprop="articleBody">
              
   <section id="id1">
-<h1>使用全局或接口地址池<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<h1>接口地址池与直连客户端<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
-<h2>拓扑<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><img alt="客户端在 VLAN 100 向侧接路由器申请 IPv4 租约" src="../../../../../_images/example-127.svg" /></p>
+<h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p><img alt="R1 Ethernet0 — Ethernet0 R2" src="../../../../../_images/example-117.svg" /></p>
+<p>R1 Ethernet0 — Ethernet0 R2。所有接口均为三层口。R1 提供地址池，R2 作为客户端。先完成<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">接口准备和激活</span></a>，再按服务端、客户端顺序提交。只有 R1 需要启用全局 DHCP 服务器；不要在二层接入口配置 DHCP 客户端或中继。</p>
 </section>
 <section id="id3">
-<h2>配置条件<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>准备三层接口及可用地址范围。一个地址池只绑定同一 VPN 内的一个服务接口。交换端口所在的网段应使用对应 Vlanif 提供 DHCP。</p>
-<p>先在系统视图启用DHCP服务：</p>
+<h2>完整配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p><strong>R1</strong>，在系统视图录入，最后执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>：</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>enable dhcp server
+interface Ethernet0
+ip address 10.252.10.1 255.255.255.0
+dhcp select interface
+dhcp server gateway-list 10.252.10.1
+dhcp server excluded-ip-address 10.252.10.1 10.252.10.20
+quit
+return
+</pre></div>
+</div>
+<p><strong>R2</strong>，在系统视图录入，最后执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>：</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+ip address dhcp-alloc
+undo dhcp client default-route enable
+undo dhcp client classless-route enable
+quit
+return
+</pre></div>
+</div>
+</section>
+<section id="display">
+<h2>Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
+<p>以下为该组配置的实际租约回显。物理端口名统一整理为上图的 EthernetX，地址、租约类型、VPN 和状态保留原始值。记录使用与 r20 相同的 DHCP 配置语义；不把另一套地址规划的结果拼入本例。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;R2&gt; display dhcp client interface Ethernet0
+Interface   Address-Family  Role    Pool/Servers  VPN-Instance  State    Address          Delegated-Prefix
+Ethernet0  IPv4            client  -             default       running  10.252.10.21/24  -
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">running</span></code> 及实际地址说明客户端已取得租约；还需检查服务器和链路。该组实测包含客户端到网关的 ICMP 探测、续租和撤销后的地址清理。按下面的命令在自己的部署复查：</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcp client interface Ethernet0
+ping -n -c 3 -t 1000 10.252.10.1
+</pre></div>
+</div>
 </section>
 <section id="id4">
-<h2>配置步骤<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>enable dhcp
-commit
-</pre></div>
-</div>
-<p>使用全局地址池时，创建地址池并在三层接口启用：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ip pool LAN4
- network 192.0.2.0 mask 255.255.255.0
- gateway-list 192.0.2.1
- section 0 192.0.2.100 192.0.2.200
- dns-list 1.1.1.1 8.8.8.8
- lease day 1
-#
-interface Vlanif 100
- ip address 192.0.2.1 255.255.255.0
- dhcp select global
-</pre></div>
-</div>
-<p>池中的<code class="docutils literal notranslate"><span class="pre">dns-list</span></code>只作为DHCP Option通告给外部客户端，不改变VortexROS主机的<code class="docutils literal notranslate"><span class="pre">/etc/resolv.conf</span></code>。
-全局地址池使用<code class="docutils literal notranslate"><span class="pre">section</span> <span class="pre">&lt;编号&gt;</span> <span class="pre">&lt;起始地址&gt;</span> <span class="pre">[结束地址]</span></code>限制可动态分配的地址段；可配置多个互不重叠的
-section，编号范围为0至255。未配置section时使用network中的全部可用主机地址。网关、排除地址、
-接口本机地址和静态绑定仍会从section中扣除。<code class="docutils literal notranslate"><span class="pre">gateway-list</span></code>与<code class="docutils literal notranslate"><span class="pre">dns-list</span></code>保持录入顺序，第一项是
-客户端收到的首选地址，保存和重载不会按数值重新排序。
-全局池应用到接口时，该接口在此子网内的全部本地IPv4地址都会自动从动态分配范围排除。
-同一VPN实例内，一个IPv4或IPv6地址池只能绑定一个接口；当前版本不提供跨接口共享子网模型，
-重复绑定会在进入待提交配置时给出明确错误。</p>
-<p>也可以直接使用接口主地址所在网段生成接口地址池。未配置<code class="docutils literal notranslate"><span class="pre">gateway-list</span></code>时，接口主IPv4地址自动作为客户端网关：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface Vlanif 20
- ip address 192.168.10.254 255.255.255.0
- dhcp select interface
- dhcp server ip-range 192.168.10.100 192.168.10.200
- dhcp server dns-list 1.1.1.1 8.8.8.8
- dhcp server lease day 1
-#
-commit
-</pre></div>
-</div>
-<p>如需通告同网段内的其他网关，可用<code class="docutils literal notranslate"><span class="pre">dhcp</span> <span class="pre">server</span> <span class="pre">gateway-list</span> <span class="pre">X.X.X.X</span> <span class="pre">[X.X.X.X]</span></code>显式替换默认值。<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dhcp</span> <span class="pre">server</span> <span class="pre">gateway-list</span></code>恢复“接口主地址作为网关”的默认行为。确实不希望发送Router Option时，使用<code class="docutils literal notranslate"><span class="pre">dhcp</span> <span class="pre">server</span> <span class="pre">gateway-list</span> <span class="pre">disable</span></code>。接口本机使用的所有IPv4地址始终从动态地址池排除，与通告哪个网关无关。</p>
-<p>接口地址池使用<code class="docutils literal notranslate"><span class="pre">dhcp</span> <span class="pre">server</span> <span class="pre">ip-range</span> <span class="pre">&lt;起始地址&gt;</span> <span class="pre">&lt;结束地址&gt;</span></code>限制可分配范围；起止地址必须属于接口
-主IPv4网段且均为可用主机地址。该范围存在时优先使用它，<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dhcp</span> <span class="pre">server</span> <span class="pre">ip-range</span></code>恢复从接口
-主网段的全部可用主机地址分配。接口地址池只保存一个显式范围；需要多个不连续地址段时使用全局
-地址池的多个<code class="docutils literal notranslate"><span class="pre">section</span></code>。</p>
-<p>验证：</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcp service verbose
-display ip pool
-display current-configuration
-</pre></div>
-</div>
-<p>关闭接口上的服务器角色：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface Vlanif 100
- undo dhcp select
-commit
-</pre></div>
-</div>
-<p>确认已撤销需要停止的服务后，可在系统视图关闭 DHCP 服务器全局开关。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>undo enable dhcp server
-commit
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">pool</span></code>同时列出全局IPv4地址池和接口地址池。需要查看Kea已经实际分配的地址时，使用与设备命令树一致的<code class="docutils literal notranslate"><span class="pre">used</span></code>参数：</p>
-</section>
-<section id="id5">
-<h2>验证方法<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>对照<a class="reference internal" href="../../#recorded-result-08-network-services-dhcpv4-server"><span class="std std-ref">本功能页的实测结果</span></a>可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。</p>
-<p>对照以下命令和预期结果核对设备状态。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display ip pool used
-display ip pool name OFFICE used
-display ip pool interface Vlanif20 used
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">used</span></code>只显示仍有效的已分配地址；<code class="docutils literal notranslate"><span class="pre">all</span></code>显示Kea仍保留的全部租约状态，包括已过期或被拒绝的记录。输出包含地址池或接口、客户端IP、MAC、Client-ID、剩余租期、状态、主机名和VPN实例。若租约查询报错，检查 DHCP 服务和接口状态。</p>
+<h2>撤销与注意事项<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>先在客户端撤销 <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">address</span> <span class="pre">dhcp-alloc</span></code>，提交并确认地址消失，再撤销中继和服务端监听，最后删除不再引用的地址池。客户端的自动地址不会自动提供所有远端网段的路由；本例显式配置的链路路由或停用的 DHCP 路由选项应结合真实网络调整。保存前核对租约、网关和实际连通性。</p>
 </section>
 </section>
 
@@ -1009,7 +1047,7 @@ display ip pool interface Vlanif20 used
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
         <a href="../../" class="btn btn-neutral float-left" title="DHCPv4 服务器" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="../example-2/" class="btn btn-neutral float-right" title="使用一台 VortexROS 作为租约客户端" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../vpn-static-lease/" class="btn btn-neutral float-right" title="在 VPN 实例内分配固定 IPv4 租约" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

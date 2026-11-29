@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPv4 核心同时承载 VPNv4 和 VPNv6 &mdash; VortexROS 用户手册</title>
+  <title>IPv4 核心上的 VPNv4、VPNv6 与 6PE &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=54407de2" />
@@ -22,8 +22,8 @@
     <script src="../../../../../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../../../../../genindex/" />
     <link rel="search" title="搜索" href="../../../../../search/" />
-    <link rel="next" title="增加备用核心链路并验证切换" href="../example-3/" />
-    <link rel="prev" title="配置双栈客户侧 VPN 接口" href="../example-1/" /> 
+    <link rel="next" title="IPv4 骨干环网、双栈业务与链路切换" href="../ipv4-core-ring/" />
+    <link rel="prev" title="MPLS L3VPN、VPNv4 与 VPNv6" href="../../" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -174,7 +174,7 @@
   
   
   <details class="manual-category">
-    <summary>系统设置与远程管理</summary>
+    <summary>基本系统设置</summary>
     <div class="manual-children">
       
 <a href="../../../../02-system-services/">概览</a>
@@ -195,14 +195,13 @@
   
   
   
-<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+<a href="../../../../02-system-services/licensing/">离线设备授权</a>
 
   
   
-  
-  
-<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
 
+    </div>
+  </details>
   
   
   
@@ -212,10 +211,13 @@
   
   
   
-  
-<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
+  <details class="manual-category">
+    <summary>SSH、STelnet 与 SCP</summary>
+    <div class="manual-children">
+      
+<a href="../../../../topics/management-access/">概览</a>
 
-  
+      
   
   
   
@@ -225,7 +227,7 @@
   
   
   
-<a href="../../../../02-system-services/licensing/">离线设备授权</a>
+<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
 
   
   
@@ -345,6 +347,23 @@
   
   
   
+<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
 <a href="../../../../03-interfaces-l2/arp/">ARP 与代理 ARP</a>
 
   
@@ -359,23 +378,6 @@
   
 <a href="../../../../04-ip-routing/ipv6-router-advertisement/">IPv6 路由通告与 SLAAC</a>
 
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
-
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
-
-  
-  
-
-    </div>
-  </details>
   
   
   
@@ -461,15 +463,6 @@
   
   
   
-  <details class="manual-category">
-    <summary>高可用与故障检测</summary>
-    <div class="manual-children">
-      
-<a href="../../../../high-availability/">概览</a>
-
-      
-  
-  
   
 <a href="../../../../05-dynamic-routing/vrrp/">VRRP 与 VRRP6 网关冗余</a>
 
@@ -480,20 +473,6 @@
 <a href="../../../../05-dynamic-routing/bfd/">BFD 快速故障检测</a>
 
   
-  
-
-    </div>
-  </details>
-  
-  
-  
-  <details class="manual-category">
-    <summary>隧道与 Overlay 网络</summary>
-    <div class="manual-children">
-      
-<a href="../../../../06-tunnels/">概览</a>
-
-      
   
   
   
@@ -514,9 +493,35 @@
   
   
   
-  
-<a href="../../../../06-tunnels/amneziawg/">AmneziaWG 隧道</a>
+  <details class="manual-category">
+    <summary>AmneziaWG 隧道</summary>
+    <div class="manual-children">
+      
+<a href="../../../../06-tunnels/amneziawg/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/versions/">版本差异与参数对照</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-1/">双端 AmneziaWG 2.0 参数与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -526,11 +531,13 @@
   
   
   
-  <div class="manual-subtopic">
-    
-<a href="../../../../06-tunnels/evpn/">EVPN</a>
-
+  <details class="manual-category">
+    <summary>EVPN</summary>
     <div class="manual-children">
+      
+<a href="../../../../06-tunnels/evpn/">概览</a>
+
+      
   
   
   
@@ -554,10 +561,6 @@
   
 <a href="../../../../06-tunnels/evpn-gateway/">Vbdif 网关通告</a>
 
-  
-  
-</div>
-  </div>
   
   
 
@@ -593,7 +596,7 @@
   
   
   <details class="manual-category">
-    <summary>QoS</summary>
+    <summary>接口 QoS 与 TCP MSS</summary>
     <div class="manual-children">
       
 <a href="../../../../topics/traffic-qos/">概览</a>
@@ -608,13 +611,81 @@
   
   
   
-<a href="../../../../07-policy/mqc/">MQC 分类、流量策略与重定向</a>
+<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MQC 分类与流量策略</summary>
+    <div class="manual-children">
+      
+<a href="../../../../07-policy/mqc/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../../../07-policy/mqc/classifier/">流分类器与匹配条件</a>
 
   
   
   
   
-<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+<a href="../../../../07-policy/mqc/behavior/">流行为与动作组合</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/car/">CAR 分类限速</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/remark/">DSCP 重标记</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/redirect/">策略重定向与跨 VPN 查路</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/policy-attachment/">策略关联、优先级与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/verification/">MQC 查询、业务验证与撤销</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-1/">基于 ACL 的分类、CAR 与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-2/">按 TCP 端口选择 VPN 的出口</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-3/">标记 TCP 流量并原位修改匹配条件</a>
 
   
   
@@ -644,20 +715,19 @@
   
   
   
+  
+<a href="../../../../07-policy/control-plane-policy/">控制面策略</a>
+
+  
+  
+  
   <details class="manual-category">
-    <summary>网络服务与管理协议</summary>
+    <summary>DHCPv4</summary>
     <div class="manual-children">
       
-<a href="../../../../08-network-services/">概览</a>
+<a href="../../../../topics/dhcpv4/">概览</a>
 
       
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv4/">DHCPv4</a>
-
-    <div class="manual-children">
   
   
   
@@ -677,16 +747,19 @@
 
   
   
-</div>
-  </div>
-  
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv6/">DHCPv6</a>
 
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
     <div class="manual-children">
+      
+<a href="../../../../topics/dhcpv6/">概览</a>
+
+      
   
   
   
@@ -706,8 +779,21 @@
 
   
   
-</div>
-  </div>
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+
+  
+  
+  
+  
+<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
+
   
   
   
@@ -722,14 +808,15 @@
 
   
   
+  
+  
+<a href="../../../../operations/logs/">日志中心</a>
 
-    </div>
-  </details>
   
   
   
   <details class="manual-category">
-    <summary>运行监控与故障处理</summary>
+    <summary>运行监控与维护</summary>
     <div class="manual-children">
       
 <a href="../../../../09-operations/">概览</a>
@@ -739,12 +826,6 @@
   
   
 <a href="../../../../09-operations/service-health/">服务状态与监听端口</a>
-
-  
-  
-  
-  
-<a href="../../../../operations/logs/">日志中心</a>
 
   
   
@@ -876,12 +957,6 @@
 
   
   
-  
-  
-<a href="../../../../">配置指南</a>
-
-  
-  
 
 </div>
 <details class="manual-resources">
@@ -909,7 +984,7 @@
           <li class="breadcrumb-item"><a href="../../../">MPLS</a></li>
           <li class="breadcrumb-item"><a href="../../../../topics/mpls-services/">L3VPN</a></li>
           <li class="breadcrumb-item"><a href="../../">MPLS L3VPN、VPNv4 与 VPNv6</a></li>
-      <li class="breadcrumb-item active">IPv4 核心同时承载 VPNv4 和 VPNv6</li>
+      <li class="breadcrumb-item active">IPv4 核心上的 VPNv4、VPNv6 与 6PE</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -918,108 +993,434 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="ipv4-vpnv4-vpnv6">
-<h1>IPv4 核心同时承载 VPNv4 和 VPNv6<a class="headerlink" href="#ipv4-vpnv4-vpnv6" title="Link to this heading"></a></h1>
+  <section id="ipv4-vpnv4vpnv6-6pe">
+<h1>IPv4 核心上的 VPNv4、VPNv6 与 6PE<a class="headerlink" href="#ipv4-vpnv4vpnv6-6pe" title="Link to this heading"></a></h1>
 <section id="id1">
-<h2>拓扑<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="CE1、PE1、PE2、CE2 的设备互联" src="../../../../../_images/example-231.svg" /></p>
+<h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p><img alt="四节点 MPLS 骨干连接两个客户站点" src="../../../../../_images/example-227.svg" /></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>设备</p></th>
+<th class="head"><p>LoopBack0 / LSR ID</p></th>
+<th class="head"><p>核心链路</p></th>
+<th class="head"><p>客户侧或备用链路</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>P1</p></td>
+<td><p>1.1.1.1/32</p></td>
+<td><p>Ethernet0 10.0.12.1/30</p></td>
+<td><p>Ethernet1 192.0.2.1/24，2001:db8:1::1/64</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2</p></td>
+<td><p>2.2.2.2/32</p></td>
+<td><p>Ethernet0 10.0.12.2/30；Ethernet1 10.0.23.1/30</p></td>
+<td><p>无客户 VPN</p></td>
+</tr>
+<tr class="row-even"><td><p>P3</p></td>
+<td><p>3.3.3.3/32</p></td>
+<td><p>Ethernet0 10.0.23.2/30；Ethernet1 10.0.34.1/30</p></td>
+<td><p>无客户 VPN</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4</p></td>
+<td><p>4.4.4.4/32</p></td>
+<td><p>Ethernet0 10.0.34.2/30</p></td>
+<td><p>Ethernet1 198.51.100.1/24，2001:db8:4::1/64</p></td>
+</tr>
+</tbody>
+</table>
+<p>两端客户接口属于 CUST-A；两个地址族使用 RT65000:100，RD 按 PE 和地址族区分。PE 的 LoopBack1 用于公网 6PE 业务，分别是 2001:db8:101::1/128、2001:db8:104::1/128。底层核心只有 IPv4 路由和 LDP，不依赖核心口 IPv6 地址。</p>
+<p>各设备已完成接口准备和数据面激活。线性网络各节点至少需要两口；环网两端 PE 另需 Ethernet2。先开通 OSPF 与 LDP，再核对 MP-BGP 和两个客户地址族。别把公网 IPv6 前缀与 CUST-A 的 VPNv6 前缀混为同一张表。</p>
 </section>
 <section id="id2">
-<h2>配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>预先建立 PE 之间的 MPLS/LDP 与 MP-BGP 会话，准备客户接口、独立 RD 及两端匹配的 RT。</p>
-<p>CE1 — PE1 Ethernet1 — IPv4 MPLS 核心 — PE2 Ethernet1 — CE2。复用 <a class="reference internal" href="../../../ldp/"><span class="std std-doc">两端 LDP</span></a> 的 Ethernet0 与两台 PE 的 IPv4 环回，核心口保留 ipv6 enable，仅用 IPv4 IGP 和 LDP。CE1 用 203.0.113.2/25 与 2001:db8:1::2/64。CE2 用 203.0.113.130/25 与 2001:db8:2::2/64。默认网关为各自 PE 的客户侧 IPv4 和 IPv6 地址。</p>
-</section>
-<section id="id3">
-<h2>配置步骤<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p><strong>本端设备</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface LoopBack 0
- ip address 198.51.100.1 255.255.255.255
+<h2>全部设备配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>PE 和 P 节点分别录入相应配置后执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>，再配置 CE。图中使用产品物理端口名；省略了无关的空接口段。</p>
+<p><strong>P1</strong></p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>#
+sysname P1
 #
-ip vpn-instance BLUE
+mpls lsr-id 1.1.1.1
+mpls
+#
+mpls ldp
+#
+enable vpn-instance
+#
+ip vpn-instance CUST-A
  ipv4-family
   route-distinguisher 65000:101
-  vpn-target 65000:100 both
- #
+  vpn-target 65000:100 export-extcommunity
+  vpn-target 65000:100 import-extcommunity
  ipv6-family
   route-distinguisher 65000:201
-  vpn-target 65000:100 both
+  vpn-target 65000:100 export-extcommunity
+  vpn-target 65000:100 import-extcommunity
 #
-interface Ethernet 1
- ip binding vpn-instance BLUE
- ip address 203.0.113.1 255.255.255.128
+interface Ethernet1
  ipv6 enable
+ ip binding vpn-instance CUST-A
+ ip address 192.0.2.1 255.255.255.0
  ipv6 address 2001:db8:1::1 64
 #
+interface Ethernet0
+ ip address 10.0.12.1 255.255.255.252
+ mpls
+ mpls ldp
+ ospf network-type p2p
+#
+interface LoopBack0
+ ipv6 enable
+ ip address 1.1.1.1 255.255.255.255
+ ipv6 address 2001:db8:1ff::1 128
+#
+interface LoopBack1
+ ipv6 enable
+ ipv6 address 2001:db8:101::1 128
+#
+ospf 1 router-id 1.1.1.1
+ area 0.0.0.0
+  network 1.1.1.1 0.0.0.0 description LSR-ID
+  network 10.0.12.1 0.0.0.0 description Core
+#
 bgp 65000
- router-id 198.51.100.1
- peer 198.51.100.2 as-number 65000
- peer 198.51.100.2 connect-interface LoopBack0
+ router-id 1.1.1.1
+ peer 4.4.4.4 as-number 65000
+ peer 4.4.4.4 connect-interface LoopBack0
+ peer 4.4.4.4 timer connect-retry 3
+ #
+ ipv4-family unicast
+  undo peer 4.4.4.4 enable
+ #
+ ipv6-family unicast
+  peer 4.4.4.4 enable
+  peer 4.4.4.4 label-route-capability
+  network 2001:db8:101::1 128
+ #
  ipv4-family vpnv4
-  peer 198.51.100.2 enable
+  peer 4.4.4.4 enable
  #
  ipv6-family vpnv6
-  peer 198.51.100.2 enable
+  peer 4.4.4.4 enable
  #
- ipv4-family vpn-instance BLUE
+ ipv4-family vpn-instance CUST-A
   import-route direct
  #
- ipv6-family vpn-instance BLUE
+ ipv6-family vpn-instance CUST-A
   import-route direct
 #
 return
 </pre></div>
 </div>
-<p><strong>对端设备</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface LoopBack 0
- ip address 198.51.100.2 255.255.255.255
+<p><strong>P2</strong></p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>#
+sysname P2
 #
-ip vpn-instance BLUE
+mpls lsr-id 2.2.2.2
+mpls
+#
+mpls ldp
+#
+interface Ethernet0
+ ip address 10.0.12.2 255.255.255.252
+ mpls
+ mpls ldp
+ ospf network-type p2p
+#
+interface Ethernet1
+ ip address 10.0.23.1 255.255.255.252
+ mpls
+ mpls ldp
+ ospf network-type p2p
+#
+interface LoopBack0
+ ip address 2.2.2.2 255.255.255.255
+#
+ospf 1 router-id 2.2.2.2
+ area 0.0.0.0
+  network 10.0.12.2 0.0.0.0 description Core
+  network 10.0.23.1 0.0.0.0 description Core
+  network 2.2.2.2 0.0.0.0 description LSR-ID
+#
+return
+</pre></div>
+</div>
+<p><strong>P3</strong></p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>#
+sysname P3
+#
+mpls lsr-id 3.3.3.3
+mpls
+#
+mpls ldp
+#
+interface Ethernet0
+ ip address 10.0.23.2 255.255.255.252
+ mpls
+ mpls ldp
+ ospf network-type p2p
+#
+interface Ethernet1
+ ip address 10.0.34.1 255.255.255.252
+ mpls
+ mpls ldp
+ ospf network-type p2p
+#
+interface LoopBack0
+ ip address 3.3.3.3 255.255.255.255
+#
+ospf 1 router-id 3.3.3.3
+ area 0.0.0.0
+  network 10.0.23.2 0.0.0.0 description Core
+  network 10.0.34.1 0.0.0.0 description Core
+  network 3.3.3.3 0.0.0.0 description LSR-ID
+#
+return
+</pre></div>
+</div>
+<p><strong>P4</strong></p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>#
+sysname P4
+#
+mpls lsr-id 4.4.4.4
+mpls
+#
+mpls ldp
+#
+enable vpn-instance
+#
+ip vpn-instance CUST-A
  ipv4-family
-  route-distinguisher 65000:102
-  vpn-target 65000:100 both
- #
+  route-distinguisher 65000:104
+  vpn-target 65000:100 export-extcommunity
+  vpn-target 65000:100 import-extcommunity
  ipv6-family
-  route-distinguisher 65000:202
-  vpn-target 65000:100 both
+  route-distinguisher 65000:204
+  vpn-target 65000:100 export-extcommunity
+  vpn-target 65000:100 import-extcommunity
 #
-interface Ethernet 1
- ip binding vpn-instance BLUE
- ip address 203.0.113.129 255.255.255.128
+interface Ethernet1
  ipv6 enable
- ipv6 address 2001:db8:2::1 64
+ ip binding vpn-instance CUST-A
+ ip address 198.51.100.1 255.255.255.0
+ ipv6 address 2001:db8:4::1 64
+#
+interface Ethernet0
+ ip address 10.0.34.2 255.255.255.252
+ mpls
+ mpls ldp
+ ospf network-type p2p
+#
+interface LoopBack0
+ ipv6 enable
+ ipv6 address 2001:db8:4ff::1 128
+ ip address 4.4.4.4 255.255.255.255
+#
+interface LoopBack1
+ ipv6 enable
+ ipv6 address 2001:db8:104::1 128
+#
+ospf 1 router-id 4.4.4.4
+ area 0.0.0.0
+  network 10.0.34.2 0.0.0.0 description Core
+  network 4.4.4.4 0.0.0.0 description LSR-ID
 #
 bgp 65000
- router-id 198.51.100.2
- peer 198.51.100.1 as-number 65000
- peer 198.51.100.1 connect-interface LoopBack0
+ router-id 4.4.4.4
+ peer 1.1.1.1 as-number 65000
+ peer 1.1.1.1 connect-interface LoopBack0
+ peer 1.1.1.1 timer connect-retry 3
+ #
+ ipv4-family unicast
+  undo peer 1.1.1.1 enable
+ #
+ ipv6-family unicast
+  peer 1.1.1.1 enable
+  peer 1.1.1.1 label-route-capability
+  network 2001:db8:104::1 128
+ #
  ipv4-family vpnv4
-  peer 198.51.100.1 enable
+  peer 1.1.1.1 enable
  #
  ipv6-family vpnv6
-  peer 198.51.100.1 enable
+  peer 1.1.1.1 enable
  #
- ipv4-family vpn-instance BLUE
+ ipv4-family vpn-instance CUST-A
   import-route direct
  #
- ipv6-family vpn-instance BLUE
+ ipv6-family vpn-instance CUST-A
   import-route direct
 #
 return
+</pre></div>
+</div>
+<p><strong>CE1（Linux 终端）</strong>：</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.2/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:1::2/64<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">192</span>.0.2.1
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">2001</span>:db8:1::1
+</pre></div>
+</div>
+<p><strong>CE4（Linux 终端）</strong>：</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">198</span>.51.100.2/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:4::2/64<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">198</span>.51.100.1
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">2001</span>:db8:4::1
+</pre></div>
+</div>
+</section>
+<section id="display">
+<h2>Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
+<p>以下节选来自 integrated-r20 的上述业务拓扑。原始记录中的物理端口名按图整理为 EthernetX，地址、标签、计数和状态保留实测值；标签编号与邻居运行时间可能随启动顺序变化。</p>
+<p><strong>P2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;P2&gt; display mpls ldp peer
+Peer ID          Address-Family  Transport Address                State         Uptime
+1.1.1.1          ipv4            1.1.1.1                          OPERATIONAL   00:00:35
+3.3.3.3          ipv4            3.3.3.3                          OPERATIONAL   00:02:47
+Total: 2
+</pre></div>
+</div>
+<p><strong>P1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;P1&gt; display bgp vpnv4 all peer
+ BGP local router ID : 1.1.1.1
+ Local AS number : 65000
+ Total number of peers : 1                 Peers in established state : 1
+
+  Peer            V          AS  MsgRcvd  MsgSent  OutQ  Up/Down       State       PrefRcv
+  4.4.4.4         4       65000        8       10     0  00:00:17      Established       1
+</pre></div>
+</div>
+<p><strong>P1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;P1&gt; display bgp vpnv6 all peer
+ BGP local router ID : 1.1.1.1
+ Local AS number : 65000
+ Total number of peers : 1                 Peers in established state : 1
+
+  Peer            V          AS  MsgRcvd  MsgSent  OutQ  Up/Down       State       PrefRcv
+  4.4.4.4         4       65000        8       10     0  00:00:18      Established       1
+</pre></div>
+</div>
+<p><strong>P1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;P1&gt; display bgp ipv6 routing-table
+ BGP Local router ID is 1.1.1.1
+ Status codes: * - valid, &gt; - best, d - damped, x - best external, a - add path,
+               h - history, i - internal, s - suppressed, S - stale
+ Origin codes: i - IGP, e - EGP, ? - incomplete
+
+     Network                                      NextHop                                  MED     LocPrf Path/Ogn
+ *&gt;  2001:db8:101::1/128                         ::                                            0            i
+ *&gt;  2001:db8:104::1/128                         ::ffff:4.4.4.4                                0        100 i
+
+ Total Number of Routes: 2
+</pre></div>
+</div>
+<p><strong>P1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;P1&gt; display ip routing-table vpn-instance CUST-A
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : CUST-A
+         Destinations : 3         Routes : 3
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+    192.0.2.0/24   Direct  0    0         D    -                Ethernet1       CUST-A
+    192.0.2.1/32   Direct  0    0         D    -                Ethernet1       CUST-A
+ 198.51.100.0/24   BGP     254  0         DT   4.4.4.4          Ethernet0       default
+</pre></div>
+</div>
+<p><strong>P1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;P1&gt; display ipv6 routing-table vpn-instance CUST-A
+Routing Table : CUST-A
+         Destinations : 4         Routes : 4
+
+Destination  : 2001:db8:1::                            PrefixLength : 64
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : Ethernet1                               VPN-Instance : CUST-A
+
+Destination  : 2001:db8:1::1                           PrefixLength : 128
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : Ethernet1                               VPN-Instance : CUST-A
+
+Destination  : 2001:db8:4::                            PrefixLength : 64
+NextHop      : ::ffff:4.4.4.4                          Preference   : 254
+Cost         : 0                                       Protocol     : BGP
+RelayNextHop : ::ffff:4.4.4.4                          Flags        : DT
+Interface    : Ethernet0                               VPN-Instance : default
+
+Destination  : fe80::                                  PrefixLength : 64
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : Ethernet1                               VPN-Instance : CUST-A
+</pre></div>
+</div>
+<p><strong>P2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;P2&gt; display mpls forwarding-table
+Table  Incoming label      Bottom of stack  Forwarding action
+-------------------------------------------------------------------------------
+0      ip4-explicit-null   no               MPLS lookup
+0      ip4-explicit-null   yes              IPv4 lookup
+0      router-alert        no               Local delivery
+0      router-alert        yes              Local delivery
+0      ipv6-explicit-null  no               MPLS lookup
+0      ipv6-explicit-null  yes              IPv6 lookup
+0      16                  no               Pop
+0      16                  yes              Pop
+0      17                  no               Pop
+0      17                  yes              Pop
+0      18                  no               Pop
+0      18                  yes              Pop
+0      19                  no               Swap to 19
+0      19                  yes              Swap to 19
+-------------------------------------------------------------------------------
+Total: 14
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2>实际业务验证<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p><strong>CE1到CE4的IPv4</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.
+64 bytes from 198.51.100.2: icmp_seq=1 ttl=62 time=15.8 ms
+64 bytes from 198.51.100.2: icmp_seq=2 ttl=62 time=31.1 ms
+64 bytes from 198.51.100.2: icmp_seq=3 ttl=62 time=24.0 ms
+
+--- 198.51.100.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 15.805/23.660/31.143/6.267 ms
+</pre></div>
+</div>
+<p><strong>CE1到CE4的IPv6</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>PING 2001:db8:4::2 (2001:db8:4::2) 56 data bytes
+64 bytes from 2001:db8:4::2: icmp_seq=1 ttl=62 time=28.9 ms
+64 bytes from 2001:db8:4::2: icmp_seq=2 ttl=62 time=27.4 ms
+64 bytes from 2001:db8:4::2: icmp_seq=3 ttl=62 time=30.7 ms
+
+--- 2001:db8:4::2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 27.366/29.012/30.740/1.378 ms
+</pre></div>
+</div>
+<p><strong>P1到P4的公网6PE</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>PING 2001:db8:104::1 (2001:db8:104::1) from 2001:db8:101::1 : 56 data bytes
+64 bytes from 2001:db8:104::1: icmp_seq=1 ttl=62 time=32.7 ms
+64 bytes from 2001:db8:104::1: icmp_seq=2 ttl=62 time=30.9 ms
+64 bytes from 2001:db8:104::1: icmp_seq=3 ttl=62 time=31.4 ms
+
+--- 2001:db8:104::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 30.859/31.664/32.726/0.783 ms
 </pre></div>
 </div>
 </section>
 <section id="id4">
-<h2>验证方法<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>对照<a class="reference internal" href="../../#recorded-result-10-mpls-l3vpn-l3vpn"><span class="std std-ref">本功能页的实测结果</span></a>可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。</p>
-<p>对照以下命令和预期结果核对设备状态。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display bgp vpnv4 all
-display bgp vpnv6 all
-display ip routing-table vpn-instance BLUE
-display ipv6 routing-table vpn-instance BLUE
-display mpls forwarding-table
-</pre></div>
-</div>
-<p>PE1 应在 BLUE 看到 PE2 的 203.0.113.128/25 和 2001:db8:2::/64，VPNv6 下一跳为 IPv4 映射地址。PE2 应看到反向前缀。CE 两端互 ping，默认路由表中不应学习这些 VPN 前缀。</p>
+<h2>撤销与注意事项<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>先停止不再需要的业务发布，确认远端客户路由撤销，再删除客户接口、VPN和MP-BGP地址族。LDP和核心MPLS承载上层业务，应最后撤销。业务RT不匹配时，相应租户路由不能导入；不要通过修改默认表绕过VPN隔离。</p>
 </section>
 </section>
 
@@ -1027,8 +1428,8 @@ display mpls forwarding-table
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="../example-1/" class="btn btn-neutral float-left" title="配置双栈客户侧 VPN 接口" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="../example-3/" class="btn btn-neutral float-right" title="增加备用核心链路并验证切换" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../" class="btn btn-neutral float-left" title="MPLS L3VPN、VPNv4 与 VPNv6" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../ipv4-core-ring/" class="btn btn-neutral float-right" title="IPv4 骨干环网、双栈业务与链路切换" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

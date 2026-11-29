@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>两端建立标签路径 &mdash; VortexROS 用户手册</title>
+  <title>两端建立 MPLS 与 LDP 标签路径 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=54407de2" />
@@ -23,7 +23,7 @@
     <link rel="index" title="索引" href="../../../../../genindex/" />
     <link rel="search" title="搜索" href="../../../../../search/" />
     <link rel="next" title="MPLS L3VPN、VPNv4 与 VPNv6" href="../../../l3vpn/" />
-    <link rel="prev" title="建立核心 MPLS 和 LDP" href="../example-1/" /> 
+    <link rel="prev" title="LDP 标签分发" href="../../" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -174,7 +174,7 @@
   
   
   <details class="manual-category">
-    <summary>系统设置与远程管理</summary>
+    <summary>基本系统设置</summary>
     <div class="manual-children">
       
 <a href="../../../../02-system-services/">概览</a>
@@ -195,14 +195,13 @@
   
   
   
-<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+<a href="../../../../02-system-services/licensing/">离线设备授权</a>
 
   
   
-  
-  
-<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
 
+    </div>
+  </details>
   
   
   
@@ -212,10 +211,13 @@
   
   
   
-  
-<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
+  <details class="manual-category">
+    <summary>SSH、STelnet 与 SCP</summary>
+    <div class="manual-children">
+      
+<a href="../../../../topics/management-access/">概览</a>
 
-  
+      
   
   
   
@@ -225,7 +227,7 @@
   
   
   
-<a href="../../../../02-system-services/licensing/">离线设备授权</a>
+<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
 
   
   
@@ -345,6 +347,23 @@
   
   
   
+<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
 <a href="../../../../03-interfaces-l2/arp/">ARP 与代理 ARP</a>
 
   
@@ -359,23 +378,6 @@
   
 <a href="../../../../04-ip-routing/ipv6-router-advertisement/">IPv6 路由通告与 SLAAC</a>
 
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
-
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
-
-  
-  
-
-    </div>
-  </details>
   
   
   
@@ -461,15 +463,6 @@
   
   
   
-  <details class="manual-category">
-    <summary>高可用与故障检测</summary>
-    <div class="manual-children">
-      
-<a href="../../../../high-availability/">概览</a>
-
-      
-  
-  
   
 <a href="../../../../05-dynamic-routing/vrrp/">VRRP 与 VRRP6 网关冗余</a>
 
@@ -480,20 +473,6 @@
 <a href="../../../../05-dynamic-routing/bfd/">BFD 快速故障检测</a>
 
   
-  
-
-    </div>
-  </details>
-  
-  
-  
-  <details class="manual-category">
-    <summary>隧道与 Overlay 网络</summary>
-    <div class="manual-children">
-      
-<a href="../../../../06-tunnels/">概览</a>
-
-      
   
   
   
@@ -514,9 +493,35 @@
   
   
   
-  
-<a href="../../../../06-tunnels/amneziawg/">AmneziaWG 隧道</a>
+  <details class="manual-category">
+    <summary>AmneziaWG 隧道</summary>
+    <div class="manual-children">
+      
+<a href="../../../../06-tunnels/amneziawg/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/versions/">版本差异与参数对照</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-1/">双端 AmneziaWG 2.0 参数与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -526,11 +531,13 @@
   
   
   
-  <div class="manual-subtopic">
-    
-<a href="../../../../06-tunnels/evpn/">EVPN</a>
-
+  <details class="manual-category">
+    <summary>EVPN</summary>
     <div class="manual-children">
+      
+<a href="../../../../06-tunnels/evpn/">概览</a>
+
+      
   
   
   
@@ -554,10 +561,6 @@
   
 <a href="../../../../06-tunnels/evpn-gateway/">Vbdif 网关通告</a>
 
-  
-  
-</div>
-  </div>
   
   
 
@@ -593,7 +596,7 @@
   
   
   <details class="manual-category">
-    <summary>QoS</summary>
+    <summary>接口 QoS 与 TCP MSS</summary>
     <div class="manual-children">
       
 <a href="../../../../topics/traffic-qos/">概览</a>
@@ -608,13 +611,81 @@
   
   
   
-<a href="../../../../07-policy/mqc/">MQC 分类、流量策略与重定向</a>
+<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MQC 分类与流量策略</summary>
+    <div class="manual-children">
+      
+<a href="../../../../07-policy/mqc/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../../../07-policy/mqc/classifier/">流分类器与匹配条件</a>
 
   
   
   
   
-<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+<a href="../../../../07-policy/mqc/behavior/">流行为与动作组合</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/car/">CAR 分类限速</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/remark/">DSCP 重标记</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/redirect/">策略重定向与跨 VPN 查路</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/policy-attachment/">策略关联、优先级与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/verification/">MQC 查询、业务验证与撤销</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-1/">基于 ACL 的分类、CAR 与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-2/">按 TCP 端口选择 VPN 的出口</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-3/">标记 TCP 流量并原位修改匹配条件</a>
 
   
   
@@ -644,20 +715,19 @@
   
   
   
+  
+<a href="../../../../07-policy/control-plane-policy/">控制面策略</a>
+
+  
+  
+  
   <details class="manual-category">
-    <summary>网络服务与管理协议</summary>
+    <summary>DHCPv4</summary>
     <div class="manual-children">
       
-<a href="../../../../08-network-services/">概览</a>
+<a href="../../../../topics/dhcpv4/">概览</a>
 
       
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv4/">DHCPv4</a>
-
-    <div class="manual-children">
   
   
   
@@ -677,16 +747,19 @@
 
   
   
-</div>
-  </div>
-  
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv6/">DHCPv6</a>
 
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
     <div class="manual-children">
+      
+<a href="../../../../topics/dhcpv6/">概览</a>
+
+      
   
   
   
@@ -706,8 +779,21 @@
 
   
   
-</div>
-  </div>
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+
+  
+  
+  
+  
+<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
+
   
   
   
@@ -722,14 +808,15 @@
 
   
   
+  
+  
+<a href="../../../../operations/logs/">日志中心</a>
 
-    </div>
-  </details>
   
   
   
   <details class="manual-category">
-    <summary>运行监控与故障处理</summary>
+    <summary>运行监控与维护</summary>
     <div class="manual-children">
       
 <a href="../../../../09-operations/">概览</a>
@@ -739,12 +826,6 @@
   
   
 <a href="../../../../09-operations/service-health/">服务状态与监听端口</a>
-
-  
-  
-  
-  
-<a href="../../../../operations/logs/">日志中心</a>
 
   
   
@@ -876,12 +957,6 @@
 
   
   
-  
-  
-<a href="../../../../">配置指南</a>
-
-  
-  
 
 </div>
 <details class="manual-resources">
@@ -909,7 +984,7 @@
           <li class="breadcrumb-item"><a href="../../../">MPLS</a></li>
           <li class="breadcrumb-item"><a href="../../../../topics/mpls-services/">L3VPN</a></li>
           <li class="breadcrumb-item"><a href="../../">LDP 标签分发</a></li>
-      <li class="breadcrumb-item active">两端建立标签路径</li>
+      <li class="breadcrumb-item active">两端建立 MPLS 与 LDP 标签路径</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -918,81 +993,204 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="id1">
-<h1>两端建立标签路径<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+  <section id="mpls-ldp">
+<h1>两端建立 MPLS 与 LDP 标签路径<a class="headerlink" href="#mpls-ldp" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p><img alt="R1 与 R2 的设备互联" src="../../../../../_images/example-228.svg" /></p>
+<p>R1 与 R2 的 Ethernet0 直连，分别以 LoopBack0 作为唯一 LSR ID，OSPF 发布环回和核心链路，LDP 在核心链路建邻。需要观察中转标签交换时，使用四节点 MPLS 业务案例。已完成<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活</span></a>，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。</p>
+</section>
 <section id="id2">
-<h2>拓扑<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><img alt="R1、R2 的设备互联" src="../../../../../_images/example-232.svg" /></p>
+<h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>分别在系统视图录入以下配置，执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>，验证后再 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
+<p><strong>R1</strong></p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>mpls lsr-id 192.0.2.1
+mpls
+#
+mpls ldp
+#
+interface LoopBack0
+ ip address 192.0.2.1 32
+#
+interface Ethernet0
+ ip address 198.51.100.1 30
+ mpls
+ mpls ldp
+ ospf network-type p2p
+#
+ospf 1 router-id 192.0.2.1
+ area 0.0.0.0
+  network 192.0.2.1 0.0.0.0
+  network 198.51.100.1 0.0.0.0
+#
+return
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>mpls lsr-id 192.0.2.2
+mpls
+#
+mpls ldp
+#
+interface LoopBack0
+ ip address 192.0.2.2 32
+#
+interface Ethernet0
+ ip address 198.51.100.2 30
+ mpls
+ mpls ldp
+ ospf network-type p2p
+#
+ospf 1 router-id 192.0.2.2
+ area 0.0.0.0
+  network 192.0.2.2 0.0.0.0
+  network 198.51.100.2 0.0.0.0
+#
+return
+</pre></div>
+</div>
+</section>
+<section id="display">
+<h2>Display 与业务实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
+<p>以下节选来自上述配置的 integrated-r20 实测。端口与地址未替换，动态计时和计数以自己的设备为准。</p>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 192.0.2.2
+PING 192.0.2.2 (192.0.2.2) 56(84) bytes of data.
+64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=0.621 ms
+64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=0.756 ms
+64 bytes from 192.0.2.2: icmp_seq=3 ttl=64 time=0.616 ms
+
+--- 192.0.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2042ms
+rtt min/avg/max/mdev = 0.616/0.664/0.756/0.064 ms
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 192.0.2.1
+PING 192.0.2.1 (192.0.2.1) 56(84) bytes of data.
+64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=0.527 ms
+64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.657 ms
+64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.640 ms
+
+--- 192.0.2.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2040ms
+rtt min/avg/max/mdev = 0.527/0.608/0.657/0.057 ms
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display mpls interface
+Interface  MPLS
+-------------------------------------------------------------------------------
+Ethernet0  enabled
+-------------------------------------------------------------------------------
+Total: 1
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display mpls ldp interface
+Interface               Address-Family  State         Uptime       Hello/Hold  Adjacencies
+Ethernet0               ipv4            ACTIVE        00:00:24         5/15             1
+Total: 1
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display mpls ldp peer
+Peer ID          Address-Family  Transport Address                State         Uptime
+192.0.2.2        ipv4            192.0.2.2                        OPERATIONAL   00:00:05
+Total: 1
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display mpls ldp binding
+Address-Family  Prefix                                      Local Label  Remote Label  Peer ID          In-Use
+ipv4            192.0.2.1/32                                imp-null     16            192.0.2.2        no
+ipv4            192.0.2.2/32                                16           imp-null      192.0.2.2        yes
+ipv4            198.51.100.0/30                             imp-null     imp-null      192.0.2.2        no
+Total: 3
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display mpls lsp
+In Label  Out Label  Type         Next Hop                        Interface               Distance  State
+16        3          LDP          198.51.100.2                    Ethernet0               150       installed
+Total: 1
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display mpls forwarding-table
+Table  Incoming label      Bottom of stack  Forwarding action
+-------------------------------------------------------------------------------
+0      ip4-explicit-null   no               MPLS lookup
+0      ip4-explicit-null   yes              IPv4 lookup
+0      router-alert        no               Local delivery
+0      router-alert        yes              Local delivery
+0      ipv6-explicit-null  no               MPLS lookup
+0      ipv6-explicit-null  yes              IPv6 lookup
+0      16                  no               Pop
+0      16                  yes              Pop
+-------------------------------------------------------------------------------
+Total: 8
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display mpls interface
+Interface  MPLS
+-------------------------------------------------------------------------------
+Ethernet0  enabled
+-------------------------------------------------------------------------------
+Total: 1
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display mpls ldp interface
+Interface               Address-Family  State         Uptime       Hello/Hold  Adjacencies
+Ethernet0               ipv4            ACTIVE        00:00:29         5/15             1
+Total: 1
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display mpls ldp peer
+Peer ID          Address-Family  Transport Address                State         Uptime
+192.0.2.1        ipv4            192.0.2.1                        OPERATIONAL   00:00:10
+Total: 1
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display mpls ldp binding
+Address-Family  Prefix                                      Local Label  Remote Label  Peer ID          In-Use
+ipv4            192.0.2.1/32                                16           imp-null      192.0.2.1        yes
+ipv4            192.0.2.2/32                                imp-null     16            192.0.2.1        no
+ipv4            198.51.100.0/30                             imp-null     imp-null      192.0.2.1        no
+Total: 3
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display mpls lsp
+In Label  Out Label  Type         Next Hop                        Interface               Distance  State
+16        3          LDP          198.51.100.1                    Ethernet0               150       installed
+Total: 1
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display mpls forwarding-table
+Table  Incoming label      Bottom of stack  Forwarding action
+-------------------------------------------------------------------------------
+0      ip4-explicit-null   no               MPLS lookup
+0      ip4-explicit-null   yes              IPv4 lookup
+0      router-alert        no               Local delivery
+0      router-alert        yes              Local delivery
+0      ipv6-explicit-null  no               MPLS lookup
+0      ipv6-explicit-null  yes              IPv6 lookup
+0      16                  no               Pop
+0      16                  yes              Pop
+-------------------------------------------------------------------------------
+Total: 8
+</pre></div>
+</div>
 </section>
 <section id="id3">
-<h2>配置条件<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>先规划两端 LSR ID、核心三层链路和 IGP 路由。以下配置包含 PE1 的接口、IGP 和 LDP。</p>
-<p>两台设备均在 DPDK 模式使用 Ethernet0 对接。核心链路使用 192.0.2.0/30。R1 与 R2 的 LSR ID 分别是 198.51.100.1 和 .2。分别录入后提交。</p>
-</section>
-<section id="id4">
-<h2>配置步骤<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p><strong>本端设备</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>mpls lsr-id 198.51.100.1
-#
-mpls
-#
-mpls ldp
-#
-interface LoopBack 0
- ip address 198.51.100.1 255.255.255.255
-#
-interface Ethernet 0
- ip address 192.0.2.1 255.255.255.252
- ipv6 enable
- mpls
- mpls ldp
- ospf network-type p2p
-#
-ospf 1 router-id 198.51.100.1
- area 0.0.0.0
-  network 198.51.100.1 0.0.0.0
-  network 192.0.2.1 0.0.0.0
-#
-return
-</pre></div>
-</div>
-<p><strong>对端设备</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>mpls lsr-id 198.51.100.2
-#
-mpls
-#
-mpls ldp
-#
-interface LoopBack 0
- ip address 198.51.100.2 255.255.255.255
-#
-interface Ethernet 0
- ip address 192.0.2.2 255.255.255.252
- ipv6 enable
- mpls
- mpls ldp
- ospf network-type p2p
-#
-ospf 1 router-id 198.51.100.2
- area 0.0.0.0
-  network 198.51.100.2 0.0.0.0
-  network 192.0.2.2 0.0.0.0
-#
-return
-</pre></div>
-</div>
-</section>
-<section id="id5">
-<h2>验证方法<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>对照<a class="reference internal" href="../../#recorded-result-10-mpls-l3vpn-ldp"><span class="std std-ref">本功能页的实测结果</span></a>可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。</p>
-<p>对照以下命令和预期结果核对设备状态。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display ospf peer brief
-display mpls ldp peer
-display mpls ldp binding
-display mpls forwarding-table
-</pre></div>
-</div>
-<p>两端 OSPF 邻居为 Full，LDP 会话为 OPERATIONAL。绑定表应能查到对端环回 /32，并显示对应的标签转发路径。标签值由设备分配。</p>
+<h2>撤销与注意事项<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>撤销本例协议或接口功能后提交，重新查询同一邻居、路由或地址。先解除仍在引用的对象，再删除接口或 VPN。不要用进程已运行替代路由和实际业务验证。</p>
 </section>
 </section>
 
@@ -1000,7 +1198,7 @@ display mpls forwarding-table
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="../example-1/" class="btn btn-neutral float-left" title="建立核心 MPLS 和 LDP" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../../" class="btn btn-neutral float-left" title="LDP 标签分发" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
         <a href="../../../l3vpn/" class="btn btn-neutral float-right" title="MPLS L3VPN、VPNv4 与 VPNv6" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

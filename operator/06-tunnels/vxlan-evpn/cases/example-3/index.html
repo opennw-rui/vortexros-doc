@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>高位域隔离、组播订阅与 MAC/IP 迁移 &mdash; VortexROS 用户手册</title>
+  <title>普通 VLAN 与高位 BD 并存、隔离及恢复 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=54407de2" />
@@ -22,7 +22,7 @@
     <script src="../../../../../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../../../../../genindex/" />
     <link rel="search" title="搜索" href="../../../../../search/" />
-    <link rel="next" title="两个二层 VNI 的接入与独立撤销" href="../two-bridge-domains/" />
+    <link rel="next" title="双 BD 的接入与独立撤销" href="../two-bridge-domains/" />
     <link rel="prev" title="两个 VTEP 的高位 BD 与动态学习" href="../example-2/" /> 
 </head>
 
@@ -174,7 +174,7 @@
   
   
   <details class="manual-category">
-    <summary>系统设置与远程管理</summary>
+    <summary>基本系统设置</summary>
     <div class="manual-children">
       
 <a href="../../../../02-system-services/">概览</a>
@@ -195,14 +195,13 @@
   
   
   
-<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+<a href="../../../../02-system-services/licensing/">离线设备授权</a>
 
   
   
-  
-  
-<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
 
+    </div>
+  </details>
   
   
   
@@ -212,10 +211,13 @@
   
   
   
-  
-<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
+  <details class="manual-category">
+    <summary>SSH、STelnet 与 SCP</summary>
+    <div class="manual-children">
+      
+<a href="../../../../topics/management-access/">概览</a>
 
-  
+      
   
   
   
@@ -225,7 +227,7 @@
   
   
   
-<a href="../../../../02-system-services/licensing/">离线设备授权</a>
+<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
 
   
   
@@ -345,6 +347,23 @@
   
   
   
+<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
 <a href="../../../../03-interfaces-l2/arp/">ARP 与代理 ARP</a>
 
   
@@ -359,23 +378,6 @@
   
 <a href="../../../../04-ip-routing/ipv6-router-advertisement/">IPv6 路由通告与 SLAAC</a>
 
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
-
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
-
-  
-  
-
-    </div>
-  </details>
   
   
   
@@ -461,15 +463,6 @@
   
   
   
-  <details class="manual-category">
-    <summary>高可用与故障检测</summary>
-    <div class="manual-children">
-      
-<a href="../../../../high-availability/">概览</a>
-
-      
-  
-  
   
 <a href="../../../../05-dynamic-routing/vrrp/">VRRP 与 VRRP6 网关冗余</a>
 
@@ -480,20 +473,6 @@
 <a href="../../../../05-dynamic-routing/bfd/">BFD 快速故障检测</a>
 
   
-  
-
-    </div>
-  </details>
-  
-  
-  
-  <details class="manual-category" open>
-    <summary>隧道与 Overlay 网络</summary>
-    <div class="manual-children">
-      
-<a href="../../../">概览</a>
-
-      
   
   
   
@@ -514,9 +493,35 @@
   
   
   
-  
-<a href="../../../amneziawg/">AmneziaWG 隧道</a>
+  <details class="manual-category">
+    <summary>AmneziaWG 隧道</summary>
+    <div class="manual-children">
+      
+<a href="../../../amneziawg/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../../amneziawg/versions/">版本差异与参数对照</a>
+
+  
+  
+  
+  
+<a href="../../../amneziawg/cases/example-1/">双端 AmneziaWG 2.0 参数与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../../../amneziawg/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -526,11 +531,13 @@
   
   
   
-  <div class="manual-subtopic">
-    
-<a href="../../../evpn/">EVPN</a>
-
+  <details class="manual-category" open>
+    <summary>EVPN</summary>
     <div class="manual-children">
+      
+<a href="../../../evpn/">概览</a>
+
+      
   
   
   
@@ -554,10 +561,6 @@
   
 <a href="../../../evpn-gateway/">Vbdif 网关通告</a>
 
-  
-  
-</div>
-  </div>
   
   
 
@@ -593,7 +596,7 @@
   
   
   <details class="manual-category">
-    <summary>QoS</summary>
+    <summary>接口 QoS 与 TCP MSS</summary>
     <div class="manual-children">
       
 <a href="../../../../topics/traffic-qos/">概览</a>
@@ -608,13 +611,81 @@
   
   
   
-<a href="../../../../07-policy/mqc/">MQC 分类、流量策略与重定向</a>
+<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MQC 分类与流量策略</summary>
+    <div class="manual-children">
+      
+<a href="../../../../07-policy/mqc/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../../../07-policy/mqc/classifier/">流分类器与匹配条件</a>
 
   
   
   
   
-<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+<a href="../../../../07-policy/mqc/behavior/">流行为与动作组合</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/car/">CAR 分类限速</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/remark/">DSCP 重标记</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/redirect/">策略重定向与跨 VPN 查路</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/policy-attachment/">策略关联、优先级与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/verification/">MQC 查询、业务验证与撤销</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-1/">基于 ACL 的分类、CAR 与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-2/">按 TCP 端口选择 VPN 的出口</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-3/">标记 TCP 流量并原位修改匹配条件</a>
 
   
   
@@ -644,20 +715,19 @@
   
   
   
+  
+<a href="../../../../07-policy/control-plane-policy/">控制面策略</a>
+
+  
+  
+  
   <details class="manual-category">
-    <summary>网络服务与管理协议</summary>
+    <summary>DHCPv4</summary>
     <div class="manual-children">
       
-<a href="../../../../08-network-services/">概览</a>
+<a href="../../../../topics/dhcpv4/">概览</a>
 
       
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv4/">DHCPv4</a>
-
-    <div class="manual-children">
   
   
   
@@ -677,16 +747,19 @@
 
   
   
-</div>
-  </div>
-  
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv6/">DHCPv6</a>
 
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
     <div class="manual-children">
+      
+<a href="../../../../topics/dhcpv6/">概览</a>
+
+      
   
   
   
@@ -706,8 +779,21 @@
 
   
   
-</div>
-  </div>
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+
+  
+  
+  
+  
+<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
+
   
   
   
@@ -722,14 +808,15 @@
 
   
   
+  
+  
+<a href="../../../../operations/logs/">日志中心</a>
 
-    </div>
-  </details>
   
   
   
   <details class="manual-category">
-    <summary>运行监控与故障处理</summary>
+    <summary>运行监控与维护</summary>
     <div class="manual-children">
       
 <a href="../../../../09-operations/">概览</a>
@@ -739,12 +826,6 @@
   
   
 <a href="../../../../09-operations/service-health/">服务状态与监听端口</a>
-
-  
-  
-  
-  
-<a href="../../../../operations/logs/">日志中心</a>
 
   
   
@@ -876,12 +957,6 @@
 
   
   
-  
-  
-<a href="../../../../">配置指南</a>
-
-  
-  
 
 </div>
 <details class="manual-resources">
@@ -906,10 +981,9 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../../" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../../">隧道与 Overlay 网络</a></li>
           <li class="breadcrumb-item"><a href="../../../evpn/">EVPN</a></li>
           <li class="breadcrumb-item"><a href="../../">BGP EVPN 与动态 VXLAN</a></li>
-      <li class="breadcrumb-item active">高位域隔离、组播订阅与 MAC/IP 迁移</li>
+      <li class="breadcrumb-item active">普通 VLAN 与高位 BD 并存、隔离及恢复</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -918,64 +992,435 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="mac-ip">
-<h1>高位域隔离、组播订阅与 MAC/IP 迁移<a class="headerlink" href="#mac-ip" title="Link to this heading"></a></h1>
+  <section id="vlan-bd">
+<h1>普通 VLAN 与高位 BD 并存、隔离及恢复<a class="headerlink" href="#vlan-bd" title="Link to this heading"></a></h1>
 <section id="id1">
-<h2>拓扑<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="两台 VTEP 各用 Ethernet1 接入 BD 65536、Ethernet2 接入 BD 65537" src="../../../../../_images/example-35.svg" /></p>
+<h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p><img alt="三台 PE、两个高位业务域与独立客户终端" src="../../../../../_images/example-35.svg" /></p>
+<p>P1、P3 经 P2 互联，三个 LoopBack0 的 VTEP 地址为10.255.0.1、.2、.3。VNI65010对应BD65536，VNI65020对应BD65537；普通 VLAN101/102及VNI5010/5020同时保留。BD65536/65537直接关联业务口，不使用 <code class="docutils literal notranslate"><span class="pre">l2</span> <span class="pre">binding</span> <span class="pre">vlan</span></code>，也不借用普通 VID 编码高位域。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>业务</p></th>
+<th class="head"><p>P1 接入口</p></th>
+<th class="head"><p>P3 接入口</p></th>
+<th class="head"><p>两端客户地址</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>BD65536 / VNI65010</p></td>
+<td><p>Ethernet7</p></td>
+<td><p>Ethernet4</p></td>
+<td><p>198.19.43.11、.33；2001:db8:43::11、::33</p></td>
+</tr>
+<tr class="row-odd"><td><p>BD65537 / VNI65020</p></td>
+<td><p>Ethernet8</p></td>
+<td><p>Ethernet5</p></td>
+<td><p>同上，使用另一对独立终端</p></td>
+</tr>
+<tr class="row-even"><td><p>普通 VLAN101/102</p></td>
+<td><p>Ethernet6</p></td>
+<td><p>Ethernet3</p></td>
+<td><p>保留普通 VLAN 接入，按各自 VLAN 的地址规划</p></td>
+</tr>
+</tbody>
+</table>
+<p>两个高位域使用独立终端，允许地址重叠；不能把重叠网段放在同一终端的同一路由表中再用路由选出口。P2另外以Ethernet7接入BD65536，可作为第三站点的组播订阅端。</p>
 </section>
-<section id="id2">
-<h2>配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>先配置两端底层接口、BGP EVPN 邻居和 VTEP 源。两个站点的 VNI 与 RT 相同，RD 分别配置。</p>
-<p>在双端高位 BD 案例上增加第二个业务域。两端复用同一 VTEP 源，Ethernet1 保留原高位域，Ethernet2 加入 BD 65537。如果需要观察订阅只选择一个远端，可增加第三个 VTEP，并在它上面复用相同配置、不同 RD 和本地 VTEP 地址。</p>
-</section>
-<section id="id3">
-<h2>配置步骤<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>evpn-overlay enable
+<section id="pe">
+<h2>三台 PE 的完整配置<a class="headerlink" href="#pe" title="Link to this heading"></a></h2>
+<p>先完成接口准备和数据面激活。以下来自实际 Running 配置，仅把实验物理端口名一致地整理成图中的 EthernetX；地址、BD、VNI和协议参数没有改写。没有配置的物理口保留空段。分别在系统视图录入并执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>，验证后 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
+<p><strong>P1</strong></p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>#
+sysname P1
 #
-bgp 65000
- router-id 192.0.2.1
- peer 192.0.2.2 as-number 65000
- l2vpn-family evpn
-  peer 192.0.2.2 enable
+enable switch
+#
+evpn-overlay enable
+#
+vlan batch 1 101 to 102
+#
+bridge-domain 101
+ l2 binding vlan 101
+ vxlan vni 5010
+ evpn
+  route-distinguisher 65000:101
+  vpn-target 65000:5010 export-extcommunity
+  vpn-target 65000:5010 import-extcommunity
+#
+bridge-domain 102
+ l2 binding vlan 102
+ vxlan vni 5020
+ evpn
+  route-distinguisher 65000:102
+  vpn-target 65000:5020 export-extcommunity
+  vpn-target 65000:5020 import-extcommunity
+#
+bridge-domain 65536
+ vxlan vni 65010
+ evpn
+  route-distinguisher 65000:1101
+  vpn-target 65000:65010 export-extcommunity
+  vpn-target 65000:65010 import-extcommunity
 #
 bridge-domain 65537
  vxlan vni 65020
  evpn
-  route-distinguisher 65000:1201
+  route-distinguisher 65000:1102
   vpn-target 65000:65020 export-extcommunity
   vpn-target 65000:65020 import-extcommunity
 #
-interface Ethernet 2
+interface Ethernet4
+#
+interface Ethernet5
+#
+interface Ethernet0
+ ip address 10.201.12.1 255.255.255.0
+#
+interface Ethernet6
+ portswitch
+ port link-type trunk
+ port trunk pvid vlan 101
+ port trunk allow-pass vlan 101 to 102
+#
+interface Ethernet7
+ bridge-domain 65536
+#
+interface Ethernet8
  bridge-domain 65537
 #
-interface Nve 1
- source 192.0.2.1
+interface Ethernet1
+#
+interface Ethernet2
+#
+interface Ethernet3
+#
+interface LoopBack0
+ ip address 10.255.0.1 255.255.255.255
+#
+interface Nve1
+ source 10.255.0.1
+ vni 5010 head-end peer-list protocol bgp
+ vni 5020 head-end peer-list protocol bgp
+ vni 65010 head-end peer-list protocol bgp
  vni 65020 head-end peer-list protocol bgp
+#
+ip route-static 10.255.0.2 255.255.255.255 10.201.12.2
+ip route-static 10.255.0.3 255.255.255.255 10.201.12.2
+#
+bgp 65000
+ router-id 10.255.0.1
+ peer 10.255.0.2 as-number 65000
+ peer 10.255.0.2 connect-interface LoopBack0
+ peer 10.255.0.3 as-number 65000
+ peer 10.255.0.3 connect-interface LoopBack0
+ #
+ ipv4-family unicast
+ #
+ l2vpn-family evpn
+  peer 10.255.0.3 enable
+  peer 10.255.0.2 enable
 #
 return
 </pre></div>
 </div>
-<p>这是 R1 增量，保留当前 VNI 65010。R2 使用相同的业务接口、BD、VNI 和 RT，RD 改成 65000:1202。R2 沿用原双端案例的 Router ID、对端地址和 NVE 源地址。两端分别录入并提交。</p>
-</section>
-<section id="id4">
-<h2>验证方法<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>对照<a class="reference internal" href="../../#recorded-result-06-tunnels-vxlan-evpn"><span class="std std-ref">本功能页的实测结果</span></a>可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。</p>
-<p>对照以下命令和预期结果核对设备状态。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display bridge-domain 65536
-display bridge-domain 65537
-display bgp evpn all routing-table mac-route
-display mac-address bridge-domain 65536
-display mac-address bridge-domain 65537
+<p><strong>P2</strong></p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>#
+sysname P2
+#
+enable switch
+#
+evpn-overlay enable
+#
+vlan batch 1
+#
+bridge-domain 65536
+ vxlan vni 65010
+ evpn
+  route-distinguisher 65000:2101
+  vpn-target 65000:65010 export-extcommunity
+  vpn-target 65000:65010 import-extcommunity
+#
+interface Ethernet4
+#
+interface Ethernet5
+#
+interface Ethernet6
+#
+interface Ethernet0
+ ip address 10.201.12.2 255.255.255.0
+#
+interface Ethernet1
+ ip address 10.201.23.2 255.255.255.0
+#
+interface Ethernet7
+ bridge-domain 65536
+#
+interface Ethernet2
+#
+interface Ethernet3
+#
+interface LoopBack0
+ ip address 10.255.0.2 255.255.255.255
+#
+interface Nve1
+ source 10.255.0.2
+ vni 65010 head-end peer-list protocol bgp
+#
+ip route-static 10.255.0.1 255.255.255.255 10.201.12.1
+ip route-static 10.255.0.3 255.255.255.255 10.201.23.3
+#
+bgp 65000
+ router-id 10.255.0.2
+ peer 10.255.0.1 as-number 65000
+ peer 10.255.0.1 connect-interface LoopBack0
+ peer 10.255.0.3 as-number 65000
+ peer 10.255.0.3 connect-interface LoopBack0
+ #
+ ipv4-family unicast
+ #
+ l2vpn-family evpn
+  peer 10.255.0.1 enable
+  peer 10.255.0.3 enable
+#
+return
 </pre></div>
 </div>
-<ol class="arabic simple">
-<li><p>分别为两域配置测试终端，可以复用相同 IPv4/IPv6 和 MAC。每域的同域端点应互通，另一域的接入口不应收到报文。</p></li>
-<li><p>从某域两端生成 IPv4 ARP 和 IPv6 NS。首先确认远端 MAC/IP 通告已出现。发往已知端点的请求可由本地抑制处理，未知请求继续在本域内转发。</p></li>
-<li><p>迁移同一终端至同域另一台 PE，检查 Type-2 的下一跳改为新位置，旧出口撤销。另一 BD 的同名表项保持可用。</p></li>
-<li><p>测试组播时，在该域提供 IGMP 或 MLD 查询器，让接收端加入组后查看各端实际收包。存在有效查询器时只应转发至有订阅的成员及需要的组播路由器端口。取消订阅并等待相应组状态到期，再核对不再向该接入口复制报文。两个高位域可使用相同组地址。</p></li>
-</ol>
-<p><a class="reference internal" href="../../../../03-interfaces-l2/bridge-domain/"><span class="std std-doc">高位 Bridge Domain</span></a> · <a class="reference internal" href="../../../../05-dynamic-routing/bgp/"><span class="std std-doc">BGP</span></a></p>
+<p><strong>P3</strong></p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>#
+sysname P3
+#
+enable switch
+#
+evpn-overlay enable
+#
+vlan batch 1 101 to 102
+#
+bridge-domain 101
+ l2 binding vlan 101
+ vxlan vni 5010
+ evpn
+  route-distinguisher 65000:301
+  vpn-target 65000:5010 export-extcommunity
+  vpn-target 65000:5010 import-extcommunity
+#
+bridge-domain 102
+ l2 binding vlan 102
+ vxlan vni 5020
+ evpn
+  route-distinguisher 65000:302
+  vpn-target 65000:5020 export-extcommunity
+  vpn-target 65000:5020 import-extcommunity
+#
+bridge-domain 65536
+ vxlan vni 65010
+ evpn
+  route-distinguisher 65000:3101
+  vpn-target 65000:65010 export-extcommunity
+  vpn-target 65000:65010 import-extcommunity
+#
+bridge-domain 65537
+ vxlan vni 65020
+ evpn
+  route-distinguisher 65000:3102
+  vpn-target 65000:65020 export-extcommunity
+  vpn-target 65000:65020 import-extcommunity
+#
+interface Ethernet2
+#
+interface Ethernet0
+ ip address 10.201.23.3 255.255.255.0
+#
+interface Ethernet3
+ portswitch
+ port link-type trunk
+ port trunk pvid vlan 101
+ port trunk allow-pass vlan 101 to 102
+#
+interface Ethernet4
+ bridge-domain 65536
+#
+interface Ethernet5
+ bridge-domain 65537
+#
+interface Ethernet1
+#
+interface LoopBack0
+ ip address 10.255.0.3 255.255.255.255
+#
+interface Nve1
+ source 10.255.0.3
+ vni 5010 head-end peer-list protocol bgp
+ vni 5020 head-end peer-list protocol bgp
+ vni 65010 head-end peer-list protocol bgp
+ vni 65020 head-end peer-list protocol bgp
+#
+ip route-static 10.255.0.1 255.255.255.255 10.201.23.2
+ip route-static 10.255.0.2 255.255.255.255 10.201.23.2
+#
+bgp 65000
+ router-id 10.255.0.3
+ peer 10.255.0.1 as-number 65000
+ peer 10.255.0.1 connect-interface LoopBack0
+ peer 10.255.0.2 as-number 65000
+ peer 10.255.0.2 connect-interface LoopBack0
+ #
+ ipv4-family unicast
+ #
+ l2vpn-family evpn
+  peer 10.255.0.1 enable
+  peer 10.255.0.2 enable
+#
+return
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h2>客户终端<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>每个业务域分别使用两台终端，终端Ethernet0直接接上表对应业务口。左端与右端分别执行：</p>
+<p><strong>PC-A1、PC-A2（各自在独立设备上）</strong></p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">198</span>.19.43.11/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:43::11/64<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
+</pre></div>
+</div>
+<p><strong>PC-B1、PC-B2（各自在独立设备上）</strong></p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">198</span>.19.43.33/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:43::33/64<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
+</pre></div>
+</div>
+<p>从左端执行 <code class="docutils literal notranslate"><span class="pre">ping</span> <span class="pre">198.19.43.33</span></code>、<code class="docutils literal notranslate"><span class="pre">ping</span> <span class="pre">-6</span> <span class="pre">2001:db8:43::33</span></code>；从右端探测 .11、::11。此处为同域二层通信，不需要默认路由。</p>
+</section>
+<section id="display">
+<h2>Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
+<p>以下是 integrated-r20 在完成学习、撤销和恢复后采集的结果。物理端口名按同一映射整理，MAC、远端VTEP和表项保留实测值。</p>
+<p><strong>P1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bridge-domain 65536
+Forwarding      : on    Unknown unicast flood : off    Learning      : on
+ARP termination : on    ARP unicast forward   : off    MAC aging (s) : 0
+
+VNI: 65010
+
+BDID        State       Flood       Description
+-------------------------------------------------------------------------------
+65536       up          enable      --
+-------------------------------------------------------------------------------
+
+Ports      State  SHG
+-------------------------------------------------------------------------------
+Ethernet7  up     0
+-------------------------------------------------------------------------------
+
+VLANIDs  State
+-------------------------------------------------------------------------------
+--       --
+-------------------------------------------------------------------------------
+Total number of ports: 1
+</pre></div>
+</div>
+<p><strong>P1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bridge-domain 65537
+Forwarding      : on    Unknown unicast flood : off    Learning      : on
+ARP termination : on    ARP unicast forward   : off    MAC aging (s) : 0
+
+VNI: 65020
+
+BDID        State       Flood       Description
+-------------------------------------------------------------------------------
+65537       up          enable      --
+-------------------------------------------------------------------------------
+
+Ports      State  SHG
+-------------------------------------------------------------------------------
+Ethernet8  up     0
+-------------------------------------------------------------------------------
+
+VLANIDs  State
+-------------------------------------------------------------------------------
+--       --
+-------------------------------------------------------------------------------
+Total number of ports: 1
+</pre></div>
+</div>
+<p><strong>P1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display mac-address bridge-domain 65536
+-------------------------------------------------------------------------------
+MAC Address       VLAN/VSI/BD                    Learned-From        Type
+-------------------------------------------------------------------------------
+0276-8100-000a    -/-/65536                      Ethernet7           dynamic
+0276-8100-0014    -/-/65536                      10.255.0.3          dynamic
+0276-8143-0044    -/-/65536                      10.255.0.3          dynamic
+1a02-2f5b-06d9    -/-/65536                      10.255.0.2          dynamic
+5e98-21f6-0de0    -/-/65536                      Ethernet7           dynamic
+-------------------------------------------------------------------------------
+Total items displayed = 5
+</pre></div>
+</div>
+<p><strong>P1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display mac-address bridge-domain 65537
+-------------------------------------------------------------------------------
+MAC Address       VLAN/VSI/BD                    Learned-From        Type
+-------------------------------------------------------------------------------
+0276-8100-000a    -/-/65537                      10.255.0.3          dynamic
+2277-0c0c-e4ac    -/-/65537                      10.255.0.3          dynamic
+2ec7-1e10-a472    -/-/65537                      Ethernet8           dynamic
+-------------------------------------------------------------------------------
+Total items displayed = 3
+</pre></div>
+</div>
+<p><strong>P3</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display vxlan tunnel
+Tunnel ID   Source                                    Destination                               State     Type
+--------------------------------------------------------------------------------------------------------------------
+18          10.255.0.3                                10.255.0.1                                up        L2 dynamic
+24          10.255.0.3                                10.255.0.1                                up        L2 dynamic
+19          10.255.0.3                                10.255.0.1                                up        L2 dynamic
+21          10.255.0.3                                10.255.0.1                                up        L2 dynamic
+27          10.255.0.3                                10.255.0.2                                up        L2 dynamic
+--------------------------------------------------------------------------------------------------------------------
+ Number of vxlan tunnel :
+ Total: 5    Static: 0    L2 dynamic: 5    L3 dynamic: 0    Unmanaged: 0
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2>业务、隔离与恢复结果<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>本轮在相同三PE配置下完成以下实际报文验证：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>操作</p></th>
+<th class="head"><p>实际观察</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>两域使用相同客户 VID101及相同测试源MAC发送</p></td>
+<td><p>同域正确接收，另一域不接收；客户标签保持。</p></td>
+</tr>
+<tr class="row-odd"><td><p>两域分别使用同一组 IPv4/IPv6 地址</p></td>
+<td><p>两域各自双向通信，EVPN MAC/IP按VNI区分。</p></td>
+</tr>
+<tr class="row-even"><td><p>查询已知端点的ARP/ND</p></td>
+<td><p>本地应答，跨VXLAN未出现对应广播/NS请求；未知端点请求仍按域泛洪。</p></td>
+</tr>
+<tr class="row-odd"><td><p>端点迁移及旧位置撤销</p></td>
+<td><p>Type-2 MAC/IP切换到新位置，旧位置表项撤销，另一业务域保持。</p></td>
+</tr>
+<tr class="row-even"><td><p>撤销P1 Nve1的VNI65010</p></td>
+<td><p>该VNI的远端MAC/IP撤销，VNI65020继续收发；重新配置后恢复。</p></td>
+</tr>
+<tr class="row-odd"><td><p>独立重启FRR和VPP</p></td>
+<td><p>两次恢复后MAC/IP重新学习、同域通信和跨域隔离均恢复。</p></td>
+</tr>
+<tr class="row-even"><td><p>第三VTEP加入、离开组播订阅</p></td>
+<td><p>跨VXLAN复制选择有订阅的出口；撤销和VPP重启后重新报告可恢复。</p></td>
+</tr>
+</tbody>
+</table>
+<p>组播出口状态通过高位BD专用API维护，普通VLAN范围及其上层应用不变。当前没有用于手工维护高位MDB的公开CLI，本例的业务配置不能替代组播控制器下发订阅状态；不要用普通 <code class="docutils literal notranslate"><span class="pre">bridge</span> <span class="pre">vlan</span></code> 命令代替该API，也不要把BD编号截断成VID。STP、MST/MSTP继续使用普通VLAN范围，不在此处配置高位MSTP。</p>
+</section>
+<section id="id4">
+<h2>维护和撤销<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>在P1 Nve1下执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">vni</span> <span class="pre">65010</span> <span class="pre">head-end</span> <span class="pre">peer-list</span> <span class="pre">protocol</span> <span class="pre">bgp</span></code> 并提交，重复两个业务域的报文探测及MAC查询。重新加入该VNI后重测；只有发生故障的域应受影响。删除整个业务时，先撤销接入接口和NVE引用，再删除无引用的BD。VPP运行编号由系统分配，不是本页用户配置的BD编号，不能从一次运行结果推定下一次仍相同。</p>
 </section>
 </section>
 
@@ -984,7 +1429,7 @@ display mac-address bridge-domain 65537
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
         <a href="../example-2/" class="btn btn-neutral float-left" title="两个 VTEP 的高位 BD 与动态学习" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="../two-bridge-domains/" class="btn btn-neutral float-right" title="两个二层 VNI 的接入与独立撤销" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../two-bridge-domains/" class="btn btn-neutral float-right" title="双 BD 的接入与独立撤销" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

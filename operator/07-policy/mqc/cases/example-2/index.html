@@ -23,7 +23,7 @@
     <link rel="index" title="索引" href="../../../../../genindex/" />
     <link rel="search" title="搜索" href="../../../../../search/" />
     <link rel="next" title="标记 TCP 流量并原位修改匹配条件" href="../example-3/" />
-    <link rel="prev" title="建立分类、动作与接口绑定" href="../example-1/" /> 
+    <link rel="prev" title="基于 ACL 的分类、CAR 与接口绑定" href="../example-1/" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -174,7 +174,7 @@
   
   
   <details class="manual-category">
-    <summary>系统设置与远程管理</summary>
+    <summary>基本系统设置</summary>
     <div class="manual-children">
       
 <a href="../../../../02-system-services/">概览</a>
@@ -195,14 +195,13 @@
   
   
   
-<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+<a href="../../../../02-system-services/licensing/">离线设备授权</a>
 
   
   
-  
-  
-<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
 
+    </div>
+  </details>
   
   
   
@@ -212,10 +211,13 @@
   
   
   
-  
-<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
+  <details class="manual-category">
+    <summary>SSH、STelnet 与 SCP</summary>
+    <div class="manual-children">
+      
+<a href="../../../../topics/management-access/">概览</a>
 
-  
+      
   
   
   
@@ -225,7 +227,7 @@
   
   
   
-<a href="../../../../02-system-services/licensing/">离线设备授权</a>
+<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
 
   
   
@@ -345,6 +347,23 @@
   
   
   
+<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
 <a href="../../../../03-interfaces-l2/arp/">ARP 与代理 ARP</a>
 
   
@@ -359,23 +378,6 @@
   
 <a href="../../../../04-ip-routing/ipv6-router-advertisement/">IPv6 路由通告与 SLAAC</a>
 
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
-
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
-
-  
-  
-
-    </div>
-  </details>
   
   
   
@@ -461,15 +463,6 @@
   
   
   
-  <details class="manual-category">
-    <summary>高可用与故障检测</summary>
-    <div class="manual-children">
-      
-<a href="../../../../high-availability/">概览</a>
-
-      
-  
-  
   
 <a href="../../../../05-dynamic-routing/vrrp/">VRRP 与 VRRP6 网关冗余</a>
 
@@ -480,20 +473,6 @@
 <a href="../../../../05-dynamic-routing/bfd/">BFD 快速故障检测</a>
 
   
-  
-
-    </div>
-  </details>
-  
-  
-  
-  <details class="manual-category">
-    <summary>隧道与 Overlay 网络</summary>
-    <div class="manual-children">
-      
-<a href="../../../../06-tunnels/">概览</a>
-
-      
   
   
   
@@ -514,9 +493,35 @@
   
   
   
-  
-<a href="../../../../06-tunnels/amneziawg/">AmneziaWG 隧道</a>
+  <details class="manual-category">
+    <summary>AmneziaWG 隧道</summary>
+    <div class="manual-children">
+      
+<a href="../../../../06-tunnels/amneziawg/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/versions/">版本差异与参数对照</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-1/">双端 AmneziaWG 2.0 参数与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -526,11 +531,13 @@
   
   
   
-  <div class="manual-subtopic">
-    
-<a href="../../../../06-tunnels/evpn/">EVPN</a>
-
+  <details class="manual-category">
+    <summary>EVPN</summary>
     <div class="manual-children">
+      
+<a href="../../../../06-tunnels/evpn/">概览</a>
+
+      
   
   
   
@@ -554,10 +561,6 @@
   
 <a href="../../../../06-tunnels/evpn-gateway/">Vbdif 网关通告</a>
 
-  
-  
-</div>
-  </div>
   
   
 
@@ -592,8 +595,8 @@
   
   
   
-  <details class="manual-category" open>
-    <summary>QoS</summary>
+  <details class="manual-category">
+    <summary>接口 QoS 与 TCP MSS</summary>
     <div class="manual-children">
       
 <a href="../../../../topics/traffic-qos/">概览</a>
@@ -608,13 +611,81 @@
   
   
   
-<a href="../../" aria-current="location">MQC 分类、流量策略与重定向</a>
+<a href="../../../tcp-mss/">TCP MSS 调整</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category" open>
+    <summary>MQC 分类与流量策略</summary>
+    <div class="manual-children">
+      
+<a href="../../">介绍</a>
+
+      
+  
+  
+  
+<a href="../../classifier/">流分类器与匹配条件</a>
 
   
   
   
   
-<a href="../../../tcp-mss/">TCP MSS 调整</a>
+<a href="../../behavior/">流行为与动作组合</a>
+
+  
+  
+  
+  
+<a href="../../car/">CAR 分类限速</a>
+
+  
+  
+  
+  
+<a href="../../remark/">DSCP 重标记</a>
+
+  
+  
+  
+  
+<a href="../../redirect/">策略重定向与跨 VPN 查路</a>
+
+  
+  
+  
+  
+<a href="../../policy-attachment/">策略关联、优先级与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../verification/">MQC 查询、业务验证与撤销</a>
+
+  
+  
+  
+  
+<a href="../example-1/">基于 ACL 的分类、CAR 与接口绑定</a>
+
+  
+  
+  
+  
+<a href="#" aria-current="page">按 TCP 端口选择 VPN 的出口</a>
+
+  
+  
+  
+  
+<a href="../example-3/">标记 TCP 流量并原位修改匹配条件</a>
 
   
   
@@ -644,20 +715,19 @@
   
   
   
+  
+<a href="../../../control-plane-policy/">控制面策略</a>
+
+  
+  
+  
   <details class="manual-category">
-    <summary>网络服务与管理协议</summary>
+    <summary>DHCPv4</summary>
     <div class="manual-children">
       
-<a href="../../../../08-network-services/">概览</a>
+<a href="../../../../topics/dhcpv4/">概览</a>
 
       
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv4/">DHCPv4</a>
-
-    <div class="manual-children">
   
   
   
@@ -677,16 +747,19 @@
 
   
   
-</div>
-  </div>
-  
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv6/">DHCPv6</a>
 
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
     <div class="manual-children">
+      
+<a href="../../../../topics/dhcpv6/">概览</a>
+
+      
   
   
   
@@ -706,8 +779,21 @@
 
   
   
-</div>
-  </div>
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+
+  
+  
+  
+  
+<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
+
   
   
   
@@ -722,14 +808,15 @@
 
   
   
+  
+  
+<a href="../../../../operations/logs/">日志中心</a>
 
-    </div>
-  </details>
   
   
   
   <details class="manual-category">
-    <summary>运行监控与故障处理</summary>
+    <summary>运行监控与维护</summary>
     <div class="manual-children">
       
 <a href="../../../../09-operations/">概览</a>
@@ -739,12 +826,6 @@
   
   
 <a href="../../../../09-operations/service-health/">服务状态与监听端口</a>
-
-  
-  
-  
-  
-<a href="../../../../operations/logs/">日志中心</a>
 
   
   
@@ -876,12 +957,6 @@
 
   
   
-  
-  
-<a href="../../../../">配置指南</a>
-
-  
-  
 
 </div>
 <details class="manual-resources">
@@ -906,7 +981,6 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../../" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../../../topics/traffic-qos/">QoS</a></li>
           <li class="breadcrumb-item"><a href="../../">MQC 分类、流量策略与重定向</a></li>
       <li class="breadcrumb-item active">按 TCP 端口选择 VPN 的出口</li>
       <li class="wy-breadcrumbs-aside">
@@ -920,21 +994,33 @@
   <section id="tcp-vpn">
 <h1>按 TCP 端口选择 VPN 的出口<a class="headerlink" href="#tcp-vpn" title="Link to this heading"></a></h1>
 <section id="id1">
-<h2>拓扑<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="客户端、R1、服务器 的设备互联" src="../../../../../_images/example-222.svg" /></p>
+<h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p><img alt="客户端经R1的Ethernet0和Ethernet1访问服务器" src="../../../../../_images/example-220.svg" /></p>
+<p>R1两口均为三层接口，已完成数据面激活。客户端和服务器分别位于两个网段，使用Linux终端并安装iperf3、tcpdump。以下终端网卡名均为Ethernet0，按实际系统替换；服务器接R1的Ethernet1。用独立Console操作R1。</p>
 </section>
 <section id="id2">
-<h2>配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>先建立案例使用的 ACL WEB-IN 和 VPN BLUE，检查目标 VPN 有正确路由。</p>
-<p>客户端 192.0.2.10 经 Ethernet0 入站。服务器 198.51.100.2 经 BLUE 的 Ethernet1 出站。先在隔离网络提供 BLUE 到客户端的回程，或使用单向接收验证。这里仅允许命中该分类的报文改用 BLUE 查路。</p>
-</section>
-<section id="id3">
-<h2>配置步骤<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p><strong>R1</strong>：在系统视图逐层录入以下配置，再执行<code class="docutils literal notranslate"><span class="pre">commit</span></code>和<code class="docutils literal notranslate"><span class="pre">return</span></code>。地址或VPN变化时先完成绑定，再配置接口地址。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ip vpn-instance BLUE
  ipv4-family
+ ipv6-family
+#
+interface Ethernet0
+ ipv6 enable
+ ip address 192.0.2.1 255.255.255.0
+ ipv6 address 2001:db8:10::1 64
+#
+interface Ethernet1
+ ip binding vpn-instance BLUE
+ ipv6 enable
+ ip address 198.51.100.1 255.255.255.0
+ ipv6 address 2001:db8:20::1 64
+#
+ip route-static vpn-instance BLUE 192.0.2.0 24 vpn-instance default 192.0.2.2
+ipv6 route-static vpn-instance BLUE 2001:db8:10:: 64 vpn-instance default 2001:db8:10::2
 #
 acl name WEB-IN advance
- rule 10 permit tcp destination-port eq 443
+ rule 10 permit tcp destination-port eq 5201
 #
 traffic classifier WEB-CLASS operator and
  if-match acl WEB-IN
@@ -945,28 +1031,118 @@ traffic behavior WEB-BEHAVIOR
 traffic policy WEB-POLICY
  classifier WEB-CLASS behavior WEB-BEHAVIOR precedence 10
 #
-interface Ethernet 0
- ip address 192.0.2.1 255.255.255.0
+interface Ethernet0
  traffic-policy WEB-POLICY inbound
-#
-interface Ethernet 1
- ip binding vpn-instance BLUE
- ip address 198.51.100.1 255.255.255.0
 #
 return
 </pre></div>
 </div>
-</section>
-<section id="id4">
-<h2>验证方法<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>对照<a class="reference internal" href="../../#recorded-result-07-policy-mqc"><span class="std std-ref">本功能页的实测结果</span></a>可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。</p>
-<p>对照以下命令和预期结果核对设备状态。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display acl name WEB-IN
-display traffic policy user-defined WEB-POLICY
-display ip routing-table vpn-instance BLUE
+<p><strong>客户端（Linux）</strong>：</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.2/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:10::2/64<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">192</span>.0.2.1
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">2001</span>:db8:10::1
 </pre></div>
 </div>
-<p>从客户端发往同一服务器的 TCP 443 和另一个端口。服务器网口应收到 443 流量，其他端口继续按原路由表查找，原表无路由时不会经 BLUE 到达。修改分类器时，保留原策略绑定，提交后以新流验证结果。</p>
+<p><strong>服务器（Linux）</strong>：</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">198</span>.51.100.2/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:20::2/64<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">198</span>.51.100.1
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">2001</span>:db8:20::1
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2>查询与业务验证<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display traffic behavior user-defined WEB-BEHAVIOR
+display traffic policy user-defined WEB-POLICY
+display ip routing-table vpn-instance BLUE
+display ipv6 routing-table vpn-instance BLUE
+</pre></div>
+</div>
+<p>TCP/5201 命中后进入BLUE查路，并从Ethernet1到服务器。BLUE中的跨VPN回程把回复送回客户端。未匹配端口仍查默认表，默认表没有服务器网段时不能到达。</p>
+<section id="r20">
+<h3>对应配置的 r20 实测结果<a class="headerlink" href="#r20" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display traffic behavior user-defined WEB-BEHAVIOR
+User Defined Behavior Information:
+    Behavior: WEB-BEHAVIOR
+      Description:
+      Redirecting:
+        redirect vpn-instance BLUE
+      Runtime:
+        VPP state: unavailable
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display traffic policy user-defined WEB-POLICY
+User Defined Traffic Policy Information:
+    Policy: WEB-POLICY
+      Description:
+      Step: 1
+      Share-mode
+      Classifier: WEB-CLASS Precedence: 10
+        Behavior: WEB-BEHAVIOR
+        Redirecting:
+          redirect vpn-instance BLUE
+
+      Classifier: default-class Precedence: 65535
+        Behavior: be
+        -none-
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table vpn-instance BLUE
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : BLUE
+         Destinations : 3         Routes : 3
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+    192.0.2.0/24   Static  60   0         DRT  192.0.2.2        Ethernet0       default
+ 198.51.100.0/24   Direct  0    0         D    -                Ethernet1       BLUE
+ 198.51.100.1/32   Direct  0    0         D    -                Ethernet1       BLUE
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ipv6 routing-table vpn-instance BLUE
+Routing Table : BLUE
+         Destinations : 3         Routes : 3
+
+Destination  : 2001:db8:10::                           PrefixLength : 64
+NextHop      : 2001:db8:10::2                          Preference   : 60
+Cost         : 0                                       Protocol     : Static
+RelayNextHop : 2001:db8:10::2                          Flags        : DRT
+Interface    : Ethernet0                               VPN-Instance : default
+
+Destination  : 2001:db8:20::                           PrefixLength : 64
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : Ethernet1                               VPN-Instance : BLUE
+
+Destination  : 2001:db8:20::1                          PrefixLength : 128
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : Ethernet1                               VPN-Instance : BLUE
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display traffic behavior user-defined WEB-BEHAVIOR
+User Defined Behavior Information:
+    Behavior: WEB-BEHAVIOR
+      Description:
+      Redirecting:
+        redirect vpn-instance BLUE
+      Runtime:
+        VPP state: unavailable
+</pre></div>
+</div>
+<p>匹配的 TCP/5201 会话在接收端收到 <strong>178782208 字节</strong>。未匹配的 TCP/5202 无法建立连接；撤销入方向策略后，原来匹配的 TCP/5201 也无法建立连接。此时默认 VPN 没有到服务器网段的路由，因而可区分策略选路与普通路由。</p>
+</section>
+</section>
+<section id="id4">
+<h2>撤销与复查<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>在R1的Ethernet0视图执行<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">traffic-policy</span> <span class="pre">inbound</span></code>，退出接口后<code class="docutils literal notranslate"><span class="pre">commit</span></code>。再次发送相同业务，核对该方向不再受该策略影响。需要删除对象时，依次解除策略关联、删除策略、行为和分类器，最后删除已无引用的ACL；不要先删仍被引用的对象。</p>
 </section>
 </section>
 
@@ -974,7 +1150,7 @@ display ip routing-table vpn-instance BLUE
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="../example-1/" class="btn btn-neutral float-left" title="建立分类、动作与接口绑定" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../example-1/" class="btn btn-neutral float-left" title="基于 ACL 的分类、CAR 与接口绑定" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
         <a href="../example-3/" class="btn btn-neutral float-right" title="标记 TCP 流量并原位修改匹配条件" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

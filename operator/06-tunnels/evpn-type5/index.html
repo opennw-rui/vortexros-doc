@@ -23,7 +23,7 @@
     <link rel="index" title="索引" href="../../../genindex/" />
     <link rel="search" title="搜索" href="../../../search/" />
     <link rel="next" title="EVPN All-Active 多归属" href="../evpn-multihoming/" />
-    <link rel="prev" title="两个二层 VNI 的接入与独立撤销" href="../vxlan-evpn/cases/two-bridge-domains/" /> 
+    <link rel="prev" title="双 BD 的接入与独立撤销" href="../vxlan-evpn/cases/two-bridge-domains/" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -174,7 +174,7 @@
   
   
   <details class="manual-category">
-    <summary>系统设置与远程管理</summary>
+    <summary>基本系统设置</summary>
     <div class="manual-children">
       
 <a href="../../02-system-services/">概览</a>
@@ -195,14 +195,13 @@
   
   
   
-<a href="../../02-system-services/dns/">本机 DNS 解析</a>
+<a href="../../02-system-services/licensing/">离线设备授权</a>
 
   
   
-  
-  
-<a href="../../02-system-services/ntp/">NTP 时间同步</a>
 
+    </div>
+  </details>
   
   
   
@@ -212,10 +211,13 @@
   
   
   
-  
-<a href="../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
+  <details class="manual-category">
+    <summary>SSH、STelnet 与 SCP</summary>
+    <div class="manual-children">
+      
+<a href="../../topics/management-access/">概览</a>
 
-  
+      
   
   
   
@@ -225,7 +227,7 @@
   
   
   
-<a href="../../02-system-services/licensing/">离线设备授权</a>
+<a href="../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
 
   
   
@@ -345,6 +347,23 @@
   
   
   
+<a href="../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
 <a href="../../03-interfaces-l2/arp/">ARP 与代理 ARP</a>
 
   
@@ -359,23 +378,6 @@
   
 <a href="../../04-ip-routing/ipv6-router-advertisement/">IPv6 路由通告与 SLAAC</a>
 
-  
-  
-  
-  
-<a href="../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
-
-  
-  
-  
-  
-<a href="../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
-
-  
-  
-
-    </div>
-  </details>
   
   
   
@@ -461,15 +463,6 @@
   
   
   
-  <details class="manual-category">
-    <summary>高可用与故障检测</summary>
-    <div class="manual-children">
-      
-<a href="../../high-availability/">概览</a>
-
-      
-  
-  
   
 <a href="../../05-dynamic-routing/vrrp/">VRRP 与 VRRP6 网关冗余</a>
 
@@ -480,20 +473,6 @@
 <a href="../../05-dynamic-routing/bfd/">BFD 快速故障检测</a>
 
   
-  
-
-    </div>
-  </details>
-  
-  
-  
-  <details class="manual-category" open>
-    <summary>隧道与 Overlay 网络</summary>
-    <div class="manual-children">
-      
-<a href="../">概览</a>
-
-      
   
   
   
@@ -514,9 +493,35 @@
   
   
   
-  
-<a href="../amneziawg/">AmneziaWG 隧道</a>
+  <details class="manual-category">
+    <summary>AmneziaWG 隧道</summary>
+    <div class="manual-children">
+      
+<a href="../amneziawg/">介绍</a>
 
+      
+  
+  
+  
+<a href="../amneziawg/versions/">版本差异与参数对照</a>
+
+  
+  
+  
+  
+<a href="../amneziawg/cases/example-1/">双端 AmneziaWG 2.0 参数与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../amneziawg/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -526,11 +531,13 @@
   
   
   
-  <div class="manual-subtopic">
-    
-<a href="../evpn/">EVPN</a>
-
+  <details class="manual-category" open>
+    <summary>EVPN</summary>
     <div class="manual-children">
+      
+<a href="../evpn/">概览</a>
+
+      
   
   
   
@@ -554,10 +561,6 @@
   
 <a href="../evpn-gateway/">Vbdif 网关通告</a>
 
-  
-  
-</div>
-  </div>
   
   
 
@@ -593,7 +596,7 @@
   
   
   <details class="manual-category">
-    <summary>QoS</summary>
+    <summary>接口 QoS 与 TCP MSS</summary>
     <div class="manual-children">
       
 <a href="../../topics/traffic-qos/">概览</a>
@@ -608,13 +611,81 @@
   
   
   
-<a href="../../07-policy/mqc/">MQC 分类、流量策略与重定向</a>
+<a href="../../07-policy/tcp-mss/">TCP MSS 调整</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MQC 分类与流量策略</summary>
+    <div class="manual-children">
+      
+<a href="../../07-policy/mqc/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../07-policy/mqc/classifier/">流分类器与匹配条件</a>
 
   
   
   
   
-<a href="../../07-policy/tcp-mss/">TCP MSS 调整</a>
+<a href="../../07-policy/mqc/behavior/">流行为与动作组合</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/mqc/car/">CAR 分类限速</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/mqc/remark/">DSCP 重标记</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/mqc/redirect/">策略重定向与跨 VPN 查路</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/mqc/policy-attachment/">策略关联、优先级与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/mqc/verification/">MQC 查询、业务验证与撤销</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/mqc/cases/example-1/">基于 ACL 的分类、CAR 与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/mqc/cases/example-2/">按 TCP 端口选择 VPN 的出口</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/mqc/cases/example-3/">标记 TCP 流量并原位修改匹配条件</a>
 
   
   
@@ -644,20 +715,19 @@
   
   
   
+  
+<a href="../../07-policy/control-plane-policy/">控制面策略</a>
+
+  
+  
+  
   <details class="manual-category">
-    <summary>网络服务与管理协议</summary>
+    <summary>DHCPv4</summary>
     <div class="manual-children">
       
-<a href="../../08-network-services/">概览</a>
+<a href="../../topics/dhcpv4/">概览</a>
 
       
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../topics/dhcpv4/">DHCPv4</a>
-
-    <div class="manual-children">
   
   
   
@@ -677,16 +747,19 @@
 
   
   
-</div>
-  </div>
-  
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../topics/dhcpv6/">DHCPv6</a>
 
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
     <div class="manual-children">
+      
+<a href="../../topics/dhcpv6/">概览</a>
+
+      
   
   
   
@@ -706,8 +779,21 @@
 
   
   
-</div>
-  </div>
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../02-system-services/dns/">本机 DNS 解析</a>
+
+  
+  
+  
+  
+<a href="../../02-system-services/ntp/">NTP 时间同步</a>
+
   
   
   
@@ -722,14 +808,15 @@
 
   
   
+  
+  
+<a href="../../operations/logs/">日志中心</a>
 
-    </div>
-  </details>
   
   
   
   <details class="manual-category">
-    <summary>运行监控与故障处理</summary>
+    <summary>运行监控与维护</summary>
     <div class="manual-children">
       
 <a href="../../09-operations/">概览</a>
@@ -739,12 +826,6 @@
   
   
 <a href="../../09-operations/service-health/">服务状态与监听端口</a>
-
-  
-  
-  
-  
-<a href="../../operations/logs/">日志中心</a>
 
   
   
@@ -876,12 +957,6 @@
 
   
   
-  
-  
-<a href="../../">配置指南</a>
-
-  
-  
 
 </div>
 <details class="manual-resources">
@@ -906,7 +981,6 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../">隧道与 Overlay 网络</a></li>
           <li class="breadcrumb-item"><a href="../evpn/">EVPN</a></li>
       <li class="breadcrumb-item active">EVPN Type-5 租户路由</li>
       <li class="wy-breadcrumbs-aside">
@@ -932,7 +1006,7 @@
 <span id="id2"></span><h2>配置与验证<a class="headerlink" href="#section-operator-06-tunnels-evpn-type5-3" title="Link to this heading"></a></h2>
 <section id="section-operator-06-tunnels-evpn-type5-4">
 <span id="id3"></span><h3>拓扑<a class="headerlink" href="#section-operator-06-tunnels-evpn-type5-4" title="Link to this heading"></a></h3>
-<p><img alt="PE1、PE2 的设备互联" src="../../../_images/cases30.svg" /></p>
+<p><img alt="PE1、PE2 的设备互联" src="../../../_images/cases29.svg" /></p>
 </section>
 <section id="case-conditions-06-tunnels-evpn-type5">
 <span id="id4"></span><h3>配置条件<a class="headerlink" href="#case-conditions-06-tunnels-evpn-type5" title="Link to this heading"></a></h3>
@@ -943,7 +1017,8 @@
 <span id="id5"></span><h3>配置步骤<a class="headerlink" href="#section-operator-06-tunnels-evpn-type5-5" title="Link to this heading"></a></h3>
 <p>两端分别录入并提交。该案例使用环回前缀模拟各站点业务。</p>
 <p><strong>PE1</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>enable switch
+interface Ethernet 0
  ip address 192.0.2.1 255.255.255.0
 #
 evpn-overlay enable
@@ -985,7 +1060,8 @@ return
 </pre></div>
 </div>
 <p><strong>PE2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>enable switch
+interface Ethernet 0
  ip address 192.0.2.2 255.255.255.0
 #
 evpn-overlay enable
@@ -1038,8 +1114,202 @@ display ipv6 routing-table vpn-instance BLUE
 </pre></div>
 </div>
 <p>EVPN 邻居应建立，远端 Type-5 的下一跳是对端 VTEP。PE1 的 BLUE 应有 198.51.100.2/32 与 2001:db8:2::1/128，PE2 应有反向前缀。从 BLUE 测试双栈连通。撤销 PE2 相应地址族的 <code class="docutils literal notranslate"><span class="pre">advertise</span> <span class="pre">l2vpn</span> <span class="pre">evpn</span></code> 并提交后，PE1 应撤掉该地址族的远端前缀。</p>
-<p><span id="observed"></span></p>
 </section>
+</section>
+<section id="r20">
+<h2>对应配置的 r20 实测结果<a class="headerlink" href="#r20" title="Link to this heading"></a></h2>
+<p>以下结果对应本页地址和端口。动态计数、时间和隧道编号以实际设备为准。</p>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -vpn-instance BLUE -c 3 198.51.100.2
+PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.
+64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=1.94 ms
+64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.966 ms
+64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.883 ms
+
+--- 198.51.100.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 0.883/1.262/1.937/0.478 ms
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 vpn-instance BLUE -c 3 2001:db8:2::1
+PING 2001:db8:2::1 (2001:db8:2::1) 56 data bytes
+64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=1.27 ms
+64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.862 ms
+64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=0.832 ms
+
+--- 2001:db8:2::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2016ms
+rtt min/avg/max/mdev = 0.832/0.987/1.267/0.198 ms
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -vpn-instance BLUE -c 3 198.51.100.1
+PING 198.51.100.1 (198.51.100.1) 56(84) bytes of data.
+64 bytes from 198.51.100.1: icmp_seq=1 ttl=64 time=0.738 ms
+64 bytes from 198.51.100.1: icmp_seq=2 ttl=64 time=0.857 ms
+64 bytes from 198.51.100.1: icmp_seq=3 ttl=64 time=0.859 ms
+
+--- 198.51.100.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2062ms
+rtt min/avg/max/mdev = 0.738/0.818/0.859/0.056 ms
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 vpn-instance BLUE -c 3 2001:db8:1::1
+PING 2001:db8:1::1 (2001:db8:1::1) 56 data bytes
+64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=0.842 ms
+64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.864 ms
+64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=0.737 ms
+
+--- 2001:db8:1::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2074ms
+rtt min/avg/max/mdev = 0.737/0.814/0.864/0.055 ms
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp evpn peer
+BGP local router ID : 192.0.2.1
+ Local AS number : 65000
+ Total number of peers : 1                 Peers in established state : 1
+
+  Peer            V          AS  MsgRcvd  MsgSent  OutQ  Up/Down       State       PrefRcv
+  192.0.2.2       4       65000       21       18     0  00:03:02      Established       2
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp evpn all routing-table prefix-route
+Local AS number : 65000
+ BGP Local router ID is 192.0.2.1
+ Status codes: * - valid, &gt; - best, i - internal
+ EVPN address family:
+
+ Route Distinguisher: 65000:50101
+       Network(EthTagId/IpPrefix/IpPrefixLen)                         NextHop
+ *&gt;    0:198.51.100.1:32                                              192.0.2.1
+ *&gt;    0:[2001:db8:1::1]:128                                          192.0.2.1
+
+ Route Distinguisher: 65000:50201
+       Network(EthTagId/IpPrefix/IpPrefixLen)                         NextHop
+ *&gt;i   0:198.51.100.2:32                                              192.0.2.2
+ *&gt;i   0:[2001:db8:2::1]:128                                          192.0.2.2
+
+ Total Number of IP Prefix Routes: 4
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp evpn vpn-instance BLUE vni
+EVPN VPN Instance VNI Information
+VNI    Type  Route distinguisher  Source VTEP  Local L2 VNI
+-------------------------------------------------------------------------------
+50000  L3    65000:50101          192.0.2.1    -
+-------------------------------------------------------------------------------
+Total: 1
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table vpn-instance BLUE
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : BLUE
+         Destinations : 2         Routes : 2
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+ 198.51.100.1/32   Direct  0    0         D    -                LoopBack100     BLUE
+ 198.51.100.2/32   BGP     254  0         D    192.0.2.2        -               BLUE
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ipv6 routing-table vpn-instance BLUE
+Routing Table : BLUE
+         Destinations : 2         Routes : 2
+
+Destination  : 2001:db8:1::1                           PrefixLength : 128
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : LoopBack100                             VPN-Instance : BLUE
+
+Destination  : 2001:db8:2::1                           PrefixLength : 128
+NextHop      : ::ffff:192.0.2.2                        Preference   : 254
+Cost         : 0                                       Protocol     : BGP
+RelayNextHop : ::ffff:192.0.2.2                        Flags        : D
+Interface    : -                                       VPN-Instance : BLUE
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp evpn peer
+BGP local router ID : 192.0.2.2
+ Local AS number : 65000
+ Total number of peers : 1                 Peers in established state : 1
+
+  Peer            V          AS  MsgRcvd  MsgSent  OutQ  Up/Down       State       PrefRcv
+  192.0.2.1       4       65000       18       21     0  00:03:05      Established       2
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp evpn all routing-table prefix-route
+Local AS number : 65000
+ BGP Local router ID is 192.0.2.2
+ Status codes: * - valid, &gt; - best, i - internal
+ EVPN address family:
+
+ Route Distinguisher: 65000:50101
+       Network(EthTagId/IpPrefix/IpPrefixLen)                         NextHop
+ *&gt;i   0:198.51.100.1:32                                              192.0.2.1
+ *&gt;i   0:[2001:db8:1::1]:128                                          192.0.2.1
+
+ Route Distinguisher: 65000:50201
+       Network(EthTagId/IpPrefix/IpPrefixLen)                         NextHop
+ *&gt;    0:198.51.100.2:32                                              192.0.2.2
+ *&gt;    0:[2001:db8:2::1]:128                                          192.0.2.2
+
+ Total Number of IP Prefix Routes: 4
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp evpn vpn-instance BLUE vni
+EVPN VPN Instance VNI Information
+VNI    Type  Route distinguisher  Source VTEP  Local L2 VNI
+-------------------------------------------------------------------------------
+50000  L3    65000:50201          192.0.2.2    -
+-------------------------------------------------------------------------------
+Total: 1
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table vpn-instance BLUE
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : BLUE
+         Destinations : 2         Routes : 2
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+ 198.51.100.1/32   BGP     254  0         D    192.0.2.1        -               BLUE
+ 198.51.100.2/32   Direct  0    0         D    -                LoopBack100     BLUE
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ipv6 routing-table vpn-instance BLUE
+Routing Table : BLUE
+         Destinations : 2         Routes : 2
+
+Destination  : 2001:db8:1::1                           PrefixLength : 128
+NextHop      : ::ffff:192.0.2.1                        Preference   : 254
+Cost         : 0                                       Protocol     : BGP
+RelayNextHop : ::ffff:192.0.2.1                        Flags        : D
+Interface    : -                                       VPN-Instance : BLUE
+
+Destination  : 2001:db8:2::1                           PrefixLength : 128
+NextHop      : -                                       Preference   : 0
+Cost         : 0                                       Protocol     : Direct
+RelayNextHop : -                                       Flags        : D
+Interface    : LoopBack100                             VPN-Instance : BLUE
+</pre></div>
+</div>
+<p><span id="observed"></span></p>
 <section id="section-operator-06-tunnels-evpn-type5-6">
 <span id="id7"></span><h3>两个租户的双栈转发实测结果<a class="headerlink" href="#section-operator-06-tunnels-evpn-type5-6" title="Link to this heading"></a></h3>
 <p>两台 PE 通过 EVPN 交换两个租户的 IPv4 和 IPv6 前缀。同一租户内双栈可达，两个租户间保持隔离。撤销一个租户的通告时，其前缀停止可达，另一租户和同设备上的二层业务仍可用。实测还确认了数据面重启后恢复。</p>
@@ -1070,7 +1340,7 @@ Total: 1
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="../vxlan-evpn/cases/two-bridge-domains/" class="btn btn-neutral float-left" title="两个二层 VNI 的接入与独立撤销" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../vxlan-evpn/cases/two-bridge-domains/" class="btn btn-neutral float-left" title="双 BD 的接入与独立撤销" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
         <a href="../evpn-multihoming/" class="btn btn-neutral float-right" title="EVPN All-Active 多归属" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

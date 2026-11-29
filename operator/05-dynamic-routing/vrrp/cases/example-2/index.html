@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPv6示例 &mdash; VortexROS 用户手册</title>
+  <title>IPv6 VRRP 与链路跟踪切换 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=54407de2" />
@@ -22,8 +22,8 @@
     <script src="../../../../../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../../../../../genindex/" />
     <link rel="search" title="搜索" href="../../../../../search/" />
-    <link rel="next" title="双栈 VRRPv3 单播网关" href="../dual-stack-vrrp-unicast/" />
-    <link rel="prev" title="IPv4完整示例" href="../example-1/" /> 
+    <link rel="next" title="双栈 VRRPv3 单播与恢复" href="../dual-stack-vrrp-unicast/" />
+    <link rel="prev" title="IPv4 VRRPv2 与链路跟踪切换" href="../example-1/" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -174,7 +174,7 @@
   
   
   <details class="manual-category">
-    <summary>系统设置与远程管理</summary>
+    <summary>基本系统设置</summary>
     <div class="manual-children">
       
 <a href="../../../../02-system-services/">概览</a>
@@ -195,14 +195,13 @@
   
   
   
-<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+<a href="../../../../02-system-services/licensing/">离线设备授权</a>
 
   
   
-  
-  
-<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
 
+    </div>
+  </details>
   
   
   
@@ -212,10 +211,13 @@
   
   
   
-  
-<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
+  <details class="manual-category">
+    <summary>SSH、STelnet 与 SCP</summary>
+    <div class="manual-children">
+      
+<a href="../../../../topics/management-access/">概览</a>
 
-  
+      
   
   
   
@@ -225,7 +227,7 @@
   
   
   
-<a href="../../../../02-system-services/licensing/">离线设备授权</a>
+<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
 
   
   
@@ -345,6 +347,23 @@
   
   
   
+<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
 <a href="../../../../03-interfaces-l2/arp/">ARP 与代理 ARP</a>
 
   
@@ -359,23 +378,6 @@
   
 <a href="../../../../04-ip-routing/ipv6-router-advertisement/">IPv6 路由通告与 SLAAC</a>
 
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
-
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
-
-  
-  
-
-    </div>
-  </details>
   
   
   
@@ -461,15 +463,6 @@
   
   
   
-  <details class="manual-category" open>
-    <summary>高可用与故障检测</summary>
-    <div class="manual-children">
-      
-<a href="../../../../high-availability/">概览</a>
-
-      
-  
-  
   
 <a href="../../" aria-current="location">VRRP 与 VRRP6 网关冗余</a>
 
@@ -480,20 +473,6 @@
 <a href="../../../bfd/">BFD 快速故障检测</a>
 
   
-  
-
-    </div>
-  </details>
-  
-  
-  
-  <details class="manual-category">
-    <summary>隧道与 Overlay 网络</summary>
-    <div class="manual-children">
-      
-<a href="../../../../06-tunnels/">概览</a>
-
-      
   
   
   
@@ -514,9 +493,35 @@
   
   
   
-  
-<a href="../../../../06-tunnels/amneziawg/">AmneziaWG 隧道</a>
+  <details class="manual-category">
+    <summary>AmneziaWG 隧道</summary>
+    <div class="manual-children">
+      
+<a href="../../../../06-tunnels/amneziawg/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/versions/">版本差异与参数对照</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-1/">双端 AmneziaWG 2.0 参数与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -526,11 +531,13 @@
   
   
   
-  <div class="manual-subtopic">
-    
-<a href="../../../../06-tunnels/evpn/">EVPN</a>
-
+  <details class="manual-category">
+    <summary>EVPN</summary>
     <div class="manual-children">
+      
+<a href="../../../../06-tunnels/evpn/">概览</a>
+
+      
   
   
   
@@ -554,10 +561,6 @@
   
 <a href="../../../../06-tunnels/evpn-gateway/">Vbdif 网关通告</a>
 
-  
-  
-</div>
-  </div>
   
   
 
@@ -593,7 +596,7 @@
   
   
   <details class="manual-category">
-    <summary>QoS</summary>
+    <summary>接口 QoS 与 TCP MSS</summary>
     <div class="manual-children">
       
 <a href="../../../../topics/traffic-qos/">概览</a>
@@ -608,13 +611,81 @@
   
   
   
-<a href="../../../../07-policy/mqc/">MQC 分类、流量策略与重定向</a>
+<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MQC 分类与流量策略</summary>
+    <div class="manual-children">
+      
+<a href="../../../../07-policy/mqc/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../../../07-policy/mqc/classifier/">流分类器与匹配条件</a>
 
   
   
   
   
-<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+<a href="../../../../07-policy/mqc/behavior/">流行为与动作组合</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/car/">CAR 分类限速</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/remark/">DSCP 重标记</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/redirect/">策略重定向与跨 VPN 查路</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/policy-attachment/">策略关联、优先级与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/verification/">MQC 查询、业务验证与撤销</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-1/">基于 ACL 的分类、CAR 与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-2/">按 TCP 端口选择 VPN 的出口</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-3/">标记 TCP 流量并原位修改匹配条件</a>
 
   
   
@@ -644,20 +715,19 @@
   
   
   
+  
+<a href="../../../../07-policy/control-plane-policy/">控制面策略</a>
+
+  
+  
+  
   <details class="manual-category">
-    <summary>网络服务与管理协议</summary>
+    <summary>DHCPv4</summary>
     <div class="manual-children">
       
-<a href="../../../../08-network-services/">概览</a>
+<a href="../../../../topics/dhcpv4/">概览</a>
 
       
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv4/">DHCPv4</a>
-
-    <div class="manual-children">
   
   
   
@@ -677,16 +747,19 @@
 
   
   
-</div>
-  </div>
-  
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv6/">DHCPv6</a>
 
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
     <div class="manual-children">
+      
+<a href="../../../../topics/dhcpv6/">概览</a>
+
+      
   
   
   
@@ -706,8 +779,21 @@
 
   
   
-</div>
-  </div>
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+
+  
+  
+  
+  
+<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
+
   
   
   
@@ -722,14 +808,15 @@
 
   
   
+  
+  
+<a href="../../../../operations/logs/">日志中心</a>
 
-    </div>
-  </details>
   
   
   
   <details class="manual-category">
-    <summary>运行监控与故障处理</summary>
+    <summary>运行监控与维护</summary>
     <div class="manual-children">
       
 <a href="../../../../09-operations/">概览</a>
@@ -739,12 +826,6 @@
   
   
 <a href="../../../../09-operations/service-health/">服务状态与监听端口</a>
-
-  
-  
-  
-  
-<a href="../../../../operations/logs/">日志中心</a>
 
   
   
@@ -876,12 +957,6 @@
 
   
   
-  
-  
-<a href="../../../../">配置指南</a>
-
-  
-  
 
 </div>
 <details class="manual-resources">
@@ -906,9 +981,8 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../../" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../../../high-availability/">高可用与故障检测</a></li>
           <li class="breadcrumb-item"><a href="../../">VRRP 与 VRRP6 网关冗余</a></li>
-      <li class="breadcrumb-item active">IPv6示例</li>
+      <li class="breadcrumb-item active">IPv6 VRRP 与链路跟踪切换</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -917,36 +991,190 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="ipv6">
-<h1>IPv6示例<a class="headerlink" href="#ipv6" title="Link to this heading"></a></h1>
+  <section id="ipv6-vrrp">
+<h1>IPv6 VRRP 与链路跟踪切换<a class="headerlink" href="#ipv6-vrrp" title="Link to this heading"></a></h1>
 <section id="id1">
-<h2>拓扑<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="两台网关和终端通过同一接入交换机互联" src="../../../../../_images/example-218.svg" /></p>
+<h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p><img alt="两台网关的 VLAN100 与独立接入端口" src="../../../../../_images/example-216.svg" /></p>
+<p>R1、R2 用 Ethernet0 的 VLAN100 Tagged 链路互联。各自 Ethernet1 为该 VLAN 的 Access 口，PC 接 R2 Ethernet1。两台网关分别使用 10.100.0.1/.2 和 2001:db8:100::1/::2，VRID 为10。PC 使用真实地址10.100.0.101、2001:db8:100::101，按本例地址族把虚拟地址配置为默认网关。</p>
+<p>R1 优先级120并跟踪自己的 Ethernet1，链路断开时降低30；R2 优先级100。本例显式开启 accept-mode，用于验证 Master 自身对 VIP 的应答。先完成数据面激活与接线。</p>
 </section>
 <section id="id2">
-<h2>配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>两台设备接在同一二层网段，使用不同真实地址、相同 VRID 和虚拟地址。启用跟踪前配置被跟踪接口。</p>
+<h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>分别在系统视图录入，执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>。确认后使用 <code class="docutils literal notranslate"><span class="pre">save</span></code> 保存。</p>
+<p><strong>R1</strong></p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>enable switch
+#
+vlan 100
+#
+interface Ethernet0
+ portswitch
+ port link-type trunk
+ port trunk allow-pass vlan 100
+#
+interface Ethernet1
+ portswitch
+ port link-type access
+ port default vlan 100
+#
+interface Vlanif100
+ ip address 10.100.0.1 24
+ ipv6 enable
+ ipv6 address 2001:db8:100::1 64
+ vrrp6 vrid 10 virtual-ip fe80::fe
+ vrrp6 vrid 10 virtual-ip 2001:db8:100::fe
+ vrrp6 vrid 10 priority 120
+ vrrp6 vrid 10 accept-mode enable
+ vrrp6 vrid 10 track interface Ethernet1 reduced 30
+#
+return
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>enable switch
+#
+vlan 100
+#
+interface Ethernet0
+ portswitch
+ port link-type trunk
+ port trunk allow-pass vlan 100
+#
+interface Ethernet1
+ portswitch
+ port link-type access
+ port default vlan 100
+#
+interface Vlanif100
+ ip address 10.100.0.2 24
+ ipv6 enable
+ ipv6 address 2001:db8:100::2 64
+ vrrp6 vrid 10 virtual-ip fe80::fe
+ vrrp6 vrid 10 virtual-ip 2001:db8:100::fe
+ vrrp6 vrid 10 priority 100
+ vrrp6 vrid 10 accept-mode enable
+#
+return
+</pre></div>
+</div>
+<p><strong>PC（Linux）</strong></p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.100.0.101/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:100::101/64<span class="w"> </span>dev<span class="w"> </span>Ethernet0
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
+</pre></div>
+</div>
 </section>
 <section id="id3">
-<h2>配置步骤<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface Vlanif 100
- ipv6 address 2001:db8:100::1 64
- vrrp6 vrid 20 virtual-ip fe80::fe
- vrrp6 vrid 20 virtual-ip 2001:db8:100::fe
- vrrp6 vrid 20 priority 120
- vrrp6 vrid 20 timer advertise 1
+<h2>选举、切换与恢复实测<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>以下输出按初始状态、关闭 R1 Ethernet1、恢复 R1 Ethernet1 的顺序采集于 integrated-r20。关闭及恢复命令只操作 R1 的被跟踪端口，PC 仍接在 R2。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>system-view
+interface Ethernet1
+shutdown
+commit
+return
 </pre></div>
 </div>
-<p>两端使用相同的 VRID 和虚拟地址。IPv6 的全局虚拟地址可与链路本地虚拟地址同组使用。</p>
+<p>恢复时在同一接口执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">shutdown</span></code> 并提交。状态输出依次如下：</p>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display vrrp6 brief
+Total: 1  Master: 0  Backup: 1  Non-active: 0
+VRID  State   Interface  Type    Virtual IP
+-------------------------------------------------------------------------------
+10    Backup  Vlanif100  Normal  fe80::fe,2001:db8:100::fe
+-------------------------------------------------------------------------------
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display vrrp6 brief
+Total: 1  Master: 0  Backup: 1  Non-active: 0
+VRID  State   Interface  Type    Virtual IP
+-------------------------------------------------------------------------------
+10    Backup  Vlanif100  Normal  fe80::fe,2001:db8:100::fe
+-------------------------------------------------------------------------------
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display vrrp6 brief
+Total: 1  Master: 1  Backup: 0  Non-active: 0
+VRID  State   Interface  Type    Virtual IP
+-------------------------------------------------------------------------------
+10    Master  Vlanif100  Normal  fe80::fe,2001:db8:100::fe
+-------------------------------------------------------------------------------
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display vrrp6 brief
+Total: 1  Master: 0  Backup: 1  Non-active: 0
+VRID  State   Interface  Type    Virtual IP
+-------------------------------------------------------------------------------
+10    Backup  Vlanif100  Normal  fe80::fe,2001:db8:100::fe
+-------------------------------------------------------------------------------
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display vrrp6 brief
+Total: 1  Master: 0  Backup: 1  Non-active: 0
+VRID  State   Interface  Type    Virtual IP
+-------------------------------------------------------------------------------
+10    Backup  Vlanif100  Normal  fe80::fe,2001:db8:100::fe
+-------------------------------------------------------------------------------
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display vrrp6 brief
+Total: 1  Master: 1  Backup: 0  Non-active: 0
+VRID  State   Interface  Type    Virtual IP
+-------------------------------------------------------------------------------
+10    Master  Vlanif100  Normal  fe80::fe,2001:db8:100::fe
+-------------------------------------------------------------------------------
+</pre></div>
+</div>
+<section id="master-r1">
+<h3>初始 Master 为 R1<a class="headerlink" href="#master-r1" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ping -6 -c 3 -W 2 2001:db8:100::fe
+PING 2001:db8:100::fe (2001:db8:100::fe) 56 data bytes
+64 bytes from 2001:db8:100::fe: icmp_seq=1 ttl=64 time=686 ms
+64 bytes from 2001:db8:100::fe: icmp_seq=2 ttl=64 time=0.653 ms
+64 bytes from 2001:db8:100::fe: icmp_seq=3 ttl=64 time=0.612 ms
+
+--- 2001:db8:100::fe ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2035ms
+rtt min/avg/max/mdev = 0.612/229.113/686.074/323.120 ms
+</pre></div>
+</div>
+</section>
+<section id="r1-r2">
+<h3>R1 跟踪口关闭，R2 接管<a class="headerlink" href="#r1-r2" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ping -6 -c 3 -W 2 2001:db8:100::fe
+PING 2001:db8:100::fe (2001:db8:100::fe) 56 data bytes
+64 bytes from 2001:db8:100::fe: icmp_seq=1 ttl=64 time=0.677 ms
+64 bytes from 2001:db8:100::fe: icmp_seq=2 ttl=64 time=0.648 ms
+64 bytes from 2001:db8:100::fe: icmp_seq=3 ttl=64 time=0.396 ms
+
+--- 2001:db8:100::fe ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2086ms
+rtt min/avg/max/mdev = 0.396/0.573/0.677/0.126 ms
+</pre></div>
+</div>
+</section>
+<section id="r1">
+<h3>恢复 R1 后抢占<a class="headerlink" href="#r1" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ping -6 -c 3 -W 2 2001:db8:100::fe
+PING 2001:db8:100::fe (2001:db8:100::fe) 56 data bytes
+64 bytes from 2001:db8:100::fe: icmp_seq=1 ttl=64 time=0.307 ms
+64 bytes from 2001:db8:100::fe: icmp_seq=2 ttl=64 time=0.589 ms
+64 bytes from 2001:db8:100::fe: icmp_seq=3 ttl=64 time=0.577 ms
+
+--- 2001:db8:100::fe ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2060ms
+rtt min/avg/max/mdev = 0.307/0.491/0.589/0.130 ms
+</pre></div>
+</div>
+</section>
 </section>
 <section id="id4">
-<h2>验证方法<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>对照<a class="reference internal" href="../../#recorded-result-05-dynamic-routing-vrrp"><span class="std std-ref">本功能页的实测结果</span></a>可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。</p>
-<p>对照以下命令和预期结果核对设备状态。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display vrrp6 brief
-</pre></div>
-</div>
-<p>两端应显示相同 VRID 与虚拟地址，对端使用不同的真实 IPv6 地址。确认一端 Master、一端 Backup，再从终端验证虚拟网关。</p>
+<h2>撤销与注意事项<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>先让终端改用可达网关，再从两端 Vlanif100 执行相应的 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">vrrp</span> <span class="pre">vrid</span> <span class="pre">10</span></code> 或 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">vrrp6</span> <span class="pre">vrid</span> <span class="pre">10</span></code> 并提交。删除最后一个 <code class="docutils literal notranslate"><span class="pre">peer-ip</span></code> 后该地址族恢复组播；不要单方面撤销 Peer 却保留另一端单播。双 Master 不是切换成功，应同时核对两端状态与 PC 报文。</p>
 </section>
 </section>
 
@@ -954,8 +1182,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="../example-1/" class="btn btn-neutral float-left" title="IPv4完整示例" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="../dual-stack-vrrp-unicast/" class="btn btn-neutral float-right" title="双栈 VRRPv3 单播网关" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../example-1/" class="btn btn-neutral float-left" title="IPv4 VRRPv2 与链路跟踪切换" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../dual-stack-vrrp-unicast/" class="btn btn-neutral float-right" title="双栈 VRRPv3 单播与恢复" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

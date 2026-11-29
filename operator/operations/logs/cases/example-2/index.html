@@ -22,8 +22,8 @@
     <script src="../../../../../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../../../../../genindex/" />
     <link rel="search" title="搜索" href="../../../../../search/" />
-    <link rel="next" title="CPU、内存与数据面资源" href="../../../../09-operations/resource-usage/" />
-    <link rel="prev" title="启用终端监视及全局日志控制" href="../example-1/" /> 
+    <link rel="next" title="运行监控与维护" href="../../../../09-operations/" />
+    <link rel="prev" title="日志中心" href="../../" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -174,7 +174,7 @@
   
   
   <details class="manual-category">
-    <summary>系统设置与远程管理</summary>
+    <summary>基本系统设置</summary>
     <div class="manual-children">
       
 <a href="../../../../02-system-services/">概览</a>
@@ -195,14 +195,13 @@
   
   
   
-<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+<a href="../../../../02-system-services/licensing/">离线设备授权</a>
 
   
   
-  
-  
-<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
 
+    </div>
+  </details>
   
   
   
@@ -212,10 +211,13 @@
   
   
   
-  
-<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
+  <details class="manual-category">
+    <summary>SSH、STelnet 与 SCP</summary>
+    <div class="manual-children">
+      
+<a href="../../../../topics/management-access/">概览</a>
 
-  
+      
   
   
   
@@ -225,7 +227,7 @@
   
   
   
-<a href="../../../../02-system-services/licensing/">离线设备授权</a>
+<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
 
   
   
@@ -345,6 +347,23 @@
   
   
   
+<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
 <a href="../../../../03-interfaces-l2/arp/">ARP 与代理 ARP</a>
 
   
@@ -359,23 +378,6 @@
   
 <a href="../../../../04-ip-routing/ipv6-router-advertisement/">IPv6 路由通告与 SLAAC</a>
 
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
-
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
-
-  
-  
-
-    </div>
-  </details>
   
   
   
@@ -461,15 +463,6 @@
   
   
   
-  <details class="manual-category">
-    <summary>高可用与故障检测</summary>
-    <div class="manual-children">
-      
-<a href="../../../../high-availability/">概览</a>
-
-      
-  
-  
   
 <a href="../../../../05-dynamic-routing/vrrp/">VRRP 与 VRRP6 网关冗余</a>
 
@@ -480,20 +473,6 @@
 <a href="../../../../05-dynamic-routing/bfd/">BFD 快速故障检测</a>
 
   
-  
-
-    </div>
-  </details>
-  
-  
-  
-  <details class="manual-category">
-    <summary>隧道与 Overlay 网络</summary>
-    <div class="manual-children">
-      
-<a href="../../../../06-tunnels/">概览</a>
-
-      
   
   
   
@@ -514,9 +493,35 @@
   
   
   
-  
-<a href="../../../../06-tunnels/amneziawg/">AmneziaWG 隧道</a>
+  <details class="manual-category">
+    <summary>AmneziaWG 隧道</summary>
+    <div class="manual-children">
+      
+<a href="../../../../06-tunnels/amneziawg/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/versions/">版本差异与参数对照</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-1/">双端 AmneziaWG 2.0 参数与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/amneziawg/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -526,11 +531,13 @@
   
   
   
-  <div class="manual-subtopic">
-    
-<a href="../../../../06-tunnels/evpn/">EVPN</a>
-
+  <details class="manual-category">
+    <summary>EVPN</summary>
     <div class="manual-children">
+      
+<a href="../../../../06-tunnels/evpn/">概览</a>
+
+      
   
   
   
@@ -554,10 +561,6 @@
   
 <a href="../../../../06-tunnels/evpn-gateway/">Vbdif 网关通告</a>
 
-  
-  
-</div>
-  </div>
   
   
 
@@ -593,7 +596,7 @@
   
   
   <details class="manual-category">
-    <summary>QoS</summary>
+    <summary>接口 QoS 与 TCP MSS</summary>
     <div class="manual-children">
       
 <a href="../../../../topics/traffic-qos/">概览</a>
@@ -608,13 +611,81 @@
   
   
   
-<a href="../../../../07-policy/mqc/">MQC 分类、流量策略与重定向</a>
+<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MQC 分类与流量策略</summary>
+    <div class="manual-children">
+      
+<a href="../../../../07-policy/mqc/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../../../07-policy/mqc/classifier/">流分类器与匹配条件</a>
 
   
   
   
   
-<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+<a href="../../../../07-policy/mqc/behavior/">流行为与动作组合</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/car/">CAR 分类限速</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/remark/">DSCP 重标记</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/redirect/">策略重定向与跨 VPN 查路</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/policy-attachment/">策略关联、优先级与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/verification/">MQC 查询、业务验证与撤销</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-1/">基于 ACL 的分类、CAR 与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-2/">按 TCP 端口选择 VPN 的出口</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-3/">标记 TCP 流量并原位修改匹配条件</a>
 
   
   
@@ -644,20 +715,19 @@
   
   
   
+  
+<a href="../../../../07-policy/control-plane-policy/">控制面策略</a>
+
+  
+  
+  
   <details class="manual-category">
-    <summary>网络服务与管理协议</summary>
+    <summary>DHCPv4</summary>
     <div class="manual-children">
       
-<a href="../../../../08-network-services/">概览</a>
+<a href="../../../../topics/dhcpv4/">概览</a>
 
       
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv4/">DHCPv4</a>
-
-    <div class="manual-children">
   
   
   
@@ -677,16 +747,19 @@
 
   
   
-</div>
-  </div>
-  
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv6/">DHCPv6</a>
 
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
     <div class="manual-children">
+      
+<a href="../../../../topics/dhcpv6/">概览</a>
+
+      
   
   
   
@@ -706,8 +779,21 @@
 
   
   
-</div>
-  </div>
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+
+  
+  
+  
+  
+<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
+
   
   
   
@@ -722,14 +808,15 @@
 
   
   
+  
+  
+<a href="../../" aria-current="location">日志中心</a>
 
-    </div>
-  </details>
   
   
   
-  <details class="manual-category" open>
-    <summary>运行监控与故障处理</summary>
+  <details class="manual-category">
+    <summary>运行监控与维护</summary>
     <div class="manual-children">
       
 <a href="../../../../09-operations/">概览</a>
@@ -739,12 +826,6 @@
   
   
 <a href="../../../../09-operations/service-health/">服务状态与监听端口</a>
-
-  
-  
-  
-  
-<a href="../../" aria-current="location">日志中心</a>
 
   
   
@@ -876,12 +957,6 @@
 
   
   
-  
-  
-<a href="../../../../">配置指南</a>
-
-  
-  
 
 </div>
 <details class="manual-resources">
@@ -906,7 +981,6 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../../" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../../../09-operations/">运行监控与故障处理</a></li>
           <li class="breadcrumb-item"><a href="../../">日志中心</a></li>
       <li class="breadcrumb-item active">用接口变更核对日志与告警</li>
       <li class="wy-breadcrumbs-aside">
@@ -920,28 +994,86 @@
   <section id="id1">
 <h1>用接口变更核对日志与告警<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
-<h2>操作流程<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><img alt="接口或受管服务事件 → 本机日志中心 → 当前终端与历史查询" src="../../../../../_images/example-235.svg" /></p>
+<h2>网络拓扑<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p><img alt="测试主机经 Ethernet0、Vlanif20 和 Ethernet1 转发" src="../../../../../_images/example-231.svg" /></p>
 </section>
 <section id="id3">
 <h2>配置条件<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>先确定是临时调整当前终端，还是调整所有终端。查询历史记录可使用下面的 display 命令。</p>
-<p>准备一个隔离测试端口，避免影响管理链路。在 Console 观察实时事件，通过另一台设备短时断开该端口再恢复。</p>
+<p>通过独立 Console 操作，两个测试端口均有链路。测试主机 A 使用图中的 IPv4/IPv6 地址，默认网关为 <code class="docutils literal notranslate"><span class="pre">198.18.81.1</span></code> 和 <code class="docutils literal notranslate"><span class="pre">2001:db8:81::1</span></code>；主机 B 的默认网关为 <code class="docutils literal notranslate"><span class="pre">198.18.82.1</span></code> 和 <code class="docutils literal notranslate"><span class="pre">2001:db8:82::1</span></code>。本案例使用两个测试主机作为流量端，不要求对端运行 VortexROS。</p>
 </section>
 <section id="id4">
 <h2>配置步骤<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>准备一个隔离测试端口，避免影响管理链路。在 Console 观察实时事件，通过另一台设备短时断开该端口再恢复。</p>
+<p>在空业务配置上创建 VLAN、接入口和两个网关。已有配置的设备先核对接口模式、地址和 VLAN，避免覆盖现有业务。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>system-view
+enable switch
+vlan 20
+quit
+interface Ethernet0
+ portswitch
+ port default vlan 20
+quit
+interface Ethernet1
+ ip address 198.18.82.1 24
+ ipv6 enable
+ ipv6 address 2001:db8:82::1 64
+quit
+interface Vlanif20
+ ip address 198.18.81.1 24
+ ipv6 enable
+ ipv6 address 2001:db8:81::1 64
+quit
+commit
+return
+terminal monitor
+</pre></div>
+</div>
+<p>Vlanif20 的成员链路满足启用条件后变为 UP。在本次独立 Console 中依次关闭和恢复该接口，每次提交后查询状态。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>system-view
+interface Vlanif20
+ shutdown
+commit
+display interface brief | include Vlanif20
+undo shutdown
+commit
+return
+display interface brief | include Vlanif20
+display logbuffer service control last 1000 reverse
+</pre></div>
+</div>
 </section>
 <section id="id5">
 <h2>验证方法<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>对照<a class="reference internal" href="../../#recorded-result-operations-logs"><span class="std std-ref">本功能页的实测结果</span></a>可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。</p>
-<p>对照以下命令和预期结果核对设备状态。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display interface brief
-display logbuffer last 100
-display alarm history last 100
+<p>下列为本案例的实际节选。恢复后，筛选仍保留图例和列名，数据区只剩 Vlanif20。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface brief | include Vlanif20
+PHY: Physical
+*down: administratively down
+^down: standby down
+(s): spoofing
+InUti/OutUti: input utility/output utility
+
+Interface               PHY    Proto   InUti  OutUti  CRC    Type      MTU
+Vlanif20                up     up       0.0%    0.0%   --    Vlanif    1500
 </pre></div>
 </div>
-<p>接口简表应先显示 Down、再恢复 Up。日志应包含同一接口的两次状态变化，各事件显示一次本地时间。只有实际触发告警的事件才出现在告警历史中。</p>
+<p>同一次操作的历史日志节选如下。<code class="docutils literal notranslate"><span class="pre">reverse</span></code> 按旧到新展示，便于跟随创建、关闭和恢复的顺序；省略它时最新记录在前。本例设备时区为 UTC。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display logbuffer service control last 1000 reverse
+09:29:39.739+00:00 INFO control IF_STATE interface=Vlanif20 kind=vlanif previous=DOWN state=UP reason=state-restored -- Interface state changed
+09:29:39.739+00:00 INFO control LINK_STATE interface=Vlanif20 kind=vlanif previous=DOWN state=UP reason=state-restored -- Line protocol state changed
+09:29:42.641+00:00 INFO control IF_STATE interface=Vlanif20 kind=vlanif previous=UP state=DOWN reason=administratively-down -- Interface state changed
+09:29:42.641+00:00 INFO control LINK_STATE interface=Vlanif20 kind=vlanif previous=UP state=DOWN reason=administratively-down -- Line protocol state changed
+09:29:44.405+00:00 INFO control IF_STATE interface=Vlanif20 kind=vlanif previous=DOWN state=UP reason=state-restored -- Interface state changed
+09:29:44.405+00:00 INFO control LINK_STATE interface=Vlanif20 kind=vlanif previous=DOWN state=UP reason=state-restored -- Line protocol state changed
+</pre></div>
+</div>
+<p>恢复后两个主机之间的双向 IPv4/IPv6 探测均通过。本次实际每组发送 2 包、收到 2 包，丢包率为 0%。保存并重启后，接口和跨两口转发再次恢复。</p>
+</section>
+<section id="id6">
+<h2>注意事项<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>不要在承载当前 SSH 的 Vlanif 上试验关闭操作。终端监视只影响当前会话的实时输出，不删除历史。接口状态通知与告警不同，正常关闭、恢复不一定产生告警。</p>
+</section>
+<section id="id7">
+<h2>终端监视范围<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>Console 和 SSH 的会话监视分别由 <code class="docutils literal notranslate"><span class="pre">terminal</span> <span class="pre">monitor</span></code>、<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">terminal</span> <span class="pre">monitor</span></code> 控制。需要暂停所有终端的实时显示时，在系统视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">info-center</span> <span class="pre">enable</span></code> 并提交；<code class="docutils literal notranslate"><span class="pre">info-center</span> <span class="pre">enable</span></code> 提交后恢复。这个开关不删除历史日志，仍可执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">logbuffer</span> <span class="pre">last</span> <span class="pre">20</span></code> 查询。</p>
 </section>
 </section>
 
@@ -949,8 +1081,8 @@ display alarm history last 100
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="../example-1/" class="btn btn-neutral float-left" title="启用终端监视及全局日志控制" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="../../../../09-operations/resource-usage/" class="btn btn-neutral float-right" title="CPU、内存与数据面资源" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../" class="btn btn-neutral float-left" title="日志中心" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../../../../09-operations/" class="btn btn-neutral float-right" title="运行监控与维护" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

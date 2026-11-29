@@ -1,33 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 220" role="img" aria-labelledby="label">
-<title id="label">终端 A 和终端 B 经两台 VTEP 及 VNI 65010 二层互联</title>
-<style>text{font:14px Arial,'Microsoft YaHei','PingFang SC',sans-serif;fill:#183148}.name{font-size:17px;font-weight:700}.port{font:13px Consolas,monospace;fill:#15517f}.note{font-size:13px;fill:#415971}.device{fill:#e9f4fd;stroke:#28628e;stroke-width:2}.symbol{fill:none;stroke:#28628e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.wire{fill:none;stroke:#476781;stroke-width:2}.logical{stroke:#30768f;stroke-dasharray:7 5}</style>
-<rect x="1" y="1" width="1048" height="218" rx="12" fill="#fcfdff" stroke="#cedbe7"/>
-<path class="wire" d="M147 106 L363 106"/>
-<text x="255" y="97" text-anchor="middle" class="note">客户接入</text>
-<text x="355" y="125" text-anchor="end" class="port">Ethernet1</text>
-<path class="wire" d="M417 106 L633 106"/>
-<text x="525" y="97" text-anchor="middle" class="note">192.0.2.0/24 · 底层链路</text>
-<text x="425" y="125" text-anchor="start" class="port">Ethernet0</text>
-<text x="625" y="125" text-anchor="end" class="port">Ethernet0</text>
-<path class="wire" d="M687 106 L903 106"/>
-<text x="795" y="97" text-anchor="middle" class="note">客户接入</text>
-<text x="695" y="125" text-anchor="start" class="port">Ethernet1</text>
-<path class="wire logical" d="M390 84 V48 H660 V84"/>
-<text x="525" y="39" text-anchor="middle" class="note">动态 VXLAN · VNI 65010</text>
-<g transform="translate(120 106)"><rect class="device" x="-27" y="-19" width="54" height="33" rx="4"/><path class="symbol" d="M0 14v7m-14 0h28M-20 7h40"/></g>
-<text x="120" y="147" text-anchor="middle" class="name">终端 A</text>
-<text x="120" y="167" text-anchor="middle" class="note">203.0.113.11/24</text>
-<text x="120" y="184" text-anchor="middle" class="note">0200-0001-0011</text>
-<g transform="translate(390 106)"><ellipse class="device" cx="0" cy="0" rx="32" ry="21"/><path class="symbol" d="M-17 -8h12m-12 0 4-4m-4 4 4 4M17 -8H5m12 0-4-4m4 4-4 4M-5 9h-12m12 0-4-4m4 4-4 4M5 9h12m-12 0 4-4m-4 4 4 4"/></g>
-<text x="390" y="147" text-anchor="middle" class="name">R1</text>
-<text x="390" y="167" text-anchor="middle" class="note">VTEP 192.0.2.1</text>
-<text x="390" y="184" text-anchor="middle" class="note">BD 65536</text>
-<g transform="translate(660 106)"><ellipse class="device" cx="0" cy="0" rx="32" ry="21"/><path class="symbol" d="M-17 -8h12m-12 0 4-4m-4 4 4 4M17 -8H5m12 0-4-4m4 4-4 4M-5 9h-12m12 0-4-4m4 4-4 4M5 9h12m-12 0 4-4m-4 4 4 4"/></g>
-<text x="660" y="147" text-anchor="middle" class="name">R2</text>
-<text x="660" y="167" text-anchor="middle" class="note">VTEP 192.0.2.2</text>
-<text x="660" y="184" text-anchor="middle" class="note">BD 65536</text>
-<g transform="translate(930 106)"><rect class="device" x="-27" y="-19" width="54" height="33" rx="4"/><path class="symbol" d="M0 14v7m-14 0h28M-20 7h40"/></g>
-<text x="930" y="147" text-anchor="middle" class="name">终端 B</text>
-<text x="930" y="167" text-anchor="middle" class="note">203.0.113.12/24</text>
-<text x="930" y="184" text-anchor="middle" class="note">0200-0002-0012</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 230" role="img" aria-labelledby="t">
+<title id="t">客户端经R1的Ethernet0和Ethernet1访问服务器</title>
+<style>text{font:14px Arial,'Microsoft YaHei',sans-serif;fill:#183148}.wire{stroke:#476781;stroke-width:2}.device{fill:#e9f4fd;stroke:#28628e;stroke-width:2}.name{font-weight:bold;font-size:17px}.port{font:13px Consolas,monospace}</style>
+<rect width="940" height="230" fill="#fcfdff"/>
+<path class="wire" d="M170 80H425M515 80H770"/>
+<g class="device"><rect x="110" y="55" width="60" height="44" rx="4"/><ellipse cx="470" cy="80" rx="45" ry="27"/><rect x="770" y="55" width="60" height="44" rx="4"/></g>
+<g text-anchor="middle"><text x="140" y="130" class="name">客户端</text><text x="470" y="130" class="name">R1</text><text x="800" y="130" class="name">服务器</text>
+<text x="140" y="152">192.0.2.2/24</text><text x="140" y="174">2001:db8:10::2/64</text><text x="800" y="152">198.51.100.2/24</text><text x="800" y="174">2001:db8:20::2/64</text>
+<text x="300" y="60" class="port">Ethernet0: 192.0.2.1/24</text><text x="640" y="60" class="port">Ethernet1 / BLUE: 198.51.100.1/24</text>
+<text x="470" y="205">实线为物理接线；两个终端的默认网关指向本端R1接口</text></g></svg>

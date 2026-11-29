@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>使用固定对端和业务前缀 &mdash; VortexROS 用户手册</title>
+  <title>双端 WireGuard 与业务前缀 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=54407de2" />
@@ -22,7 +22,7 @@
     <script src="../../../../../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../../../../../genindex/" />
     <link rel="search" title="搜索" href="../../../../../search/" />
-    <link rel="next" title="主动连接端与漫游应答端" href="../example-2/" />
+    <link rel="next" title="主动端与自动学习端点的应答端" href="../example-2/" />
     <link rel="prev" title="WireGuard 隧道" href="../../" /> 
 </head>
 
@@ -174,7 +174,7 @@
   
   
   <details class="manual-category">
-    <summary>系统设置与远程管理</summary>
+    <summary>基本系统设置</summary>
     <div class="manual-children">
       
 <a href="../../../../02-system-services/">概览</a>
@@ -195,14 +195,13 @@
   
   
   
-<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+<a href="../../../../02-system-services/licensing/">离线设备授权</a>
 
   
   
-  
-  
-<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
 
+    </div>
+  </details>
   
   
   
@@ -212,10 +211,13 @@
   
   
   
-  
-<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
+  <details class="manual-category">
+    <summary>SSH、STelnet 与 SCP</summary>
+    <div class="manual-children">
+      
+<a href="../../../../topics/management-access/">概览</a>
 
-  
+      
   
   
   
@@ -225,7 +227,7 @@
   
   
   
-<a href="../../../../02-system-services/licensing/">离线设备授权</a>
+<a href="../../../../02-system-services/ssh-public-key/">SSH 公钥认证</a>
 
   
   
@@ -345,6 +347,23 @@
   
   
   
+<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
 <a href="../../../../03-interfaces-l2/arp/">ARP 与代理 ARP</a>
 
   
@@ -359,23 +378,6 @@
   
 <a href="../../../../04-ip-routing/ipv6-router-advertisement/">IPv6 路由通告与 SLAAC</a>
 
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/ipv6-path-mtu/">IPv6 路径 MTU</a>
-
-  
-  
-  
-  
-<a href="../../../../04-ip-routing/icmp-send/">IPv4 ICMP 发送控制</a>
-
-  
-  
-
-    </div>
-  </details>
   
   
   
@@ -461,15 +463,6 @@
   
   
   
-  <details class="manual-category">
-    <summary>高可用与故障检测</summary>
-    <div class="manual-children">
-      
-<a href="../../../../high-availability/">概览</a>
-
-      
-  
-  
   
 <a href="../../../../05-dynamic-routing/vrrp/">VRRP 与 VRRP6 网关冗余</a>
 
@@ -480,20 +473,6 @@
 <a href="../../../../05-dynamic-routing/bfd/">BFD 快速故障检测</a>
 
   
-  
-
-    </div>
-  </details>
-  
-  
-  
-  <details class="manual-category" open>
-    <summary>隧道与 Overlay 网络</summary>
-    <div class="manual-children">
-      
-<a href="../../../">概览</a>
-
-      
   
   
   
@@ -514,9 +493,35 @@
   
   
   
-  
-<a href="../../../amneziawg/">AmneziaWG 隧道</a>
+  <details class="manual-category">
+    <summary>AmneziaWG 隧道</summary>
+    <div class="manual-children">
+      
+<a href="../../../amneziawg/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../../amneziawg/versions/">版本差异与参数对照</a>
+
+  
+  
+  
+  
+<a href="../../../amneziawg/cases/example-1/">双端 AmneziaWG 2.0 参数与业务前缀</a>
+
+  
+  
+  
+  
+<a href="../../../amneziawg/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -526,11 +531,13 @@
   
   
   
-  <div class="manual-subtopic">
-    
-<a href="../../../evpn/">EVPN</a>
-
+  <details class="manual-category">
+    <summary>EVPN</summary>
     <div class="manual-children">
+      
+<a href="../../../evpn/">概览</a>
+
+      
   
   
   
@@ -554,10 +561,6 @@
   
 <a href="../../../evpn-gateway/">Vbdif 网关通告</a>
 
-  
-  
-</div>
-  </div>
   
   
 
@@ -593,7 +596,7 @@
   
   
   <details class="manual-category">
-    <summary>QoS</summary>
+    <summary>接口 QoS 与 TCP MSS</summary>
     <div class="manual-children">
       
 <a href="../../../../topics/traffic-qos/">概览</a>
@@ -608,13 +611,81 @@
   
   
   
-<a href="../../../../07-policy/mqc/">MQC 分类、流量策略与重定向</a>
+<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>MQC 分类与流量策略</summary>
+    <div class="manual-children">
+      
+<a href="../../../../07-policy/mqc/">介绍</a>
+
+      
+  
+  
+  
+<a href="../../../../07-policy/mqc/classifier/">流分类器与匹配条件</a>
 
   
   
   
   
-<a href="../../../../07-policy/tcp-mss/">TCP MSS 调整</a>
+<a href="../../../../07-policy/mqc/behavior/">流行为与动作组合</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/car/">CAR 分类限速</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/remark/">DSCP 重标记</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/redirect/">策略重定向与跨 VPN 查路</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/policy-attachment/">策略关联、优先级与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/verification/">MQC 查询、业务验证与撤销</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-1/">基于 ACL 的分类、CAR 与接口绑定</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-2/">按 TCP 端口选择 VPN 的出口</a>
+
+  
+  
+  
+  
+<a href="../../../../07-policy/mqc/cases/example-3/">标记 TCP 流量并原位修改匹配条件</a>
 
   
   
@@ -644,20 +715,19 @@
   
   
   
+  
+<a href="../../../../07-policy/control-plane-policy/">控制面策略</a>
+
+  
+  
+  
   <details class="manual-category">
-    <summary>网络服务与管理协议</summary>
+    <summary>DHCPv4</summary>
     <div class="manual-children">
       
-<a href="../../../../08-network-services/">概览</a>
+<a href="../../../../topics/dhcpv4/">概览</a>
 
       
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv4/">DHCPv4</a>
-
-    <div class="manual-children">
   
   
   
@@ -677,16 +747,19 @@
 
   
   
-</div>
-  </div>
-  
-  
-  
-  <div class="manual-subtopic">
-    
-<a href="../../../../topics/dhcpv6/">DHCPv6</a>
 
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>DHCPv6</summary>
     <div class="manual-children">
+      
+<a href="../../../../topics/dhcpv6/">概览</a>
+
+      
   
   
   
@@ -706,8 +779,21 @@
 
   
   
-</div>
-  </div>
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../02-system-services/dns/">本机 DNS 解析</a>
+
+  
+  
+  
+  
+<a href="../../../../02-system-services/ntp/">NTP 时间同步</a>
+
   
   
   
@@ -722,14 +808,15 @@
 
   
   
+  
+  
+<a href="../../../../operations/logs/">日志中心</a>
 
-    </div>
-  </details>
   
   
   
   <details class="manual-category">
-    <summary>运行监控与故障处理</summary>
+    <summary>运行监控与维护</summary>
     <div class="manual-children">
       
 <a href="../../../../09-operations/">概览</a>
@@ -739,12 +826,6 @@
   
   
 <a href="../../../../09-operations/service-health/">服务状态与监听端口</a>
-
-  
-  
-  
-  
-<a href="../../../../operations/logs/">日志中心</a>
 
   
   
@@ -876,12 +957,6 @@
 
   
   
-  
-  
-<a href="../../../../">配置指南</a>
-
-  
-  
 
 </div>
 <details class="manual-resources">
@@ -906,9 +981,8 @@
           <div role="navigation" aria-label="页面导航">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../../" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../../">隧道与 Overlay 网络</a></li>
           <li class="breadcrumb-item"><a href="../../">WireGuard 隧道</a></li>
-      <li class="breadcrumb-item active">使用固定对端和业务前缀</li>
+      <li class="breadcrumb-item active">双端 WireGuard 与业务前缀</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -917,84 +991,293 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="id1">
-<h1>使用固定对端和业务前缀<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+  <section id="wireguard">
+<h1>双端 WireGuard 与业务前缀<a class="headerlink" href="#wireguard" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p><img alt="R1、R2 的物理链路与加密隧道" src="../../../../../_images/example-113.svg" /></p>
+<p>R1 Ethernet0 为 192.0.2.1/24，R2 Ethernet0 为 192.0.2.2/24。两端以 UDP/51820 建立 Tunnel10，隧道内为 10.44.0.0/30、2001:db8:44::/64。各自的 LoopBack0 模拟远端业务，额外使用静态路由指向隧道。先完成数据面激活及底层连通，再配置加密隧道。</p>
+</section>
 <section id="id2">
-<h2>拓扑<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><img alt="R1、R2 的设备互联" src="../../../../../_images/example-122.svg" /></p>
+<h2>准备密钥<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>两端分别准备一对 WireGuard 格式密钥，私钥只留在相应设备，交换公钥。可在安装了 WireGuard 工具的安全管理终端执行：</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">umask</span><span class="w"> </span><span class="m">077</span>
+wg<span class="w"> </span>genkey<span class="w"> </span>&gt;<span class="w"> </span>private.key
+wg<span class="w"> </span>pubkey<span class="w"> </span>&lt;<span class="w"> </span>private.key<span class="w"> </span>&gt;<span class="w"> </span>public.key
+</pre></div>
+</div>
+<p>分别保存 R1、R2 的密钥，替换下面所有 <code class="docutils literal notranslate"><span class="pre">&lt;R1_PRIVATE_KEY&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;R2_PRIVATE_KEY&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;R1_PUBLIC_KEY&gt;</span></code>、<code class="docutils literal notranslate"><span class="pre">&lt;R2_PUBLIC_KEY&gt;</span></code>。它们是占位符，不能原样输入。接口上的 <code class="docutils literal notranslate"><span class="pre">privatekey</span> <span class="pre">auto</span></code> 也可生成本机密钥，查询本机公钥后仍须将实际公钥交给对端。</p>
 </section>
 <section id="id3">
-<h2>配置条件<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>交换公钥，规划内层地址、外层路由及监听 UDP 端口。准备每端独立生成的私钥。</p>
-<p>Profile只保存peer集合；Tunnel保存private key、underlay、监听端口和profile引用。</p>
-</section>
-<section id="id4">
-<h2>配置步骤<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>wireguard profile WG-PROFILE
- peer SITE-B
-  publickey BASE64-PUBLIC-KEY
-  allowd-ip 10.20.0.0 16
-  destination 198.51.100.2 port 51820
-  keepalive 25
+<h2>完整配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>分别在系统视图录入，最后执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>。配置中的 <code class="docutils literal notranslate"><span class="pre">#</span></code> 是视图分节；逐行交互时用 <code class="docutils literal notranslate"><span class="pre">quit</span></code> 返回正确层级。</p>
+<p><strong>R1</strong></p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+ ip address 192.0.2.1 255.255.255.0
 #
-interface Tunnel 10
- tunnel-protocol wireguard
- privatekey auto
- source vpn-instance default
- wireguard-profile WG-PROFILE
- mtu 1500
- ip address 10.255.0.1 255.255.255.252
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">vpn-instance</span> <span class="pre">NAME</span> <span class="pre">[IP]</span></code>选择underlay VPN；最后的源IP可以省略，省略时VPP按peer endpoint在该VPN中的路由自动选源。客户端省略<code class="docutils literal notranslate"><span class="pre">source-port</span></code>，每次创建接口时使用随机临时源端口。只有作为监听端的服务端才配置固定<code class="docutils literal notranslate"><span class="pre">source-port</span></code>。</p>
-<p>Allowed IP限制该peer允许收发的地址范围。Tunnel自身配置的直连前缀如果被某个Allowed IP覆盖，数据面会自动把这个直连前缀映射到最长前缀匹配的peer，因此纯L3 Tunnel上的<code class="docutils literal notranslate"><span class="pre">/24</span></code>等直连网段不需要ARP，也不需要为对端再补<code class="docutils literal notranslate"><span class="pre">/32</span></code>静态路由。Allowed IP不会为Tunnel之外的任意业务网段自动创建系统路由；这些网段仍需静态或动态路由。</p>
-<p>Tunnel显式source与所有已配置的peer destination必须使用同一外层地址族。IPv6 overlay可以与IPv4或IPv6 underlay组合，需为peer显式配置IPv6 <code class="docutils literal notranslate"><span class="pre">allowd-ip</span></code>；未配置任何<code class="docutils literal notranslate"><span class="pre">allowd-ip</span></code>时默认仅为<code class="docutils literal notranslate"><span class="pre">0.0.0.0/0</span></code>。不同peer可以配置嵌套的Allowed IP，数据面按最长前缀选择peer；完全相同的前缀不能由两个peer同时拥有。</p>
-<p>服务端peer可以不配置<code class="docutils literal notranslate"><span class="pre">destination</span></code>，首个通过认证的报文会学习并更新该peer的漫游endpoint；这种模式必须在Tunnel上配置固定监听端口：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>wireguard profile WG-SERVER
- peer ROAMING-CLIENT
-  publickey BASE64-PUBLIC-KEY
-  allowd-ip 10.40.0.0 24
+interface LoopBack0
+ ip address 198.51.100.1 32
+ ipv6 enable
+ ipv6 address 2001:db8:1::1 128
 #
-interface Tunnel 11
+wireguard profile LINK
+ peer REMOTE
+  publickey &lt;R2_PUBLIC_KEY&gt;
+  allowd-ip 10.44.0.0 30
+  allowd-ip 2001:db8:44:: 64
+  allowd-ip 198.51.100.2 32
+  allowd-ip 2001:db8:2::1 128
+  destination 192.0.2.2 port 51820
+  keepalive 5
+#
+interface Tunnel10
  tunnel-protocol wireguard
- privatekey auto
+ privatekey &lt;R1_PRIVATE_KEY&gt;
  source vpn-instance default
  source-port 51820
- wireguard-profile WG-SERVER
- ip address 10.40.0.1 255.255.255.0
+ wireguard-profile LINK
+ mtu 1320
+ ip address 10.44.0.1 255.255.255.252
+ ipv6 enable
+ ipv6 address 2001:db8:44::1 64
+#
+ip route-static 198.51.100.2 32 10.44.0.2 Tunnel10
+ipv6 route-static 2001:db8:2::1 128 2001:db8:44::2 Tunnel10
+#
+return
 </pre></div>
 </div>
-<ul class="simple">
-<li><p>新增或删除peer只影响该peer；</p></li>
-<li><p>修改密钥、目的地址或监听参数时，相关Tunnel可能短暂重新建立；</p></li>
-<li><p>profile仍被Tunnel引用时不能删除；</p></li>
-<li><p>修改underlay source或VPN后，应重新检查到peer公网地址的路由。</p></li>
-</ul>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface Tunnel 10
- undo wireguard-profile
- undo source
-quit
-undo wireguard profile WG-PROFILE
-commit
+<p><strong>R2</strong></p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+ ip address 192.0.2.2 255.255.255.0
+#
+interface LoopBack0
+ ip address 198.51.100.2 32
+ ipv6 enable
+ ipv6 address 2001:db8:2::1 128
+#
+wireguard profile LINK
+ peer REMOTE
+  publickey &lt;R1_PUBLIC_KEY&gt;
+  allowd-ip 10.44.0.0 30
+  allowd-ip 2001:db8:44:: 64
+  allowd-ip 198.51.100.1 32
+  allowd-ip 2001:db8:1::1 128
+  destination 192.0.2.1 port 51820
+  keepalive 5
+#
+interface Tunnel10
+ tunnel-protocol wireguard
+ privatekey &lt;R2_PRIVATE_KEY&gt;
+ source vpn-instance default
+ source-port 51820
+ wireguard-profile LINK
+ mtu 1320
+ ip address 10.44.0.2 255.255.255.252
+ ipv6 enable
+ ipv6 address 2001:db8:44::2 64
+#
+ip route-static 198.51.100.1 32 10.44.0.1 Tunnel10
+ipv6 route-static 2001:db8:1::1 128 2001:db8:44::1 Tunnel10
+#
+return
 </pre></div>
 </div>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display wireguard interface
-display interface Tunnel 10
-display ip routing-table
-ping -vpn-instance BLUE 10.255.0.2
-</pre></div>
-</div>
-<p>除接口状态外，还应从对端确认握手、收发计数和业务路由。只有Tunnel地址可达而业务前缀没有路由时，WireGuard不会自动补充路由。</p>
+<p>Allowed IP 包含隧道直连前缀与对端业务主机路由。它负责 Peer 的地址归属，不能替代到其他业务网段的系统路由。本例另配了双栈静态业务路由，并在对端提供反向配置。省略显式底层源地址时，设备按对端目的地址在相应底层 VPN 中选源。</p>
 </section>
-<section id="id5">
-<h2>验证方法<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>对照<a class="reference internal" href="../../#recorded-result-06-tunnels-wireguard"><span class="std std-ref">本功能页的实测结果</span></a>可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。</p>
-<p>对照以下命令和预期结果核对设备状态。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display wireguard interface
-display interface Tunnel 10
+<section id="display">
+<h2>Display 与业务实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
+<p>以下为上述拓扑在 integrated-r20 上的实际节选，公钥来自本轮设备，不是通用部署凭据。<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">wireguard</span> <span class="pre">interface</span></code> 和 Profile/Peer 查询用于核对声明的配置；这些输出没有提供最近握手时间，不能当作握手运行状态。接口和双向业务另外核对。</p>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 10.44.0.2
+PING 10.44.0.2 (10.44.0.2) 56(84) bytes of data.
+64 bytes from 10.44.0.2: icmp_seq=1 ttl=64 time=0.845 ms
+64 bytes from 10.44.0.2: icmp_seq=2 ttl=64 time=0.705 ms
+64 bytes from 10.44.0.2: icmp_seq=3 ttl=64 time=0.713 ms
+
+--- 10.44.0.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2071ms
+rtt min/avg/max/mdev = 0.705/0.754/0.845/0.064 ms
 </pre></div>
 </div>
-<p>用实际业务触发握手，检查对端最近握手时间与流量计数并验证回程。</p>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 -c 3 2001:db8:44::2
+PING 2001:db8:44::2 (2001:db8:44::2) 56 data bytes
+64 bytes from 2001:db8:44::2: icmp_seq=1 ttl=64 time=1.29 ms
+64 bytes from 2001:db8:44::2: icmp_seq=2 ttl=64 time=0.717 ms
+64 bytes from 2001:db8:44::2: icmp_seq=3 ttl=64 time=0.833 ms
+
+--- 2001:db8:44::2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2047ms
+rtt min/avg/max/mdev = 0.717/0.945/1.286/0.245 ms
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 198.51.100.2
+PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.
+64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=0.717 ms
+64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.867 ms
+64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.802 ms
+
+--- 198.51.100.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2030ms
+rtt min/avg/max/mdev = 0.717/0.795/0.867/0.061 ms
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 -c 3 2001:db8:2::1
+PING 2001:db8:2::1 (2001:db8:2::1) 56 data bytes
+64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=0.811 ms
+64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.826 ms
+64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=0.842 ms
+
+--- 2001:db8:2::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2057ms
+rtt min/avg/max/mdev = 0.811/0.826/0.842/0.012 ms
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display wireguard interface
+Interface : Tunnel10
+  Source :
+  Underlay VPN : default
+  Source Port : 51820
+  Public Key : 7uPF7LJiLyq9qkaLyUwkOV4vTIutpImp/RSvo21Nmik=
+  Profile : LINK
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface Tunnel10
+Tunnel10 current state : UP
+Line protocol current state : UP
+Description:
+Route Port,The Maximum Transmit Unit is 1320
+Internet Address is 10.44.0.1/30
+IPv6 Address is 2001:db8:44::1/64
+IPv6 Address is fe80::b499:a353:536e:c9e8/64 Sub
+IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 0000-0000-0000
+Last physical up time   : 2026-11-29 12:29:09 UTC+00:00
+Last physical down time : -
+Physical is Tunnel
+VPN-Instance Name is default
+Tunnel protocol: wireguard
+Current system time: 2026-11-29 12:29:24+00:00
+Current input rate 0 bits/sec, 0 packets/sec
+Current output rate 0 bits/sec, 0 packets/sec
+Last 300 seconds input rate -- bits/sec, -- packets/sec
+Last 300 seconds output rate -- bits/sec, -- packets/sec
+
+Input:  13 packets, 1128 bytes
+Output: 12 packets, 1848 bytes
+
+    Input bandwidth utilization  : --
+    Output bandwidth utilization : --
+
+Dataplane statistics:
+  Detailed counters     : disabled
+  Flow steering         : disabled
+  Dropped packets       : 0
+  Punted packets        : 0
+  Transmit errors       : 0
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 10.44.0.1
+PING 10.44.0.1 (10.44.0.1) 56(84) bytes of data.
+64 bytes from 10.44.0.1: icmp_seq=1 ttl=64 time=2.20 ms
+64 bytes from 10.44.0.1: icmp_seq=2 ttl=64 time=0.821 ms
+64 bytes from 10.44.0.1: icmp_seq=3 ttl=64 time=0.748 ms
+
+--- 10.44.0.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2017ms
+rtt min/avg/max/mdev = 0.748/1.256/2.200/0.667 ms
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 -c 3 2001:db8:44::1
+PING 2001:db8:44::1 (2001:db8:44::1) 56 data bytes
+64 bytes from 2001:db8:44::1: icmp_seq=1 ttl=64 time=0.830 ms
+64 bytes from 2001:db8:44::1: icmp_seq=2 ttl=64 time=0.807 ms
+64 bytes from 2001:db8:44::1: icmp_seq=3 ttl=64 time=0.743 ms
+
+--- 2001:db8:44::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2084ms
+rtt min/avg/max/mdev = 0.743/0.793/0.830/0.036 ms
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 198.51.100.1
+PING 198.51.100.1 (198.51.100.1) 56(84) bytes of data.
+64 bytes from 198.51.100.1: icmp_seq=1 ttl=64 time=0.873 ms
+64 bytes from 198.51.100.1: icmp_seq=2 ttl=64 time=0.739 ms
+64 bytes from 198.51.100.1: icmp_seq=3 ttl=64 time=0.741 ms
+
+--- 198.51.100.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2045ms
+rtt min/avg/max/mdev = 0.739/0.784/0.873/0.062 ms
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 -c 3 2001:db8:1::1
+PING 2001:db8:1::1 (2001:db8:1::1) 56 data bytes
+64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=0.808 ms
+64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.811 ms
+64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=0.763 ms
+
+--- 2001:db8:1::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2045ms
+rtt min/avg/max/mdev = 0.763/0.794/0.811/0.021 ms
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display wireguard interface
+Interface : Tunnel10
+  Source :
+  Underlay VPN : default
+  Source Port : 51820
+  Public Key : ri69qnRnmrqEEab6ulPLYytkedP/qxXej5WSTuoV9wg=
+  Profile : LINK
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface Tunnel10
+Tunnel10 current state : UP
+Line protocol current state : UP
+Description:
+Route Port,The Maximum Transmit Unit is 1320
+Internet Address is 10.44.0.2/30
+IPv6 Address is 2001:db8:44::2/64
+IPv6 Address is fe80::2795:7d4b:49e0:9535/64 Sub
+IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 0000-0000-0000
+Last physical up time   : 2026-11-29 12:29:09 UTC+00:00
+Last physical down time : -
+Physical is Tunnel
+VPN-Instance Name is default
+Tunnel protocol: wireguard
+Current system time: 2026-11-29 12:29:37+00:00
+Current input rate 0 bits/sec, 0 packets/sec
+Current output rate 0 bits/sec, 0 packets/sec
+Last 300 seconds input rate -- bits/sec, -- packets/sec
+Last 300 seconds output rate -- bits/sec, -- packets/sec
+
+Input:  25 packets, 2256 bytes
+Output: 24 packets, 3696 bytes
+
+    Input bandwidth utilization  : --
+    Output bandwidth utilization : --
+
+Dataplane statistics:
+  Detailed counters     : disabled
+  Flow steering         : disabled
+  Dropped packets       : 0
+  Punted packets        : 0
+  Transmit errors       : 0
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h2>撤销与注意事项<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>先撤销指向 Tunnel10 的业务静态路由，再从接口解除 Profile 引用或删除 Tunnel10，最后删除已无引用的 Profile。重新应用后用新流量验证双方可达。MTU 1320 是本例选择，生产值应按底层路径及封装开销确定。PHY/Protocol 为 UP 不能替代 Peer 已认证及实际转发；维护后仍须重测两族业务。</p>
 </section>
 </section>
 
@@ -1003,7 +1286,7 @@ display interface Tunnel 10
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
         <a href="../../" class="btn btn-neutral float-left" title="WireGuard 隧道" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="../example-2/" class="btn btn-neutral float-right" title="主动连接端与漫游应答端" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../example-2/" class="btn btn-neutral float-right" title="主动端与自动学习端点的应答端" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
