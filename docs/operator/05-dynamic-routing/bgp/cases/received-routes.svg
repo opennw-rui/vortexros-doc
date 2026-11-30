@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 320" role="img" aria-labelledby="title">
+<title id="title">R1与R2通过Ethernet0建立双栈BGP及SSH管理连接</title>
+<rect width="1100" height="320" fill="#fcfdff"/>
+<style>text{font:14px Arial,'Microsoft YaHei',sans-serif;fill:#203b52}.r{fill:#e9f4fd;stroke:#28628e;stroke-width:2}.port{font:13px Consolas,monospace}</style>
+<path d="M246 105H854" stroke="#476781" stroke-width="2"/>
+<g text-anchor="middle"><text x="550" y="82" class="port">Ethernet0 ↔ Ethernet0</text>
+<ellipse class="r" cx="190" cy="105" rx="56" ry="34"/><text x="190" y="110">R1 · AS 65022</text>
+<ellipse class="r" cx="910" cy="105" rx="56" ry="34"/><text x="910" y="110">R2 · AS 65023</text>
+<text x="190" y="170">198.18.220.1/24</text><text x="190" y="194">2001:db8:220::1/64</text>
+<text x="910" y="170">198.18.220.254/24</text><text x="910" y="194">2001:db8:220::fe/64</text>
+<text x="550" y="246">R2 发布 LoopBack22 与 LoopBack23 的 IPv4 / IPv6 主机路由</text>
+<text x="550" y="276">实线为设备直连接线；SSH 客户端由 R2 访问 R1</text></g></svg>

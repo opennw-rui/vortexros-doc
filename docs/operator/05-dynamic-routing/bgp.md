@@ -60,6 +60,28 @@ display ipv6 routing-table
 
 确认需要的地址族邻居处于 Established，核对接收路由、下一跳及实际转发。
 
+### 保留邻居接收路由
+
+`received-routes` 查询邻居送来的原始路由，包括被导入策略拒绝的路由。需要先在对应地址族启用 `keep-all-routes` 并提交；该设置按邻居或对等体组生效，需要额外内存保存接收记录。普通 BGP 路由表查询与原始接收记录查询的范围不同。
+
+以下片段假设 AS 64512 及邻居 10.0.0.2 已配置：
+
+```cfg
+bgp 64512
+ ipv4-family unicast
+  peer 10.0.0.2 keep-all-routes
+ #
+#
+return
+```
+
+```vortexros-cli
+commit
+display bgp routing-table peer 10.0.0.2 received-routes
+```
+
+IPv6 在 `ipv6-family unicast` 下配置对应邻居。撤销时在同一地址族使用 `undo peer 10.0.0.2 keep-all-routes`，再提交。启用前的历史记录不能凭空恢复；检查新收到的更新，不把查询命令当作启用配置或重置会话的操作。
+
 (section-operator-05-dynamic-routing-bgp-4)=
 ### 验证与撤销
 

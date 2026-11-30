@@ -49,19 +49,16 @@ display alarm active
 
 核对事件涉及的接口或邻居、状态及本地时间。跨日期或跨启动周期时，在获准的系统维护环境查看带日期的 journal。
 
-VPP 正常停止时的实测节选。开启 `terminal monitor` 的终端可看到同一条通知。每条记录只显示一次设备时间。
+当前显示格式为 `时间 级别 模块/事件: 正文`。普通审计展示用户、对象和实际结果，不展示 UID/GID/PID 或重复转义的 JSON。配置已接受但尚未激活时保留对应阶段，不能当作已经完成。
 
-```text
-<VortexROS> display logbuffer service vpp since 2 last 100 | include SIGTERM
-06:39:17.131+00:00 NOTICE vpp SERVICE_MESSAGE -- received SIGTERM from PID 1 UID 0, exiting...
-```
+[BGP、SSH 审计与终端实时日志](../09-operations/logging/cases/bgp-ssh-audit.md)包含当前格式的实际历史、Console 通知及 SSH 拒绝查询。原始 journal 仍保留详细来源和审计；真实服务错误不会因无法翻译而被丢弃。
 
 <span id="observed"></span>
 
 (recorded-result-operations-logs)=
-### 安装和启动日志的实测回显
+### 安装和启动日志的历史回显
 
-Live 环境中的安装器是按终端实例启动的，`instance` 用于定位实际终端。下面为示例设备串口 Live 与已安装系统的两次查询。时间戳使用设备配置的时区。
+以下为先前格式的原始实测记录，保留用于定位原安装过程；当前显示格式见上面的案例。Live 环境中的安装器是按终端实例启动的，`instance` 用于定位实际终端。下面为示例设备串口 Live 与已安装系统的两次查询。时间戳使用设备配置的时区。
 
 ```text
 <VortexROS> display logbuffer service installer last 10

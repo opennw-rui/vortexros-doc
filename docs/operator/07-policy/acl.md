@@ -27,12 +27,28 @@ ACL 规则按顺序匹配。绑定至接口方向或给其它策略引用后才�
 | --- | --- |
 | 只创建 ACL，未应用 | 不改变任何接口的业务转发。 |
 | 接口按方向应用 | 对该方向和对应地址族按规则序号从小到大检查，第一条命中决定 permit/deny。 |
-| 对应地址族没有规则命中 | 按接口 ACL 的隐式拒绝处理；“只拒绝一类，其余允许”需要末尾放行规则。 |
+| 对应地址族没有规则命中 | 跳过该过滤点，继续后续处理；后续策略仍可能丢弃报文。 |
+| 空 ACL 绑定到接口 | 没有规则可命中，继续后续处理。 |
 | IPv4 ACL 与 IPv6 报文 | 不把某一地址族的规则解释为另一地址族的匹配条件。 |
 | ACL 被 MQC 分类器引用 | 用于分类条件，不等于已经把同一 ACL 作为接口过滤器绑定。 |
 | `established` 条件 | 按 TCP 标志进行匹配，不代表建立了有状态防火墙连接追踪。 |
 
 匹配 NAT 转换前还是转换后的地址，取决于应用的入/出方向，见 [接口功能特性](../interfaces/features.md)。本机 Linux 服务的控制策略在独立的 Control-Plane Policy 中配置，不以接口业务 ACL 代替。
+
+### 规则命中统计
+
+`display acl name NAME` 在每条规则后显示 `(N times matched)`。IPv6 使用 `display acl ipv6 name NAME`。追加 `statistics` 可查看各规则的 Packets 和 Bytes。
+
+| 观察项 | 含义与边界 |
+| --- | --- |
+| 规则计数 | 作为接口 `traffic-filter` 使用时，实际命中该规则的报文数与字节数。显式 permit 和 deny 都统计。 |
+| 未匹配报文 | 继续后续处理，不计入任何一条用户规则。 |
+| 多接口或方向引用同一 ACL | 显示该 ACL 的接口过滤聚合计数。 |
+| 仅供 MQC 引用 | 使用 MQC 的分类、行为与策略统计，不累加到接口 ACL 命中数。 |
+| `not applied` | 当前没有接口过滤引用；不将它解释成已绑定但命中数为零。 |
+| 计数生命周期 | 修改规则、重建对象或重启数据面会重置相应计数；单独重启控制服务保留数据面已有计数。 |
+
+统计查询不改变过滤配置。读取失败时报告错误，不能把无法取得的统计解释为零。
 
 <span id="examples"></span>
 
@@ -70,19 +86,20 @@ interface Vlanif 100
 ```
 
 提交后，进入Vlanif100的报文按规则序号从小到大匹配。首条匹配规则决定permit或deny；进入ACL检查
-但未匹配任何规则的IP报文默认丢弃。零规则的空ACL绑定到接口后同样默认丢弃IPv4和IPv6流量；
-ACL仅创建、未绑定接口时不会过滤接口流量。
+但未匹配任何规则的IP报文跳过该过滤点，继续后续处理。空ACL绑定到接口后同样继续处理；
+ACL仅创建、未绑定接口时不会过滤接口流量。未命中不记作某条permit规则命中。
 
-例如只拒绝Telnet、其余IPv4流量放行时，必须显式配置末尾兜底规则：
+例如只拒绝Telnet、其余IPv4流量继续处理：
 
 ```text
 acl name BLOCK-TELNET advance
  rule 10 deny tcp destination-port eq 23
- rule 100 permit ip
 ```
 
-`permit ip`只兜底IPv4。设备放行规则完全未涉及的另一地址族；同时配置IPv4和IPv6规则时，
-两个地址族各自保持未匹配默认丢弃。
+如果需要白名单，在允许规则之后显式配置`deny ip`；IPv6 ACL使用`deny ipv6`。
+上例WEB-IN的`rule 20 deny ip`保证未被允许的IPv4流量仍会丢弃。
+从接口ACL未命中默认拒绝的旧版本升级前，检查所有依赖隐式拒绝的白名单并补上相应地址族的末尾拒绝规则。
+已有显式permit/deny规则保持原作用，升级不会自动改写用户规则。
 
 ```vortexros-cli
 display acl name WEB-IN
@@ -119,18 +136,24 @@ display interface Vlanif 100
 (section-operator-07-policy-acl-6)=
 ### 运行查询实测节选
 
-示例设备的 ACL 查询节选。核对规则编号、匹配方向所用的地址和动作，再从业务两侧验证匹配效果。
+以下为[双栈接口过滤与统计案例](acl/cases/interface-statistics.md)的真实查询：显式允许 5 包、显式拒绝 3 包，未匹配 4 包继续转发。
 
 ```text
-<VortexROS> display acl all
-acl name P123-PBR-SOURCE advance
- rule 10 permit ip source 198.18.0.0 0.0.255.255
+<VortexROS> display acl name R22-IN4
+Advanced Name ACL R22-IN4, 2 rules
+ACL's step is 5
+ rule 5 permit icmp destination 198.18.221.2 0 icmp-type 8 0 (5 times matched)
+ rule 10 deny icmp destination 198.18.221.3 0 icmp-type 8 0 (3 times matched)
+```
 
-acl name P123-PERMIT advance
- rule 10 permit ip
-
-acl name VIF-IN-ACL advance
- rule 10 permit ip
+```text
+<VortexROS> display acl name R22-IN4 statistics
+Advanced Name ACL R22-IN4, 2 rules
+ACL's step is 5
+Interface traffic-filter statistics (all interfaces and directions)
+Rule                    Packets                Bytes
+5                             5                  420
+10                            3                  252
 ```
 
 <span id="precautions"></span>

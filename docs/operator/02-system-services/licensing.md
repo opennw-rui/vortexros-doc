@@ -41,9 +41,9 @@ nav_feature: true
 license request export
 ```
 
-命令会打印 `/vortexros/license/vortexros-<Node ID>.vreq` 的实际路径。Node ID 是设备的授权编号，可以通过 `display license` 核对。也可以指定 `license request export router01.vreq`，或填写有写入权限的绝对路径。省略文件后缀时会补齐 `.vreq`。重复导出时，使用一个新的文件名可保留之前的请求。
+命令在当前登录账号的主目录生成 `vortexros-<Node ID 前16位>.vreq` 并打印实际路径，例如 `/home/vortexros/vortexros-9ee54192716a0f25.vreq`。Node ID 是设备的完整授权编号，可以通过 `display license` 核对；文件名中的短编号只便于区分文件，不影响设备绑定和签发。也可以指定 `license request export router01.vreq`，或填写有写入权限的绝对路径。省略文件后缀时会补齐 `.vreq`。重复导出时，使用一个新的文件名可保留之前的请求。
 
-取得该申请对应的 `.vlic` 授权文件后，将它放入设备并导入。
+导出文件归执行命令的用户所有，权限为 `0600`，可以使用同一账号通过 SCP 下载。取得该申请对应的 `.vlic` 授权文件后，用同一账号上传到设备主目录并导入，无需手动更改属主。
 
 ```vortexros-cli
 license import router01.vlic
@@ -60,7 +60,16 @@ display license
 
 核对设备当前的授权状态与有效期。申请和授权文件名以实际路径为准。
 
-显式指定无后缀的文件名 `manual-request` 时，实测导出路径以 `manual-request.vreq` 结尾。自动导出的文件名包含本机 `display license` 所示的完整 Node ID。再次执行自动导出会报告文件已存在。
+显式指定无后缀的文件名 `manual-request` 时，导出路径以 `manual-request.vreq` 结尾。导出与导入的相对文件名均以登录账号主目录为准；再次执行相同名称的导出会报告文件已存在。完整 Node ID 保留在请求内容中。
+
+下面是普通管理员导出的实际回显节选，文件名以本机实际编号为准：
+
+```text
+<VortexROS> license request export
+Info: License request exported to /home/vortexros/vortexros-1cf177718a2c81ea.vreq.
+```
+
+本例同时通过同一用户的传统 SCP 下载、上传及返回授权导入；内部授权目录的属主和权限保持原样。旧案例中已有的受保护目录路径保留其原始回显，新操作使用上面的用户主目录流程。
 
 <span id="observed"></span>
 

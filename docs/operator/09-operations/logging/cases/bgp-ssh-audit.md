@@ -1,22 +1,34 @@
-# BGP 状态与 SSH 登录失败查询
+# BGP、SSH 审计与终端实时日志
 
 ## 拓扑与配置条件
 
-![BGP 状态与 SSH 登录失败查询](bgp-ssh-audit.svg)
+![R1 与 R2 的 BGP 和 SSH 连接](bgp-ssh-audit.svg)
 
-沿用前一案例的 192.0.2.1 / .2 直连地址与 OSPF、OSPFv3、BFD、VRRP 配置。R1 AS 64512，R2 AS 64513；SSH 由 R2 访问 R1。
+两端 Ethernet0 已激活，使用独立 Console 管理 R1。账号 vortexros 使用安装时设置的口令；本例配置保留该凭据，不创建无口令账号。日志时间使用设备配置的时区，本例为 UTC。
 
-## 完整配置与操作
+## 完整配置
 
-**R1 新增**：
+**R1**：
+
 ```cfg
-bgp 64512
- router-id 192.0.2.1
- peer 192.0.2.2 as-number 64513
+interface Ethernet0
+ ip address 198.18.220.1 255.255.255.0
+ ipv6 enable
+ ipv6 address 2001:db8:220::1 64
+#
+bgp 65022
+ router-id 198.18.220.1
+ peer 198.18.220.254 as-number 65023
+ peer 2001:db8:220::fe as-number 65023
  ipv4-family unicast
-  peer 192.0.2.2 enable
+  peer 198.18.220.254 enable
+ #
+ ipv6-family unicast
+  peer 2001:db8:220::fe enable
+ #
 #
 aaa
+ local-user vortexros privilege level 3
  local-user vortexros service-type terminal ssh
 #
 ssh user vortexros
@@ -26,77 +38,133 @@ stelnet server enable
 #
 return
 ```
-**R2 新增**：
-```vortexros-config
-bgp 64513
- router-id 192.0.2.2
- peer 192.0.2.1 as-number 64512
+
+**R2**：
+
+```cfg
+interface Ethernet0
+ ip address 198.18.220.254 255.255.255.0
+ ipv6 enable
+ ipv6 address 2001:db8:220::fe 64
+#
+interface LoopBack22
+ ip address 198.19.22.2 255.255.255.255
+ ipv6 enable
+ ipv6 address 2001:db8:22::2 128
+#
+interface LoopBack23
+ ip address 198.19.23.2 255.255.255.255
+ ipv6 enable
+ ipv6 address 2001:db8:23::2 128
+#
+bgp 65023
+ router-id 198.18.220.254
+ peer 198.18.220.1 as-number 65022
+ peer 2001:db8:220::1 as-number 65022
  ipv4-family unicast
-  peer 192.0.2.1 enable
+  peer 198.18.220.1 enable
+  network 198.19.22.2 32
+  network 198.19.23.2 32
+ #
+ ipv6-family unicast
+  peer 2001:db8:220::1 enable
+  network 2001:db8:22::2 128
+  network 2001:db8:23::2 128
+ #
 #
 return
 ```
-先提交，再从 R2 用原生 SSH 发起一次错误口令登录，确认 Permission denied。随后在 R1 使用专用 SSH 登录信息查询。普通服务日志用 `display logbuffer`，登录审计使用 `display ssh user vortexros login-info failed`，两者入口不同。
+
+分别提交配置。R1 Console 开启实时监视：
+
+```vortexros-cli
+commit
+return
+terminal monitor
+```
+
+从 R2 的管理员维护环境登录 R1：
+
+```vortexros-cli
+run bash
+```
+
+```sh
+ssh -tt vortexros@198.18.220.1
+```
+
+使用安装时的口令。进入 R1 CLI 后创建一个可见接口，用于观察实际状态通知：
+
+```cfg
+interface LoopBack220
+ ip address 198.19.220.1 32
+#
+return
+```
+
+在该 SSH 会话中设置上述片段后提交：
+
+```vortexros-cli
+commit
+return
+```
+
+SSH 终端默认不接收实时通知，按需使用 `terminal monitor`。本例实时输出观察点为 R1 Console。
 
 ## 实测结果
 
+### 历史查询
 
-### BGP 邻接建立 · R1
+以下为实际查询节选，保留原有顺序。普通候选编辑和 RPC 准入不逐条展示；提交仍区分接受与完成，登录记录包含用户、来源和结果。
 
 ```text
-<VortexROS> display logbuffer service frr last 30
-20:01:00.547+00:00 INFO frr/bgp SERVICE_MESSAGE -- [M59KS-A3ZXZ] bgp_update_receive_eor: rcvd End-of-RIB for IPv4 Unicast from 192.0.2.2 in vrf default
-20:00:59.497+00:00 INFO frr/bgp BGP_PEER_UP -- %ADJCHANGE: neighbor 192.0.2.2(VortexROS) in vrf default Up
-20:00:52.711+00:00 INFO frr/bgp SERVICE_MESSAGE -- [GNTN9-G7K6J] BGP-LS: Module initialized for instance VRF default
-19:53:44.964+00:00 NOTICE frr/bfd BFD_SESSION_STATE -- Session-Change: [mhop:no peer:fe80::5054:ff:fe56:100 local:fe80::5054:ff:fe56:0 vrf:default ifname:Ethernet0] init -> up
-19:53:44.034+00:00 NOTICE frr/bfd BFD_SESSION_STATE -- Session-Change: [mhop:no peer:192.0.2.2 local:192.0.2.1 vrf:default ifname:Ethernet0] init -> up
-19:53:43.074+00:00 NOTICE frr/ospfv3 OSPF_NEIGHBOR_STATE -- AdjChg: Nbr 192.0.2.2(default) on 192.0.2.2%Ethernet0: Loading -> Full (LoadingDone)
-19:53:38.310+00:00 WARN frr/vrrp SERVICE_MESSAGE -- [P485H-A79BW] [CORE] [VRID 31] [IPv6] Refusing to start Virtual Router: Already running
-19:53:38.310+00:00 WARN frr/vrrp SERVICE_MESSAGE -- [P485H-A79BW] [CORE] [VRID 31] [IPv4] Refusing to start Virtual Router: Already running
-19:53:38.310+00:00 WARN frr/vrrp SERVICE_MESSAGE -- [P485H-A79BW] [CORE] [VRID 31] [IPv6] Refusing to start Virtual Router: Already running
-19:53:38.310+00:00 WARN frr/vrrp SERVICE_MESSAGE -- [P485H-A79BW] [CORE] [VRID 31] [IPv4] Refusing to start Virtual Router: Already running
-19:53:38.310+00:00 WARN frr/vrrp SERVICE_MESSAGE -- [P485H-A79BW] [CORE] [VRID 31] [IPv6] Refusing to start Virtual Router: Already running
-19:53:38.310+00:00 WARN frr/vrrp SERVICE_MESSAGE -- [P485H-A79BW] [CORE] [VRID 31] [IPv4] Refusing to start Virtual Router: Already running
-19:53:38.310+00:00 ERR frr/vrrp SERVICE_MESSAGE -- [G8DMY-6AMS0] [CORE] [VRID 31] [IPv6] Failed to find address to bind on vr683f47eca1a2e
-19:53:38.310+00:00 WARN frr/vrrp SERVICE_MESSAGE -- [P485H-A79BW] [CORE] [VRID 31] [IPv6] Refusing to start Virtual Router: Already running
-19:53:38.310+00:00 WARN frr/vrrp SERVICE_MESSAGE -- [P485H-A79BW] [CORE] [VRID 31] [IPv4] Refusing to start Virtual Router: Already running
-19:53:38.308+00:00 WARN frr/vrrp SERVICE_MESSAGE -- [P485H-A79BW] [CORE] [VRID 31] [IPv6] Refusing to start Virtual Router: Already running
-19:53:38.308+00:00 WARN frr/vrrp SERVICE_MESSAGE -- [P485H-A79BW] [CORE] [VRID 31] [IPv4] Refusing to start Virtual Router: Already running
-19:53:38.308+00:00 WARN frr/vrrp SERVICE_MESSAGE -- [P485H-A79BW] [CORE] [VRID 31] [IPv6] Refusing to start Virtual Router: Already running
-19:53:38.308+00:00 WARN frr/vrrp SERVICE_MESSAGE -- [P485H-A79BW] [CORE] [VRID 31] [IPv4] Refusing to start Virtual Router: Already running
-19:53:38.305+00:00 WARN frr/vrrp SERVICE_MESSAGE -- [P485H-A79BW] [CORE] [VRID 31] [IPv6] Refusing to start Virtual Router: Already running
-19:53:38.304+00:00 WARN frr/vrrp SERVICE_MESSAGE -- [P485H-A79BW] [CORE] [VRID 31] [IPv4] Refusing to start Virtual Router: Already running
-19:53:38.303+00:00 WARN frr/vrrp SERVICE_MESSAGE -- [P485H-A79BW] [CORE] [VRID 31] [IPv6] Refusing to start Virtual Router: Already running
-19:53:38.303+00:00 WARN frr/vrrp SERVICE_MESSAGE -- [P485H-A79BW] [CORE] [VRID 31] [IPv4] Refusing to start Virtual Router: Already running
-19:53:38.302+00:00 INFO frr/zebra SERVICE_MESSAGE -- [WQ6SQ-2NQYM] Setting protodown off - interface vr683f47eca1a2e (12): reason bitfield change from 0x8 --> 0x0
-19:53:38.302+00:00 INFO frr/zebra SERVICE_MESSAGE -- [WQ6SQ-2NQYM] Setting protodown off - interface vr48eee7f1f4f9f (11): reason bitfield change from 0x8 --> 0x0
-19:53:38.301+00:00 INFO frr/vrrp VRRP_STATE interface=Ethernet0 vrf=default vrid=31 family=IPv6 previous=Backup state=Master -- VRRP role changed
-19:53:38.301+00:00 INFO frr/vrrp SERVICE_MESSAGE -- [SN55S-ESQ86] [CORE] [VRID 31] [IPv6] Master_Down_Timer expired
-19:53:38.301+00:00 INFO frr/vrrp VRRP_STATE interface=Ethernet0 vrf=default vrid=31 family=IPv4 previous=Backup state=Master -- VRRP role changed
-19:53:38.301+00:00 INFO frr/vrrp SERVICE_MESSAGE -- [SN55S-ESQ86] [CORE] [VRID 31] [IPv4] Master_Down_Timer expired
-19:53:36.107+00:00 WARN frr/vrrp SERVICE_MESSAGE -- [P485H-A79BW] [CORE] [VRID 31] [IPv6] Refusing to start Virtual Router: Already running
+<VortexROS> display logbuffer service control last 1000
+07:34:07.272+00:00 INFO CONFIG/COMMIT: Configuration commit by user vortexros: completed
+07:34:07.272+00:00 INFO CONFIG/COMMIT: Configuration commit: completed
+07:34:06.090+00:00 INFO IFNET/LINK_CHANGE: Line protocol on LoopBack220 changed from DOWN to UP (state-restored)
+07:34:06.090+00:00 INFO IFNET/IF_CHANGE: Interface LoopBack220 changed from DOWN to UP (state-restored)
+07:34:06.055+00:00 INFO CONFIG/COMMIT: Configuration commit: accepted; activation pending
+07:34:02.914+00:00 INFO AAA/LOGIN: SSH login succeeded for user vortexros from 198.18.220.254: Management session opened
+07:33:57.948+00:00 INFO CONFIG/COMMIT: Configuration commit by user vortexros: completed
+07:33:57.947+00:00 INFO CONFIG/COMMIT: Configuration commit: completed
+07:33:57.383+00:00 INFO CONFIG/COMMIT: Configuration commit: accepted; activation pending
 ```
 
-### SSH 登录失败 · R1
+### 终端实时通知
+
+R2 通过 SSH 创建 LoopBack220 后，R1 Console 实际收到：
+
+```text
+07:34:06.090+00:00 INFO IFNET/IF_CHANGE: Interface LoopBack220 changed from DOWN to UP (state-restored)
+```
+
+实时默认显示警告及以上、已识别的网络状态变化；正常候选编辑、普通查询和提交审计不会逐条打断输入。成功审计可在历史查询中查看。
+
+### SSH 拒绝原因
+
+从 R2 作一次错误口令登录后，在 R1 使用专门的 SSH 登录审计查询。实际回显如下，不包含输入的错误口令：
 
 ```text
 <VortexROS> display ssh user vortexros login-info failed
-Time                     Source           User       Method    Result  Reason
-2026-11-29 20:01:13 UTC  192.0.2.2:47322  vortexros  password  failed  Password rejected
+Time                     Source                User       Method    Result  Reason
+2026-11-30 07:37:07 UTC  198.18.220.254:51242  vortexros  password  failed  Password rejected
 ```
-
-### 登录审计查询 · R1
-
-```text
-<VortexROS> display ssh user vortexros login-info failed
-Time                     Source           User       Method    Result  Reason
-2026-11-29 20:01:13 UTC  192.0.2.2:47322  vortexros  password  failed  Password rejected
-```
-
-本例的底层与其他协议完整配置见[路由、BFD 与 VRRP 日志](routing-bfd-vrrp.md)。
 
 ## 撤销与注意事项
 
-错误口令不会进入普通日志；测试也核对了混合来源日志中没有测试口令和 SNMP community。不要将错误口令填入运维工单。BGP 会话状态和 SSH 鉴权是独立功能，日志的时间接近不表示因果关系。
+```vortexros-cli
+undo terminal monitor
+```
 
-配置片段保留已有管理员凭据；新账户按本页口令或公钥步骤完成后再提交，不要把缺少凭据的片段作为独立空配置加载。
+接口删除在系统视图执行：
+
+```console
+<VortexROS> system-view
+[~VortexROS] undo interface LoopBack220
+[*VortexROS] commit
+[~VortexROS] return
+```
+
+不要删除仍在使用的管理账号和 BGP 邻居。接口通知、BGP 状态和 SSH 鉴权各自有独立来源，时间接近不能据此推断因果关系。`display logbuffer` 默认最新在前，`reverse` 按相同查询窗口反向显示；原始 journal 保留完整日期和详细审计。
+
+`last N` 限定选取的原始记录数，常规内部记录不在默认视图展示，因此可见行数可能少于 N。保留真实服务错误；正常引号和路径不重复转义，终端控制字符仍以单行安全形式显示。

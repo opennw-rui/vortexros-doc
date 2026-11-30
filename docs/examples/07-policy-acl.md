@@ -5,5 +5,6 @@
 ```{toctree}
 :maxdepth: 1
 
+/operator/07-policy/acl/cases/interface-statistics
 /operator/07-policy/acl/cases/tcp-permit-deny
 ```
