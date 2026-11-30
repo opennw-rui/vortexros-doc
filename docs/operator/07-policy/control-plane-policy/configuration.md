@@ -17,6 +17,8 @@ nav_feature: true
 
 双栈管理 SSH 的完整配置与查询入口保留在 [专题概览](../control-plane-policy.md)，三端组网与真实回显见 [本机访问控制案例](cases/dual-stack-input.md)。两套案例的地址、规则名和采样不混用。
 
+配置显示时，链级的 `default-action drop`、`default-action conntrack permit` 位于该链的编号规则之前。配置排版不改变报文匹配顺序：连接状态放行在编号规则前执行，普通默认动作在所有规则未命中时生效。
+
 ## 查询与撤销
 
 ```vortexros-cli
