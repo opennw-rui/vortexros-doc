@@ -3108,6 +3108,7 @@
 </tbody>
 </table>
 <p>双栈管理 SSH 的完整配置与查询入口保留在 <a class="reference internal" href="../"><span class="std std-doc">专题概览</span></a>，三端组网与真实回显见 <a class="reference internal" href="../cases/dual-stack-input/"><span class="std std-doc">本机访问控制案例</span></a>。两套案例的地址、规则名和采样不混用。</p>
+<p>配置显示时，链级的 <code class="docutils literal notranslate"><span class="pre">default-action</span> <span class="pre">drop</span></code>、<code class="docutils literal notranslate"><span class="pre">default-action</span> <span class="pre">conntrack</span> <span class="pre">permit</span></code> 位于该链的编号规则之前。配置排版不改变报文匹配顺序：连接状态放行在编号规则前执行，普通默认动作在所有规则未命中时生效。</p>
 </section>
 <section id="id3">
 <h2>查询与撤销<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
