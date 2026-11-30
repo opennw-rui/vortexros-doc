@@ -734,6 +734,12 @@
 
   
   
+  
+  
+<a href="cases/received-routes/">保留并查询双栈邻居接收路由</a>
+
+  
+  
 
     </div>
   </details>
@@ -1168,6 +1174,12 @@
 <a href="../../../examples/07-policy-acl/">概览</a>
 
       
+  
+  
+  
+<a href="../../07-policy/acl/cases/interface-statistics/">双栈接口过滤与规则匹配统计</a>
+
+  
   
   
   
@@ -1701,7 +1713,7 @@
   
   
   
-<a href="../../09-operations/logging/cases/bgp-ssh-audit/">BGP 状态与 SSH 登录失败查询</a>
+<a href="../../09-operations/logging/cases/bgp-ssh-audit/">BGP、SSH 审计与终端实时日志</a>
 
   
   
@@ -3081,8 +3093,26 @@ display ipv6 routing-table
 </div>
 <p>确认需要的地址族邻居处于 Established，核对接收路由、下一跳及实际转发。</p>
 </section>
+<section id="id6">
+<h3>保留邻居接收路由<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">received-routes</span></code> 查询邻居送来的原始路由，包括被导入策略拒绝的路由。需要先在对应地址族启用 <code class="docutils literal notranslate"><span class="pre">keep-all-routes</span></code> 并提交；该设置按邻居或对等体组生效，需要额外内存保存接收记录。普通 BGP 路由表查询与原始接收记录查询的范围不同。</p>
+<p>以下片段假设 AS 64512 及邻居 10.0.0.2 已配置：</p>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">bgp 64512</span>
+<span class="w"> </span><span class="na">ipv4-family unicast</span>
+<span class="w">  </span><span class="na">peer 10.0.0.2 keep-all-routes</span>
+<span class="w"> </span><span class="c1">#</span>
+<span class="c1">#</span>
+<span class="na">return</span>
+</pre></div>
+</div>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>commit
+display bgp routing-table peer 10.0.0.2 received-routes
+</pre></div>
+</div>
+<p>IPv6 在 <code class="docutils literal notranslate"><span class="pre">ipv6-family</span> <span class="pre">unicast</span></code> 下配置对应邻居。撤销时在同一地址族使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">peer</span> <span class="pre">10.0.0.2</span> <span class="pre">keep-all-routes</span></code>，再提交。启用前的历史记录不能凭空恢复；检查新收到的更新，不把查询命令当作启用配置或重置会话的操作。</p>
+</section>
 <section id="section-operator-05-dynamic-routing-bgp-4">
-<span id="id6"></span><h3>验证与撤销<a class="headerlink" href="#section-operator-05-dynamic-routing-bgp-4" title="Link to this heading"></a></h3>
+<span id="id7"></span><h3>验证与撤销<a class="headerlink" href="#section-operator-05-dynamic-routing-bgp-4" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display bgp peer
 display bgp routing-table
 display bgp routing-table peer 10.0.0.2 received-routes
@@ -3107,7 +3137,7 @@ commit
 <p><span id="observed"></span></p>
 </section>
 <section id="recorded-result-05-dynamic-routing-bgp">
-<span id="id7"></span><h3>运行查询实测节选<a class="headerlink" href="#recorded-result-05-dynamic-routing-bgp" title="Link to this heading"></a></h3>
+<span id="id8"></span><h3>运行查询实测节选<a class="headerlink" href="#recorded-result-05-dynamic-routing-bgp" title="Link to this heading"></a></h3>
 <p>IPv4 BGP 会话实测。先看 Established 和已收前缀数；前缀进入路由表后还需验证下一跳与业务报文。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp peer
 BGP local router ID : 2.2.2.2
@@ -3123,10 +3153,10 @@ BGP local router ID : 2.2.2.2
 </section>
 </section>
 <section id="section-operator-05-dynamic-routing-bgp-5">
-<span id="id8"></span><h2>注意事项<a class="headerlink" href="#section-operator-05-dynamic-routing-bgp-5" title="Link to this heading"></a></h2>
+<span id="id9"></span><h2>注意事项<a class="headerlink" href="#section-operator-05-dynamic-routing-bgp-5" title="Link to this heading"></a></h2>
 <p>会话已建立只表示 TCP/BGP 正常。还需检查指定地址族的前缀、策略效果和实际路径。共享密钥按设备保存。</p>
 <section id="section-operator-05-dynamic-routing-bgp-6">
-<span id="id9"></span><h3>验证与撤销<a class="headerlink" href="#section-operator-05-dynamic-routing-bgp-6" title="Link to this heading"></a></h3>
+<span id="id10"></span><h3>验证与撤销<a class="headerlink" href="#section-operator-05-dynamic-routing-bgp-6" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display bgp peer
 display bgp routing-table
 display bgp routing-table peer 10.0.0.2 received-routes

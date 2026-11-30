@@ -734,6 +734,12 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/bgp/cases/received-routes/">保留并查询双栈邻居接收路由</a>
+
+  
+  
 
     </div>
   </details>
@@ -1168,6 +1174,12 @@
 <a href="../../../examples/07-policy-acl/">概览</a>
 
       
+  
+  
+  
+<a href="../../07-policy/acl/cases/interface-statistics/">双栈接口过滤与规则匹配统计</a>
+
+  
   
   
   
@@ -1701,7 +1713,7 @@
   
   
   
-<a href="../../09-operations/logging/cases/bgp-ssh-audit/">BGP 状态与 SSH 登录失败查询</a>
+<a href="../../09-operations/logging/cases/bgp-ssh-audit/">BGP、SSH 审计与终端实时日志</a>
 
   
   
@@ -3036,8 +3048,8 @@
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>license request export
 </pre></div>
 </div>
-<p>命令会打印 <code class="docutils literal notranslate"><span class="pre">/vortexros/license/vortexros-&lt;Node</span> <span class="pre">ID&gt;.vreq</span></code> 的实际路径。Node ID 是设备的授权编号，可以通过 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">license</span></code> 核对。也可以指定 <code class="docutils literal notranslate"><span class="pre">license</span> <span class="pre">request</span> <span class="pre">export</span> <span class="pre">router01.vreq</span></code>，或填写有写入权限的绝对路径。省略文件后缀时会补齐 <code class="docutils literal notranslate"><span class="pre">.vreq</span></code>。重复导出时，使用一个新的文件名可保留之前的请求。</p>
-<p>取得该申请对应的 <code class="docutils literal notranslate"><span class="pre">.vlic</span></code> 授权文件后，将它放入设备并导入。</p>
+<p>命令在当前登录账号的主目录生成 <code class="docutils literal notranslate"><span class="pre">vortexros-&lt;Node</span> <span class="pre">ID</span> <span class="pre">前16位&gt;.vreq</span></code> 并打印实际路径，例如 <code class="docutils literal notranslate"><span class="pre">/home/vortexros/vortexros-9ee54192716a0f25.vreq</span></code>。Node ID 是设备的完整授权编号，可以通过 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">license</span></code> 核对；文件名中的短编号只便于区分文件，不影响设备绑定和签发。也可以指定 <code class="docutils literal notranslate"><span class="pre">license</span> <span class="pre">request</span> <span class="pre">export</span> <span class="pre">router01.vreq</span></code>，或填写有写入权限的绝对路径。省略文件后缀时会补齐 <code class="docutils literal notranslate"><span class="pre">.vreq</span></code>。重复导出时，使用一个新的文件名可保留之前的请求。</p>
+<p>导出文件归执行命令的用户所有，权限为 <code class="docutils literal notranslate"><span class="pre">0600</span></code>，可以使用同一账号通过 SCP 下载。取得该申请对应的 <code class="docutils literal notranslate"><span class="pre">.vlic</span></code> 授权文件后，用同一账号上传到设备主目录并导入，无需手动更改属主。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>license import router01.vlic
 </pre></div>
 </div>
@@ -3049,7 +3061,13 @@
 </pre></div>
 </div>
 <p>核对设备当前的授权状态与有效期。申请和授权文件名以实际路径为准。</p>
-<p>显式指定无后缀的文件名 <code class="docutils literal notranslate"><span class="pre">manual-request</span></code> 时，实测导出路径以 <code class="docutils literal notranslate"><span class="pre">manual-request.vreq</span></code> 结尾。自动导出的文件名包含本机 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">license</span></code> 所示的完整 Node ID。再次执行自动导出会报告文件已存在。</p>
+<p>显式指定无后缀的文件名 <code class="docutils literal notranslate"><span class="pre">manual-request</span></code> 时，导出路径以 <code class="docutils literal notranslate"><span class="pre">manual-request.vreq</span></code> 结尾。导出与导入的相对文件名均以登录账号主目录为准；再次执行相同名称的导出会报告文件已存在。完整 Node ID 保留在请求内容中。</p>
+<p>下面是普通管理员导出的实际回显节选，文件名以本机实际编号为准：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; license request export
+Info: License request exported to /home/vortexros/vortexros-1cf177718a2c81ea.vreq.
+</pre></div>
+</div>
+<p>本例同时通过同一用户的传统 SCP 下载、上传及返回授权导入；内部授权目录的属主和权限保持原样。旧案例中已有的受保护目录路径保留其原始回显，新操作使用上面的用户主目录流程。</p>
 <p><span id="observed"></span></p>
 </section>
 <section id="r4-result-operator-02-system-services-licensing">
