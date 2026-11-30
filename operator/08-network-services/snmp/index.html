@@ -60,6 +60,90 @@
   
   
   <details class="manual-category">
+    <summary>基本系统设置</summary>
+    <div class="manual-children">
+      
+<a href="../../../examples/basic-system/">概览</a>
+
+      
+  
+  
+  
+<a href="../../02-system-services/identity/cases/name-timezone/">保存设备名称与时区并重启核对</a>
+
+  
+  
+  
+  
+<a href="../../01-cli/configuration-files/cases/save-load-next-startup/">保存、加载与选择下次启动配置</a>
+
+  
+  
+  
+  
+<a href="../../02-system-services/licensing/cases/license-request-validation/">导出授权申请并识别错误的导入文件</a>
+
+  
+  
+  
+  
+<a href="../../02-system-services/license/cases/signed-import/">离线授权申请与有效文件导入</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>本地 AAA 与用户权限</summary>
+    <div class="manual-children">
+      
+<a href="../../../examples/local-aaa/">概览</a>
+
+      
+  
+  
+  
+<a href="../../02-system-services/local-aaa/cases/levels-and-state/">本地权限等级、账户停用与恢复</a>
+
+  
+  
+  
+  
+<a href="../../02-system-services/local-aaa/cases/delete-user/">本地账户创建、查询与删除</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>OpenSSH</summary>
+    <div class="manual-children">
+      
+<a href="../../../examples/openssh/">概览</a>
+
+      
+  
+  
+  
+<a href="../../02-system-services/ssh/cases/authentication-methods/">密码、公钥任选与 RSA 加密码双因素</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
     <summary>接口</summary>
     <div class="manual-children">
       
@@ -111,6 +195,18 @@
 
     </div>
   </details>
+  
+  
+  
+  
+<a href="../../03-interfaces-l2/flow-steering/cases/gre-inner-flow/">GRE 内层多流的软件 Flow Steering</a>
+
+  
+  
+  
+  
+<a href="../../03-interfaces-l2/hardware-offload/cases/gso-lifecycle/">查询实际卸载能力并关闭、恢复 GSO</a>
+
   
   
 
@@ -220,9 +316,59 @@
 
   
   
+  
+  
+<a href="../../03-interfaces-l2/bridge-domain/cases/same-number-gateway-states/">同号 VLAN 与独立桥域的网关状态</a>
+
+  
+  
 
     </div>
   </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>IP 接入</summary>
+    <div class="manual-children">
+      
+<a href="../../../examples/ip-access/">概览</a>
+
+      
+  
+  
+  
+<a href="../../04-ip-routing/ip-access/cases/dual-stack-addresses/">IPv4 主从地址与多个 IPv6 地址</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/ip-access/cases/urpf-strict-loose/">双栈 uRPF 严格与宽松模式</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/ip-access/cases/icmp-local-reply/">限制本机 ICMP 应答并保留过境转发</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/ipv6-pathmtu/cases/packet-too-big/">真实 Packet Too Big 与路径 MTU 学习</a>
+
+  
+  
+  
+  
+<a href="../../03-interfaces-l2/ip-addresses/cases/remove-additional-addresses/">附加 IPv4、IPv6 地址的增加与撤销</a>
+
   
   
 
@@ -405,6 +551,12 @@
   </details>
   
   
+  
+  
+<a href="../../04-ip-routing/vpn-instance/cases/overlapping-addresses/">两个 VPN 使用重叠地址并保持隔离</a>
+
+  
+  
 
     </div>
   </details>
@@ -449,6 +601,12 @@
   
   
 <a href="../../05-dynamic-routing/ospf/cases/vpn-adjacency/">在管理 VPN 内建立独立 OSPF 邻居</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/ospf-redistribution-lifecycle/">OSPF 与 OSPFv3 重分发策略热改、撤销和恢复</a>
 
   
   
@@ -648,7 +806,7 @@
   
   
   <details class="manual-category">
-    <summary>BFD 快速故障检测</summary>
+    <summary>BFD</summary>
     <div class="manual-children">
       
 <a href="../../../examples/05-dynamic-routing-bfd/">概览</a>
@@ -1024,7 +1182,16 @@
   
   
   <details class="manual-category">
-    <summary>接口 QoS 限速</summary>
+    <summary>QOS</summary>
+    <div class="manual-children">
+      
+<a href="../../../examples/qos/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>接口限速</summary>
     <div class="manual-children">
       
 <a href="../../../examples/07-policy-interface-qos/">概览</a>
@@ -1034,6 +1201,17 @@
   
   
 <a href="../../07-policy/interface-qos/cases/outbound-car/">三层出口限速与撤销</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../examples/qos-mqc-rate-limit/">MQC 限速</a>
 
   
   
@@ -1121,6 +1299,54 @@
 
   
   
+  
+  
+<a href="../../07-policy/nat/cases/source-no-pat/">地址池源 NAT 保留端口</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/cases/no-nat-exception/">No-NAT 例外与普通 PAT 共存</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/cases/static-prefix/">静态前缀 NAT 的正反向转换</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/cases/port-publish/">DNAT 发布 TCP 服务</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/cases/twice-nat/">Twice NAT 同时转换源和目的</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/cases/hairpin-published-service/">内侧客户端通过发布地址访问自身服务</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/cases/session-quota-expiry/">策略会话配额、撤销与 ICMP 空闲到期</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/cases/udp-tcp-idle-timeouts/">UDP 空闲回收与 TCP 活动、关闭超时</a>
+
+  
+  
 
     </div>
   </details>
@@ -1138,6 +1364,24 @@
   
   
 <a href="../../07-policy/control-plane-policy/cases/dual-stack-input/">双栈本机访问控制与过境转发</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/cases/linux-dual-stack-nat/">Linux 双栈 SNAT、masquerade 与 DNAT</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/cases/conntrack-established-related/">双栈连接状态放行与链首优先级</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/cases/output-sets-repair/">本机出口策略、集合、限速与规则恢复</a>
 
   
   
@@ -1210,6 +1454,26 @@
   </details>
   
   
+  
+  <details class="manual-category">
+    <summary>DHCPv4 客户端</summary>
+    <div class="manual-children">
+      
+<a href="../../../examples/08-network-services-dhcpv4-client/">概览</a>
+
+      
+  
+  
+  
+<a href="../dhcpv4-client/cases/lease-options-route-shutdown/">地址租约、选项、默认路由与客户端停用</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
 
     </div>
   </details>
@@ -1245,6 +1509,18 @@
 
   
   
+  
+  
+<a href="../dhcpv6-client/cases/pd-only-renew-shutdown/">只请求 PD 的续租与客户端停用清理</a>
+
+  
+  
+  
+  
+<a href="../dhcpv6-client/cases/pd-renew-withdraw/">PD-only 自动续租与服务端撤销前缀</a>
+
+  
+  
 
     </div>
   </details>
@@ -1271,9 +1547,21 @@
 
   
   
+  
+  
+<a href="../dhcpv6-relay/cases/runtime-query/">双栈 DHCP 中继的运行状态查询</a>
+
+  
+  
 
     </div>
   </details>
+  
+  
+  
+  
+<a href="../dhcpv6-server/cases/pd-pool-query/">委派前缀池与客户端租约查询</a>
+
   
   
 
@@ -1379,6 +1667,12 @@
 
   
   
+  
+  
+<a href="cases/link-notifications/">接收真实接口 LinkDown 与 LinkUp 通知</a>
+
+  
+  
 
     </div>
   </details>
@@ -1396,6 +1690,18 @@
   
   
 <a href="../../operations/logs/cases/example-2/">用接口变更核对日志与告警</a>
+
+  
+  
+  
+  
+<a href="../../09-operations/logging/cases/routing-bfd-vrrp/">路由、BFD 与双栈 VRRP 的状态日志</a>
+
+  
+  
+  
+  
+<a href="../../09-operations/logging/cases/bgp-ssh-audit/">BGP 状态与 SSH 登录失败查询</a>
 
   
   
@@ -1439,6 +1745,30 @@
   </details>
   
   
+  
+  
+<a href="../../09-operations/backup-support/cases/encrypted-export/">加密备份导出、SCP 传输与离线解密</a>
+
+  
+  
+  
+  
+<a href="../../09-operations/network-tools/cases/tracert-mtr/">直连网络的 Tracert 与 MTR</a>
+
+  
+  
+  
+  
+<a href="../../09-operations/factory-reset/cases/initial-password/">出厂恢复、空配置启动与首次改密</a>
+
+  
+  
+  
+  
+<a href="../../../installation/system-recovery/cases/offline-verification/">串口救援、验签与日志导出</a>
+
+  
+  
 
     </div>
   </details>
@@ -1471,6 +1801,12 @@
   
   
 <a href="../../11-applications/application-network/cases/example-2/">用 Compose 发布容器端口</a>
+
+  
+  
+  
+  
+<a href="../../11-applications/application-network/cases/upgrade-volume/">原生 Docker 命名卷跨系统升级与回退</a>
 
   
   
@@ -1648,9 +1984,41 @@
   
   
   
-  
-<a href="../../02-system-services/local-aaa/">本地 AAA 与用户权限</a>
+  <details class="manual-category">
+    <summary>本地 AAA 与用户权限</summary>
+    <div class="manual-children">
+      
+<a href="../../02-system-services/local-aaa/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../02-system-services/local-aaa/principles/">认证与授权原理</a>
+
+  
+  
+  
+  
+<a href="../../02-system-services/local-aaa/users/">本地用户与口令</a>
+
+  
+  
+  
+  
+<a href="../../02-system-services/local-aaa/authorization/">权限等级与服务授权</a>
+
+  
+  
+  
+  
+<a href="../../02-system-services/local-aaa/verification/">账户与登录核查</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -1703,6 +2071,12 @@
   
   
 <a href="../../03-interfaces-l2/physical-interfaces/">物理接口与硬件卸载</a>
+
+  
+  
+  
+  
+<a href="../../03-interfaces-l2/flow-steering/">Flow Steering</a>
 
   
   
@@ -1984,9 +2358,41 @@
   
   
   
-  
-<a href="../../05-dynamic-routing/bfd/">BFD 快速故障检测</a>
+  <details class="manual-category">
+    <summary>BFD</summary>
+    <div class="manual-children">
+      
+<a href="../../05-dynamic-routing/bfd/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../05-dynamic-routing/bfd/principles/">会话与协议原理</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/bfd/static/">静态 BFD 会话</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/bfd/dynamic/">动态 BFD 与路由联动</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/bfd/verification/">查询、统计与故障定位</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -2144,9 +2550,29 @@
   
   
   
-  
-<a href="../../07-policy/interface-qos/">接口 QoS 限速</a>
+  <details class="manual-category">
+    <summary>QOS</summary>
+    <div class="manual-children">
+      
+<a href="../../topics/qos/">概览</a>
 
+      
+  
+  
+  
+<a href="../../07-policy/interface-qos/">接口限速</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/mqc/car/">MQC 限速</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -2178,12 +2604,6 @@
 <a href="../../07-policy/mqc/behavior/">概览</a>
 
       
-  
-  
-  
-<a href="../../07-policy/mqc/car/">CAR 分类限速</a>
-
-  
   
   
   
@@ -2226,15 +2646,133 @@
   
   
   
+  <details class="manual-category">
+    <summary>NAT</summary>
+    <div class="manual-children">
+      
+<a href="../../07-policy/nat/">介绍</a>
+
+      
   
-<a href="../../07-policy/nat/">NAT</a>
+  
+  
+<a href="../../07-policy/nat/principles/">地址转换原理</a>
 
   
   
   
   
-<a href="../../07-policy/control-plane-policy/">Control-Plane Policy</a>
+<a href="../../07-policy/nat/objects-rules/">地址池、匹配对象与策略规则</a>
 
+  
+  
+  
+  
+<a href="../../07-policy/nat/source-nat/">源 NAT 与 PAT</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/destination-nat/">目的 NAT 与端口发布</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/static-nat/">静态前缀映射</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/no-nat/">No-NAT 转换例外</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/twice-nat-hairpin/">Twice NAT 双向转换</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/hairpin/">NAT 回流</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/sessions-statistics/">会话、统计与维护</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>Control-Plane Policy</summary>
+    <div class="manual-children">
+      
+<a href="../../07-policy/control-plane-policy/">概览</a>
+
+      
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/introduction/">功能介绍</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/principles/">实现原理</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/configuration/">地址集、端口集与策略配置</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/statistics/">命中统计与结果验证</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/maintenance/">定时恢复与注意事项</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/extended-matches/">扩展匹配与 Link 策略</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/linux-nat/">Linux NAT</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/conntrack-permit/">连接状态放行</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -2482,19 +3020,50 @@
 <p>管理站访问设备 UDP/161。设备内部通过本机 UDP/1161 转交给 SNMP 主代理，该端口不作为管理站的查询入口。AgentX 使用本地连接，系统不需要旧 SMUX 的 TCP/199 监听。</p>
 <p>查询返回设备当前的管理对象，通知用于主动上报事件。固定源接口与 VPN 会影响接收请求和发送通知的路径。检查访问方式、采集端实际应答及接口计数。</p>
 <p>SNMP 可用只读轮询查询设备信息，并支持通知。v3 支持 authPriv 和按管理实例绑定源接口。</p>
+<section id="id2">
+<h3>认证、授权与采样<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>对象</p></th>
+<th class="head"><p>含义与操作要求</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>v2c 团体名</p></td>
+<td><p>作为只读访问凭据；报文不提供 v3 的机密性，应限制管理路径并使用设备专用值。</p></td>
+</tr>
+<tr class="row-odd"><td><p>v3 用户</p></td>
+<td><p>本设备案例使用 authPriv，同时进行身份认证和报文加密；两端算法及凭据需一致。</p></td>
+</tr>
+<tr class="row-even"><td><p>MIB 视图</p></td>
+<td><p>限定允许读取的对象范围，不能用“用户认证成功”推断所有 OID 都可访问。</p></td>
+</tr>
+<tr class="row-odd"><td><p>GET / GETNEXT / GETBULK</p></td>
+<td><p>分别读取对象或遍历表；表索引、对象可用性和访问权限分别判断。</p></td>
+</tr>
+<tr class="row-even"><td><p>Trap / Inform</p></td>
+<td><p>主动通知事件；轮询成功不等于接收端已经收到通知。Inform 还涉及确认。</p></td>
+</tr>
+<tr class="row-odd"><td><p>计数与速率</p></td>
+<td><p>设备返回累计计数，网管按时间差计算速率。重启或计数不连续后不能继续按旧差值计算。</p></td>
+</tr>
+</tbody>
+</table>
+<p>查询端应优先使用 64 位字节计数，并在两次采样之间产生已知方向的业务。描述变更时比较 ifIndex、ifName、ifAlias 三项；网管低级发现的刷新周期和历史对象保留是另一层行为，不能只看图表标题就判断设备更换了索引。</p>
 <p>接口以 <code class="docutils literal notranslate"><span class="pre">ifIndex</span></code> 标识，<code class="docutils literal notranslate"><span class="pre">ifName</span></code> 是接口名，<code class="docutils literal notranslate"><span class="pre">ifAlias</span></code> 是接口描述。修改或撤销 description 会更新 <code class="docutils literal notranslate"><span class="pre">ifAlias</span></code>，不会更换同一接口的 <code class="docutils literal notranslate"><span class="pre">ifIndex</span></code>。接口改名属于接口身份变更；监控模板不应使用描述作为监控项的唯一键。</p>
 <p>物理接口提供有可信来源的入向丢弃计数；当前不提供 <code class="docutils literal notranslate"><span class="pre">ifOutDiscards</span></code>。网管将该项显示为不可用或无数据，不能将其解释为零丢包，也不能用它判断出向是否发生拥塞。</p>
 <p><span id="examples"></span></p>
 </section>
+</section>
 <section id="section-operator-08-network-services-snmp-3">
-<span id="id2"></span><h2>配置与验证<a class="headerlink" href="#section-operator-08-network-services-snmp-3" title="Link to this heading"></a></h2>
+<span id="id3"></span><h2>配置与验证<a class="headerlink" href="#section-operator-08-network-services-snmp-3" title="Link to this heading"></a></h2>
 <section id="case-conditions-08-network-services-snmp">
-<span id="id3"></span><h3>配置条件<a class="headerlink" href="#case-conditions-08-network-services-snmp" title="Link to this heading"></a></h3>
+<span id="id4"></span><h3>配置条件<a class="headerlink" href="#case-conditions-08-network-services-snmp" title="Link to this heading"></a></h3>
 <p>准备管理站和设备管理接口。下例使用 v2c 联调，请将 COMMUNITY 替换为设备专用的团体名。</p>
 <p><a class="reference internal" href="../../../examples/08-network-services-snmp/"><span class="std std-doc">查看配置案例</span></a>：拓扑、完整配置、Display 实测结果与撤销步骤。</p>
 </section>
 <section id="case-verification-08-network-services-snmp">
-<span id="id4"></span><h3>通用验证<a class="headerlink" href="#case-verification-08-network-services-snmp" title="Link to this heading"></a></h3>
+<span id="id5"></span><h3>通用验证<a class="headerlink" href="#case-verification-08-network-services-snmp" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display snmp-agent sys-info
 display snmp-agent community
 display process udp listen
@@ -2517,7 +3086,7 @@ display process udp listen
 </section>
 </section>
 <section id="section-operator-08-network-services-snmp-4">
-<span id="id5"></span><h2>注意事项<a class="headerlink" href="#section-operator-08-network-services-snmp-4" title="Link to this heading"></a></h2>
+<span id="id6"></span><h2>注意事项<a class="headerlink" href="#section-operator-08-network-services-snmp-4" title="Link to this heading"></a></h2>
 <p>将监听限制在所需管理接口，保护团体名及 v3 口令。应从真实网管终端核对请求和响应。</p>
 <p>修改描述后，若 Zabbix 同时出现带旧描述和新描述的图表，应先比较两图引用的监控项和 SNMP 索引。图表名称变化与接口索引变化是两回事；同一组监控项可以被多个图表引用。Zabbix 的已丢失图表会按发现规则的保留期清理，部分版本另有图表改名后重复创建的<a class="reference external" href="https://support.zabbix.com/browse/ZBX-28189">已报告问题</a>。不要仅因重复图表就删除接口或重建监控项，否则会影响监控历史的连续性。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
@@ -2525,6 +3094,7 @@ display process udp listen
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-08-network-services-snmp">验证配置</a></p>
 <p data-legacy-id="vpn-snmpv3" class="manual-previous-section" data-section-moved><a href="cases/example-2/">管理 VPN 内的 SNMPv3 轮询</a></p>
+<p><a class="reference internal" href="cases/link-notifications/"><span class="std std-doc">真实 LinkDown/LinkUp 接收案例</span></a>给出完整通知配置、接收端程序和实际 OID；接口通知按约 60 秒轮询观察。</p>
 </section>
 </section>
 

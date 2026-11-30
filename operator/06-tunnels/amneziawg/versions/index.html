@@ -60,6 +60,90 @@
   
   
   <details class="manual-category">
+    <summary>基本系统设置</summary>
+    <div class="manual-children">
+      
+<a href="../../../../examples/basic-system/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../02-system-services/identity/cases/name-timezone/">保存设备名称与时区并重启核对</a>
+
+  
+  
+  
+  
+<a href="../../../01-cli/configuration-files/cases/save-load-next-startup/">保存、加载与选择下次启动配置</a>
+
+  
+  
+  
+  
+<a href="../../../02-system-services/licensing/cases/license-request-validation/">导出授权申请并识别错误的导入文件</a>
+
+  
+  
+  
+  
+<a href="../../../02-system-services/license/cases/signed-import/">离线授权申请与有效文件导入</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>本地 AAA 与用户权限</summary>
+    <div class="manual-children">
+      
+<a href="../../../../examples/local-aaa/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../02-system-services/local-aaa/cases/levels-and-state/">本地权限等级、账户停用与恢复</a>
+
+  
+  
+  
+  
+<a href="../../../02-system-services/local-aaa/cases/delete-user/">本地账户创建、查询与删除</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>OpenSSH</summary>
+    <div class="manual-children">
+      
+<a href="../../../../examples/openssh/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../02-system-services/ssh/cases/authentication-methods/">密码、公钥任选与 RSA 加密码双因素</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
     <summary>接口</summary>
     <div class="manual-children">
       
@@ -111,6 +195,18 @@
 
     </div>
   </details>
+  
+  
+  
+  
+<a href="../../../03-interfaces-l2/flow-steering/cases/gre-inner-flow/">GRE 内层多流的软件 Flow Steering</a>
+
+  
+  
+  
+  
+<a href="../../../03-interfaces-l2/hardware-offload/cases/gso-lifecycle/">查询实际卸载能力并关闭、恢复 GSO</a>
+
   
   
 
@@ -220,9 +316,59 @@
 
   
   
+  
+  
+<a href="../../../03-interfaces-l2/bridge-domain/cases/same-number-gateway-states/">同号 VLAN 与独立桥域的网关状态</a>
+
+  
+  
 
     </div>
   </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>IP 接入</summary>
+    <div class="manual-children">
+      
+<a href="../../../../examples/ip-access/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../04-ip-routing/ip-access/cases/dual-stack-addresses/">IPv4 主从地址与多个 IPv6 地址</a>
+
+  
+  
+  
+  
+<a href="../../../04-ip-routing/ip-access/cases/urpf-strict-loose/">双栈 uRPF 严格与宽松模式</a>
+
+  
+  
+  
+  
+<a href="../../../04-ip-routing/ip-access/cases/icmp-local-reply/">限制本机 ICMP 应答并保留过境转发</a>
+
+  
+  
+  
+  
+<a href="../../../04-ip-routing/ipv6-pathmtu/cases/packet-too-big/">真实 Packet Too Big 与路径 MTU 学习</a>
+
+  
+  
+  
+  
+<a href="../../../03-interfaces-l2/ip-addresses/cases/remove-additional-addresses/">附加 IPv4、IPv6 地址的增加与撤销</a>
+
   
   
 
@@ -405,6 +551,12 @@
   </details>
   
   
+  
+  
+<a href="../../../04-ip-routing/vpn-instance/cases/overlapping-addresses/">两个 VPN 使用重叠地址并保持隔离</a>
+
+  
+  
 
     </div>
   </details>
@@ -449,6 +601,12 @@
   
   
 <a href="../../../05-dynamic-routing/ospf/cases/vpn-adjacency/">在管理 VPN 内建立独立 OSPF 邻居</a>
+
+  
+  
+  
+  
+<a href="../../../05-dynamic-routing/route-policy/cases/ospf-redistribution-lifecycle/">OSPF 与 OSPFv3 重分发策略热改、撤销和恢复</a>
 
   
   
@@ -648,7 +806,7 @@
   
   
   <details class="manual-category">
-    <summary>BFD 快速故障检测</summary>
+    <summary>BFD</summary>
     <div class="manual-children">
       
 <a href="../../../../examples/05-dynamic-routing-bfd/">概览</a>
@@ -1024,7 +1182,16 @@
   
   
   <details class="manual-category">
-    <summary>接口 QoS 限速</summary>
+    <summary>QOS</summary>
+    <div class="manual-children">
+      
+<a href="../../../../examples/qos/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>接口限速</summary>
     <div class="manual-children">
       
 <a href="../../../../examples/07-policy-interface-qos/">概览</a>
@@ -1034,6 +1201,17 @@
   
   
 <a href="../../../07-policy/interface-qos/cases/outbound-car/">三层出口限速与撤销</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../../examples/qos-mqc-rate-limit/">MQC 限速</a>
 
   
   
@@ -1121,6 +1299,54 @@
 
   
   
+  
+  
+<a href="../../../07-policy/nat/cases/source-no-pat/">地址池源 NAT 保留端口</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/nat/cases/no-nat-exception/">No-NAT 例外与普通 PAT 共存</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/nat/cases/static-prefix/">静态前缀 NAT 的正反向转换</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/nat/cases/port-publish/">DNAT 发布 TCP 服务</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/nat/cases/twice-nat/">Twice NAT 同时转换源和目的</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/nat/cases/hairpin-published-service/">内侧客户端通过发布地址访问自身服务</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/nat/cases/session-quota-expiry/">策略会话配额、撤销与 ICMP 空闲到期</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/nat/cases/udp-tcp-idle-timeouts/">UDP 空闲回收与 TCP 活动、关闭超时</a>
+
+  
+  
 
     </div>
   </details>
@@ -1138,6 +1364,24 @@
   
   
 <a href="../../../07-policy/control-plane-policy/cases/dual-stack-input/">双栈本机访问控制与过境转发</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/control-plane-policy/cases/linux-dual-stack-nat/">Linux 双栈 SNAT、masquerade 与 DNAT</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/control-plane-policy/cases/conntrack-established-related/">双栈连接状态放行与链首优先级</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/control-plane-policy/cases/output-sets-repair/">本机出口策略、集合、限速与规则恢复</a>
 
   
   
@@ -1210,6 +1454,26 @@
   </details>
   
   
+  
+  <details class="manual-category">
+    <summary>DHCPv4 客户端</summary>
+    <div class="manual-children">
+      
+<a href="../../../../examples/08-network-services-dhcpv4-client/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../08-network-services/dhcpv4-client/cases/lease-options-route-shutdown/">地址租约、选项、默认路由与客户端停用</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
 
     </div>
   </details>
@@ -1245,6 +1509,18 @@
 
   
   
+  
+  
+<a href="../../../08-network-services/dhcpv6-client/cases/pd-only-renew-shutdown/">只请求 PD 的续租与客户端停用清理</a>
+
+  
+  
+  
+  
+<a href="../../../08-network-services/dhcpv6-client/cases/pd-renew-withdraw/">PD-only 自动续租与服务端撤销前缀</a>
+
+  
+  
 
     </div>
   </details>
@@ -1271,9 +1547,21 @@
 
   
   
+  
+  
+<a href="../../../08-network-services/dhcpv6-relay/cases/runtime-query/">双栈 DHCP 中继的运行状态查询</a>
+
+  
+  
 
     </div>
   </details>
+  
+  
+  
+  
+<a href="../../../08-network-services/dhcpv6-server/cases/pd-pool-query/">委派前缀池与客户端租约查询</a>
+
   
   
 
@@ -1379,6 +1667,12 @@
 
   
   
+  
+  
+<a href="../../../08-network-services/snmp/cases/link-notifications/">接收真实接口 LinkDown 与 LinkUp 通知</a>
+
+  
+  
 
     </div>
   </details>
@@ -1396,6 +1690,18 @@
   
   
 <a href="../../../operations/logs/cases/example-2/">用接口变更核对日志与告警</a>
+
+  
+  
+  
+  
+<a href="../../../09-operations/logging/cases/routing-bfd-vrrp/">路由、BFD 与双栈 VRRP 的状态日志</a>
+
+  
+  
+  
+  
+<a href="../../../09-operations/logging/cases/bgp-ssh-audit/">BGP 状态与 SSH 登录失败查询</a>
 
   
   
@@ -1439,6 +1745,30 @@
   </details>
   
   
+  
+  
+<a href="../../../09-operations/backup-support/cases/encrypted-export/">加密备份导出、SCP 传输与离线解密</a>
+
+  
+  
+  
+  
+<a href="../../../09-operations/network-tools/cases/tracert-mtr/">直连网络的 Tracert 与 MTR</a>
+
+  
+  
+  
+  
+<a href="../../../09-operations/factory-reset/cases/initial-password/">出厂恢复、空配置启动与首次改密</a>
+
+  
+  
+  
+  
+<a href="../../../../installation/system-recovery/cases/offline-verification/">串口救援、验签与日志导出</a>
+
+  
+  
 
     </div>
   </details>
@@ -1471,6 +1801,12 @@
   
   
 <a href="../../../11-applications/application-network/cases/example-2/">用 Compose 发布容器端口</a>
+
+  
+  
+  
+  
+<a href="../../../11-applications/application-network/cases/upgrade-volume/">原生 Docker 命名卷跨系统升级与回退</a>
 
   
   
@@ -1648,9 +1984,41 @@
   
   
   
-  
-<a href="../../../02-system-services/local-aaa/">本地 AAA 与用户权限</a>
+  <details class="manual-category">
+    <summary>本地 AAA 与用户权限</summary>
+    <div class="manual-children">
+      
+<a href="../../../02-system-services/local-aaa/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../../02-system-services/local-aaa/principles/">认证与授权原理</a>
+
+  
+  
+  
+  
+<a href="../../../02-system-services/local-aaa/users/">本地用户与口令</a>
+
+  
+  
+  
+  
+<a href="../../../02-system-services/local-aaa/authorization/">权限等级与服务授权</a>
+
+  
+  
+  
+  
+<a href="../../../02-system-services/local-aaa/verification/">账户与登录核查</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -1703,6 +2071,12 @@
   
   
 <a href="../../../03-interfaces-l2/physical-interfaces/">物理接口与硬件卸载</a>
+
+  
+  
+  
+  
+<a href="../../../03-interfaces-l2/flow-steering/">Flow Steering</a>
 
   
   
@@ -1984,9 +2358,41 @@
   
   
   
-  
-<a href="../../../05-dynamic-routing/bfd/">BFD 快速故障检测</a>
+  <details class="manual-category">
+    <summary>BFD</summary>
+    <div class="manual-children">
+      
+<a href="../../../05-dynamic-routing/bfd/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../../05-dynamic-routing/bfd/principles/">会话与协议原理</a>
+
+  
+  
+  
+  
+<a href="../../../05-dynamic-routing/bfd/static/">静态 BFD 会话</a>
+
+  
+  
+  
+  
+<a href="../../../05-dynamic-routing/bfd/dynamic/">动态 BFD 与路由联动</a>
+
+  
+  
+  
+  
+<a href="../../../05-dynamic-routing/bfd/verification/">查询、统计与故障定位</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -2144,9 +2550,29 @@
   
   
   
-  
-<a href="../../../07-policy/interface-qos/">接口 QoS 限速</a>
+  <details class="manual-category">
+    <summary>QOS</summary>
+    <div class="manual-children">
+      
+<a href="../../../topics/qos/">概览</a>
 
+      
+  
+  
+  
+<a href="../../../07-policy/interface-qos/">接口限速</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/mqc/car/">MQC 限速</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -2178,12 +2604,6 @@
 <a href="../../../07-policy/mqc/behavior/">概览</a>
 
       
-  
-  
-  
-<a href="../../../07-policy/mqc/car/">CAR 分类限速</a>
-
-  
   
   
   
@@ -2226,15 +2646,133 @@
   
   
   
+  <details class="manual-category">
+    <summary>NAT</summary>
+    <div class="manual-children">
+      
+<a href="../../../07-policy/nat/">介绍</a>
+
+      
   
-<a href="../../../07-policy/nat/">NAT</a>
+  
+  
+<a href="../../../07-policy/nat/principles/">地址转换原理</a>
 
   
   
   
   
-<a href="../../../07-policy/control-plane-policy/">Control-Plane Policy</a>
+<a href="../../../07-policy/nat/objects-rules/">地址池、匹配对象与策略规则</a>
 
+  
+  
+  
+  
+<a href="../../../07-policy/nat/source-nat/">源 NAT 与 PAT</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/nat/destination-nat/">目的 NAT 与端口发布</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/nat/static-nat/">静态前缀映射</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/nat/no-nat/">No-NAT 转换例外</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/nat/twice-nat-hairpin/">Twice NAT 双向转换</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/nat/hairpin/">NAT 回流</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/nat/sessions-statistics/">会话、统计与维护</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>Control-Plane Policy</summary>
+    <div class="manual-children">
+      
+<a href="../../../07-policy/control-plane-policy/">概览</a>
+
+      
+  
+  
+  
+<a href="../../../07-policy/control-plane-policy/introduction/">功能介绍</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/control-plane-policy/principles/">实现原理</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/control-plane-policy/configuration/">地址集、端口集与策略配置</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/control-plane-policy/statistics/">命中统计与结果验证</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/control-plane-policy/maintenance/">定时恢复与注意事项</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/control-plane-policy/extended-matches/">扩展匹配与 Link 策略</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/control-plane-policy/linux-nat/">Linux NAT</a>
+
+  
+  
+  
+  
+<a href="../../../07-policy/control-plane-policy/conntrack-permit/">连接状态放行</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -2477,12 +3015,12 @@
 <h1>AmneziaWG 版本差异与参数对照<a class="headerlink" href="#amneziawg" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>功能介绍<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p>AmneziaWG 的协议代际、客户端应用版本和 VortexROS 系统版本是三个不同的编号。对接时以对端实际使用的报文参数为准，不能只看应用名称。VortexROS <code class="docutils literal notranslate"><span class="pre">0.1.0-dev</span></code> 的 r20 提供以下参数能力；本机没有 <code class="docutils literal notranslate"><span class="pre">amneziawg</span> <span class="pre">version</span></code> 命令，通过不同 Profile 表达所需的参数组合。</p>
+<p>AmneziaWG 的协议代际、客户端应用版本和 VortexROS 系统版本是三个不同的编号。对接时以对端实际使用的报文参数为准，不能只看应用名称。VortexROS 当前版本提供以下参数能力；本机没有 <code class="docutils literal notranslate"><span class="pre">amneziawg</span> <span class="pre">version</span></code> 命令，通过不同 Profile 表达所需的参数组合。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>协议代际</p></th>
 <th class="head"><p>配置上的主要区别</p></th>
-<th class="head"><p>r20 对应能力</p></th>
+<th class="head"><p>当前版本对应能力</p></th>
 </tr>
 </thead>
 <tbody>
@@ -2508,7 +3046,7 @@
 </tr>
 </tbody>
 </table>
-<p>代际差异参考<a class="reference external" href="https://github.com/amnezia-vpn/amneziawg-tools/releases">官方工具发布记录</a>、<a class="reference external" href="https://docs.amnezia.org/documentation/amnezia-wg/">官方协议说明</a>和<a class="reference external" href="https://github.com/amnezia-vpn/amneziawg-go#configuration">官方 3.x 参数说明</a>。上表的“支持”表示 r20 提供对应的配置与报文机制，并不代表任意版本的手机、桌面客户端都已逐个互通验证。对端还须支持实际启用的参数、地址族与取值。</p>
+<p>代际差异参考<a class="reference external" href="https://github.com/amnezia-vpn/amneziawg-tools/releases">官方工具发布记录</a>、<a class="reference external" href="https://docs.amnezia.org/documentation/amnezia-wg/">官方协议说明</a>和<a class="reference external" href="https://github.com/amnezia-vpn/amneziawg-go#configuration">官方 3.x 参数说明</a>。上表的“支持”表示当前版本提供对应的配置与报文机制，并不代表任意版本的手机、桌面客户端都已逐个互通验证。对端还须支持实际启用的参数、地址族与取值。</p>
 </section>
 <section id="cli">
 <h2>参数与 CLI 对照<a class="headerlink" href="#cli" title="Link to this heading"></a></h2>
@@ -2662,21 +3200,21 @@ return
 <section id="id5">
 <h3>对接 3.0 / 3.1<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
 <p>需要 Header Protection 时，双方使用相同的密钥，S1–S4 均至少 12 字节。以官方当前推荐的兼容 Header 值 1、2、3、4 对接；<code class="docutils literal notranslate"><span class="pre">RandomTrailers</span></code> 启用时采用相同的 S1–S4 长度，减少消息分类歧义。<a class="reference external" href="https://docs.amnezia.org/documentation/amnezia-wg/#how-it-works">官方参数约束</a></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>amneziawg profile AWG31
- padding init 16
- padding response 16
- padding cookie 16
- padding transport 16
- header init 1 1
- header response 2 2
- header cookie 3 3
- header transport 4 4
- header-protection &lt;SHARED-HEADER-PROTECTION-KEY&gt;
- padding content 4 16
- timing rekey-timeout 4 6
- random-trailers enable
-#
-return
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">amneziawg profile AWG31</span>
+<span class="w"> </span><span class="na">padding init 16</span>
+<span class="w"> </span><span class="na">padding response 16</span>
+<span class="w"> </span><span class="na">padding cookie 16</span>
+<span class="w"> </span><span class="na">padding transport 16</span>
+<span class="w"> </span><span class="na">header init 1 1</span>
+<span class="w"> </span><span class="na">header response 2 2</span>
+<span class="w"> </span><span class="na">header cookie 3 3</span>
+<span class="w"> </span><span class="na">header transport 4 4</span>
+<span class="w"> </span><span class="na">header-protection &lt;SHARED-HEADER-PROTECTION-KEY&gt;</span>
+<span class="w"> </span><span class="na">padding content 4 16</span>
+<span class="w"> </span><span class="na">timing rekey-timeout 4 6</span>
+<span class="w"> </span><span class="na">random-trailers enable</span>
+<span class="c1">#</span>
+<span class="na">return</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">&lt;SHARED-HEADER-PROTECTION-KEY&gt;</span></code> 必须替换为双方共同持有的实际 Base64 密钥。对端仅使用 3.0 参数时，不配置 3.1 的尾部填充和 Cookie 开关。<code class="docutils literal notranslate"><span class="pre">RandomTrailers</span></code> 会影响接收报文格式，两端应一致；<code class="docutils literal notranslate"><span class="pre">DisableCookies</span></code> 是本地 Cookie Reply 行为，不要求为了对齐版本而一律启用。<a class="reference external" href="https://github.com/amnezia-vpn/amneziawg-go#configuration">官方接收约定</a></p>
@@ -2693,8 +3231,8 @@ display interface Tunnel20
 <p>先核对 Profile 的填充、Header 范围和开关，再用新流量触发握手，核对接口收发和两端业务。Tunnel 为 UP、配置可见或客户端显示已连接，都不能替代双向内层业务验证。完整的外层、内层与对端配置见<a class="reference internal" href="../cases/example-1/"><span class="std std-doc">固定对端案例</span></a>和<a class="reference internal" href="../cases/example-2/"><span class="std std-doc">主动端与漫游应答端</span></a>。</p>
 <p>普通 WireGuard 使用独立的 <code class="docutils literal notranslate"><span class="pre">tunnel-protocol</span> <span class="pre">wireguard</span></code>。需要与普通 WireGuard 对接时，优先按该功能页配置，不要依靠遗留 Profile 中的默认值猜测是否已关闭全部额外机制。</p>
 </section>
-<section id="r20">
-<h2>r20 参数组合实测<a class="headerlink" href="#r20" title="Link to this heading"></a></h2>
+<section id="id7">
+<h2>当前版本参数组合实测<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
 <p>同一对设备分别应用下列代际的参数组合。每组均双向测试隧道地址和远端 LoopBack0，IPv4、IPv6 每次各发送3个请求。它验证本机按这些参数收发，不扩大为所有第三方应用版本的认证清单。</p>
 <table class="docutils align-default">
 <thead>
@@ -2727,8 +3265,8 @@ display interface Tunnel20
 </tbody>
 </table>
 <p>各组合的 Profile 查询实测如下。为方便比较，本组均用名称 <code class="docutils literal notranslate"><span class="pre">LINK</span></code>；在自己的网络中可以按代际使用不同 Profile 名称。</p>
-<section id="id7">
-<h3>1.0 参数回显<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<section id="id8">
+<h3>1.0 参数回显<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display amneziawg profile LINK
 AmneziaWG Profile : LINK
   Junk : count 3, size 16-48
@@ -2748,8 +3286,8 @@ AmneziaWG Profile : LINK
 </pre></div>
 </div>
 </section>
-<section id="id8">
-<h3>1.5 参数回显<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<section id="id9">
+<h3>1.5 参数回显<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display amneziawg profile LINK
 AmneziaWG Profile : LINK
   Junk : count 3, size 16-48
@@ -2770,8 +3308,8 @@ AmneziaWG Profile : LINK
 </pre></div>
 </div>
 </section>
-<section id="id9">
-<h3>2.0 参数回显<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<section id="id10">
+<h3>2.0 参数回显<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display amneziawg profile LINK
 AmneziaWG Profile : LINK
   Junk : count 3, size 16-48
@@ -2791,8 +3329,8 @@ AmneziaWG Profile : LINK
 </pre></div>
 </div>
 </section>
-<section id="id10">
-<h3>3.0 参数回显<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<section id="id11">
+<h3>3.0 参数回显<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display amneziawg profile LINK
 AmneziaWG Profile : LINK
   Junk : count 3, size 16-48
@@ -2812,8 +3350,8 @@ AmneziaWG Profile : LINK
 </pre></div>
 </div>
 </section>
-<section id="id11">
-<h3>3.1 参数回显<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<section id="id12">
+<h3>3.1 参数回显<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display amneziawg profile LINK
 AmneziaWG Profile : LINK
   Junk : count 3, size 16-48

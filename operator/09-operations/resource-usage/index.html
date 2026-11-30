@@ -60,6 +60,90 @@
   
   
   <details class="manual-category">
+    <summary>基本系统设置</summary>
+    <div class="manual-children">
+      
+<a href="../../../examples/basic-system/">概览</a>
+
+      
+  
+  
+  
+<a href="../../02-system-services/identity/cases/name-timezone/">保存设备名称与时区并重启核对</a>
+
+  
+  
+  
+  
+<a href="../../01-cli/configuration-files/cases/save-load-next-startup/">保存、加载与选择下次启动配置</a>
+
+  
+  
+  
+  
+<a href="../../02-system-services/licensing/cases/license-request-validation/">导出授权申请并识别错误的导入文件</a>
+
+  
+  
+  
+  
+<a href="../../02-system-services/license/cases/signed-import/">离线授权申请与有效文件导入</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>本地 AAA 与用户权限</summary>
+    <div class="manual-children">
+      
+<a href="../../../examples/local-aaa/">概览</a>
+
+      
+  
+  
+  
+<a href="../../02-system-services/local-aaa/cases/levels-and-state/">本地权限等级、账户停用与恢复</a>
+
+  
+  
+  
+  
+<a href="../../02-system-services/local-aaa/cases/delete-user/">本地账户创建、查询与删除</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>OpenSSH</summary>
+    <div class="manual-children">
+      
+<a href="../../../examples/openssh/">概览</a>
+
+      
+  
+  
+  
+<a href="../../02-system-services/ssh/cases/authentication-methods/">密码、公钥任选与 RSA 加密码双因素</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
     <summary>接口</summary>
     <div class="manual-children">
       
@@ -111,6 +195,18 @@
 
     </div>
   </details>
+  
+  
+  
+  
+<a href="../../03-interfaces-l2/flow-steering/cases/gre-inner-flow/">GRE 内层多流的软件 Flow Steering</a>
+
+  
+  
+  
+  
+<a href="../../03-interfaces-l2/hardware-offload/cases/gso-lifecycle/">查询实际卸载能力并关闭、恢复 GSO</a>
+
   
   
 
@@ -220,9 +316,59 @@
 
   
   
+  
+  
+<a href="../../03-interfaces-l2/bridge-domain/cases/same-number-gateway-states/">同号 VLAN 与独立桥域的网关状态</a>
+
+  
+  
 
     </div>
   </details>
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>IP 接入</summary>
+    <div class="manual-children">
+      
+<a href="../../../examples/ip-access/">概览</a>
+
+      
+  
+  
+  
+<a href="../../04-ip-routing/ip-access/cases/dual-stack-addresses/">IPv4 主从地址与多个 IPv6 地址</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/ip-access/cases/urpf-strict-loose/">双栈 uRPF 严格与宽松模式</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/ip-access/cases/icmp-local-reply/">限制本机 ICMP 应答并保留过境转发</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/ipv6-pathmtu/cases/packet-too-big/">真实 Packet Too Big 与路径 MTU 学习</a>
+
+  
+  
+  
+  
+<a href="../../03-interfaces-l2/ip-addresses/cases/remove-additional-addresses/">附加 IPv4、IPv6 地址的增加与撤销</a>
+
   
   
 
@@ -405,6 +551,12 @@
   </details>
   
   
+  
+  
+<a href="../../04-ip-routing/vpn-instance/cases/overlapping-addresses/">两个 VPN 使用重叠地址并保持隔离</a>
+
+  
+  
 
     </div>
   </details>
@@ -449,6 +601,12 @@
   
   
 <a href="../../05-dynamic-routing/ospf/cases/vpn-adjacency/">在管理 VPN 内建立独立 OSPF 邻居</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/ospf-redistribution-lifecycle/">OSPF 与 OSPFv3 重分发策略热改、撤销和恢复</a>
 
   
   
@@ -648,7 +806,7 @@
   
   
   <details class="manual-category">
-    <summary>BFD 快速故障检测</summary>
+    <summary>BFD</summary>
     <div class="manual-children">
       
 <a href="../../../examples/05-dynamic-routing-bfd/">概览</a>
@@ -1024,7 +1182,16 @@
   
   
   <details class="manual-category">
-    <summary>接口 QoS 限速</summary>
+    <summary>QOS</summary>
+    <div class="manual-children">
+      
+<a href="../../../examples/qos/">概览</a>
+
+      
+  
+  
+  <details class="manual-category">
+    <summary>接口限速</summary>
     <div class="manual-children">
       
 <a href="../../../examples/07-policy-interface-qos/">概览</a>
@@ -1034,6 +1201,17 @@
   
   
 <a href="../../07-policy/interface-qos/cases/outbound-car/">三层出口限速与撤销</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  
+<a href="../../../examples/qos-mqc-rate-limit/">MQC 限速</a>
 
   
   
@@ -1121,6 +1299,54 @@
 
   
   
+  
+  
+<a href="../../07-policy/nat/cases/source-no-pat/">地址池源 NAT 保留端口</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/cases/no-nat-exception/">No-NAT 例外与普通 PAT 共存</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/cases/static-prefix/">静态前缀 NAT 的正反向转换</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/cases/port-publish/">DNAT 发布 TCP 服务</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/cases/twice-nat/">Twice NAT 同时转换源和目的</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/cases/hairpin-published-service/">内侧客户端通过发布地址访问自身服务</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/cases/session-quota-expiry/">策略会话配额、撤销与 ICMP 空闲到期</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/cases/udp-tcp-idle-timeouts/">UDP 空闲回收与 TCP 活动、关闭超时</a>
+
+  
+  
 
     </div>
   </details>
@@ -1138,6 +1364,24 @@
   
   
 <a href="../../07-policy/control-plane-policy/cases/dual-stack-input/">双栈本机访问控制与过境转发</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/cases/linux-dual-stack-nat/">Linux 双栈 SNAT、masquerade 与 DNAT</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/cases/conntrack-established-related/">双栈连接状态放行与链首优先级</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/cases/output-sets-repair/">本机出口策略、集合、限速与规则恢复</a>
 
   
   
@@ -1210,6 +1454,26 @@
   </details>
   
   
+  
+  <details class="manual-category">
+    <summary>DHCPv4 客户端</summary>
+    <div class="manual-children">
+      
+<a href="../../../examples/08-network-services-dhcpv4-client/">概览</a>
+
+      
+  
+  
+  
+<a href="../../08-network-services/dhcpv4-client/cases/lease-options-route-shutdown/">地址租约、选项、默认路由与客户端停用</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
 
     </div>
   </details>
@@ -1245,6 +1509,18 @@
 
   
   
+  
+  
+<a href="../../08-network-services/dhcpv6-client/cases/pd-only-renew-shutdown/">只请求 PD 的续租与客户端停用清理</a>
+
+  
+  
+  
+  
+<a href="../../08-network-services/dhcpv6-client/cases/pd-renew-withdraw/">PD-only 自动续租与服务端撤销前缀</a>
+
+  
+  
 
     </div>
   </details>
@@ -1271,9 +1547,21 @@
 
   
   
+  
+  
+<a href="../../08-network-services/dhcpv6-relay/cases/runtime-query/">双栈 DHCP 中继的运行状态查询</a>
+
+  
+  
 
     </div>
   </details>
+  
+  
+  
+  
+<a href="../../08-network-services/dhcpv6-server/cases/pd-pool-query/">委派前缀池与客户端租约查询</a>
+
   
   
 
@@ -1379,6 +1667,12 @@
 
   
   
+  
+  
+<a href="../../08-network-services/snmp/cases/link-notifications/">接收真实接口 LinkDown 与 LinkUp 通知</a>
+
+  
+  
 
     </div>
   </details>
@@ -1396,6 +1690,18 @@
   
   
 <a href="../../operations/logs/cases/example-2/">用接口变更核对日志与告警</a>
+
+  
+  
+  
+  
+<a href="../logging/cases/routing-bfd-vrrp/">路由、BFD 与双栈 VRRP 的状态日志</a>
+
+  
+  
+  
+  
+<a href="../logging/cases/bgp-ssh-audit/">BGP 状态与 SSH 登录失败查询</a>
 
   
   
@@ -1439,6 +1745,30 @@
   </details>
   
   
+  
+  
+<a href="../backup-support/cases/encrypted-export/">加密备份导出、SCP 传输与离线解密</a>
+
+  
+  
+  
+  
+<a href="../network-tools/cases/tracert-mtr/">直连网络的 Tracert 与 MTR</a>
+
+  
+  
+  
+  
+<a href="../factory-reset/cases/initial-password/">出厂恢复、空配置启动与首次改密</a>
+
+  
+  
+  
+  
+<a href="../../../installation/system-recovery/cases/offline-verification/">串口救援、验签与日志导出</a>
+
+  
+  
 
     </div>
   </details>
@@ -1471,6 +1801,12 @@
   
   
 <a href="../../11-applications/application-network/cases/example-2/">用 Compose 发布容器端口</a>
+
+  
+  
+  
+  
+<a href="../../11-applications/application-network/cases/upgrade-volume/">原生 Docker 命名卷跨系统升级与回退</a>
 
   
   
@@ -1648,9 +1984,41 @@
   
   
   
-  
-<a href="../../02-system-services/local-aaa/">本地 AAA 与用户权限</a>
+  <details class="manual-category">
+    <summary>本地 AAA 与用户权限</summary>
+    <div class="manual-children">
+      
+<a href="../../02-system-services/local-aaa/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../02-system-services/local-aaa/principles/">认证与授权原理</a>
+
+  
+  
+  
+  
+<a href="../../02-system-services/local-aaa/users/">本地用户与口令</a>
+
+  
+  
+  
+  
+<a href="../../02-system-services/local-aaa/authorization/">权限等级与服务授权</a>
+
+  
+  
+  
+  
+<a href="../../02-system-services/local-aaa/verification/">账户与登录核查</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -1703,6 +2071,12 @@
   
   
 <a href="../../03-interfaces-l2/physical-interfaces/">物理接口与硬件卸载</a>
+
+  
+  
+  
+  
+<a href="../../03-interfaces-l2/flow-steering/">Flow Steering</a>
 
   
   
@@ -1984,9 +2358,41 @@
   
   
   
-  
-<a href="../../05-dynamic-routing/bfd/">BFD 快速故障检测</a>
+  <details class="manual-category">
+    <summary>BFD</summary>
+    <div class="manual-children">
+      
+<a href="../../05-dynamic-routing/bfd/">介绍</a>
 
+      
+  
+  
+  
+<a href="../../05-dynamic-routing/bfd/principles/">会话与协议原理</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/bfd/static/">静态 BFD 会话</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/bfd/dynamic/">动态 BFD 与路由联动</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/bfd/verification/">查询、统计与故障定位</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -2144,9 +2550,29 @@
   
   
   
-  
-<a href="../../07-policy/interface-qos/">接口 QoS 限速</a>
+  <details class="manual-category">
+    <summary>QOS</summary>
+    <div class="manual-children">
+      
+<a href="../../topics/qos/">概览</a>
 
+      
+  
+  
+  
+<a href="../../07-policy/interface-qos/">接口限速</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/mqc/car/">MQC 限速</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -2178,12 +2604,6 @@
 <a href="../../07-policy/mqc/behavior/">概览</a>
 
       
-  
-  
-  
-<a href="../../07-policy/mqc/car/">CAR 分类限速</a>
-
-  
   
   
   
@@ -2226,15 +2646,133 @@
   
   
   
+  <details class="manual-category">
+    <summary>NAT</summary>
+    <div class="manual-children">
+      
+<a href="../../07-policy/nat/">介绍</a>
+
+      
   
-<a href="../../07-policy/nat/">NAT</a>
+  
+  
+<a href="../../07-policy/nat/principles/">地址转换原理</a>
 
   
   
   
   
-<a href="../../07-policy/control-plane-policy/">Control-Plane Policy</a>
+<a href="../../07-policy/nat/objects-rules/">地址池、匹配对象与策略规则</a>
 
+  
+  
+  
+  
+<a href="../../07-policy/nat/source-nat/">源 NAT 与 PAT</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/destination-nat/">目的 NAT 与端口发布</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/static-nat/">静态前缀映射</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/no-nat/">No-NAT 转换例外</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/twice-nat-hairpin/">Twice NAT 双向转换</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/hairpin/">NAT 回流</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/nat/sessions-statistics/">会话、统计与维护</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>Control-Plane Policy</summary>
+    <div class="manual-children">
+      
+<a href="../../07-policy/control-plane-policy/">概览</a>
+
+      
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/introduction/">功能介绍</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/principles/">实现原理</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/configuration/">地址集、端口集与策略配置</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/statistics/">命中统计与结果验证</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/maintenance/">定时恢复与注意事项</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/extended-matches/">扩展匹配与 Link 策略</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/linux-nat/">Linux NAT</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/control-plane-policy/conntrack-permit/">连接状态放行</a>
+
+  
+  
+
+    </div>
+  </details>
   
   
   
@@ -2481,20 +3019,58 @@
 <section id="section-operator-09-operations-resource-usage-2">
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-09-operations-resource-usage-2" title="Link to this heading"></a></h2>
 <p>显示 CPU、历史占用、内存和 VPP 运行资源，也可查看 CPU 与 NUMA 拓扑。</p>
+<section id="id2">
+<h3>统计口径<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>查询对象</p></th>
+<th class="head"><p>解释</p></th>
+<th class="head"><p>不应直接推出的结论</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>系统与各 CPU 利用率</p></td>
+<td><p>对比当前值、短期平均及分钟窗口，辨别突发或持续负载。</p></td>
+<td><p>一次高值不能证明持续拥塞；一次低值也不能覆盖业务高峰。</p></td>
+</tr>
+<tr class="row-odd"><td><p>服务用量</p></td>
+<td><p>用于定位主要消耗来源。</p></td>
+<td><p>服务采样与整机窗口不同，不能要求各行随时精确相加。</p></td>
+</tr>
+<tr class="row-even"><td><p>VPP runtime</p></td>
+<td><p>核对工作线程、节点调用和处理成本。</p></td>
+<td><p>DPDK 轮询线程繁忙不等同于已经达到转发瓶颈；结合吞吐、队列及丢弃判断。</p></td>
+</tr>
+<tr class="row-odd"><td><p>系统内存</p></td>
+<td><p>区分设备总量、已用和可用情况。</p></td>
+<td><p>文件缓存可回收，不能把所有缓存都当作泄漏。</p></td>
+</tr>
+<tr class="row-even"><td><p>VPP 与大页</p></td>
+<td><p>核对数据面分配、池容量和实际占用。</p></td>
+<td><p>已预留的大页与应用实际使用的缓冲池不是同一个数值。</p></td>
+</tr>
+<tr class="row-odd"><td><p>CPU / NUMA 拓扑</p></td>
+<td><p>CPU ID 用于绑核，NUMA 信息用于理解内存位置。</p></td>
+<td><p>相同 CPU 编号不代表不同平台有相同插槽或物理核心布局。</p></td>
+</tr>
+</tbody>
+</table>
+<p>采样期间保持业务条件一致。比较优化前后时保留相同报文大小、方向、队列和 CPU 分配，先确认功能和丢包没有变化，再解释利用率差异。</p>
 <p><span id="examples"></span></p>
 </section>
+</section>
 <section id="section-operator-09-operations-resource-usage-3">
-<span id="id2"></span><h2>配置与验证<a class="headerlink" href="#section-operator-09-operations-resource-usage-3" title="Link to this heading"></a></h2>
+<span id="id3"></span><h2>配置与验证<a class="headerlink" href="#section-operator-09-operations-resource-usage-3" title="Link to this heading"></a></h2>
 <section id="section-operator-09-operations-resource-usage-4">
-<span id="id3"></span><h3>操作流程<a class="headerlink" href="#section-operator-09-operations-resource-usage-4" title="Link to this heading"></a></h3>
+<span id="id4"></span><h3>操作流程<a class="headerlink" href="#section-operator-09-operations-resource-usage-4" title="Link to this heading"></a></h3>
 <p><img alt="业务时间窗 → 设备运行统计 → 对照负载" src="../../../_images/cases36.svg" /></p>
 </section>
 <section id="case-conditions-09-operations-resource-usage">
-<span id="id4"></span><h3>配置条件<a class="headerlink" href="#case-conditions-09-operations-resource-usage" title="Link to this heading"></a></h3>
+<span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-09-operations-resource-usage" title="Link to this heading"></a></h3>
 <p>在出现性能问题的业务时间段读取状态。使用数据面查询前确认 VPP 已运行。</p>
 </section>
 <section id="section-operator-09-operations-resource-usage-5">
-<span id="id5"></span><h3>配置步骤<a class="headerlink" href="#section-operator-09-operations-resource-usage-5" title="Link to this heading"></a></h3>
+<span id="id6"></span><h3>配置步骤<a class="headerlink" href="#section-operator-09-operations-resource-usage-5" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display cpu-usage
 display cpu-usage history
 display memory-usage
@@ -2503,7 +3079,7 @@ display memory-usage
 <p>设备使用 DPDK 时进一步查看 VPP 的运行时明细。</p>
 </section>
 <section id="case-verification-09-operations-resource-usage">
-<span id="id6"></span><h3>验证方法<a class="headerlink" href="#case-verification-09-operations-resource-usage" title="Link to this heading"></a></h3>
+<span id="id7"></span><h3>验证方法<a class="headerlink" href="#case-verification-09-operations-resource-usage" title="Link to this heading"></a></h3>
 <p>对照以下命令和预期结果核对设备状态。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display cpu-usage vpp verbose
 display memory-usage vpp verbose
@@ -2515,8 +3091,8 @@ display dataplane memory
 <p><span id="observed"></span></p>
 </section>
 <section id="r4-result-operator-09-operations-resource-usage">
-<span id="id7"></span><h3>CPU 和内存的实测回显<a class="headerlink" href="#r4-result-operator-09-operations-resource-usage" title="Link to this heading"></a></h3>
-<p>r4 虚拟机在启动后不久查询。当前和五秒利用率已有读数，一分钟、五分钟的采样窗口尚未填满。内存量和比例以当前设备为准。</p>
+<span id="id8"></span><h3>CPU 和内存的实测回显<a class="headerlink" href="#r4-result-operator-09-operations-resource-usage" title="Link to this heading"></a></h3>
+<p>示例设备虚拟机在启动后不久查询。当前和五秒利用率已有读数，一分钟、五分钟的采样窗口尚未填满。内存量和比例以当前设备为准。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display cpu-usage
 CPU utilization statistics at 2026-11-26 20:57:44.857
 System CPU use rate is : 8%
@@ -2536,12 +3112,282 @@ Memory Using Percentage Is: 39%
 </section>
 </section>
 <section id="section-operator-09-operations-resource-usage-6">
-<span id="id8"></span><h2>注意事项<a class="headerlink" href="#section-operator-09-operations-resource-usage-6" title="Link to this heading"></a></h2>
+<span id="id9"></span><h2>注意事项<a class="headerlink" href="#section-operator-09-operations-resource-usage-6" title="Link to this heading"></a></h2>
 <p>比较结果时采用一致的时间窗和流量负载。仅在 VPP 运行时查看相应数据面统计。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-09-operations-resource-usage">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-09-operations-resource-usage">验证配置</a></p>
+</section>
+<section id="id10">
+<h2>当前版本资源查询实测<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<p>以下来自同一台已安装的当前版本虚拟机。数值反映该次采样，不是吞吐基准。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display cpu-usage
+CPU utilization statistics at 2026-11-29 15:38:24.053
+System CPU use rate is : 30%
+CPU utilization for five seconds: 30%   one minute: 27%   five minutes: 26%
+Max CPU Usage : 59%
+Max CPU Usage Stat. Time : 2026-11-29 15:28:38.053
+---------------------------
+ServiceName      UseRate
+---------------------------
+SYSTEM               30%
+---------------------------
+CPU Usage Details
+---------------------------------------------------------------------
+CPU        Current  FiveSec   OneMin  FiveMin     Max  MaxTime
+---------------------------------------------------------------------
+cpu0            8%       7%       2%       1%     68%  2026-11-29 15:28:38
+cpu1            2%       4%       4%       4%    100%  2026-11-29 15:23:13
+cpu2          100%     100%     100%     100%    100%  2026-11-29 15:23:15
+cpu3            6%       7%       2%       1%     88%  2026-11-29 15:25:34
+---------------------------------------------------------------------
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display cpu-usage history
+100%|
+ 95%|
+ 90%|
+ 85%|
+ 80%|
+ 75%|
+ 70%|
+ 65%|
+ 60%|
+ 55%|
+ 50%|
+ 45%|
+ 40%|
+ 35%|
+ 30%|
+ 25%|                                             HHHHHHHHHHHHHHH
+ 20%|                                             HHHHHHHHHHHHHHH
+ 15%|                                             HHHHHHHHHHHHHHH
+ 10%|                                             HHHHHHHHHHHHHHH
+  5%|                                             HHHHHHHHHHHHHHH
+     ---------+---------+---------+---------+---------+---------+&gt;
+              10        20        30        40        50        60
+        System CPU usage for the last 60 minutes (per minute)
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display cpu-usage vpp verbose
+CPU Usage Stat. Cycle: 0.5 (Second)
+-------------------------------------------------------------------------------
+CPU     Thread                   Usage
+-------------------------------------------------------------------------------
+1       dpdk-intr                  0.0%
+1       vpp_main                  12.0%
+2       vpp_wk_0                 100.0%
+-------------------------------------------------------------------------------
+VPP Thread Average Usage : 37.3%
+Host Average CPU Usage   : 26.3%
+
+Control-plane process usage
+-------------------------------------------------------------------------------
+CPU     Process                  Usage
+-------------------------------------------------------------------------------
+-       vortexrosd                 1.3%
+-------------------------------------------------------------------------------
+
+Worker  Vector-rate
+-------------------------------------------------------------------------------
+0       1
+-------------------------------------------------------------------------------
+Workers           : 1
+Vector rate       : 0
+Input rate        : 0
+Forwarding load   : idle
+
+Thread 0 vpp_main (lcore 1)
+Time 919.1, 10.000000 sec internal node vector rate 0.00 loops/sec 659989.98
+  vector rates in 0.0000e0, out 8.7540e-3, drop 0.0000e0, punt 0.0000e0
+---more---                       Name                 State         Calls          Vectors        Suspends      Packet-Clocks   Vectors/Call
+Ethernet0-output                 active                  6               6               0          3.94e6            1.00
+Ethernet0-tx                     active                  6               6               0          9.60e4            1.00
+Ethernet1-output                 active                  2               2               0          3.72e3            1.00
+Ethernet1-tx                     active                  2               2               0          9.96e4            1.00
+acl-plugin-fa-cleaner-process "event wait"               0               0               7          1.56e5            0.00
+acl-plugin-fa-worker-cleaner-pinterrupt wa               6               0               0          1.61e5            0.00
+admin-up-down-process         "event wait"               0               0               1          1.30e5            0.00
+api-rx-from-ring                "running"                0               0            4031          3.03e5            0.00
+awg-timer-manager              "any wait"                0               0           90644          3.16e3            0.00
+bfd-process                   "event wait"               0               0               1          9.81e4            0.00
+bond-process                  "event wait"               0               0               1          4.34e5            0.00
+deleted-548                   "not started               1               0               0          1.62e5            0.00
+dpdk-process                   "any wait"                0               0            1356          4.26e5            0.00
+fib-walk                       "any wait"                0               0             457          1.34e4            0.00
+flow-report-process            "any wait"                0               0               1          9.91e4            0.00
+gso-ip6                          active                  4               4               0          5.04e3            1.00
+interface-output                 active                  4               4               0          2.41e4            1.00
+ip-neighbor-event             "event wait"               0               0               1          9.61e4            0.00
+ip4-full-reassembly-expire-wal "any wait"                0               0           18243          5.45e3            0.00
+ip4-neighbor-age-process       "any wait"                0               0               2          6.04e4            0.00
+ip4-sv-reassembly-expire-walk  "any wait"                0               0              92          1.03e4            0.00
+ip6-dad-process                "any wait"                0               0               1          4.68e5            0.00
+ip6-full-reassembly-expire-wal "any wait"                0               0           18243          9.73e3            0.00
+ip6-mld-process                "any wait"                0               0             913          6.18e3            0.00
+ip6-neighbor-age-process       "any wait"                0               0               2          4.92e4            0.00
+ip6-ra-process                 "any wait"                0               0             913          6.37e3            0.00
+ip6-rewrite-mcast                active                  6               6               0          4.81e6            1.00
+ip6-rs-process                 "any wait"                0               0               1          9.80e4            0.00
+ip6-sv-reassembly-expire-walk  "any wait"                0               0              92          1.46e4            0.00
+---more---          l2-arp-term-publisher         "event wait"               0               0               1          9.59e4            0.00
+l2fib-mac-age-scanner-process "event wait"               0               0               1          1.05e5            0.00
+lcp-vrrp-reconcile             "any wait"                0               0           36461          3.38e4            0.00
+linux-cp-l2-events            "event wait"               0               0               1          1.21e5            0.00
+linux-cp-native-mdb-process   "event wait"               0               0               1          1.15e5            0.00
+linux-cp-netlink-process       "any wait"                0               0             132          2.37e6            0.00
+lldp-process                  "event wait"               0               0               1          1.47e7            0.00
+memif-process                 "event wait"               0               0               1          1.20e5            0.00
+nat-policy-dynamic-refresh-pro "any wait"                0               0             913          6.83e3            0.00
+nat-policy-expire-process      "any wait"                0               0             183          2.32e4            0.00
+rd-cp-process                  "any wait"                0               0               1          1.15e5            0.00
+startup-config-process        "not started               1               0               1          1.43e5            0.00
+statseg-collector-process      "suspended"               0               0              92          4.40e6            0.00
+unix-cli-new-session          "event wait"               0               0               7          1.04e4            0.00
+unix-cli-process-0            "not started               2               0               4          3.84e5            0.00
+vpe-link-state-process        "event wait"               0               0              18          6.45e4            0.00
+wg-timer-manager               "any wait"                0               0           90644          3.17e3            0.00
+---------------
+Thread 1 vpp_wk_0 (lcore 2)
+Time 919.1, 10.000000 sec internal node vector rate 0.00 loops/sec 5210477.31
+  vector rates in 4.9058e2, out 4.9049e2, drop 3.7042e-2, punt 0.0000e0
+             Name                 State         Calls          Vectors        Suspends      Packet-Clocks   Vectors/Call
+Ethernet0-output                 active              10877           38200               0          2.55e2            3.51
+Ethernet0-tx                     active              10877           38143               0          1.55e4            3.51
+Ethernet1-output                 active             213230          412671               0          2.21e2            1.94
+Ethernet1-tx                     active             213230          412671               0          4.87e3            1.94
+acl-plugin-fa-worker-cleaner-pinterrupt wa               6               0               0          5.62e4            0.00
+arp-input                        active                  6               6               0          2.41e4            1.00
+arp-reply                        active                  6               6               0          3.83e4            1.00
+dpdk-input                       polling        4525514084          450843               0          1.78e6            0.00
+---more---          drop                             active                 34              34               0          2.03e4            1.00
+error-drop                       active                 34              34               0          6.52e3            1.00
+ethernet-input                   active             224139          450903               0          4.94e2            2.01
+gso-ip4                          active             223585          450807               0          1.87e2            2.02
+gso-ip6                          active                 23              23               0          1.05e4            1.00
+icmp6-router-solicitation        active                  2               2               0          8.35e4            1.00
+interface-output                 active             223616          450838               0          1.42e2            2.02
+ip4-drop                         active                  4               4               0          2.63e4            1.00
+ip4-glean                        active                  4               4               0          2.65e4            1.00
+ip4-input                        active             222639          450811               0          2.64e2            2.02
+ip4-lookup                       active             194918          393761               0          2.23e2            2.02
+ip4-rewrite                      active             223585          450807               0          2.82e2            2.02
+ip4-sv-reassembly-feature        active             104366          215719               0          2.63e2            2.07
+ip6-dvr-dpo                      active                  2               2               0          9.71e3            1.00
+ip6-dvr-reinject                 active                  2               2               0          7.95e3            1.00
+ip6-icmp-input                   active                  2               2               0          1.00e4            1.00
+ip6-input                        active                 83              86               0          1.29e4            1.04
+ip6-mfib-forward-lookup          active                  2               2               0          7.97e4            1.00
+ip6-mfib-forward-rpf             active                  2               2               0          4.33e4            1.00
+ip6-not-enabled                  active                 24              24               0          7.04e3            1.00
+ip6-punt                         active                  2               2               0          1.16e5            1.00
+ip6-punt-redirect                active                  2               2               0          3.58e3            1.00
+ip6-receive                      active                  2               2               0          1.67e5            1.00
+ip6-replicate                    active                  2               2               0          4.65e4            1.00
+linux-cp-arp-phy                 active                  6               6               0          1.05e5            1.00
+linux-cp-punt-l3                 active                  2               2               0          6.67e4            1.00
+linux-cp-ra-phy                  active                 26              26               0          1.65e4            1.00
+linux-cp-xc-ip6                  active                 57              60               0          5.92e3            1.05
+lookup-ip4-dst                   active              28671           57050               0          2.77e2            1.99
+mqc-input-ip4                    active              28671           57050               0          8.62e2            1.99
+---more---          nat-policy-ip4-in                active              75695          158669               0          5.22e2            2.10
+nat-policy-ip4-out               active             187106          366420               0          7.09e2            1.96
+tap-input                        polling        4525106182              60               0          6.69e9            0.00
+tap4096-output                   active                  4               4               0          2.37e3            1.00
+tap4096-tx                       active                  4               4               0          3.45e5            1.00
+tap4097-output                   active                  4               4               0          7.24e3            1.00
+tap4097-tx                       active                  4               4               0          9.85e4            1.00
+
+   Count                  Node                              Reason               Severity
+    366420         nat-policy-ip4-out                     processed                error
+    118553         nat-policy-ip4-out                    session hit               error
+     55814         nat-policy-ip4-out                   static-nat hit             error
+         4         nat-policy-ip4-out                  session created             error
+     55328         nat-policy-ip4-out                      rule hit                error
+    247867         nat-policy-ip4-out             shared parse metadata fill       error
+    158669         nat-policy-ip4-in                      processed                error
+    149859         nat-policy-ip4-in                     session hit               error
+      4600         nat-policy-ip4-in                    static-nat hit             error
+         4         nat-policy-ip4-in                   session created             error
+         4         nat-policy-ip4-in                       rule hit                error
+      8810         nat-policy-ip4-in              shared parse metadata fill       error
+     57050           mqc-input-ip4                      MQC processed              error
+     57050           mqc-input-ip4                    MQC class matched            error
+        24             dpdk-input                          no error                error
+         6             arp-reply             ARP request IP4 source address lear   info
+         4             ip4-glean                      ARP requests sent            info
+        57            Ethernet0-tx            Tx packet drops (dpdk tx failure)    error
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display memory-usage
+Memory utilization statistics at 2026-11-29 15:38:28.701
+System Total Memory Is: 3226988 kbytes
+Total Memory Used Is: 561604 kbytes
+Memory Using Percentage Is: 17%
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display memory-usage vpp verbose
+Memory usage
+-------------------------------------------------------------------------------
+Heap                 Total          Used           Free           Used%
+-------------------------------------------------------------------------------
+main-0               1.00 GB        105.91 MB      918.09 MB      10.3%
+stat-0               128.00 MB      852.14 KB      127.16 MB      0.7%
+Total                1.12 GB        106.74 MB      1.02 GB        9.3%
+-------------------------------------------------------------------------------
+Process RSS        : 143.35 MB
+Process VSZ        : 81.30 GB
+
+Buffer pools
+-------------------------------------------------------------------------------
+Pool                 Available      Used           Cached
+-------------------------------------------------------------------------------
+default-numa-0       31541          2046           12
+-------------------------------------------------------------------------------
+API segment
+base 0x13004b000, size 16m, locked, name 'svm data'
+  page stats: page-size 4K, total 4096, populated 102, not-populated 3994
+    numa 0: 102 pages, 408k bytes
+  total: 16.00M, used: 1.50M, free: 14.50M, trimmable: 14.50M
+    free chunks 4 free fastbin blks 0
+    max total allocated 16.00M
+Stats segment
+base 0x7f29e4508000, size 128.00m, locked, name 'stat segment'
+  page stats: page-size 4K, total 32767, populated 315, not-populated 32452
+    numa 0: 315 pages, 1.23m bytes
+  total: 128.00M, used: 852.14K, free: 127.16M, trimmable: 127.15M
+    free chunks 70 free fastbin blks 0
+---more---              max total allocated 128.00M
+  base 0x7f29eff7f000, size 1g, locked, unmap-on-destroy, name 'main heap'
+    page stats: page-size 4K, total 262144, populated 24074, not-populated 238070
+      numa 0: 24074 pages, 94.04m bytes
+    total: 1.00G, used: 106.03M, free: 917.97M, trimmable: 917.47M
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;EDGE-01&gt; display dataplane cpu topological
+CPU NODE SOCKET CORE ONLINE
+  0    0      0    0    yes
+  1    0      0    1    yes
+  2    0      0    2    yes
+  3    0      0    3    yes
+Use CPU IDs for configuration. Same known SOCKET/CORE = SMT siblings.
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;EDGE-01&gt; display dataplane memory
+NUMA memory (KiB)
+  Node              Total           Free
+  0               3226992        2157288
+
+Hugepages by NUMA node
+  Node     Page size      Configured        Total         Free
+  0        2048kB                128          128           87
+
+Global hugepage pools
+  Page size             Total       Free   Reserved
+  2048kB                  128         87          0
+</pre></div>
+</div>
 </section>
 </section>
 
