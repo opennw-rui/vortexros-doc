@@ -102,3 +102,5 @@ Ethernet1  IPv4            client  -             default       running  198.18.8
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-08-network-services-dhcpv4-client">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-08-network-services-dhcpv4-client">验证配置</a></p>
+
+[地址租约、选项、默认路由与客户端停用](dhcpv4-client/cases/lease-options-route-shutdown.md)

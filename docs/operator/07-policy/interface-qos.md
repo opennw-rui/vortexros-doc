@@ -1,12 +1,12 @@
 ---
-nav_title: 接口 QoS 限速
+nav_title: 接口限速
 nav_overview: 介绍
 nav_feature: true
 ---
 
 
 (section-operator-07-policy-interface-qos-1)=
-# 接口 QoS 限速
+# 接口限速
 
 <span id="overview"></span>
 
@@ -81,7 +81,7 @@ display interface Ethernet 1
 VLAN 200 的二层成员口参与转发。在 VLAN 上配置入方向限速、撤销并重新应用后，验证了策略每次都按相应状态生效。若同时设置分类策略，应分别对比匹配流和未匹配流的流量结果。
 
 (r4-result-operator-07-policy-interface-qos)=
-### r4 实包速率
+### 示例设备实包速率
 
 在 VLAN 200 配置 10 Mbps 入向限速，测试按线路速率计算。复验实测如下。撤销并重挂时继续核对相应接口的运行状态及实际转发。
 

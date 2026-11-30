@@ -60,7 +60,7 @@ display vxlan tunnel
 (recorded-result-03-interfaces-l2-bridge-domain)=
 ### 运行查询实测节选
 
-r4 桥域 101 绑定服务 VNI。下例检查桥域状态和其实际绑定值。
+示例设备桥域 101 绑定服务 VNI。下例检查桥域状态和其实际绑定值。
 
 ```text
 <VortexROS> display bridge-domain 101

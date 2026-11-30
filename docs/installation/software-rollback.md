@@ -64,7 +64,7 @@ display health
 (section-installation-software-rollback-6)=
 ### 健康检查失败自动回退的实测回显
 
-r4 试启动时控制层启动失败。设备自动重启并回到已确认的 r3，r3 恢复双栈转发和原管理员登录。回退试启动的日志及随后设备的启动状态如下。
+示例中，新软件试启动时控制层启动失败。设备自动重启并回到之前已确认的软件，恢复双栈转发和原管理员登录。回退试启动的日志及随后设备的启动状态如下。
 
 ```text
 <VortexROS> display logbuffer service image

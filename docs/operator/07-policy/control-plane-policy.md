@@ -1,10 +1,24 @@
 ---
 nav_title: Control-Plane Policy
-nav_overview: 介绍
-nav_feature: true
+nav_overview: 概览
 ---
 
 # Control-Plane Policy
+
+本页说明当前版本的基础过滤能力。[扩展匹配与 Link 策略](control-plane-policy/extended-matches.md)、[Linux NAT](control-plane-policy/linux-nat.md) 和[连接状态放行](control-plane-policy/conntrack-permit.md)分别说明所需命令与使用条件。配置前通过设备的 `?` 帮助确认对应命令可用。
+
+```{toctree}
+:maxdepth: 1
+
+control-plane-policy/introduction
+control-plane-policy/principles
+control-plane-policy/configuration
+control-plane-policy/statistics
+control-plane-policy/maintenance
+control-plane-policy/extended-matches
+control-plane-policy/linux-nat
+control-plane-policy/conntrack-permit
+```
 
 ## 功能介绍
 
@@ -20,7 +34,7 @@ IPv4 用 `control-plane policy ip`，IPv6 用 `control-plane policy ipv6`。每�
 | `forward` | 由 Linux 三层转发的过境流量。 |
 | `output` | 路由器上的 Linux 进程与协议栈发出的流量。 |
 
-本版本按逐包条件匹配，不自动加入已建立连接或关联流量的放行规则。需要的返回路径按相应链和方向显式考虑。
+当前版本默认按逐包条件匹配，不自动放行已建立连接或关联流量。需要状态放行时，显式配置 `action conntrack permit` 或链首的 `default-action conntrack permit`；否则按相应链和方向规划返回路径。
 
 每条链按规则编号顺序查找，执行首条命中的规则。规则的直接地址与引用的同族地址集一起匹配，命中其中一个即可。协议、源地址、目的地址、源端口和目的端口是独立的匹配条件。已填写的条件组都要命中。两族可共用端口集，并分别设置默认动作、限速和计数。
 
@@ -43,17 +57,16 @@ IPv4 用 `control-plane policy ip`，IPv6 用 `control-plane policy ipv6`。每�
 
 先建立同名双栈地址集和共享端口集，再明确放行管理来源及拒绝其余访问 TCP/2222 的来源。
 
-```text
-system-view
+```vortexros-config
 control-plane address-set ip name management
  address 192.0.2.0/24
-quit
+#
 control-plane address-set ipv6 name management
  address 2001:db8:10::/64
-quit
+#
 control-plane port-set name ssh-ports
  port 2222
-quit
+#
 control-plane policy ip
  chain input
   rule 10 name management-ssh
@@ -62,14 +75,12 @@ control-plane policy ip
    destination-port port-set ssh-ports
    action permit
    statistic enable
-  quit
+  #
   rule 20 name deny-other-ssh
    protocol tcp
    destination-port port-set ssh-ports
    action drop
-  quit
- quit
-quit
+#
 control-plane policy ipv6
  chain input
   rule 10 name management-ssh
@@ -78,14 +89,16 @@ control-plane policy ipv6
    destination-port port-set ssh-ports
    action permit
    statistic enable
-  quit
+  #
   rule 20 name deny-other-ssh
    protocol tcp
    destination-port port-set ssh-ports
    action drop
-  quit
- quit
-quit
+#
+return
+```
+
+```vortexros-cli
 commit
 return
 display control-plane policy

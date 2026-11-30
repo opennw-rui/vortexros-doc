@@ -5,8 +5,12 @@
 ```{toctree}
 :maxdepth: 3
 
+/examples/basic-system
+/examples/local-aaa
+/examples/openssh
 /examples/interfaces
 /examples/layer2-switching
+/examples/ip-access
 /examples/topics-arp
 /examples/topics-ipv6
 /examples/static-routing
@@ -19,7 +23,7 @@
 /examples/10-mpls-l3vpn
 /examples/06-tunnels-evpn
 /examples/07-policy-acl
-/examples/07-policy-interface-qos
+/examples/qos
 /examples/07-policy-tcp-mss
 /examples/07-policy-mqc
 /examples/07-policy-nat

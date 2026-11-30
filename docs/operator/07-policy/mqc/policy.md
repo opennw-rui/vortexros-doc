@@ -21,7 +21,7 @@ nav_feature: true
 
 ## 配置与验证
 
-```vortexros-config
+```cfg
 traffic policy WEB-POLICY
  classifier WEB-CLASS behavior WEB-BEHAVIOR precedence 10
 ```
@@ -37,3 +37,5 @@ display traffic policy user-defined WEB-POLICY
 ## 注意事项
 
 删除策略前先撤销接口和 VLAN 引用；删除被引用分类器或行为前先解除策略项。`commit` 激活变更，确认业务后再 `save`。
+
+本页的增量与撤销片段依赖前文已创建的接口、对象和功能，按所述视图追加并提交；它们不代表空设备的完整配置文件。

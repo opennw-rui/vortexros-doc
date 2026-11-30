@@ -42,3 +42,5 @@ display ssh user vortexros login-info failed
 ## 注意事项
 
 先保留 Console，再变更认证方式或撤销密钥。AAA 的权限与允许服务、SSH 用户的服务类型、服务器开关分别控制不同条件，缺少任何所需条件都会拒绝新会话。不要把客户端私钥导入设备。
+
+[任选认证与双因素完整案例](/operator/02-system-services/ssh/cases/authentication-methods.md)。

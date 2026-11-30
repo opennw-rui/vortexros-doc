@@ -64,7 +64,7 @@ display ipv6 routing-table vpn-instance BLUE
 (lab-result-operator-04-ip-routing-ipv6-path-mtu)=
 ### 路径 MTU 缓存为空时的回显
 
-在 r4 的测试实例中，查询时尚无会话触发路径 MTU 缓存，设备仅显示列名。应在实际收到 IPv6 Packet Too Big 并形成有效条目后，再按目的地址和 VPN 实例核对 Path MTU。
+在示例设备的测试实例中，查询时尚无会话触发路径 MTU 缓存，设备仅显示列名。应在实际收到 IPv6 Packet Too Big 并形成有效条目后，再按目的地址和 VPN 实例核对 Path MTU。
 
 ```text
 <VortexROS> display ipv6 pathmtu
@@ -82,3 +82,5 @@ IPv6 Address  Path MTU  VPN-Instance  Table ID
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-04-ip-routing-ipv6-path-mtu">查询准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-04-ip-routing-ipv6-path-mtu">验证结果</a></p>
+
+[真实 Packet Too Big 案例](ipv6-pathmtu/cases/packet-too-big.md)包含完整三角色配置、瓶颈 MTU 1280、Linux 路径缓存学习及减小报文后的实际应答。

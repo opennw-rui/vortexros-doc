@@ -97,7 +97,7 @@ ping ipv6 2001:db8:10::1
 (section-operator-04-ip-routing-ip-addresses-6)=
 ### 运行查询实测节选
 
-r4 三节点用于配置检查的 IPv4 接口简表节选。根据实际接口名找对应行，并核对两列 up/down。
+示例设备三节点用于配置检查的 IPv4 接口简表节选。根据实际接口名找对应行，并核对两列 up/down。
 
 ```text
 <VortexROS> display ip interface brief
@@ -128,3 +128,7 @@ Vbdif310                203.0.113.1/30      up        up        default
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-04-ip-routing-ip-addresses">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-04-ip-routing-ip-addresses">验证配置</a></p>
+
+[完整配置与当前版本实测案例](ip-access/cases/dual-stack-addresses.md)。
+
+[附加地址撤销案例](../03-interfaces-l2/ip-addresses/cases/remove-additional-addresses.md)给出同一接口主/附加地址配置、实际访问及删除后的查询。

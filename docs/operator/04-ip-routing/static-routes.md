@@ -53,7 +53,7 @@ display ipv6 fib
 (recorded-result-04-ip-routing-static-routes)=
 ### 运行查询实测节选
 
-r4 三节点路由拓扑中的实际 IPv4 回显。目的前缀在默认表为 Active，Flags 含 `D`，出接口、下一跳与配置一致。
+示例设备三节点路由拓扑中的实际 IPv4 回显。目的前缀在默认表为 Active，Flags 含 `D`，出接口、下一跳与配置一致。
 
 ```text
 <VortexROS> display ip routing-table protocol static

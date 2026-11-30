@@ -7,4 +7,12 @@
 
 /operator/07-policy/nat/cases/example-1
 /operator/07-policy/nat/cases/outbound-pat
+/operator/07-policy/nat/cases/source-no-pat
+/operator/07-policy/nat/cases/no-nat-exception
+/operator/07-policy/nat/cases/static-prefix
+/operator/07-policy/nat/cases/port-publish
+/operator/07-policy/nat/cases/twice-nat
+/operator/07-policy/nat/cases/hairpin-published-service
+/operator/07-policy/nat/cases/session-quota-expiry
+/operator/07-policy/nat/cases/udp-tcp-idle-timeouts
 ```

@@ -59,7 +59,7 @@ iperf3 -c 198.51.100.2 -p 5201 -u -b 50M -t 8 -J
 
 ## Display 实测结果
 
-以下节选对应本页配置及 integrated-r20。
+以下节选对应当前版本的本页配置。
 
 ```text
 <VortexROS> display interface Ethernet1

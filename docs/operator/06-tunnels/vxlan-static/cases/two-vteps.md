@@ -71,6 +71,27 @@ interface Nve 1
 return
 ```
 
+
+## 终端完整配置
+
+终端 A、B 分别接入两端 Ethernet1，不使用默认网关即可验证同网段二层延伸。以下命令在各自 Linux 终端执行；替换真实网卡名。
+
+**终端 A**
+
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 203.0.113.11/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:43::11/64 dev Ethernet0
+```
+
+**终端 B**
+
+```sh
+sudo ip link set Ethernet0 up
+sudo ip address add 203.0.113.12/24 dev Ethernet0
+sudo ip -6 address add 2001:db8:43::12/64 dev Ethernet0
+```
+
 ## 验证方法
 
 ```vortexros-cli
@@ -81,9 +102,44 @@ display mac-address
 
 每端只有一个远端 VTEP，VNI 为 1011。终端互相 ping 后，检查桥域本地口和远端 MAC 出口，确认隧道计数增长。撤去静态列表条目后，相应远端应从该 VNI 消失。
 
+
+
+
 ## 对应配置的实测结果
 
-以下节选对应上面两台设备的配置，使用 VortexROS 0.1.0-dev（integrated-r20）。地址与端口未作替换；时间、计数和动态学习结果会随实际环境变化。
+以下是上述配置在当前版本上重新采集的稳定状态。CLI 节选只去除命令回显和提示符，动态计数、计时和会话编号以实际设备为准。
+
+### 配置后
+
+**PC1**
+
+```text
+<VortexROS> ping -c 3 -W 1 203.0.113.12
+PING 203.0.113.12 (203.0.113.12) 56(84) bytes of data.
+64 bytes from 203.0.113.12: icmp_seq=1 ttl=64 time=0.481 ms
+64 bytes from 203.0.113.12: icmp_seq=2 ttl=64 time=0.583 ms
+64 bytes from 203.0.113.12: icmp_seq=3 ttl=64 time=0.617 ms
+
+--- 203.0.113.12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2043ms
+rtt min/avg/max/mdev = 0.481/0.560/0.617/0.057 ms
+
+```
+
+**PC2**
+
+```text
+<VortexROS> ping -c 3 -W 1 203.0.113.11
+PING 203.0.113.11 (203.0.113.11) 56(84) bytes of data.
+64 bytes from 203.0.113.11: icmp_seq=1 ttl=64 time=0.353 ms
+64 bytes from 203.0.113.11: icmp_seq=2 ttl=64 time=0.600 ms
+64 bytes from 203.0.113.11: icmp_seq=3 ttl=64 time=0.566 ms
+
+--- 203.0.113.11 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2041ms
+rtt min/avg/max/mdev = 0.353/0.506/0.600/0.109 ms
+
+```
 
 **R1**
 
@@ -91,7 +147,7 @@ display mac-address
 <VortexROS> display vxlan tunnel
 Tunnel ID   Source                                    Destination                               State     Type
 ----------------------------------------------------------------------------------------------------------------
-7           192.0.2.1                                 192.0.2.2                                 up        static
+5           192.0.2.1                                 192.0.2.2                                 up        static
 ----------------------------------------------------------------------------------------------------------------
  Number of vxlan tunnel :
  Total: 1    Static: 1    L2 dynamic: 0    L3 dynamic: 0    Unmanaged: 0
@@ -130,8 +186,10 @@ Total number of ports: 0
 -------------------------------------------------------------------------------
 MAC Address       VLAN/VSI/BD                    Learned-From        Type
 -------------------------------------------------------------------------------
+0200-0001-0011    -/-/11                         Ethernet1           dynamic
+0200-0002-0012    -/-/11                         192.0.2.2           dynamic
 -------------------------------------------------------------------------------
-Total items displayed = 0
+Total items displayed = 2
 ```
 
 **R2**
@@ -140,7 +198,7 @@ Total items displayed = 0
 <VortexROS> display vxlan tunnel
 Tunnel ID   Source                                    Destination                               State     Type
 ----------------------------------------------------------------------------------------------------------------
-7           192.0.2.2                                 192.0.2.1                                 up        static
+5           192.0.2.2                                 192.0.2.1                                 up        static
 ----------------------------------------------------------------------------------------------------------------
  Number of vxlan tunnel :
  Total: 1    Static: 1    L2 dynamic: 0    L3 dynamic: 0    Unmanaged: 0
@@ -179,34 +237,217 @@ Total number of ports: 0
 -------------------------------------------------------------------------------
 MAC Address       VLAN/VSI/BD                    Learned-From        Type
 -------------------------------------------------------------------------------
+0200-0001-0011    -/-/11                         192.0.2.1           dynamic
+0200-0002-0012    -/-/11                         Ethernet1           dynamic
 -------------------------------------------------------------------------------
-Total items displayed = 0
+Total items displayed = 2
+```
+
+**PC1**
+
+```text
+<VortexROS> ping -6 -c 3 -W 1 2001:db8:43::12
+PING 2001:db8:43::12 (2001:db8:43::12) 56 data bytes
+64 bytes from 2001:db8:43::12: icmp_seq=1 ttl=64 time=0.531 ms
+64 bytes from 2001:db8:43::12: icmp_seq=2 ttl=64 time=0.549 ms
+64 bytes from 2001:db8:43::12: icmp_seq=3 ttl=64 time=0.596 ms
+
+--- 2001:db8:43::12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2041ms
+rtt min/avg/max/mdev = 0.531/0.558/0.596/0.027 ms
+
+```
+
+### 撤销静态 VNI 后
+
+**R2**
+
+```text
+<VortexROS> display vxlan tunnel
+Tunnel ID   Source                                    Destination                               State     Type
+--------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------
+ Number of vxlan tunnel :
+ Total: 0    Static: 0    L2 dynamic: 0    L3 dynamic: 0    Unmanaged: 0
+```
+
+**PC1**
+
+```text
+<VortexROS> ping -c 3 -W 1 203.0.113.12
+PING 203.0.113.12 (203.0.113.12) 56(84) bytes of data.
+
+--- 203.0.113.12 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2073ms
+
+
+```
+
+### 恢复静态 VNI 后
+
+**PC1**
+
+```text
+<VortexROS> ping -c 3 -W 1 203.0.113.12
+PING 203.0.113.12 (203.0.113.12) 56(84) bytes of data.
+64 bytes from 203.0.113.12: icmp_seq=1 ttl=64 time=0.599 ms
+64 bytes from 203.0.113.12: icmp_seq=2 ttl=64 time=0.533 ms
+64 bytes from 203.0.113.12: icmp_seq=3 ttl=64 time=0.598 ms
+
+--- 203.0.113.12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2043ms
+rtt min/avg/max/mdev = 0.533/0.576/0.599/0.030 ms
+
+```
+
+**PC2**
+
+```text
+<VortexROS> ping -c 3 -W 1 203.0.113.11
+PING 203.0.113.11 (203.0.113.11) 56(84) bytes of data.
+64 bytes from 203.0.113.11: icmp_seq=1 ttl=64 time=0.371 ms
+64 bytes from 203.0.113.11: icmp_seq=2 ttl=64 time=0.640 ms
+64 bytes from 203.0.113.11: icmp_seq=3 ttl=64 time=0.633 ms
+
+--- 203.0.113.11 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2041ms
+rtt min/avg/max/mdev = 0.371/0.548/0.640/0.125 ms
+
 ```
 
 **R1**
 
 ```text
-<VortexROS> ping -c 3 192.0.2.2
-PING 192.0.2.2 (192.0.2.2) 56(84) bytes of data.
-64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=2.10 ms
-64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=0.668 ms
-64 bytes from 192.0.2.2: icmp_seq=3 ttl=64 time=0.651 ms
+<VortexROS> display vxlan tunnel
+Tunnel ID   Source                                    Destination                               State     Type
+----------------------------------------------------------------------------------------------------------------
+5           192.0.2.1                                 192.0.2.2                                 up        static
+----------------------------------------------------------------------------------------------------------------
+ Number of vxlan tunnel :
+ Total: 1    Static: 1    L2 dynamic: 0    L3 dynamic: 0    Unmanaged: 0
+```
 
---- 192.0.2.2 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2065ms
-rtt min/avg/max/mdev = 0.651/1.138/2.095/0.676 ms
+**R1**
+
+```text
+<VortexROS> display mac-address
+-------------------------------------------------------------------------------
+MAC Address       VLAN/VSI/BD                    Learned-From        Type
+-------------------------------------------------------------------------------
+0200-0001-0011    -/-/11                         Ethernet1           dynamic
+0200-0002-0012    -/-/11                         192.0.2.2           dynamic
+-------------------------------------------------------------------------------
+Total items displayed = 2
 ```
 
 **R2**
 
 ```text
-<VortexROS> ping -c 3 192.0.2.1
-PING 192.0.2.1 (192.0.2.1) 56(84) bytes of data.
-64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=0.812 ms
-64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.556 ms
-64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.627 ms
+<VortexROS> display vxlan tunnel
+Tunnel ID   Source                                    Destination                               State     Type
+----------------------------------------------------------------------------------------------------------------
+5           192.0.2.2                                 192.0.2.1                                 up        static
+----------------------------------------------------------------------------------------------------------------
+ Number of vxlan tunnel :
+ Total: 1    Static: 1    L2 dynamic: 0    L3 dynamic: 0    Unmanaged: 0
+```
 
---- 192.0.2.1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2089ms
-rtt min/avg/max/mdev = 0.556/0.665/0.812/0.107 ms
+**R2**
+
+```text
+<VortexROS> display mac-address
+-------------------------------------------------------------------------------
+MAC Address       VLAN/VSI/BD                    Learned-From        Type
+-------------------------------------------------------------------------------
+0200-0001-0011    -/-/11                         192.0.2.1           dynamic
+0200-0002-0012    -/-/11                         Ethernet1           dynamic
+-------------------------------------------------------------------------------
+Total items displayed = 2
+```
+
+**终端 A**
+
+```text
+$ ping -c 3 -W 1 203.0.113.12
+PING 203.0.113.12 (203.0.113.12) 56(84) bytes of data.
+64 bytes from 203.0.113.12: icmp_seq=1 ttl=64 time=0.481 ms
+64 bytes from 203.0.113.12: icmp_seq=2 ttl=64 time=0.583 ms
+64 bytes from 203.0.113.12: icmp_seq=3 ttl=64 time=0.617 ms
+
+--- 203.0.113.12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2043ms
+rtt min/avg/max/mdev = 0.481/0.560/0.617/0.057 ms
+
+```
+
+**终端 B**
+
+```text
+$ ping -c 3 -W 1 203.0.113.11
+PING 203.0.113.11 (203.0.113.11) 56(84) bytes of data.
+64 bytes from 203.0.113.11: icmp_seq=1 ttl=64 time=0.353 ms
+64 bytes from 203.0.113.11: icmp_seq=2 ttl=64 time=0.600 ms
+64 bytes from 203.0.113.11: icmp_seq=3 ttl=64 time=0.566 ms
+
+--- 203.0.113.11 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2041ms
+rtt min/avg/max/mdev = 0.353/0.506/0.600/0.109 ms
+
+```
+
+**终端 A**
+
+```text
+$ ping -6 -c 3 -W 1 2001:db8:43::12
+PING 2001:db8:43::12 (2001:db8:43::12) 56 data bytes
+64 bytes from 2001:db8:43::12: icmp_seq=1 ttl=64 time=0.531 ms
+64 bytes from 2001:db8:43::12: icmp_seq=2 ttl=64 time=0.549 ms
+64 bytes from 2001:db8:43::12: icmp_seq=3 ttl=64 time=0.596 ms
+
+--- 2001:db8:43::12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2041ms
+rtt min/avg/max/mdev = 0.531/0.558/0.596/0.027 ms
+
+```
+
+**终端 A**
+
+```text
+$ ping -c 3 -W 1 203.0.113.12
+PING 203.0.113.12 (203.0.113.12) 56(84) bytes of data.
+
+--- 203.0.113.12 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2073ms
+
+
+```
+
+**终端 A**
+
+```text
+$ ping -c 3 -W 1 203.0.113.12
+PING 203.0.113.12 (203.0.113.12) 56(84) bytes of data.
+64 bytes from 203.0.113.12: icmp_seq=1 ttl=64 time=0.599 ms
+64 bytes from 203.0.113.12: icmp_seq=2 ttl=64 time=0.533 ms
+64 bytes from 203.0.113.12: icmp_seq=3 ttl=64 time=0.598 ms
+
+--- 203.0.113.12 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2043ms
+rtt min/avg/max/mdev = 0.533/0.576/0.599/0.030 ms
+
+```
+
+**终端 B**
+
+```text
+$ ping -c 3 -W 1 203.0.113.11
+PING 203.0.113.11 (203.0.113.11) 56(84) bytes of data.
+64 bytes from 203.0.113.11: icmp_seq=1 ttl=64 time=0.371 ms
+64 bytes from 203.0.113.11: icmp_seq=2 ttl=64 time=0.640 ms
+64 bytes from 203.0.113.11: icmp_seq=3 ttl=64 time=0.633 ms
+
+--- 203.0.113.11 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2041ms
+rtt min/avg/max/mdev = 0.371/0.548/0.640/0.125 ms
+
 ```

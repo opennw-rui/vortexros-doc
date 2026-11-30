@@ -7,4 +7,5 @@
 
 /examples/08-network-services-dhcpv4-server
 /examples/08-network-services-dhcpv4-relay
+/examples/08-network-services-dhcpv4-client
 ```

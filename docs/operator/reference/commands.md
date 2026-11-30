@@ -728,11 +728,11 @@
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
 - 视图：`系统视图`
-- CLI 帮助：Set a local user's SSH public key binding
+- 功能说明：配置本地用户的 SSH 认证方式、允许服务和命名公钥绑定。
 - 合法语法：
 
   ```text
-  ssh user USER assign { rsa-key | ed25519-key } KEY
+  ssh user USER [authentication-type { password | rsa | ed25519 | all | password-rsa } | service-type { stelnet | scp | all } | assign { rsa-key | ed25519-key } KEY]
   ```
 
 ### `ssh-public-key`
@@ -984,7 +984,7 @@
 - 合法语法：
 
   ```text
-  undo ssh user USER assign { rsa-key | ed25519-key } [KEY]
+  undo ssh user USER [authentication-type | service-type | assign { rsa-key | ed25519-key } [KEY]]
   ```
 
 ### `undo ssh-public-key`

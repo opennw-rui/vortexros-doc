@@ -16,13 +16,16 @@ LoopBack 的地址与某条网线的载波独立。远端到达该地址仍需�
 
 本例给 R1 的 LoopBack0 赋址。若其他设备需要访问这两个地址，在现有路由协议中通告对应前缀，或在对端配置可达的静态路由。先在 R1 的用户视图进入系统视图。
 
-```vortexros-cli
-system-view
+```vortexros-config
 interface LoopBack 0
  ip address 198.51.100.1 255.255.255.255
  ipv6 enable
  ipv6 address 2001:db8:100::1 128
- quit
+#
+return
+```
+
+```vortexros-cli
 commit
 return
 ```

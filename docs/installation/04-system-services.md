@@ -63,7 +63,7 @@ display process listen
 (result-installation-04-system-services)=
 ### TCP 监听查询的实测回显
 
-r5 的 TCP 监听检查中，sshd 在 [::]:22 监听，路由服务的控制端口可见于本地环回地址。实测节选如下。
+示例设备的 TCP 监听检查中，sshd 在 [::]:22 监听，路由服务的控制端口可见于本地环回地址。实测节选如下。
 
 ```text
 <VortexROS> display process tcp listen

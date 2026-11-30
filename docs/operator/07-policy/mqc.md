@@ -60,7 +60,7 @@ display traffic policy user-defined WEB-POLICY
 (recorded-result-07-policy-mqc)=
 ### 运行查询实测节选
 
-r4 实际配置的流策略名为 P123-PBR。下列回显用于核对策略关联的分类器和行为。
+示例设备实际配置的流策略名为 P123-PBR。下列回显用于核对策略关联的分类器和行为。
 
 ```text
 <VortexROS> display traffic policy user-defined P123-PBR

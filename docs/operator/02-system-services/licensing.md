@@ -67,7 +67,7 @@ display license
 (r4-result-operator-02-system-services-licensing)=
 ### 内置试用授权的实测回显
 
-r4 空盘首启的授权状态节选。active 和已启用的 Configuration access 表示当前可以修改配置。其余信息及有效期以本机查询为准。
+示例设备空盘首启的授权状态节选。active 和已启用的 Configuration access 表示当前可以修改配置。其余信息及有效期以本机查询为准。
 
 ```text
 <VortexROS> display license
@@ -89,3 +89,7 @@ Configuration access : enabled
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-02-system-services-licensing">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-02-system-services-licensing">验证配置</a></p>
+
+[导出授权申请并识别错误的导入文件](licensing/cases/license-request-validation.md)
+
+[有效离线授权导入](license/cases/signed-import.md)补充请求、签发方交付、受保护目录中转和实际导入状态。

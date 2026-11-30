@@ -78,7 +78,7 @@ display traffic policy user-defined MARK-IN
 
 
 
-### 对应配置的 r20 实测结果
+### 对应配置的当前版本实测结果
 
 ```text
 <VortexROS> display traffic classifier user-defined WEB-MARK

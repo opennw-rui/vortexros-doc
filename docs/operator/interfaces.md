@@ -7,6 +7,7 @@
 
 interfaces/features
 03-interfaces-l2/physical-interfaces
+03-interfaces-l2/flow-steering
 03-interfaces-l2/eth-trunk
 03-interfaces-l2/loopback
 03-interfaces-l2/subinterfaces

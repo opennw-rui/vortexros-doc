@@ -7,4 +7,6 @@
 
 /examples/03-interfaces-l2-eth-trunk
 /examples/03-interfaces-l2-subinterfaces
+/operator/03-interfaces-l2/flow-steering/cases/gre-inner-flow
+/operator/03-interfaces-l2/hardware-offload/cases/gso-lifecycle
 ```

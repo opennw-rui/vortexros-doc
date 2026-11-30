@@ -62,7 +62,7 @@ display ip routing-table
 (closeout-result-installation-02-backends)=
 ### Linux 数据面的实测回显
 
-r4 在未启用 DPDK 的虚拟机中，接口由 Linux 持有。数据面归属以 Interface dataplane owner 字段为准。DPDK 装机的对应读回见 {ref}`安装结果 <case-verification-installation-03-install-vortexros>`。
+示例设备在未启用 DPDK 的虚拟机中，接口由 Linux 持有。数据面归属以 Interface dataplane owner 字段为准。DPDK 装机的对应读回见 {ref}`安装结果 <case-verification-installation-03-install-vortexros>`。
 
 ```text
 <VortexROS> display health

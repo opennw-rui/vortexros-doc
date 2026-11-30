@@ -338,7 +338,7 @@ sudo ip addr add 198.18.2.1/24 dev Ethernet0.102
 
 ## 初始 Display 实测结果
 
-以下采集于 integrated-r20 的上述拓扑。只整理物理端口显示名；ESI、DF角色、MAC和下一跳保留原值。
+以下采集于当前版本的上述拓扑。只整理物理端口显示名；ESI、DF角色、MAC和下一跳保留原值。
 
 **P1**
 
@@ -451,11 +451,14 @@ P3的CE MAC `0200-0000-1212` 对应多归属下一跳组；本轮MAC查询的Lea
 
 先在P1关闭接入成员，再在CE上关闭连接P1的对应口。后者用于明确只保留CE到P2的可用物理路径。
 
-```vortexros-cli
-system-view
+```vortexros-config
 interface Ethernet7
-shutdown
-quit
+ shutdown
+#
+return
+```
+
+```vortexros-cli
 commit
 return
 ```

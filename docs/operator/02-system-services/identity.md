@@ -88,3 +88,5 @@ System
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-02-system-services-identity">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-02-system-services-identity">验证配置</a></p>
+
+[设备名称与时区的保存、重启实测](/operator/02-system-services/identity/cases/name-timezone.md)。

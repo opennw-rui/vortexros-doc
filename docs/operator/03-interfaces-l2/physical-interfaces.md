@@ -107,7 +107,7 @@ InUti/OutUti 为最近 300 秒的平均速率占比。完整观察窗口形成�
 
 下面在同一台设备上为已存在的 Ethernet2 和 Ethernet3 设置公共描述。范围包含两端口。所选接口需要属于同一类型与命令分区，各自不同的配置请进入单个端口设置。
 
-```vortexros-cli
+```console
 system-view
 interface range Ethernet2 to Ethernet3
  description access-row-a
@@ -145,3 +145,5 @@ Ethernet1               up     up       0.0%    0.0%   --    DPDK      1500
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-03-interfaces-l2-physical-interfaces">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-03-interfaces-l2-physical-interfaces">验证配置</a></p>
+
+匹配配置、实际能力、GSO 关闭/恢复及双栈 GRE 实测见[卸载生命周期案例](hardware-offload/cases/gso-lifecycle.md)。本页的 9000 MTU 是通用配置示例，下方 1500 简表来自已接管基线，不是该示例的配置后回显。

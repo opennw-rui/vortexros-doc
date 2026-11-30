@@ -17,25 +17,29 @@ nav_title: 用接口变更核对日志与告警
 
 在空业务配置上创建 VLAN、接入口和两个网关。已有配置的设备先核对接口模式、地址和 VLAN，避免覆盖现有业务。
 
-```vortexros-cli
-system-view
+```vortexros-config
 enable switch
+#
 vlan 20
-quit
+#
 interface Ethernet0
  portswitch
  port default vlan 20
-quit
+#
 interface Ethernet1
  ip address 198.18.82.1 24
  ipv6 enable
  ipv6 address 2001:db8:82::1 64
-quit
+#
 interface Vlanif20
  ip address 198.18.81.1 24
  ipv6 enable
  ipv6 address 2001:db8:81::1 64
-quit
+#
+return
+```
+
+```vortexros-cli
 commit
 return
 terminal monitor
@@ -43,7 +47,7 @@ terminal monitor
 
 Vlanif20 的成员链路满足启用条件后变为 UP。在本次独立 Console 中依次关闭和恢复该接口，每次提交后查询状态。
 
-```vortexros-cli
+```console
 system-view
 interface Vlanif20
  shutdown

@@ -1,6 +1,6 @@
 # VortexROS 用户手册
 
-本手册面向 VortexROS `v0.1.0-dev` 设备管理员，功能与命令以 integrated-r20 为准。按业务功能查看原理、完整配置、实际查询结果和撤销方法。
+本手册面向 VortexROS `v0.1.0-dev` 设备管理员，功能与命令以当前版本为准。按业务功能查看原理、完整配置、实际查询结果和撤销方法。
 
 ## 开始使用
 
@@ -28,14 +28,14 @@
 - [静态路由](operator/static-routing.md)
 - [动态路由](operator/05-dynamic-routing.md)
 - [VRRP](operator/05-dynamic-routing/vrrp.md)
-- [BFD 快速故障检测](operator/05-dynamic-routing/bfd.md)
+- [BFD](operator/05-dynamic-routing/bfd.md)
 - [IP Tunnel](operator/topics/ip-tunnel.md)
 - [WireGuard](operator/06-tunnels/wireguard.md)
 - [AmneziaWG](operator/06-tunnels/amneziawg.md)
 - [MPLS](operator/10-mpls-l3vpn.md)
 - [EVPN](operator/06-tunnels/evpn.md)
 - [ACL](operator/07-policy/acl.md)
-- [接口 QoS](operator/07-policy/interface-qos.md)
+- [QOS](operator/topics/qos.md)
 - [TCP MSS](operator/07-policy/tcp-mss.md)
 - [MQC](operator/07-policy/mqc.md)
 - [NAT](operator/07-policy/nat.md)
@@ -75,7 +75,7 @@ operator/06-tunnels/amneziawg
 operator/10-mpls-l3vpn
 operator/06-tunnels/evpn
 operator/07-policy/acl
-operator/07-policy/interface-qos
+operator/topics/qos
 operator/07-policy/tcp-mss
 operator/07-policy/mqc
 operator/07-policy/nat

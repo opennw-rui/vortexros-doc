@@ -76,7 +76,7 @@ ping 192.0.2.1
 (section-installation-06-first-start-6)=
 ### 目标盘首启的实测回显
 
-r4 从目标盘启动后的设备健康状态如下。等待就绪后再继续配置管理口。
+示例设备从目标盘启动后的设备健康状态如下。等待就绪后再继续配置管理口。
 
 ```text
 <VortexROS> display health

@@ -68,7 +68,7 @@ display ip routing-table protocol direct
 (section-operator-03-interfaces-l2-vbdif-6)=
 ### 运行查询实测节选
 
-r4 的实际网关接口。需同时确认 UP、地址和归属桥域。
+示例设备的实际网关接口。需同时确认 UP、地址和归属桥域。
 
 ```text
 <VortexROS> display interface Vbdif 101
@@ -91,3 +91,5 @@ Vbdif 归属显式桥域。同编号的 Vlanif 仍归属普通 VLAN。撤销显�
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-03-interfaces-l2-vbdif">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-03-interfaces-l2-vbdif">验证配置</a></p>
+
+[同号网关状态案例](bridge-domain/cases/same-number-gateway-states.md)给出两端完整配置、双栈访问及成员 Down/恢复时的查询和日志。

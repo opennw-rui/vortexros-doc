@@ -60,3 +60,5 @@ sudo docker ps
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id6" class="manual-previous-section" data-section-moved><a href="#case-verification-11-applications-application-network">验证配置</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="cases/example-2/">用 Compose 发布容器端口</a></p>
+
+[命名卷跨升级与回退](application-network/cases/upgrade-volume.md)给出同一数据在四个阶段的实际内容及摘要；不依赖专用 Docker CLI。

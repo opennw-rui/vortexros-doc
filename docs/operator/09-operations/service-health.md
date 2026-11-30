@@ -93,3 +93,46 @@ Services recovery         : ready
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-09-operations-service-health">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-09-operations-service-health">验证配置</a></p>
+
+## 当前版本监听端口实测
+
+以下来自同一台已安装的当前版本虚拟机。数值反映该次采样，不是吞吐基准。
+
+```text
+<VortexROS> display process listen
+Proto  State   Recv-Q  Send-Q  Local Address   Peer Address  Process
+tcp    LISTEN  0       3       127.0.0.1:2608  0.0.0.0:*     isisd(349)
+tcp    LISTEN  0       3       127.0.0.1:2612  0.0.0.0:*     ldpd(355)
+tcp    LISTEN  0       3       127.0.0.1:2619  0.0.0.0:*     vrrpd(362)
+tcp    LISTEN  0       3       127.0.0.1:2616  0.0.0.0:*     staticd(359)
+tcp    LISTEN  0       3       127.0.0.1:2617  0.0.0.0:*     bfdd(327)
+tcp    LISTEN  0       3       127.0.0.1:2623  0.0.0.0:*     mgmtd(317)
+tcp    LISTEN  0       3       127.0.0.1:2602  0.0.0.0:*     ripd(337)
+tcp    LISTEN  0       3       127.0.0.1:2601  0.0.0.0:*     zebra(322)
+tcp    LISTEN  0       3       127.0.0.1:2604  0.0.0.0:*     ospfd(343)
+tcp    LISTEN  0       3       127.0.0.1:2605  0.0.0.0:*     bgpd(330)
+tcp    LISTEN  0       3       [::1]:2606      [::]:*        ospf6d(346)
+tcp    LISTEN  0       3       [::1]:2603      [::]:*        ripngd(340)
+```
+
+```text
+<VortexROS> display process tcp listen
+Proto  State   Recv-Q  Send-Q  Local Address   Peer Address  Process
+tcp    LISTEN  0       3       127.0.0.1:2608  0.0.0.0:*     isisd(349)
+tcp    LISTEN  0       3       127.0.0.1:2612  0.0.0.0:*     ldpd(355)
+tcp    LISTEN  0       3       127.0.0.1:2619  0.0.0.0:*     vrrpd(362)
+tcp    LISTEN  0       3       127.0.0.1:2616  0.0.0.0:*     staticd(359)
+tcp    LISTEN  0       3       127.0.0.1:2617  0.0.0.0:*     bfdd(327)
+tcp    LISTEN  0       3       127.0.0.1:2623  0.0.0.0:*     mgmtd(317)
+tcp    LISTEN  0       3       127.0.0.1:2602  0.0.0.0:*     ripd(337)
+tcp    LISTEN  0       3       127.0.0.1:2601  0.0.0.0:*     zebra(322)
+tcp    LISTEN  0       3       127.0.0.1:2604  0.0.0.0:*     ospfd(343)
+tcp    LISTEN  0       3       127.0.0.1:2605  0.0.0.0:*     bgpd(330)
+tcp    LISTEN  0       3       [::1]:2606      [::]:*        ospf6d(346)
+tcp    LISTEN  0       3       [::1]:2603      [::]:*        ripngd(340)
+```
+
+```text
+<VortexROS> display process udp listen
+Proto  State  Recv-Q  Send-Q  Local Address  Peer Address  Process
+```

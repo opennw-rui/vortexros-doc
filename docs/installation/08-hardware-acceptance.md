@@ -71,7 +71,7 @@ display dataplane interfaces topological
 (closeout-result-installation-08-hardware-acceptance)=
 ### 已覆盖的实机读回
 
-一台使用 Intel N5105、四块 I225-V 和 NVMe 的 UEFI 真机经串口确认 r4。把一块备用网卡由 DPDK 切到 Linux，再切回 DPDK，分别实际绑定 igc 和 vfio-pci。读取到单 NUMA、1024 个 2 MiB 大页和各卡独立 IOMMU 组。满负载、物理显示及不同硬件组合按各自设备继续验证。
+示例是一台使用 Intel N5105、四块 I225-V 和 NVMe 的 UEFI 设备，通过串口操作。把一块备用网卡由 DPDK 切到 Linux，再切回 DPDK，分别实际绑定 igc 和 vfio-pci。读取到单 NUMA、1024 个 2 MiB 大页和各卡独立 IOMMU 组。满负载、物理显示及不同硬件组合按各自设备继续验证。
 
 <span id="precautions"></span>
 

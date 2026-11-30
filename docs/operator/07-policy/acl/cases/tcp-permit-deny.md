@@ -64,7 +64,7 @@ timeout 3 iperf3 -c 198.51.100.2 -p 5202 -t 1
 
 ## Display 实测结果
 
-以下节选对应本页配置及 integrated-r20。
+以下节选对应当前版本的本页配置。
 
 ```text
 <VortexROS> display acl name WEB-IN

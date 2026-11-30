@@ -1,12 +1,20 @@
 ---
-nav_title: BFD 快速故障检测
+nav_title: BFD
 nav_overview: 介绍
-nav_feature: true
 ---
 
 
 (section-operator-05-dynamic-routing-bfd-1)=
-# BFD 快速故障检测
+# BFD
+
+```{toctree}
+:maxdepth: 1
+
+bfd/principles
+bfd/static
+bfd/dynamic
+bfd/verification
+```
 
 <span id="overview"></span>
 

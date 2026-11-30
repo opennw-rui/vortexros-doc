@@ -1,9 +1,9 @@
 ---
-nav_title: CAR 分类限速
+nav_title: MQC 限速
 nav_feature: true
 ---
 
-# CAR 分类限速
+# MQC 限速
 
 ## 功能介绍
 

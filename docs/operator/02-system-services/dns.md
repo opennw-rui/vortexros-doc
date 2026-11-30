@@ -53,7 +53,7 @@ display dns server
 (r4-result-operator-02-system-services-dns)=
 ### 尚未启用 DNS 的实测回显
 
-r4 空盘启动时，解析状态为 disabled，服务器列表为空。完成启用及地址配置后，再核对状态、地址列表和实测域名解析。
+示例设备空盘启动时，解析状态为 disabled，服务器列表为空。完成启用及地址配置后，再核对状态、地址列表和实测域名解析。
 
 ```text
 <VortexROS> display dns server

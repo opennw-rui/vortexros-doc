@@ -12,3 +12,30 @@
 ```
 
 配置前先确认 VTEP 间的底层 IP 可达性。接入口和 VNI 的映射参见 [Bridge Domain](../03-interfaces-l2/bridge-domain.md)。
+
+## 业务对象与工作原理
+
+| 对象 | 作用 | 不应混淆的概念 |
+| --- | --- | --- |
+| Bridge Domain | 隔离本地二层广播域，组织接入口和网关。 | 客户 VLAN 标签是接入封装，不等于所有站点都必须使用相同接入口 VID。 |
+| VNI | 标识 VXLAN 覆盖网络中的业务。 | 不代替底层到 VTEP 的 IP 路由。 |
+| RD | 使不同来源的相同业务前缀在 BGP 中可区分。 | RD 相同与否不是租户导入隔离的主要开关。 |
+| RT | 决定 EVPN 路由允许导出和导入哪些业务实例。 | 两端 BGP Established 不保证 RT 已匹配。 |
+| VTEP | 对客户报文封装或解封装。 | VTEP 可达只证明底层条件，不证明客户 MAC、网关或租户路由就绪。 |
+
+EVPN 使用 BGP 传递业务可达信息。二层业务的 MAC 学习、广播复制和三层租户前缀分别核对，不能只看 BGP 会话。基本机制参见 [RFC 7432](https://www.rfc-editor.org/rfc/rfc7432.html)，VXLAN 覆盖网络的对应关系参见 [RFC 8365](https://www.rfc-editor.org/rfc/rfc8365.html)。
+
+## 路由类型与场景选择
+
+| 类型或机制 | 用途 | 对应功能 |
+| --- | --- | --- |
+| Type-2 MAC/IP | 通告二层端点的 MAC，可携带 IP 绑定。 | [动态 VXLAN](vxlan-evpn.md)、[网关通告](evpn-gateway.md)。 |
+| Type-3 IMET | 发布参与广播、多播和未知单播复制的端点信息。 | 动态构建二层覆盖网络的复制范围。 |
+| Type-5 IP Prefix | 发布租户 IP 前缀，避免用每台主机 MAC 代替整段路由。 | [Type-5 租户路由](evpn-type5.md)。 |
+| ESI、Type-1/4、DF | 标识多归属以太网段，发现成员并处理故障和广播转发角色。 | [All-Active 多归属](evpn-multihoming.md)。 |
+
+Type-5 的协议说明见 [RFC 9136](https://www.rfc-editor.org/rfc/rfc9136.html)。本手册各案例明确各自的地址族、网关和多归属条件；协议中存在某种扩展不表示所有扩展都已在设备中提供。
+
+## 验证顺序与注意事项
+
+按“底层 VTEP 路由 → EVPN 邻居 → 对应路由类型与 RT → 本地 MAC/邻居/租户路由 → 客户双向业务”核对。撤销端点后同时观察本地学习项、BGP 通告和远端表项；MAC 迁移时确认远端更新到新位置。二层环路与多归属的分割机制分别规划，不用 STP 自动替代 EVPN 的 DF 与分割行为。

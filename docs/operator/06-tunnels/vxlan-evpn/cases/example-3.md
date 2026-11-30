@@ -296,7 +296,7 @@ sudo ip link set Ethernet0 up
 
 ## Display 实测结果
 
-以下是 integrated-r20 在完成学习、撤销和恢复后采集的结果。物理端口名按同一映射整理，MAC、远端VTEP和表项保留实测值。
+以下是当前版本在完成学习、撤销和恢复后采集的结果。物理端口名按同一映射整理，MAC、远端VTEP和表项保留实测值。
 
 **P1**
 

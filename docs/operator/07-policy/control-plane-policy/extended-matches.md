@@ -1,0 +1,72 @@
+---
+nav_title: 扩展匹配与 Link 策略
+nav_feature: true
+---
+
+# 扩展匹配与 Link 策略
+
+本页适用于提供 `control-plane policy link`、协议专属字段和 `rule ... renumber ...` 的软件。使用前需确认设备已安装包含这些扩展的软件包。先通过设备 `?` 核对可用命令；IPv4/IPv6 的原有 input、forward、output 过滤语义不变。
+
+## 功能介绍
+
+除 IP 地址和端口外，可按 Linux 接口、VPN、协议头字段或以太网帧类型区分报文。Link 策略处理进入 Linux 或从 Linux 发出的受管以太网帧，适合限制已经送达 Linux 的 ARP 等流量。它不代替 VPP 中的二层转发策略，也不保证所有二层控制帧都会被 VPP 上送。
+
+| 策略 | 阶段 | 可选条件 |
+| --- | --- | --- |
+| ip、ipv6 | input、forward、output | 接口及接口集、VPN、协议及协议集、地址及地址集、端口及端口集、DSCP、ECN、报文长度、分片；IPv4 TTL、IPv6 Hop Limit |
+| ip、ipv6 | 同上 | TCP flags、序列号、确认号、窗口、选项及 MSS；UDP 长度/校验和；ICMP/ICMPv6、IGMP、SCTP、ESP、AH 的相应字段 |
+| link | ingress、egress | 接口及接口集、源/目的 MAC 及 MAC 集、EtherType 及 EtherType 集、报文长度、ARP 字段和慢协议子类型 |
+
+协议专属字段同时限定对应协议。端口仅在 TCP、UDP、SCTP 中解析；不能把 TCP 字段用于 GRE 报文。ICMP 等协议的不同消息类型承载不同字段，使用设备帮助列出的组合。
+
+## 多值、集合与排除条件
+
+同字段的直接值和集合成员做 OR；不同字段做 AND。`not` 排除同字段列出的值。例如 `source-set not TRUSTED` 排除 TRUSTED 地址集，`protocol tcp flags not syn` 要求报文属于 TCP 且 SYN 未置位。
+
+集合分别通过 `control-plane address-set { ip | ipv6 } name NAME`、`port-set`、`interface-set`、`protocol-set`、`mac-address-set`、`ethertype-set` 配置。地址集区分地址族。正向引用空集合时不匹配任何报文；排除空集合不增加限制。先移除规则引用，再删除集合。
+
+## 接口与方向
+
+| 链 | `interface` 默认匹配方向 | 可显式指定方向 |
+| --- | --- | --- |
+| input、prerouting | 入接口 | 无 |
+| output、postrouting | 出接口 | 无 |
+| forward | 入接口 | inbound 或 outbound |
+| Link ingress、egress | 对应入、出设备 | 无 |
+
+prerouting/postrouting 还需要支持 [Linux NAT](linux-nat.md) 的软件。使用 NOS 物理接口名时按设备的 Linux 端映射匹配。Linux 原生部署所用的设备名以当前 Linux 接口为准。VPN 匹配本机 Linux VRF 及其成员；forward 使用入接口所属 VPN。
+
+## 规则顺序、限速与统计
+
+链内规则按编号升序执行。使用链视图的 `rule 30 renumber 50` 移动规则；匹配、动作、名称和计数开关一起移动，编号 50 已存在时拒绝覆盖。改号后的计数作为新规则重新开始，其他未改动规则保留原计数。
+
+除按 bit rate 限速外，还可使用 `action limit 100 pps burst 200` 按包限速。`counter` 与 `statistic enable` 均启用统计。Link 的动作支持 permit、drop、limit；IPv4/IPv6 过滤还支持 reject。
+
+以下是 `0.1.0-dev-amd64-control-policy-nos114-qa` 中真实的 Link 查询节选。规则匹配 egress 的 ARP request 并放行；一帧命中为 42 字节。仅清理了串口控制字符和重复空行。
+
+```vortexros-config
+control-plane policy link
+ chain egress
+  rule 10 name COUNT-ARP
+   ethertype arp opcode request
+   counter
+   action permit
+  #
+ #
+#
+return
+```
+
+```text
+<VortexROS> display control-plane policy link statistics chain egress rule 10
+Address family: Link  Chain: egress
+Rule: 10  Name: COUNT-ARP  Action: permit
+Statistics: Enabled
+
+Item                            Packets            Bytes
+Matched                               1               42
+```
+
+## 注意事项
+
+Link 只在受管 Linux 以太网设备及相应 LCP TAP 上挂接，TUN 和回环不承载以太网帧。设备当前没有可绑定接口时显示 Unbound。AF_PACKET 抓包程序可能先于 ingress 策略收到副本，看到抓包不等于后续已经放行。撤销 Link 规则与链尾丢弃后解除挂接。

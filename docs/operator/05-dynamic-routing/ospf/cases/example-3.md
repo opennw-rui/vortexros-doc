@@ -20,98 +20,104 @@ NSSA 允许区域内 ASBR 发布外部路由，以 Type-7 LSA 承载；ABR 负�
 
 ## 完整配置
 
-每台设备按下面的交互命令逐行执行。这里明确写出 `quit`，无需根据缩进猜测返回的视图。
+下面按 CFG 的缩进与 `#` 分节展示各设备配置，配置完成后在系统视图执行 `commit`。`#` 是配置文件分隔符，不是终端中的返回视图命令。
 
 **EDGE（NSSA ASBR）**
 
-```vortexros-cli
-system-view
+```vortexros-config
 ospf 1 router-id 192.0.2.2
-quit
+#
 ospfv3 1 router-id 192.0.2.2
-quit
+#
 ospf 1
-area 0.0.0.1
-nssa
-quit
-quit
+ area 0.0.0.1
+  nssa
+#
 ospfv3 1
-area 0.0.0.1
-nssa
-quit
-quit
+ area 0.0.0.1
+  nssa
+#
 interface Ethernet0
-ip address 198.18.60.2 30
-ipv6 enable
-ipv6 address 2001:db8:60::2 64
-ospf enable 1 area 0.0.0.1
-ospfv3 1 area 0.0.0.1
-quit
+ ip address 198.18.60.2 30
+ ipv6 enable
+ ipv6 address 2001:db8:60::2 64
+ ospf enable 1 area 0.0.0.1
+ ospfv3 1 area 0.0.0.1
+#
 interface LoopBack61
-ip address 198.19.61.2 32
-ipv6 enable
-ipv6 address 2001:db8:61::2 128
-quit
+ ip address 198.19.61.2 32
+ ipv6 enable
+ ipv6 address 2001:db8:61::2 128
+#
 ospf 1
-import-route direct
-quit
+ import-route direct
+#
 ospfv3 1
-import-route direct
+ import-route direct
+#
+return
+```
+
+```vortexros-cli
 commit
 return
 ```
 
 **ABR**
 
-```vortexros-cli
-system-view
+```vortexros-config
 ospf 1 router-id 192.0.2.1
-quit
+#
 ospfv3 1 router-id 192.0.2.1
-quit
+#
 ospf 1
-area 0.0.0.1
-nssa
-quit
-quit
+ area 0.0.0.1
+  nssa
+#
 ospfv3 1
-area 0.0.0.1
-nssa
-quit
-quit
+ area 0.0.0.1
+  nssa
+#
 interface Ethernet0
-ip address 198.18.60.1 30
-ipv6 enable
-ipv6 address 2001:db8:60::1 64
-ospf enable 1 area 0.0.0.1
-ospfv3 1 area 0.0.0.1
-quit
+ ip address 198.18.60.1 30
+ ipv6 enable
+ ipv6 address 2001:db8:60::1 64
+ ospf enable 1 area 0.0.0.1
+ ospfv3 1 area 0.0.0.1
+#
 interface Ethernet1
-ip address 198.18.62.1 30
-ipv6 enable
-ipv6 address 2001:db8:62::1 64
-ospf enable 1 area 0.0.0.0
-ospfv3 1 area 0.0.0.0
-quit
+ ip address 198.18.62.1 30
+ ipv6 enable
+ ipv6 address 2001:db8:62::1 64
+ ospf enable 1 area 0.0.0.0
+ ospfv3 1 area 0.0.0.0
+#
+return
+```
+
+```vortexros-cli
 commit
 return
 ```
 
 **CORE（骨干）**
 
-```vortexros-cli
-system-view
+```vortexros-config
 ospf 1 router-id 192.0.2.3
-quit
+#
 ospfv3 1 router-id 192.0.2.3
-quit
+#
 interface Ethernet0
-ip address 198.18.62.2 30
-ipv6 enable
-ipv6 address 2001:db8:62::2 64
-ospf enable 1 area 0.0.0.0
-ospfv3 1 area 0.0.0.0
-quit
+ ip address 198.18.62.2 30
+ ipv6 enable
+ ipv6 address 2001:db8:62::2 64
+ ospf enable 1 area 0.0.0.0
+ ospfv3 1 area 0.0.0.0
+#
+return
+```
+
+```vortexros-cli
 commit
 return
 ```

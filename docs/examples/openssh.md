@@ -1,0 +1,9 @@
+# OpenSSH
+
+选择下面的完整操作案例。配置、权限和实际回显对应各自的设备条件。
+
+```{toctree}
+:maxdepth: 1
+
+/operator/02-system-services/ssh/cases/authentication-methods
+```

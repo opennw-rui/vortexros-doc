@@ -149,7 +149,7 @@ display ipv6 routing-table vpn-instance BLUE
 EVPN 邻居应建立，远端 Type-5 的下一跳是对端 VTEP。PE1 的 BLUE 应有 198.51.100.2/32 与 2001:db8:2::1/128，PE2 应有反向前缀。从 BLUE 测试双栈连通。撤销 PE2 相应地址族的 `advertise l2vpn evpn` 并提交后，PE1 应撤掉该地址族的远端前缀。
 
 
-## 对应配置的 r20 实测结果
+## 对应配置的当前版本实测结果
 
 以下结果对应本页地址和端口。动态计数、时间和隧道编号以实际设备为准。
 

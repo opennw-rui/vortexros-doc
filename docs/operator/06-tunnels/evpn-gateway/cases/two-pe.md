@@ -104,7 +104,7 @@ sudo ip route replace default via 203.0.113.254
 sudo ip -6 route replace default via 2001:db8:43::fe
 ```
 
-## 对应配置的 r20 实测结果
+## 对应配置的当前版本实测结果
 
 以下结果对应本页地址和端口。动态计数、时间和隧道编号以实际设备为准。
 

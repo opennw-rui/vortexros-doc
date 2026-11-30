@@ -70,7 +70,7 @@ display logbuffer last 10
 (r4-result-operator-02-system-services-timezone)=
 ### 默认时区的实测回显
 
-r4 空盘启动后的本机时钟。对照时间后的 UTC 偏移和下一行的时区名称。配置自己的时区后重新检查这两项。
+示例设备空盘启动后的本机时钟。对照时间后的 UTC 偏移和下一行的时区名称。配置自己的时区后重新检查这两项。
 
 ```text
 <VortexROS> display clock
@@ -89,3 +89,5 @@ Time zone: Etc/UTC
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-02-system-services-timezone">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-02-system-services-timezone">验证配置</a></p>
+
+[时区与设备名称的保存、重启实测](/operator/02-system-services/identity/cases/name-timezone.md)。

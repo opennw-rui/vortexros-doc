@@ -61,7 +61,7 @@ Clock source  VPN-Instance  State  Stratum  Poll  Reach
 (query-result-02-system-services-ntp)=
 ### 命令回显实测节选
 
-r5 在默认路由表和两个命名 VPN 实例测试 NTP。下列两个实例中的 192.0.2.1 地址相同，必须同时核对 VPN-Instance。星号标出当前选用的时间源。
+示例设备在默认路由表和两个命名 VPN 实例测试 NTP。下列两个实例中的 192.0.2.1 地址相同，必须同时核对 VPN-Instance。星号标出当前选用的时间源。
 
 ```text
 <VortexROS> display ntp-service sessions

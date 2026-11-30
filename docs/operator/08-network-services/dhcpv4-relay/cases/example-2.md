@@ -16,17 +16,19 @@ R1 Ethernet0 — Ethernet0 R2 Ethernet1 — Ethernet0 R3。所有接口均为三
 
 ```vortexros-config
 enable dhcp server
+#
 ip pool P123-RELAY4
-network 10.252.23.0 mask 24
-gateway-list 10.252.23.1
-excluded-ip-address 10.252.23.1 10.252.23.20
-quit
+ network 10.252.23.0 mask 24
+ gateway-list 10.252.23.1
+ excluded-ip-address 10.252.23.1 10.252.23.20
+#
 interface Ethernet0
-ip address 10.252.23.254 255.255.255.0
-ip address 10.252.12.1 255.255.255.0 sub
-dhcp select global
-quit
+ ip address 10.252.23.254 255.255.255.0
+ ip address 10.252.12.1 255.255.255.0 sub
+ dhcp select global
+#
 ip route-static 10.252.23.0 255.255.255.0 10.252.12.2
+#
 return
 ```
 
@@ -34,13 +36,13 @@ return
 
 ```vortexros-config
 interface Ethernet0
-ip address 10.252.12.2 255.255.255.0
-quit
+ ip address 10.252.12.2 255.255.255.0
+#
 interface Ethernet1
-ip address 10.252.23.1 255.255.255.0
-dhcp select relay
-dhcp relay server-ip 10.252.12.1
-quit
+ ip address 10.252.23.1 255.255.255.0
+ dhcp select relay
+ dhcp relay server-ip 10.252.12.1
+#
 return
 ```
 
@@ -48,16 +50,16 @@ return
 
 ```vortexros-config
 interface Ethernet0
-ip address dhcp-alloc
-undo dhcp client default-route enable
-undo dhcp client classless-route enable
-quit
+ ip address dhcp-alloc
+ undo dhcp client default-route enable
+ undo dhcp client classless-route enable
+#
 return
 ```
 
 ## Display 实测结果
 
-以下为该组配置的实际租约回显。物理端口名统一整理为上图的 EthernetX，地址、租约类型、VPN 和状态保留原始值。记录使用与 r20 相同的 DHCP 配置语义；不把另一套地址规划的结果拼入本例。
+以下为该组配置的实际租约回显。物理端口名统一整理为上图的 EthernetX，地址、租约类型、VPN 和状态保留原始值。记录使用与当前版本相同的 DHCP 配置语义；不把另一套地址规划的结果拼入本例。
 
 ```text
 <R3> display dhcp client interface Ethernet0

@@ -64,9 +64,9 @@ display health
 <span id="observed"></span>
 
 (section-installation-software-upgrade-6)=
-### r14 正常试启动的实测回显
+### 正常试启动的实测回显
 
-从 `0.1.0-dev-amd64-ssh-rss-r13` 导入并确认 r14 后，运行、默认和下次启动均显示 r14，r13 留作后备。
+示例设备导入新软件并确认后，运行、默认和下次启动均指向新软件，升级前的软件留作后备。下方镜像 ID 保留实际查询值，使用时以本机结果为准。
 
 ```text
 <VortexROS> display startup

@@ -51,7 +51,7 @@ display interface brief
 (r4-result-operator-03-interfaces-l2-eth-trunk)=
 ### 成员加入、迁移和退出时的实测回显
 
-三个配置步骤在 r4 逐次核对，成员加入 Eth-Trunk10 后缩进显示在该组下面。迁至 Eth-Trunk11 后只在新组下出现，撤销时恢复为独立行。下面的对照只检查本机显示和成员关系，未在对端完成 LACP，聚合口读回 down。
+三个配置步骤在示例设备逐次核对，成员加入 Eth-Trunk10 后缩进显示在该组下面。迁至 Eth-Trunk11 后只在新组下出现，撤销时恢复为独立行。下面的对照只检查本机显示和成员关系，未在对端完成 LACP，聚合口读回 down。
 
 ```text
 <VortexROS> display interface brief

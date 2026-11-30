@@ -17,7 +17,7 @@
 
 先在 R1 创建全部普通 VLAN。独立提交创建操作，可以区分 VLAN 是否创建成功与端口是否已放行。
 
-```vortexros-cli
+```console
 system-view
 enable switch
 vlan batch 1 to 4094
@@ -26,17 +26,21 @@ commit
 
 再从系统视图配置两条 Trunk。
 
-```vortexros-cli
+```cfg
 interface Ethernet 0
  portswitch
  port link-type trunk
  port trunk allow-pass vlan all
- quit
+#
 interface Ethernet 1
  portswitch
  port link-type trunk
  port trunk allow-pass vlan all
- quit
+#
+return
+```
+
+```vortexros-cli
 commit
 return
 ```
@@ -93,18 +97,24 @@ VID     Type      Status    MAC-LRN    Description      Ports
 
 先清除两端口的放行列表，再删除这次用于实验的 VLAN 2–4094。若同一设备上的其他业务也使用这些 VLAN，只撤除本案例的 Trunk 放行，保留相关 VLAN。
 
-```vortexros-cli
-system-view
+```cfg
 interface Ethernet 0
  undo port trunk allow-pass vlan all
- quit
+#
 interface Ethernet 1
  undo port trunk allow-pass vlan all
- quit
+#
 undo vlan batch 2 to 4094
+#
+return
+```
+
+```vortexros-cli
 commit
 return
 display vlan
 ```
 
 本案例完成撤销后，实测 `The total number of vlans is : 1`，只保留默认 VLAN 1。两个测试 VLAN 的探测均没有应答。`undo port trunk allow-pass vlan all` 也清除对 VLAN 1 的默认放行，端口的 PVID 配置与放行列表分别检查。另需撤回原来的交换模式时，按现场原配置恢复接口。
+
+本页的增量与撤销片段依赖前文已创建的接口、对象和功能，按所述视图追加并提交；它们不代表空设备的完整配置文件。

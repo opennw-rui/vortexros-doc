@@ -24,21 +24,25 @@ QinQ 在已有的客户 VLAN 标签外再加一层服务 VLAN 标签。运营商
 
 R1 的 Ethernet0 接客户交换机，Ethernet1 接服务汇聚。客户发送 VID 692 的帧，服务链路以 VID 691 承载它。对端汇聚口应放行外层 VID 691，并对双标签帧提供对应业务。测试前确认物理链路支持额外的标签长度。
 
-```vortexros-cli
-system-view
+```vortexros-config
 enable switch
 vlan batch 691 692
+#
 interface Ethernet 0
  portswitch
  port link-type dot1q-tunnel
  port default vlan 691
- quit
+#
 interface Ethernet 1
  portswitch
  port link-type trunk
  undo port trunk allow-pass vlan 1
  port trunk allow-pass vlan 691
- quit
+#
+return
+```
+
+```vortexros-cli
 commit
 return
 ```

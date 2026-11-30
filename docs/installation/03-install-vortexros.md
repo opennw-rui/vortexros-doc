@@ -29,7 +29,7 @@ nav_feature: true
 
 备份目标盘上的数据，记录目标盘的型号和容量。使用随制品提供的 SHA-256 核对 ISO。Linux 可执行 `sha256sum ISO文件名`，Windows PowerShell 可执行 `Get-FileHash ISO文件名 -Algorithm SHA256`。摘要一致后，将 ISO 以磁盘映像写入 U 盘，或在虚拟机中挂载原 ISO。写 U 盘时确认选中的是安装介质。安装开始前确认能操作设备的串口，或已连接显示器和键盘。
 
-下图的 GRUB 菜单来自实机。其余界面图取自 r4 安装串口记录，保留实际终端文字，省略重复重绘。磁盘名、CPU 与网卡编号以本机为准。
+下图的 GRUB 菜单来自实机。其余界面图取自示例设备安装串口记录，保留实际终端文字，省略重复重绘。磁盘名、CPU 与网卡编号以本机为准。
 
 (section-installation-03-install-vortexros-4)=
 ### 2. 在 GRUB 选择安装终端
@@ -107,9 +107,9 @@ nav_feature: true
 (case-verification-installation-03-install-vortexros)=
 ### 11. 验证安装
 
-执行 `display startup`，确认运行、默认和下次启动都指向刚安装的版本。空盘首次安装时 `Backup system software` 为 `NULL`。下图及文本为 r4 启动后实际回显。
+执行 `display startup`，确认运行、默认和下次启动都指向刚安装的版本。空盘首次安装时 `Backup system software` 为 `NULL`。下图及文本为示例设备启动后实际回显。
 
-![r4 的默认、本次、下次启动版本和已加载 CFG](03-install-vortexros/screens/11-check-startup.png)
+![示例设备的默认、本次、下次启动版本和已加载 CFG](03-install-vortexros/screens/11-check-startup.png)
 
 ```text
 <VortexROS> display startup
@@ -136,7 +136,7 @@ Ethernet1               up     up       0.0%    0.0%   --    DPDK      1500
 (local-display-installation)=
 ### 用本地显示器安装的界面对照
 
-下面是 r4 虚拟机的实际屏幕，从 UEFI 虚拟 U 盘离线安装到 SATA 盘。该虚拟机没有接入网卡，因此向导显示未检测到 PCI 网卡，并跳过网卡与数据面配置。实际设备有网卡时，按上方第 6–8 步核对和选择。
+下面是示例设备虚拟机的实际屏幕，从 UEFI 虚拟 U 盘离线安装到 SATA 盘。该虚拟机没有接入网卡，因此向导显示未检测到 PCI 网卡，并跳过网卡与数据面配置。实际设备有网卡时，按上方第 6–8 步核对和选择。
 
 1. 在 GRUB 用方向键选中 `VortexROS Live (local display)`，按 Enter。向导会在显示器上列出目标盘。
 

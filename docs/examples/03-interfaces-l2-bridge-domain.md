@@ -7,4 +7,5 @@
 
 /operator/03-interfaces-l2/bridge-domain/cases/example-1
 /operator/03-interfaces-l2/bridge-domain/cases/example-2
+/operator/03-interfaces-l2/bridge-domain/cases/same-number-gateway-states
 ```

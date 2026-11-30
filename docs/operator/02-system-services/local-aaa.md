@@ -1,12 +1,20 @@
 ---
 nav_title: 本地 AAA 与用户权限
 nav_overview: 介绍
-nav_feature: true
 ---
 
 
 (section-operator-02-system-services-local-aaa-1)=
 # 本地 AAA 与用户权限
+
+```{toctree}
+:maxdepth: 1
+
+local-aaa/principles
+local-aaa/users
+local-aaa/authorization
+local-aaa/verification
+```
 
 <span id="overview"></span>
 

@@ -28,7 +28,7 @@ wg pubkey < private.key > public.key
 
 **R1**
 
-```vortexros-config
+```cfg
 interface Ethernet0
  ip address 192.0.2.1 255.255.255.0
 #
@@ -65,7 +65,7 @@ return
 
 **R2**
 
-```vortexros-config
+```cfg
 interface Ethernet0
  ip address 192.0.2.2 255.255.255.0
 #
@@ -102,7 +102,7 @@ return
 
 ## Display 与业务实测结果
 
-以下是 integrated-r20 上按上述主动/应答配置采集的结果。应答端未声明目的地址，因此配置查询中的 Destination 为空，这是自动学习场景的配置含义；查询没有输出最近握手时间，不能用它判断握手是否完成。实际业务在主动端发起后从两侧测试。
+以下是当前版本上按上述主动/应答配置采集的结果。应答端未声明目的地址，因此配置查询中的 Destination 为空，这是自动学习场景的配置含义；查询没有输出最近握手时间，不能用它判断握手是否完成。实际业务在主动端发起后从两侧测试。
 
 **R1**
 

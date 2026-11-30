@@ -75,3 +75,5 @@ display users
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-installation-system-recovery">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-installation-system-recovery">验证恢复</a></p>
+
+[当前版本串口救援案例](system-recovery/cases/offline-verification.md)保留真实 GRUB 入口、认证、验签、日志/支持包导出和正常启动后的查询。

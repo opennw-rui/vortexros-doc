@@ -53,3 +53,25 @@ tar -tf branch-gateway.tar
 ## 注意事项
 
 系统软件回退、导入设备配置和恢复备份是不同的操作。配置导入见[配置备份、导入与启动文件](../01-cli/configuration-files.md)，系统不可用时见[通过控制台进入救援](../../installation/system-recovery.md)。备份中的授权仍按实际设备身份校验。
+
+## 当前版本支持包导出实测
+
+以下为设备实际导出的脱敏支持包；只验证支持包导出，不把它当作加密备份的解密结果。
+
+```text
+$ sudo -n vortexros-image support-bundle handbook-audit-20261129.tar.gz
+Support bundle saved to /vortexros/install/handbook-audit-20261129.tar.gz.
+```
+
+```text
+$ sudo -n ls -l /vortexros/install/handbook-audit-20261129.tar.gz
+-rw------- 1 root root 1405 Nov 29 15:38 /vortexros/install/handbook-audit-20261129.tar.gz
+```
+
+```text
+$ sudo -n tar -tzf /vortexros/install/handbook-audit-20261129.tar.gz
+system.json
+journal-timeline.txt
+```
+
+[加密备份与 SCP 完整实测案例](/operator/09-operations/backup-support/cases/encrypted-export.md)：含家目录中转、受保护目录权限、实际归档与离线解密。

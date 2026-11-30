@@ -74,7 +74,7 @@ ping -c 3 -W 1 198.51.100.2
 
 ## Display 实测结果
 
-以下节选对应本页配置及 integrated-r20。
+以下节选对应当前版本的本页配置。
 
 ```text
 <VortexROS> display control-plane policy

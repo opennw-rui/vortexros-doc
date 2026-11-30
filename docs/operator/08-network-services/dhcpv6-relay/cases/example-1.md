@@ -88,7 +88,7 @@ sudo busybox udhcpc6 -f -n -q -i Ethernet0 -s "$PWD/dhcp6-address.sh"
 
 ## Display 与租约实测结果
 
-以下来自同一 integrated-r20 拓扑。本轮分配地址为 `2001:db8:252:23::5`；实际部署的租约地址和DUID会不同。同一DUID可以保留不同IAID的租约记录，按本次客户端地址与对应记录核对，不能用 `Used` 总数直接推导终端台数。
+以下来自同一当前版本拓扑。本轮分配地址为 `2001:db8:252:23::5`；实际部署的租约地址和DUID会不同。同一DUID可以保留不同IAID的租约记录，按本次客户端地址与对应记录核对，不能用 `Used` 总数直接推导终端台数。
 
 **R1**
 
@@ -185,11 +185,14 @@ rtt min/avg/max/mdev = 0.375/0.582/0.952/0.262 ms
 
 在R2客户接口撤销显式目的地址并提交：
 
-```vortexros-cli
-system-view
+```vortexros-config
 interface Ethernet1
-undo dhcpv6 relay destination 2001:db8:252:12::1
-quit
+ undo dhcpv6 relay destination 2001:db8:252:12::1
+#
+return
+```
+
+```vortexros-cli
 commit
 return
 display dhcpv6 relay

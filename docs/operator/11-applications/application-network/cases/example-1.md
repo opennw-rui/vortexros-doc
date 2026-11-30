@@ -39,9 +39,9 @@ sudo docker rm box-a box-b
 sudo docker network rm example-net
 ```
 
-## r20 实测回显
+## 当前版本实测回显
 
-以下是本案例在 integrated-r20 上的实际输出。Docker 使用原生命令查询，不提供 `display application` 命令。
+以下是本案例在当前版本上的实际输出。Docker 使用原生命令查询，不提供 `display application` 命令。
 
 ```text
 $ docker network inspect --format '{{.Internal}} {{.EnableIPv6}}' example-net

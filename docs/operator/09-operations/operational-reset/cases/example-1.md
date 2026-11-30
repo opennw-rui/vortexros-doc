@@ -52,11 +52,16 @@ bgp 64513
 return
 ```
 
+
+
+
 ## 操作与实测结果
 
-以下是在 integrated-r20 中采集的实际结果。先确认初始邻居和业务正常，再执行最小范围的服务恢复操作。
+以下是上述配置在当前版本上重新采集的稳定状态。CLI 节选只去除命令回显和提示符，动态计数、计时和会话编号以实际设备为准。
 
 ### 操作前
+
+**R1**
 
 ```text
 <VortexROS> display bgp peer
@@ -68,39 +73,81 @@ BGP local router ID : 198.51.100.1
   192.0.2.2       4       64513        5        5     0  00:00:01      Established       1
 ```
 
+**R1**
+
 ```text
 <VortexROS> display health
-Health state              : not-ready
-Running/Actual generation : 31/31
+Health state              : ready
+Running/Actual generation : 7/7
 Reconcile state           : in-sync
 VPP API state             : connected
 Interface dataplane owner : vpp
 Takeover phase            : complete
 Active alarms             : 0
 Foundation recovery       : ready
-Routing recovery          : not-ready
-Services recovery         : not-ready
+Routing recovery          : ready
+Services recovery         : ready
 ```
+
+**R2**
+
+```text
+<VortexROS> display bgp peer
+BGP local router ID : 198.51.100.2
+ Local AS number : 64513
+ Total number of peers : 1                 Peers in established state : 1
+
+  Peer            V          AS  MsgRcvd  MsgSent  OutQ  Up/Down       State       PrefRcv
+  192.0.2.1       4       64512        5        5     0  00:00:02      Established       1
+```
+
+**R2**
+
+```text
+<VortexROS> display health
+Health state              : ready
+Running/Actual generation : 6/6
+Reconcile state           : in-sync
+VPP API state             : connected
+Interface dataplane owner : vpp
+Takeover phase            : complete
+Active alarms             : 0
+Foundation recovery       : ready
+Routing recovery          : ready
+Services recovery         : ready
+```
+
+**R1**
 
 ```text
 <VortexROS> ping -c 3 198.51.100.2
 PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.
-64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=0.662 ms
-64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.516 ms
-64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.646 ms
+64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=1.03 ms
+64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=1.01 ms
+64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.661 ms
 
 --- 198.51.100.2 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2048ms
-rtt min/avg/max/mdev = 0.516/0.608/0.662/0.065 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 0.661/0.901/1.032/0.170 ms
 ```
 
-### 操作后
+### 恢复后
+
+**R1**
 
 ```text
 <VortexROS> reset service bgp
 Warning: The BGP routing service will restart and all BGP sessions will be reset. Continue? [Y/N]:
+```
+
+**R1**
+
+```text
+<VortexROS> y
 Info: bgp routing service restarted; Running configuration re-applied and verified.
 ```
+
+**R1**
 
 ```text
 <VortexROS> display bgp peer
@@ -109,35 +156,219 @@ BGP local router ID : 198.51.100.1
  Total number of peers : 1                 Peers in established state : 1
 
   Peer            V          AS  MsgRcvd  MsgSent  OutQ  Up/Down       State       PrefRcv
-  192.0.2.2       4       64513        5        5     0  00:00:02      Established       1
+  192.0.2.2       4       64513        5        5     0  00:00:03      Established       1
 ```
+
+**R1**
 
 ```text
 <VortexROS> display health
-Health state              : not-ready
-Running/Actual generation : 31/31
+Health state              : ready
+Running/Actual generation : 7/7
 Reconcile state           : in-sync
 VPP API state             : connected
 Interface dataplane owner : vpp
 Takeover phase            : complete
 Active alarms             : 0
 Foundation recovery       : ready
-Routing recovery          : not-ready
-Services recovery         : not-ready
+Routing recovery          : ready
+Services recovery         : ready
 ```
+
+**R1**
+
+```text
+<VortexROS> display service verbose
+Managed service status:
+  Name          Configured  Running  Ready  Converged  Version
+  ------------  ----------  -------  -----  ---------  ----------------
+  vpp           yes         yes      yes    yes        v26.10.11-release
+    generation: 1  detail: API socket ready
+    last restart: 2026-11-29 15:22:47 (supervisor recovery)
+  frrouting     yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 7  detail: vortexros pathspace: base and dynamic protocol services ready
+  watchfrr      yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  mgmtd         yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  zebra         yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  staticd       yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  bgpd          yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  bfdd          yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  ospfd         yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  ospf6d        yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  ripd          yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  ripngd        yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  isisd         yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+---more---            ldpd          yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  vrrpd         yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  route-zapi    yes         yes      yes    yes        ZAPI/6
+    generation: 0  detail: ready=yes connected=yes generation=1795965778811850177 routes=0 installed_routes=0 installed_events=0 removed_events=0 failed_events=0 suppressed_events=0 path_failures=0 repairs=0 add_ok=0 add_failed=0 delete_ok=0 delete_failed=0 route_failures=0 content_hash=0 static_routes=0 static_content_hash=7524134099419615347 group_routes=0 group_content_hash=7524134099419615347 delete_retry_queue=0 delete_retry_failed=0 delete_retry_dropped=0 failure_detail_limit=128 add_retry_queue=0 add_retry_inflight=0 owner_recovery=no owner_pending=0 owner_epoch=8 staged=no staged_confirmed=no staged_routes=0 staged_failures=0 staged_content_hash=7524134099419615347 publication_in_doubt=no result=success busy=no fib_ready=yes fib_generation=50 fib_routes=4 fib_state=ready fib_invalidations=0 fib_error=- error=-
+  switchd       yes         yes      yes    yes        switchd/1
+    generation: 0  detail: control socket ready
+
+BGP TCP listener protection:
+  Mode: strict  State: installed/verified  IPv4 peers: 1  IPv6 peers: 0  Dropped: 0
+
+Daemon module readiness:
+  bgp-guard-monitor        ready
+  svcwatch                 ready
+  device-secrets           ready
+  linux-persistence        ready
+  bootstrap                ready
+  devicecaps               ready
+  interface-events         ready
+  ifsync                   ready
+  route-group-refresh      ready
+  reconcile                ready
+  snmp-runtime             ready
+  virtual-runtime-controller ready
+  operstate                ready
+  interface-rate-sampler   ready
+  local-accounts           ready
+  ntp                      ready
+  rpc                      ready
+---more---            vppwatch                 ready
+
+Interface dataplane ownership: vpp (phase: complete)
+```
+
+**R2**
+
+```text
+<VortexROS> display bgp peer
+BGP local router ID : 198.51.100.2
+ Local AS number : 64513
+ Total number of peers : 1                 Peers in established state : 1
+
+  Peer            V          AS  MsgRcvd  MsgSent  OutQ  Up/Down       State       PrefRcv
+  192.0.2.1       4       64512       10       11     0  00:00:05      Established       1
+```
+
+**R2**
+
+```text
+<VortexROS> display health
+Health state              : ready
+Running/Actual generation : 6/6
+Reconcile state           : in-sync
+VPP API state             : connected
+Interface dataplane owner : vpp
+Takeover phase            : complete
+Active alarms             : 0
+Foundation recovery       : ready
+Routing recovery          : ready
+Services recovery         : ready
+```
+
+**R2**
+
+```text
+<VortexROS> display service verbose
+Managed service status:
+  Name          Configured  Running  Ready  Converged  Version
+  ------------  ----------  -------  -----  ---------  ----------------
+  vpp           yes         yes      yes    yes        v26.10.11-release
+    generation: 1  detail: API socket ready
+    last restart: 2026-11-29 15:22:47 (supervisor recovery)
+  frrouting     yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 6  detail: vortexros pathspace: base and dynamic protocol services ready
+  watchfrr      yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  mgmtd         yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  zebra         yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  staticd       yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  bgpd          yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  bfdd          yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  ospfd         yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  ospf6d        yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  ripd          yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  ripngd        yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  isisd         yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+---more---            ldpd          yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  vrrpd         yes         yes      yes    yes        FRRouting 10.7.1
+    generation: 0  detail: managed FRR pathspace vortexros
+  route-zapi    yes         yes      yes    yes        ZAPI/6
+    generation: 0  detail: ready=yes connected=yes generation=1795965779662441717 routes=0 installed_routes=0 installed_events=0 removed_events=0 failed_events=0 suppressed_events=0 path_failures=0 repairs=0 add_ok=0 add_failed=0 delete_ok=0 delete_failed=0 route_failures=0 content_hash=0 static_routes=0 static_content_hash=7524134099419615347 group_routes=0 group_content_hash=7524134099419615347 delete_retry_queue=0 delete_retry_failed=0 delete_retry_dropped=0 failure_detail_limit=128 add_retry_queue=0 add_retry_inflight=0 owner_recovery=no owner_pending=0 owner_epoch=8 staged=no staged_confirmed=no staged_routes=0 staged_failures=0 staged_content_hash=7524134099419615347 publication_in_doubt=no result=success busy=no fib_ready=yes fib_generation=49 fib_routes=4 fib_state=ready fib_invalidations=0 fib_error=- error=-
+  switchd       yes         yes      yes    yes        switchd/1
+    generation: 0  detail: control socket ready
+
+BGP TCP listener protection:
+  Mode: strict  State: installed/verified  IPv4 peers: 1  IPv6 peers: 0  Dropped: 0
+
+Daemon module readiness:
+  bgp-guard-monitor        ready
+  svcwatch                 ready
+  device-secrets           ready
+  linux-persistence        ready
+  bootstrap                ready
+  devicecaps               ready
+  interface-events         ready
+  ifsync                   ready
+  route-group-refresh      ready
+  reconcile                ready
+  snmp-runtime             ready
+  virtual-runtime-controller ready
+  operstate                ready
+  interface-rate-sampler   ready
+  local-accounts           ready
+  ntp                      ready
+  rpc                      ready
+---more---            vppwatch                 ready
+
+Interface dataplane ownership: vpp (phase: complete)
+```
+
+**R1**
 
 ```text
 <VortexROS> ping -c 3 198.51.100.2
 PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.
-64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=0.742 ms
-64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.646 ms
-64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.618 ms
+64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=0.719 ms
+64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.791 ms
+64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.782 ms
 
 --- 198.51.100.2 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2030ms
-rtt min/avg/max/mdev = 0.618/0.668/0.742/0.053 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2027ms
+rtt min/avg/max/mdev = 0.719/0.764/0.791/0.032 ms
+```
+
+**R2**
+
+```text
+<VortexROS> ping -c 3 198.51.100.1
+PING 198.51.100.1 (198.51.100.1) 56(84) bytes of data.
+64 bytes from 198.51.100.1: icmp_seq=1 ttl=64 time=0.721 ms
+64 bytes from 198.51.100.1: icmp_seq=2 ttl=64 time=0.772 ms
+64 bytes from 198.51.100.1: icmp_seq=3 ttl=64 time=0.634 ms
+
+--- 198.51.100.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2044ms
+rtt min/avg/max/mdev = 0.634/0.709/0.772/0.056 ms
 ```
 
 ## 注意事项
 
-服务启动不等于邻居和转发已经恢复。本例同时确认BGP重新 Established、健康状态和远端业务探测。真实维护还应重查设备实际使用的VPN、隧道或网关。不要把重启服务当作每次配置后必须执行的步骤。
+本次结果同时包含两端 Established、整机 Health ready 与双向业务探测。真实维护还要核对实际使用的 VPN、隧道和网关；服务恢复会中断相关会话，不作为每次提交配置后的例行动作。

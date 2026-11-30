@@ -28,7 +28,7 @@ wg pubkey < private.key > public.key
 
 **R1**
 
-```vortexros-config
+```cfg
 interface Ethernet0
  ip address 192.0.2.1 255.255.255.0
 #
@@ -76,7 +76,7 @@ return
 
 **R2**
 
-```vortexros-config
+```cfg
 interface Ethernet0
  ip address 192.0.2.2 255.255.255.0
 #
@@ -128,7 +128,7 @@ Allowed IP 包含隧道直连前缀与对端业务主机路由。它负责 Peer 
 
 ## Display 与业务实测结果
 
-以下为上述拓扑在 integrated-r20 上的实际节选，公钥来自本轮设备，不是通用部署凭据。`display amneziawg interface` 和 Profile/Peer 查询用于核对声明的配置；这些输出没有提供最近握手时间，不能当作握手运行状态。接口和双向业务另外核对。
+以下为上述拓扑在当前版本上的实际节选，公钥来自本轮设备，不是通用部署凭据。`display amneziawg interface` 和 Profile/Peer 查询用于核对声明的配置；这些输出没有提供最近握手时间，不能当作握手运行状态。接口和双向业务另外核对。
 
 **R1**
 

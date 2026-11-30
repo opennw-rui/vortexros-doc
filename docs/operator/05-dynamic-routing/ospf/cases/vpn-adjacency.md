@@ -74,9 +74,14 @@ display ip routing-table vpn-instance BLUE protocol ospf
 
 进程 2 中邻居达到 Full。远端环回应出现在 BLUE 路由表。从 R1 执行 `ping -vpn-instance BLUE 198.51.100.2` 检查。
 
+
+
+
 ## 对应配置的实测结果
 
-以下节选对应上面两台设备的配置，使用 VortexROS 0.1.0-dev（integrated-r20）。地址与端口未作替换；时间、计数和动态学习结果会随实际环境变化。
+以下是上述配置在当前版本上重新采集的稳定状态。CLI 节选只去除命令回显和提示符，动态计数、计时和会话编号以实际设备为准。
+
+### 配置后
 
 **R1**
 
@@ -87,9 +92,23 @@ OSPF Process 2 with Router ID 198.51.100.1
  ---------------------------------------------------------------------------------------------
  Area Id    Pri   Up Time        Dead Time       Interface         Neighbor id      State
 
- 0.0.0.200  1     9.506s         30.492s         Ethernet0         198.51.100.2     Init
+ 0.0.0.200  1     2.126s         34.823s         Ethernet0         198.51.100.2     Full
  ---------------------------------------------------------------------------------------------
  Total Peer(s):     1
+```
+
+**R1**
+
+```text
+<VortexROS> display ip routing-table vpn-instance BLUE 198.51.100.2 32
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : BLUE
+         Destinations : 1         Routes : 1
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+ 198.51.100.2/32   OSPF    10   20        D    192.0.2.2        Ethernet0       BLUE
 ```
 
 **R1**
@@ -99,12 +118,28 @@ OSPF Process 2 with Router ID 198.51.100.1
 Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
 -----------------------------------------------------------------------------------------------
 Routing Table : BLUE
-         Destinations : 0        Routes : 0        Configured Routes : 0
+         Destinations : 1        Routes : 1        Configured Routes : 1
 
 OSPF routing table status : <Active>
-         Destinations : 0        Routes : 0
+         Destinations : 1        Routes : 1
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+ 198.51.100.2/32   OSPF    10   20        D    192.0.2.2        Ethernet0       BLUE
+```
+
+**R1**
+
+```text
+<VortexROS> ping -vpn-instance BLUE -c 3 198.51.100.2
+PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.
+64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=0.836 ms
+64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.752 ms
+64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.899 ms
+
+--- 198.51.100.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2032ms
+rtt min/avg/max/mdev = 0.752/0.829/0.899/0.060 ms
 ```
 
 **R2**
@@ -116,9 +151,23 @@ OSPF Process 2 with Router ID 198.51.100.2
  ---------------------------------------------------------------------------------------------
  Area Id    Pri   Up Time        Dead Time       Interface         Neighbor id      State
 
- 0.0.0.200  1     1.063s         38.934s         Ethernet0         198.51.100.1     Full
+ 0.0.0.200  1     10.109s        39.888s         Ethernet0         198.51.100.1     Full
  ---------------------------------------------------------------------------------------------
  Total Peer(s):     1
+```
+
+**R2**
+
+```text
+<VortexROS> display ip routing-table vpn-instance BLUE 198.51.100.1 32
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : BLUE
+         Destinations : 1         Routes : 1
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+ 198.51.100.1/32   OSPF    10   20        D    192.0.2.1        Ethernet0       BLUE
 ```
 
 **R2**
@@ -128,10 +177,30 @@ OSPF Process 2 with Router ID 198.51.100.2
 Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
 -----------------------------------------------------------------------------------------------
 Routing Table : BLUE
-         Destinations : 0        Routes : 0        Configured Routes : 0
+         Destinations : 1        Routes : 1        Configured Routes : 1
 
 OSPF routing table status : <Active>
-         Destinations : 0        Routes : 0
+         Destinations : 1        Routes : 1
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+ 198.51.100.1/32   OSPF    10   20        D    192.0.2.1        Ethernet0       BLUE
 ```
+
+**R2**
+
+```text
+<VortexROS> ping -vpn-instance BLUE -c 3 198.51.100.1
+PING 198.51.100.1 (198.51.100.1) 56(84) bytes of data.
+64 bytes from 198.51.100.1: icmp_seq=1 ttl=64 time=0.769 ms
+64 bytes from 198.51.100.1: icmp_seq=2 ttl=64 time=0.660 ms
+64 bytes from 198.51.100.1: icmp_seq=3 ttl=64 time=0.675 ms
+
+--- 198.51.100.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2027ms
+rtt min/avg/max/mdev = 0.660/0.701/0.769/0.048 ms
+```
+
+## 撤销与复查
+
+在同一拓扑撤销本例进程或接口上的协议引用后提交，重新查询远端路由与实际业务。需要保留连通性时先准备其他路由；接口或 VPN 仍被其他业务引用时，不随协议一起删除。

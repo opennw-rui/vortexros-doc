@@ -64,7 +64,7 @@ display bridge-domain 11
 (recorded-result-06-tunnels-vxlan-static)=
 ### 运行查询实测节选
 
-r4 静态 VXLAN 的实际查询。检查本地源 VTEP 和对端 VTEP，再从业务网段验证实际报文。
+示例设备静态 VXLAN 的实际查询。检查本地源 VTEP 和对端 VTEP，再从业务网段验证实际报文。
 
 ```text
 <VortexROS> display vxlan tunnel

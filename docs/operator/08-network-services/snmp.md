@@ -23,6 +23,19 @@ SNMP 允许网管系统读取设备状态并接收通知。只读轮询支持 SN
 
 SNMP 可用只读轮询查询设备信息，并支持通知。v3 支持 authPriv 和按管理实例绑定源接口。
 
+### 认证、授权与采样
+
+| 对象 | 含义与操作要求 |
+| --- | --- |
+| v2c 团体名 | 作为只读访问凭据；报文不提供 v3 的机密性，应限制管理路径并使用设备专用值。 |
+| v3 用户 | 本设备案例使用 authPriv，同时进行身份认证和报文加密；两端算法及凭据需一致。 |
+| MIB 视图 | 限定允许读取的对象范围，不能用“用户认证成功”推断所有 OID 都可访问。 |
+| GET / GETNEXT / GETBULK | 分别读取对象或遍历表；表索引、对象可用性和访问权限分别判断。 |
+| Trap / Inform | 主动通知事件；轮询成功不等于接收端已经收到通知。Inform 还涉及确认。 |
+| 计数与速率 | 设备返回累计计数，网管按时间差计算速率。重启或计数不连续后不能继续按旧差值计算。 |
+
+查询端应优先使用 64 位字节计数，并在两次采样之间产生已知方向的业务。描述变更时比较 ifIndex、ifName、ifAlias 三项；网管低级发现的刷新周期和历史对象保留是另一层行为，不能只看图表标题就判断设备更换了索引。
+
 接口以 `ifIndex` 标识，`ifName` 是接口名，`ifAlias` 是接口描述。修改或撤销 description 会更新 `ifAlias`，不会更换同一接口的 `ifIndex`。接口改名属于接口身份变更；监控模板不应使用描述作为监控项的唯一键。
 
 物理接口提供有可信来源的入向丢弃计数；当前不提供 `ifOutDiscards`。网管将该项显示为不可用或无数据，不能将其解释为零丢包，也不能用它判断出向是否发生拥塞。
@@ -80,3 +93,5 @@ display process udp listen
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-08-network-services-snmp">验证配置</a></p>
 <p data-legacy-id="vpn-snmpv3" class="manual-previous-section" data-section-moved><a href="cases/example-2/">管理 VPN 内的 SNMPv3 轮询</a></p>
+
+[真实 LinkDown/LinkUp 接收案例](snmp/cases/link-notifications.md)给出完整通知配置、接收端程序和实际 OID；接口通知按约 60 秒轮询观察。

@@ -67,37 +67,14 @@ display ipv6 routing-table
 
 两端均看到对方 Router ID，邻接为 Full。R1 应学到 2001:db8:2::1/128，下一跳通常为对端链路本地地址。用 IPv6 ping 验证远端环回。
 
+
+
+
 ## 对应配置的实测结果
 
-以下节选对应上面两台设备的配置，使用 VortexROS 0.1.0-dev（integrated-r20）。地址与端口未作替换；时间、计数和动态学习结果会随实际环境变化。
+以下是上述配置在当前版本上重新采集的稳定状态。CLI 节选只去除命令回显和提示符，动态计数、计时和会话编号以实际设备为准。
 
-**R1**
-
-```text
-<VortexROS> ping ipv6 -c 3 2001:db8:2::1
-PING 2001:db8:2::1 (2001:db8:2::1) 56 data bytes
-64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=2.54 ms
-64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.727 ms
-64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=0.603 ms
-
---- 2001:db8:2::1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2011ms
-rtt min/avg/max/mdev = 0.603/1.288/2.535/0.882 ms
-```
-
-**R2**
-
-```text
-<VortexROS> ping ipv6 -c 3 2001:db8:1::1
-PING 2001:db8:1::1 (2001:db8:1::1) 56 data bytes
-64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=1.03 ms
-64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.747 ms
-64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=0.706 ms
-
---- 2001:db8:1::1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2038ms
-rtt min/avg/max/mdev = 0.706/0.826/1.025/0.141 ms
-```
+### 配置后
 
 **R1**
 
@@ -106,7 +83,35 @@ rtt min/avg/max/mdev = 0.706/0.826/1.025/0.141 ms
 OSPFv3 Process (1)
 
 Neighbor ID     Pri  State          Dead Time  Interface
-198.51.100.2    1    Twoway/DROther 00:00:31   Ethernet0
+198.51.100.2    1    Full/DR        00:00:37   Ethernet0
+```
+
+**R1**
+
+```text
+<VortexROS> display ipv6 routing-table 2001:db8:2::1 128
+Routing Table : default
+         Destinations : 1         Routes : 1
+
+Destination  : 2001:db8:2::1                           PrefixLength : 128
+NextHop      : fe80::5054:ff:fe56:100                  Preference   : 10
+Cost         : 20                                      Protocol     : OSPF
+RelayNextHop : fe80::5054:ff:fe56:100                  Flags        : D
+Interface    : Ethernet0                               VPN-Instance : default
+```
+
+**R1**
+
+```text
+<VortexROS> ping ipv6 -c 3 2001:db8:2::1
+PING 2001:db8:2::1 (2001:db8:2::1) 56 data bytes
+64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=1.20 ms
+64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.682 ms
+64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=0.838 ms
+
+--- 2001:db8:2::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2020ms
+rtt min/avg/max/mdev = 0.682/0.906/1.199/0.216 ms
 ```
 
 **R1**
@@ -116,40 +121,9 @@ Neighbor ID     Pri  State          Dead Time  Interface
 OSPFv3 Process (1) Routing Table
 Destination/Prefix                          Type         NextHop                                  Interface
 2001:db8:1::1/128                           IA           ::                                       LoopBack0
+2001:db8:2::1/128                           IA           fe80::5054:ff:fe56:100                   Ethernet0
 2001:db8:12::/64                            IA           ::                                       Ethernet0
-Total Routes: 2
-```
-
-**R1**
-
-```text
-<VortexROS> display ipv6 routing-table
-Routing Table : default
-         Destinations : 4         Routes : 4
-
-Destination  : 2001:db8:1::1                           PrefixLength : 128
-NextHop      : -                                       Preference   : 0
-Cost         : 0                                       Protocol     : Direct
-RelayNextHop : -                                       Flags        : D
-Interface    : LoopBack0                               VPN-Instance : default
-
-Destination  : 2001:db8:2::1                           PrefixLength : 128
-NextHop      : 2001:db8:12::2                          Preference   : 60
-Cost         : 0                                       Protocol     : Static
-RelayNextHop : 2001:db8:12::2                          Flags        : DR
-Interface    : Ethernet0                               VPN-Instance : default
-
-Destination  : 2001:db8:12::                           PrefixLength : 64
-NextHop      : -                                       Preference   : 0
-Cost         : 0                                       Protocol     : Direct
-RelayNextHop : -                                       Flags        : D
-Interface    : Ethernet0                               VPN-Instance : default
-
-Destination  : 2001:db8:12::1                          PrefixLength : 128
-NextHop      : -                                       Preference   : 0
-Cost         : 0                                       Protocol     : Direct
-RelayNextHop : -                                       Flags        : D
-Interface    : Ethernet0                               VPN-Instance : default
+Total Routes: 3
 ```
 
 **R2**
@@ -159,7 +133,35 @@ Interface    : Ethernet0                               VPN-Instance : default
 OSPFv3 Process (1)
 
 Neighbor ID     Pri  State          Dead Time  Interface
-198.51.100.1    1    Twoway/DROther 00:00:38   Ethernet0
+198.51.100.1    1    Full/BDR       00:00:35   Ethernet0
+```
+
+**R2**
+
+```text
+<VortexROS> display ipv6 routing-table 2001:db8:1::1 128
+Routing Table : default
+         Destinations : 1         Routes : 1
+
+Destination  : 2001:db8:1::1                           PrefixLength : 128
+NextHop      : fe80::5054:ff:fe56:0                    Preference   : 10
+Cost         : 20                                      Protocol     : OSPF
+RelayNextHop : fe80::5054:ff:fe56:0                    Flags        : D
+Interface    : Ethernet0                               VPN-Instance : default
+```
+
+**R2**
+
+```text
+<VortexROS> ping ipv6 -c 3 2001:db8:1::1
+PING 2001:db8:1::1 (2001:db8:1::1) 56 data bytes
+64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=1.14 ms
+64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.724 ms
+64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=0.713 ms
+
+--- 2001:db8:1::1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2009ms
+rtt min/avg/max/mdev = 0.713/0.858/1.137/0.197 ms
 ```
 
 **R2**
@@ -168,39 +170,12 @@ Neighbor ID     Pri  State          Dead Time  Interface
 <VortexROS> display ospfv3 1 routing
 OSPFv3 Process (1) Routing Table
 Destination/Prefix                          Type         NextHop                                  Interface
+2001:db8:1::1/128                           IA           fe80::5054:ff:fe56:0                     Ethernet0
 2001:db8:2::1/128                           IA           ::                                       LoopBack0
 2001:db8:12::/64                            IA           ::                                       Ethernet0
-Total Routes: 2
+Total Routes: 3
 ```
 
-**R2**
+## 撤销与复查
 
-```text
-<VortexROS> display ipv6 routing-table
-Routing Table : default
-         Destinations : 4         Routes : 4
-
-Destination  : 2001:db8:1::1                           PrefixLength : 128
-NextHop      : fe80::5054:ff:fe56:0                    Preference   : 15
-Cost         : 20                                      Protocol     : ISIS
-RelayNextHop : fe80::5054:ff:fe56:0                    Flags        : D
-Interface    : Ethernet0                               VPN-Instance : default
-
-Destination  : 2001:db8:2::1                           PrefixLength : 128
-NextHop      : -                                       Preference   : 0
-Cost         : 0                                       Protocol     : Direct
-RelayNextHop : -                                       Flags        : D
-Interface    : LoopBack0                               VPN-Instance : default
-
-Destination  : 2001:db8:12::                           PrefixLength : 64
-NextHop      : -                                       Preference   : 0
-Cost         : 0                                       Protocol     : Direct
-RelayNextHop : -                                       Flags        : D
-Interface    : Ethernet0                               VPN-Instance : default
-
-Destination  : 2001:db8:12::2                          PrefixLength : 128
-NextHop      : -                                       Preference   : 0
-Cost         : 0                                       Protocol     : Direct
-RelayNextHop : -                                       Flags        : D
-Interface    : Ethernet0                               VPN-Instance : default
-```
+在同一拓扑撤销本例进程或接口上的协议引用后提交，重新查询远端路由与实际业务。需要保留连通性时先准备其他路由；接口或 VPN 仍被其他业务引用时，不随协议一起删除。

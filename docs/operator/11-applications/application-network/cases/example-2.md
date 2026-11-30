@@ -46,9 +46,9 @@ curl -fsS http://127.0.0.1:8080/
 
 第一条命令应显示 `127.0.0.1:8080`，HTTP 正文应为 `ready`。执行 `sudo docker compose down` 后，从本机再次访问该地址应无法建立连接。
 
-## r20 实测回显
+## 当前版本实测回显
 
-以下是本案例在 integrated-r20 上的实际输出。Docker 使用原生命令查询，不提供 `display application` 命令。
+以下是本案例在当前版本上的实际输出。Docker 使用原生命令查询，不提供 `display application` 命令。
 
 ```text
 $ docker compose port web 8080

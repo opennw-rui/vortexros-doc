@@ -6,4 +6,6 @@
 :maxdepth: 1
 
 /operator/operations/logs/cases/example-2
+/operator/09-operations/logging/cases/routing-bfd-vrrp
+/operator/09-operations/logging/cases/bgp-ssh-audit
 ```

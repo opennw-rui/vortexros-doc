@@ -61,7 +61,7 @@ VPP 正常停止时的实测节选。开启 `terminal monitor` 的终端可看�
 (recorded-result-operations-logs)=
 ### 安装和启动日志的实测回显
 
-Live 环境中的安装器是按终端实例启动的，`instance` 用于定位实际终端。下面为 r4 串口 Live 与已安装系统的两次查询。时间戳使用设备配置的时区。
+Live 环境中的安装器是按终端实例启动的，`instance` 用于定位实际终端。下面为示例设备串口 Live 与已安装系统的两次查询。时间戳使用设备配置的时区。
 
 ```text
 <VortexROS> display logbuffer service installer last 10
@@ -86,3 +86,5 @@ Live 环境中的安装器是按终端实例启动的，`instance` 用于定位�
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id6" class="manual-previous-section" data-section-moved><a href="#case-verification-operations-logs">验证配置</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="cases/example-2/">用接口变更核对日志与告警</a></p>
+
+[路由、BFD 与双栈 VRRP](../09-operations/logging/cases/routing-bfd-vrrp.md)和[BGP/SSH 登录审计](../09-operations/logging/cases/bgp-ssh-audit.md)给出实际事件与各自的查询入口。

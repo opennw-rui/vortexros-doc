@@ -39,31 +39,39 @@ R1 和 R2 的 Ethernet0 均为三层口。R1 使用 `2001:db8:252:10::1/120`，R
 
 在 R1 创建地址池，并将其绑定到连接客户端的接口。排除 R1 自己使用的地址。`life-time` 的两个数值分别为有效期和首选期，单位为秒。
 
-```vortexros-cli
-system-view
+```vortexros-config
 enable dhcp server
+#
 dhcpv6 pool LAN6
  address prefix 2001:db8:252:10::/120 life-time 3600 1800
  excluded-address 2001:db8:252:10::1
- quit
+#
 interface Ethernet 0
  ipv6 enable
  ipv6 address 2001:db8:252:10::1 120
  dhcpv6 server LAN6
- quit
+#
+return
+```
+
+```vortexros-cli
 commit
 return
 ```
 
 在 R2 申请租约。DHCPv6 分配的是单个地址，本例加一条到该链路前缀的直连静态路由。
 
-```vortexros-cli
-system-view
+```vortexros-config
 interface Ethernet 0
  ipv6 enable
  ipv6 address auto dhcp
- quit
+#
 ipv6 route-static 2001:db8:252:10:: 120 Ethernet 0
+#
+return
+```
+
+```vortexros-cli
 commit
 return
 ```
@@ -111,3 +119,5 @@ ping ipv6 2001:db8:252:10::1
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-08-network-services-dhcpv6-server">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-08-network-services-dhcpv6-server">验证配置</a></p>
+
+[PD 地址池查询](dhcpv6-server/cases/pd-pool-query.md)明确 PD-prefixes 与 Used 的区别，不将未提供的统计 `-` 当作零。

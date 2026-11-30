@@ -61,7 +61,7 @@ sudo ip addr add 192.0.2.22/24 dev Ethernet0.681
 
 ## Display 实测结果
 
-以下为上述配置在 integrated-r20 上的实际回显，端口与地址保持一致。
+以下为上述配置在当前版本上的实际回显，端口与地址保持一致。
 
 ```text
 <VortexROS> display vlan 681

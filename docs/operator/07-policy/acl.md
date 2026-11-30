@@ -64,7 +64,7 @@ ACL可被接口traffic-filter和MQC classifier引用。Linux本机流量的保�
 
 直接绑定到接口：
 
-```text
+```cfg
 interface Vlanif 100
  traffic-filter inbound acl WEB-IN
 ```
@@ -89,11 +89,16 @@ display acl name WEB-IN
 display interface Vlanif 100
 ```
 
-```text
+```cfg
 interface Vlanif 100
  undo traffic-filter inbound
-quit
+#
 undo acl name WEB-IN
+#
+return
+```
+
+```vortexros-cli
 commit
 ```
 
@@ -114,7 +119,7 @@ display interface Vlanif 100
 (section-operator-07-policy-acl-6)=
 ### 运行查询实测节选
 
-r4 的 ACL 查询节选。核对规则编号、匹配方向所用的地址和动作，再从业务两侧验证匹配效果。
+示例设备的 ACL 查询节选。核对规则编号、匹配方向所用的地址和动作，再从业务两侧验证匹配效果。
 
 ```text
 <VortexROS> display acl all
@@ -139,3 +144,5 @@ acl name VIF-IN-ACL advance
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-07-policy-acl">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-07-policy-acl">验证配置</a></p>
+
+本页的增量与撤销片段依赖前文已创建的接口、对象和功能，按所述视图追加并提交；它们不代表空设备的完整配置文件。

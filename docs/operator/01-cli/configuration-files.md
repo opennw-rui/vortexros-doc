@@ -64,7 +64,7 @@ display startup
 (r4-result-operator-01-cli-configuration-files)=
 ### 空盘首启后配置存储的实测回显
 
-r4 空盘首启后的实际配置来源与三个代次。例中下一次启动继续使用选定 CFG，运行、已保存和实际状态的代次相同。
+示例设备空盘首启后的实际配置来源与三个代次。例中下一次启动继续使用选定 CFG，运行、已保存和实际状态的代次相同。
 
 ```text
 <VortexROS> display configuration storage
@@ -89,3 +89,5 @@ Selected startup CFG   : /vortexros/config/config.cfg
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-01-cli-configuration-files">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-01-cli-configuration-files">验证配置</a></p>
+
+[保存、加载与选择下次启动配置](configuration-files/cases/save-load-next-startup.md)

@@ -7,4 +7,5 @@
 
 /examples/04-ip-routing-static-routes
 /examples/04-ip-routing-static-route-groups
+/operator/04-ip-routing/vpn-instance/cases/overlapping-addresses
 ```

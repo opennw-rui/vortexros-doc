@@ -71,7 +71,7 @@ display ip routing-table protocol direct
 (section-operator-03-interfaces-l2-vlanif-6)=
 ### 运行查询实测节选
 
-r4 配置 Vlanif200 后，简表可检查该网关的地址及状态。以下只保留相关行。
+示例设备配置 Vlanif200 后，简表可检查该网关的地址及状态。以下只保留相关行。
 
 ```text
 <VortexROS> display ip interface brief
@@ -90,3 +90,5 @@ Vlanif200               198.51.100.1/24     up        up        ALL
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-03-interfaces-l2-vlanif">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-03-interfaces-l2-vlanif">验证配置</a></p>
+
+[同号 VLAN 与独立桥域网关状态](bridge-domain/cases/same-number-gateway-states.md)包含最后成员关闭、另一网关保持 Up、恢复与实际状态日志。

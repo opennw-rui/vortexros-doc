@@ -21,6 +21,19 @@ DHCPv6 客户端可请求 IPv6 地址或可委派前缀。前缀委派用于给�
 
 可请求接口 IPv6 地址、前缀委派和续租，默认路由另由 RA 或静态路由提供。
 
+### 地址、前缀与租期
+
+| 对象 | 作用与检查重点 |
+| --- | --- |
+| DUID / IAID | 分别标识客户端和其租约关联；更换身份可能被服务器视为新申请。 |
+| IA_NA | 申请接口地址；不是给下游整段网段的前缀。 |
+| IA_PD | 申请可委派前缀，再按配置生成下游地址或前缀。 |
+| T1 / T2 | 分别进入 Renew、Rebind 阶段，不能与地址有效期混为一谈。 |
+| Preferred lifetime | 首选使用期限；结束后不再优先选择该地址建立新通信。 |
+| Valid lifetime | 地址或前缀仍可使用的期限；为零或到期后应停止使用并清理相应派生状态。 |
+
+同时请求 IA_NA 和 IA_PD 时分别检查两类结果；取得地址不证明委派成功，取得前缀也不证明默认路由已存在。DHCPv6 不负责通告默认网关，网关通常由 RA 或静态路由提供。租约机制参见 [RFC 8415](https://www.rfc-editor.org/rfc/rfc8415.html)。
+
 <span id="examples"></span>
 
 (section-operator-08-network-services-dhcpv6-client-3)=
@@ -71,3 +84,5 @@ Ethernet1  IPv6            client                default       running  2001:db8
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-08-network-services-dhcpv6-client">验证配置</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="cases/example-2/">联动服务器的前缀委派</a></p>
+
+[只请求 PD 的续租与客户端停用清理](dhcpv6-client/cases/pd-only-renew-shutdown.md)

@@ -147,7 +147,7 @@ sudo ip -6 addr add 2001:db8:102::12/64 dev Ethernet0.102
 
 ## Display 实测结果
 
-以下是在上述拓扑、配置和地址下采集的 integrated-r20 实际回显。两个PC的子接口沿用各自物理口MAC，因此同一PC的MAC会在两个BD分别出现；BD是区分表项的条件，不能只按MAC判断是否冲突。隧道编号、计数和计时是动态值。
+以下是在上述拓扑、配置和地址下采集的当前版本实际回显。两个PC的子接口沿用各自物理口MAC，因此同一PC的MAC会在两个BD分别出现；BD是区分表项的条件，不能只按MAC判断是否冲突。隧道编号、计数和计时是动态值。
 
 **R1**
 
@@ -265,11 +265,14 @@ Total items displayed = 2
 
 在R2的Nve1下撤销单个VNI：
 
-```vortexros-cli
-system-view
+```vortexros-config
 interface Nve1
-undo vni 5010 head-end peer-list protocol bgp
-quit
+ undo vni 5010 head-end peer-list protocol bgp
+#
+return
+```
+
+```vortexros-cli
 commit
 return
 ```

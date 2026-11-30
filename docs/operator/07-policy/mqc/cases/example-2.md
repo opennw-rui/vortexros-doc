@@ -33,11 +33,9 @@ interface Ethernet1
 ip route-static vpn-instance BLUE 192.0.2.0 24 vpn-instance default 192.0.2.2
 ipv6 route-static vpn-instance BLUE 2001:db8:10:: 64 vpn-instance default 2001:db8:10::2
 #
-acl name WEB-IN advance
- rule 10 permit tcp destination-port eq 5201
-#
 traffic classifier WEB-CLASS operator and
- if-match acl WEB-IN
+ if-match protocol-number 6
+ if-match destination-port 5201
 #
 traffic behavior WEB-BEHAVIOR
  redirect vpn-instance BLUE
@@ -84,7 +82,11 @@ TCP/5201 命中后进入BLUE查路，并从Ethernet1到服务器。BLUE中的跨
 
 
 
-### 对应配置的 r20 实测结果
+### 对应配置的当前版本实测结果
+
+以下是同一配置在当前签名安装系统上的实测。分类器直接匹配 TCP 协议号和目的端口，因而同时适用于 IPv4、IPv6；不是使用 IPv4 ACL 去推断 IPv6 也命中。正常查询由管理员账户直接执行。
+
+#### 配置后
 
 ```text
 <VortexROS> display traffic behavior user-defined WEB-BEHAVIOR
@@ -94,7 +96,53 @@ User Defined Behavior Information:
       Redirecting:
         redirect vpn-instance BLUE
       Runtime:
-        VPP state: unavailable
+        IPv4 table-id: 1024 (available)
+        IPv6 table-id: 1024 (available)
+        Redirect hits: 0
+        FIB misses: 0
+```
+
+#### 双栈业务后
+
+```text
+<VortexROS> display traffic behavior user-defined WEB-BEHAVIOR
+User Defined Behavior Information:
+    Behavior: WEB-BEHAVIOR
+      Description:
+      Redirecting:
+        redirect vpn-instance BLUE
+      Runtime:
+        IPv4 table-id: 1024 (available)
+        IPv6 table-id: 1024 (available)
+        Redirect hits: 1872
+        FIB misses: 0
+```
+
+#### 数据面恢复后
+
+```text
+<VortexROS> display traffic behavior user-defined WEB-BEHAVIOR
+User Defined Behavior Information:
+    Behavior: WEB-BEHAVIOR
+      Description:
+      Redirecting:
+        redirect vpn-instance BLUE
+      Runtime:
+        IPv4 table-id: 1024 (available)
+        IPv6 table-id: 1024 (available)
+        Redirect hits: 0
+        FIB misses: 0
+```
+
+```text
+<VortexROS> display traffic classifier user-defined WEB-CLASS
+User Defined Classifier Information:
+    Classifier: WEB-CLASS
+      Description:
+      Operator: and
+      Rule(s):
+        if-match protocol-number 6
+        if-match destination-port 5201
 ```
 
 ```text
@@ -114,58 +162,31 @@ User Defined Traffic Policy Information:
         -none-
 ```
 
-```text
-<VortexROS> display ip routing-table vpn-instance BLUE
-Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
------------------------------------------------------------------------------------------------
-Routing Table : BLUE
-         Destinations : 3         Routes : 3
+客户端分别运行：
 
-Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
-
-    192.0.2.0/24   Static  60   0         DRT  192.0.2.2        Ethernet0       default
- 198.51.100.0/24   Direct  0    0         D    -                Ethernet1       BLUE
- 198.51.100.1/32   Direct  0    0         D    -                Ethernet1       BLUE
+```sh
+iperf3 -c 198.51.100.2 -p 5201 -t 2 -b 5M -J
+iperf3 -c 2001:db8:20::2 -p 5201 -t 2 -b 5M -J
 ```
 
-```text
-<VortexROS> display ipv6 routing-table vpn-instance BLUE
-Routing Table : BLUE
-         Destinations : 3         Routes : 3
+| 服务器地址 | 接收端实收字节 |
+| --- | ---: |
+| 198.51.100.2 | 1310720 |
+| 2001:db8:20::2 | 1310720 |
 
-Destination  : 2001:db8:10::                           PrefixLength : 64
-NextHop      : 2001:db8:10::2                          Preference   : 60
-Cost         : 0                                       Protocol     : Static
-RelayNextHop : 2001:db8:10::2                          Flags        : DRT
-Interface    : Ethernet0                               VPN-Instance : default
-
-Destination  : 2001:db8:20::                           PrefixLength : 64
-NextHop      : -                                       Preference   : 0
-Cost         : 0                                       Protocol     : Direct
-RelayNextHop : -                                       Flags        : D
-Interface    : Ethernet1                               VPN-Instance : BLUE
-
-Destination  : 2001:db8:20::1                          PrefixLength : 128
-NextHop      : -                                       Preference   : 0
-Cost         : 0                                       Protocol     : Direct
-RelayNextHop : -                                       Flags        : D
-Interface    : Ethernet1                               VPN-Instance : BLUE
-```
-
-```text
-<VortexROS> display traffic behavior user-defined WEB-BEHAVIOR
-User Defined Behavior Information:
-    Behavior: WEB-BEHAVIOR
-      Description:
-      Redirecting:
-        redirect vpn-instance BLUE
-      Runtime:
-        VPP state: unavailable
-```
-
-匹配的 TCP/5201 会话在接收端收到 **178782208 字节**。未匹配的 TCP/5202 无法建立连接；撤销入方向策略后，原来匹配的 TCP/5201 也无法建立连接。此时默认 VPN 没有到服务器网段的路由，因而可区分策略选路与普通路由。
-
+`Redirect hits` 从业务前的值增长。数据面恢复后，两种地址族再次建立连接并收到业务。查询实际失败时会报告错误，不以 unavailable 或零计数表示读取成功。
 
 ## 撤销与复查
 
-在R1的Ethernet0视图执行`undo traffic-policy inbound`，退出接口后`commit`。再次发送相同业务，核对该方向不再受该策略影响。需要删除对象时，依次解除策略关联、删除策略、行为和分类器，最后删除已无引用的ACL；不要先删仍被引用的对象。
+在 R1 Ethernet0 视图撤销入方向绑定，提交后检查新连接：
+
+```cfg
+interface Ethernet0
+ undo traffic-policy inbound
+#
+return
+```
+
+本例默认 VPN 没有服务器网段路由；撤销后，新建 IPv4 TCP/5201 连接失败。撤销绑定不会自动删除分类器、行为、策略或 BLUE 实例，仍可查询这些对象。删除对象时先解除引用，再删除不再使用的对象。
+
+本页的增量与撤销片段依赖前文已创建的接口、对象和功能，按所述视图追加并提交；它们不代表空设备的完整配置文件。

@@ -7,4 +7,5 @@
 
 /operator/08-network-services/dhcpv6-relay/cases/example-1
 /operator/08-network-services/dhcpv6-relay/cases/example-2
+/operator/08-network-services/dhcpv6-relay/cases/runtime-query
 ```

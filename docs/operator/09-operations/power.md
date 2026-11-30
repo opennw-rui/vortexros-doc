@@ -63,7 +63,7 @@ display health
 (closeout-result-operator-09-operations-power)=
 ### 重启后镜像确认的实测结果
 
-r4 经重启启动了所选镜像，完成登录和健康确认后成为默认镜像。一次试启动失败时，自动重启恢复原镜像。按重启前后的实际版本、健康和业务流量复查，见 [升级](../../installation/software-upgrade.md)及[回退](../../installation/software-rollback.md)。
+示例设备经重启启动了所选镜像，完成登录和健康确认后成为默认镜像。一次试启动失败时，自动重启恢复原镜像。按重启前后的实际版本、健康和业务流量复查，见 [升级](../../installation/software-upgrade.md)及[回退](../../installation/software-rollback.md)。
 
 <span id="precautions"></span>
 

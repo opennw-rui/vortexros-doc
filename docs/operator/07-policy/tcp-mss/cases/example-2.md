@@ -92,7 +92,7 @@ sudo ip -6 route replace default via 2001:db8:102::1
 
 ## Display 与业务实测结果
 
-以下来自上述配置的 integrated-r20 实际输出。
+以下来自上述配置的当前版本实际输出。
 
 **R1**
 

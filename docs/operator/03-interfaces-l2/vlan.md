@@ -45,22 +45,26 @@ SW1 和 SW2 的 Ethernet1 互联，各自的 Ethernet2 接入一个无标签终�
 (section-operator-03-interfaces-l2-vlan-5)=
 ### 配置步骤
 
-在 SW1 和 SW2 分别从用户视图输入同一组命令。
+在 SW1 和 SW2 分别应用同一组配置。以下用 CFG 的缩进与 `#` 分节展示，录入后在系统视图提交。
 
-```vortexros-cli
-system-view
+```vortexros-config
 enable switch
 vlan batch 100 200
+#
 interface Ethernet 1
  portswitch
  port link-type trunk
  port trunk allow-pass vlan 100 200
- quit
+#
 interface Ethernet 2
  portswitch
  port link-type access
  port default vlan 100
- quit
+#
+return
+```
+
+```vortexros-cli
 commit
 return
 ```
@@ -97,7 +101,7 @@ VID  Type    Status  MAC-LRN  Description    Ports
 (section-operator-03-interfaces-l2-vlan-6)=
 ### 运行查询实测节选
 
-r4 接入口划入 VLAN 200 后，查询显示该 VLAN 的状态及出端标签方式。
+示例设备接入口划入 VLAN 200 后，查询显示该 VLAN 的状态及出端标签方式。
 
 ```text
 <VortexROS> display vlan 200

@@ -6,4 +6,7 @@
 :maxdepth: 1
 
 /operator/07-policy/control-plane-policy/cases/dual-stack-input
+/operator/07-policy/control-plane-policy/cases/linux-dual-stack-nat
+/operator/07-policy/control-plane-policy/cases/conntrack-established-related
+/operator/07-policy/control-plane-policy/cases/output-sets-repair
 ```

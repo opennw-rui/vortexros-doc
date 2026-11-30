@@ -69,7 +69,7 @@ display ssh user vortexros login-info failed
 (result-operator-02-system-services-ssh-public-key)=
 ### 导入和绑定公钥的实测结果
 
-r5 的交互命令验证覆盖粘贴完整的 OpenSSH RSA 公钥行，以及向对应公钥视图粘贴纯 Base64 数据。完成录入、命名绑定并提交后，分别用 RSA 和 Ed25519 实际建立 SSH 管理会话。
+示例设备的交互命令验证覆盖粘贴完整的 OpenSSH RSA 公钥行，以及向对应公钥视图粘贴纯 Base64 数据。完成录入、命名绑定并提交后，分别用 RSA 和 Ed25519 实际建立 SSH 管理会话。
 
 <span id="precautions"></span>
 
@@ -82,3 +82,5 @@ r5 的交互命令验证覆盖粘贴完整的 OpenSSH RSA 公钥行，以及向�
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-02-system-services-ssh-public-key">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-02-system-services-ssh-public-key">验证配置</a></p>
+
+[命名 RSA 公钥导入、绑定与真实登录](/operator/02-system-services/ssh/cases/authentication-methods.md)。

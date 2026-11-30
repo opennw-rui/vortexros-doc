@@ -84,3 +84,5 @@ GRE 组合测试的 VPP 统计中，IPv4 严格反向检查记录了 4 个 uRPF 
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-04-ip-routing-urpf">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-04-ip-routing-urpf">验证配置</a></p>
+
+[完整配置与当前版本实测案例](ip-access/cases/urpf-strict-loose.md)。

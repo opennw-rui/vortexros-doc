@@ -7,4 +7,5 @@
 
 /examples/08-network-services-dhcpv6-client
 /examples/08-network-services-dhcpv6-relay
+/operator/08-network-services/dhcpv6-server/cases/pd-pool-query
 ```

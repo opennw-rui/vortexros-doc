@@ -21,6 +21,16 @@ DHCPv4 中继将本地客户端的请求转发到其他子网的 DHCPv4 服务�
 
 把客户端广播请求转交指定 DHCPv4 服务器，服务端按接入网段选地址。
 
+### 请求与返回路径
+
+| 方向 | 中继行为 | 常见配置条件 |
+| --- | --- | --- |
+| 客户端到服务器 | 接收接入链路上的请求，并携带可识别客户端网段的中继信息。 | 接入口为三层物理口、Vlanif 等实际三层接口。 |
+| 服务器选池 | 按中继地址等信息选择与客户端链路对应的池。 | 不能给所有接入网段使用服务器自身上联网段的池。 |
+| 服务器到客户端 | 回复先回到中继，再由中继交付客户端。 | 服务器有到中继地址的路由；VPN 选择和回程必须一致。 |
+
+IPv4 中继使用的 `giaddr` 是服务器识别客户端链路的重要字段。单纯从中继 Ping 通服务器，只能证明单向 IP 条件；还需在客户端看到 ACK 后的有效租约。重叠地址接入不同 VPN 时，按对应实例分别检查池和返回路径。
+
 <span id="examples"></span>
 
 (section-operator-08-network-services-dhcpv4-relay-3)=
@@ -68,3 +78,5 @@ Ethernet0  IPv4            relay  198.18.82.2   default       running  -        
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-08-network-services-dhcpv4-relay">验证配置</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="cases/example-2/">三节点中继和服务端回程</a></p>
+
+[双栈中继运行查询](dhcpv6-relay/cases/runtime-query.md)补充相同中继配置的实际 Role/State；租约结果仍由相应三节点案例提供。

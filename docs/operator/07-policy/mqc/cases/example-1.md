@@ -77,7 +77,7 @@ UDP/5201 的接收速率应受到10 Mbit/s限制；TCP控制连接和其他未�
 
 
 
-### 对应配置的 r20 实测结果
+### 对应配置的当前版本实测结果
 
 ```text
 <VortexROS> display traffic classifier user-defined WEB-CLASS

@@ -24,6 +24,12 @@ nav_feature: true
 (section-operator-01-cli-configuration-3)=
 ## 配置与验证
 
+### 阅读 CFG 格式的配置案例
+
+手册的配置片段使用与 CFG 一致的缩进和 `#` 分节。缩进表示所属视图，`#` 分开配置段，末尾 `return` 表示配置结束。片段不混入 `commit`、`save` 或查询输出，这些操作单独列出。
+
+`#` 不是交互终端里的 `quit`。在终端逐条配置时，仍需按视图进入、返回；按文件导入时使用配置载入流程。涉及中间提交、交互口令或故障切换步骤的地方保留必要的交互命令，避免改变操作先后。
+
 (section-operator-01-cli-configuration-4)=
 ### 操作流程
 
@@ -116,7 +122,7 @@ display configuration storage
 (r4-result-operator-01-cli-configuration)=
 ### 提交并保存后如何对照代次
 
-首启已落盘的 r4 实测节选。修改配置后可对照三个代次判断生效和保存进度。Actual 赶上 Running 表示运行态同步，Saved 随保存推进。
+首启已落盘的示例设备实测节选。修改配置后可对照三个代次判断生效和保存进度。Actual 赶上 Running 表示运行态同步，Saved 随保存推进。
 
 ```text
 <VortexROS> display configuration storage

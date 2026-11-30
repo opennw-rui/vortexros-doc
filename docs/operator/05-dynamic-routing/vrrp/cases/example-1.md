@@ -67,7 +67,6 @@ interface Vlanif100
  ipv6 enable
  ipv6 address 2001:db8:100::2 64
  vrrp vrid 10 virtual-ip 10.100.0.254
- vrrp vrid 10 priority 100
  vrrp vrid 10 accept-mode enable
 #
 return
@@ -83,9 +82,9 @@ sudo ip link set Ethernet0 up
 
 ## 选举、切换与恢复实测
 
-以下输出按初始状态、关闭 R1 Ethernet1、恢复 R1 Ethernet1 的顺序采集于 integrated-r20。关闭及恢复命令只操作 R1 的被跟踪端口，PC 仍接在 R2。
+以下输出按初始状态、关闭 R1 Ethernet1、恢复 R1 Ethernet1 的顺序采集于当前版本。关闭及恢复命令只操作 R1 的被跟踪端口，PC 仍接在 R2。
 
-```vortexros-cli
+```console
 system-view
 interface Ethernet1
 shutdown
@@ -209,3 +208,5 @@ rtt min/avg/max/mdev = 0.570/0.601/0.637/0.027 ms
 ## 撤销与注意事项
 
 先让终端改用可达网关，再从两端 Vlanif100 执行相应的 `undo vrrp vrid 10` 或 `undo vrrp6 vrid 10` 并提交。删除最后一个 `peer-ip` 后该地址族恢复组播；不要单方面撤销 Peer 却保留另一端单播。双 Master 不是切换成功，应同时核对两端状态与 PC 报文。
+
+未显式写 priority 的组使用默认优先级 100；主设备保留本例显式的较高优先级。

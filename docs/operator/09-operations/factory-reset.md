@@ -65,7 +65,7 @@ display users
 (result-operator-09-operations-factory-reset)=
 ### 出厂和空 CFG 启动的实测结果
 
-r5 从已确认镜像执行出厂恢复，重启后用默认管理员登录并按提示完成首次改密。验证旧的受管账号和公钥已撤销，Linux 系统账号仍可供系统服务使用。另用空 CFG 冷启动复查相同的首次改密流程。
+示例设备从已确认镜像执行出厂恢复，重启后用默认管理员登录并按提示完成首次改密。验证旧的受管账号和公钥已撤销，Linux 系统账号仍可供系统服务使用。另用空 CFG 冷启动复查相同的首次改密流程。
 
 <span id="precautions"></span>
 
@@ -78,3 +78,5 @@ r5 从已确认镜像执行出厂恢复，重启后用默认管理员登录并�
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-09-operations-factory-reset">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-09-operations-factory-reset">验证配置</a></p>
+
+[出厂恢复与空配置首次改密](factory-reset/cases/initial-password.md)保留实际交互提示、旧账户删除和恢复后的默认管理员查询。

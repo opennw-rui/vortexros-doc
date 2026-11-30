@@ -7,4 +7,5 @@
 
 /operator/11-applications/application-network/cases/example-1
 /operator/11-applications/application-network/cases/example-2
+/operator/11-applications/application-network/cases/upgrade-volume
 ```

@@ -64,7 +64,7 @@ display bgp evpn all routing-table statistics
 (recorded-result-06-tunnels-vxlan-evpn)=
 ### 运行查询实测节选
 
-r4 动态 VXLAN 的实际地址族会话。会话已建立并收到前缀，还应继续核对 EVPN 路由和对应 VNI。
+示例设备动态 VXLAN 的实际地址族会话。会话已建立并收到前缀，还应继续核对 EVPN 路由和对应 VNI。
 
 ```text
 <VortexROS> display bgp evpn peer
@@ -94,7 +94,7 @@ BGP local router ID : 10.255.0.1
 (section-operator-06-tunnels-vxlan-evpn-4)=
 ### 动态 VXLAN 隧道和实际 MAC 学习
 
-r4 的同一拓扑中，从 10.255.0.1 到 10.255.0.3 的两条二层动态隧道均为 up。下方 MAC 表记录了 Ethernet6 在 BD 101 和 BD 102 中的本地学习结果。
+示例设备的同一拓扑中，从 10.255.0.1 到 10.255.0.3 的两条二层动态隧道均为 up。下方 MAC 表记录了 Ethernet6 在 BD 101 和 BD 102 中的本地学习结果。
 
 ```text
 <VortexROS> display vxlan tunnel

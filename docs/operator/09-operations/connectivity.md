@@ -82,3 +82,5 @@ ICMP 结果受路径中设备的限速与准入影响。用业务协议复核，
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-09-operations-connectivity">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-09-operations-connectivity">验证配置</a></p>
+
+[Tracert 与 MTR 完整案例](network-tools/cases/tracert-mtr.md)给出两端配置和真实逐跳结果。

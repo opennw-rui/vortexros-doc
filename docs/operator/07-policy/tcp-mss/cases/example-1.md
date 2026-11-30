@@ -64,7 +64,7 @@ iperf3 -c 2001:db8:20::2 -p 12345 -t 8
 
 ## Display 实测结果
 
-以下节选对应本页配置及 integrated-r20。
+以下节选对应当前版本的本页配置。
 
 ```text
 <VortexROS> display interface Ethernet1

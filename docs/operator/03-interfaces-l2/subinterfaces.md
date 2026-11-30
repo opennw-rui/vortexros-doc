@@ -53,7 +53,7 @@ display ip routing-table protocol direct
 (recorded-result-03-interfaces-l2-subinterfaces)=
 ### 运行查询实测节选
 
-r4 同一物理链路上的三个子接口。前两项的协议已就绪，第三项 PHY 已 up 而 Proto 为 down。以下只保留表头和三个子接口。
+示例设备同一物理链路上的三个子接口。前两项的协议已就绪，第三项 PHY 已 up 而 Proto 为 down。以下只保留表头和三个子接口。
 
 ```text
 <VortexROS> display interface brief

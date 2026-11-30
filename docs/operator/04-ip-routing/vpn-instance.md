@@ -73,7 +73,7 @@ display ip routing-table vpn-instance BLUE
 (section-operator-04-ip-routing-vpn-instance-6)=
 ### 运行查询实测节选
 
-r4 中创建了名为 ALL 的 VPN 实例，IPv4 地址族已启用。进一步验证需查询该实例自己的路由表。
+示例设备中创建了名为 ALL 的 VPN 实例，IPv4 地址族已启用。进一步验证需查询该实例自己的路由表。
 
 ```text
 <VortexROS> display ip vpn-instance
@@ -109,3 +109,5 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-04-ip-routing-vpn-instance">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-04-ip-routing-vpn-instance">验证配置</a></p>
+
+[重叠地址隔离案例](vpn-instance/cases/overlapping-addresses.md)使用相同 IPv4/IPv6 互联地址的两个 VPN，完整列出两端配置、RIB/FIB、VPN 内访问和跨 VPN 的拒绝结果。

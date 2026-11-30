@@ -7,4 +7,5 @@
 
 /operator/08-network-services/snmp/cases/example-1
 /operator/08-network-services/snmp/cases/example-2
+/operator/08-network-services/snmp/cases/link-notifications
 ```

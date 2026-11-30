@@ -1,7 +1,21 @@
 import json
+import re
 from pathlib import Path
 
 from pygments.lexers.special import TextLexer
+from sphinx.search.zh import SearchChinese
+
+
+class ChineseManualSearch(SearchChinese):
+    # Use the same character-pair rule in the index and query. Keep existing
+    # Jieba words and English stemming, including words absent from its dictionary.
+    js_splitter_code = (Path(__file__).parent / "_static/search-query.js").read_text(encoding="utf-8")
+
+    def split(self, text):
+        words = super().split(text)
+        for phrase in re.findall(r"[\u3400-\u9fff]+", text):
+            words.extend(phrase[i:i + 2] for i in range(len(phrase) - 1))
+        return words
 
 project = "VortexROS 用户手册"
 release = "v0.1.0-dev"
@@ -49,6 +63,7 @@ def section_redirects(app):
 
 
 def setup(app):
+    app.add_search_language(ChineseManualSearch)
     app.add_lexer("vortexros-cli", TextLexer)
     app.add_lexer("vortexros-config", TextLexer)
     app.connect("html-page-context", feature_navigation)

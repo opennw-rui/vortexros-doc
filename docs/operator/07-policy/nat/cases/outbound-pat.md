@@ -68,7 +68,7 @@ sudo ip route replace 203.0.113.10/32 via 198.51.100.1
 
 ## Display 实测结果
 
-以下来自上述配置的 integrated-r20，动态端口、计数和会话剩余时间以实际设备为准。
+以下来自上述配置的当前版本，动态端口、计数和会话剩余时间以实际设备为准。
 
 ```text
 <VortexROS> display nat-policy sessions protocol tcp destination-port 5201 name INTERNET

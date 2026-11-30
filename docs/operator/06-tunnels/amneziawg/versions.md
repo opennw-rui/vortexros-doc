@@ -7,9 +7,9 @@ nav_feature: true
 
 ## 功能介绍
 
-AmneziaWG 的协议代际、客户端应用版本和 VortexROS 系统版本是三个不同的编号。对接时以对端实际使用的报文参数为准，不能只看应用名称。VortexROS `0.1.0-dev` 的 r20 提供以下参数能力；本机没有 `amneziawg version` 命令，通过不同 Profile 表达所需的参数组合。
+AmneziaWG 的协议代际、客户端应用版本和 VortexROS 系统版本是三个不同的编号。对接时以对端实际使用的报文参数为准，不能只看应用名称。VortexROS 当前版本提供以下参数能力；本机没有 `amneziawg version` 命令，通过不同 Profile 表达所需的参数组合。
 
-| 协议代际 | 配置上的主要区别 | r20 对应能力 |
+| 协议代际 | 配置上的主要区别 | 当前版本对应能力 |
 | --- | --- | --- |
 | 1.0 / Legacy | Jc、Jmin/Jmax、S1/S2，以及固定的 H1–H4 | 支持。H 的下限和上限配置为同一个数；Cookie、Transport 额外填充保持为零。 |
 | 1.5 | 在早期参数上增加 I1–I5 握手前报文 | 支持 1–5 号静态报文槽和 CPS 表达式。其余参数沿用双方约定。 |
@@ -17,7 +17,7 @@ AmneziaWG 的协议代际、客户端应用版本和 VortexROS 系统版本是�
 | 3.0 | 增加 Header Protection、Content Padding 和会话定时范围 | 提供对应的 Profile 命令。Peer 的持久 Keepalive 仍是单一秒数。 |
 | 3.1 | 在 3.x 参数上增加 RandomTrailers、DisableCookies | 提供对应开关，按对端配置启用；默认关闭。 |
 
-代际差异参考[官方工具发布记录](https://github.com/amnezia-vpn/amneziawg-tools/releases)、[官方协议说明](https://docs.amnezia.org/documentation/amnezia-wg/)和[官方 3.x 参数说明](https://github.com/amnezia-vpn/amneziawg-go#configuration)。上表的“支持”表示 r20 提供对应的配置与报文机制，并不代表任意版本的手机、桌面客户端都已逐个互通验证。对端还须支持实际启用的参数、地址族与取值。
+代际差异参考[官方工具发布记录](https://github.com/amnezia-vpn/amneziawg-tools/releases)、[官方协议说明](https://docs.amnezia.org/documentation/amnezia-wg/)和[官方 3.x 参数说明](https://github.com/amnezia-vpn/amneziawg-go#configuration)。上表的“支持”表示当前版本提供对应的配置与报文机制，并不代表任意版本的手机、桌面客户端都已逐个互通验证。对端还须支持实际启用的参数、地址族与取值。
 
 ## 参数与 CLI 对照
 
@@ -108,7 +108,7 @@ return
 
 需要 Header Protection 时，双方使用相同的密钥，S1–S4 均至少 12 字节。以官方当前推荐的兼容 Header 值 1、2、3、4 对接；`RandomTrailers` 启用时采用相同的 S1–S4 长度，减少消息分类歧义。[官方参数约束](https://docs.amnezia.org/documentation/amnezia-wg/#how-it-works)
 
-```vortexros-config
+```cfg
 amneziawg profile AWG31
  padding init 16
  padding response 16
@@ -141,7 +141,7 @@ display interface Tunnel20
 
 普通 WireGuard 使用独立的 `tunnel-protocol wireguard`。需要与普通 WireGuard 对接时，优先按该功能页配置，不要依靠遗留 Profile 中的默认值猜测是否已关闭全部额外机制。
 
-## r20 参数组合实测
+## 当前版本参数组合实测
 
 同一对设备分别应用下列代际的参数组合。每组均双向测试隧道地址和远端 LoopBack0，IPv4、IPv6 每次各发送3个请求。它验证本机按这些参数收发，不扩大为所有第三方应用版本的认证清单。
 

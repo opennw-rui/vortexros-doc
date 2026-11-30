@@ -37,21 +37,25 @@ AAA 的 `privilege level` 决定用户的 CLI 权限。远程访问需要在 AAA
 (section-operator-02-system-services-stelnet-5)=
 ### 配置步骤
 
-```text
-system-view
+```cfg
 aaa
-local-user vortexros privilege level 3
-local-user vortexros service-type terminal ssh
-quit
+ local-user vortexros privilege level 3
+ local-user vortexros service-type terminal ssh
+#
 ssh user vortexros
 ssh user vortexros authentication-type password
 ssh user vortexros service-type stelnet
 stelnet server enable
 ssh server port 2222
 user-interface maximum-vty 5
+#
 user-interface vty
-idle-timeout 10
-quit
+ idle-timeout 10
+#
+return
+```
+
+```vortexros-cli
 commit
 return
 display users
@@ -84,7 +88,7 @@ display ssh user login-info succeeded
 (query-result-02-system-services-stelnet)=
 ### 命令回显实测节选
 
-r5 实测两把公钥均能建立管理会话。成功记录的 Method 为 publickey。另一次 SSH 请求使用有效公钥，但请求执行远程命令，历史将该会话记为 failed 并保留原因。
+示例设备实测两把公钥均能建立管理会话。成功记录的 Method 为 publickey。另一次 SSH 请求使用有效公钥，但请求执行远程命令，历史将该会话记为 failed 并保留原因。
 
 ```text
 <VortexROS> display ssh user vortexros login-info succeeded
@@ -110,3 +114,5 @@ Time                     Source          User       Method     Result  Reason
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-02-system-services-stelnet">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-02-system-services-stelnet">验证配置</a></p>
+
+配置片段保留已有管理员凭据；新账户按本页口令或公钥步骤完成后再提交，不要把缺少凭据的片段作为独立空配置加载。

@@ -16,12 +16,13 @@ R1 Ethernet0 — Ethernet0 R2。所有接口均为三层口。R1 提供地址池
 
 ```vortexros-config
 enable dhcp server
+#
 interface Ethernet0
-ip address 10.252.10.1 255.255.255.0
-dhcp select interface
-dhcp server gateway-list 10.252.10.1
-dhcp server excluded-ip-address 10.252.10.1 10.252.10.20
-quit
+ ip address 10.252.10.1 255.255.255.0
+ dhcp select interface
+ dhcp server gateway-list 10.252.10.1
+ dhcp server excluded-ip-address 10.252.10.1 10.252.10.20
+#
 return
 ```
 
@@ -29,16 +30,16 @@ return
 
 ```vortexros-config
 interface Ethernet0
-ip address dhcp-alloc
-undo dhcp client default-route enable
-undo dhcp client classless-route enable
-quit
+ ip address dhcp-alloc
+ undo dhcp client default-route enable
+ undo dhcp client classless-route enable
+#
 return
 ```
 
 ## Display 实测结果
 
-以下为该组配置的实际租约回显。物理端口名统一整理为上图的 EthernetX，地址、租约类型、VPN 和状态保留原始值。记录使用与 r20 相同的 DHCP 配置语义；不把另一套地址规划的结果拼入本例。
+以下为该组配置的实际租约回显。物理端口名统一整理为上图的 EthernetX，地址、租约类型、VPN 和状态保留原始值。记录使用与当前版本相同的 DHCP 配置语义；不把另一套地址规划的结果拼入本例。
 
 ```text
 <R2> display dhcp client interface Ethernet0

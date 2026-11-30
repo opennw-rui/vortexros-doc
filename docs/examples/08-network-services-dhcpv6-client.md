@@ -7,4 +7,6 @@
 
 /operator/08-network-services/dhcpv6-client/cases/example-1
 /operator/08-network-services/dhcpv6-client/cases/example-2
+/operator/08-network-services/dhcpv6-client/cases/pd-only-renew-shutdown
+/operator/08-network-services/dhcpv6-client/cases/pd-renew-withdraw
 ```

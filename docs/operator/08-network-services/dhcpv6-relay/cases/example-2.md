@@ -16,15 +16,16 @@ R1 Ethernet0 — Ethernet0 R2 Ethernet1 — Ethernet0 R3。所有接口均为三
 
 ```vortexros-config
 enable dhcp server
+#
 dhcpv6 pool P123-RELAY6
-address prefix 2001:db8:252:23::/120 life-time 3600 1800
-excluded-address 2001:db8:252:23::1
-quit
+ address prefix 2001:db8:252:23::/120 life-time 3600 1800
+ excluded-address 2001:db8:252:23::1
+#
 interface Ethernet0
-ipv6 enable
-ipv6 address 2001:db8:252:12::1 64
-dhcpv6 server P123-RELAY6
-quit
+ ipv6 enable
+ ipv6 address 2001:db8:252:12::1 64
+ dhcpv6 server P123-RELAY6
+#
 return
 ```
 
@@ -32,14 +33,14 @@ return
 
 ```vortexros-config
 interface Ethernet0
-ipv6 enable
-ipv6 address 2001:db8:252:12::2 64
-quit
+ ipv6 enable
+ ipv6 address 2001:db8:252:12::2 64
+#
 interface Ethernet1
-ipv6 enable
-ipv6 address 2001:db8:252:23::1 64
-dhcpv6 relay interface Ethernet0
-quit
+ ipv6 enable
+ ipv6 address 2001:db8:252:23::1 64
+ dhcpv6 relay interface Ethernet0
+#
 return
 ```
 
@@ -47,16 +48,17 @@ return
 
 ```vortexros-config
 interface Ethernet0
-ipv6 enable
-ipv6 address auto dhcp
-quit
+ ipv6 enable
+ ipv6 address auto dhcp
+#
 ipv6 route-static 2001:db8:252:23:: 120 Ethernet0
+#
 return
 ```
 
 ## Display 实测结果
 
-以下为该组配置的实际租约回显。物理端口名统一整理为上图的 EthernetX，地址、租约类型、VPN 和状态保留原始值。记录使用与 r20 相同的 DHCP 配置语义；不把另一套地址规划的结果拼入本例。
+以下为该组配置的实际租约回显。物理端口名统一整理为上图的 EthernetX，地址、租约类型、VPN 和状态保留原始值。记录使用与当前版本相同的 DHCP 配置语义；不把另一套地址规划的结果拼入本例。
 
 ```text
 <R3> display dhcpv6 client interface Ethernet0

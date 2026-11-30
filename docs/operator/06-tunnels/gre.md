@@ -60,7 +60,7 @@ GRE 的 up 反映本端条件。两端配置是否一致、业务是否可用，
 (recorded-result-06-tunnels-gre)=
 ### 运行查询实测节选
 
-r4 三节点的实际 GRE 回显节选。此拓扑使用 Tunnel0 与 192.0.2.0/30，标记出的上下状态、内层地址和外层端点可与本页各案例对照。
+示例设备三节点的实际 GRE 回显节选。此拓扑使用 Tunnel0 与 192.0.2.0/30，标记出的上下状态、内层地址和外层端点可与本页各案例对照。
 
 ```text
 <VortexROS> display interface Tunnel 0

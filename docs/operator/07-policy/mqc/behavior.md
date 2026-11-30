@@ -33,12 +33,13 @@ display traffic policy user-defined WEB-POLICY
 
 逐项检查 CAR、Marking、Redirecting 与策略关联。显示的参数正确之后，继续检查实际丢弃、速率或线侧标记。
 
+CAR 的专门配置见 [QOS → MQC 限速](car.md)。
+
 ## 行为配置
 
 ```{toctree}
 :maxdepth: 1
 
-car
 remark
 redirect
 ```
