@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="280" viewBox="0 0 940 280" role="img" aria-labelledby="title desc">
+<title id="title">RIP 与 RIPng 双栈引入策略组网</title><desc id="desc">R1 Ethernet0 连接 R2 Ethernet0，R2 有两个双栈 LoopBack，策略选择其中一组前缀。</desc>
+<rect width="940" height="280" fill="#f5f7fa"/>
+<g font-family="sans-serif" font-size="16" text-anchor="middle" fill="#20354b">
+<path d="M210 132H620" stroke="#436d94" stroke-width="3"/>
+<rect x="50" y="85" width="160" height="94" rx="10" fill="#dceafa" stroke="#436d94"/><text x="130" y="116">R1</text><text x="130" y="146">Ethernet0</text>
+<rect x="620" y="85" width="160" height="94" rx="10" fill="#dceafa" stroke="#436d94"/><text x="700" y="116">R2</text><text x="700" y="146">Ethernet0</text>
+<text x="415" y="104">RIPv2 + RIPng</text><text x="415" y="164">198.18.220.0/24</text><text x="415" y="190">2001:db8:220::/64</text>
+<text x="700" y="213">LoopBack238：.11 / ::11</text><text x="700" y="239">LoopBack237：.12 / ::12</text>
+<text x="130" y="213">接收协议路由</text>
+</g></svg>

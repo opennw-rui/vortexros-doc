@@ -676,6 +676,12 @@
 
   
   
+  
+  
+<a href="cases/redistribution-policy/">RIP 与 RIPng 按策略引入路由</a>
+
+  
+  
 
     </div>
   </details>
@@ -737,6 +743,38 @@
   
   
 <a href="../bgp/cases/received-routes/">保留并查询双栈邻居接收路由</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>路由策略与过滤工具</summary>
+    <div class="manual-children">
+      
+<a href="../../../examples/routing-policy/">概览</a>
+
+      
+  
+  
+  
+<a href="../route-policy/cases/descriptions-and-static-preference/">路由描述与静态路由默认优先级</a>
+
+  
+  
+  
+  
+<a href="../route-policy/cases/bgp-filter-lifecycle/">双栈 BGP 筛选与策略热改</a>
+
+  
+  
+  
+  
+<a href="../route-policy/cases/vpn-route-filters/">VPNv4 与 VPNv6 路由属性筛选</a>
 
   
   
@@ -2338,6 +2376,18 @@
 
   
   
+  
+  
+<a href="../as-path-filter/">AS_Path 过滤器</a>
+
+  
+  
+  
+  
+<a href="../community-filter/">团体属性过滤器</a>
+
+  
+  
 
     </div>
   </details>
@@ -3075,8 +3125,14 @@
 <p>在同一 IPv4 链路上配置兼容的 RIP 版本并准备要通告的网段。</p>
 <p><a class="reference internal" href="../../../examples/05-dynamic-routing-rip/"><span class="std std-doc">查看配置案例</span></a>：拓扑、完整配置、Display 实测结果与撤销步骤。</p>
 </section>
+<section id="id5">
+<h3>按策略引入其他路由<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>在 RIP 视图用 <code class="docutils literal notranslate"><span class="pre">import-route</span> <span class="pre">PROTOCOL</span> <span class="pre">route-policy</span> <span class="pre">NAME</span> <span class="pre">cost</span> <span class="pre">N</span></code> 控制引入范围和度量。先建立路由策略，再引用；不带可选参数重新输入该协议的引入命令，会恢复相应的缺省引入选项。<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">import-route</span> <span class="pre">PROTOCOL</span></code> 撤销该来源，不删除源路由本身。</p>
+<p>前缀、tag、cost 等条件按 RIP 实际支持的属性处理；AS_Path、community、local-preference 等 BGP 专有属性不适用。策略排除路由后，要观察对端的后续更新和老化，而不是只检查本机源路由是否还存在。</p>
+<p><a class="reference internal" href="cases/redistribution-policy/"><span class="std std-doc">双栈策略引入案例</span></a>给出两端完整配置、度量修改、前缀替换、撤销和实际 Ping/display 结果。</p>
+</section>
 <section id="case-verification-05-dynamic-routing-rip">
-<span id="id5"></span><h3>通用验证<a class="headerlink" href="#case-verification-05-dynamic-routing-rip" title="Link to this heading"></a></h3>
+<span id="id6"></span><h3>通用验证<a class="headerlink" href="#case-verification-05-dynamic-routing-rip" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display rip 1 route
 display ip routing-table
 </pre></div>
@@ -3085,7 +3141,7 @@ display ip routing-table
 <p><span id="observed"></span></p>
 </section>
 <section id="recorded-result-05-dynamic-routing-rip">
-<span id="id6"></span><h3>运行查询实测节选<a class="headerlink" href="#recorded-result-05-dynamic-routing-rip" title="Link to this heading"></a></h3>
+<span id="id7"></span><h3>运行查询实测节选<a class="headerlink" href="#recorded-result-05-dynamic-routing-rip" title="Link to this heading"></a></h3>
 <p>三节点拓扑实际 RIP 路由回显节选。测试采用 RIP 进程 10，实际地址与案例可不同。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display rip 10 route
 RIP Process 10 Routing Table
@@ -3102,7 +3158,7 @@ Total Routes: 5
 </section>
 </section>
 <section id="section-operator-05-dynamic-routing-rip-4">
-<span id="id7"></span><h2>注意事项<a class="headerlink" href="#section-operator-05-dynamic-routing-rip-4" title="Link to this heading"></a></h2>
+<span id="id8"></span><h2>注意事项<a class="headerlink" href="#section-operator-05-dynamic-routing-rip-4" title="Link to this heading"></a></h2>
 <p>network 使用主类网络地址，匹配的接口会参与路由交换。核对真实通告范围，并控制无须建立邻居的接口。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-05-dynamic-routing-rip">配置准备</a></p>

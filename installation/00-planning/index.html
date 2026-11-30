@@ -676,6 +676,12 @@
 
   
   
+  
+  
+<a href="../../operator/05-dynamic-routing/rip/cases/redistribution-policy/">RIP 与 RIPng 按策略引入路由</a>
+
+  
+  
 
     </div>
   </details>
@@ -737,6 +743,38 @@
   
   
 <a href="../../operator/05-dynamic-routing/bgp/cases/received-routes/">保留并查询双栈邻居接收路由</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>路由策略与过滤工具</summary>
+    <div class="manual-children">
+      
+<a href="../../examples/routing-policy/">概览</a>
+
+      
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/route-policy/cases/descriptions-and-static-preference/">路由描述与静态路由默认优先级</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/route-policy/cases/bgp-filter-lifecycle/">双栈 BGP 筛选与策略热改</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/route-policy/cases/vpn-route-filters/">VPNv4 与 VPNv6 路由属性筛选</a>
 
   
   
@@ -2338,6 +2376,18 @@
 
   
   
+  
+  
+<a href="../../operator/05-dynamic-routing/as-path-filter/">AS_Path 过滤器</a>
+
+  
+  
+  
+  
+<a href="../../operator/05-dynamic-routing/community-filter/">团体属性过滤器</a>
+
+  
+  
 
     </div>
   </details>
@@ -3031,39 +3081,70 @@
 <section id="id2">
 <h2>工作原理<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>系统支持从 Live ISO 安装、从签名 TAR 升级，接口可选择 Linux 或 DPDK 模式。</p>
+<section id="id3">
+<h3>当前版本的适用范围<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>范围</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>平台与介质</p></td>
+<td><p>amd64，Live ISO 首次安装、同源签名 TAR 升级。BIOS、UEFI 与 Virtio 的结果按安装案例核对。</p></td>
+</tr>
+<tr class="row-odd"><td><p>接口与业务</p></td>
+<td><p>Linux/DPDK、VLAN/Bridge Domain、双栈与 VPN、动态路由、隧道、ACL/MQC/NAT、接入与管理服务，以各功能页列出的命令和条件为准。</p></td>
+</tr>
+<tr class="row-even"><td><p>路由能力</p></td>
+<td><p>提供已列明的协议、前缀和策略工具；不表示已经具备参考设备的全部高级命令。尚未提供的扩展团体过滤、额外认证或地址族选项不能由同名协议推定支持。</p></td>
+</tr>
+<tr class="row-odd"><td><p>硬件与容量</p></td>
+<td><p>当前没有覆盖全部机型、NIC/固件、物理接管和卸载组合的兼容清单。未取得相应物理环境结果的线速、时延及容量不作承诺。</p></td>
+</tr>
+<tr class="row-even"><td><p>管理文件传输</p></td>
+<td><p>受管 SCP 使用原生 SCP 协议，OpenSSH 客户端使用 <code class="docutils literal notranslate"><span class="pre">scp</span> <span class="pre">-O</span></code>；不能将其当成 SFTP 服务。</p></td>
+</tr>
+<tr class="row-odd"><td><p>监控</p></td>
+<td><p>只提供有可信来源的计数；例如当前 SNMP 不提供出向 <code class="docutils literal notranslate"><span class="pre">ifOutDiscards</span></code>，无数据不能解释成零丢弃。</p></td>
+</tr>
+</tbody>
+</table>
+<p>公测期间先在隔离环境核对实际设备和业务。发现问题时记录镜像 ID、接口模式、完整配置步骤、实际查询与受影响业务；同一 <code class="docutils literal notranslate"><span class="pre">0.1.0-dev</span></code> 版本内仍须用镜像 ID 和 SHA-256 区分具体制品。</p>
 <p><span id="examples"></span></p>
 </section>
-<section id="id3">
-<h2>配置与验证<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+</section>
 <section id="id4">
-<h3>操作流程<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<h2>配置与验证<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<section id="id5">
+<h3>操作流程<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
 <p><img alt="设备硬件和引导方式 → 安装或升级制品 → 维护与验收计划" src="../../_images/cases.svg" /></p>
 </section>
 <section id="case-conditions-installation-00-planning">
-<span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-installation-00-planning" title="Link to this heading"></a></h3>
+<span id="id6"></span><h3>配置条件<a class="headerlink" href="#case-conditions-installation-00-planning" title="Link to this heading"></a></h3>
 <p>在准备安装的设备或虚拟机旁记录硬件、安装目标和维护入口。</p>
 </section>
-<section id="id6">
-<h3>配置步骤<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<section id="id7">
+<h3>配置步骤<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
 <p>VortexROS 开发版面向 amd64。测试环境可使用 BIOS 或 UEFI 的虚拟机，给系统盘配置稳定的虚拟磁盘序列号，使用 Virtio 网卡。真机应记录引导方式、网卡 PCI 地址、存储设备型号、目标盘和控制台能力。</p>
 <p>准备同一次构建的 Live ISO、签名升级 TAR 和对应 SHA-256 校验文件。ISO 用于首次安装，TAR 用于已安装设备的试启动和升级。相同产品版本的镜像可能有不同的镜像 ID，以制品文件名和校验值核对具体版本。升级前记录正在运行、默认、下一次启动和后备镜像，并保存可恢复的配置。</p>
 <p>数据面有 Linux 和 DPDK 两种接口归属。新环境可以先按 Linux 模式验证管理和路由，再选择适合的 DPDK 端口和 CPU。依赖 VFIO 的设备需要对应的平台 IOMMU 支持。实际队列数、描述符及卸载能力由设备、驱动和工作模式决定。</p>
 <p><a class="reference internal" href="../01-management-safety/"><span class="std std-doc">控制台</span></a> · <a class="reference internal" href="../03-install-vortexros/"><span class="std std-doc">安装步骤</span></a></p>
 </section>
 <section id="case-verification-installation-00-planning">
-<span id="id7"></span><h3>验证方法<a class="headerlink" href="#case-verification-installation-00-planning" title="Link to this heading"></a></h3>
+<span id="id8"></span><h3>验证方法<a class="headerlink" href="#case-verification-installation-00-planning" title="Link to this heading"></a></h3>
 <p>对照以下命令和预期结果核对设备状态。</p>
 <p>安装前核对 ISO 或 TAR 的校验值。启动后执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">version</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">startup</span></code>，确认设备使用计划中的镜像与启动方式。</p>
 <p><span id="observed"></span></p>
 </section>
 <section id="closeout-result-installation-00-planning">
-<span id="id8"></span><h3>已验证的安装组合<a class="headerlink" href="#closeout-result-installation-00-planning" title="Link to this heading"></a></h3>
+<span id="id9"></span><h3>已验证的安装组合<a class="headerlink" href="#closeout-result-installation-00-planning" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">0.1.0-dev-amd64-routing-r14</span></code> 已在 BIOS 和 UEFI 虚拟机从虚拟光驱空盘安装，移除光盘后从系统盘启动并登入 CLI。早期开发镜像另有 UEFI 虚拟 U 盘、本地显示和 SATA 目标盘的实测，以及真机 UEFI、实体 U 盘、NVMe 和串口的离线安装记录。选型时按本机控制台和磁盘类型准备。</p>
 <p><span id="precautions"></span></p>
 </section>
 </section>
-<section id="id9">
-<h2>注意事项<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<section id="id10">
+<h2>注意事项<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
 <p>在实际设备确认存储、网卡、IOMMU 和 Console。安装前在设备中核对目标盘和当前数据。</p>
 </section>
 </section>

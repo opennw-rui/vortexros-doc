@@ -676,6 +676,12 @@
 
   
   
+  
+  
+<a href="../rip/cases/redistribution-policy/">RIP 与 RIPng 按策略引入路由</a>
+
+  
+  
 
     </div>
   </details>
@@ -737,6 +743,38 @@
   
   
 <a href="../bgp/cases/received-routes/">保留并查询双栈邻居接收路由</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>路由策略与过滤工具</summary>
+    <div class="manual-children">
+      
+<a href="../../../examples/routing-policy/">概览</a>
+
+      
+  
+  
+  
+<a href="../route-policy/cases/descriptions-and-static-preference/">路由描述与静态路由默认优先级</a>
+
+  
+  
+  
+  
+<a href="../route-policy/cases/bgp-filter-lifecycle/">双栈 BGP 筛选与策略热改</a>
+
+  
+  
+  
+  
+<a href="../route-policy/cases/vpn-route-filters/">VPNv4 与 VPNv6 路由属性筛选</a>
 
   
   
@@ -2338,6 +2376,18 @@
 
   
   
+  
+  
+<a href="../as-path-filter/">AS_Path 过滤器</a>
+
+  
+  
+  
+  
+<a href="../community-filter/">团体属性过滤器</a>
+
+  
+  
 
     </div>
   </details>
@@ -3069,8 +3119,13 @@
 <p>准备已配置 IPv6 的链路。如果使用 BLUE，先创建并配置相应的 IPv6 VPN 实例。</p>
 <p><a class="reference internal" href="../../../examples/05-dynamic-routing-ripng/"><span class="std std-doc">查看配置案例</span></a>：拓扑、完整配置、Display 实测结果与撤销步骤。</p>
 </section>
+<section id="id5">
+<h3>按策略引入其他路由<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>RIPng 视图支持 <code class="docutils literal notranslate"><span class="pre">import-route</span> <span class="pre">PROTOCOL</span> <span class="pre">route-policy</span> <span class="pre">NAME</span> <span class="pre">cost</span> <span class="pre">N</span></code>。策略使用 IPv6 前缀条件；IPv4 前缀或 BGP 专有 AS_Path、community、local-preference 不能用于该引入。先创建策略，再引用；<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">import-route</span> <span class="pre">PROTOCOL</span></code> 撤销对应来源及其引入选项。</p>
+<p>RIPng 的下一跳通常为链路本地地址，必须连同出接口验证。<a class="reference internal" href="../rip/cases/redistribution-policy/"><span class="std std-doc">RIP/RIPng 策略引入案例</span></a>提供双栈完整配置、实际路由及业务结果，并说明策略修改后的老化时序。</p>
+</section>
 <section id="case-verification-05-dynamic-routing-ripng">
-<span id="id5"></span><h3>通用验证<a class="headerlink" href="#case-verification-05-dynamic-routing-ripng" title="Link to this heading"></a></h3>
+<span id="id6"></span><h3>通用验证<a class="headerlink" href="#case-verification-05-dynamic-routing-ripng" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display ripng 2 route
 display ipv6 routing-table vpn-instance BLUE
 </pre></div>
@@ -3080,7 +3135,7 @@ display ipv6 routing-table vpn-instance BLUE
 <p>实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。</p>
 </section>
 <section id="recorded-result-05-dynamic-routing-ripng">
-<span id="id6"></span><h3>运行查询实测节选<a class="headerlink" href="#recorded-result-05-dynamic-routing-ripng" title="Link to this heading"></a></h3>
+<span id="id7"></span><h3>运行查询实测节选<a class="headerlink" href="#recorded-result-05-dynamic-routing-ripng" title="Link to this heading"></a></h3>
 <p>三节点拓扑实际 RIPng 路由回显，使用进程 11。核对前缀、跳数和所在接口。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ripng 11 route
 RIPng Process 11 Routing Table
@@ -3094,7 +3149,7 @@ Total Routes: 2
 </section>
 </section>
 <section id="section-operator-05-dynamic-routing-ripng-4">
-<span id="id7"></span><h2>注意事项<a class="headerlink" href="#section-operator-05-dynamic-routing-ripng-4" title="Link to this heading"></a></h2>
+<span id="id8"></span><h2>注意事项<a class="headerlink" href="#section-operator-05-dynamic-routing-ripng-4" title="Link to this heading"></a></h2>
 <p>核对启用的 IPv6 接口、链路本地下一跳及 VPN。变更通告后等待更新再查询。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-05-dynamic-routing-ripng">配置准备</a></p>

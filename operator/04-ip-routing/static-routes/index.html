@@ -676,6 +676,12 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/rip/cases/redistribution-policy/">RIP 与 RIPng 按策略引入路由</a>
+
+  
+  
 
     </div>
   </details>
@@ -737,6 +743,38 @@
   
   
 <a href="../../05-dynamic-routing/bgp/cases/received-routes/">保留并查询双栈邻居接收路由</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>路由策略与过滤工具</summary>
+    <div class="manual-children">
+      
+<a href="../../../examples/routing-policy/">概览</a>
+
+      
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/descriptions-and-static-preference/">路由描述与静态路由默认优先级</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/bgp-filter-lifecycle/">双栈 BGP 筛选与策略热改</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/vpn-route-filters/">VPNv4 与 VPNv6 路由属性筛选</a>
 
   
   
@@ -2338,6 +2376,18 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/as-path-filter/">AS_Path 过滤器</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/community-filter/">团体属性过滤器</a>
+
+  
+  
 
     </div>
   </details>
@@ -3032,6 +3082,8 @@
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-04-ip-routing-static-routes-2" title="Link to this heading"></a></h2>
 <p>配置的目的前缀和下一跳必须能在对应路由表解析。存在重叠前缀时，转发优先使用最长匹配。对同一目的前缀选择候选路由时才比较 preference 等属性。核对表中的前缀、出接口和下一跳，并从两个方向验证。可对照<a class="reference external" href="https://info.support.huawei.com/info-finder/encyclopedia/en/detail?action=queryEntityDetail&amp;amp;keyword=IP+routing">华为 IP 路由选路原理</a>。</p>
 <p>可为目的前缀指定固定下一跳或出接口，支持 IPv4、IPv6 与 VPN。路由表和转发表可分别查询。</p>
+<p>系统视图可分别设置 <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">route-static</span> <span class="pre">default-preference</span> <span class="pre">INTEGER&lt;1-255&gt;</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ipv6</span> <span class="pre">route-static</span> <span class="pre">default-preference</span> <span class="pre">INTEGER&lt;1-255&gt;</span></code>，初始缺省为 60。修改只影响随后新配置且未显式指定 preference 的普通静态路由；已有路由保持原值，显式 preference 优先。<code class="docutils literal notranslate"><span class="pre">undo</span></code> 恢复全局缺省 60，也不改写已有路由。静态路由组使用自身模板。</p>
+<p><a class="reference internal" href="../../05-dynamic-routing/route-policy/cases/descriptions-and-static-preference/"><span class="std std-doc">双栈默认优先级案例</span></a>给出修改前、修改后和显式优先级的实际对照。</p>
 <p><span id="examples"></span></p>
 </section>
 <section id="section-operator-04-ip-routing-static-routes-3">

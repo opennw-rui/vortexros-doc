@@ -22,7 +22,7 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../../../genindex/" />
     <link rel="search" title="搜索" href="../../../search/" />
-    <link rel="next" title="VRRP" href="../vrrp/" />
+    <link rel="next" title="AS_Path 过滤器" href="../as-path-filter/" />
     <link rel="prev" title="BGP 与 MP-BGP" href="../bgp/" /> 
 </head>
 
@@ -676,6 +676,12 @@
 
   
   
+  
+  
+<a href="../rip/cases/redistribution-policy/">RIP 与 RIPng 按策略引入路由</a>
+
+  
+  
 
     </div>
   </details>
@@ -737,6 +743,38 @@
   
   
 <a href="../bgp/cases/received-routes/">保留并查询双栈邻居接收路由</a>
+
+  
+  
+
+    </div>
+  </details>
+  
+  
+  
+  <details class="manual-category">
+    <summary>路由策略与过滤工具</summary>
+    <div class="manual-children">
+      
+<a href="../../../examples/routing-policy/">概览</a>
+
+      
+  
+  
+  
+<a href="cases/descriptions-and-static-preference/">路由描述与静态路由默认优先级</a>
+
+  
+  
+  
+  
+<a href="cases/bgp-filter-lifecycle/">双栈 BGP 筛选与策略热改</a>
+
+  
+  
+  
+  
+<a href="cases/vpn-route-filters/">VPNv4 与 VPNv6 路由属性筛选</a>
 
   
   
@@ -2338,6 +2376,18 @@
 
   
   
+  
+  
+<a href="../as-path-filter/">AS_Path 过滤器</a>
+
+  
+  
+  
+  
+<a href="../community-filter/">团体属性过滤器</a>
+
+  
+  
 
     </div>
   </details>
@@ -3070,6 +3120,9 @@
 </table>
 <p>策略没有匹配的路由不会被该策略许可。要保留未专门匹配的其他路由时，应根据业务规划明确的后续 permit 节点。修改已引用的策略后，查询被允许和被拒绝的目标前缀，并核对对端的接收/撤销及实际业务，不只观察本地配置是否变化。</p>
 <p><a class="reference internal" href="cases/ospf-redistribution-lifecycle/"><span class="std std-doc">OSPF/OSPFv3 重分发策略热改、撤销与恢复案例</span></a>给出三台设备的完整配置及每阶段的双栈路由和业务结果。</p>
+<p>每个策略节点可配置 <code class="docutils literal notranslate"><span class="pre">description</span> <span class="pre">TEXT&lt;1-80&gt;</span></code>；列表通过 <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">ip-prefix</span> <span class="pre">NAME</span> <span class="pre">description</span> <span class="pre">TEXT&lt;1-80&gt;</span></code> 或 <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">ipv6-prefix</span> <span class="pre">NAME</span> <span class="pre">description</span> <span class="pre">TEXT&lt;1-80&gt;</span></code> 配置独立描述。描述只用于说明用途，不参与匹配或选路。撤销节点描述使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">description</span></code>，撤销列表描述使用对应命令的 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">...</span> <span class="pre">description</span></code>，保留原规则。</p>
+<p><a class="reference internal" href="cases/descriptions-and-static-preference/"><span class="std std-doc">节点和前缀列表描述案例</span></a>包含完整配置、实际查询，以及保存和恢复注意事项。</p>
+<p>按路径与属性筛选路由，参见 <a class="reference internal" href="../as-path-filter/"><span class="std std-doc">AS_Path 过滤器</span></a>与<a class="reference internal" href="../community-filter/"><span class="std std-doc">团体属性过滤器</span></a>。它们可分别作为节点条件，也可在同一节点组合；不同类型条件同时满足才匹配。当前每节点每类一个列表。完整实测见<a class="reference internal" href="cases/bgp-filter-lifecycle/"><span class="std std-doc">双栈 BGP 策略热改案例</span></a>。</p>
 <p><span id="examples"></span></p>
 </section>
 </section>
@@ -3151,7 +3204,7 @@ Denied 0
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
         <a href="../bgp/" class="btn btn-neutral float-left" title="BGP 与 MP-BGP" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="../vrrp/" class="btn btn-neutral float-right" title="VRRP" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../as-path-filter/" class="btn btn-neutral float-right" title="AS_Path 过滤器" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
