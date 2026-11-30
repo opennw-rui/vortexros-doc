@@ -2,7 +2,7 @@
 
 本页列出当前版本实际提供的CLI。每条命令路径只出现一次；同一命令在不同视图中的合法写法会合并展示。配置命令先保存在当前登录会话中，执行 `commit` 成功后生效；显示命令不会改变设备配置。
 
-本参考包含 **909** 条规范命令路径。
+本参考包含 **1137** 条规范命令路径。
 
 ## 阅读说明
 
@@ -699,6 +699,18 @@
   run bash
   ```
 
+### `scp server enable`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：Set SSH service availability
+- 合法语法：
+
+  ```text
+  scp server enable
+  ```
+
 ### `shell-access enable`
 
 - 类别：配置命令
@@ -728,7 +740,7 @@
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
 - 视图：`系统视图`
-- 功能说明：配置本地用户的 SSH 认证方式、允许服务和命名公钥绑定。
+- CLI 帮助：Configure an SSH user
 - 合法语法：
 
   ```text
@@ -752,7 +764,7 @@
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
 - 视图：`系统视图`
-- CLI 帮助：Set SSH terminal service availability
+- CLI 帮助：Set SSH service availability
 - 合法语法：
 
   ```text
@@ -951,6 +963,18 @@
   undo rsa peer-public-key KEY
   ```
 
+### `undo scp server enable`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：Set SSH service availability
+- 合法语法：
+
+  ```text
+  undo scp server enable
+  ```
+
 ### `undo shell-access`
 
 - 类别：配置命令
@@ -980,7 +1004,7 @@
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
 - 视图：`系统视图`
-- CLI 帮助：Set a local user's SSH public key binding
+- CLI 帮助：Configure an SSH user
 - 合法语法：
 
   ```text
@@ -1004,7 +1028,7 @@
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
 - 视图：`系统视图`
-- CLI 帮助：Set SSH terminal service availability
+- CLI 帮助：Set SSH service availability
 - 合法语法：
 
   ```text
@@ -1284,12 +1308,18 @@
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`ACL视图`、`BD视图`、`NAT策略视图`、`NAT规则视图`、`VLAN视图`、`VPN实例视图`、`acl6`、`接口视图`、`静态路由组视图`
-- CLI 帮助：NVE interface description；bridge-domain description；configure ACL description；configure group description；configure the VLAN description；configure the VPN instance description；configure the interface description；set NAT policy description；set NAT rule description
+- 视图：`系统视图`（也可从其他配置视图直接调用）
+- CLI 帮助：NVE interface description；Set the rule description；bridge-domain description；configure ACL description；configure group description；configure the VLAN description；configure the VPN instance description；configure the interface description；configure the node description；set NAT policy description；set NAT rule description
 - 合法语法：
 
   ```text
+  description
+  ```
+  ```text
   description TEXT
+  ```
+  ```text
+  description TEXT<1-80>
   ```
 
 ### `descriptors`
@@ -1308,12 +1338,15 @@
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`WireGuard Peer视图`、`amneziawg-peer`、`接口视图`
-- CLI 帮助：set the peer endpoint and outer VPN；set the tunnel destination and optional underlay VPN
+- 视图：`WireGuard Peer视图`、`amneziawg-peer`、`control-plane-rule`、`接口视图`
+- CLI 帮助：Match destination；set the peer endpoint and outer VPN；set the tunnel destination and optional underlay VPN
 - 合法语法：
 
   ```text
   destination IP [vpn-instance NAME]
+  ```
+  ```text
+  destination [not] <VALUE>
   ```
   ```text
   destination [vpn-instance VPN] [IP port PORT]
@@ -1912,9 +1945,15 @@
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
 - 视图：`系统视图`（也可从其他配置视图直接调用）
-- CLI 帮助：enter the interface view
+- CLI 帮助：Edit a set member；Match interface；enter the interface view
 - 合法语法：
 
+  ```text
+  interface <VALUE>
+  ```
+  ```text
+  interface [not] <VALUE>
+  ```
   ```text
   interface { Eth-Trunk N | LoopBack N | Tunnel N | Vlanif N | Vbdif N | eth N | IFNAME }
   ```
@@ -1989,30 +2028,6 @@
 
   ```text
   ip binding vpn-instance NAME
-  ```
-
-### `ip ip-prefix`
-
-- 类别：配置命令
-- 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`系统视图`（也可从其他配置视图直接调用）
-- CLI 帮助：configure an IP prefix list entry
-- 合法语法：
-
-  ```text
-  ip ip-prefix NAME [index SEQ] {permit|deny} IP MASK [greater-equal GE] [less-equal LE]
-  ```
-
-### `ip ipv6-prefix`
-
-- 类别：配置命令
-- 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`系统视图`（也可从其他配置视图直接调用）
-- CLI 帮助：configure an IPv6 prefix list entry
-- 合法语法：
-
-  ```text
-  ip ipv6-prefix NAME [index SEQ] {permit|deny} IPV6 PREFIX-LENGTH [greater-equal GE] [less-equal LE]
   ```
 
 ### `ip pool`
@@ -2391,10 +2406,13 @@
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`接口视图`
-- CLI 帮助：set the interface MAC address
+- 视图：`control-plane-set`、`接口视图`
+- CLI 帮助：Edit a set member；set the interface MAC address
 - 合法语法：
 
+  ```text
+  mac-address <VALUE>
+  ```
   ```text
   mac-address MAC
   ```
@@ -3069,8 +3087,8 @@
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`WireGuard Peer视图`、`amneziawg-peer`、`接口视图`
-- CLI 帮助：pin the peer outer source address；set AmneziaWG source and underlay VPN；set NVE source VTEP address and optional underlay VPN；set WireGuard source and underlay VPN；set the tunnel source IP address
+- 视图：`WireGuard Peer视图`、`amneziawg-peer`、`control-plane-rule`、`接口视图`
+- CLI 帮助：Match source；pin the peer outer source address；set AmneziaWG source and underlay VPN；set NVE source VTEP address and optional underlay VPN；set WireGuard source and underlay VPN；set the tunnel source IP address
 - 合法语法：
 
   ```text
@@ -3080,6 +3098,9 @@
   source IP [vpn-instance NAME]
   ```
   ```text
+  source [not] <VALUE>
+  ```
+  ```text
   source vpn-instance NAME [IP]
   ```
 
@@ -3087,20 +3108,23 @@
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`接口视图`
-- CLI 帮助：set fixed AmneziaWG server listen port；set fixed WireGuard server listen port
+- 视图：`control-plane-rule`、`接口视图`
+- CLI 帮助：Match source-port；set fixed AmneziaWG server listen port；set fixed WireGuard server listen port
 - 合法语法：
 
   ```text
   source-port PORT
+  ```
+  ```text
+  source-port [not] <VALUE> | port-set NAME
   ```
 
 ### `statistic enable`
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`NAT策略视图`、`NAT规则视图`、`接口视图`
-- CLI 帮助：enable counters for this NAT policy；enable counters for this NAT rule；enable detailed interface packet statistics
+- 视图：`NAT策略视图`、`NAT规则视图`、`control-plane-rule`、`接口视图`
+- CLI 帮助：Configure rule counters；enable counters for this NAT policy；enable counters for this NAT rule；enable detailed interface packet statistics
 - 合法语法：
 
   ```text
@@ -3203,7 +3227,7 @@
 - 合法语法：
 
   ```text
-  tunnel-protocol { gre | ipv4-ipv4 | ipv6-ipv4 | ipv4-ipv6 | ipv6-ipv6 | wireguard | amneziawg }
+  tunnel-protocol { gre | ipv4-ipv4 | ipv6-ipv4 | ipv4-ipv6 | ipv6-ipv6 | dual-stack-ipv4 | dual-stack-ipv6 | wireguard | amneziawg }
   ```
 
 ### `undo amneziawg-profile`
@@ -3321,8 +3345,8 @@
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`ACL视图`、`BD视图`、`NAT策略视图`、`NAT规则视图`、`VLAN视图`、`VPN实例视图`、`acl6`、`接口视图`、`静态路由组视图`
-- CLI 帮助：clear ACL description；clear NAT policy description；clear NAT rule description；clear NVE description；clear bridge-domain description；delete group description；delete the VLAN description；delete the VPN instance description；delete the interface description
+- 视图：`系统视图`（也可从其他配置视图直接调用）
+- CLI 帮助：Set the rule description；clear ACL description；clear NAT policy description；clear NAT rule description；clear NVE description；clear bridge-domain description；delete group description；delete the VLAN description；delete the VPN instance description；delete the interface description；remove the node description
 - 合法语法：
 
   ```text
@@ -3345,12 +3369,15 @@
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`WireGuard Peer视图`、`amneziawg-peer`、`接口视图`
-- CLI 帮助：clear the peer endpoint；clear the tunnel destination IP address
+- 视图：`WireGuard Peer视图`、`amneziawg-peer`、`control-plane-rule`、`接口视图`
+- CLI 帮助：Match destination；clear the peer endpoint；clear the tunnel destination IP address
 - 合法语法：
 
   ```text
   undo destination
+  ```
+  ```text
+  undo destination [not] <VALUE>
   ```
 
 ### `undo device`
@@ -3387,6 +3414,18 @@
 
   ```text
   undo dhcp client default-route enable
+  ```
+
+### `undo dhcp client default-route preference`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：restore the DHCP default route preference
+- 合法语法：
+
+  ```text
+  undo dhcp client default-route preference
   ```
 
 ### `undo dhcp client-relay shutdown`
@@ -3687,18 +3726,6 @@
 
   ```text
   undo icmp name NAME | type TYPE [code CODE]
-  ```
-
-### `undo interface`
-
-- 类别：配置命令
-- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`系统视图`
-- CLI 帮助：delete an interface
-- 合法语法：
-
-  ```text
-  undo interface IFNAME
   ```
 
 ### `undo iommu enable`
@@ -4101,12 +4128,15 @@
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`接口视图`
-- CLI 帮助：restore the default interface MAC address
+- 视图：`control-plane-set`、`接口视图`
+- CLI 帮助：Edit a set member；restore the default interface MAC address
 - 合法语法：
 
   ```text
   undo mac-address
+  ```
+  ```text
+  undo mac-address <VALUE>
   ```
 
 ### `undo mac-address aging-time`
@@ -4680,32 +4710,38 @@
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`WireGuard Peer视图`、`amneziawg-peer`、`接口视图`
-- CLI 帮助：clear AmneziaWG source；clear NVE source address；clear WireGuard source；clear the tunnel source IP address；use automatic peer source selection
+- 视图：`WireGuard Peer视图`、`amneziawg-peer`、`control-plane-rule`、`接口视图`
+- CLI 帮助：Match source；clear AmneziaWG source；clear NVE source address；clear WireGuard source；clear the tunnel source IP address；use automatic peer source selection
 - 合法语法：
 
   ```text
   undo source
+  ```
+  ```text
+  undo source [not] <VALUE>
   ```
 
 ### `undo source-port`
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`接口视图`
-- CLI 帮助：use a dynamic AmneziaWG client source port；use a dynamic WireGuard client source port
+- 视图：`control-plane-rule`、`接口视图`
+- CLI 帮助：Match source-port；use a dynamic AmneziaWG client source port；use a dynamic WireGuard client source port
 - 合法语法：
 
   ```text
   undo source-port
+  ```
+  ```text
+  undo source-port [not] <VALUE> | port-set NAME
   ```
 
 ### `undo statistic enable`
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`NAT策略视图`、`NAT规则视图`、`接口视图`
-- CLI 帮助：disable counters for this NAT policy；disable counters for this NAT rule；disable detailed interface packet statistics
+- 视图：`NAT策略视图`、`NAT规则视图`、`control-plane-rule`、`接口视图`
+- CLI 帮助：Configure rule counters；disable counters for this NAT policy；disable counters for this NAT rule；disable detailed interface packet statistics
 - 合法语法：
 
   ```text
@@ -5065,30 +5101,6 @@
   display ip interface brief
   ```
 
-### `display ip ip-prefix`
-
-- 类别：只读显示命令
-- 执行效果：显示设备配置或运行状态，不修改配置。
-- 视图：`任意允许视图`
-- CLI 帮助：display IP prefix lists
-- 合法语法：
-
-  ```text
-  display ip ip-prefix [NAME [verbose|first-match PREFIX]]
-  ```
-
-### `display ip ipv6-prefix`
-
-- 类别：只读显示命令
-- 执行效果：显示设备配置或运行状态，不修改配置。
-- 视图：`任意允许视图`
-- CLI 帮助：display IPv6 prefix lists
-- 合法语法：
-
-  ```text
-  display ip ipv6-prefix [NAME [verbose|first-match PREFIX]]
-  ```
-
 ### `display ip pool`
 
 - 类别：只读显示命令
@@ -5329,6 +5341,18 @@
   ip route-static [vpn-instance DEST-VPN] DEST MASK { NULL 0 | NH | TYPE N [NH] | vpn-instance NH-VRF [NH] } [preference PREF | tag TAG] * [description TEXT]
   ```
 
+### `ip route-static default-preference`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：set the preference for subsequently configured static routes
+- 合法语法：
+
+  ```text
+  ip route-static default-preference INTEGER<1-255>
+  ```
+
 ### `ip route-static group`
 
 - 类别：配置命令
@@ -5411,6 +5435,18 @@
 
   ```text
   ipv6 route-static [vpn-instance DEST-VPN] DEST PREFIXLEN { NULL 0 | NH | TYPE N [NH] | vpn-instance NH-VRF [NH] } [preference PREF | tag TAG] * [description TEXT]
+  ```
+
+### `ipv6 route-static default-preference`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：set the preference for subsequently configured static routes
+- 合法语法：
+
+  ```text
+  ipv6 route-static default-preference INTEGER<1-255>
   ```
 
 ### `ipv6 route-static group`
@@ -5509,30 +5545,6 @@
   undo auto-refresh interval
   ```
 
-### `undo ip ip-prefix`
-
-- 类别：配置命令
-- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`系统视图`
-- CLI 帮助：delete an IP prefix list entry or list
-- 合法语法：
-
-  ```text
-  undo ip ip-prefix NAME [index SEQ]
-  ```
-
-### `undo ip ipv6-prefix`
-
-- 类别：配置命令
-- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`系统视图`
-- CLI 帮助：delete an IPv6 prefix list entry or list
-- 合法语法：
-
-  ```text
-  undo ip ipv6-prefix NAME [index SEQ]
-  ```
-
 ### `undo ip route-static`
 
 - 类别：配置命令
@@ -5543,6 +5555,18 @@
 
   ```text
   undo ip route-static [vpn-instance DEST-VPN] DEST MASK [NULL 0 | NH | TYPE N [NH] [vpn-instance NH-VRF] | vpn-instance NH-VRF [NH]]
+  ```
+
+### `undo ip route-static default-preference`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：restore the default static route preference of 60
+- 合法语法：
+
+  ```text
+  undo ip route-static default-preference
   ```
 
 ### `undo ip route-static group`
@@ -5639,6 +5663,18 @@
 
   ```text
   undo ipv6 route-static [vpn-instance DEST-VPN] DEST PREFIXLEN [NULL 0 | NH | TYPE N [NH] [vpn-instance NH-VRF] | vpn-instance NH-VRF [NH]]
+  ```
+
+### `undo ipv6 route-static default-preference`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：restore the default static route preference of 60
+- 合法语法：
+
+  ```text
+  undo ipv6 route-static default-preference
   ```
 
 ### `undo ipv6 route-static group`
@@ -6087,6 +6123,54 @@
   display bgp tcp-protection [verbose]
   ```
 
+### `display ip as-path-filter`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：display ordered route filters
+- 合法语法：
+
+  ```text
+  display ip as-path-filter [NAME]
+  ```
+
+### `display ip community-filter`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：display ordered route filters
+- 合法语法：
+
+  ```text
+  display ip community-filter [NAME]
+  ```
+
+### `display ip ip-prefix`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：display IP prefix lists
+- 合法语法：
+
+  ```text
+  display ip ip-prefix [NAME [verbose|first-match PREFIX]]
+  ```
+
+### `display ip ipv6-prefix`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：display IPv6 prefix lists
+- 合法语法：
+
+  ```text
+  display ip ipv6-prefix [NAME [verbose|first-match PREFIX]]
+  ```
+
 ### `display isis`
 
 - 类别：只读显示命令
@@ -6231,6 +6315,30 @@
   hostname dynamic
   ```
 
+### `if-match as-path-filter`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：match a route filter
+- 合法语法：
+
+  ```text
+  if-match as-path-filter NAME
+  ```
+
+### `if-match community-filter`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：match a route filter
+- 合法语法：
+
+  ```text
+  if-match community-filter NAME
+  ```
+
 ### `if-match cost`
 
 - 类别：配置命令
@@ -6288,7 +6396,7 @@
 - 合法语法：
 
   ```text
-  if-match tag INTEGER<0-4294967295>
+  if-match tag INTEGER<1-4294967295>
   ```
 
 ### `import-route`
@@ -6306,10 +6414,79 @@
   import-route PROTOCOL [route-policy NAME] [cost COST] [type {1|2}]
   ```
   ```text
-  import-route {direct|static|ospf|bgp|isis}
-  ```
-  ```text
   import-route {direct|static|ospf|bgp}
+  ```
+
+### `ip as-path-filter`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：configure an ordered route filter
+- 合法语法：
+
+  ```text
+  ip as-path-filter NAME [index INDEX] {permit|deny} EXPRESSION
+  ```
+
+### `ip community-filter`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：configure a numbered community filter
+- 合法语法：
+
+  ```text
+  ip community-filter NUMBER [index INDEX] {permit|deny} EXPRESSION
+  ```
+
+### `ip community-filter advanced`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：configure an ordered route filter
+- 合法语法：
+
+  ```text
+  ip community-filter advanced NAME [index INDEX] {permit|deny} EXPRESSION
+  ```
+
+### `ip community-filter basic`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：configure an ordered route filter
+- 合法语法：
+
+  ```text
+  ip community-filter basic NAME [index INDEX] {permit|deny} EXPRESSION
+  ```
+
+### `ip ip-prefix`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`（也可从其他配置视图直接调用）
+- CLI 帮助：configure an IP prefix list entry or description
+- 合法语法：
+
+  ```text
+  ip ip-prefix NAME {description TEXT<1-80> | [index SEQ] {permit|deny} IP MASK [greater-equal GE] [less-equal LE]}
+  ```
+
+### `ip ipv6-prefix`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`（也可从其他配置视图直接调用）
+- CLI 帮助：configure an IPv6 prefix list entry or description
+- 合法语法：
+
+  ```text
+  ip ipv6-prefix NAME {description TEXT<1-80> | [index SEQ] {permit|deny} IPV6 PREFIX-LENGTH [greater-equal GE] [less-equal LE]}
   ```
 
 ### `ipv4-family unicast`
@@ -7068,6 +7245,30 @@
   undo hostname
   ```
 
+### `undo if-match as-path-filter`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：remove a route filter match
+- 合法语法：
+
+  ```text
+  undo if-match as-path-filter [NAME]
+  ```
+
+### `undo if-match community-filter`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：remove a route filter match
+- 合法语法：
+
+  ```text
+  undo if-match community-filter [NAME]
+  ```
+
 ### `undo if-match cost`
 
 - 类别：配置命令
@@ -7138,6 +7339,54 @@
 
   ```text
   undo import-route PROTOCOL
+  ```
+
+### `undo ip as-path-filter`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：remove a route filter or an indexed rule
+- 合法语法：
+
+  ```text
+  undo ip as-path-filter NAME [index INDEX]
+  ```
+
+### `undo ip community-filter`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：remove a route filter or an indexed rule
+- 合法语法：
+
+  ```text
+  undo ip community-filter NAME [index INDEX]
+  ```
+
+### `undo ip ip-prefix`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：delete an IP prefix list entry, list or description
+- 合法语法：
+
+  ```text
+  undo ip ip-prefix NAME [index SEQ | description]
+  ```
+
+### `undo ip ipv6-prefix`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：delete an IPv6 prefix list entry, list or description
+- 合法语法：
+
+  ```text
+  undo ip ipv6-prefix NAME [index SEQ | description]
   ```
 
 ### `undo ipv4-family vpn-instance`
@@ -7733,6 +7982,18 @@
   mpls lsr-id A.B.C.D
   ```
 
+### `ttl`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ttl
+- 合法语法：
+
+  ```text
+  ttl [not] <VALUE>
+  ```
+
 ### `ttl propagate`
 
 - 类别：配置命令
@@ -7779,6 +8040,18 @@
 
   ```text
   undo mpls lsr-id
+  ```
+
+### `undo ttl`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ttl
+- 合法语法：
+
+  ```text
+  undo ttl [not] <VALUE>
   ```
 
 ### `undo ttl propagate`
@@ -8499,6 +8772,27 @@
 
 ## ACL、QoS、MQC、MSS 与 NAT
 
+### `action`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Configure the rule action
+- 合法语法：
+
+  ```text
+  action { permit | dnat IP-ADDRESS }
+  ```
+  ```text
+  action { permit | drop | limit RATE pps [burst PACKETS] | limit rate RATE { kbps | mbps | gbps } [burst BYTES bytes] }
+  ```
+  ```text
+  action { permit | drop | reject | conntrack permit | limit RATE pps [burst PACKETS] | limit rate RATE { kbps | mbps | gbps } [burst BYTES bytes] }
+  ```
+  ```text
+  action { permit | snat { IP-ADDRESS | masquerade } }
+  ```
+
 ### `action dnat`
 
 - 类别：配置命令
@@ -8563,10 +8857,13 @@
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`NAT地址池视图`、`NAT地址集视图`
-- CLI 帮助：add an IPv4 prefix to this NAT address-pool；add an IPv4 prefix to this NAT address-set
+- 视图：`NAT地址池视图`、`NAT地址集视图`、`control-plane-address-set`
+- CLI 帮助：Edit a set member；add an IPv4 prefix to this NAT address-pool；add an IPv4 prefix to this NAT address-set
 - 合法语法：
 
+  ```text
+  address <VALUE>
+  ```
   ```text
   address { IP | IP/LEN | IP MASK }
   ```
@@ -8583,6 +8880,21 @@
   car cir CIR [kbps|mbps] [pir PIR [kbps|mbps]] [cbs CBS [pbs PBS]] [green|yellow|red pass|discard|remark dscp DSCP]
   ```
 
+### `chain`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-policy`
+- CLI 帮助：Enter a Linux policy chain
+- 合法语法：
+
+  ```text
+  chain { ingress | egress }
+  ```
+  ```text
+  chain { input | forward | output | prerouting | postrouting }
+  ```
+
 ### `classifier`
 
 - 类别：配置命令
@@ -8593,6 +8905,126 @@
 
   ```text
   classifier C behavior B [precedence N]
+  ```
+
+### `control-plane address-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：Configure a control-plane set
+- 合法语法：
+
+  ```text
+  control-plane address-set { ip | ipv6 } name NAME
+  ```
+
+### `control-plane ethertype-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：Configure a control-plane ethertype-set
+- 合法语法：
+
+  ```text
+  control-plane ethertype-set name NAME
+  ```
+
+### `control-plane interface-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：Configure a control-plane interface-set
+- 合法语法：
+
+  ```text
+  control-plane interface-set name NAME
+  ```
+
+### `control-plane mac-address-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：Configure a control-plane mac-address-set
+- 合法语法：
+
+  ```text
+  control-plane mac-address-set name NAME
+  ```
+
+### `control-plane policy`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：Configure a control-plane policy
+- 合法语法：
+
+  ```text
+  control-plane policy { ip | ipv6 | link }
+  ```
+
+### `control-plane port-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：Configure a control-plane set
+- 合法语法：
+
+  ```text
+  control-plane port-set name NAME
+  ```
+
+### `control-plane protocol-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：Configure a control-plane protocol-set
+- 合法语法：
+
+  ```text
+  control-plane protocol-set name NAME
+  ```
+
+### `counter`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Configure rule counters
+- 合法语法：
+
+  ```text
+  counter
+  ```
+
+### `default-action`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-chain`
+- CLI 帮助：Set the chain default action
+- 合法语法：
+
+  ```text
+  default-action { permit | drop }
+  ```
+
+### `default-action conntrack permit`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-chain`
+- CLI 帮助：Permit established and related packets before numbered rules
+- 合法语法：
+
+  ```text
+  default-action conntrack permit
   ```
 
 ### `deny`
@@ -8667,6 +9099,78 @@
   destination vpn-instance NAME
   ```
 
+### `destination-address`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match destination-address
+- 合法语法：
+
+  ```text
+  destination-address [not] <VALUE> | address-set NAME
+  ```
+
+### `destination-mac`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match destination-mac
+- 合法语法：
+
+  ```text
+  destination-mac [not] <VALUE>
+  ```
+
+### `destination-mac-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match destination-mac
+- 合法语法：
+
+  ```text
+  destination-mac-set [not] <VALUE>
+  ```
+
+### `destination-port`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match destination-port
+- 合法语法：
+
+  ```text
+  destination-port [not] <VALUE> | port-set NAME
+  ```
+
+### `destination-port-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match a destination-port set
+- 合法语法：
+
+  ```text
+  destination-port-set [not] NAME
+  ```
+
+### `destination-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match a destination set
+- 合法语法：
+
+  ```text
+  destination-set [not] NAME
+  ```
+
 ### `display acl`
 
 - 类别：只读显示命令
@@ -8676,7 +9180,187 @@
 - 合法语法：
 
   ```text
-  display acl [ipv6] [all | name NAME]
+  display acl [ipv6] [all | name NAME] [statistics]
+  ```
+
+### `display control-plane address-set ip`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display address sets
+- 合法语法：
+
+  ```text
+  display control-plane address-set ip [name NAME]
+  ```
+
+### `display control-plane address-set ipv6`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display address sets
+- 合法语法：
+
+  ```text
+  display control-plane address-set ipv6 [name NAME]
+  ```
+
+### `display control-plane ethertype-set`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display control-plane sets
+- 合法语法：
+
+  ```text
+  display control-plane ethertype-set [name NAME]
+  ```
+
+### `display control-plane interface-set`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display control-plane sets
+- 合法语法：
+
+  ```text
+  display control-plane interface-set [name NAME]
+  ```
+
+### `display control-plane mac-address-set`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display control-plane sets
+- 合法语法：
+
+  ```text
+  display control-plane mac-address-set [name NAME]
+  ```
+
+### `display control-plane policy`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display configured control-plane chains
+- 合法语法：
+
+  ```text
+  display control-plane policy
+  ```
+
+### `display control-plane policy ip chain`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display a policy chain or rule
+- 合法语法：
+
+  ```text
+  display control-plane policy ip chain { input | forward | output | prerouting | postrouting } [rule RULE-ID]
+  ```
+
+### `display control-plane policy ip statistics`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display rule counters
+- 合法语法：
+
+  ```text
+  display control-plane policy ip statistics [chain { input | forward | output | prerouting | postrouting } [rule RULE-ID]]
+  ```
+
+### `display control-plane policy ipv6 chain`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display a policy chain or rule
+- 合法语法：
+
+  ```text
+  display control-plane policy ipv6 chain { input | forward | output | prerouting | postrouting } [rule RULE-ID]
+  ```
+
+### `display control-plane policy ipv6 statistics`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display rule counters
+- 合法语法：
+
+  ```text
+  display control-plane policy ipv6 statistics [chain { input | forward | output | prerouting | postrouting } [rule RULE-ID]]
+  ```
+
+### `display control-plane policy link chain`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display a policy chain or rule
+- 合法语法：
+
+  ```text
+  display control-plane policy link chain { ingress | egress } [rule RULE-ID]
+  ```
+
+### `display control-plane policy link statistics`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display rule counters
+- 合法语法：
+
+  ```text
+  display control-plane policy link statistics [chain { ingress | egress } [rule RULE-ID]]
+  ```
+
+### `display control-plane policy statistics`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display control-plane rule statistics
+- 合法语法：
+
+  ```text
+  display control-plane policy statistics
+  ```
+
+### `display control-plane port-set`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display port sets
+- 合法语法：
+
+  ```text
+  display control-plane port-set [name NAME]
+  ```
+
+### `display control-plane protocol-set`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display control-plane sets
+- 合法语法：
+
+  ```text
+  display control-plane protocol-set [name NAME]
   ```
 
 ### `display nat-policy`
@@ -8727,6 +9411,261 @@
   display traffic policy [user-defined [NAME]]
   ```
 
+### `dscp`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match dscp
+- 合法语法：
+
+  ```text
+  dscp [not] <VALUE>
+  ```
+
+### `ecn`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ecn
+- 合法语法：
+
+  ```text
+  ecn [not] <VALUE>
+  ```
+
+### `ethertype`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`、`control-plane-set`
+- CLI 帮助：Edit a set member；Match ethertype
+- 合法语法：
+
+  ```text
+  ethertype <VALUE>
+  ```
+  ```text
+  ethertype [not] <VALUE>
+  ```
+
+### `ethertype arp`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match arp
+- 合法语法：
+
+  ```text
+  ethertype arp
+  ```
+
+### `ethertype arp hardware-length`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp hardware-length
+- 合法语法：
+
+  ```text
+  ethertype arp hardware-length [not] <VALUE>
+  ```
+
+### `ethertype arp hardware-type`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp hardware-type
+- 合法语法：
+
+  ```text
+  ethertype arp hardware-type [not] <VALUE>
+  ```
+
+### `ethertype arp opcode`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp opcode
+- 合法语法：
+
+  ```text
+  ethertype arp opcode [not] <VALUE>
+  ```
+
+### `ethertype arp protocol-length`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp protocol-length
+- 合法语法：
+
+  ```text
+  ethertype arp protocol-length [not] <VALUE>
+  ```
+
+### `ethertype arp protocol-type`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp protocol-type
+- 合法语法：
+
+  ```text
+  ethertype arp protocol-type [not] <VALUE>
+  ```
+
+### `ethertype arp sender-ip`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp sender-ip
+- 合法语法：
+
+  ```text
+  ethertype arp sender-ip [not] <VALUE>
+  ```
+
+### `ethertype arp sender-ip-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp sender-ip
+- 合法语法：
+
+  ```text
+  ethertype arp sender-ip-set [not] <VALUE>
+  ```
+
+### `ethertype arp sender-mac`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp sender-mac
+- 合法语法：
+
+  ```text
+  ethertype arp sender-mac [not] <VALUE>
+  ```
+
+### `ethertype arp sender-mac-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp sender-mac
+- 合法语法：
+
+  ```text
+  ethertype arp sender-mac-set [not] <VALUE>
+  ```
+
+### `ethertype arp target-ip`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp target-ip
+- 合法语法：
+
+  ```text
+  ethertype arp target-ip [not] <VALUE>
+  ```
+
+### `ethertype arp target-ip-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp target-ip
+- 合法语法：
+
+  ```text
+  ethertype arp target-ip-set [not] <VALUE>
+  ```
+
+### `ethertype arp target-mac`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp target-mac
+- 合法语法：
+
+  ```text
+  ethertype arp target-mac [not] <VALUE>
+  ```
+
+### `ethertype arp target-mac-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp target-mac
+- 合法语法：
+
+  ```text
+  ethertype arp target-mac-set [not] <VALUE>
+  ```
+
+### `ethertype slow-protocols`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match slow-protocols
+- 合法语法：
+
+  ```text
+  ethertype slow-protocols
+  ```
+
+### `ethertype slow-protocols subtype`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype slow-protocols subtype
+- 合法语法：
+
+  ```text
+  ethertype slow-protocols subtype [not] <VALUE>
+  ```
+
+### `ethertype-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype
+- 合法语法：
+
+  ```text
+  ethertype-set [not] <VALUE>
+  ```
+
+### `fragment`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match fragment
+- 合法语法：
+
+  ```text
+  fragment [not] <VALUE>
+  ```
+
 ### `hairpin enable`
 
 - 类别：配置命令
@@ -8737,6 +9676,18 @@
 
   ```text
   hairpin enable
+  ```
+
+### `hop-limit`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match hop-limit
+- 合法语法：
+
+  ```text
+  hop-limit [not] <VALUE>
   ```
 
 ### `if-match`
@@ -8761,6 +9712,18 @@
 
   ```text
   if-match any
+  ```
+
+### `interface-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match interface
+- 合法语法：
+
+  ```text
+  interface-set [not] <VALUE>
   ```
 
 ### `nat-policy hairpin enable`
@@ -8835,6 +9798,18 @@
   nat-policy x86-tune lru-refresh-ms 10..1000
   ```
 
+### `packet-length`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match packet-length
+- 合法语法：
+
+  ```text
+  packet-length [not] <VALUE>
+  ```
+
 ### `pat-port-range`
 
 - 类别：配置命令
@@ -8863,10 +9838,13 @@
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`NAT端口集视图`
-- CLI 帮助：add a port or inclusive range to this NAT port-set
+- 视图：`NAT端口集视图`、`control-plane-port-set`
+- CLI 帮助：Edit a set member；add a port or inclusive range to this NAT port-set
 - 合法语法：
 
+  ```text
+  port <VALUE>
+  ```
   ```text
   port { PORT | LOW-HIGH }
   ```
@@ -8887,12 +9865,606 @@
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`NAT规则视图`
-- CLI 帮助：match an IP protocol
+- 视图：`NAT规则视图`、`control-plane-rule`、`control-plane-set`
+- CLI 帮助：Edit a set member；Match an IP protocol；match an IP protocol
 - 合法语法：
 
   ```text
+  protocol <CP-PROTOCOL>
+  ```
+  ```text
+  protocol <VALUE>
+  ```
+  ```text
   protocol { any | tcp | udp | icmp | NUMBER }
+  ```
+
+### `protocol ah`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ah
+- 合法语法：
+
+  ```text
+  protocol ah
+  ```
+
+### `protocol ah next-header`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol ah next-header
+- 合法语法：
+
+  ```text
+  protocol ah next-header [not] <VALUE>
+  ```
+
+### `protocol ah sequence`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol ah sequence
+- 合法语法：
+
+  ```text
+  protocol ah sequence [not] <VALUE>
+  ```
+
+### `protocol ah spi`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol ah spi
+- 合法语法：
+
+  ```text
+  protocol ah spi [not] <VALUE>
+  ```
+
+### `protocol esp`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match esp
+- 合法语法：
+
+  ```text
+  protocol esp
+  ```
+
+### `protocol esp sequence`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol esp sequence
+- 合法语法：
+
+  ```text
+  protocol esp sequence [not] <VALUE>
+  ```
+
+### `protocol esp spi`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol esp spi
+- 合法语法：
+
+  ```text
+  protocol esp spi [not] <VALUE>
+  ```
+
+### `protocol icmp`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match icmp
+- 合法语法：
+
+  ```text
+  protocol icmp
+  ```
+
+### `protocol icmp checksum`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmp checksum
+- 合法语法：
+
+  ```text
+  protocol icmp checksum [not] <VALUE>
+  ```
+
+### `protocol icmp code`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmp code
+- 合法语法：
+
+  ```text
+  protocol icmp code [not] <VALUE>
+  ```
+
+### `protocol icmp gateway`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmp gateway
+- 合法语法：
+
+  ```text
+  protocol icmp gateway [not] <VALUE>
+  ```
+
+### `protocol icmp id`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmp id
+- 合法语法：
+
+  ```text
+  protocol icmp id [not] <VALUE>
+  ```
+
+### `protocol icmp mtu`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmp mtu
+- 合法语法：
+
+  ```text
+  protocol icmp mtu [not] <VALUE>
+  ```
+
+### `protocol icmp sequence`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmp sequence
+- 合法语法：
+
+  ```text
+  protocol icmp sequence [not] <VALUE>
+  ```
+
+### `protocol icmp type`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmp type
+- 合法语法：
+
+  ```text
+  protocol icmp type [not] <VALUE>
+  ```
+
+### `protocol icmpv6`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match icmpv6
+- 合法语法：
+
+  ```text
+  protocol icmpv6
+  ```
+
+### `protocol icmpv6 checksum`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 checksum
+- 合法语法：
+
+  ```text
+  protocol icmpv6 checksum [not] <VALUE>
+  ```
+
+### `protocol icmpv6 code`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 code
+- 合法语法：
+
+  ```text
+  protocol icmpv6 code [not] <VALUE>
+  ```
+
+### `protocol icmpv6 id`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 id
+- 合法语法：
+
+  ```text
+  protocol icmpv6 id [not] <VALUE>
+  ```
+
+### `protocol icmpv6 max-delay`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 max-delay
+- 合法语法：
+
+  ```text
+  protocol icmpv6 max-delay [not] <VALUE>
+  ```
+
+### `protocol icmpv6 mtu`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 mtu
+- 合法语法：
+
+  ```text
+  protocol icmpv6 mtu [not] <VALUE>
+  ```
+
+### `protocol icmpv6 parameter-pointer`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 parameter-pointer
+- 合法语法：
+
+  ```text
+  protocol icmpv6 parameter-pointer [not] <VALUE>
+  ```
+
+### `protocol icmpv6 redirect-address`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 redirect-address
+- 合法语法：
+
+  ```text
+  protocol icmpv6 redirect-address [not] <VALUE>
+  ```
+
+### `protocol icmpv6 sequence`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 sequence
+- 合法语法：
+
+  ```text
+  protocol icmpv6 sequence [not] <VALUE>
+  ```
+
+### `protocol icmpv6 target-address`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 target-address
+- 合法语法：
+
+  ```text
+  protocol icmpv6 target-address [not] <VALUE>
+  ```
+
+### `protocol icmpv6 type`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 type
+- 合法语法：
+
+  ```text
+  protocol icmpv6 type [not] <VALUE>
+  ```
+
+### `protocol igmp`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match igmp
+- 合法语法：
+
+  ```text
+  protocol igmp
+  ```
+
+### `protocol igmp checksum`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol igmp checksum
+- 合法语法：
+
+  ```text
+  protocol igmp checksum [not] <VALUE>
+  ```
+
+### `protocol igmp group`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol igmp group
+- 合法语法：
+
+  ```text
+  protocol igmp group [not] <VALUE>
+  ```
+
+### `protocol igmp max-response-time`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol igmp max-response-time
+- 合法语法：
+
+  ```text
+  protocol igmp max-response-time [not] <VALUE>
+  ```
+
+### `protocol igmp type`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol igmp type
+- 合法语法：
+
+  ```text
+  protocol igmp type [not] <VALUE>
+  ```
+
+### `protocol sctp`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match sctp
+- 合法语法：
+
+  ```text
+  protocol sctp
+  ```
+
+### `protocol sctp checksum`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol sctp checksum
+- 合法语法：
+
+  ```text
+  protocol sctp checksum [not] <VALUE>
+  ```
+
+### `protocol sctp chunk-type`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol sctp chunk-type
+- 合法语法：
+
+  ```text
+  protocol sctp chunk-type [not] <VALUE>
+  ```
+
+### `protocol sctp verification-tag`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol sctp verification-tag
+- 合法语法：
+
+  ```text
+  protocol sctp verification-tag [not] <VALUE>
+  ```
+
+### `protocol tcp`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match tcp
+- 合法语法：
+
+  ```text
+  protocol tcp
+  ```
+
+### `protocol tcp ack-sequence`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol tcp ack-sequence
+- 合法语法：
+
+  ```text
+  protocol tcp ack-sequence [not] <VALUE>
+  ```
+
+### `protocol tcp flags`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol tcp flags
+- 合法语法：
+
+  ```text
+  protocol tcp flags [not] <VALUE>
+  ```
+
+### `protocol tcp header-length`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol tcp header-length
+- 合法语法：
+
+  ```text
+  protocol tcp header-length [not] <VALUE>
+  ```
+
+### `protocol tcp option`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol tcp option
+- 合法语法：
+
+  ```text
+  protocol tcp option [not] <VALUE>
+  ```
+
+### `protocol tcp option mss`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol tcp option mss
+- 合法语法：
+
+  ```text
+  protocol tcp option mss [not] <VALUE>
+  ```
+
+### `protocol tcp option window-scale`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol tcp option window-scale
+- 合法语法：
+
+  ```text
+  protocol tcp option window-scale [not] <VALUE>
+  ```
+
+### `protocol tcp sequence`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol tcp sequence
+- 合法语法：
+
+  ```text
+  protocol tcp sequence [not] <VALUE>
+  ```
+
+### `protocol tcp urgent-pointer`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol tcp urgent-pointer
+- 合法语法：
+
+  ```text
+  protocol tcp urgent-pointer [not] <VALUE>
+  ```
+
+### `protocol tcp window`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol tcp window
+- 合法语法：
+
+  ```text
+  protocol tcp window [not] <VALUE>
+  ```
+
+### `protocol udp`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match udp
+- 合法语法：
+
+  ```text
+  protocol udp
+  ```
+
+### `protocol udp checksum`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol udp checksum
+- 合法语法：
+
+  ```text
+  protocol udp checksum [not] <VALUE>
+  ```
+
+### `protocol udp length`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol udp length
+- 合法语法：
+
+  ```text
+  protocol udp length [not] <VALUE>
+  ```
+
+### `protocol-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match a protocol set
+- 合法语法：
+
+  ```text
+  protocol-set [not] NAME
   ```
 
 ### `redirect`
@@ -8923,10 +10495,13 @@
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`ACL视图`、`NAT策略视图`、`acl6`
-- CLI 帮助：configure an ACL rule；create/enter a NAT rule
+- 视图：`ACL视图`、`NAT策略视图`、`acl6`、`control-plane-chain`
+- CLI 帮助：Configure or renumber a rule；configure an ACL rule；create/enter a NAT rule
 - 合法语法：
 
+  ```text
+  rule <RULE-ID> [name NAME | renumber NEW-RULE-ID]
+  ```
   ```text
   rule ID
   ```
@@ -9006,6 +10581,66 @@
   source vpn-instance NAME
   ```
 
+### `source-address`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match source-address
+- 合法语法：
+
+  ```text
+  source-address [not] <VALUE> | address-set NAME
+  ```
+
+### `source-mac`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match source-mac
+- 合法语法：
+
+  ```text
+  source-mac [not] <VALUE>
+  ```
+
+### `source-mac-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match source-mac
+- 合法语法：
+
+  ```text
+  source-mac-set [not] <VALUE>
+  ```
+
+### `source-port-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match a source-port set
+- 合法语法：
+
+  ```text
+  source-port-set [not] NAME
+  ```
+
+### `source-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match a source set
+- 合法语法：
+
+  ```text
+  source-set [not] NAME
+  ```
+
 ### `undo acl ipv6 name`
 
 - 类别：配置命令
@@ -9034,8 +10669,8 @@
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`NAT规则视图`
-- CLI 帮助：remove the translation action
+- 视图：`NAT规则视图`、`control-plane-rule`
+- CLI 帮助：Remove the rule action；remove the translation action
 - 合法语法：
 
   ```text
@@ -9058,10 +10693,13 @@
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`NAT地址池视图`、`NAT地址集视图`
-- CLI 帮助：remove an IPv4 prefix from this NAT address-pool；remove an IPv4 prefix from this NAT address-set
+- 视图：`NAT地址池视图`、`NAT地址集视图`、`control-plane-address-set`
+- CLI 帮助：Edit a set member；remove an IPv4 prefix from this NAT address-pool；remove an IPv4 prefix from this NAT address-set
 - 合法语法：
 
+  ```text
+  undo address <VALUE>
+  ```
   ```text
   undo address { IP | IP/LEN | IP MASK }
   ```
@@ -9078,6 +10716,21 @@
   undo car
   ```
 
+### `undo chain`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-policy`
+- CLI 帮助：Restore a chain to its default
+- 合法语法：
+
+  ```text
+  undo chain { ingress | egress }
+  ```
+  ```text
+  undo chain { input | forward | output | prerouting | postrouting }
+  ```
+
 ### `undo classifier`
 
 - 类别：配置命令
@@ -9088,6 +10741,126 @@
 
   ```text
   undo classifier [NAME]
+  ```
+
+### `undo control-plane address-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：Configure a control-plane set
+- 合法语法：
+
+  ```text
+  undo control-plane address-set { ip | ipv6 } name NAME
+  ```
+
+### `undo control-plane ethertype-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：Configure a control-plane ethertype-set
+- 合法语法：
+
+  ```text
+  undo control-plane ethertype-set name NAME
+  ```
+
+### `undo control-plane interface-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：Configure a control-plane interface-set
+- 合法语法：
+
+  ```text
+  undo control-plane interface-set name NAME
+  ```
+
+### `undo control-plane mac-address-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：Configure a control-plane mac-address-set
+- 合法语法：
+
+  ```text
+  undo control-plane mac-address-set name NAME
+  ```
+
+### `undo control-plane policy`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：Remove rules and restore default actions
+- 合法语法：
+
+  ```text
+  undo control-plane policy { ip | ipv6 | link }
+  ```
+
+### `undo control-plane port-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：Configure a control-plane set
+- 合法语法：
+
+  ```text
+  undo control-plane port-set name NAME
+  ```
+
+### `undo control-plane protocol-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：Configure a control-plane protocol-set
+- 合法语法：
+
+  ```text
+  undo control-plane protocol-set name NAME
+  ```
+
+### `undo counter`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Configure rule counters
+- 合法语法：
+
+  ```text
+  undo counter
+  ```
+
+### `undo default-action`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-chain`
+- CLI 帮助：Set the chain default action
+- 合法语法：
+
+  ```text
+  undo default-action
+  ```
+
+### `undo default-action conntrack permit`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-chain`
+- CLI 帮助：Permit established and related packets before numbered rules
+- 合法语法：
+
+  ```text
+  undo default-action conntrack permit
   ```
 
 ### `undo deny`
@@ -9162,6 +10935,333 @@
   undo destination vpn-instance
   ```
 
+### `undo destination-address`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match destination-address
+- 合法语法：
+
+  ```text
+  undo destination-address [not] <VALUE> | address-set NAME
+  ```
+
+### `undo destination-mac`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match destination-mac
+- 合法语法：
+
+  ```text
+  undo destination-mac [not] <VALUE>
+  ```
+
+### `undo destination-mac-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match destination-mac
+- 合法语法：
+
+  ```text
+  undo destination-mac-set [not] <VALUE>
+  ```
+
+### `undo destination-port`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match destination-port
+- 合法语法：
+
+  ```text
+  undo destination-port [not] <VALUE> | port-set NAME
+  ```
+
+### `undo destination-port-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match a destination-port set
+- 合法语法：
+
+  ```text
+  undo destination-port-set [not] NAME
+  ```
+
+### `undo destination-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match a destination set
+- 合法语法：
+
+  ```text
+  undo destination-set [not] NAME
+  ```
+
+### `undo dscp`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match dscp
+- 合法语法：
+
+  ```text
+  undo dscp [not] <VALUE>
+  ```
+
+### `undo ecn`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ecn
+- 合法语法：
+
+  ```text
+  undo ecn [not] <VALUE>
+  ```
+
+### `undo ethertype`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`、`control-plane-set`
+- CLI 帮助：Edit a set member；Match ethertype
+- 合法语法：
+
+  ```text
+  undo ethertype <VALUE>
+  ```
+  ```text
+  undo ethertype [not] <VALUE>
+  ```
+
+### `undo ethertype arp`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match arp
+- 合法语法：
+
+  ```text
+  undo ethertype arp
+  ```
+
+### `undo ethertype arp hardware-length`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp hardware-length
+- 合法语法：
+
+  ```text
+  undo ethertype arp hardware-length [not] <VALUE>
+  ```
+
+### `undo ethertype arp hardware-type`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp hardware-type
+- 合法语法：
+
+  ```text
+  undo ethertype arp hardware-type [not] <VALUE>
+  ```
+
+### `undo ethertype arp opcode`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp opcode
+- 合法语法：
+
+  ```text
+  undo ethertype arp opcode [not] <VALUE>
+  ```
+
+### `undo ethertype arp protocol-length`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp protocol-length
+- 合法语法：
+
+  ```text
+  undo ethertype arp protocol-length [not] <VALUE>
+  ```
+
+### `undo ethertype arp protocol-type`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp protocol-type
+- 合法语法：
+
+  ```text
+  undo ethertype arp protocol-type [not] <VALUE>
+  ```
+
+### `undo ethertype arp sender-ip`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp sender-ip
+- 合法语法：
+
+  ```text
+  undo ethertype arp sender-ip [not] <VALUE>
+  ```
+
+### `undo ethertype arp sender-ip-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp sender-ip
+- 合法语法：
+
+  ```text
+  undo ethertype arp sender-ip-set [not] <VALUE>
+  ```
+
+### `undo ethertype arp sender-mac`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp sender-mac
+- 合法语法：
+
+  ```text
+  undo ethertype arp sender-mac [not] <VALUE>
+  ```
+
+### `undo ethertype arp sender-mac-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp sender-mac
+- 合法语法：
+
+  ```text
+  undo ethertype arp sender-mac-set [not] <VALUE>
+  ```
+
+### `undo ethertype arp target-ip`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp target-ip
+- 合法语法：
+
+  ```text
+  undo ethertype arp target-ip [not] <VALUE>
+  ```
+
+### `undo ethertype arp target-ip-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp target-ip
+- 合法语法：
+
+  ```text
+  undo ethertype arp target-ip-set [not] <VALUE>
+  ```
+
+### `undo ethertype arp target-mac`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp target-mac
+- 合法语法：
+
+  ```text
+  undo ethertype arp target-mac [not] <VALUE>
+  ```
+
+### `undo ethertype arp target-mac-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype arp target-mac
+- 合法语法：
+
+  ```text
+  undo ethertype arp target-mac-set [not] <VALUE>
+  ```
+
+### `undo ethertype slow-protocols`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match slow-protocols
+- 合法语法：
+
+  ```text
+  undo ethertype slow-protocols
+  ```
+
+### `undo ethertype slow-protocols subtype`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype slow-protocols subtype
+- 合法语法：
+
+  ```text
+  undo ethertype slow-protocols subtype [not] <VALUE>
+  ```
+
+### `undo ethertype-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ethertype
+- 合法语法：
+
+  ```text
+  undo ethertype-set [not] <VALUE>
+  ```
+
+### `undo fragment`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match fragment
+- 合法语法：
+
+  ```text
+  undo fragment [not] <VALUE>
+  ```
+
 ### `undo hairpin enable`
 
 - 类别：配置命令
@@ -9174,6 +11274,18 @@
   undo hairpin enable
   ```
 
+### `undo hop-limit`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match hop-limit
+- 合法语法：
+
+  ```text
+  undo hop-limit [not] <VALUE>
+  ```
+
 ### `undo if-match`
 
 - 类别：配置命令
@@ -9184,6 +11296,36 @@
 
   ```text
   undo if-match [TYPE]
+  ```
+
+### `undo interface`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`、`control-plane-set`、`系统视图`
+- CLI 帮助：Edit a set member；Match interface；delete an interface
+- 合法语法：
+
+  ```text
+  undo interface <VALUE>
+  ```
+  ```text
+  undo interface IFNAME
+  ```
+  ```text
+  undo interface [not] <VALUE>
+  ```
+
+### `undo interface-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match interface
+- 合法语法：
+
+  ```text
+  undo interface-set [not] <VALUE>
   ```
 
 ### `undo nat-policy address-pool name`
@@ -9306,6 +11448,18 @@
   undo nat-policy x86-tune lru-refresh-ms
   ```
 
+### `undo packet-length`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match packet-length
+- 合法语法：
+
+  ```text
+  undo packet-length [not] <VALUE>
+  ```
+
 ### `undo pat-port-range`
 
 - 类别：配置命令
@@ -9334,10 +11488,13 @@
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`NAT端口集视图`
-- CLI 帮助：remove a port or range from this NAT port-set
+- 视图：`NAT端口集视图`、`control-plane-port-set`
+- CLI 帮助：Edit a set member；remove a port or range from this NAT port-set
 - 合法语法：
 
+  ```text
+  undo port <VALUE>
+  ```
   ```text
   undo port { PORT | LOW-HIGH }
   ```
@@ -9370,12 +11527,606 @@
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`NAT规则视图`
-- CLI 帮助：restore ANY protocol match
+- 视图：`NAT规则视图`、`control-plane-rule`、`control-plane-set`
+- CLI 帮助：Edit a set member；Match an IP protocol；restore ANY protocol match
 - 合法语法：
 
   ```text
   undo protocol
+  ```
+  ```text
+  undo protocol <CP-PROTOCOL>
+  ```
+  ```text
+  undo protocol <VALUE>
+  ```
+
+### `undo protocol ah`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match ah
+- 合法语法：
+
+  ```text
+  undo protocol ah
+  ```
+
+### `undo protocol ah next-header`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol ah next-header
+- 合法语法：
+
+  ```text
+  undo protocol ah next-header [not] <VALUE>
+  ```
+
+### `undo protocol ah sequence`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol ah sequence
+- 合法语法：
+
+  ```text
+  undo protocol ah sequence [not] <VALUE>
+  ```
+
+### `undo protocol ah spi`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol ah spi
+- 合法语法：
+
+  ```text
+  undo protocol ah spi [not] <VALUE>
+  ```
+
+### `undo protocol esp`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match esp
+- 合法语法：
+
+  ```text
+  undo protocol esp
+  ```
+
+### `undo protocol esp sequence`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol esp sequence
+- 合法语法：
+
+  ```text
+  undo protocol esp sequence [not] <VALUE>
+  ```
+
+### `undo protocol esp spi`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol esp spi
+- 合法语法：
+
+  ```text
+  undo protocol esp spi [not] <VALUE>
+  ```
+
+### `undo protocol icmp`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match icmp
+- 合法语法：
+
+  ```text
+  undo protocol icmp
+  ```
+
+### `undo protocol icmp checksum`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmp checksum
+- 合法语法：
+
+  ```text
+  undo protocol icmp checksum [not] <VALUE>
+  ```
+
+### `undo protocol icmp code`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmp code
+- 合法语法：
+
+  ```text
+  undo protocol icmp code [not] <VALUE>
+  ```
+
+### `undo protocol icmp gateway`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmp gateway
+- 合法语法：
+
+  ```text
+  undo protocol icmp gateway [not] <VALUE>
+  ```
+
+### `undo protocol icmp id`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmp id
+- 合法语法：
+
+  ```text
+  undo protocol icmp id [not] <VALUE>
+  ```
+
+### `undo protocol icmp mtu`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmp mtu
+- 合法语法：
+
+  ```text
+  undo protocol icmp mtu [not] <VALUE>
+  ```
+
+### `undo protocol icmp sequence`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmp sequence
+- 合法语法：
+
+  ```text
+  undo protocol icmp sequence [not] <VALUE>
+  ```
+
+### `undo protocol icmp type`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmp type
+- 合法语法：
+
+  ```text
+  undo protocol icmp type [not] <VALUE>
+  ```
+
+### `undo protocol icmpv6`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match icmpv6
+- 合法语法：
+
+  ```text
+  undo protocol icmpv6
+  ```
+
+### `undo protocol icmpv6 checksum`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 checksum
+- 合法语法：
+
+  ```text
+  undo protocol icmpv6 checksum [not] <VALUE>
+  ```
+
+### `undo protocol icmpv6 code`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 code
+- 合法语法：
+
+  ```text
+  undo protocol icmpv6 code [not] <VALUE>
+  ```
+
+### `undo protocol icmpv6 id`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 id
+- 合法语法：
+
+  ```text
+  undo protocol icmpv6 id [not] <VALUE>
+  ```
+
+### `undo protocol icmpv6 max-delay`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 max-delay
+- 合法语法：
+
+  ```text
+  undo protocol icmpv6 max-delay [not] <VALUE>
+  ```
+
+### `undo protocol icmpv6 mtu`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 mtu
+- 合法语法：
+
+  ```text
+  undo protocol icmpv6 mtu [not] <VALUE>
+  ```
+
+### `undo protocol icmpv6 parameter-pointer`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 parameter-pointer
+- 合法语法：
+
+  ```text
+  undo protocol icmpv6 parameter-pointer [not] <VALUE>
+  ```
+
+### `undo protocol icmpv6 redirect-address`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 redirect-address
+- 合法语法：
+
+  ```text
+  undo protocol icmpv6 redirect-address [not] <VALUE>
+  ```
+
+### `undo protocol icmpv6 sequence`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 sequence
+- 合法语法：
+
+  ```text
+  undo protocol icmpv6 sequence [not] <VALUE>
+  ```
+
+### `undo protocol icmpv6 target-address`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 target-address
+- 合法语法：
+
+  ```text
+  undo protocol icmpv6 target-address [not] <VALUE>
+  ```
+
+### `undo protocol icmpv6 type`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol icmpv6 type
+- 合法语法：
+
+  ```text
+  undo protocol icmpv6 type [not] <VALUE>
+  ```
+
+### `undo protocol igmp`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match igmp
+- 合法语法：
+
+  ```text
+  undo protocol igmp
+  ```
+
+### `undo protocol igmp checksum`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol igmp checksum
+- 合法语法：
+
+  ```text
+  undo protocol igmp checksum [not] <VALUE>
+  ```
+
+### `undo protocol igmp group`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol igmp group
+- 合法语法：
+
+  ```text
+  undo protocol igmp group [not] <VALUE>
+  ```
+
+### `undo protocol igmp max-response-time`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol igmp max-response-time
+- 合法语法：
+
+  ```text
+  undo protocol igmp max-response-time [not] <VALUE>
+  ```
+
+### `undo protocol igmp type`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol igmp type
+- 合法语法：
+
+  ```text
+  undo protocol igmp type [not] <VALUE>
+  ```
+
+### `undo protocol sctp`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match sctp
+- 合法语法：
+
+  ```text
+  undo protocol sctp
+  ```
+
+### `undo protocol sctp checksum`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol sctp checksum
+- 合法语法：
+
+  ```text
+  undo protocol sctp checksum [not] <VALUE>
+  ```
+
+### `undo protocol sctp chunk-type`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol sctp chunk-type
+- 合法语法：
+
+  ```text
+  undo protocol sctp chunk-type [not] <VALUE>
+  ```
+
+### `undo protocol sctp verification-tag`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol sctp verification-tag
+- 合法语法：
+
+  ```text
+  undo protocol sctp verification-tag [not] <VALUE>
+  ```
+
+### `undo protocol tcp`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match tcp
+- 合法语法：
+
+  ```text
+  undo protocol tcp
+  ```
+
+### `undo protocol tcp ack-sequence`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol tcp ack-sequence
+- 合法语法：
+
+  ```text
+  undo protocol tcp ack-sequence [not] <VALUE>
+  ```
+
+### `undo protocol tcp flags`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol tcp flags
+- 合法语法：
+
+  ```text
+  undo protocol tcp flags [not] <VALUE>
+  ```
+
+### `undo protocol tcp header-length`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol tcp header-length
+- 合法语法：
+
+  ```text
+  undo protocol tcp header-length [not] <VALUE>
+  ```
+
+### `undo protocol tcp option`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol tcp option
+- 合法语法：
+
+  ```text
+  undo protocol tcp option [not] <VALUE>
+  ```
+
+### `undo protocol tcp option mss`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol tcp option mss
+- 合法语法：
+
+  ```text
+  undo protocol tcp option mss [not] <VALUE>
+  ```
+
+### `undo protocol tcp option window-scale`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol tcp option window-scale
+- 合法语法：
+
+  ```text
+  undo protocol tcp option window-scale [not] <VALUE>
+  ```
+
+### `undo protocol tcp sequence`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol tcp sequence
+- 合法语法：
+
+  ```text
+  undo protocol tcp sequence [not] <VALUE>
+  ```
+
+### `undo protocol tcp urgent-pointer`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol tcp urgent-pointer
+- 合法语法：
+
+  ```text
+  undo protocol tcp urgent-pointer [not] <VALUE>
+  ```
+
+### `undo protocol tcp window`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol tcp window
+- 合法语法：
+
+  ```text
+  undo protocol tcp window [not] <VALUE>
+  ```
+
+### `undo protocol udp`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match udp
+- 合法语法：
+
+  ```text
+  undo protocol udp
+  ```
+
+### `undo protocol udp checksum`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol udp checksum
+- 合法语法：
+
+  ```text
+  undo protocol udp checksum [not] <VALUE>
+  ```
+
+### `undo protocol udp length`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match protocol udp length
+- 合法语法：
+
+  ```text
+  undo protocol udp length [not] <VALUE>
+  ```
+
+### `undo protocol-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match a protocol set
+- 合法语法：
+
+  ```text
+  undo protocol-set [not] NAME
   ```
 
 ### `undo redirect`
@@ -9406,10 +12157,13 @@
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`ACL视图`、`NAT策略视图`、`acl6`
-- CLI 帮助：delete a NAT rule；delete an ACL rule
+- 视图：`ACL视图`、`NAT策略视图`、`acl6`、`control-plane-chain`
+- CLI 帮助：Remove a rule；delete a NAT rule；delete an ACL rule
 - 合法语法：
 
+  ```text
+  undo rule <RULE-ID>
+  ```
   ```text
   undo rule ID
   ```
@@ -9486,6 +12240,66 @@
   undo source vpn-instance
   ```
 
+### `undo source-address`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match source-address
+- 合法语法：
+
+  ```text
+  undo source-address [not] <VALUE> | address-set NAME
+  ```
+
+### `undo source-mac`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match source-mac
+- 合法语法：
+
+  ```text
+  undo source-mac [not] <VALUE>
+  ```
+
+### `undo source-mac-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match source-mac
+- 合法语法：
+
+  ```text
+  undo source-mac-set [not] <VALUE>
+  ```
+
+### `undo source-port-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match a source-port set
+- 合法语法：
+
+  ```text
+  undo source-port-set [not] NAME
+  ```
+
+### `undo source-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`control-plane-rule`
+- CLI 帮助：Match a source set
+- 合法语法：
+
+  ```text
+  undo source-set [not] NAME
+  ```
+
 ### `undo traffic behavior`
 
 - 类别：配置命令
@@ -9520,6 +12334,36 @@
 
   ```text
   undo traffic policy NAME
+  ```
+
+### `undo vpn-instance`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`DHCPv6地址池视图`、`IPv4地址池视图`、`OSPF视图`、`control-plane-rule`
+- CLI 帮助：Match vpn-instance；bind the pool to the default network instance；remove OSPF VPN binding
+- 合法语法：
+
+  ```text
+  undo vpn-instance
+  ```
+  ```text
+  undo vpn-instance [not] <VALUE>
+  ```
+
+### `vpn-instance`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`DHCPv6地址池视图`、`IPv4地址池视图`、`OSPF视图`、`control-plane-rule`
+- CLI 帮助：Match vpn-instance；bind OSPF process to a VPN instance；bind the pool to a VPN instance
+- 合法语法：
+
+  ```text
+  vpn-instance NAME
+  ```
+  ```text
+  vpn-instance [not] <VALUE>
   ```
 
 ## DHCP、LLDP、NTP 与 SNMP
@@ -10400,30 +13244,6 @@
   undo static-bind ip-address X.X.X.X
   ```
 
-### `undo vpn-instance`
-
-- 类别：配置命令
-- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`DHCPv6地址池视图`、`IPv4地址池视图`、`OSPF视图`
-- CLI 帮助：bind the pool to the default network instance；remove OSPF VPN binding
-- 合法语法：
-
-  ```text
-  undo vpn-instance
-  ```
-
-### `vpn-instance`
-
-- 类别：配置命令
-- 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`DHCPv6地址池视图`、`IPv4地址池视图`、`OSPF视图`
-- CLI 帮助：bind OSPF process to a VPN instance；bind the pool to a VPN instance
-- 合法语法：
-
-  ```text
-  vpn-instance NAME
-  ```
-
 ## 诊断、清理与恢复
 
 ### `check system-software`
@@ -10555,7 +13375,7 @@
 - 合法语法：
 
   ```text
-  display logbuffer [service SERVICE] [last N] [since MINUTES]
+  display logbuffer [service SERVICE] [last N] [since MINUTES] [reverse]
   ```
 
 ### `display ntp-service sessions`
@@ -10642,6 +13462,18 @@
   display saved-configuration [FILE.cfg]
   ```
 
+### `display ssh server status`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display enabled SSH services
+- 合法语法：
+
+  ```text
+  display ssh server status
+  ```
+
 ### `display ssh user`
 
 - 类别：只读显示命令
@@ -10652,6 +13484,18 @@
 
   ```text
   display ssh user [USER] login-info [failed | succeeded]
+  ```
+
+### `display ssh user-information`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display configured SSH users
+- 合法语法：
+
+  ```text
+  display ssh user-information [USER]
   ```
 
 ### `display startup`

@@ -45,6 +45,12 @@ RIPng 根据跳数发布 IPv6 路由，可在独立 VPN 内运行。
 
 [查看配置案例](/examples/05-dynamic-routing-ripng.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
+### 按策略引入其他路由
+
+RIPng 视图支持 `import-route PROTOCOL route-policy NAME cost N`。策略使用 IPv6 前缀条件；IPv4 前缀或 BGP 专有 AS_Path、community、local-preference 不能用于该引入。先创建策略，再引用；`undo import-route PROTOCOL` 撤销对应来源及其引入选项。
+
+RIPng 的下一跳通常为链路本地地址，必须连同出接口验证。[RIP/RIPng 策略引入案例](rip/cases/redistribution-policy.md)提供双栈完整配置、实际路由及业务结果，并说明策略修改后的老化时序。
+
 (case-verification-05-dynamic-routing-ripng)=
 ### 通用验证
 

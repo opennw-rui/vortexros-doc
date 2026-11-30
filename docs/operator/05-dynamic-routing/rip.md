@@ -45,6 +45,14 @@ RIPv2 携带前缀掩码，支持无类别路由。RIP 的协议度量与路由�
 
 [查看配置案例](/examples/05-dynamic-routing-rip.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
+### 按策略引入其他路由
+
+在 RIP 视图用 `import-route PROTOCOL route-policy NAME cost N` 控制引入范围和度量。先建立路由策略，再引用；不带可选参数重新输入该协议的引入命令，会恢复相应的缺省引入选项。`undo import-route PROTOCOL` 撤销该来源，不删除源路由本身。
+
+前缀、tag、cost 等条件按 RIP 实际支持的属性处理；AS_Path、community、local-preference 等 BGP 专有属性不适用。策略排除路由后，要观察对端的后续更新和老化，而不是只检查本机源路由是否还存在。
+
+[双栈策略引入案例](rip/cases/redistribution-policy.md)给出两端完整配置、度量修改、前缀替换、撤销和实际 Ping/display 结果。
+
 (case-verification-05-dynamic-routing-rip)=
 ### 通用验证
 

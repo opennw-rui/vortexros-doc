@@ -36,6 +36,12 @@ nav_feature: true
 
 [OSPF/OSPFv3 重分发策略热改、撤销与恢复案例](route-policy/cases/ospf-redistribution-lifecycle.md)给出三台设备的完整配置及每阶段的双栈路由和业务结果。
 
+每个策略节点可配置 `description TEXT<1-80>`；列表通过 `ip ip-prefix NAME description TEXT<1-80>` 或 `ip ipv6-prefix NAME description TEXT<1-80>` 配置独立描述。描述只用于说明用途，不参与匹配或选路。撤销节点描述使用 `undo description`，撤销列表描述使用对应命令的 `undo ... description`，保留原规则。
+
+[节点和前缀列表描述案例](route-policy/cases/descriptions-and-static-preference.md)包含完整配置、实际查询，以及保存和恢复注意事项。
+
+按路径与属性筛选路由，参见 [AS_Path 过滤器](as-path-filter.md)与[团体属性过滤器](community-filter.md)。它们可分别作为节点条件，也可在同一节点组合；不同类型条件同时满足才匹配。当前每节点每类一个列表。完整实测见[双栈 BGP 策略热改案例](route-policy/cases/bgp-filter-lifecycle.md)。
+
 <span id="examples"></span>
 
 (section-operator-05-dynamic-routing-route-policy-3)=

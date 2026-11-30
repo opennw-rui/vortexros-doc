@@ -21,6 +21,10 @@ nav_feature: true
 
 可为目的前缀指定固定下一跳或出接口，支持 IPv4、IPv6 与 VPN。路由表和转发表可分别查询。
 
+系统视图可分别设置 `ip route-static default-preference INTEGER<1-255>` 和 `ipv6 route-static default-preference INTEGER<1-255>`，初始缺省为 60。修改只影响随后新配置且未显式指定 preference 的普通静态路由；已有路由保持原值，显式 preference 优先。`undo` 恢复全局缺省 60，也不改写已有路由。静态路由组使用自身模板。
+
+[双栈默认优先级案例](../05-dynamic-routing/route-policy/cases/descriptions-and-static-preference.md)给出修改前、修改后和显式优先级的实际对照。
+
 <span id="examples"></span>
 
 (section-operator-04-ip-routing-static-routes-3)=

@@ -6,4 +6,5 @@
 :maxdepth: 1
 
 /operator/05-dynamic-routing/rip/cases/example-2
+/operator/05-dynamic-routing/rip/cases/redistribution-policy
 ```
