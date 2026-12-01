@@ -9,5 +9,6 @@
 /operator/05-dynamic-routing/ospf/cases/example-3
 /operator/05-dynamic-routing/ospf/cases/area-zero-adjacency
 /operator/05-dynamic-routing/ospf/cases/vpn-adjacency
+/operator/05-dynamic-routing/ospf/cases/bandwidth-cost
 /operator/05-dynamic-routing/route-policy/cases/ospf-redistribution-lifecycle
 ```

@@ -8,4 +8,5 @@
 /operator/05-dynamic-routing/route-policy/cases/descriptions-and-static-preference
 /operator/05-dynamic-routing/route-policy/cases/bgp-filter-lifecycle
 /operator/05-dynamic-routing/route-policy/cases/vpn-route-filters
+/operator/05-dynamic-routing/route-policy/cases/extended-large-filters
 ```

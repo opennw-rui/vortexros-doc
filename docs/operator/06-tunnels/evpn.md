@@ -13,6 +13,10 @@
 
 配置前先确认 VTEP 间的底层 IP 可达性。接入口和 VNI 的映射参见 [Bridge Domain](../03-interfaces-l2/bridge-domain.md)。
 
+## 邻居与邻居组
+
+在 BGP 视图定义传输邻居和组，在 `l2vpn-family evpn` 下用 `peer ADDRESS enable` 或 `peer GROUP enable` 激活 EVPN。普通单播族中的启用不代替 EVPN 激活。`peer ?` 和 Tab 读取当前 BGP 实例中已有的邻居与组；同一组用于其他地址族时，各族分别启用或撤销。删除仍有成员的组前，先解除成员引用；用 `display bgp evpn peer` 确认实际 EVPN 会话，不能仅以配置命令无报错判断已经建立。
+
 ## 业务对象与工作原理
 
 | 对象 | 作用 | 不应混淆的概念 |

@@ -35,6 +35,47 @@ ACL 规则按顺序匹配。绑定至接口方向或给其它策略引用后才�
 
 匹配 NAT 转换前还是转换后的地址，取决于应用的入/出方向，见 [接口功能特性](../interfaces/features.md)。本机 Linux 服务的控制策略在独立的 Control-Plane Policy 中配置，不以接口业务 ACL 代替。
 
+### 规则编号、名称和地址写法
+
+规则编号范围为 0～4294967294。未指定编号时按步长 5 自动分配。名称在同一 ACL 内唯一；使用名称修改规则时保留原编号，使用编号修改已有具名规则时保留名称。删除可按编号或名称进行。
+
+```cfg
+acl name EDGE advance
+ rule 10 name HTTPS permit tcp source 192.0.2.0 24 destination 198.51.100.10 0 destination-port eq 443
+#
+return
+```
+
+IPv4 地址后可以写独立前缀长度 1～32，也可以写反掩码；`0` 是单主机反掩码，不能解释为默认路由。上例的源范围为 192.0.2.0/24，目的仅为 198.51.100.10。IPv6 地址支持独立前缀长度 0～128 或 CIDR。已写 CIDR 时，不再追加另一份掩码。
+
+```vortexros-cli
+undo rule name HTTPS
+```
+
+该撤销命令在所属 ACL 视图执行并提交。改变名称不改变报文匹配条件，也不清除已有规则计数。
+
+### 可用匹配条件
+
+| 条件 | 当前范围 |
+| --- | --- |
+| 协议 | IPv4/IPv6、TCP、UDP、ICMP、ICMPv6，以及帮助中列出的协议别名和 1～255 协议号 |
+| 地址 | 源、目的前缀与 IPv4 连续反掩码 |
+| 端口 | TCP/UDP 源、目的端口，支持 eq、range、gt、lt、neq |
+| ICMP | 对应地址族的类型和代码 |
+| TCP 标志 | ACK、FIN、PSH、RST、SYN、URG；established 匹配 ACK 或 RST |
+
+当前接口 ACL 不提供 DSCP、ToS、优先级、TTL、报文长度、分片类型、时间范围、地址池或 VPN 实例匹配。SCTP 可按协议号匹配，不能按端口匹配。`zero` 不作为协议号 0 的匹配入口。不要把 MQC 的分类条件当作接口 ACL 已支持的字段。
+
+| 端口写法 | 匹配范围 |
+| --- | --- |
+| `eq 443` | 仅端口 443 |
+| `range 8000 9000` | 8000 至 9000，包含两端 |
+| `gt 1024` | 严格大于 1024，不包含 1024 |
+| `lt 1024` | 严格小于 1024，不包含 1024 |
+| `neq 443` | 除 443 外的端口 |
+
+源端口和目的端口条件同时配置时取交集；一项 `neq` 的两侧均属于同一条逻辑规则，命中统计仍按原规则显示。`gt 65535`、`lt 0` 没有可匹配端口，配置会被拒绝。`neq 0` 和 `neq 65535` 可分别匹配边界之外的其余端口。源、目的端口只适用于 TCP/UDP，不能将这种写法用于 SCTP 或任意 IP 协议条件。
+
 ### 规则命中统计
 
 `display acl name NAME` 在每条规则后显示 `(N times matched)`。IPv6 使用 `display acl ipv6 name NAME`。追加 `statistics` 可查看各规则的 Packets 和 Bytes。
@@ -56,6 +97,10 @@ ACL 规则按顺序匹配。绑定至接口方向或给其它策略引用后才�
 ## 配置与验证
 
 [查看配置案例](/examples/07-policy-acl.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
+
+[具名规则与双栈前缀长度](acl/cases/named-rules.md)展示两端配置、名称修改、实际计数和两轮撤销恢复。
+
+[端口比较与规则统计](acl/cases/port-comparisons.md)包含两端网络配置、gt/lt/neq 的边界、双端口组合及实测计数。
 
 (section-operator-07-policy-acl-4)=
 ### 拓扑

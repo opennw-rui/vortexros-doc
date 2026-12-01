@@ -22,6 +22,36 @@ nav_feature: true
 
 标准属性是集合，输入顺序不改变含义，重复属性也不形成多个独立值。一个路由可以同时带有标准和扩展团体；标准属性的 whole-match 不把路由的 VPN Target 当成标准 Community 比较。
 
+### 扩展团体和大团体
+
+| 过滤器 | 作用 |
+| --- | --- |
+| `ip extcommunity-filter basic` | 按 Route Target 匹配。列表一条规则中的多个 RT 匹配任意一个即可。 |
+| `ip extcommunity-filter advanced` | 对实际扩展团体字符串执行正则匹配。 |
+| `ip large-community-filter basic` | 按三段 32 位数值组成的 Large Community 匹配，默认允许路由包含其他大团体。 |
+| `ip large-community-filter advanced` | 对实际大团体字符串执行正则匹配。 |
+| 大团体 `whole-match` | 仅用于 basic 列表，要求完整的大团体集合相同。 |
+
+标准、扩展、大团体分别管理对象名称。三个类别可以使用相同名称，引用时由命令指定类别；同一类别的 basic 与 advanced 仍共用名称空间。当前扩展基本列表只接受 RT，不将其解释为 SOO 过滤器。
+
+```cfg
+ip extcommunity-filter basic TENANT index 10 permit rt 65000:1
+ip large-community-filter basic SERVICE index 10 permit 65023:10:1
+#
+route-policy TENANT-SERVICE permit node 10
+ if-match extcommunity-filter TENANT
+ if-match large-community-filter SERVICE
+#
+return
+```
+
+同一策略节点中，RT 与大团体属于不同条件，必须同时匹配。列表定义完成后，还需按相应协议、地址族和方向引用 route-policy 才影响路由。先解除引用再删除列表；删除单条规则时追加 `index`。
+
+```vortexros-cli
+display ip extcommunity-filter TENANT
+display ip large-community-filter SERVICE
+```
+
 ## 配置与验证
 
 ```vortexros-config
@@ -50,6 +80,8 @@ display bgp routing-table community 65023:10 whole-match
 [双栈 BGP 团体筛选、AS_Path 组合及策略热改](route-policy/cases/bgp-filter-lifecycle.md)包含两端配置和实际命中、排除、撤销与恢复结果。
 
 [VPNv4 与 VPNv6 路由属性筛选](route-policy/cases/vpn-route-filters.md)包含全局 VPN 表和每实例表的完整配置与实测结果。
+
+[VPN 路由的 RT 与大团体组合筛选](route-policy/cases/extended-large-filters.md)包含对象名称隔离、子集与完整集合、热改、组合和撤销的实测结果。
 
 ## 注意事项
 

@@ -36,6 +36,12 @@ NSSA 中的外部路由通过 Type-7 通告，由区域边界路由器转换为 
 
 切换区域类型、撤销导入或修改策略后，应再次观察相同前缀：旧外部通告是否撤销、下一跳是否正确、实际业务是否变化。不能只重建邻接后检查一次 Full。
 
+### 接口带宽与自动成本
+
+OSPFv3 的参考带宽默认 100 Mbit/s，使用有效带宽计算整数 Cost。进程启用 `bandwidth-config enable` 后才使用接口配置的 `bandwidth`；否则使用实际链路速率。`ospfv3 cost` 手工值优先，撤销后恢复自动计算。逻辑 LoopBack 的自动成本为 0。
+
+完整双栈配置、40/60 Mbit/s 的整数边界和实际查询见[双栈自动成本与逻辑带宽](ospf/cases/bandwidth-cost.md)。带宽配置不改变网卡速率或吞吐量，OSPF 与 OSPFv3 的开关和参考带宽独立管理。
+
 <span id="examples"></span>
 
 (section-operator-05-dynamic-routing-ospfv3-3)=
@@ -60,6 +66,20 @@ display ipv6 routing-table
 ```
 
 确认邻接建立、远端 IPv6 前缀可见并在相应实例中从端点完成测试。
+
+### LSDB 选择
+
+`display ospfv3 1 lsdb` 查看数据库摘要。可以先限定 `area AREA`，再用 `originate-router ROUTER-ID` 或 `self-originate` 选择发布者，最后指定类型及可选的 Link State ID。Link State ID 使用 IPv4 格式的 32 位标识，与 IPv6 目的前缀不同。查询只读，不改变邻接、路由或保存配置。
+
+| 类型 | 选择对象 |
+| --- | --- |
+| router、network | 路由器拓扑及广播网络信息 |
+| inter-prefix、inter-router | 区域间前缀及 ASBR 可达信息 |
+| external | AS 作用域的外部 LSA，不能与 area 组合 |
+| nssa | NSSA 区域中的 Type-7 外部 LSA |
+| link、intra-prefix | 接口链路信息与区域内 IPv6 前缀 |
+
+查询不存在的区域、发布者或标识返回零条，不会改查全部对象。完整两端配置和实测节选见[按区域、发布者和类型查询 LSDB](ospfv3/cases/lsdb-selectors.md)。
 
 <span id="observed"></span>
 

@@ -7,4 +7,6 @@
 
 /operator/07-policy/acl/cases/interface-statistics
 /operator/07-policy/acl/cases/tcp-permit-deny
+/operator/07-policy/acl/cases/named-rules
+/operator/07-policy/acl/cases/port-comparisons
 ```

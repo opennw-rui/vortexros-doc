@@ -21,6 +21,22 @@ BGP 建立 TCP 会话后，按已协商的地址族交换路由。会话 Establi
 
 BGP 按地址族建立路由交换，支持邻居组、策略和受支持的 VPN 地址族。
 
+传输邻居和地址族各有作用。一个 IPv6 传输邻居可以同时承载普通 IPv6 和 VPNv6；撤销普通 IPv6 单播族时，仍供 VPNv6 使用的共同邻居定义与该族路由保留。保存并加载配置后，也不会因为传输地址为 IPv6 就重新创建已经撤销的普通单播族。相应地址族的策略、接收副本与其他属性分别配置，不互相替代。
+
+### 团体属性的通告
+
+团体属性由路由策略赋值，邻居的通告开关决定向对端发送哪些类别。开关按地址族配置，可用于邻居或邻居组；成员可以覆盖所属组的设置。
+
+| 命令 | 作用 |
+| --- | --- |
+| `peer ADDRESS advertise-community` | 发送标准 Community。 |
+| `peer ADDRESS advertise-ext-community` | 在支持该命令的普通单播地址族发送扩展团体。 |
+| `peer ADDRESS advertise-large-community` | 发送 Large Community。 |
+
+普通单播默认不发送这三类可选属性。VPNv4、VPNv6 的标准团体和 Large Community 也需要显式开启；VPN 所需的 Route Target 自动携带。标准团体开关不会替代另外两类开关。`undo` 只撤销对应类别的通告，不删除本地路由上的属性，也不单独禁止发送路由前缀。
+
+需要通过标准团体或 Large Community 在对端筛选路由时，在发送端的相应地址族启用通告。只在路由策略中配置 `apply community` 或 `apply large-community` 不足以保证对端能收到属性。
+
 ### 从会话到转发的处理层次
 
 | 层次 | 作用 | 核对重点 |
