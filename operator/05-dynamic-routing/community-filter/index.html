@@ -606,6 +606,12 @@
   
   
   
+<a href="../ospf/cases/bandwidth-cost/">双栈自动成本与逻辑带宽</a>
+
+  
+  
+  
+  
 <a href="../route-policy/cases/ospf-redistribution-lifecycle/">OSPF 与 OSPFv3 重分发策略热改、撤销和恢复</a>
 
   
@@ -627,6 +633,12 @@
   
   
 <a href="../ospfv3/cases/example-2/">双节点 OSPFv3 发布 IPv6 环回</a>
+
+  
+  
+  
+  
+<a href="../ospfv3/cases/lsdb-selectors/">按区域、发布者和类型查询 OSPFv3 LSDB</a>
 
   
   
@@ -775,6 +787,12 @@
   
   
 <a href="../route-policy/cases/vpn-route-filters/">VPNv4 与 VPNv6 路由属性筛选</a>
+
+  
+  
+  
+  
+<a href="../route-policy/cases/extended-large-filters/">VPN 路由的 RT 与大团体组合筛选</a>
 
   
   
@@ -1222,6 +1240,18 @@
   
   
 <a href="../../07-policy/acl/cases/tcp-permit-deny/">按 TCP 端口允许与拒绝访问</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/acl/cases/named-rules/">具名 ACL、前缀长度与双栈撤销</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/acl/cases/port-comparisons/">TCP/UDP 端口比较与规则统计</a>
 
   
   
@@ -3109,9 +3139,52 @@
 </tbody>
 </table>
 <p>标准属性是集合，输入顺序不改变含义，重复属性也不形成多个独立值。一个路由可以同时带有标准和扩展团体；标准属性的 whole-match 不把路由的 VPN Target 当成标准 Community 比较。</p>
-</section>
 <section id="id4">
-<h2>配置与验证<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<h3>扩展团体和大团体<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>过滤器</p></th>
+<th class="head"><p>作用</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">extcommunity-filter</span> <span class="pre">basic</span></code></p></td>
+<td><p>按 Route Target 匹配。列表一条规则中的多个 RT 匹配任意一个即可。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">extcommunity-filter</span> <span class="pre">advanced</span></code></p></td>
+<td><p>对实际扩展团体字符串执行正则匹配。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">large-community-filter</span> <span class="pre">basic</span></code></p></td>
+<td><p>按三段 32 位数值组成的 Large Community 匹配，默认允许路由包含其他大团体。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">large-community-filter</span> <span class="pre">advanced</span></code></p></td>
+<td><p>对实际大团体字符串执行正则匹配。</p></td>
+</tr>
+<tr class="row-even"><td><p>大团体 <code class="docutils literal notranslate"><span class="pre">whole-match</span></code></p></td>
+<td><p>仅用于 basic 列表，要求完整的大团体集合相同。</p></td>
+</tr>
+</tbody>
+</table>
+<p>标准、扩展、大团体分别管理对象名称。三个类别可以使用相同名称，引用时由命令指定类别；同一类别的 basic 与 advanced 仍共用名称空间。当前扩展基本列表只接受 RT，不将其解释为 SOO 过滤器。</p>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ip extcommunity-filter basic TENANT index 10 permit rt 65000</span><span class="o">:</span><span class="s">1</span>
+<span class="na">ip large-community-filter basic SERVICE index 10 permit 65023</span><span class="o">:</span><span class="s">10:1</span>
+<span class="c1">#</span>
+<span class="na">route-policy TENANT-SERVICE permit node 10</span>
+<span class="w"> </span><span class="na">if-match extcommunity-filter TENANT</span>
+<span class="w"> </span><span class="na">if-match large-community-filter SERVICE</span>
+<span class="c1">#</span>
+<span class="na">return</span>
+</pre></div>
+</div>
+<p>同一策略节点中，RT 与大团体属于不同条件，必须同时匹配。列表定义完成后，还需按相应协议、地址族和方向引用 route-policy 才影响路由。先解除引用再删除列表；删除单条规则时追加 <code class="docutils literal notranslate"><span class="pre">index</span></code>。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display ip extcommunity-filter TENANT
+display ip large-community-filter SERVICE
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id5">
+<h2>配置与验证<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ip community-filter basic CUST index 10 permit 65023:10
 ip community-filter advanced REG index 10 permit 65023:1[0-9]
 ip community-filter 10 index 10 permit 65023:10
@@ -3131,13 +3204,14 @@ display bgp routing-table community 65023:10 whole-match
 </div>
 <p>直接 <code class="docutils literal notranslate"><span class="pre">community</span></code> 查询一次匹配一个值；需要多个值或有序允许/拒绝规则时使用列表。只创建列表不会改变路由，需在相应协议、方向与地址族引用策略。</p>
 </section>
-<section id="id5">
-<h2>配置案例<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<section id="id6">
+<h2>配置案例<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
 <p><a class="reference internal" href="../route-policy/cases/bgp-filter-lifecycle/"><span class="std std-doc">双栈 BGP 团体筛选、AS_Path 组合及策略热改</span></a>包含两端配置和实际命中、排除、撤销与恢复结果。</p>
 <p><a class="reference internal" href="../route-policy/cases/vpn-route-filters/"><span class="std std-doc">VPNv4 与 VPNv6 路由属性筛选</span></a>包含全局 VPN 表和每实例表的完整配置与实测结果。</p>
+<p><a class="reference internal" href="../route-policy/cases/extended-large-filters/"><span class="std std-doc">VPN 路由的 RT 与大团体组合筛选</span></a>包含对象名称隔离、子集与完整集合、热改、组合和撤销的实测结果。</p>
 </section>
-<section id="id6">
-<h2>注意事项<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<section id="id7">
+<h2>注意事项<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>每个策略节点当前引用一个团体列表；不同种类的 <code class="docutils literal notranslate"><span class="pre">if-match</span></code> 条件为 AND。</p></li>
 <li><p>不应把 <code class="docutils literal notranslate"><span class="pre">internet</span></code> 当作数值 0:0。当前不提供该关键字的任意路由匹配；要保留其余路由，在 route-policy 中明确添加后续 permit 节点。</p></li>

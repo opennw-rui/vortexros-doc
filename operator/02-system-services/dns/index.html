@@ -606,6 +606,12 @@
   
   
   
+<a href="../../05-dynamic-routing/ospf/cases/bandwidth-cost/">双栈自动成本与逻辑带宽</a>
+
+  
+  
+  
+  
 <a href="../../05-dynamic-routing/route-policy/cases/ospf-redistribution-lifecycle/">OSPF 与 OSPFv3 重分发策略热改、撤销和恢复</a>
 
   
@@ -627,6 +633,12 @@
   
   
 <a href="../../05-dynamic-routing/ospfv3/cases/example-2/">双节点 OSPFv3 发布 IPv6 环回</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospfv3/cases/lsdb-selectors/">按区域、发布者和类型查询 OSPFv3 LSDB</a>
 
   
   
@@ -775,6 +787,12 @@
   
   
 <a href="../../05-dynamic-routing/route-policy/cases/vpn-route-filters/">VPNv4 与 VPNv6 路由属性筛选</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/extended-large-filters/">VPN 路由的 RT 与大团体组合筛选</a>
 
   
   
@@ -1222,6 +1240,18 @@
   
   
 <a href="../../07-policy/acl/cases/tcp-permit-deny/">按 TCP 端口允许与拒绝访问</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/acl/cases/named-rules/">具名 ACL、前缀长度与双栈撤销</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/acl/cases/port-comparisons/">TCP/UDP 端口比较与规则统计</a>
 
   
   
@@ -3116,6 +3146,7 @@ No.   IP address
 <section id="section-operator-02-system-services-dns-4">
 <span id="id7"></span><h2>注意事项<a class="headerlink" href="#section-operator-02-system-services-dns-4" title="Link to this heading"></a></h2>
 <p>系统预装 SmartDNS Release48.5，默认不启动，不影响本机 DNS 配置。本页的 <code class="docutils literal notranslate"><span class="pre">dns</span></code> 命令不配置 SmartDNS。需要使用时由管理员按原生 SmartDNS 配置及 systemd 管理；先确认监听地址和端口。</p>
+<p>系统提供 <code class="docutils literal notranslate"><span class="pre">smartdns.service</span></code>。启用前在 <code class="docutils literal notranslate"><span class="pre">/etc/smartdns/smartdns.conf</span></code> 中配置上游服务器，或确保系统已有有效 DNS 来源；仅安装程序不意味着已经具备可用的解析配置。先用 <code class="docutils literal notranslate"><span class="pre">systemctl</span> <span class="pre">start</span> <span class="pre">smartdns</span></code> 测试，确认能够实际解析后，再按需要执行 <code class="docutils literal notranslate"><span class="pre">systemctl</span> <span class="pre">enable</span> <span class="pre">smartdns</span></code>。<code class="docutils literal notranslate"><span class="pre">systemctl</span> <span class="pre">stop</span> <span class="pre">smartdns</span></code> 停止当前进程，<code class="docutils literal notranslate"><span class="pre">systemctl</span> <span class="pre">disable</span> <span class="pre">smartdns</span></code> 关闭开机启动，两者作用不同。</p>
 <p>配置 DHCP 地址池的 DNS 选项只影响客户端。本机解析失败时，先验证默认路由表能到达 DNS 服务器。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-02-system-services-dns">配置准备</a></p>

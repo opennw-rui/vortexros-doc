@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" role="img" aria-labelledby="title">
+<title id="title">R1 和 R2 通过 Ethernet0 建立 OSPFv3 邻接</title>
+<style>text{font:14px Arial,'Microsoft YaHei',sans-serif;fill:#183148}.title{font-size:18px;font-weight:bold}.device{fill:#e9f4fd;stroke:#28628e;stroke-width:2}.symbol{fill:none;stroke:#28628e;stroke-width:2}.port{font:13px Consolas,monospace}.note{font-size:13px;fill:#415971}</style>
+<rect x="1" y="1" width="838" height="248" rx="12" fill="#fcfdff" stroke="#cedbe7"/>
+<path d="M175 102 H665" stroke="#476781" stroke-width="3"/>
+<text x="420" y="79" text-anchor="middle">Area 0 · Point-to-Point</text>
+<text x="420" y="125" text-anchor="middle" class="port">2001:db8:220::/64</text>
+<circle class="device" cx="130" cy="102" r="45"/><circle class="device" cx="710" cy="102" r="45"/>
+<path class="symbol" d="M108 102 H152 M143 95 L152 102 L143 109 M130 80 V124 M123 115 L130 124 L137 115"/>
+<path class="symbol" d="M688 102 H732 M723 95 L732 102 L723 109 M710 80 V124 M703 115 L710 124 L717 115"/>
+<text x="130" y="37" text-anchor="middle" class="title">R1</text>
+<text x="710" y="37" text-anchor="middle" class="title">R2</text>
+<text x="190" y="96" class="port">Ethernet0</text>
+<text x="650" y="96" text-anchor="end" class="port">Ethernet0</text>
+<text x="130" y="173" text-anchor="middle" class="note">Router ID 73.0.0.1</text>
+<text x="710" y="173" text-anchor="middle" class="note">Router ID 73.0.0.2</text>
+<text x="130" y="197" text-anchor="middle" class="port">Ethernet0 ::1/64</text>
+<text x="710" y="197" text-anchor="middle" class="port">Ethernet0 ::fe/64</text>
+<text x="130" y="223" text-anchor="middle" class="note">LoopBack248 2001:db8:73::1/128</text>
+<text x="710" y="223" text-anchor="middle" class="note">LoopBack248 2001:db8:73::2/128</text>
+</svg>

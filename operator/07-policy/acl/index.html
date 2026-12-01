@@ -606,6 +606,12 @@
   
   
   
+<a href="../../05-dynamic-routing/ospf/cases/bandwidth-cost/">双栈自动成本与逻辑带宽</a>
+
+  
+  
+  
+  
 <a href="../../05-dynamic-routing/route-policy/cases/ospf-redistribution-lifecycle/">OSPF 与 OSPFv3 重分发策略热改、撤销和恢复</a>
 
   
@@ -627,6 +633,12 @@
   
   
 <a href="../../05-dynamic-routing/ospfv3/cases/example-2/">双节点 OSPFv3 发布 IPv6 环回</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospfv3/cases/lsdb-selectors/">按区域、发布者和类型查询 OSPFv3 LSDB</a>
 
   
   
@@ -775,6 +787,12 @@
   
   
 <a href="../../05-dynamic-routing/route-policy/cases/vpn-route-filters/">VPNv4 与 VPNv6 路由属性筛选</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/extended-large-filters/">VPN 路由的 RT 与大团体组合筛选</a>
 
   
   
@@ -1222,6 +1240,18 @@
   
   
 <a href="cases/tcp-permit-deny/">按 TCP 端口允许与拒绝访问</a>
+
+  
+  
+  
+  
+<a href="cases/named-rules/">具名 ACL、前缀长度与双栈撤销</a>
+
+  
+  
+  
+  
+<a href="cases/port-comparisons/">TCP/UDP 端口比较与规则统计</a>
 
   
   
@@ -3116,7 +3146,75 @@
 <p>匹配 NAT 转换前还是转换后的地址，取决于应用的入/出方向，见 <a class="reference internal" href="../../interfaces/features/"><span class="std std-doc">接口功能特性</span></a>。本机 Linux 服务的控制策略在独立的 Control-Plane Policy 中配置，不以接口业务 ACL 代替。</p>
 </section>
 <section id="id3">
-<h3>规则命中统计<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<h3>规则编号、名称和地址写法<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>规则编号范围为 0～4294967294。未指定编号时按步长 5 自动分配。名称在同一 ACL 内唯一；使用名称修改规则时保留原编号，使用编号修改已有具名规则时保留名称。删除可按编号或名称进行。</p>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">acl name EDGE advance</span>
+<span class="w"> </span><span class="na">rule 10 name HTTPS permit tcp source 192.0.2.0 24 destination 198.51.100.10 0 destination-port eq 443</span>
+<span class="c1">#</span>
+<span class="na">return</span>
+</pre></div>
+</div>
+<p>IPv4 地址后可以写独立前缀长度 1～32，也可以写反掩码；<code class="docutils literal notranslate"><span class="pre">0</span></code> 是单主机反掩码，不能解释为默认路由。上例的源范围为 192.0.2.0/24，目的仅为 198.51.100.10。IPv6 地址支持独立前缀长度 0～128 或 CIDR。已写 CIDR 时，不再追加另一份掩码。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>undo rule name HTTPS
+</pre></div>
+</div>
+<p>该撤销命令在所属 ACL 视图执行并提交。改变名称不改变报文匹配条件，也不清除已有规则计数。</p>
+</section>
+<section id="id4">
+<h3>可用匹配条件<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>条件</p></th>
+<th class="head"><p>当前范围</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>协议</p></td>
+<td><p>IPv4/IPv6、TCP、UDP、ICMP、ICMPv6，以及帮助中列出的协议别名和 1～255 协议号</p></td>
+</tr>
+<tr class="row-odd"><td><p>地址</p></td>
+<td><p>源、目的前缀与 IPv4 连续反掩码</p></td>
+</tr>
+<tr class="row-even"><td><p>端口</p></td>
+<td><p>TCP/UDP 源、目的端口，支持 eq、range、gt、lt、neq</p></td>
+</tr>
+<tr class="row-odd"><td><p>ICMP</p></td>
+<td><p>对应地址族的类型和代码</p></td>
+</tr>
+<tr class="row-even"><td><p>TCP 标志</p></td>
+<td><p>ACK、FIN、PSH、RST、SYN、URG；established 匹配 ACK 或 RST</p></td>
+</tr>
+</tbody>
+</table>
+<p>当前接口 ACL 不提供 DSCP、ToS、优先级、TTL、报文长度、分片类型、时间范围、地址池或 VPN 实例匹配。SCTP 可按协议号匹配，不能按端口匹配。<code class="docutils literal notranslate"><span class="pre">zero</span></code> 不作为协议号 0 的匹配入口。不要把 MQC 的分类条件当作接口 ACL 已支持的字段。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>端口写法</p></th>
+<th class="head"><p>匹配范围</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eq</span> <span class="pre">443</span></code></p></td>
+<td><p>仅端口 443</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">range</span> <span class="pre">8000</span> <span class="pre">9000</span></code></p></td>
+<td><p>8000 至 9000，包含两端</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gt</span> <span class="pre">1024</span></code></p></td>
+<td><p>严格大于 1024，不包含 1024</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lt</span> <span class="pre">1024</span></code></p></td>
+<td><p>严格小于 1024，不包含 1024</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">neq</span> <span class="pre">443</span></code></p></td>
+<td><p>除 443 外的端口</p></td>
+</tr>
+</tbody>
+</table>
+<p>源端口和目的端口条件同时配置时取交集；一项 <code class="docutils literal notranslate"><span class="pre">neq</span></code> 的两侧均属于同一条逻辑规则，命中统计仍按原规则显示。<code class="docutils literal notranslate"><span class="pre">gt</span> <span class="pre">65535</span></code>、<code class="docutils literal notranslate"><span class="pre">lt</span> <span class="pre">0</span></code> 没有可匹配端口，配置会被拒绝。<code class="docutils literal notranslate"><span class="pre">neq</span> <span class="pre">0</span></code> 和 <code class="docutils literal notranslate"><span class="pre">neq</span> <span class="pre">65535</span></code> 可分别匹配边界之外的其余端口。源、目的端口只适用于 TCP/UDP，不能将这种写法用于 SCTP 或任意 IP 协议条件。</p>
+</section>
+<section id="id5">
+<h3>规则命中统计<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">acl</span> <span class="pre">name</span> <span class="pre">NAME</span></code> 在每条规则后显示 <code class="docutils literal notranslate"><span class="pre">(N</span> <span class="pre">times</span> <span class="pre">matched)</span></code>。IPv6 使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">acl</span> <span class="pre">ipv6</span> <span class="pre">name</span> <span class="pre">NAME</span></code>。追加 <code class="docutils literal notranslate"><span class="pre">statistics</span></code> 可查看各规则的 Packets 和 Bytes。</p>
 <table class="docutils align-default">
 <thead>
@@ -3150,18 +3248,20 @@
 </section>
 </section>
 <section id="section-operator-07-policy-acl-3">
-<span id="id4"></span><h2>配置与验证<a class="headerlink" href="#section-operator-07-policy-acl-3" title="Link to this heading"></a></h2>
+<span id="id6"></span><h2>配置与验证<a class="headerlink" href="#section-operator-07-policy-acl-3" title="Link to this heading"></a></h2>
 <p><a class="reference internal" href="../../../examples/07-policy-acl/"><span class="std std-doc">查看配置案例</span></a>：拓扑、完整配置、Display 实测结果与撤销步骤。</p>
+<p><a class="reference internal" href="cases/named-rules/"><span class="std std-doc">具名规则与双栈前缀长度</span></a>展示两端配置、名称修改、实际计数和两轮撤销恢复。</p>
+<p><a class="reference internal" href="cases/port-comparisons/"><span class="std std-doc">端口比较与规则统计</span></a>包含两端网络配置、gt/lt/neq 的边界、双端口组合及实测计数。</p>
 <section id="section-operator-07-policy-acl-4">
-<span id="id5"></span><h3>拓扑<a class="headerlink" href="#section-operator-07-policy-acl-4" title="Link to this heading"></a></h3>
+<span id="id7"></span><h3>拓扑<a class="headerlink" href="#section-operator-07-policy-acl-4" title="Link to this heading"></a></h3>
 <p><img alt="源终端、R1、目的终端 的设备互联" src="../../../_images/cases30.svg" /></p>
 </section>
 <section id="case-conditions-07-policy-acl">
-<span id="id6"></span><h3>配置条件<a class="headerlink" href="#case-conditions-07-policy-acl" title="Link to this heading"></a></h3>
+<span id="id8"></span><h3>配置条件<a class="headerlink" href="#case-conditions-07-policy-acl" title="Link to this heading"></a></h3>
 <p>明确允许与拒绝的网段和端口，并预留独立管理路径。接口方向按业务流向选择。</p>
 </section>
 <section id="section-operator-07-policy-acl-5">
-<span id="id7"></span><h3>配置步骤<a class="headerlink" href="#section-operator-07-policy-acl-5" title="Link to this heading"></a></h3>
+<span id="id9"></span><h3>配置步骤<a class="headerlink" href="#section-operator-07-policy-acl-5" title="Link to this heading"></a></h3>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>acl name WEB-IN advance
  rule 10 permit tcp source 10.0.0.0 0.0.0.255 destination-port eq 443
  rule 20 deny ip
@@ -3202,7 +3302,7 @@ display interface Vlanif 100
 </div>
 </section>
 <section id="case-verification-07-policy-acl">
-<span id="id8"></span><h3>验证方法<a class="headerlink" href="#case-verification-07-policy-acl" title="Link to this heading"></a></h3>
+<span id="id10"></span><h3>验证方法<a class="headerlink" href="#case-verification-07-policy-acl" title="Link to this heading"></a></h3>
 <p>对照以下命令和预期结果核对设备状态。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display acl name WEB-IN
 display interface Vlanif 100
@@ -3212,7 +3312,7 @@ display interface Vlanif 100
 <p><span id="observed"></span></p>
 </section>
 <section id="section-operator-07-policy-acl-6">
-<span id="id9"></span><h3>运行查询实测节选<a class="headerlink" href="#section-operator-07-policy-acl-6" title="Link to this heading"></a></h3>
+<span id="id11"></span><h3>运行查询实测节选<a class="headerlink" href="#section-operator-07-policy-acl-6" title="Link to this heading"></a></h3>
 <p>以下为<a class="reference internal" href="cases/interface-statistics/"><span class="std std-doc">双栈接口过滤与统计案例</span></a>的真实查询：显式允许 5 包、显式拒绝 3 包，未匹配 4 包继续转发。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display acl name R22-IN4
 Advanced Name ACL R22-IN4, 2 rules
@@ -3234,7 +3334,7 @@ Rule                    Packets                Bytes
 </section>
 </section>
 <section id="section-operator-07-policy-acl-7">
-<span id="id10"></span><h2>注意事项<a class="headerlink" href="#section-operator-07-policy-acl-7" title="Link to this heading"></a></h2>
+<span id="id12"></span><h2>注意事项<a class="headerlink" href="#section-operator-07-policy-acl-7" title="Link to this heading"></a></h2>
 <p>保留独立管理入口，检查末尾策略和未匹配流量。撤销前核对 ACL 是否仍被接口或分类器引用。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-07-policy-acl">配置准备</a></p>

@@ -606,6 +606,12 @@
   
   
   
+<a href="../../05-dynamic-routing/ospf/cases/bandwidth-cost/">双栈自动成本与逻辑带宽</a>
+
+  
+  
+  
+  
 <a href="../../05-dynamic-routing/route-policy/cases/ospf-redistribution-lifecycle/">OSPF 与 OSPFv3 重分发策略热改、撤销和恢复</a>
 
   
@@ -627,6 +633,12 @@
   
   
 <a href="../../05-dynamic-routing/ospfv3/cases/example-2/">双节点 OSPFv3 发布 IPv6 环回</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospfv3/cases/lsdb-selectors/">按区域、发布者和类型查询 OSPFv3 LSDB</a>
 
   
   
@@ -775,6 +787,12 @@
   
   
 <a href="../../05-dynamic-routing/route-policy/cases/vpn-route-filters/">VPNv4 与 VPNv6 路由属性筛选</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/extended-large-filters/">VPN 路由的 RT 与大团体组合筛选</a>
 
   
   
@@ -1222,6 +1240,18 @@
   
   
 <a href="../../07-policy/acl/cases/tcp-permit-deny/">按 TCP 端口允许与拒绝访问</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/acl/cases/named-rules/">具名 ACL、前缀长度与双栈撤销</a>
+
+  
+  
+  
+  
+<a href="../../07-policy/acl/cases/port-comparisons/">TCP/UDP 端口比较与规则统计</a>
 
   
   
@@ -3085,7 +3115,11 @@
 </div>
 <p>配置前先确认 VTEP 间的底层 IP 可达性。接入口和 VNI 的映射参见 <a class="reference internal" href="../../03-interfaces-l2/bridge-domain/"><span class="std std-doc">Bridge Domain</span></a>。</p>
 <section id="id1">
-<h2>业务对象与工作原理<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<h2>邻居与邻居组<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>在 BGP 视图定义传输邻居和组，在 <code class="docutils literal notranslate"><span class="pre">l2vpn-family</span> <span class="pre">evpn</span></code> 下用 <code class="docutils literal notranslate"><span class="pre">peer</span> <span class="pre">ADDRESS</span> <span class="pre">enable</span></code> 或 <code class="docutils literal notranslate"><span class="pre">peer</span> <span class="pre">GROUP</span> <span class="pre">enable</span></code> 激活 EVPN。普通单播族中的启用不代替 EVPN 激活。<code class="docutils literal notranslate"><span class="pre">peer</span> <span class="pre">?</span></code> 和 Tab 读取当前 BGP 实例中已有的邻居与组；同一组用于其他地址族时，各族分别启用或撤销。删除仍有成员的组前，先解除成员引用；用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">evpn</span> <span class="pre">peer</span></code> 确认实际 EVPN 会话，不能仅以配置命令无报错判断已经建立。</p>
+</section>
+<section id="id2">
+<h2>业务对象与工作原理<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>对象</p></th>
@@ -3118,8 +3152,8 @@
 </table>
 <p>EVPN 使用 BGP 传递业务可达信息。二层业务的 MAC 学习、广播复制和三层租户前缀分别核对，不能只看 BGP 会话。基本机制参见 <a class="reference external" href="https://www.rfc-editor.org/rfc/rfc7432.html">RFC 7432</a>，VXLAN 覆盖网络的对应关系参见 <a class="reference external" href="https://www.rfc-editor.org/rfc/rfc8365.html">RFC 8365</a>。</p>
 </section>
-<section id="id2">
-<h2>路由类型与场景选择<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<h2>路由类型与场景选择<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>类型或机制</p></th>
@@ -3148,8 +3182,8 @@
 </table>
 <p>Type-5 的协议说明见 <a class="reference external" href="https://www.rfc-editor.org/rfc/rfc9136.html">RFC 9136</a>。本手册各案例明确各自的地址族、网关和多归属条件；协议中存在某种扩展不表示所有扩展都已在设备中提供。</p>
 </section>
-<section id="id3">
-<h2>验证顺序与注意事项<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<section id="id4">
+<h2>验证顺序与注意事项<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <p>按“底层 VTEP 路由 → EVPN 邻居 → 对应路由类型与 RT → 本地 MAC/邻居/租户路由 → 客户双向业务”核对。撤销端点后同时观察本地学习项、BGP 通告和远端表项；MAC 迁移时确认远端更新到新位置。二层环路与多归属的分割机制分别规划，不用 STP 自动替代 EVPN 的 DF 与分割行为。</p>
 </section>
 </section>
