@@ -13,26 +13,26 @@
 <text class="note" x="716.6666666666666" y="54" text-anchor="middle">Access · VLAN 100</text>
 <text class="port" x="628.3333333333333" y="85">Ethernet2</text>
 <g transform="translate(100 64)">
-<rect class="device" x="-29" y="-17" width="58" height="34" rx="5"/>
-<path class="symbol" d="M-19 8h38M0 17v6m-11 0h22"/>
+<rect class="device" x="-29" y="-17" width="58" height="34" rx="5" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="terminal" aria-hidden="true" transform="translate(-14.45 -14.45) scale(1.4450)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><rect style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" x="3" y="3" width="14" height="11" rx="2"/><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M10 14v3m-4 0h8"/></g>
+
 </g>
 <text class="name" x="100" y="115" text-anchor="middle">终端 A</text>
 <text class="note" x="100" y="137" text-anchor="middle">192.0.2.11/24</text>
 <g transform="translate(346.66666666666663 64)">
-<rect class="device" x="-29" y="-17" width="58" height="34" rx="5"/>
-<path class="symbol" d="M-19 -6H16l-6-5m6 11H-16l6-5m-6 12h35l-6-5"/>
+<rect class="device" x="-29" y="-17" width="58" height="34" rx="5" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="switch" aria-hidden="true" transform="translate(-14.45 -14.45) scale(1.4450)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><rect style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" x="2" y="5" width="16" height="10" rx="2"/><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M5 9h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1"/></g>
+
 </g>
 <text class="name" x="346.66666666666663" y="115" text-anchor="middle">SW1</text>
 <text class="note" x="346.66666666666663" y="137" text-anchor="middle">VortexROS</text>
 <g transform="translate(593.3333333333333 64)">
-<rect class="device" x="-29" y="-17" width="58" height="34" rx="5"/>
-<path class="symbol" d="M-19 -6H16l-6-5m6 11H-16l6-5m-6 12h35l-6-5"/>
+<rect class="device" x="-29" y="-17" width="58" height="34" rx="5" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="switch" aria-hidden="true" transform="translate(-14.45 -14.45) scale(1.4450)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><rect style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" x="2" y="5" width="16" height="10" rx="2"/><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M5 9h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1"/></g>
+
 </g>
 <text class="name" x="593.3333333333333" y="115" text-anchor="middle">SW2</text>
 <text class="note" x="593.3333333333333" y="137" text-anchor="middle">VortexROS</text>
 <g transform="translate(840 64)">
-<rect class="device" x="-29" y="-17" width="58" height="34" rx="5"/>
-<path class="symbol" d="M-19 8h38M0 17v6m-11 0h22"/>
+<rect class="device" x="-29" y="-17" width="58" height="34" rx="5" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="terminal" aria-hidden="true" transform="translate(-14.45 -14.45) scale(1.4450)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><rect style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" x="3" y="3" width="14" height="11" rx="2"/><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M10 14v3m-4 0h8"/></g>
+
 </g>
 <text class="name" x="840" y="115" text-anchor="middle">终端 B</text>
 <text class="note" x="840" y="137" text-anchor="middle">192.0.2.12/24</text>

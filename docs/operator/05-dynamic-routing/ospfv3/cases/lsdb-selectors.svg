@@ -5,7 +5,7 @@
 <path d="M175 102 H665" stroke="#476781" stroke-width="3"/>
 <text x="420" y="79" text-anchor="middle">Area 0 · Point-to-Point</text>
 <text x="420" y="125" text-anchor="middle" class="port">2001:db8:220::/64</text>
-<circle class="device" cx="130" cy="102" r="45"/><circle class="device" cx="710" cy="102" r="45"/>
+<circle class="device" cx="130" cy="102" r="45" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(113.00 85.00) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g><circle class="device" cx="710" cy="102" r="45" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(693.00 85.00) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g>
 <path class="symbol" d="M108 102 H152 M143 95 L152 102 L143 109 M130 80 V124 M123 115 L130 124 L137 115"/>
 <path class="symbol" d="M688 102 H732 M723 95 L732 102 L723 109 M710 80 V124 M703 115 L710 124 L717 115"/>
 <text x="130" y="37" text-anchor="middle" class="title">R1</text>

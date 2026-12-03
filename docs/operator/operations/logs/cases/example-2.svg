@@ -4,14 +4,14 @@
 <rect x="1" y="1" width="918" height="248" rx="10" fill="#fcfdff" stroke="#cedbe7"/>
 <g fill="none" stroke="#476781" stroke-width="2.5"><path d="M190 108H340M580 108H730"/></g>
 <g font-family="Arial,Microsoft YaHei,sans-serif" text-anchor="middle" fill="#20374b">
-<rect x="35" y="70" width="155" height="75" rx="7" fill="#edf4fa" stroke="#6c95b5"/>
+<rect x="35" y="70" width="155" height="75" rx="7" fill="#edf4fa" stroke="#6c95b5" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="terminal" aria-hidden="true" transform="translate(171.12 99.50) scale(0.8000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><rect style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" x="3" y="3" width="14" height="11" rx="2"/><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M10 14v3m-4 0h8"/></g>
 <text x="112" y="102" font-size="17">测试主机 A</text>
 <text x="112" y="126" font-size="13">网关 198.18.81.1</text>
-<rect x="340" y="54" width="240" height="108" rx="8" fill="#e2eef9" stroke="#347db0" stroke-width="2"/>
+<rect x="340" y="54" width="240" height="108" rx="8" fill="#e2eef9" stroke="#347db0" stroke-width="2" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(385.10 73.90) scale(1.2500)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g>
 <text x="460" y="84" font-size="19">VortexROS</text>
 <text x="460" y="112" font-size="14">Vlanif20 · 198.18.81.1/24</text>
 <text x="460" y="138" font-size="14">Ethernet1 · 198.18.82.1/24</text>
-<rect x="730" y="70" width="155" height="75" rx="7" fill="#edf4fa" stroke="#6c95b5"/>
+<rect x="730" y="70" width="155" height="75" rx="7" fill="#edf4fa" stroke="#6c95b5" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="terminal" aria-hidden="true" transform="translate(866.12 99.50) scale(0.8000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><rect style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" x="3" y="3" width="14" height="11" rx="2"/><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M10 14v3m-4 0h8"/></g>
 <text x="807" y="102" font-size="17">测试主机 B</text>
 <text x="807" y="126" font-size="13">网关 198.18.82.1</text>
 <text x="265" y="88" font-size="14">Ethernet0</text>

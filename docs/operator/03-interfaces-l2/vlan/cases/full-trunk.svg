@@ -9,20 +9,20 @@
 <text class="note" x="580" y="54" text-anchor="middle">Trunk · VLAN 1–4094</text>
 <text class="port" x="455" y="85">Ethernet1</text>
 <g transform="translate(100 64)">
-<rect class="device" x="-29" y="-17" width="58" height="34" rx="5"/>
-<path class="symbol" d="M-19 8h38M0 17v6m-11 0h22"/>
+<rect class="device" x="-29" y="-17" width="58" height="34" rx="5" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="terminal" aria-hidden="true" transform="translate(-14.45 -14.45) scale(1.4450)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><rect style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" x="3" y="3" width="14" height="11" rx="2"/><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M10 14v3m-4 0h8"/></g>
+
 </g>
 <text class="name" x="100" y="115" text-anchor="middle">终端 A</text>
 <text class="note" x="100" y="137" text-anchor="middle">VID 2、4094</text>
 <g transform="translate(420 64)">
-<rect class="device" x="-29" y="-17" width="58" height="34" rx="5"/>
-<path class="symbol" d="M-19 -6H16l-6-5m6 11H-16l6-5m-6 12h35l-6-5"/>
+<rect class="device" x="-29" y="-17" width="58" height="34" rx="5" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(-14.45 -14.45) scale(1.4450)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g>
+
 </g>
 <text class="name" x="420" y="115" text-anchor="middle">R1</text>
 <text class="note" x="420" y="137" text-anchor="middle">VortexROS</text>
 <g transform="translate(740 64)">
-<rect class="device" x="-29" y="-17" width="58" height="34" rx="5"/>
-<path class="symbol" d="M-19 8h38M0 17v6m-11 0h22"/>
+<rect class="device" x="-29" y="-17" width="58" height="34" rx="5" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="terminal" aria-hidden="true" transform="translate(-14.45 -14.45) scale(1.4450)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><rect style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" x="3" y="3" width="14" height="11" rx="2"/><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M10 14v3m-4 0h8"/></g>
+
 </g>
 <text class="name" x="740" y="115" text-anchor="middle">终端 B</text>
 <text class="note" x="740" y="137" text-anchor="middle">VID 2、4094</text>

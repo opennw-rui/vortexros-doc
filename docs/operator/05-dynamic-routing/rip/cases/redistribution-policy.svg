@@ -3,8 +3,8 @@
 <rect width="940" height="280" fill="#f5f7fa"/>
 <g font-family="sans-serif" font-size="16" text-anchor="middle" fill="#20354b">
 <path d="M210 132H620" stroke="#436d94" stroke-width="3"/>
-<rect x="50" y="85" width="160" height="94" rx="10" fill="#dceafa" stroke="#436d94"/><text x="130" y="116">R1</text><text x="130" y="146">Ethernet0</text>
-<rect x="620" y="85" width="160" height="94" rx="10" fill="#dceafa" stroke="#436d94"/><text x="700" y="116">R2</text><text x="700" y="146">Ethernet0</text>
+<rect x="50" y="85" width="160" height="94" rx="10" fill="#dceafa" stroke="#436d94" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(71.40 96.20) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g><text x="130" y="116">R1</text><text x="130" y="146">Ethernet0</text>
+<rect x="620" y="85" width="160" height="94" rx="10" fill="#dceafa" stroke="#436d94" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(641.40 96.20) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g><text x="700" y="116">R2</text><text x="700" y="146">Ethernet0</text>
 <text x="415" y="104">RIPv2 + RIPng</text><text x="415" y="164">198.18.220.0/24</text><text x="415" y="190">2001:db8:220::/64</text>
 <text x="700" y="213">LoopBack238：.11 / ::11</text><text x="700" y="239">LoopBack237：.12 / ::12</text>
 <text x="130" y="213">接收协议路由</text>

@@ -2,8 +2,8 @@
   <title id="title">R1 与 R2 的两条 RIPng 链路</title>
   <rect x="0" y="0" width="660" height="190" rx="8" fill="#f4f8fb"/>
   <g fill="#e1edf6" stroke="#397097" stroke-width="2">
-    <rect x="20" y="38" width="116" height="116" rx="10"/>
-    <rect x="524" y="38" width="116" height="116" rx="10"/>
+    <rect x="20" y="38" width="116" height="116" rx="10" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(61.00 48.84) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g>
+    <rect x="524" y="38" width="116" height="116" rx="10" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(565.00 48.84) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g>
   </g>
   <g stroke="#41657e" stroke-width="2">
     <path d="M136 65H524"/>
