@@ -87,6 +87,12 @@
   
   
   
+<a href="cases/terminal-import/">通过 Console 续期</a>
+
+  
+  
+  
+  
 <a href="../license/cases/signed-import/">离线授权申请与有效文件导入</a>
 
   
@@ -612,6 +618,42 @@
   
   
   
+<a href="../../05-dynamic-routing/ospf/cases/nbma-static-neighbors/">NBMA 静态邻居</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/conditional-default/">按路由策略发布 OSPF 缺省路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/dual-stack-authentication/">OSPF 双栈邻接认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/named-keychain/">OSPF 具名密钥链与轮换</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/virtual-link-authentication/">OSPF 虚连接 MD5 认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/traffic-engineering/">OSPFv2 流量工程通告</a>
+
+  
+  
+  
+  
 <a href="../../05-dynamic-routing/route-policy/cases/ospf-redistribution-lifecycle/">OSPF 与 OSPFv3 重分发策略热改、撤销和恢复</a>
 
   
@@ -642,6 +684,12 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/ospfv3/cases/conditional-default/">按路由策略发布 OSPFv3 缺省路由</a>
+
+  
+  
 
     </div>
   </details>
@@ -665,6 +713,24 @@
   
   
 <a href="../../05-dynamic-routing/isis/cases/example-2/">Level-2 双栈邻接与路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/route-detail-statistics/">双栈路由详情与统计</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/traffic-engineering-segment-routing/">流量工程与 SR-MPLS</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/routing-authentication/">链路与区域认证</a>
 
   
   
@@ -694,6 +760,18 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/rip/cases/interface-authentication/">RIPv2 接口认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/rip/cases/named-keychain/">RIPv2 具名密钥链</a>
+
+  
+  
 
     </div>
   </details>
@@ -717,6 +795,12 @@
   
   
 <a href="../../05-dynamic-routing/ripng/cases/example-2/">RIPng 两端交换 IPv6 环回</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ripng/cases/interface-prefix-filter/">双链路接口前缀过滤</a>
 
   
   
@@ -758,6 +842,18 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/bgp/cases/static-route-server/">双栈静态 eBGP 路由服务器</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/bgp/cases/dynamic-neighbors/">配置双栈动态 BGP 邻居</a>
+
+  
+  
 
     </div>
   </details>
@@ -793,6 +889,30 @@
   
   
 <a href="../../05-dynamic-routing/route-policy/cases/extended-large-filters/">VPN 路由的 RT 与大团体组合筛选</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/independent-policy-call/">使用独立策略筛选 BGP 入方向路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/route-acl-match/">使用 ACL 筛选双栈 BGP 路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/evpn-route-types/">按类型筛选 EVPN 路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/ospf-egress-match/">按出接口引入 OSPF 路由</a>
 
   
   
@@ -1823,6 +1943,12 @@
 
     </div>
   </details>
+  
+  
+  
+  
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+
   
   
   
@@ -3133,6 +3259,9 @@
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>license import router01.vlic
 </pre></div>
 </div>
+<p>只有 Console 可用时，可以在管理终端将签发的 <code class="docutils literal notranslate"><span class="pre">.vlic</span></code> 文件编码成一行标准 Base64。设备端在用户视图执行 <code class="docutils literal notranslate"><span class="pre">license</span> <span class="pre">import</span> <span class="pre">terminal</span></code>，粘贴该行并按回车，输入期间无回显。按 Ctrl+C 可取消。也可用 <code class="docutils literal notranslate"><span class="pre">license</span> <span class="pre">import</span> <span class="pre">terminal</span> <span class="pre">base64</span> <span class="pre">DATA</span></code> 一次输入，替换 <code class="docutils literal notranslate"><span class="pre">DATA</span></code> 为实际内容。这种写法在输入时可见，历史记录使用占位符。</p>
+<p>设备到期后，有授权管理权限的本地 AAA 用户仍可进入受限 CLI 执行导入。签名、设备绑定或有效期验证失败时，设备保留已有授权。导入成功后执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">license</span></code>，核对 <code class="docutils literal notranslate"><span class="pre">License</span> <span class="pre">status</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Configuration</span> <span class="pre">access</span></code>。</p>
+<p><a class="reference internal" href="cases/terminal-import/"><span class="std std-doc">通过 Console 续期</span></a>给出编码、实际取消与错误授权回显，以及续期核对步骤。</p>
 </section>
 <section id="case-verification-02-system-services-licensing">
 <span id="id7"></span><h3>验证方法<a class="headerlink" href="#case-verification-02-system-services-licensing" title="Link to this heading"></a></h3>

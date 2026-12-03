@@ -87,6 +87,12 @@
   
   
   
+<a href="../../02-system-services/licensing/cases/terminal-import/">通过 Console 续期</a>
+
+  
+  
+  
+  
 <a href="../../02-system-services/license/cases/signed-import/">离线授权申请与有效文件导入</a>
 
   
@@ -612,6 +618,42 @@
   
   
   
+<a href="cases/nbma-static-neighbors/">NBMA 静态邻居</a>
+
+  
+  
+  
+  
+<a href="cases/conditional-default/">按路由策略发布 OSPF 缺省路由</a>
+
+  
+  
+  
+  
+<a href="cases/dual-stack-authentication/">OSPF 双栈邻接认证</a>
+
+  
+  
+  
+  
+<a href="cases/named-keychain/">OSPF 具名密钥链与轮换</a>
+
+  
+  
+  
+  
+<a href="cases/virtual-link-authentication/">OSPF 虚连接 MD5 认证</a>
+
+  
+  
+  
+  
+<a href="cases/traffic-engineering/">OSPFv2 流量工程通告</a>
+
+  
+  
+  
+  
 <a href="../route-policy/cases/ospf-redistribution-lifecycle/">OSPF 与 OSPFv3 重分发策略热改、撤销和恢复</a>
 
   
@@ -642,6 +684,12 @@
 
   
   
+  
+  
+<a href="../ospfv3/cases/conditional-default/">按路由策略发布 OSPFv3 缺省路由</a>
+
+  
+  
 
     </div>
   </details>
@@ -665,6 +713,24 @@
   
   
 <a href="../isis/cases/example-2/">Level-2 双栈邻接与路由</a>
+
+  
+  
+  
+  
+<a href="../isis/cases/route-detail-statistics/">双栈路由详情与统计</a>
+
+  
+  
+  
+  
+<a href="../isis/cases/traffic-engineering-segment-routing/">流量工程与 SR-MPLS</a>
+
+  
+  
+  
+  
+<a href="../isis/cases/routing-authentication/">链路与区域认证</a>
 
   
   
@@ -694,6 +760,18 @@
 
   
   
+  
+  
+<a href="../rip/cases/interface-authentication/">RIPv2 接口认证</a>
+
+  
+  
+  
+  
+<a href="../rip/cases/named-keychain/">RIPv2 具名密钥链</a>
+
+  
+  
 
     </div>
   </details>
@@ -717,6 +795,12 @@
   
   
 <a href="../ripng/cases/example-2/">RIPng 两端交换 IPv6 环回</a>
+
+  
+  
+  
+  
+<a href="../ripng/cases/interface-prefix-filter/">双链路接口前缀过滤</a>
 
   
   
@@ -758,6 +842,18 @@
 
   
   
+  
+  
+<a href="../bgp/cases/static-route-server/">双栈静态 eBGP 路由服务器</a>
+
+  
+  
+  
+  
+<a href="../bgp/cases/dynamic-neighbors/">配置双栈动态 BGP 邻居</a>
+
+  
+  
 
     </div>
   </details>
@@ -793,6 +889,30 @@
   
   
 <a href="../route-policy/cases/extended-large-filters/">VPN 路由的 RT 与大团体组合筛选</a>
+
+  
+  
+  
+  
+<a href="../route-policy/cases/independent-policy-call/">使用独立策略筛选 BGP 入方向路由</a>
+
+  
+  
+  
+  
+<a href="../route-policy/cases/route-acl-match/">使用 ACL 筛选双栈 BGP 路由</a>
+
+  
+  
+  
+  
+<a href="../route-policy/cases/evpn-route-types/">按类型筛选 EVPN 路由</a>
+
+  
+  
+  
+  
+<a href="../route-policy/cases/ospf-egress-match/">按出接口引入 OSPF 路由</a>
 
   
   
@@ -1823,6 +1943,12 @@
 
     </div>
   </details>
+  
+  
+  
+  
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+
   
   
   
@@ -3236,8 +3362,28 @@ display ip routing-table protocol ospf
 </div>
 <p>核对邻接状态、学习的前缀及下一跳，并从下游测试连通性。</p>
 </section>
+<section id="id7">
+<h3>按区域查询链路状态数据库<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">lsdb</span> <span class="pre">area</span> <span class="pre">42</span></code> 只查看进程 1 在区域 <code class="docutils literal notranslate"><span class="pre">0.0.0.42</span></code> 的数据库。区域号可以写成十进制或点分形式。在区域号后可再指定 LSA 类型、Link State ID、发起 Router ID 和年龄条件。无匹配时会显示 <code class="docutils literal notranslate"><span class="pre">Total</span> <span class="pre">LSAs:</span> <span class="pre">0</span></code>。</p>
+<p>以下用两条点到点链路连接 R1 与 R2。两端的 <code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code> 属于区域 <code class="docutils literal notranslate"><span class="pre">0.0.0.0</span></code>，<code class="docutils literal notranslate"><span class="pre">Ethernet1</span></code> 属于区域 <code class="docutils literal notranslate"><span class="pre">0.0.0.42</span></code>。两条链路邻接为 Full 后，在 R1 查询 R2 在区域 <code class="docutils literal notranslate"><span class="pre">0.0.0.42</span></code> 发布的 Router LSA。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display ospf 1 lsdb area 0.0.0.42 router 244.0.0.2 originate-router 244.0.0.2
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>OSPF Process 1 with Router ID 244.0.0.1
+                 Link State Database
+
+                         Area: 0.0.0.42
+
+  Type      : Router
+  Ls id     : 244.0.0.2
+  Adv rtr   : 244.0.0.2
+</pre></div>
+</div>
+<p>实测节选中的 <code class="docutils literal notranslate"><span class="pre">Area</span></code>、<code class="docutils literal notranslate"><span class="pre">Ls</span> <span class="pre">id</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Adv</span> <span class="pre">rtr</span></code> 分别对应区域、LSA 标识和发布路由器。移除 <code class="docutils literal notranslate"><span class="pre">area</span> <span class="pre">0.0.0.42</span></code> 可同时查看两个区域中的同组标识。</p>
+<p>Type-5 AS External 和 Type-11 Opaque 由整个 OSPF 进程维护。使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">lsdb</span> <span class="pre">ase</span></code> 或 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">lsdb</span> <span class="pre">opaque-as</span></code> 查看这些通告，命令中省略 <code class="docutils literal notranslate"><span class="pre">area</span></code>。</p>
+</section>
 <section id="section-operator-05-dynamic-routing-ospf-4">
-<span id="id7"></span><h3>验证与撤销<a class="headerlink" href="#section-operator-05-dynamic-routing-ospf-4" title="Link to this heading"></a></h3>
+<span id="id8"></span><h3>验证与撤销<a class="headerlink" href="#section-operator-05-dynamic-routing-ospf-4" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display ospf 1 brief
 display ospf 1 peer brief
 display ospf 1 peer 10.0.0.2
@@ -3265,7 +3411,7 @@ commit
 <p>实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。</p>
 </section>
 <section id="recorded-result-05-dynamic-routing-ospf">
-<span id="id8"></span><h3>运行查询实测节选<a class="headerlink" href="#recorded-result-05-dynamic-routing-ospf" title="Link to this heading"></a></h3>
+<span id="id9"></span><h3>运行查询实测节选<a class="headerlink" href="#recorded-result-05-dynamic-routing-ospf" title="Link to this heading"></a></h3>
 <p>三节点 IPv4 OSPF 实测。P2 在区域 0 中与 1.1.1.1 和 3.3.3.3 都到达 Full。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospf 1 peer brief
 OSPF Process 1 with Router ID 2.2.2.2
@@ -3281,12 +3427,297 @@ OSPF Process 1 with Router ID 2.2.2.2
 </div>
 <p><span id="precautions"></span></p>
 </section>
-</section>
 <section id="section-operator-05-dynamic-routing-ospf-5">
-<span id="id9"></span><h2>注意事项<a class="headerlink" href="#section-operator-05-dynamic-routing-ospf-5" title="Link to this heading"></a></h2>
+<span id="id10"></span><h3>发布缺省路由<a class="headerlink" href="#section-operator-05-dynamic-routing-ospf-5" title="Link to this heading"></a></h3>
+<p>边界路由器可使用 <code class="docutils literal notranslate"><span class="pre">default-route-advertise</span></code> 向本进程发布缺省路由。有本地缺省路由时才发布。使用 <code class="docutils literal notranslate"><span class="pre">always</span></code> 时无需先有本地缺省路由，配置前先确认边界路由器能转发相应流量。<code class="docutils literal notranslate"><span class="pre">cost</span></code> 范围为 0 至 16777214。<code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">1</span></code> 将自治系统内部路径开销纳入选路，<code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">2</span></code> 先比较外部开销。当调整发布属性时，重新指定需要保留的选项。</p>
+<p>下例在进程 1 发布一条 OSPFv2 缺省路由。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ospf 1
+ default-route-advertise always cost 5 type 1
+#
+</pre></div>
+</div>
+<p>同区域对端查询 OSPFv2 路由表。实测节选保留了表头和对应路由行。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospf 1 routing
+ Destination/Mask    Cost  Type       NextHop         AdvRouter       Area
+ 0.0.0.0/0           6     N E1       198.18.225.1    225.0.0.1        (Ethernet0)
+</pre></div>
+</div>
+<p>在源端进程视图使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">default-route-advertise</span></code> 后提交，确认对端已无这台路由器发布的缺省路由。</p>
+<p>需要从本机缺省的属性决定是否发布时，在 OSPF 进程视图配置 <code class="docutils literal notranslate"><span class="pre">default-route-advertise</span> <span class="pre">route-policy</span> <span class="pre">NAME</span></code>。策略只对符合条件的 <code class="docutils literal notranslate"><span class="pre">0.0.0.0/0</span></code> 求值。设备仍可用其他策略引入明细。支持匹配 IPv4 目的前缀、路由标签和开销，并可设置外部通告的开销和标签。策略模式可以指定 <code class="docutils literal notranslate"><span class="pre">cost</span></code>、<code class="docutils literal notranslate"><span class="pre">type</span></code>，与 <code class="docutils literal notranslate"><span class="pre">always</span></code> 互斥。见 <a class="reference internal" href="cases/conditional-default/"><span class="std std-doc">按路由策略发布 OSPF 缺省路由</span></a>。</p>
+</section>
+<section id="nbma">
+<h3>NBMA 静态邻居<a class="headerlink" href="#nbma" title="Link to this heading"></a></h3>
+<p>在 NBMA 网络上，使用对端接口的 IPv4 地址配置静态邻居。接口的 DR 优先级决定本端的选举资格。<code class="docutils literal notranslate"><span class="pre">peer</span></code> 的 <code class="docutils literal notranslate"><span class="pre">dr-priority</span></code> 记录该邻居的初始优先级，收到 Hello 后可在 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">peer</span></code> 检查对端实际通告的优先级。</p>
+<p>下例连接 R1 Ethernet0 与 R2 Ethernet0。两个接口处于同一 IPv4 子网、同一 OSPF 区域，Hello 与 Dead 间隔一致。</p>
+<p>R1</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ospf 1
+ peer 198.18.227.2 dr-priority 20
+#
+</pre></div>
+</div>
+<p>R2</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ospf 1
+ peer 198.18.227.1 dr-priority 20
+#
+</pre></div>
+</div>
+<p>在 R2 查询邻接。实测回显节选如下。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospf 1 peer
+OSPF Process 1 with Router ID 227.0.0.2
+                 Neighbors
+ Area 0 interface 198.18.227.2(Ethernet0)'s neighbors
+ Router ID: 227.0.0.1          Address: 198.18.227.1
+   State: Full  Priority: 50
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">peer</span></code> 撤销该邻居的静态配置。已有邻接可能继续由 Hello 维持，可用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">peer</span></code> 观察实际状态。完整拓扑和双栈验证见 <a class="reference internal" href="cases/nbma-static-neighbors/"><span class="std std-doc">NBMA 静态邻居案例</span></a>。</p>
+</section>
+<section id="lsa">
+<h3>调整 LSA 接收间隔<a class="headerlink" href="#lsa" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">lsa-arrival-interval</span></code> 设置接收同一 LSA 新实例的最小间隔，单位为毫秒，范围为 0 至 5000。默认是 1000。设为 0 时取消该间隔限制。间隔内重复更新同一 LSA 时，新的实例可能暂不采用。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ospf 1
+ lsa-arrival-interval 50
+#
+</pre></div>
+</div>
+<p>提交后检查实际生效值。以下是实测节选。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospf 1 brief
+OSPF Process 1 with Router ID 241.0.0.1
+        OSPF Protocol Information
+ LSA arrival interval      : 50 ms
+</pre></div>
+</div>
+<p>在同一进程执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">lsa-arrival-interval</span></code> 并提交即可恢复默认值。通过 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">peer</span></code> 复查邻接状态。</p>
+</section>
+<section id="id11">
+<h3>调整 LSA 发起间隔<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>在 OSPF 进程视图用 <code class="docutils literal notranslate"><span class="pre">lsa-originate-interval</span> <span class="pre">0</span></code> 关闭同一 LSA 再次发起的最小间隔。该设置适用于需要快速重新发布 LSA 的场景。频繁拓扑变化时，默认间隔可以减少重复泛洪。<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">lsa-originate-interval</span></code> 恢复 5000 毫秒。</p>
+<p>以下是 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">brief</span></code> 的实测节选。发起间隔与接收间隔可以独立调整。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span> LSA arrival interval      : 70 ms
+ LSA originate interval   : 0 ms
+</pre></div>
+</div>
+</section>
+<section id="id12">
+<h3>汇总引入的外部路由<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>在 ASBR 的 OSPF 进程视图配置外部汇总。引入的外部路由匹配汇总前缀后，其他路由器可以学习到一条汇总路由。标签供接收方的路由策略匹配。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ospf 1
+ import-route direct
+ asbr-summary 192.0.2.0 255.255.255.0 tag 789
+#
+</pre></div>
+</div>
+<p>提交后，使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">asbr-summary</span></code> 查看所有汇总，也可附加地址和掩码精确查询。以下是匹配两条明细路由的实测回显。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospf 1 asbr-summary 192.0.2.0 255.255.255.0
+OSPF ASBR Summary Addresses
+VPN instance  Destination/Mask  Type  Cost  Tag  Routes
+-------------------------------------------------------------------------------
+Public        192.0.2.0/24      E2    20    789  2
+-------------------------------------------------------------------------------
+</pre></div>
+</div>
+<p>如需抑制这个范围的外部路由，使用 <code class="docutils literal notranslate"><span class="pre">asbr-summary</span> <span class="pre">192.0.2.0</span> <span class="pre">255.255.255.0</span> <span class="pre">not-advertise</span></code> 替换原配置。若要恢复逐条通告，用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">asbr-summary</span> <span class="pre">192.0.2.0</span> <span class="pre">255.255.255.0</span></code> 撤销汇总。提交后在对端用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">routing</span></code> 检查明细和汇总的变化，再检查实际可达性。外部汇总的通告变化在聚合计时完成后生效。</p>
+</section>
+<section id="id13">
+<h3>按目的前缀过滤本机安装的路由<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p>接收设备可以让 OSPF 继续处理和同步 LSA，同时控制哪些 OSPF 路由进入本机路由表。使用本族前缀列表和允许或拒绝节点。策略的作用范围是所在进程的本机路由安装。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ip ip-prefix OSPF-LOCAL-V4 index 5 deny 203.0.113.41 32
+ip ip-prefix OSPF-LOCAL-V4 index 10 permit 0.0.0.0 0 less-equal 32
+#
+route-policy OSPF-ALLOW-V4 permit node 10
+ if-match ip-prefix OSPF-LOCAL-V4
+#
+ospf 1
+ filter-policy route-policy OSPF-ALLOW-V4 import
+#
+</pre></div>
+</div>
+<p>提交后用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span> <span class="pre">203.0.113.41</span> <span class="pre">32</span></code> 查看本机安装结果。实测 <code class="docutils literal notranslate"><span class="pre">Destinations</span> <span class="pre">:</span> <span class="pre">0</span></code>、<code class="docutils literal notranslate"><span class="pre">Routes</span> <span class="pre">:</span> <span class="pre">0</span></code>。同一邻居通告的 <code class="docutils literal notranslate"><span class="pre">203.0.113.42/32</span></code> 保留，探测收发 3/3。<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">routing</span></code> 仍可查看 OSPF 已计算的两条路径。用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter-policy</span> <span class="pre">import</span></code> 撤销策略绑定并提交，受影响的路由重新参与安装。</p>
+<p>VPN 实例使用同一过滤命令。在 <code class="docutils literal notranslate"><span class="pre">ospf</span> <span class="pre">2</span> <span class="pre">vpn-instance</span> <span class="pre">OSPF-FILTER</span></code> 中配置后，使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span> <span class="pre">vpn-instance</span> <span class="pre">OSPF-FILTER</span> <span class="pre">203.0.113.41</span> <span class="pre">32</span></code> 查询该实例的结果。</p>
+</section>
+<section id="graceful-restart">
+<h3>启用 Graceful Restart 协助角色<a class="headerlink" href="#graceful-restart" title="Link to this heading"></a></h3>
+<p>OSPF 邻居计划重启时，可以通过 Grace-LSA 请求本端暂时保持现有邻接和路由。默认关闭协助角色。协助要求双方已经达到 Full，并满足协议检查及本端策略。去掉 <code class="docutils literal notranslate"><span class="pre">planned-only</span></code> 可接受计划和非计划请求。</p>
+<p>以下在默认 VPN 的 OSPF 进程 1 启用计划重启协助。在重启方和协助方之间，确认双方已启用 Opaque LSA 能力。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ospf 1
+ opaque-capability enable
+ graceful-restart helper-role planned-only
+#
+</pre></div>
+</div>
+<p>提交后用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">graceful-restart</span></code> 核对角色和当前协助邻居数。邻居准备发送 Grace-LSA 后，再检查协助状态、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">peer</span> <span class="pre">brief</span></code> 和实际流量。使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">graceful-restart</span> <span class="pre">helper-role</span></code> 停止协助，保留 Opaque LSA 配置。</p>
+<p>下列是 R1 收到对端计划 Grace-LSA 后的实测回显。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>OSPF Graceful Restart Information
+Router ID: 244.0.0.1
+Helper status: Enabled
+Restart support: Planned Restart only
+Strict LSA checking: Enabled
+Maximum grace period: 1800 s
+Active neighbors: 1
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Helper</span> <span class="pre">status</span></code> 表示本端已启用协助能力。<code class="docutils literal notranslate"><span class="pre">Active</span> <span class="pre">neighbors</span></code> 只统计本端当前正在协助的邻居。测试中邻接保持 Full，远端环回地址探测 3/3。执行撤销后，<code class="docutils literal notranslate"><span class="pre">Helper</span> <span class="pre">status</span></code> 变为 <code class="docutils literal notranslate"><span class="pre">Disabled</span></code>，活动邻居数归零。</p>
+</section>
+<section id="id14">
+<h3>调整本机路由优先级<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>在 OSPF 进程视图使用 <code class="docutils literal notranslate"><span class="pre">preference</span></code> 设置区域内和区域间路由的优先级，使用 <code class="docutils literal notranslate"><span class="pre">preference</span> <span class="pre">ase</span></code> 设置外部路由的优先级。两项范围都是 1 至 255，数值越小越优先。默认内部路由为 10，外部路由为 150。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ospf 1
+ preference 51
+ preference ase 157
+#
+</pre></div>
+</div>
+<p>提交后用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span> <span class="pre">&lt;目的地址&gt;</span></code> 核对已学习路由的 <code class="docutils literal notranslate"><span class="pre">Pre</span></code> 列。分别执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">preference</span></code> 和 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">preference</span> <span class="pre">ase</span></code> 恢复各项默认值。</p>
+<p>以下为热改后对外部路由 <code class="docutils literal notranslate"><span class="pre">192.0.2.238/32</span></code> 的实测节选。管理距离为 157，路由成本保持 20。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+  192.0.2.238/32   OSPF    157  20        D    198.18.239.2     Ethernet0       default
+</pre></div>
+</div>
+</section>
+<section id="id15">
+<h3>指定区域汇总开销<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>在 ABR 的源区域下用 <code class="docutils literal notranslate"><span class="pre">abr-summary</span></code> 汇总区域内前缀。选填 <code class="docutils literal notranslate"><span class="pre">cost</span></code>，范围为 0 至 16777214。接收设备的路由总开销是到 ABR 的路径开销加上该汇总开销。以下为源区域配置。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>ospf 1
+ area 0.0.0.7
+  abr-summary 203.0.113.64 255.255.255.192 cost 47
+ #
+#
+</pre></div>
+</div>
+<p>骨干路由器到 ABR 的接口开销为 1 时，<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span> <span class="pre">203.0.113.64</span> <span class="pre">26</span></code> 的实测条目如下。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span> 203.0.113.64/26   OSPF    10   48        D    198.18.230.1     Ethernet0       default
+</pre></div>
+</div>
+<p>同一前缀重新运行 <code class="docutils literal notranslate"><span class="pre">abr-summary</span></code> 并省略 <code class="docutils literal notranslate"><span class="pre">cost</span></code>，即可恢复自动汇总开销。要撤销汇总并重新发布明细，使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">abr-summary</span> <span class="pre">203.0.113.64</span> <span class="pre">255.255.255.192</span></code>，然后在对端核对具体目的地址的路由与转发。</p>
+</section>
+<section id="nssa-type-7">
+<h3>指定 NSSA 的 Type-7 转换与转发地址<a class="headerlink" href="#nssa-type-7" title="Link to this heading"></a></h3>
+<p>在连接 NSSA 和骨干的 ABR 上进入对应区域。使用 <code class="docutils literal notranslate"><span class="pre">translator-always</span></code> 可让本机始终参与符合转换条件的 Type-7 通告转换。存在另一个活跃转换者时，骨干区域可能同时收到两个 ABR 发布的 Type-5。</p>
+<p>必要时使用 <code class="docutils literal notranslate"><span class="pre">suppress-forwarding-address</span></code> 将本机转换的 Type-5 转发地址置为 <code class="docutils literal notranslate"><span class="pre">0.0.0.0</span></code>，使外部到达路径指向发布该 Type-5 的 ABR。NSSA 内原始 Type-7 的转发地址保留。重新配置 <code class="docutils literal notranslate"><span class="pre">nssa</span></code> 时写全需要保留的选项。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>ospf 1
+ area 0.0.0.7
+  nssa no-summary translator-always suppress-forwarding-address
+ #
+#
+</pre></div>
+</div>
+<p>先在 NSSA 侧查询源 Type-7，再在骨干侧按 ABR 的 Router ID 核对 Type-5。以下节选来自同一个外部前缀的实测，其他仍有效的 Type-5 由各自发布者标识。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>查询设备</p></th>
+<th class="head"><p>验证命令</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NSSA 的 ABR</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">lsdb</span> <span class="pre">nssa</span> <span class="pre">203.0.113.73</span> <span class="pre">originate-router</span> <span class="pre">244.0.0.3</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>骨干路由器</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">lsdb</span> <span class="pre">ase</span> <span class="pre">203.0.113.73</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Type      : NSSA
+Ls id     : 203.0.113.73
+Adv rtr   : 244.0.0.3
+Forwarding Address : 198.18.231.3
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Type      : External
+Ls id     : 203.0.113.73
+Adv rtr   : 244.0.0.1
+Forwarding Address : 0.0.0.0
+</pre></div>
+</div>
+<p>保留强制转换并去掉抑制时，重新执行 <code class="docutils literal notranslate"><span class="pre">nssa</span> <span class="pre">no-summary</span> <span class="pre">translator-always</span></code>。用相同查询确认该 ABR 发布的 Type-5 转发地址恢复，再从骨干路由器探测 <code class="docutils literal notranslate"><span class="pre">203.0.113.73</span></code>。</p>
+</section>
+<section id="nssa-abr-type-7">
+<h3>从 NSSA 的 ABR 通告 Type-7 缺省<a class="headerlink" href="#nssa-abr-type-7" title="Link to this heading"></a></h3>
+<p>ABR 的一侧接骨干区域 0，另一侧接 NSSA 区域 7。两侧邻接建立后，在 ABR 的区域 7 配置缺省通告。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>ospf 1
+ area 0.0.0.7
+  nssa default-route-advertise
+#
+</pre></div>
+</div>
+<p>在 NSSA 内查询 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">lsdb</span> <span class="pre">nssa</span> <span class="pre">0.0.0.0</span></code>。实测下列 LSA 由 ABR 244.6.0.1 发布。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>  Type      : NSSA
+  Ls id     : 0.0.0.0
+  Adv rtr   : 244.6.0.1
+</pre></div>
+</div>
+<p>保留 NSSA 的其他设置并省略 <code class="docutils literal notranslate"><span class="pre">default-route-advertise</span></code>，可撤销该 Type-7。保留区域间摘要的 IPv4 NSSA 关闭显式 Type-7 后会撤销该缺省。使用 no-summary 时，ABR 会发布区域内 Type-3 缺省。使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">lsdb</span> <span class="pre">summary</span> <span class="pre">0.0.0.0</span></code> 区分这两种通告。</p>
+</section>
+<section id="id16">
+<h3>按网络类型选择默认定时<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>接口网络类型</p></th>
+<th class="head text-right"><p>默认 Hello</p></th>
+<th class="head text-right"><p>默认 Dead</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>广播、点到点</p></td>
+<td class="text-right"><p>10 秒</p></td>
+<td class="text-right"><p>40 秒</p></td>
+</tr>
+<tr class="row-odd"><td><p>点到多点、非广播点到多点、NBMA</p></td>
+<td class="text-right"><p>30 秒</p></td>
+<td class="text-right"><p>120 秒</p></td>
+</tr>
+</tbody>
+</table>
+<p>表中是未显式配置定时的值。调整网络类型或与另一台设备建立邻接时核对两端定时。以下为两端设成点到多点后 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">interface</span></code> 的实测节选。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>   Type: POINTOMULTIPOINT Priority: 1     MTU: 1500
+   Timers: Hello 30s, Dead 120s, Retransmit 5s
+</pre></div>
+</div>
+<p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">peer</span> <span class="pre">brief</span></code> 确认邻居进入 Full。需要指定定时时在两端使用相同的 <code class="docutils literal notranslate"><span class="pre">ospf</span> <span class="pre">timer</span> <span class="pre">hello</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ospf</span> <span class="pre">timer</span> <span class="pre">dead</span></code>。</p>
+</section>
+<section id="id17">
+<h3>在非广播点到多点网络上建立邻接<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<p>链路无法传送组播 Hello 时，在两端使用 <code class="docutils literal notranslate"><span class="pre">ospf</span> <span class="pre">network-type</span> <span class="pre">p2mp</span> <span class="pre">non-broadcast</span></code>。每端在 OSPF 进程内用 <code class="docutils literal notranslate"><span class="pre">peer</span></code> 指定对端 IPv4 地址。此模式保持点到多点的链路状态语义，无 DR 选举。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">peer</span> <span class="pre">brief</span></code> 确认邻接达到 Full，再查看目标路由及探测业务地址。撤销静态邻居前应确认备用路径可用。</p>
+</section>
+<section id="spf">
+<h3>调整 SPF 计算间隔<a class="headerlink" href="#spf" title="Link to this heading"></a></h3>
+<p>在 OSPF 进程视图用 <code class="docutils literal notranslate"><span class="pre">spf-schedule-interval</span> <span class="pre">millisecond</span> <span class="pre">750</span></code> 控制本机调度，范围为 1 至 10000 毫秒。<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">spf-schedule-interval</span></code> 恢复默认。独立测试中 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">brief</span></code> 输出以下运行值，调整接口 Cost 后目标仍然可达。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span> SPF scheduling interval   : 750 ms
+</pre></div>
+</div>
+</section>
+<section id="id18">
+<h3>流量工程链路通告<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<p>默认 VPN 实例的 OSPFv2 可以用 Type 10 Opaque LSA 在各链路所属区域发布流量工程属性。区域内路由器根据收到的属性建立流量工程数据库。进程视图 <code class="docutils literal notranslate"><span class="pre">traffic-eng</span> <span class="pre">enable</span></code> 控制通告，接口视图 <code class="docutils literal notranslate"><span class="pre">mpls</span> <span class="pre">te</span></code> 启用该链路的参数。普通 IPv4 业务继续按 OSPF 的 SPF 结果转发。启用条件、完整组网和实测查询见<a class="reference internal" href="cases/traffic-engineering/"><span class="std std-doc">OSPFv2 流量工程链路通告</span></a>。</p>
+</section>
+<section id="id19">
+<h3>验证邻居身份<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<p>区域可以统一配置简单或 MD5 认证。接入相同区域的接口默认继承区域认证，也可配置独立认证模式。使用 MD5 时，两端的 Key ID 和密钥都要一致。使用具名密钥链时可分别设置发送和接收时间窗。操作和实测回显见<a class="reference internal" href="cases/dual-stack-authentication/"><span class="std std-doc">OSPF 双栈邻接认证</span></a>和<a class="reference internal" href="cases/named-keychain/"><span class="std std-doc">具名密钥链与轮换</span></a>。</p>
+</section>
+<section id="id20">
+<h3>用虚连接接入骨干<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<p>当两个区域边界路由器之间只能经非骨干区域通信，可通过该普通区域建立虚连接。虚连接在逻辑上属于 Area 0。两端都在过渡区域视图配置对端 Router ID。过渡区域不能使用 Stub 或 NSSA。下面是 R1 的配置，R3 在同一个 Area 7 使用 <code class="docutils literal notranslate"><span class="pre">vlink-peer</span> <span class="pre">192.0.2.191</span></code>。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ospf 1 router-id 192.0.2.191
+ area 0.0.0.7
+  vlink-peer 192.0.2.193
+#
+return
+</pre></div>
+</div>
+<p>R1 与 R3 的物理邻接仍在 Area 7。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">peer</span> <span class="pre">brief</span></code> 检查运行中的虚连接，再用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span></code> 验证远端区域的实际前缀。两端需要为虚连接设置独立 MD5 认证时，参见<a class="reference internal" href="cases/virtual-link-authentication/"><span class="std std-doc">OSPF 虚连接 MD5 认证</span></a>。此次三节点实测的邻接行如下。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span> Area Id    Pri   Up Time        Dead Time       Interface         Neighbor id      State
+ 0.0.0.0    1     0.585s         35.537s         VLINK0            192.0.2.193      Full
+</pre></div>
+</div>
+<p>在同一区域视图使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">vlink-peer</span> <span class="pre">192.0.2.193</span></code> 撤销本端配置。撤销前核对对端区域是否有其他骨干路径。</p>
+</section>
+</section>
+<section id="id21">
+<h2>注意事项<a class="headerlink" href="#id21" title="Link to this heading"></a></h2>
 <p>同一进程不要混用两种接口激活方式。邻居未到 Full 时，先核对两端 Area、计时、网络类型和 MTU。</p>
 <section id="section-operator-05-dynamic-routing-ospf-6">
-<span id="id10"></span><h3>验证与撤销<a class="headerlink" href="#section-operator-05-dynamic-routing-ospf-6" title="Link to this heading"></a></h3>
+<span id="id22"></span><h3>验证与撤销<a class="headerlink" href="#section-operator-05-dynamic-routing-ospf-6" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display ospf 1 brief
 display ospf 1 peer brief
 display ospf 1 peer 10.0.0.2
@@ -3321,6 +3752,56 @@ commit
 <p data-legacy-id="area-0" class="manual-previous-section" data-section-moved><a href="cases/area-zero-adjacency/">两台设备建立 Area 0 邻接</a></p>
 <p data-legacy-id="vpn-ospf" class="manual-previous-section" data-section-moved><a href="cases/vpn-adjacency/">在管理 VPN 内建立独立 OSPF 邻居</a></p>
 </section>
+</section>
+<section id="section-ospf-area-prefix-filter">
+<span id="id23"></span><h2>按前缀过滤区域摘要<a class="headerlink" href="#section-ospf-area-prefix-filter" title="Link to this heading"></a></h2>
+<p>在 ABR 的区域视图配置。导入过滤控制送入所选区域的 Type-3 区域间摘要，导出过滤控制从所选区域生成并发往其他区域的摘要。选用同地址族的前缀列表。每个区域可分别维护两个方向，配置后提交。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>协议</p></th>
+<th class="head"><p>命令</p></th>
+<th class="head"><p>撤销</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>OSPF</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">filter</span> <span class="pre">ip-prefix</span> <span class="pre">NAME</span> <span class="pre">import</span></code> 或 <code class="docutils literal notranslate"><span class="pre">filter</span> <span class="pre">ip-prefix</span> <span class="pre">NAME</span> <span class="pre">export</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter</span> <span class="pre">import</span></code> 或 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter</span> <span class="pre">export</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>OSPFv3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">filter</span> <span class="pre">ipv6-prefix</span> <span class="pre">NAME</span> <span class="pre">import</span></code> 或 <code class="docutils literal notranslate"><span class="pre">filter</span> <span class="pre">ipv6-prefix</span> <span class="pre">NAME</span> <span class="pre">export</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter</span> <span class="pre">import</span></code> 或 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter</span> <span class="pre">export</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>例如，R1 的 Ethernet0 接入 Area 0，Ethernet1 接入 Area 7。Area 0 的设备发布两个环回 192.0.2.211/32 和 192.0.2.212/32。要让 Area 7 保留 192.0.2.212/32，可在 R1 配置：</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ip ip-prefix OF11-IN4 index 5 deny 192.0.2.211 32
+ip ip-prefix OF11-IN4 index 10 permit 0.0.0.0 0 less-equal 32
+#
+ospf 1
+ area 0.0.0.7
+  filter ip-prefix OF11-IN4 import
+#
+return
+</pre></div>
+</div>
+<p>在 Area 7 的接收端核对两条路由。以下为保留路由的实测回显节选。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table 192.0.2.212 32
+Routing Table : default
+         Destinations : 1         Routes : 1
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+  192.0.2.212/32   OSPF    10   2         D    198.18.93.1      Ethernet0       default
+</pre></div>
+</div>
+<p>在接收端执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">lsdb</span> <span class="pre">summary</span> <span class="pre">192.0.2.211</span></code>。撤销通告时可能短暂看到 <code class="docutils literal notranslate"><span class="pre">Ls</span> <span class="pre">age</span> <span class="pre">:</span> <span class="pre">3600</span></code>，随后该摘要从数据库清除。确认目标路由随之移除、保留路由仍可达。若要删除前缀列表，先撤销区域引用。</p>
+</section>
+<section id="id24">
+<h2>本端优雅重启<a class="headerlink" href="#id24" title="Link to this heading"></a></h2>
+<p>在 OSPF 进程启用 <code class="docutils literal notranslate"><span class="pre">opaque-capability</span> <span class="pre">enable</span></code> 后，配置 <code class="docutils literal notranslate"><span class="pre">graceful-restart</span> <span class="pre">[grace-period</span> <span class="pre">SECONDS]</span></code> 并提交。未指定时使用 120 秒。对端需要启用重启协助。计划维护时，在对端使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">graceful-restart</span> <span class="pre">helper</span></code> 查看活动协助邻居，同时核对邻接和路由。两节点实测分别发出准备通告、重启本端 OSPF 进程，另一端对业务前缀的 24 个连续探测全部返回。</p>
+<p>撤销本端重启能力使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">graceful-restart</span></code>。重启协助由 <code class="docutils literal notranslate"><span class="pre">graceful-restart</span> <span class="pre">helper-role</span></code> 独立配置。</p>
+<p>对端允许非计划协助时，实际进程异常退出并恢复期间，24 个连续探测全部返回。此项使用默认 VPN，双方均启用 Opaque LSA。</p>
 </section>
 </section>
 

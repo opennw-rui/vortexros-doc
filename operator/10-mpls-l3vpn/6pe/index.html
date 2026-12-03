@@ -87,6 +87,12 @@
   
   
   
+<a href="../../02-system-services/licensing/cases/terminal-import/">通过 Console 续期</a>
+
+  
+  
+  
+  
 <a href="../../02-system-services/license/cases/signed-import/">离线授权申请与有效文件导入</a>
 
   
@@ -612,6 +618,42 @@
   
   
   
+<a href="../../05-dynamic-routing/ospf/cases/nbma-static-neighbors/">NBMA 静态邻居</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/conditional-default/">按路由策略发布 OSPF 缺省路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/dual-stack-authentication/">OSPF 双栈邻接认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/named-keychain/">OSPF 具名密钥链与轮换</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/virtual-link-authentication/">OSPF 虚连接 MD5 认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/traffic-engineering/">OSPFv2 流量工程通告</a>
+
+  
+  
+  
+  
 <a href="../../05-dynamic-routing/route-policy/cases/ospf-redistribution-lifecycle/">OSPF 与 OSPFv3 重分发策略热改、撤销和恢复</a>
 
   
@@ -642,6 +684,12 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/ospfv3/cases/conditional-default/">按路由策略发布 OSPFv3 缺省路由</a>
+
+  
+  
 
     </div>
   </details>
@@ -665,6 +713,24 @@
   
   
 <a href="../../05-dynamic-routing/isis/cases/example-2/">Level-2 双栈邻接与路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/route-detail-statistics/">双栈路由详情与统计</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/traffic-engineering-segment-routing/">流量工程与 SR-MPLS</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/routing-authentication/">链路与区域认证</a>
 
   
   
@@ -694,6 +760,18 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/rip/cases/interface-authentication/">RIPv2 接口认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/rip/cases/named-keychain/">RIPv2 具名密钥链</a>
+
+  
+  
 
     </div>
   </details>
@@ -717,6 +795,12 @@
   
   
 <a href="../../05-dynamic-routing/ripng/cases/example-2/">RIPng 两端交换 IPv6 环回</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ripng/cases/interface-prefix-filter/">双链路接口前缀过滤</a>
 
   
   
@@ -758,6 +842,18 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/bgp/cases/static-route-server/">双栈静态 eBGP 路由服务器</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/bgp/cases/dynamic-neighbors/">配置双栈动态 BGP 邻居</a>
+
+  
+  
 
     </div>
   </details>
@@ -793,6 +889,30 @@
   
   
 <a href="../../05-dynamic-routing/route-policy/cases/extended-large-filters/">VPN 路由的 RT 与大团体组合筛选</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/independent-policy-call/">使用独立策略筛选 BGP 入方向路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/route-acl-match/">使用 ACL 筛选双栈 BGP 路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/evpn-route-types/">按类型筛选 EVPN 路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/ospf-egress-match/">按出接口引入 OSPF 路由</a>
 
   
   
@@ -1823,6 +1943,12 @@
 
     </div>
   </details>
+  
+  
+  
+  
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+
   
   
   
@@ -3173,6 +3299,7 @@ return
 <span id="id6"></span><h3>验证方法<a class="headerlink" href="#case-verification-10-mpls-l3vpn-6pe" title="Link to this heading"></a></h3>
 <p>对照以下命令和预期结果核对设备状态。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display bgp ipv6 routing-table
+display bgp ipv6 routing-table label
 display ipv6 routing-table
 display mpls forwarding-table
 </pre></div>
@@ -3193,6 +3320,15 @@ Total Number of Routes: 2
      Network             NextHop                MED     LocPrf Path/Ogn
  *&gt;  2001:db8:101::1/128 ::                       0            i
  *&gt;  2001:db8:104::1/128 ::ffff:4.4.4.4           0        100 i
+</pre></div>
+</div>
+<p>另一组两台 PE 的实测中，标签查询只列收到的带标签路径。表内值为 BGP 路径上的标签栈，可与 MPLS 转发表分开核对。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp ipv6 routing-table label
+BGP Local router ID is 192.0.2.111
+ Network                                      NextHop                                  Label Stack
+ 2001:db8:183::2/128                          ::ffff:192.0.2.112                       2
+
+ Total Number of Routes: 1
 </pre></div>
 </div>
 <p><span id="precautions"></span></p>

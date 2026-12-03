@@ -86,6 +86,12 @@
   
   
   
+<a href="../../02-system-services/licensing/cases/terminal-import/">通过 Console 续期</a>
+
+  
+  
+  
+  
 <a href="../../02-system-services/license/cases/signed-import/">离线授权申请与有效文件导入</a>
 
   
@@ -611,6 +617,42 @@
   
   
   
+<a href="../../05-dynamic-routing/ospf/cases/nbma-static-neighbors/">NBMA 静态邻居</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/conditional-default/">按路由策略发布 OSPF 缺省路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/dual-stack-authentication/">OSPF 双栈邻接认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/named-keychain/">OSPF 具名密钥链与轮换</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/virtual-link-authentication/">OSPF 虚连接 MD5 认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/traffic-engineering/">OSPFv2 流量工程通告</a>
+
+  
+  
+  
+  
 <a href="../../05-dynamic-routing/route-policy/cases/ospf-redistribution-lifecycle/">OSPF 与 OSPFv3 重分发策略热改、撤销和恢复</a>
 
   
@@ -641,6 +683,12 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/ospfv3/cases/conditional-default/">按路由策略发布 OSPFv3 缺省路由</a>
+
+  
+  
 
     </div>
   </details>
@@ -664,6 +712,24 @@
   
   
 <a href="../../05-dynamic-routing/isis/cases/example-2/">Level-2 双栈邻接与路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/route-detail-statistics/">双栈路由详情与统计</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/traffic-engineering-segment-routing/">流量工程与 SR-MPLS</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/routing-authentication/">链路与区域认证</a>
 
   
   
@@ -693,6 +759,18 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/rip/cases/interface-authentication/">RIPv2 接口认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/rip/cases/named-keychain/">RIPv2 具名密钥链</a>
+
+  
+  
 
     </div>
   </details>
@@ -716,6 +794,12 @@
   
   
 <a href="../../05-dynamic-routing/ripng/cases/example-2/">RIPng 两端交换 IPv6 环回</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ripng/cases/interface-prefix-filter/">双链路接口前缀过滤</a>
 
   
   
@@ -757,6 +841,18 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/bgp/cases/static-route-server/">双栈静态 eBGP 路由服务器</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/bgp/cases/dynamic-neighbors/">配置双栈动态 BGP 邻居</a>
+
+  
+  
 
     </div>
   </details>
@@ -792,6 +888,30 @@
   
   
 <a href="../../05-dynamic-routing/route-policy/cases/extended-large-filters/">VPN 路由的 RT 与大团体组合筛选</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/independent-policy-call/">使用独立策略筛选 BGP 入方向路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/route-acl-match/">使用 ACL 筛选双栈 BGP 路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/evpn-route-types/">按类型筛选 EVPN 路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/ospf-egress-match/">按出接口引入 OSPF 路由</a>
 
   
   
@@ -1822,6 +1942,12 @@
 
     </div>
   </details>
+  
+  
+  
+  
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+
   
   
   
@@ -3104,7 +3230,7 @@
   <section id="vortexros">
 <h1>VortexROS 全命令参考<a class="headerlink" href="#vortexros" title="Link to this heading"></a></h1>
 <p>本页列出当前版本实际提供的CLI。每条命令路径只出现一次；同一命令在不同视图中的合法写法会合并展示。配置命令先保存在当前登录会话中，执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code> 成功后生效；显示命令不会改变设备配置。</p>
-<p>本参考包含 <strong>1137</strong> 条规范命令路径。</p>
+<p>本参考包含 <strong>1282</strong> 条规范命令路径。</p>
 <section id="id1">
 <h2>阅读说明<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -3463,7 +3589,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：display system CPU usage, history or VPP runtime</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display cpu-usage [history | vpp [verbose]]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display cpu-usage [history | temperature | cache | vpp [verbose]]
 </pre></div>
 </div>
 </li>
@@ -3478,6 +3604,20 @@
 <li><p>CLI 帮助：display the current configuration</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display current-configuration [configuration TYPE [name NAME] | interface [TYPE [N]] | all]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="display-device">
+<h3><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">device</span></code><a class="headerlink" href="#display-device" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：只读显示命令</p></li>
+<li><p>执行效果：显示平台与 CPU 型号，或查询风扇和电源。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
+<li><p>CLI 帮助：display device hardware</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display device [fan | power]
 </pre></div>
 </div>
 </li>
@@ -3772,6 +3912,8 @@
 <li><p>CLI 帮助：verify and install an offline node license</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>license import FILE
+license import terminal
+license import terminal base64 DATA
 </pre></div>
 </div>
 </li>
@@ -4379,6 +4521,20 @@
 </li>
 </ul>
 </section>
+<section id="user-interface-console-0">
+<h3><code class="docutils literal notranslate"><span class="pre">user-interface</span> <span class="pre">console</span> <span class="pre">0</span></code><a class="headerlink" href="#user-interface-console-0" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：进入配置视图</p></li>
+<li><p>执行效果：进入本地 Console 视图，可配置串口和本地屏幕的会话空闲超时。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
+<li><p>CLI 帮助：Configure the local Console</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>user-interface console 0
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="user-interface-maximum-vty">
 <h3><code class="docutils literal notranslate"><span class="pre">user-interface</span> <span class="pre">maximum-vty</span></code><a class="headerlink" href="#user-interface-maximum-vty" title="Link to this heading"></a></h3>
 <ul>
@@ -4517,6 +4673,20 @@
 <li><p>CLI 帮助：set the dynamic IPv4 neighbor aging time</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>arp timeout INTEGER&lt;60-86400&gt;
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="bandwidth">
+<h3><code class="docutils literal notranslate"><span class="pre">bandwidth</span></code><a class="headerlink" href="#bandwidth" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Configure the logical interface bandwidth</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bandwidth INTEGER&lt;1-1000000&gt;
 </pre></div>
 </div>
 </li>
@@ -5733,6 +5903,20 @@
 </li>
 </ul>
 </section>
+<section id="isis-authentication-mode">
+<h3><code class="docutils literal notranslate"><span class="pre">isis</span> <span class="pre">authentication-mode</span></code><a class="headerlink" href="#isis-authentication-mode" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Configure routing authentication</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>isis authentication-mode { simple | md5 } { plain | cipher } KEY
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="isis-bfd">
 <h3><code class="docutils literal notranslate"><span class="pre">isis</span> <span class="pre">bfd</span></code><a class="headerlink" href="#isis-bfd" title="Link to this heading"></a></h3>
 <ul>
@@ -5845,15 +6029,85 @@
 </li>
 </ul>
 </section>
+<section id="isis-prefix-sid">
+<h3><code class="docutils literal notranslate"><span class="pre">isis</span> <span class="pre">prefix-sid</span></code><a class="headerlink" href="#isis-prefix-sid" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Configure the loopback Prefix SID</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>isis prefix-sid { index INDEX | absolute LABEL } [ no-php | explicit-null ] [ node-disable ]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="isis-priority">
 <h3><code class="docutils literal notranslate"><span class="pre">isis</span> <span class="pre">priority</span></code><a class="headerlink" href="#isis-priority" title="Link to this heading"></a></h3>
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
-<li><p>CLI 帮助：set IS-IS interface priority</p></li>
+<li><p>CLI 帮助：Set IS-IS DIS priority</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>isis priority INTEGER&lt;0-127&gt;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>isis priority INTEGER&lt;0-127&gt; [level-1|level-2]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="isis-small-hello">
+<h3><code class="docutils literal notranslate"><span class="pre">isis</span> <span class="pre">small-hello</span></code><a class="headerlink" href="#isis-small-hello" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Send IS-IS Hello packets without padding</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>isis small-hello
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="isis-timer-csnp">
+<h3><code class="docutils literal notranslate"><span class="pre">isis</span> <span class="pre">timer</span> <span class="pre">csnp</span></code><a class="headerlink" href="#isis-timer-csnp" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Set the IS-IS CSNP interval</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>isis timer csnp INTEGER&lt;1-600&gt; [level-1|level-2]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="isis-timer-hello">
+<h3><code class="docutils literal notranslate"><span class="pre">isis</span> <span class="pre">timer</span> <span class="pre">hello</span></code><a class="headerlink" href="#isis-timer-hello" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Set the IS-IS Hello interval</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>isis timer hello INTEGER&lt;1-600&gt; [level-1|level-2]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="isis-timer-psnp">
+<h3><code class="docutils literal notranslate"><span class="pre">isis</span> <span class="pre">timer</span> <span class="pre">psnp</span></code><a class="headerlink" href="#isis-timer-psnp" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Set the IS-IS PSNP interval</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>isis timer psnp INTEGER&lt;1-120&gt; [level-1|level-2]
 </pre></div>
 </div>
 </li>
@@ -6117,6 +6371,20 @@
 </li>
 </ul>
 </section>
+<section id="ospf-authentication-mode">
+<h3><code class="docutils literal notranslate"><span class="pre">ospf</span> <span class="pre">authentication-mode</span></code><a class="headerlink" href="#ospf-authentication-mode" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Configure routing protocol authentication</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ospf authentication-mode MODE
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="ospf-bfd">
 <h3><code class="docutils literal notranslate"><span class="pre">ospf</span> <span class="pre">bfd</span></code><a class="headerlink" href="#ospf-bfd" title="Link to this heading"></a></h3>
 <ul>
@@ -6195,7 +6463,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
 <li><p>CLI 帮助：set OSPF interface network type</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ospf network-type {broadcast|nbma|p2p|p2mp}
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ospf network-type {broadcast|nbma|p2p|p2mp [non-broadcast]}
 </pre></div>
 </div>
 </li>
@@ -6288,6 +6556,20 @@
 </li>
 </ul>
 </section>
+<section id="ospfv3-authentication-mode">
+<h3><code class="docutils literal notranslate"><span class="pre">ospfv3</span> <span class="pre">authentication-mode</span></code><a class="headerlink" href="#ospfv3-authentication-mode" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Configure routing protocol authentication</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ospfv3 authentication-mode MODE
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="ospfv3-bfd">
 <h3><code class="docutils literal notranslate"><span class="pre">ospfv3</span> <span class="pre">bfd</span></code><a class="headerlink" href="#ospfv3-bfd" title="Link to this heading"></a></h3>
 <ul>
@@ -6352,7 +6634,21 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
 <li><p>CLI 帮助：set OSPFv3 interface network type</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ospfv3 network-type {broadcast|p2p|p2mp}
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ospfv3 network-type {broadcast|p2p|p2mp [non-broadcast]}
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="ospfv3-peer">
+<h3><code class="docutils literal notranslate"><span class="pre">ospfv3</span> <span class="pre">peer</span></code><a class="headerlink" href="#ospfv3-peer" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Configure an OSPFv3 static neighbor</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ospfv3 peer X:X::X poll-interval INTEGER&lt;1-65535&gt;
 </pre></div>
 </div>
 </li>
@@ -6610,6 +6906,20 @@
 </li>
 </ul>
 </section>
+<section id="rip-authentication-mode">
+<h3><code class="docutils literal notranslate"><span class="pre">rip</span> <span class="pre">authentication-mode</span></code><a class="headerlink" href="#rip-authentication-mode" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Configure routing authentication</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rip authentication-mode { simple { plain | cipher } KEY | md5 nonstandard { plain | cipher } KEY KEY-ID | keychain KEYCHAIN-NAME }
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="rip-bfd">
 <h3><code class="docutils literal notranslate"><span class="pre">rip</span> <span class="pre">bfd</span></code><a class="headerlink" href="#rip-bfd" title="Link to this heading"></a></h3>
 <ul>
@@ -6638,6 +6948,62 @@
 </li>
 </ul>
 </section>
+<section id="rip-input">
+<h3><code class="docutils literal notranslate"><span class="pre">rip</span> <span class="pre">input</span></code><a class="headerlink" href="#rip-input" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Receive RIP updates</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rip input
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="rip-output">
+<h3><code class="docutils literal notranslate"><span class="pre">rip</span> <span class="pre">output</span></code><a class="headerlink" href="#rip-output" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Send RIP updates</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rip output
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="rip-poison-reverse">
+<h3><code class="docutils literal notranslate"><span class="pre">rip</span> <span class="pre">poison-reverse</span></code><a class="headerlink" href="#rip-poison-reverse" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Enable poison reverse</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rip poison-reverse
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="rip-split-horizon">
+<h3><code class="docutils literal notranslate"><span class="pre">rip</span> <span class="pre">split-horizon</span></code><a class="headerlink" href="#rip-split-horizon" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Enable split horizon</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rip split-horizon
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="ripng">
 <h3><code class="docutils literal notranslate"><span class="pre">ripng</span></code><a class="headerlink" href="#ripng" title="Link to this heading"></a></h3>
 <ul>
@@ -6647,6 +7013,34 @@
 <li><p>CLI 帮助：create a RIP process and enter process view</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ripng INTEGER&lt;1-65535&gt; [vpn-instance NAME]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="ripng-poison-reverse">
+<h3><code class="docutils literal notranslate"><span class="pre">ripng</span> <span class="pre">poison-reverse</span></code><a class="headerlink" href="#ripng-poison-reverse" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Enable poison reverse</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ripng poison-reverse
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="ripng-split-horizon">
+<h3><code class="docutils literal notranslate"><span class="pre">ripng</span> <span class="pre">split-horizon</span></code><a class="headerlink" href="#ripng-split-horizon" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Enable split horizon</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ripng split-horizon
 </pre></div>
 </div>
 </li>
@@ -6914,6 +7308,20 @@
 <li><p>CLI 帮助：restore the default IPv4 neighbor aging time</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo arp timeout
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-bandwidth">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">bandwidth</span></code><a class="headerlink" href="#undo-bandwidth" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Remove the logical interface bandwidth</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo bandwidth
 </pre></div>
 </div>
 </li>
@@ -7737,6 +8145,20 @@
 </li>
 </ul>
 </section>
+<section id="undo-isis-authentication-mode">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">isis</span> <span class="pre">authentication-mode</span></code><a class="headerlink" href="#undo-isis-authentication-mode" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Disable routing authentication</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo isis authentication-mode
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-isis-bfd">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">isis</span> <span class="pre">bfd</span></code><a class="headerlink" href="#undo-isis-bfd" title="Link to this heading"></a></h3>
 <ul>
@@ -7849,15 +8271,85 @@
 </li>
 </ul>
 </section>
+<section id="undo-isis-prefix-sid">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">isis</span> <span class="pre">prefix-sid</span></code><a class="headerlink" href="#undo-isis-prefix-sid" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Withdraw the loopback Prefix SID</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo isis prefix-sid
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-isis-priority">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">isis</span> <span class="pre">priority</span></code><a class="headerlink" href="#undo-isis-priority" title="Link to this heading"></a></h3>
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
-<li><p>CLI 帮助：restore IS-IS interface priority</p></li>
+<li><p>CLI 帮助：Restore the default IS-IS DIS priority</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo isis priority
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo isis priority [level-1|level-2]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-isis-small-hello">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">isis</span> <span class="pre">small-hello</span></code><a class="headerlink" href="#undo-isis-small-hello" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Restore padding in IS-IS Hello packets</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo isis small-hello
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-isis-timer-csnp">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">isis</span> <span class="pre">timer</span> <span class="pre">csnp</span></code><a class="headerlink" href="#undo-isis-timer-csnp" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Restore the default IS-IS CSNP interval</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo isis timer csnp [level-1|level-2]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-isis-timer-hello">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">isis</span> <span class="pre">timer</span> <span class="pre">hello</span></code><a class="headerlink" href="#undo-isis-timer-hello" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Restore the default IS-IS Hello interval</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo isis timer hello [level-1|level-2]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-isis-timer-psnp">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">isis</span> <span class="pre">timer</span> <span class="pre">psnp</span></code><a class="headerlink" href="#undo-isis-timer-psnp" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Restore the default IS-IS PSNP interval</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo isis timer psnp [level-1|level-2]
 </pre></div>
 </div>
 </li>
@@ -8048,6 +8540,20 @@
 </li>
 </ul>
 </section>
+<section id="undo-ospf-authentication-mode">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospf</span> <span class="pre">authentication-mode</span></code><a class="headerlink" href="#undo-ospf-authentication-mode" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Restore inherited authentication</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ospf authentication-mode
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-ospf-bfd">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospf</span> <span class="pre">bfd</span></code><a class="headerlink" href="#undo-ospf-bfd" title="Link to this heading"></a></h3>
 <ul>
@@ -8219,6 +8725,20 @@
 </li>
 </ul>
 </section>
+<section id="undo-ospfv3-authentication-mode">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospfv3</span> <span class="pre">authentication-mode</span></code><a class="headerlink" href="#undo-ospfv3-authentication-mode" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Restore inherited authentication</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ospfv3 authentication-mode
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-ospfv3-bfd">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospfv3</span> <span class="pre">bfd</span></code><a class="headerlink" href="#undo-ospfv3-bfd" title="Link to this heading"></a></h3>
 <ul>
@@ -8284,6 +8804,20 @@
 <li><p>CLI 帮助：restore OSPFv3 interface network type</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ospfv3 network-type
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-ospfv3-peer">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospfv3</span> <span class="pre">peer</span></code><a class="headerlink" href="#undo-ospfv3-peer" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Remove an OSPFv3 static neighbor</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ospfv3 peer X:X::X
 </pre></div>
 </div>
 </li>
@@ -8527,6 +9061,20 @@
 </li>
 </ul>
 </section>
+<section id="undo-rip-authentication-mode">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">rip</span> <span class="pre">authentication-mode</span></code><a class="headerlink" href="#undo-rip-authentication-mode" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Disable routing authentication</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo rip authentication-mode
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-rip-bfd">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">rip</span> <span class="pre">bfd</span></code><a class="headerlink" href="#undo-rip-bfd" title="Link to this heading"></a></h3>
 <ul>
@@ -8550,6 +9098,90 @@
 <li><p>CLI 帮助：disable RIP BFD on this interface</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo rip bfd enable
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-rip-input">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">rip</span> <span class="pre">input</span></code><a class="headerlink" href="#undo-rip-input" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Stop receiving RIP updates</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo rip input
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-rip-output">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">rip</span> <span class="pre">output</span></code><a class="headerlink" href="#undo-rip-output" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Stop sending RIP updates</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo rip output
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-rip-poison-reverse">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">rip</span> <span class="pre">poison-reverse</span></code><a class="headerlink" href="#undo-rip-poison-reverse" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Disable poison reverse</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo rip poison-reverse
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-rip-split-horizon">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">rip</span> <span class="pre">split-horizon</span></code><a class="headerlink" href="#undo-rip-split-horizon" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Disable split horizon</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo rip split-horizon
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-ripng-poison-reverse">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ripng</span> <span class="pre">poison-reverse</span></code><a class="headerlink" href="#undo-ripng-poison-reverse" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Disable poison reverse</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ripng poison-reverse
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-ripng-split-horizon">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ripng</span> <span class="pre">split-horizon</span></code><a class="headerlink" href="#undo-ripng-split-horizon" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Disable split horizon</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ripng split-horizon
 </pre></div>
 </div>
 </li>
@@ -9015,6 +9647,20 @@
 </li>
 </ul>
 </section>
+<section id="display-ip-extcommunity-filter">
+<h3><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">extcommunity-filter</span></code><a class="headerlink" href="#display-ip-extcommunity-filter" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：只读显示命令</p></li>
+<li><p>执行效果：显示设备配置或运行状态，不修改配置。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
+<li><p>CLI 帮助：display ordered route filters</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ip extcommunity-filter [NAME]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="display-ip-fib">
 <h3><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">fib</span></code><a class="headerlink" href="#display-ip-fib" title="Link to this heading"></a></h3>
 <ul>
@@ -9038,6 +9684,20 @@
 <li><p>CLI 帮助：display IPv4 interface brief</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ip interface brief
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="display-ip-large-community-filter">
+<h3><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">large-community-filter</span></code><a class="headerlink" href="#display-ip-large-community-filter" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：只读显示命令</p></li>
+<li><p>执行效果：显示设备配置或运行状态，不修改配置。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
+<li><p>CLI 帮助：display ordered route filters</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ip large-community-filter [NAME]
 </pre></div>
 </div>
 </li>
@@ -9309,6 +9969,62 @@
 </li>
 </ul>
 </section>
+<section id="ip-extcommunity-filter-advanced">
+<h3><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">extcommunity-filter</span> <span class="pre">advanced</span></code><a class="headerlink" href="#ip-extcommunity-filter-advanced" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
+<li><p>CLI 帮助：configure an ordered route filter</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ip extcommunity-filter advanced NAME [index INDEX] {permit|deny} EXPRESSION
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="ip-extcommunity-filter-basic">
+<h3><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">extcommunity-filter</span> <span class="pre">basic</span></code><a class="headerlink" href="#ip-extcommunity-filter-basic" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
+<li><p>CLI 帮助：configure an ordered route filter</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ip extcommunity-filter basic NAME [index INDEX] {permit|deny} EXPRESSION
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="ip-large-community-filter-advanced">
+<h3><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">large-community-filter</span> <span class="pre">advanced</span></code><a class="headerlink" href="#ip-large-community-filter-advanced" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
+<li><p>CLI 帮助：configure an ordered route filter</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ip large-community-filter advanced NAME [index INDEX] {permit|deny} EXPRESSION
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="ip-large-community-filter-basic">
+<h3><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">large-community-filter</span> <span class="pre">basic</span></code><a class="headerlink" href="#ip-large-community-filter-basic" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
+<li><p>CLI 帮助：configure an ordered route filter</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ip large-community-filter basic NAME [index INDEX] {permit|deny} EXPRESSION
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="ip-route-static">
 <h3><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">route-static</span></code><a class="headerlink" href="#ip-route-static" title="Link to this heading"></a></h3>
 <ul>
@@ -9556,6 +10272,34 @@
 <li><p>CLI 帮助：restore the 4320-minute refresh interval</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo auto-refresh interval
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-ip-extcommunity-filter">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">extcommunity-filter</span></code><a class="headerlink" href="#undo-ip-extcommunity-filter" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
+<li><p>CLI 帮助：remove a route filter or an indexed rule</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ip extcommunity-filter NAME [index INDEX]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-ip-large-community-filter">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">large-community-filter</span></code><a class="headerlink" href="#undo-ip-large-community-filter" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
+<li><p>CLI 帮助：remove a route filter or an indexed rule</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ip large-community-filter NAME [index INDEX]
 </pre></div>
 </div>
 </li>
@@ -9844,10 +10588,10 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF</span> <span class="pre">Area视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3-area</span></code></p></li>
 <li><p>CLI 帮助：configure an OSPFv3 area summary；configure an area summary</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>abr-summary X.X.X.X X.X.X.X [not-advertise]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>abr-summary X.X.X.X X.X.X.X [not-advertise | cost METRIC]
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>abr-summary X:X::X:X INTEGER&lt;0-128&gt; [not-advertise]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>abr-summary X:X::X:X INTEGER&lt;0-128&gt; [not-advertise | cost METRIC]
 </pre></div>
 </div>
 </li>
@@ -9875,7 +10619,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP地址族视图</span></code></p></li>
 <li><p>CLI 帮助：configure a BGP aggregate route</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>aggregate ADDRESS MASK [as-set] [detail-suppressed]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>aggregate ADDRESS MASK [as-set] [detail-suppressed | suppress-policy NAME] [attribute-policy NAME]
 </pre></div>
 </div>
 </li>
@@ -9895,15 +10639,43 @@
 </li>
 </ul>
 </section>
+<section id="algorithm">
+<h3><code class="docutils literal notranslate"><span class="pre">algorithm</span></code><a class="headerlink" href="#algorithm" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由密钥视图</span></code></p></li>
+<li><p>CLI 帮助：Set the key authentication algorithm</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>algorithm { hmac-sha-256 | md5 }
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="apply-as-path">
 <h3><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">as-path</span></code><a class="headerlink" href="#apply-as-path" title="Link to this heading"></a></h3>
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
-<li><p>CLI 帮助：prepend AS numbers to the BGP AS path</p></li>
+<li><p>CLI 帮助：Modify the BGP AS path</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>apply as-path ASNUM [ASNUM ...]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>apply as-path {ASNUM [ASNUM ...] [additive] | exclude ASNUM [ASNUM ...]}
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="apply-comm-filter">
+<h3><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">comm-filter</span></code><a class="headerlink" href="#apply-comm-filter" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：remove community attributes selected by a filter</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>apply comm-filter NAME delete
 </pre></div>
 </div>
 </li>
@@ -9917,7 +10689,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
 <li><p>CLI 帮助：set BGP community values</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>apply community VALUE [VALUE ...] [additive]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>apply community {none|VALUE [VALUE ...] [additive]}
 </pre></div>
 </div>
 </li>
@@ -9932,6 +10704,34 @@
 <li><p>CLI 帮助：set route metric</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>apply cost VALUE
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="apply-extcommunity">
+<h3><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">extcommunity</span></code><a class="headerlink" href="#apply-extcommunity" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：Add BGP route targets</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>apply extcommunity rt RT [rt RT ...] additive
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="apply-extcommunity-filter">
+<h3><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">extcommunity-filter</span></code><a class="headerlink" href="#apply-extcommunity-filter" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：remove extcommunity attributes selected by a filter</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>apply extcommunity-filter NAME delete
 </pre></div>
 </div>
 </li>
@@ -9973,7 +10773,21 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
 <li><p>CLI 帮助：set BGP large-community values</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>apply large-community VALUE [VALUE ...] [additive]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>apply large-community {none|VALUE [VALUE ...] [additive]}
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="apply-large-community-filter">
+<h3><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">large-community-filter</span></code><a class="headerlink" href="#apply-large-community-filter" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：remove large-community attributes selected by a filter</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>apply large-community-filter NAME delete
 </pre></div>
 </div>
 </li>
@@ -10007,6 +10821,20 @@
 </li>
 </ul>
 </section>
+<section id="apply-route-policy">
+<h3><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">route-policy</span></code><a class="headerlink" href="#apply-route-policy" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：Evaluate another route-policy</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>apply route-policy NAME
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="apply-tag">
 <h3><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">tag</span></code><a class="headerlink" href="#apply-tag" title="Link to this heading"></a></h3>
 <ul>
@@ -10035,6 +10863,51 @@
 </li>
 </ul>
 </section>
+<section id="area-authentication-mode">
+<h3><code class="docutils literal notranslate"><span class="pre">area-authentication-mode</span></code><a class="headerlink" href="#area-authentication-mode" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Configure routing authentication</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>area-authentication-mode { simple | md5 } { plain | cipher } KEY
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="asbr-summary">
+<h3><code class="docutils literal notranslate"><span class="pre">asbr-summary</span></code><a class="headerlink" href="#asbr-summary" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Summarize external routes on the ASBR</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>asbr-summary X.X.X.X MASK [not-advertise | tag TAG]
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>asbr-summary X:X::X:X INTEGER&lt;0-128&gt; [not-advertise | tag TAG [cost COST] | cost COST]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="authentication-mode">
+<h3><code class="docutils literal notranslate"><span class="pre">authentication-mode</span></code><a class="headerlink" href="#authentication-mode" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF</span> <span class="pre">Area视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3-area</span></code></p></li>
+<li><p>CLI 帮助：Configure routing protocol authentication</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>authentication-mode MODE
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="auto-cost-reference-bandwidth">
 <h3><code class="docutils literal notranslate"><span class="pre">auto-cost</span> <span class="pre">reference-bandwidth</span></code><a class="headerlink" href="#auto-cost-reference-bandwidth" title="Link to this heading"></a></h3>
 <ul>
@@ -10049,15 +10922,85 @@
 </li>
 </ul>
 </section>
+<section id="bandwidth-config-enable">
+<h3><code class="docutils literal notranslate"><span class="pre">bandwidth-config</span> <span class="pre">enable</span></code><a class="headerlink" href="#bandwidth-config-enable" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Use configured bandwidth for automatic interface costs</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bandwidth-config enable
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="bandwidth-reference">
 <h3><code class="docutils literal notranslate"><span class="pre">bandwidth-reference</span></code><a class="headerlink" href="#bandwidth-reference" title="Link to this heading"></a></h3>
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
-<li><p>CLI 帮助：set the OSPFv3 reference bandwidth</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：set the OSPF reference bandwidth；set the OSPFv3 reference bandwidth</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bandwidth-reference INTEGER&lt;1-4294967&gt;
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="bestroute-as-path-ignore">
+<h3><code class="docutils literal notranslate"><span class="pre">bestroute</span> <span class="pre">as-path-ignore</span></code><a class="headerlink" href="#bestroute-as-path-ignore" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code></p></li>
+<li><p>CLI 帮助：Skip AS path length in best-path selection</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bestroute as-path-ignore
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="bestroute-med-none-as-maximum">
+<h3><code class="docutils literal notranslate"><span class="pre">bestroute</span> <span class="pre">med-none-as-maximum</span></code><a class="headerlink" href="#bestroute-med-none-as-maximum" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code></p></li>
+<li><p>CLI 帮助：Treat a missing MED as the least preferred value</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bestroute med-none-as-maximum
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="bgp-dynamic-session-limit">
+<h3><code class="docutils literal notranslate"><span class="pre">bgp</span> <span class="pre">dynamic-session-limit</span></code><a class="headerlink" href="#bgp-dynamic-session-limit" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code></p></li>
+<li><p>CLI 帮助：Set the maximum number of dynamic BGP sessions</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bgp dynamic-session-limit INTEGER&lt;1-65535&gt;
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="compare-different-as-med">
+<h3><code class="docutils literal notranslate"><span class="pre">compare-different-as-med</span></code><a class="headerlink" href="#compare-different-as-med" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code></p></li>
+<li><p>CLI 帮助：Compare MED across neighboring ASes</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>compare-different-as-med
 </pre></div>
 </div>
 </li>
@@ -10069,7 +11012,7 @@
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
-<li><p>CLI 帮助：continue evaluation at a later route-policy node</p></li>
+<li><p>CLI 帮助：Continue evaluation at a later route-policy node</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>continue node INTEGER&lt;1-65535&gt;
 </pre></div>
@@ -10086,6 +11029,20 @@
 <li><p>CLI 帮助：set IS-IS metric style</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>cost-style {narrow|wide|transition}
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="dampening">
+<h3><code class="docutils literal notranslate"><span class="pre">dampening</span></code><a class="headerlink" href="#dampening" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP地址族视图</span></code></p></li>
+<li><p>CLI 帮助：Enable route-flap dampening</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>dampening [half-life MINUTES reuse PENALTY suppress PENALTY max-suppress-time MINUTES]
 </pre></div>
 </div>
 </li>
@@ -10169,10 +11126,27 @@
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
-<li><p>CLI 帮助：originate a default route into OSPF；originate an IPv6 default route into OSPFv3</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code>、<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Advertise a default route；Advertise an IS-IS default route</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>default-route-advertise [always]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>default-route-advertise [always] [cost INTEGER&lt;0-16777214&gt;] [type {1|2}]
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>default-route-advertise {always|match default} [cost COST] {level-1|level-2|level-1-2}
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="default-route-advertise-route-policy">
+<h3><code class="docutils literal notranslate"><span class="pre">default-route-advertise</span> <span class="pre">route-policy</span></code><a class="headerlink" href="#default-route-advertise-route-policy" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Condition default route advertisement on a route policy</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>default-route-advertise route-policy NAME [cost INTEGER&lt;0-16777214&gt;] [type {1|2}]
 </pre></div>
 </div>
 </li>
@@ -10187,6 +11161,20 @@
 <li><p>CLI 帮助：Detect multiplier</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>detect-multiplier INTEGER
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="deterministic-med">
+<h3><code class="docutils literal notranslate"><span class="pre">deterministic-med</span></code><a class="headerlink" href="#deterministic-med" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code></p></li>
+<li><p>CLI 帮助：Select the best MED within each neighboring AS first</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>deterministic-med
 </pre></div>
 </div>
 </li>
@@ -10298,7 +11286,21 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：display IS-IS information</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display isis [process-id] [brief|peer|lsdb|route|interface|spf-delay|traffic-eng]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display isis [process-id | vpn-instance NAME] [brief | peer | lsdb | route [ipv4|ipv6] [PREFIX] [level-1|level-2] [verbose|statistics] | statistics | interface | traffic-eng]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="display-keychain">
+<h3><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">keychain</span></code><a class="headerlink" href="#display-keychain" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：只读显示命令</p></li>
+<li><p>执行效果：显示设备配置或运行状态，不修改配置。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
+<li><p>CLI 帮助：Display configured routing keychains and key validity</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display keychain [KEYCHAIN-NAME]
 </pre></div>
 </div>
 </li>
@@ -10312,7 +11314,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：display OSPF information</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ospf [process-id] lsdb [{router|network|summary|asbr|ase|nssa|opaque-*} [link-state-id]] [originate-router router-id|self-originate] [age {min-value|max-value} seconds]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ospf [process-id] lsdb [area AREA-ID] [{router|network|summary|asbr|ase|nssa|opaque-*} [link-state-id]] [originate-router router-id|self-originate] [age {min-value|max-value} seconds]
 </pre></div>
 </div>
 </li>
@@ -10326,7 +11328,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：display OSPFv3 information</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ospfv3 [process-id|vpn-instance NAME] [brief|peer|interface|lsdb|routing]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ospfv3 [process-id|vpn-instance NAME] [brief|peer [IF|ROUTER-ID] [brief|verbose]|interface [area AREA-ID] [IF]|lsdb|routing [ADDRESS PREFIX-LENGTH]]
 </pre></div>
 </div>
 </li>
@@ -10340,7 +11342,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：display RIP information</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display rip [process-id] [database|route|interface|statistics]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display rip [process-id] [database [PREFIX]|route [PREFIX]|interface [IF]|neighbor [verbose]|statistics]
 </pre></div>
 </div>
 </li>
@@ -10354,7 +11356,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：display RIPng information</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ripng [process-id] [database|route|interface|statistics]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ripng [process-id] [database [PREFIX]|route [PREFIX]|interface [IF]|neighbor [verbose]|statistics]
 </pre></div>
 </div>
 </li>
@@ -10388,15 +11390,144 @@
 </li>
 </ul>
 </section>
+<section id="domain-authentication-mode">
+<h3><code class="docutils literal notranslate"><span class="pre">domain-authentication-mode</span></code><a class="headerlink" href="#domain-authentication-mode" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Configure routing authentication</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>domain-authentication-mode { simple | md5 } { plain | cipher } KEY
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="filter-ip-prefix">
+<h3><code class="docutils literal notranslate"><span class="pre">filter</span> <span class="pre">ip-prefix</span></code><a class="headerlink" href="#filter-ip-prefix" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF</span> <span class="pre">Area视图</span></code></p></li>
+<li><p>CLI 帮助：Filter inter-area summaries by prefix list</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>filter ip-prefix NAME {import|export}
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="filter-ipv6-prefix">
+<h3><code class="docutils literal notranslate"><span class="pre">filter</span> <span class="pre">ipv6-prefix</span></code><a class="headerlink" href="#filter-ipv6-prefix" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">ospfv3-area</span></code></p></li>
+<li><p>CLI 帮助：Filter inter-area summaries by prefix list</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>filter ipv6-prefix NAME {import|export}
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="filter-policy">
+<h3><code class="docutils literal notranslate"><span class="pre">filter-policy</span></code><a class="headerlink" href="#filter-policy" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Filter OSPF routes installed in the local routing table</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>filter-policy route-policy NAME import
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="filter-policy-ip-prefix">
+<h3><code class="docutils literal notranslate"><span class="pre">filter-policy</span> <span class="pre">ip-prefix</span></code><a class="headerlink" href="#filter-policy-ip-prefix" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">RIP视图</span></code></p></li>
+<li><p>CLI 帮助：filter RIP routes by prefix list</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>filter-policy ip-prefix NAME {import|export} [IF]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="filter-policy-ipv6-prefix">
+<h3><code class="docutils literal notranslate"><span class="pre">filter-policy</span> <span class="pre">ipv6-prefix</span></code><a class="headerlink" href="#filter-policy-ipv6-prefix" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">RIPng视图</span></code></p></li>
+<li><p>CLI 帮助：filter RIP routes by prefix list</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>filter-policy ipv6-prefix NAME {import|export} [IF]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="goto-next-node">
+<h3><code class="docutils literal notranslate"><span class="pre">goto</span> <span class="pre">next-node</span></code><a class="headerlink" href="#goto-next-node" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：Continue evaluation after a permit match</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>goto next-node [INTEGER&lt;1-65535&gt;]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="graceful-restart">
 <h3><code class="docutils literal notranslate"><span class="pre">graceful-restart</span></code><a class="headerlink" href="#graceful-restart" title="Link to this heading"></a></h3>
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code></p></li>
-<li><p>CLI 帮助：set BGP graceful-restart role</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code>、<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Enable OSPF restarting support；set BGP graceful-restart role</p></li>
 <li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>graceful-restart [grace-period INTEGER&lt;1-1800&gt;]
+</pre></div>
+</div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>graceful-restart {enable|helper-only|disable}
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="graceful-restart-helper-role">
+<h3><code class="docutils literal notranslate"><span class="pre">graceful-restart</span> <span class="pre">helper-role</span></code><a class="headerlink" href="#graceful-restart-helper-role" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Enable OSPF Graceful Restart helper</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>graceful-restart helper-role [planned-only]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="graceful-restart-timer-long-lived-stale">
+<h3><code class="docutils literal notranslate"><span class="pre">graceful-restart</span> <span class="pre">timer</span> <span class="pre">long-lived-stale</span></code><a class="headerlink" href="#graceful-restart-timer-long-lived-stale" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code></p></li>
+<li><p>CLI 帮助：set BGP graceful-restart long-lived-stale timer</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>graceful-restart timer long-lived-stale INTEGER&lt;1-16777215&gt;
 </pre></div>
 </div>
 </li>
@@ -10458,6 +11589,20 @@
 </li>
 </ul>
 </section>
+<section id="if-match-acl">
+<h3><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">acl</span></code><a class="headerlink" href="#if-match-acl" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：Match the route prefix using an ACL</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>if-match acl {ACL-NUMBER|name ACL-NAME}
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="if-match-as-path-filter">
 <h3><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">as-path-filter</span></code><a class="headerlink" href="#if-match-as-path-filter" title="Link to this heading"></a></h3>
 <ul>
@@ -10500,6 +11645,48 @@
 </li>
 </ul>
 </section>
+<section id="if-match-extcommunity-filter">
+<h3><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">extcommunity-filter</span></code><a class="headerlink" href="#if-match-extcommunity-filter" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：match a route filter</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>if-match extcommunity-filter NAME
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="if-match-interface">
+<h3><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">interface</span></code><a class="headerlink" href="#if-match-interface" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：Match the route outgoing interface</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>if-match interface INTERFACE
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="if-match-ip-next-hop-ip-prefix">
+<h3><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">ip</span> <span class="pre">next-hop</span> <span class="pre">ip-prefix</span></code><a class="headerlink" href="#if-match-ip-next-hop-ip-prefix" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：Match routes by next-hop address</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>if-match ip next-hop ip-prefix NAME
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="if-match-ip-prefix">
 <h3><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">ip-prefix</span></code><a class="headerlink" href="#if-match-ip-prefix" title="Link to this heading"></a></h3>
 <ul>
@@ -10509,6 +11696,20 @@
 <li><p>CLI 帮助：match an IP prefix list</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>if-match ip-prefix NAME
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="if-match-ipv6-acl">
+<h3><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">ipv6</span> <span class="pre">acl</span></code><a class="headerlink" href="#if-match-ipv6-acl" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：Match the route prefix using an ACL</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>if-match ipv6 acl {ACL-NUMBER|name ACL-NAME}
 </pre></div>
 </div>
 </li>
@@ -10528,6 +11729,34 @@
 </li>
 </ul>
 </section>
+<section id="if-match-ipv6-next-hop-prefix-list">
+<h3><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">ipv6</span> <span class="pre">next-hop</span> <span class="pre">prefix-list</span></code><a class="headerlink" href="#if-match-ipv6-next-hop-prefix-list" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：Match routes by next-hop address</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>if-match ipv6 next-hop prefix-list NAME
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="if-match-large-community-filter">
+<h3><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">large-community-filter</span></code><a class="headerlink" href="#if-match-large-community-filter" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：match a route filter</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>if-match large-community-filter NAME
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="if-match-protocol">
 <h3><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">protocol</span></code><a class="headerlink" href="#if-match-protocol" title="Link to this heading"></a></h3>
 <ul>
@@ -10537,6 +11766,20 @@
 <li><p>CLI 帮助：match the route source protocol</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>if-match protocol {direct|static|ospf|ospfv3|isis|rip|ripng|bgp}
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="if-match-route-type">
+<h3><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">route-type</span></code><a class="headerlink" href="#if-match-route-type" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：Match an EVPN route type</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>if-match route-type {evpn-ad|evpn-mac|evpn-inclusive|evpn-es|evpn-prefix}
 </pre></div>
 </div>
 </li>
@@ -10567,10 +11810,10 @@
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>import-route PROTOCOL [route-policy NAME] [cost COST]
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>import-route PROTOCOL [route-policy NAME] [cost COST] [type {1|2}]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>import-route PROTOCOL [route-policy NAME] [cost COST] [level-1|level-2|level-1-2]
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>import-route {direct|static|ospf|bgp}
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>import-route PROTOCOL [route-policy NAME] [cost COST] [type {1|2}]
 </pre></div>
 </div>
 </li>
@@ -10702,6 +11945,20 @@
 </li>
 </ul>
 </section>
+<section id="ipv6-default-route-advertise">
+<h3><code class="docutils literal notranslate"><span class="pre">ipv6</span> <span class="pre">default-route-advertise</span></code><a class="headerlink" href="#ipv6-default-route-advertise" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Advertise an IS-IS default route</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ipv6 default-route-advertise always [cost COST] {level-1|level-2|level-1-2}
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="ipv6-import-route">
 <h3><code class="docutils literal notranslate"><span class="pre">ipv6</span> <span class="pre">import-route</span></code><a class="headerlink" href="#ipv6-import-route" title="Link to this heading"></a></h3>
 <ul>
@@ -10710,7 +11967,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
 <li><p>CLI 帮助：redistribute IPv6 routes into IS-IS</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ipv6 import-route {direct|static|ospfv3|bgp}
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ipv6 import-route PROTOCOL [route-policy NAME] [cost COST] [level-1|level-2|level-1-2]
 </pre></div>
 </div>
 </li>
@@ -10772,6 +12029,48 @@
 </li>
 </ul>
 </section>
+<section id="key-id">
+<h3><code class="docutils literal notranslate"><span class="pre">key-id</span></code><a class="headerlink" href="#key-id" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由密钥链视图</span></code></p></li>
+<li><p>CLI 帮助：Configure a key</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>key-id INTEGER&lt;1-65535&gt;
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="key-string">
+<h3><code class="docutils literal notranslate"><span class="pre">key-string</span></code><a class="headerlink" href="#key-string" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由密钥视图</span></code></p></li>
+<li><p>CLI 帮助：Set the authentication key</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>key-string {plain|cipher} KEY
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="keychain">
+<h3><code class="docutils literal notranslate"><span class="pre">keychain</span></code><a class="headerlink" href="#keychain" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
+<li><p>CLI 帮助：Configure a routing keychain</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>keychain KEYCHAIN-NAME [mode absolute]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="l2vpn-family-evpn">
 <h3><code class="docutils literal notranslate"><span class="pre">l2vpn-family</span> <span class="pre">evpn</span></code><a class="headerlink" href="#l2vpn-family-evpn" title="Link to this heading"></a></h3>
 <ul>
@@ -10826,6 +12125,37 @@
 <li><p>CLI 帮助：log-session-changes</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>log-session-changes
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="lsa-arrival-interval">
+<h3><code class="docutils literal notranslate"><span class="pre">lsa-arrival-interval</span></code><a class="headerlink" href="#lsa-arrival-interval" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Set the minimum interval between receptions of the same LSA</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>lsa-arrival-interval INTEGER&lt;0-10000&gt;
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>lsa-arrival-interval INTEGER&lt;0-5000&gt;
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="lsa-originate-interval">
+<h3><code class="docutils literal notranslate"><span class="pre">lsa-originate-interval</span></code><a class="headerlink" href="#lsa-originate-interval" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code></p></li>
+<li><p>CLI 帮助：Disable the minimum interval between originations of the same LSA</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>lsa-originate-interval 0
 </pre></div>
 </div>
 </li>
@@ -10915,7 +12245,10 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF</span> <span class="pre">Area视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3-area</span></code></p></li>
 <li><p>CLI 帮助：configure a not-so-stubby area；configure an OSPFv3 nssa area</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>nssa [no-summary]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>nssa [no-summary] [default-route-advertise [cost INTEGER&lt;0-16777214&gt;] [type {1|2}]]
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>nssa [no-summary] [default-route-advertise] [translator-always] [suppress-forwarding-address]
 </pre></div>
 </div>
 </li>
@@ -10996,10 +12329,30 @@
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">RIP视图</span></code></p></li>
-<li><p>CLI 帮助：set RIP route preference</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP地址族视图</span></code>、<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">RIP视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Set the preference of external, internal and local BGP routes；Set the preference of internal or external OSPF routes；set RIP route preference</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>preference INTEGER&lt;1-255&gt;
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>preference INTEGER&lt;1-255&gt; INTEGER&lt;1-255&gt; INTEGER&lt;1-255&gt;
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>preference [ase] INTEGER&lt;1-255&gt;
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="receive-time">
+<h3><code class="docutils literal notranslate"><span class="pre">receive-time</span></code><a class="headerlink" href="#receive-time" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由密钥视图</span></code></p></li>
+<li><p>CLI 帮助：Set the absolute key validity interval</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>receive-time START {to END|infinite}
 </pre></div>
 </div>
 </li>
@@ -11047,6 +12400,62 @@
 </li>
 </ul>
 </section>
+<section id="segment-routing-global-block">
+<h3><code class="docutils literal notranslate"><span class="pre">segment-routing</span> <span class="pre">global-block</span></code><a class="headerlink" href="#segment-routing-global-block" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Configure the Segment Routing Global Block</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>segment-routing global-block LOWER UPPER
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="segment-routing-mpls">
+<h3><code class="docutils literal notranslate"><span class="pre">segment-routing</span> <span class="pre">mpls</span></code><a class="headerlink" href="#segment-routing-mpls" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Enable SR-MPLS</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>segment-routing mpls
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="send-time">
+<h3><code class="docutils literal notranslate"><span class="pre">send-time</span></code><a class="headerlink" href="#send-time" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由密钥视图</span></code></p></li>
+<li><p>CLI 帮助：Set the absolute key validity interval</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>send-time START {to END|infinite}
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="set-overload-on-startup">
+<h3><code class="docutils literal notranslate"><span class="pre">set-overload</span> <span class="pre">on-startup</span></code><a class="headerlink" href="#set-overload-on-startup" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Advertise the overload bit while the IS-IS process starts</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>set-overload on-startup [INTEGER&lt;5-86400&gt;]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="set-overload-bit">
 <h3><code class="docutils literal notranslate"><span class="pre">set-overload-bit</span></code><a class="headerlink" href="#set-overload-bit" title="Link to this heading"></a></h3>
 <ul>
@@ -11089,6 +12498,20 @@
 </li>
 </ul>
 </section>
+<section id="spf-schedule-interval">
+<h3><code class="docutils literal notranslate"><span class="pre">spf-schedule-interval</span></code><a class="headerlink" href="#spf-schedule-interval" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Set a fixed minimum interval between SPF calculations</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>spf-schedule-interval millisecond INTEGER&lt;1-10000&gt;
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="stub">
 <h3><code class="docutils literal notranslate"><span class="pre">stub</span></code><a class="headerlink" href="#stub" title="Link to this heading"></a></h3>
 <ul>
@@ -11117,6 +12540,48 @@
 </li>
 </ul>
 </section>
+<section id="timer-lsp-generation">
+<h3><code class="docutils literal notranslate"><span class="pre">timer</span> <span class="pre">lsp-generation</span></code><a class="headerlink" href="#timer-lsp-generation" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Minimum interval between generations of the same LSP</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>timer lsp-generation INTEGER&lt;1-120&gt;
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="timer-lsp-max-age">
+<h3><code class="docutils literal notranslate"><span class="pre">timer</span> <span class="pre">lsp-max-age</span></code><a class="headerlink" href="#timer-lsp-max-age" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Maximum LSP lifetime</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>timer lsp-max-age INTEGER&lt;350-65535&gt;
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="timer-lsp-refresh">
+<h3><code class="docutils literal notranslate"><span class="pre">timer</span> <span class="pre">lsp-refresh</span></code><a class="headerlink" href="#timer-lsp-refresh" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：LSP refresh interval</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>timer lsp-refresh INTEGER&lt;2-65235&gt;
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="timers-rip">
 <h3><code class="docutils literal notranslate"><span class="pre">timers</span> <span class="pre">rip</span></code><a class="headerlink" href="#timers-rip" title="Link to this heading"></a></h3>
 <ul>
@@ -11126,6 +12591,34 @@
 <li><p>CLI 帮助：set RIP update, timeout and garbage timers</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>timers rip INTEGER&lt;1-32767&gt; INTEGER&lt;1-32767&gt; INTEGER&lt;1-32767&gt;
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="traffic-eng">
+<h3><code class="docutils literal notranslate"><span class="pre">traffic-eng</span></code><a class="headerlink" href="#traffic-eng" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Enable IS-IS traffic engineering advertisements</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>traffic-eng { level-1 | level-1-2 | level-2 }
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="traffic-eng-enable">
+<h3><code class="docutils literal notranslate"><span class="pre">traffic-eng</span> <span class="pre">enable</span></code><a class="headerlink" href="#traffic-eng-enable" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code></p></li>
+<li><p>CLI 帮助：Enable OSPFv2 traffic engineering advertisements</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>traffic-eng enable
 </pre></div>
 </div>
 </li>
@@ -11196,9 +12689,23 @@
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
-<li><p>CLI 帮助：remove the AS-path prepend action</p></li>
+<li><p>CLI 帮助：Remove an AS-path action</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo apply as-path
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo apply as-path [exclude]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-apply-comm-filter">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">apply</span> <span class="pre">comm-filter</span></code><a class="headerlink" href="#undo-apply-comm-filter" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：remove the community deletion action</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo apply comm-filter [NAME delete]
 </pre></div>
 </div>
 </li>
@@ -11227,6 +12734,34 @@
 <li><p>CLI 帮助：restore default route metric</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo apply cost
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-apply-extcommunity">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">apply</span> <span class="pre">extcommunity</span></code><a class="headerlink" href="#undo-apply-extcommunity" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：Remove route-target addition</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo apply extcommunity
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-apply-extcommunity-filter">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">apply</span> <span class="pre">extcommunity-filter</span></code><a class="headerlink" href="#undo-apply-extcommunity-filter" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：remove the extcommunity deletion action</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo apply extcommunity-filter [NAME delete]
 </pre></div>
 </div>
 </li>
@@ -11274,6 +12809,20 @@
 </li>
 </ul>
 </section>
+<section id="undo-apply-large-community-filter">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">apply</span> <span class="pre">large-community-filter</span></code><a class="headerlink" href="#undo-apply-large-community-filter" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：remove the large-community deletion action</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo apply large-community-filter [NAME delete]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-apply-local-preference">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">apply</span> <span class="pre">local-preference</span></code><a class="headerlink" href="#undo-apply-local-preference" title="Link to this heading"></a></h3>
 <ul>
@@ -11302,6 +12851,20 @@
 </li>
 </ul>
 </section>
+<section id="undo-apply-route-policy">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">apply</span> <span class="pre">route-policy</span></code><a class="headerlink" href="#undo-apply-route-policy" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：Remove the route-policy call</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo apply route-policy
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-apply-tag">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">apply</span> <span class="pre">tag</span></code><a class="headerlink" href="#undo-apply-tag" title="Link to this heading"></a></h3>
 <ul>
@@ -11311,6 +12874,51 @@
 <li><p>CLI 帮助：remove route tag</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo apply tag
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-area-authentication-mode">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">area-authentication-mode</span></code><a class="headerlink" href="#undo-area-authentication-mode" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Disable routing authentication</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo area-authentication-mode
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-asbr-summary">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">asbr-summary</span></code><a class="headerlink" href="#undo-asbr-summary" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Remove an ASBR external summary</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo asbr-summary X.X.X.X MASK
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo asbr-summary X:X::X:X INTEGER&lt;0-128&gt;
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-authentication-mode">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">authentication-mode</span></code><a class="headerlink" href="#undo-authentication-mode" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF</span> <span class="pre">Area视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3-area</span></code></p></li>
+<li><p>CLI 帮助：Restore inherited authentication</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo authentication-mode
 </pre></div>
 </div>
 </li>
@@ -11330,15 +12938,57 @@
 </li>
 </ul>
 </section>
+<section id="undo-bandwidth-config-enable">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">bandwidth-config</span> <span class="pre">enable</span></code><a class="headerlink" href="#undo-bandwidth-config-enable" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Use link speed for automatic interface costs</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo bandwidth-config enable
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-bandwidth-reference">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">bandwidth-reference</span></code><a class="headerlink" href="#undo-bandwidth-reference" title="Link to this heading"></a></h3>
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
-<li><p>CLI 帮助：restore the OSPFv3 reference bandwidth</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：restore the OSPF reference bandwidth；restore the OSPFv3 reference bandwidth</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo bandwidth-reference
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-bestroute-as-path-ignore">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">bestroute</span> <span class="pre">as-path-ignore</span></code><a class="headerlink" href="#undo-bestroute-as-path-ignore" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code></p></li>
+<li><p>CLI 帮助：Restore the default setting for bestroute as-path-ignore</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo bestroute as-path-ignore
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-bestroute-med-none-as-maximum">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">bestroute</span> <span class="pre">med-none-as-maximum</span></code><a class="headerlink" href="#undo-bestroute-med-none-as-maximum" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code></p></li>
+<li><p>CLI 帮助：Restore the default setting for bestroute med-none-as-maximum</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo bestroute med-none-as-maximum
 </pre></div>
 </div>
 </li>
@@ -11358,15 +13008,57 @@
 </li>
 </ul>
 </section>
+<section id="undo-bgp-dynamic-session-limit">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">bgp</span> <span class="pre">dynamic-session-limit</span></code><a class="headerlink" href="#undo-bgp-dynamic-session-limit" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code></p></li>
+<li><p>CLI 帮助：Restore the default dynamic BGP session limit</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo bgp dynamic-session-limit
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-compare-different-as-med">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">compare-different-as-med</span></code><a class="headerlink" href="#undo-compare-different-as-med" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code></p></li>
+<li><p>CLI 帮助：Restore the default setting for compare-different-as-med</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo compare-different-as-med
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-continue">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">continue</span></code><a class="headerlink" href="#undo-continue" title="Link to this heading"></a></h3>
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
-<li><p>CLI 帮助：stop evaluation after this route-policy node</p></li>
+<li><p>CLI 帮助：Stop evaluation after this route-policy node</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo continue
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-dampening">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dampening</span></code><a class="headerlink" href="#undo-dampening" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP地址族视图</span></code></p></li>
+<li><p>CLI 帮助：Disable route-flap dampening</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo dampening
 </pre></div>
 </div>
 </li>
@@ -11447,8 +13139,8 @@
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
-<li><p>CLI 帮助：remove OSPF default route advertisement；stop originating an IPv6 default route</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code>、<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Stop advertising a default route；Withdraw an originated default route</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo default-route-advertise
 </pre></div>
@@ -11470,15 +13162,141 @@
 </li>
 </ul>
 </section>
+<section id="undo-deterministic-med">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">deterministic-med</span></code><a class="headerlink" href="#undo-deterministic-med" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code></p></li>
+<li><p>CLI 帮助：Restore the default setting for deterministic-med</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo deterministic-med
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-domain-authentication-mode">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">domain-authentication-mode</span></code><a class="headerlink" href="#undo-domain-authentication-mode" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Disable routing authentication</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo domain-authentication-mode
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-filter">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter</span></code><a class="headerlink" href="#undo-filter" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF</span> <span class="pre">Area视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3-area</span></code></p></li>
+<li><p>CLI 帮助：Restore inter-area summary advertisement</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo filter {import|export}
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-filter-policy-import">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter-policy</span> <span class="pre">import</span></code><a class="headerlink" href="#undo-filter-policy-import" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Remove the local OSPF route installation filter</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo filter-policy import
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-filter-policy-ip-prefix">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter-policy</span> <span class="pre">ip-prefix</span></code><a class="headerlink" href="#undo-filter-policy-ip-prefix" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">RIP视图</span></code></p></li>
+<li><p>CLI 帮助：remove a RIP route filter</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo filter-policy ip-prefix NAME {import|export} [IF]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-filter-policy-ipv6-prefix">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter-policy</span> <span class="pre">ipv6-prefix</span></code><a class="headerlink" href="#undo-filter-policy-ipv6-prefix" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">RIPng视图</span></code></p></li>
+<li><p>CLI 帮助：remove a RIP route filter</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo filter-policy ipv6-prefix NAME {import|export} [IF]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-goto-next-node">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">goto</span> <span class="pre">next-node</span></code><a class="headerlink" href="#undo-goto-next-node" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：Stop evaluation after this route-policy node</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo goto next-node
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-graceful-restart">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">graceful-restart</span></code><a class="headerlink" href="#undo-graceful-restart" title="Link to this heading"></a></h3>
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code></p></li>
-<li><p>CLI 帮助：restore the default BGP graceful-restart helper role</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code>、<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Disable OSPF restarting support；restore the default BGP graceful-restart helper role</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo graceful-restart
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-graceful-restart-helper-role">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">graceful-restart</span> <span class="pre">helper-role</span></code><a class="headerlink" href="#undo-graceful-restart-helper-role" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Disable OSPF Graceful Restart helper</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo graceful-restart helper-role
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-graceful-restart-timer-long-lived-stale">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">graceful-restart</span> <span class="pre">timer</span> <span class="pre">long-lived-stale</span></code><a class="headerlink" href="#undo-graceful-restart-timer-long-lived-stale" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code></p></li>
+<li><p>CLI 帮助：restore BGP graceful-restart long-lived-stale timer</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo graceful-restart timer long-lived-stale
 </pre></div>
 </div>
 </li>
@@ -11540,6 +13358,20 @@
 </li>
 </ul>
 </section>
+<section id="undo-if-match-acl">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">if-match</span> <span class="pre">acl</span></code><a class="headerlink" href="#undo-if-match-acl" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：Remove the route prefix ACL match</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo if-match acl
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-if-match-as-path-filter">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">if-match</span> <span class="pre">as-path-filter</span></code><a class="headerlink" href="#undo-if-match-as-path-filter" title="Link to this heading"></a></h3>
 <ul>
@@ -11582,6 +13414,48 @@
 </li>
 </ul>
 </section>
+<section id="undo-if-match-extcommunity-filter">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">if-match</span> <span class="pre">extcommunity-filter</span></code><a class="headerlink" href="#undo-if-match-extcommunity-filter" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：remove a route filter match</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo if-match extcommunity-filter [NAME]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-if-match-interface">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">if-match</span> <span class="pre">interface</span></code><a class="headerlink" href="#undo-if-match-interface" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：Remove the outgoing interface match</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo if-match interface
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-if-match-ip-next-hop-ip-prefix">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">if-match</span> <span class="pre">ip</span> <span class="pre">next-hop</span> <span class="pre">ip-prefix</span></code><a class="headerlink" href="#undo-if-match-ip-next-hop-ip-prefix" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：Remove next-hop matching</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo if-match ip next-hop ip-prefix [NAME]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-if-match-ip-prefix">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">if-match</span> <span class="pre">ip-prefix</span></code><a class="headerlink" href="#undo-if-match-ip-prefix" title="Link to this heading"></a></h3>
 <ul>
@@ -11591,6 +13465,20 @@
 <li><p>CLI 帮助：remove an IP prefix match</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo if-match ip-prefix NAME
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-if-match-ipv6-acl">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">if-match</span> <span class="pre">ipv6</span> <span class="pre">acl</span></code><a class="headerlink" href="#undo-if-match-ipv6-acl" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：Remove the route prefix ACL match</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo if-match ipv6 acl
 </pre></div>
 </div>
 </li>
@@ -11610,6 +13498,34 @@
 </li>
 </ul>
 </section>
+<section id="undo-if-match-ipv6-next-hop-prefix-list">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">if-match</span> <span class="pre">ipv6</span> <span class="pre">next-hop</span> <span class="pre">prefix-list</span></code><a class="headerlink" href="#undo-if-match-ipv6-next-hop-prefix-list" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：Remove next-hop matching</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo if-match ipv6 next-hop prefix-list [NAME]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-if-match-large-community-filter">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">if-match</span> <span class="pre">large-community-filter</span></code><a class="headerlink" href="#undo-if-match-large-community-filter" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：remove a route filter match</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo if-match large-community-filter [NAME]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-if-match-protocol">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">if-match</span> <span class="pre">protocol</span></code><a class="headerlink" href="#undo-if-match-protocol" title="Link to this heading"></a></h3>
 <ul>
@@ -11619,6 +13535,20 @@
 <li><p>CLI 帮助：remove the route source protocol match</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo if-match protocol
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-if-match-route-type">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">if-match</span> <span class="pre">route-type</span></code><a class="headerlink" href="#undo-if-match-route-type" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由策略视图</span></code></p></li>
+<li><p>CLI 帮助：Remove the EVPN route type match</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo if-match route-type
 </pre></div>
 </div>
 </li>
@@ -11736,6 +13666,20 @@
 </li>
 </ul>
 </section>
+<section id="undo-ipv6-default-route-advertise">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ipv6</span> <span class="pre">default-route-advertise</span></code><a class="headerlink" href="#undo-ipv6-default-route-advertise" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Withdraw an originated default route</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ipv6 default-route-advertise
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-ipv6-import-route">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ipv6</span> <span class="pre">import-route</span></code><a class="headerlink" href="#undo-ipv6-import-route" title="Link to this heading"></a></h3>
 <ul>
@@ -11820,6 +13764,34 @@
 </li>
 </ul>
 </section>
+<section id="undo-key-id">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">key-id</span></code><a class="headerlink" href="#undo-key-id" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由密钥链视图</span></code></p></li>
+<li><p>CLI 帮助：Remove a key</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo key-id INTEGER&lt;1-65535&gt;
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-keychain">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">keychain</span></code><a class="headerlink" href="#undo-keychain" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
+<li><p>CLI 帮助：Remove a routing keychain</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo keychain KEYCHAIN-NAME
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-l2vpn-family-evpn">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">l2vpn-family</span> <span class="pre">evpn</span></code><a class="headerlink" href="#undo-l2vpn-family-evpn" title="Link to this heading"></a></h3>
 <ul>
@@ -11871,6 +13843,34 @@
 <li><p>CLI 帮助：undo log-session-changes</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo log-session-changes
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-lsa-arrival-interval">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">lsa-arrival-interval</span></code><a class="headerlink" href="#undo-lsa-arrival-interval" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Restore the default LSA arrival interval</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo lsa-arrival-interval
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-lsa-originate-interval">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">lsa-originate-interval</span></code><a class="headerlink" href="#undo-lsa-originate-interval" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code></p></li>
+<li><p>CLI 帮助：Restore the default LSA origination interval</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo lsa-originate-interval
 </pre></div>
 </div>
 </li>
@@ -12052,10 +14052,27 @@
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">RIP视图</span></code></p></li>
-<li><p>CLI 帮助：restore RIP route preference</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP地址族视图</span></code>、<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">RIP视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Restore the default BGP route preferences；Restore the default route preference；restore RIP route preference</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo preference
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo preference [ase]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-receive-time">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">receive-time</span></code><a class="headerlink" href="#undo-receive-time" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由密钥视图</span></code></p></li>
+<li><p>CLI 帮助：Remove the key validity interval</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo receive-time
 </pre></div>
 </div>
 </li>
@@ -12145,6 +14162,62 @@
 </li>
 </ul>
 </section>
+<section id="undo-segment-routing-global-block">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">segment-routing</span> <span class="pre">global-block</span></code><a class="headerlink" href="#undo-segment-routing-global-block" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Restore the default Segment Routing Global Block</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo segment-routing global-block
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-segment-routing-mpls">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">segment-routing</span> <span class="pre">mpls</span></code><a class="headerlink" href="#undo-segment-routing-mpls" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Disable SR-MPLS</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo segment-routing mpls
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-send-time">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">send-time</span></code><a class="headerlink" href="#undo-send-time" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">路由密钥视图</span></code></p></li>
+<li><p>CLI 帮助：Remove the key validity interval</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo send-time
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-set-overload-on-startup">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">set-overload</span> <span class="pre">on-startup</span></code><a class="headerlink" href="#undo-set-overload-on-startup" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Remove the startup overload timer</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo set-overload on-startup
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-set-overload-bit">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">set-overload-bit</span></code><a class="headerlink" href="#undo-set-overload-bit" title="Link to this heading"></a></h3>
 <ul>
@@ -12187,6 +14260,20 @@
 </li>
 </ul>
 </section>
+<section id="undo-spf-schedule-interval">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">spf-schedule-interval</span></code><a class="headerlink" href="#undo-spf-schedule-interval" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code></p></li>
+<li><p>CLI 帮助：Restore default SPF scheduling</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo spf-schedule-interval
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-stub">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">stub</span></code><a class="headerlink" href="#undo-stub" title="Link to this heading"></a></h3>
 <ul>
@@ -12215,6 +14302,48 @@
 </li>
 </ul>
 </section>
+<section id="undo-timer-lsp-generation">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">timer</span> <span class="pre">lsp-generation</span></code><a class="headerlink" href="#undo-timer-lsp-generation" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Restore the default lsp-generation timer</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo timer lsp-generation
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-timer-lsp-max-age">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">timer</span> <span class="pre">lsp-max-age</span></code><a class="headerlink" href="#undo-timer-lsp-max-age" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Restore the default lsp-max-age timer</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo timer lsp-max-age
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-timer-lsp-refresh">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">timer</span> <span class="pre">lsp-refresh</span></code><a class="headerlink" href="#undo-timer-lsp-refresh" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Restore the default lsp-refresh timer</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo timer lsp-refresh
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-timers-rip">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">timers</span> <span class="pre">rip</span></code><a class="headerlink" href="#undo-timers-rip" title="Link to this heading"></a></h3>
 <ul>
@@ -12224,6 +14353,48 @@
 <li><p>CLI 帮助：restore RIP timers</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo timers rip
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-traffic-eng">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">traffic-eng</span></code><a class="headerlink" href="#undo-traffic-eng" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code></p></li>
+<li><p>CLI 帮助：Withdraw IS-IS traffic engineering advertisements</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo traffic-eng
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-traffic-eng-enable">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">traffic-eng</span> <span class="pre">enable</span></code><a class="headerlink" href="#undo-traffic-eng-enable" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code></p></li>
+<li><p>CLI 帮助：Withdraw OSPFv2 traffic engineering advertisements</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo traffic-eng enable
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-vlink-peer">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">vlink-peer</span></code><a class="headerlink" href="#undo-vlink-peer" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF</span> <span class="pre">Area视图</span></code></p></li>
+<li><p>CLI 帮助：Remove a virtual link</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo vlink-peer X.X.X.X [authentication-mode MODE]
 </pre></div>
 </div>
 </li>
@@ -12252,6 +14423,20 @@
 <li><p>CLI 帮助：set RIP version</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>version {1|2}
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="vlink-peer">
+<h3><code class="docutils literal notranslate"><span class="pre">vlink-peer</span></code><a class="headerlink" href="#vlink-peer" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">OSPF</span> <span class="pre">Area视图</span></code></p></li>
+<li><p>CLI 帮助：Configure a virtual link to another area border router</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>vlink-peer X.X.X.X [authentication-mode MODE]
 </pre></div>
 </div>
 </li>
@@ -12400,6 +14585,20 @@
 </li>
 </ul>
 </section>
+<section id="mpls-te">
+<h3><code class="docutils literal notranslate"><span class="pre">mpls</span> <span class="pre">te</span></code><a class="headerlink" href="#mpls-te" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：enable traffic engineering parameters on the interface</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mpls te
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="ttl">
 <h3><code class="docutils literal notranslate"><span class="pre">ttl</span></code><a class="headerlink" href="#ttl" title="Link to this heading"></a></h3>
 <ul>
@@ -12465,6 +14664,20 @@
 <li><p>CLI 帮助：remove the MPLS label switching router ID</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo mpls lsr-id
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-mpls-te">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">mpls</span> <span class="pre">te</span></code><a class="headerlink" href="#undo-mpls-te" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：withdraw traffic engineering parameters from the interface</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo mpls te
 </pre></div>
 </div>
 </li>
@@ -12800,10 +15013,13 @@
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP地址族视图</span></code>、<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code>、<code class="docutils literal notranslate"><span class="pre">WireGuard</span> <span class="pre">Profile视图</span></code>、<code class="docutils literal notranslate"><span class="pre">amneziawg-profile</span></code></p></li>
-<li><p>CLI 帮助：configure a BGP neighbor；enter a WireGuard peer；enter an AmneziaWG peer</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP地址族视图</span></code>、<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code>、<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">WireGuard</span> <span class="pre">Profile视图</span></code>、<code class="docutils literal notranslate"><span class="pre">amneziawg-profile</span></code></p></li>
+<li><p>CLI 帮助：Configure a static NBMA peer；configure a BGP neighbor；enter a WireGuard peer；enter an AmneziaWG peer</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>peer NAME
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>peer X.X.X.X [dr-priority INTEGER&lt;0-255&gt;]
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>peer X.X.X.X [option ...]
@@ -13181,13 +15397,16 @@
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP地址族视图</span></code>、<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code>、<code class="docutils literal notranslate"><span class="pre">WireGuard</span> <span class="pre">Profile视图</span></code>、<code class="docutils literal notranslate"><span class="pre">amneziawg-profile</span></code></p></li>
-<li><p>CLI 帮助：delete a WireGuard peer；delete an AmneziaWG peer；remove or reset a BGP neighbor or peer-group</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP地址族视图</span></code>、<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code>、<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code>、<code class="docutils literal notranslate"><span class="pre">WireGuard</span> <span class="pre">Profile视图</span></code>、<code class="docutils literal notranslate"><span class="pre">amneziawg-profile</span></code></p></li>
+<li><p>CLI 帮助：Remove a static NBMA peer；delete a WireGuard peer；delete an AmneziaWG peer；remove or reset a BGP neighbor or peer-group</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo peer NAME
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo peer PEER [option]
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo peer X.X.X.X
 </pre></div>
 </div>
 </li>
@@ -13791,7 +16010,7 @@
 <li><p>类别：只读显示命令</p></li>
 <li><p>执行效果：显示设备配置或运行状态，不修改配置。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
-<li><p>CLI 帮助：list ACLs and their rules (name-based)</p></li>
+<li><p>CLI 帮助：display ACLs and their rules</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display acl [ipv6] [all | name NAME] [statistics]
 </pre></div>
@@ -15337,7 +17556,7 @@
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rule ID
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rule [ID] permit|deny PROTO [source ...] [destination ...] [protocol fields]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rule [ID] [name NAME] permit|deny PROTO [source ...] [destination ...] [protocol fields]
 </pre></div>
 </div>
 </li>
@@ -17269,6 +19488,9 @@
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo rule ID
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo rule ID | undo rule name NAME
 </pre></div>
 </div>
 </li>

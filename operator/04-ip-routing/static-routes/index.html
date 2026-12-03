@@ -87,6 +87,12 @@
   
   
   
+<a href="../../02-system-services/licensing/cases/terminal-import/">通过 Console 续期</a>
+
+  
+  
+  
+  
 <a href="../../02-system-services/license/cases/signed-import/">离线授权申请与有效文件导入</a>
 
   
@@ -612,6 +618,42 @@
   
   
   
+<a href="../../05-dynamic-routing/ospf/cases/nbma-static-neighbors/">NBMA 静态邻居</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/conditional-default/">按路由策略发布 OSPF 缺省路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/dual-stack-authentication/">OSPF 双栈邻接认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/named-keychain/">OSPF 具名密钥链与轮换</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/virtual-link-authentication/">OSPF 虚连接 MD5 认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/traffic-engineering/">OSPFv2 流量工程通告</a>
+
+  
+  
+  
+  
 <a href="../../05-dynamic-routing/route-policy/cases/ospf-redistribution-lifecycle/">OSPF 与 OSPFv3 重分发策略热改、撤销和恢复</a>
 
   
@@ -642,6 +684,12 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/ospfv3/cases/conditional-default/">按路由策略发布 OSPFv3 缺省路由</a>
+
+  
+  
 
     </div>
   </details>
@@ -665,6 +713,24 @@
   
   
 <a href="../../05-dynamic-routing/isis/cases/example-2/">Level-2 双栈邻接与路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/route-detail-statistics/">双栈路由详情与统计</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/traffic-engineering-segment-routing/">流量工程与 SR-MPLS</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/routing-authentication/">链路与区域认证</a>
 
   
   
@@ -694,6 +760,18 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/rip/cases/interface-authentication/">RIPv2 接口认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/rip/cases/named-keychain/">RIPv2 具名密钥链</a>
+
+  
+  
 
     </div>
   </details>
@@ -717,6 +795,12 @@
   
   
 <a href="../../05-dynamic-routing/ripng/cases/example-2/">RIPng 两端交换 IPv6 环回</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ripng/cases/interface-prefix-filter/">双链路接口前缀过滤</a>
 
   
   
@@ -758,6 +842,18 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/bgp/cases/static-route-server/">双栈静态 eBGP 路由服务器</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/bgp/cases/dynamic-neighbors/">配置双栈动态 BGP 邻居</a>
+
+  
+  
 
     </div>
   </details>
@@ -793,6 +889,30 @@
   
   
 <a href="../../05-dynamic-routing/route-policy/cases/extended-large-filters/">VPN 路由的 RT 与大团体组合筛选</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/independent-policy-call/">使用独立策略筛选 BGP 入方向路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/route-acl-match/">使用 ACL 筛选双栈 BGP 路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/evpn-route-types/">按类型筛选 EVPN 路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/ospf-egress-match/">按出接口引入 OSPF 路由</a>
 
   
   
@@ -1823,6 +1943,12 @@
 
     </div>
   </details>
+  
+  
+  
+  
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+
   
   
   
@@ -3114,7 +3240,15 @@
 <p>可为目的前缀指定固定下一跳或出接口，支持 IPv4、IPv6 与 VPN。路由表和转发表可分别查询。</p>
 <p>系统视图可分别设置 <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">route-static</span> <span class="pre">default-preference</span> <span class="pre">INTEGER&lt;1-255&gt;</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ipv6</span> <span class="pre">route-static</span> <span class="pre">default-preference</span> <span class="pre">INTEGER&lt;1-255&gt;</span></code>，初始缺省为 60。修改只影响随后新配置且未显式指定 preference 的普通静态路由；已有路由保持原值，显式 preference 优先。<code class="docutils literal notranslate"><span class="pre">undo</span></code> 恢复全局缺省 60，也不改写已有路由。静态路由组使用自身模板。</p>
 <p><a class="reference internal" href="../../05-dynamic-routing/route-policy/cases/descriptions-and-static-preference/"><span class="std std-doc">双栈默认优先级案例</span></a>给出修改前、修改后和显式优先级的实际对照。</p>
+<section id="ipv4">
+<h3>IPv4 目的前缀规范化<a class="headerlink" href="#ipv4" title="Link to this heading"></a></h3>
+<p>当目的地址包含主机位时，设备按所给掩码生成网络前缀，并在交互终端显示提示。提交前核对生成的前缀。使用已经对齐的前缀时直接写入候选配置。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[~VortexROS] ip route-static 1.1.1.1 30 10.0.2.2
+Warning: The destination address and mask of the configured static route mismatched, and the static route 1.1.1.0/30 was generated.
+</pre></div>
+</div>
 <p><span id="examples"></span></p>
+</section>
 </section>
 <section id="section-operator-04-ip-routing-static-routes-3">
 <span id="id2"></span><h2>配置与验证<a class="headerlink" href="#section-operator-04-ip-routing-static-routes-3" title="Link to this heading"></a></h2>

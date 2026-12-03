@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 194" role="img" aria-labelledby="label">
+<title id="label">R1 Ethernet2 连接 R2 Ethernet0</title>
+<style>text{font:14px Arial,'Microsoft YaHei',sans-serif;fill:#183148}.name{font-size:17px;font-weight:700}.port{font:13px Consolas,monospace;fill:#15517f}.note{font-size:13px;fill:#415971}.device{fill:#e9f4fd;stroke:#28628e;stroke-width:2}.symbol{fill:none;stroke:#28628e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.wire{stroke:#476781;stroke-width:2}</style>
+<defs>
+  <g id="router"><ellipse class="device" rx="32" ry="21"/><path class="symbol" d="M-17 -8h12m-12 0 4-4m-4 4 4 4M17 -8H5m12 0-4-4m4 4-4 4M-5 9h-12m12 0-4-4m4 4-4 4M5 9h12m-12 0 4-4m-4 4 4 4"/></g>
+</defs>
+<rect x="1" y="1" width="798" height="192" rx="12" fill="#fcfdff" stroke="#cedbe7"/>
+<path class="wire" d="M145 70H655"/>
+<text x="400" y="59" text-anchor="middle" class="note">198.19.199.0/30</text>
+<text x="155" y="92" class="port">Ethernet2 · 198.19.199.1</text>
+<text x="645" y="92" text-anchor="end" class="port">198.19.199.2 · Ethernet0</text>
+<use href="#router" x="120" y="70"/>
+<use href="#router" x="680" y="70"/>
+<g text-anchor="middle">
+  <text x="120" y="116" class="name">R1</text>
+  <text x="120" y="138" class="note">LoopBack190 · 198.19.199.11/32</text>
+  <text x="680" y="116" class="name">R2</text>
+  <text x="680" y="138" class="note">LoopBack190 · 198.19.199.44/32</text>
+</g>
+</svg>

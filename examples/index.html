@@ -87,6 +87,12 @@
   
   
   
+<a href="../operator/02-system-services/licensing/cases/terminal-import/">通过 Console 续期</a>
+
+  
+  
+  
+  
 <a href="../operator/02-system-services/license/cases/signed-import/">离线授权申请与有效文件导入</a>
 
   
@@ -612,6 +618,42 @@
   
   
   
+<a href="../operator/05-dynamic-routing/ospf/cases/nbma-static-neighbors/">NBMA 静态邻居</a>
+
+  
+  
+  
+  
+<a href="../operator/05-dynamic-routing/ospf/cases/conditional-default/">按路由策略发布 OSPF 缺省路由</a>
+
+  
+  
+  
+  
+<a href="../operator/05-dynamic-routing/ospf/cases/dual-stack-authentication/">OSPF 双栈邻接认证</a>
+
+  
+  
+  
+  
+<a href="../operator/05-dynamic-routing/ospf/cases/named-keychain/">OSPF 具名密钥链与轮换</a>
+
+  
+  
+  
+  
+<a href="../operator/05-dynamic-routing/ospf/cases/virtual-link-authentication/">OSPF 虚连接 MD5 认证</a>
+
+  
+  
+  
+  
+<a href="../operator/05-dynamic-routing/ospf/cases/traffic-engineering/">OSPFv2 流量工程通告</a>
+
+  
+  
+  
+  
 <a href="../operator/05-dynamic-routing/route-policy/cases/ospf-redistribution-lifecycle/">OSPF 与 OSPFv3 重分发策略热改、撤销和恢复</a>
 
   
@@ -642,6 +684,12 @@
 
   
   
+  
+  
+<a href="../operator/05-dynamic-routing/ospfv3/cases/conditional-default/">按路由策略发布 OSPFv3 缺省路由</a>
+
+  
+  
 
     </div>
   </details>
@@ -665,6 +713,24 @@
   
   
 <a href="../operator/05-dynamic-routing/isis/cases/example-2/">Level-2 双栈邻接与路由</a>
+
+  
+  
+  
+  
+<a href="../operator/05-dynamic-routing/isis/cases/route-detail-statistics/">双栈路由详情与统计</a>
+
+  
+  
+  
+  
+<a href="../operator/05-dynamic-routing/isis/cases/traffic-engineering-segment-routing/">流量工程与 SR-MPLS</a>
+
+  
+  
+  
+  
+<a href="../operator/05-dynamic-routing/isis/cases/routing-authentication/">链路与区域认证</a>
 
   
   
@@ -694,6 +760,18 @@
 
   
   
+  
+  
+<a href="../operator/05-dynamic-routing/rip/cases/interface-authentication/">RIPv2 接口认证</a>
+
+  
+  
+  
+  
+<a href="../operator/05-dynamic-routing/rip/cases/named-keychain/">RIPv2 具名密钥链</a>
+
+  
+  
 
     </div>
   </details>
@@ -717,6 +795,12 @@
   
   
 <a href="../operator/05-dynamic-routing/ripng/cases/example-2/">RIPng 两端交换 IPv6 环回</a>
+
+  
+  
+  
+  
+<a href="../operator/05-dynamic-routing/ripng/cases/interface-prefix-filter/">双链路接口前缀过滤</a>
 
   
   
@@ -758,6 +842,18 @@
 
   
   
+  
+  
+<a href="../operator/05-dynamic-routing/bgp/cases/static-route-server/">双栈静态 eBGP 路由服务器</a>
+
+  
+  
+  
+  
+<a href="../operator/05-dynamic-routing/bgp/cases/dynamic-neighbors/">配置双栈动态 BGP 邻居</a>
+
+  
+  
 
     </div>
   </details>
@@ -793,6 +889,30 @@
   
   
 <a href="../operator/05-dynamic-routing/route-policy/cases/extended-large-filters/">VPN 路由的 RT 与大团体组合筛选</a>
+
+  
+  
+  
+  
+<a href="../operator/05-dynamic-routing/route-policy/cases/independent-policy-call/">使用独立策略筛选 BGP 入方向路由</a>
+
+  
+  
+  
+  
+<a href="../operator/05-dynamic-routing/route-policy/cases/route-acl-match/">使用 ACL 筛选双栈 BGP 路由</a>
+
+  
+  
+  
+  
+<a href="../operator/05-dynamic-routing/route-policy/cases/evpn-route-types/">按类型筛选 EVPN 路由</a>
+
+  
+  
+  
+  
+<a href="../operator/05-dynamic-routing/route-policy/cases/ospf-egress-match/">按出接口引入 OSPF 路由</a>
 
   
   
@@ -1823,6 +1943,12 @@
 
     </div>
   </details>
+  
+  
+  
+  
+<a href="../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+
   
   
   
@@ -3127,6 +3253,11 @@
 <li class="toctree-l3"><a class="reference internal" href="../operator/02-system-services/licensing/cases/license-request-validation/#id4">注意事项</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../operator/02-system-services/licensing/cases/terminal-import/">通过 Console 续期</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../operator/02-system-services/licensing/cases/terminal-import/#id1">编码和导入</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/02-system-services/licensing/cases/terminal-import/#id2">实测回显和结果</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../operator/02-system-services/license/cases/signed-import/">离线授权申请与有效文件导入</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../operator/02-system-services/license/cases/signed-import/#id2">拓扑与配置条件</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operator/02-system-services/license/cases/signed-import/#id3">完整配置与操作</a></li>
@@ -3306,27 +3437,40 @@
 <li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/ospf/cases/area-zero-adjacency/">两台设备建立 Area 0 邻接</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/ospf/cases/vpn-adjacency/">在管理 VPN 内建立独立 OSPF 邻居</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/ospf/cases/bandwidth-cost/">双栈自动成本与逻辑带宽</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/ospf/cases/nbma-static-neighbors/">NBMA 静态邻居</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/ospf/cases/conditional-default/">按路由策略发布 OSPF 缺省路由</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/ospf/cases/dual-stack-authentication/">OSPF 双栈邻接认证</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/ospf/cases/named-keychain/">OSPF 具名密钥链与轮换</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/ospf/cases/virtual-link-authentication/">OSPF 虚连接 MD5 认证</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/ospf/cases/traffic-engineering/">OSPFv2 流量工程链路通告</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/route-policy/cases/ospf-redistribution-lifecycle/">OSPF 与 OSPFv3 重分发策略热改、撤销和恢复</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="05-dynamic-routing-ospfv3/">OSPFv3（IPv6）</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/ospfv3/cases/example-2/">双节点 OSPFv3 发布 IPv6 环回</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/ospfv3/cases/lsdb-selectors/">按区域、发布者和类型查询 OSPFv3 LSDB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/ospfv3/cases/conditional-default/">按路由策略发布 OSPFv3 缺省路由</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="05-dynamic-routing-isis/">IS-IS</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/isis/cases/example-1/">在指定 VPN 启用双栈 IS-IS</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/isis/cases/example-2/">Level-2 双栈邻接与路由</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/isis/cases/route-detail-statistics/">双栈路由详情与统计</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/isis/cases/traffic-engineering-segment-routing/">IS-IS 流量工程和 SR-MPLS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/isis/cases/routing-authentication/">IS-IS 链路与区域认证</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="05-dynamic-routing-rip/">RIP（IPv4）</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/rip/cases/example-2/">RIPv2 两端交换 IPv4 前缀</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/rip/cases/redistribution-policy/">RIP 与 RIPng 按策略引入路由</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/rip/cases/interface-authentication/">RIPv2 接口认证</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/rip/cases/named-keychain/">用具名密钥链认证 RIPv2</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="05-dynamic-routing-ripng/">RIPng（IPv6）</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/ripng/cases/example-1/">配置 VPN 实例的 RIPng</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/ripng/cases/example-2/">RIPng 两端交换 IPv6 环回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/ripng/cases/interface-prefix-filter/">双链路接口前缀过滤</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="05-dynamic-routing-bgp/">BGP 与 MP-BGP</a><ul>
@@ -3334,6 +3478,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/bgp/cases/example-3/">VPN 内的双栈 BGP 邻居与前缀</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/bgp/cases/example-4/">直连 eBGP 双向发布环回地址</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/bgp/cases/received-routes/">保留并查询双栈邻居接收路由</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/bgp/cases/static-route-server/">双栈静态 eBGP 路由服务器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/bgp/cases/dynamic-neighbors/">配置双栈动态 BGP 邻居</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="routing-policy/">路由策略与过滤工具</a><ul>
@@ -3341,6 +3487,10 @@
 <li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/route-policy/cases/bgp-filter-lifecycle/">双栈 BGP 筛选与策略热改</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/route-policy/cases/vpn-route-filters/">VPNv4 与 VPNv6 路由属性筛选</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/route-policy/cases/extended-large-filters/">VPN 路由的 RT 与大团体组合筛选</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/route-policy/cases/independent-policy-call/">使用独立策略筛选 BGP 入方向路由</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/route-policy/cases/route-acl-match/">使用 ACL 筛选双栈 BGP 路由</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/route-policy/cases/evpn-route-types/">按类型筛选 EVPN 路由</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/05-dynamic-routing/route-policy/cases/ospf-egress-match/">按出接口引入 OSPF 路由</a></li>
 </ul>
 </li>
 </ul>
@@ -3772,6 +3922,12 @@
 <li class="toctree-l2"><a class="reference internal" href="09-operations-operational-reset/">清理运行状态与服务恢复</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../operator/09-operations/operational-reset/cases/example-1/">恢复 BGP 并核对邻居和业务</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operator/09-operations/operational-reset/cases/example-2/">恢复 VPP 并核对转发</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../installation/05-vpp-startup/cases/queue-reset-recovery/#id1">配置准备</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation/05-vpp-startup/cases/queue-reset-recovery/#id2">网络配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation/05-vpp-startup/cases/queue-reset-recovery/#id3">失败回退与业务验证</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../operator/09-operations/backup-support/cases/encrypted-export/">加密备份导出、SCP 传输与离线解密</a><ul>

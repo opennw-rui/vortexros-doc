@@ -87,6 +87,12 @@
   
   
   
+<a href="../../02-system-services/licensing/cases/terminal-import/">通过 Console 续期</a>
+
+  
+  
+  
+  
 <a href="../../02-system-services/license/cases/signed-import/">离线授权申请与有效文件导入</a>
 
   
@@ -612,6 +618,42 @@
   
   
   
+<a href="../../05-dynamic-routing/ospf/cases/nbma-static-neighbors/">NBMA 静态邻居</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/conditional-default/">按路由策略发布 OSPF 缺省路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/dual-stack-authentication/">OSPF 双栈邻接认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/named-keychain/">OSPF 具名密钥链与轮换</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/virtual-link-authentication/">OSPF 虚连接 MD5 认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/traffic-engineering/">OSPFv2 流量工程通告</a>
+
+  
+  
+  
+  
 <a href="../../05-dynamic-routing/route-policy/cases/ospf-redistribution-lifecycle/">OSPF 与 OSPFv3 重分发策略热改、撤销和恢复</a>
 
   
@@ -642,6 +684,12 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/ospfv3/cases/conditional-default/">按路由策略发布 OSPFv3 缺省路由</a>
+
+  
+  
 
     </div>
   </details>
@@ -665,6 +713,24 @@
   
   
 <a href="../../05-dynamic-routing/isis/cases/example-2/">Level-2 双栈邻接与路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/route-detail-statistics/">双栈路由详情与统计</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/traffic-engineering-segment-routing/">流量工程与 SR-MPLS</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/routing-authentication/">链路与区域认证</a>
 
   
   
@@ -694,6 +760,18 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/rip/cases/interface-authentication/">RIPv2 接口认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/rip/cases/named-keychain/">RIPv2 具名密钥链</a>
+
+  
+  
 
     </div>
   </details>
@@ -717,6 +795,12 @@
   
   
 <a href="../../05-dynamic-routing/ripng/cases/example-2/">RIPng 两端交换 IPv6 环回</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ripng/cases/interface-prefix-filter/">双链路接口前缀过滤</a>
 
   
   
@@ -758,6 +842,18 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/bgp/cases/static-route-server/">双栈静态 eBGP 路由服务器</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/bgp/cases/dynamic-neighbors/">配置双栈动态 BGP 邻居</a>
+
+  
+  
 
     </div>
   </details>
@@ -793,6 +889,30 @@
   
   
 <a href="../../05-dynamic-routing/route-policy/cases/extended-large-filters/">VPN 路由的 RT 与大团体组合筛选</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/independent-policy-call/">使用独立策略筛选 BGP 入方向路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/route-acl-match/">使用 ACL 筛选双栈 BGP 路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/evpn-route-types/">按类型筛选 EVPN 路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/ospf-egress-match/">按出接口引入 OSPF 路由</a>
 
   
   
@@ -1823,6 +1943,12 @@
 
     </div>
   </details>
+  
+  
+  
+  
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+
   
   
   
@@ -3117,9 +3243,27 @@
 <section id="id1">
 <h2>邻居与邻居组<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p>在 BGP 视图定义传输邻居和组，在 <code class="docutils literal notranslate"><span class="pre">l2vpn-family</span> <span class="pre">evpn</span></code> 下用 <code class="docutils literal notranslate"><span class="pre">peer</span> <span class="pre">ADDRESS</span> <span class="pre">enable</span></code> 或 <code class="docutils literal notranslate"><span class="pre">peer</span> <span class="pre">GROUP</span> <span class="pre">enable</span></code> 激活 EVPN。普通单播族中的启用不代替 EVPN 激活。<code class="docutils literal notranslate"><span class="pre">peer</span> <span class="pre">?</span></code> 和 Tab 读取当前 BGP 实例中已有的邻居与组；同一组用于其他地址族时，各族分别启用或撤销。删除仍有成员的组前，先解除成员引用；用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">evpn</span> <span class="pre">peer</span></code> 确认实际 EVPN 会话，不能仅以配置命令无报错判断已经建立。</p>
-</section>
 <section id="id2">
-<h2>业务对象与工作原理<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<h3>限制从 EVPN 邻居接收的路由<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>在 <code class="docutils literal notranslate"><span class="pre">l2vpn-family</span> <span class="pre">evpn</span></code> 下为对端设置 <code class="docutils literal notranslate"><span class="pre">route-limit</span></code>。两台设备建立 EVPN 邻接时，以下配置把来自 198.18.244.2 的上限设为 2，提前告警阈值设为 50%，超限后 1 分钟尝试重连。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>bgp 65546
+ #
+ l2vpn-family evpn
+  peer 198.18.244.2 enable
+  peer 198.18.244.2 route-limit 2 50 idle-timeout 1
+ #
+#
+</pre></div>
+</div>
+<p>实测对端发布两条 Type-3 路由时，<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">evpn</span> <span class="pre">peer</span></code> 显示如下。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>198.18.244.2    4       65556       12       12     0  00:00:20      Established       2
+</pre></div>
+</div>
+<p>第三条路由使邻居进入 <code class="docutils literal notranslate"><span class="pre">Idle</span> <span class="pre">(PfxCt)</span></code>。让对端撤销额外路由后，用相同命令确认邻居定时恢复，再用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">evpn</span> <span class="pre">all</span> <span class="pre">routing-table</span> <span class="pre">inclusive-route</span></code> 核对 Type-3 路由。实测恢复后，VXLAN 对端 198.51.100.182 三次探测均收到回复。用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">peer</span> <span class="pre">198.18.244.2</span> <span class="pre">route-limit</span></code> 移除当前地址族的限制。</p>
+</section>
+</section>
+<section id="id3">
+<h2>业务对象与工作原理<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>对象</p></th>
@@ -3152,8 +3296,8 @@
 </table>
 <p>EVPN 使用 BGP 传递业务可达信息。二层业务的 MAC 学习、广播复制和三层租户前缀分别核对，不能只看 BGP 会话。基本机制参见 <a class="reference external" href="https://www.rfc-editor.org/rfc/rfc7432.html">RFC 7432</a>，VXLAN 覆盖网络的对应关系参见 <a class="reference external" href="https://www.rfc-editor.org/rfc/rfc8365.html">RFC 8365</a>。</p>
 </section>
-<section id="id3">
-<h2>路由类型与场景选择<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<section id="id4">
+<h2>路由类型与场景选择<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>类型或机制</p></th>
@@ -3182,8 +3326,8 @@
 </table>
 <p>Type-5 的协议说明见 <a class="reference external" href="https://www.rfc-editor.org/rfc/rfc9136.html">RFC 9136</a>。本手册各案例明确各自的地址族、网关和多归属条件；协议中存在某种扩展不表示所有扩展都已在设备中提供。</p>
 </section>
-<section id="id4">
-<h2>验证顺序与注意事项<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<section id="id5">
+<h2>验证顺序与注意事项<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <p>按“底层 VTEP 路由 → EVPN 邻居 → 对应路由类型与 RT → 本地 MAC/邻居/租户路由 → 客户双向业务”核对。撤销端点后同时观察本地学习项、BGP 通告和远端表项；MAC 迁移时确认远端更新到新位置。二层环路与多归属的分割机制分别规划，不用 STP 自动替代 EVPN 的 DF 与分割行为。</p>
 </section>
 </section>

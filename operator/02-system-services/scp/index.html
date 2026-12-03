@@ -87,6 +87,12 @@
   
   
   
+<a href="../licensing/cases/terminal-import/">通过 Console 续期</a>
+
+  
+  
+  
+  
 <a href="../license/cases/signed-import/">离线授权申请与有效文件导入</a>
 
   
@@ -612,6 +618,42 @@
   
   
   
+<a href="../../05-dynamic-routing/ospf/cases/nbma-static-neighbors/">NBMA 静态邻居</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/conditional-default/">按路由策略发布 OSPF 缺省路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/dual-stack-authentication/">OSPF 双栈邻接认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/named-keychain/">OSPF 具名密钥链与轮换</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/virtual-link-authentication/">OSPF 虚连接 MD5 认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/traffic-engineering/">OSPFv2 流量工程通告</a>
+
+  
+  
+  
+  
 <a href="../../05-dynamic-routing/route-policy/cases/ospf-redistribution-lifecycle/">OSPF 与 OSPFv3 重分发策略热改、撤销和恢复</a>
 
   
@@ -642,6 +684,12 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/ospfv3/cases/conditional-default/">按路由策略发布 OSPFv3 缺省路由</a>
+
+  
+  
 
     </div>
   </details>
@@ -665,6 +713,24 @@
   
   
 <a href="../../05-dynamic-routing/isis/cases/example-2/">Level-2 双栈邻接与路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/route-detail-statistics/">双栈路由详情与统计</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/traffic-engineering-segment-routing/">流量工程与 SR-MPLS</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/routing-authentication/">链路与区域认证</a>
 
   
   
@@ -694,6 +760,18 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/rip/cases/interface-authentication/">RIPv2 接口认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/rip/cases/named-keychain/">RIPv2 具名密钥链</a>
+
+  
+  
 
     </div>
   </details>
@@ -717,6 +795,12 @@
   
   
 <a href="../../05-dynamic-routing/ripng/cases/example-2/">RIPng 两端交换 IPv6 环回</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ripng/cases/interface-prefix-filter/">双链路接口前缀过滤</a>
 
   
   
@@ -758,6 +842,18 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/bgp/cases/static-route-server/">双栈静态 eBGP 路由服务器</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/bgp/cases/dynamic-neighbors/">配置双栈动态 BGP 邻居</a>
+
+  
+  
 
     </div>
   </details>
@@ -793,6 +889,30 @@
   
   
 <a href="../../05-dynamic-routing/route-policy/cases/extended-large-filters/">VPN 路由的 RT 与大团体组合筛选</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/independent-policy-call/">使用独立策略筛选 BGP 入方向路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/route-acl-match/">使用 ACL 筛选双栈 BGP 路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/evpn-route-types/">按类型筛选 EVPN 路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/ospf-egress-match/">按出接口引入 OSPF 路由</a>
 
   
   
@@ -1823,6 +1943,12 @@
 
     </div>
   </details>
+  
+  
+  
+  
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+
   
   
   
@@ -3154,6 +3280,21 @@ cmp<span class="w"> </span>test.txt<span class="w"> </span>test-returned.txt
 </pre></div>
 </div>
 <p>文件传输使用该账户的 Linux 文件权限。相对路径从账户家目录解析。执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">scp</span> <span class="pre">server</span> <span class="pre">enable</span></code> 并提交后，新 SCP 请求会被拒绝。STelnet 和 SCP 都关闭时，SSH 停止监听。 <a class="reference external" href="https://man.openbsd.org/scp">OpenSSH scp 手册</a></p>
+<section id="image-exchange-directory">
+<span id="id4"></span><h3>系统软件交换目录<a class="headerlink" href="#image-exchange-directory" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">/vortexros/install</span></code> 用于交换系统软件和运维文件。启用且已完成密码修改的本地 Level 3 用户可在新登录会话中使用该目录，Level 1 和 Level 2 不获得该目录的写权限。逐文件访问仍遵守文件自身的属主和权限。启动配置与生效授权继续使用各自受保护的目录。</p>
+<p>下列实测节选来自 Level 3 管理员会话。三行权限按命令顺序对应各路径，最后一行表示当前用户有交换目录写权限。</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>stat<span class="w"> </span>-c<span class="w"> </span><span class="s2">"%a %U %G"</span><span class="w"> </span>/vortexros<span class="w"> </span>/vortexros/config<span class="w"> </span>/vortexros/install
+<span class="nb">test</span><span class="w"> </span>-w<span class="w"> </span>/vortexros/install<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span>TRANSFER_WRITE_OK
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>755 root root
+700 root root
+2770 root vortexros-transfer
+TRANSFER_WRITE_OK
+</pre></div>
+</div>
+</section>
 </section>
 <section id="display">
 <h2>Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
@@ -3166,8 +3307,8 @@ SCP server                : Enable
 </pre></div>
 </div>
 </section>
-<section id="id4">
-<h2>注意事项<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<section id="id5">
+<h2>注意事项<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">scp</span> <span class="pre">server</span> <span class="pre">enable</span></code> 提交后拒绝新的传输。改变服务、端口或用户权限后用新连接验证；已建立会话不能代替新连接测试。不要向无写入权限的系统目录上传文件。STelnet、SCP 都关闭时 SSH 不监听。</p>
 <p><a class="reference internal" href="../../09-operations/backup-support/cases/encrypted-export/"><span class="std std-doc">加密备份与 SCP 完整实测案例</span></a>：含家目录中转、受保护目录权限、实际归档与离线解密。</p>
 </section>

@@ -87,6 +87,12 @@
   
   
   
+<a href="../../02-system-services/licensing/cases/terminal-import/">通过 Console 续期</a>
+
+  
+  
+  
+  
 <a href="../../02-system-services/license/cases/signed-import/">离线授权申请与有效文件导入</a>
 
   
@@ -612,6 +618,42 @@
   
   
   
+<a href="../ospf/cases/nbma-static-neighbors/">NBMA 静态邻居</a>
+
+  
+  
+  
+  
+<a href="../ospf/cases/conditional-default/">按路由策略发布 OSPF 缺省路由</a>
+
+  
+  
+  
+  
+<a href="../ospf/cases/dual-stack-authentication/">OSPF 双栈邻接认证</a>
+
+  
+  
+  
+  
+<a href="../ospf/cases/named-keychain/">OSPF 具名密钥链与轮换</a>
+
+  
+  
+  
+  
+<a href="../ospf/cases/virtual-link-authentication/">OSPF 虚连接 MD5 认证</a>
+
+  
+  
+  
+  
+<a href="../ospf/cases/traffic-engineering/">OSPFv2 流量工程通告</a>
+
+  
+  
+  
+  
 <a href="../route-policy/cases/ospf-redistribution-lifecycle/">OSPF 与 OSPFv3 重分发策略热改、撤销和恢复</a>
 
   
@@ -642,6 +684,12 @@
 
   
   
+  
+  
+<a href="../ospfv3/cases/conditional-default/">按路由策略发布 OSPFv3 缺省路由</a>
+
+  
+  
 
     </div>
   </details>
@@ -665,6 +713,24 @@
   
   
 <a href="../isis/cases/example-2/">Level-2 双栈邻接与路由</a>
+
+  
+  
+  
+  
+<a href="../isis/cases/route-detail-statistics/">双栈路由详情与统计</a>
+
+  
+  
+  
+  
+<a href="../isis/cases/traffic-engineering-segment-routing/">流量工程与 SR-MPLS</a>
+
+  
+  
+  
+  
+<a href="../isis/cases/routing-authentication/">链路与区域认证</a>
 
   
   
@@ -694,6 +760,18 @@
 
   
   
+  
+  
+<a href="../rip/cases/interface-authentication/">RIPv2 接口认证</a>
+
+  
+  
+  
+  
+<a href="../rip/cases/named-keychain/">RIPv2 具名密钥链</a>
+
+  
+  
 
     </div>
   </details>
@@ -717,6 +795,12 @@
   
   
 <a href="cases/example-2/">RIPng 两端交换 IPv6 环回</a>
+
+  
+  
+  
+  
+<a href="cases/interface-prefix-filter/">双链路接口前缀过滤</a>
 
   
   
@@ -758,6 +842,18 @@
 
   
   
+  
+  
+<a href="../bgp/cases/static-route-server/">双栈静态 eBGP 路由服务器</a>
+
+  
+  
+  
+  
+<a href="../bgp/cases/dynamic-neighbors/">配置双栈动态 BGP 邻居</a>
+
+  
+  
 
     </div>
   </details>
@@ -793,6 +889,30 @@
   
   
 <a href="../route-policy/cases/extended-large-filters/">VPN 路由的 RT 与大团体组合筛选</a>
+
+  
+  
+  
+  
+<a href="../route-policy/cases/independent-policy-call/">使用独立策略筛选 BGP 入方向路由</a>
+
+  
+  
+  
+  
+<a href="../route-policy/cases/route-acl-match/">使用 ACL 筛选双栈 BGP 路由</a>
+
+  
+  
+  
+  
+<a href="../route-policy/cases/evpn-route-types/">按类型筛选 EVPN 路由</a>
+
+  
+  
+  
+  
+<a href="../route-policy/cases/ospf-egress-match/">按出接口引入 OSPF 路由</a>
 
   
   
@@ -1823,6 +1943,12 @@
 
     </div>
   </details>
+  
+  
+  
+  
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+
   
   
   
@@ -3154,8 +3280,48 @@
 <p>RIPng 视图支持 <code class="docutils literal notranslate"><span class="pre">import-route</span> <span class="pre">PROTOCOL</span> <span class="pre">route-policy</span> <span class="pre">NAME</span> <span class="pre">cost</span> <span class="pre">N</span></code>。策略使用 IPv6 前缀条件；IPv4 前缀或 BGP 专有 AS_Path、community、local-preference 不能用于该引入。先创建策略，再引用；<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">import-route</span> <span class="pre">PROTOCOL</span></code> 撤销对应来源及其引入选项。</p>
 <p>RIPng 的下一跳通常为链路本地地址，必须连同出接口验证。<a class="reference internal" href="../rip/cases/redistribution-policy/"><span class="std std-doc">RIP/RIPng 策略引入案例</span></a>提供双栈完整配置、实际路由及业务结果，并说明策略修改后的老化时序。</p>
 </section>
+<section id="ipv6">
+<h3>用 IPv6 前缀列表过滤路由<a class="headerlink" href="#ipv6" title="Link to this heading"></a></h3>
+<p>在 RIPng 视图配置 <code class="docutils literal notranslate"><span class="pre">filter-policy</span> <span class="pre">ipv6-prefix</span> <span class="pre">NAME</span> <span class="pre">import</span></code> 过滤收到的路由，或用 <code class="docutils literal notranslate"><span class="pre">export</span></code> 过滤发给邻居的路由。命令末尾可以指定当前 VPN 的三层接口，只过滤该接口的相应方向。没有接口名时，策略应用于整个 RIPng 进程。同一方向设有两种范围的策略时，路由须同时匹配。先建立包含规则的 IPv6 前缀列表，再绑定。为其他前缀保留通告时，列表须包含允许这些前缀的规则。</p>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">this</span></code> 查看绑定，使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ripng</span> <span class="pre">1</span> <span class="pre">route</span> <span class="pre">PREFIX</span></code> 在接收设备查看指定前缀及出接口。出方向过滤需到对端核对。入方向策略改变后，等待此前学习的路径老化，再查看路由和实际转发。使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter-policy</span> <span class="pre">ipv6-prefix</span> <span class="pre">NAME</span> <span class="pre">import</span> <span class="pre">IF</span></code> 或相应的 <code class="docutils literal notranslate"><span class="pre">export</span></code> 命令撤销原接口绑定；撤销进程级策略时省略接口。</p>
+<p><a class="reference internal" href="cases/interface-prefix-filter/"><span class="std std-doc">双链路接口前缀过滤案例</span></a>给出两端配置、出接口验证和撤销步骤。</p>
+</section>
+<section id="ospfv3">
+<h3>从 OSPFv3 引入路由<a class="headerlink" href="#ospfv3" title="Link to this heading"></a></h3>
+<p>拓扑为 OSPFv3 路由器的 Ethernet0 接边界路由器的 Ethernet0，边界的 Ethernet1 接 RIPng 路由器的 Ethernet0。边界先从 OSPFv3 学到源路由，RIPng 进程再将它发布给下游。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>ripng 1
+ network 2001:db8:186:13::/64
+ import-route ospfv3 cost 5
+#
+</pre></div>
+</div>
+<p>在下游查询 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span> <span class="pre">2001:db8:186::2</span> <span class="pre">128</span></code>。接收路由器增加入方向开销 1，实测如下。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Destination  : 2001:db8:186::2                         PrefixLength : 128
+Cost         : 6                                       Protocol     : RIP
+</pre></div>
+</div>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">ping</span> <span class="pre">ipv6</span> <span class="pre">-c</span> <span class="pre">3</span> <span class="pre">2001:db8:186::2</span></code> 验证。实测三个报文收到回复。执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">import-route</span> <span class="pre">ospfv3</span></code> 后，复查下游路由已撤销。旧配置的 <code class="docutils literal notranslate"><span class="pre">import-route</span> <span class="pre">ospf</span></code> 仍可加载。</p>
+</section>
 <section id="case-verification-05-dynamic-routing-ripng">
-<span id="id6"></span><h3>通用验证<a class="headerlink" href="#case-verification-05-dynamic-routing-ripng" title="Link to this heading"></a></h3>
+<span id="id6"></span><h3>查询邻居与指定目的路由<a class="headerlink" href="#case-verification-05-dynamic-routing-ripng" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ripng</span> <span class="pre">2</span> <span class="pre">neighbor</span></code> 中的邻居使用链路本地 IPv6 地址。加 <code class="docutils literal notranslate"><span class="pre">verbose</span></code> 查看每个更新源的错误包数、错误路由数和优先级。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ripng</span> <span class="pre">2</span> <span class="pre">route</span> <span class="pre">PREFIX</span></code> 精确核对学习到的 IPv6 前缀，也可在地址后输入独立的前缀长度。要核对 RIPng 数据库，可使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ripng</span> <span class="pre">2</span> <span class="pre">database</span> <span class="pre">PREFIX</span></code>。</p>
+<p>两台设备通过 Ethernet0 直连并运行进程 1。接收设备从邻居的链路本地地址学习到对端 LoopBack 前缀，实际回显如下。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ripng 1 neighbor verbose
+RIPng Process 1, VPN-Instance Public
+Neighbor                                BadPackets BadRoutes Distance Last Update
+fe80::5054:ff:fe56:0                             0         0      100 00:00:01
+Total Neighbors: 1
+
+&lt;VortexROS&gt; display ripng 1 route 2001:db8:243:1::1/128
+RIPng Process 1 Routing Table
+Destination/Mask                            Cost  NextHop                                  Interface/Source       Tag  TimeLeft
+2001:db8:243:1::1/128                       2     fe80::5054:ff:fe56:0                     Ethernet0              0    00:19
+Total Routes: 1
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h3>通用验证<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display ripng 2 route
 display ipv6 routing-table vpn-instance BLUE
 </pre></div>
@@ -3165,7 +3331,7 @@ display ipv6 routing-table vpn-instance BLUE
 <p>实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。</p>
 </section>
 <section id="recorded-result-05-dynamic-routing-ripng">
-<span id="id7"></span><h3>运行查询实测节选<a class="headerlink" href="#recorded-result-05-dynamic-routing-ripng" title="Link to this heading"></a></h3>
+<span id="id8"></span><h3>运行查询实测节选<a class="headerlink" href="#recorded-result-05-dynamic-routing-ripng" title="Link to this heading"></a></h3>
 <p>三节点拓扑实际 RIPng 路由回显，使用进程 11。核对前缀、跳数和所在接口。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ripng 11 route
 RIPng Process 11 Routing Table
@@ -3177,9 +3343,26 @@ Total Routes: 2
 </div>
 <p><span id="precautions"></span></p>
 </section>
-</section>
 <section id="section-operator-05-dynamic-routing-ripng-4">
-<span id="id8"></span><h2>注意事项<a class="headerlink" href="#section-operator-05-dynamic-routing-ripng-4" title="Link to this heading"></a></h2>
+<span id="id9"></span><h3>发布缺省路由和汇总前缀<a class="headerlink" href="#section-operator-05-dynamic-routing-ripng-4" title="Link to this heading"></a></h3>
+<p>在 RIPng 进程视图配置 <code class="docutils literal notranslate"><span class="pre">default-route</span> <span class="pre">originate</span></code> 可以显式发布 <code class="docutils literal notranslate"><span class="pre">::/0</span></code>。要以本机静态缺省路由为条件，配置 <code class="docutils literal notranslate"><span class="pre">import-route</span> <span class="pre">static</span> <span class="pre">route-policy</span> <span class="pre">NAME</span></code>，并精确匹配 <code class="docutils literal notranslate"><span class="pre">::/0</span></code>。观察接收端在源缺省路由出现或撤销后对应变化。</p>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">aggregate-address</span> <span class="pre">2001:db8:83::/48</span></code> 生成汇总。当前实际部署中在撤销汇总后，发送端恢复被覆盖的明细，接收端旧汇总会按 RIPng 的路由超时设置老化。分别检查汇总与实际目的前缀。以下是双设备实测中汇总存在时的路由表节选。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>         Destinations : 1         Routes : 1
+
+Destination  : 2001:db8:83::                           PrefixLength : 48
+NextHop      : fe80::5054:ff:fe56:100                  Preference   : 100
+Cost         : 2                                       Protocol     : RIP
+</pre></div>
+</div>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display ipv6 routing-table :: 0
+display ipv6 routing-table 2001:db8:83:: 48
+display ipv6 routing-table 2001:db8:83:1::2 128
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id10">
+<h2>注意事项<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
 <p>核对启用的 IPv6 接口、链路本地下一跳及 VPN。变更通告后等待更新再查询。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-05-dynamic-routing-ripng">配置准备</a></p>

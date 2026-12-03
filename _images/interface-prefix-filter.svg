@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="190" viewBox="0 0 660 190" role="img" aria-labelledby="title">
+  <title id="title">R1 与 R2 的两条 RIPng 链路</title>
+  <rect x="0" y="0" width="660" height="190" rx="8" fill="#f4f8fb"/>
+  <g fill="#e1edf6" stroke="#397097" stroke-width="2">
+    <rect x="20" y="38" width="116" height="116" rx="10"/>
+    <rect x="524" y="38" width="116" height="116" rx="10"/>
+  </g>
+  <g stroke="#41657e" stroke-width="2">
+    <path d="M136 65H524"/>
+    <path d="M136 127H524"/>
+  </g>
+  <g fill="#18384f" font-family="sans-serif" text-anchor="middle">
+    <g font-size="23" font-weight="700">
+      <text x="78" y="105">R1</text>
+      <text x="582" y="105">R2</text>
+    </g>
+    <g font-size="14">
+      <text x="184" y="55">Ethernet0</text>
+      <text x="476" y="55">Ethernet0</text>
+      <text x="184" y="117">Ethernet1</text>
+      <text x="476" y="117">Ethernet1</text>
+      <text x="330" y="86">2001:db8:248::/64</text>
+      <text x="330" y="148">2001:db8:248:1::/64</text>
+    </g>
+  </g>
+</svg>

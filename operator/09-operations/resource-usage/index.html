@@ -87,6 +87,12 @@
   
   
   
+<a href="../../02-system-services/licensing/cases/terminal-import/">通过 Console 续期</a>
+
+  
+  
+  
+  
 <a href="../../02-system-services/license/cases/signed-import/">离线授权申请与有效文件导入</a>
 
   
@@ -612,6 +618,42 @@
   
   
   
+<a href="../../05-dynamic-routing/ospf/cases/nbma-static-neighbors/">NBMA 静态邻居</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/conditional-default/">按路由策略发布 OSPF 缺省路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/dual-stack-authentication/">OSPF 双栈邻接认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/named-keychain/">OSPF 具名密钥链与轮换</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/virtual-link-authentication/">OSPF 虚连接 MD5 认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ospf/cases/traffic-engineering/">OSPFv2 流量工程通告</a>
+
+  
+  
+  
+  
 <a href="../../05-dynamic-routing/route-policy/cases/ospf-redistribution-lifecycle/">OSPF 与 OSPFv3 重分发策略热改、撤销和恢复</a>
 
   
@@ -642,6 +684,12 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/ospfv3/cases/conditional-default/">按路由策略发布 OSPFv3 缺省路由</a>
+
+  
+  
 
     </div>
   </details>
@@ -665,6 +713,24 @@
   
   
 <a href="../../05-dynamic-routing/isis/cases/example-2/">Level-2 双栈邻接与路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/route-detail-statistics/">双栈路由详情与统计</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/traffic-engineering-segment-routing/">流量工程与 SR-MPLS</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/isis/cases/routing-authentication/">链路与区域认证</a>
 
   
   
@@ -694,6 +760,18 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/rip/cases/interface-authentication/">RIPv2 接口认证</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/rip/cases/named-keychain/">RIPv2 具名密钥链</a>
+
+  
+  
 
     </div>
   </details>
@@ -717,6 +795,12 @@
   
   
 <a href="../../05-dynamic-routing/ripng/cases/example-2/">RIPng 两端交换 IPv6 环回</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/ripng/cases/interface-prefix-filter/">双链路接口前缀过滤</a>
 
   
   
@@ -758,6 +842,18 @@
 
   
   
+  
+  
+<a href="../../05-dynamic-routing/bgp/cases/static-route-server/">双栈静态 eBGP 路由服务器</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/bgp/cases/dynamic-neighbors/">配置双栈动态 BGP 邻居</a>
+
+  
+  
 
     </div>
   </details>
@@ -793,6 +889,30 @@
   
   
 <a href="../../05-dynamic-routing/route-policy/cases/extended-large-filters/">VPN 路由的 RT 与大团体组合筛选</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/independent-policy-call/">使用独立策略筛选 BGP 入方向路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/route-acl-match/">使用 ACL 筛选双栈 BGP 路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/evpn-route-types/">按类型筛选 EVPN 路由</a>
+
+  
+  
+  
+  
+<a href="../../05-dynamic-routing/route-policy/cases/ospf-egress-match/">按出接口引入 OSPF 路由</a>
 
   
   
@@ -1823,6 +1943,12 @@
 
     </div>
   </details>
+  
+  
+  
+  
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+
   
   
   
@@ -3180,10 +3306,67 @@ display dataplane memory
 </pre></div>
 </div>
 <p>比较各核心占用、近期历史与 VPP 工作线程及内存分配。按需要对照接口吞吐和丢包变化。</p>
+</section>
+<section id="id8">
+<h3>设备、CPU 缓存与温度<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>命令</p></th>
+<th class="head"><p>查询结果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">device</span></code></p></td>
+<td><p>设备平台与 CPU 型号。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">device</span> <span class="pre">fan</span></code></p></td>
+<td><p>平台提供的风扇转速。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">device</span> <span class="pre">power</span></code></p></td>
+<td><p>平台提供的电源类型和状态。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">cpu-usage</span> <span class="pre">cache</span></code></p></td>
+<td><p>各级缓存的类型、容量和共享 CPU。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">cpu-usage</span> <span class="pre">temperature</span></code></p></td>
+<td><p>CPU 当前温度，以及 3 分钟和 5 分钟平均温度。相应窗口缺少读数时显示 <code class="docutils literal notranslate"><span class="pre">Unavailable</span></code>。</p></td>
+</tr>
+</tbody>
+</table>
+<p>下列为当前版本在同一台 QEMU 虚拟机上取得的实测节选。该平台提供缓存信息，未提供风扇、电源及温度读数。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display device
+Device hardware
+  Platform: QEMU Standard PC (Q35 + ICH9, 2009)
+  CPU: Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz
+
+&lt;VortexROS&gt; display cpu-usage cache
+CPU cache
+Level  Type         Size    Shared CPUs
+L1     Data         32K     0
+L1     Instruction  32K     0
+L2     Unified      4096K   0
+L3     Unified      16384K  0-3
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display device fan
+Fan  Speed
+Unavailable
+
+&lt;VortexROS&gt; display device power
+Power supply  Type  State
+Unavailable
+
+&lt;VortexROS&gt; display cpu-usage temperature
+CPU package temperature
+  Current: Unavailable
+  3-minute average: Unavailable
+  5-minute average: Unavailable
+</pre></div>
+</div>
 <p><span id="observed"></span></p>
 </section>
 <section id="r4-result-operator-09-operations-resource-usage">
-<span id="id8"></span><h3>CPU 和内存的实测回显<a class="headerlink" href="#r4-result-operator-09-operations-resource-usage" title="Link to this heading"></a></h3>
+<span id="id9"></span><h3>CPU 和内存的实测回显<a class="headerlink" href="#r4-result-operator-09-operations-resource-usage" title="Link to this heading"></a></h3>
 <p>示例设备虚拟机在启动后不久查询。当前和五秒利用率已有读数，一分钟、五分钟的采样窗口尚未填满。内存量和比例以当前设备为准。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display cpu-usage
 CPU utilization statistics at 2026-11-26 20:57:44.857
@@ -3204,15 +3387,15 @@ Memory Using Percentage Is: 39%
 </section>
 </section>
 <section id="section-operator-09-operations-resource-usage-6">
-<span id="id9"></span><h2>注意事项<a class="headerlink" href="#section-operator-09-operations-resource-usage-6" title="Link to this heading"></a></h2>
+<span id="id10"></span><h2>注意事项<a class="headerlink" href="#section-operator-09-operations-resource-usage-6" title="Link to this heading"></a></h2>
 <p>比较结果时采用一致的时间窗和流量负载。仅在 VPP 运行时查看相应数据面统计。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-09-operations-resource-usage">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-09-operations-resource-usage">验证配置</a></p>
 </section>
-<section id="id10">
-<h2>当前版本资源查询实测<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<section id="id11">
+<h2>当前版本资源查询实测<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
 <p>以下来自同一台已安装的当前版本虚拟机。数值反映该次采样，不是吞吐基准。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display cpu-usage
 CPU utilization statistics at 2026-11-29 15:38:24.053
