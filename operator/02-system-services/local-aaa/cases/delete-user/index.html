@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3246,7 +3246,7 @@
 <span class="na">return</span>
 </pre></div>
 </div>
-<p>设置口令时在 AAA 视图执行 <code class="docutils literal notranslate"><span class="pre">local-user</span> <span class="pre">qa-cleanup</span> <span class="pre">password</span> <span class="pre">irreversible-cipher</span></code>，按两次提示输入同一个符合要求的口令，不把明文写进命令历史。提交后查询；再进入 AAA 执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">local-user</span> <span class="pre">qa-cleanup</span></code>，提交后再次查询。</p>
+<p>在 AAA 视图执行 <code class="docutils literal notranslate"><span class="pre">local-user</span> <span class="pre">qa-cleanup</span> <span class="pre">password</span> <span class="pre">irreversible-cipher</span></code>，按两次提示输入相同口令。提交后查询该用户，然后回到 AAA 视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">local-user</span> <span class="pre">qa-cleanup</span></code>，提交并查询用户是否已删除。</p>
 </section>
 <section id="id4">
 <h2>实测结果<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>

@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3263,7 +3263,7 @@
 </tr>
 </tbody>
 </table>
-<p>IPv4 中继使用的 <code class="docutils literal notranslate"><span class="pre">giaddr</span></code> 是服务器识别客户端链路的重要字段。单纯从中继 Ping 通服务器，只能证明单向 IP 条件；还需在客户端看到 ACK 后的有效租约。重叠地址接入不同 VPN 时，按对应实例分别检查池和返回路径。</p>
+<p>IPv4 DHCP 服务器使用 <code class="docutils literal notranslate"><span class="pre">giaddr</span></code> 识别客户端链路。核对服务器路径后，在客户端确认收到 ACK 并安装有效租约。不同 VPN 存在重叠地址时，分别检查各实例的地址池和回程路径。</p>
 <p><span id="examples"></span></p>
 </section>
 </section>

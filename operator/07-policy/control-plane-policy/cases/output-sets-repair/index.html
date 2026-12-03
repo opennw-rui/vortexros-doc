@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3235,7 +3235,7 @@
 <section id="id2">
 <h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p><img alt="本机出口访问测试服务器" src="../../../../../_images/output-sets-repair.svg" /></p>
-<p>R1 使用 Linux 后端，Ethernet102 连接服务器 Ethernet0。R1 地址为 192.0.2.1/24、fd00:200::1/64；服务器使用 192.0.2.2/.3 和 fd00:200::2/::3。服务器运行 UDP Echo，端口 19090；19091 仅作为集合的另一个成员，不代表该端口已启动服务。使用独立 Console。这里的 output 处理本机发出的报文，不是 VPP 业务转发接口的出向 ACL。</p>
+<p>R1 使用 Linux 数据面，Ethernet102 连接服务器 Ethernet0。R1 使用 <code class="docutils literal notranslate"><span class="pre">192.0.2.1/24</span></code> 和 <code class="docutils literal notranslate"><span class="pre">fd00:200::1/64</span></code>。服务器使用 <code class="docutils literal notranslate"><span class="pre">192.0.2.2</span></code>、<code class="docutils literal notranslate"><span class="pre">192.0.2.3</span></code>、<code class="docutils literal notranslate"><span class="pre">fd00:200::2</span></code> 和 <code class="docutils literal notranslate"><span class="pre">fd00:200::3</span></code>，UDP Echo 监听 19090，19091 仅用于演示集合成员。通过独立控制台管理 R1。<code class="docutils literal notranslate"><span class="pre">output</span></code> 处理设备本机发出的报文。</p>
 </section>
 <section id="id3">
 <h2>完整配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -3311,7 +3311,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>
 ./udp-echo<span class="w"> </span>server<span class="w"> </span>udp6<span class="w"> </span><span class="s1">'[fd00:200::2]:19090'</span>
 </pre></div>
 </div>
-<p>R1 在 Linux 维护终端运行两个客户端命令。命令中的源端口 46300 用于本次探测，不代表受管服务监听端口：</p>
+<p>在 R1 的 Linux 维护终端运行以下客户端命令。46300 是探测请求的源端口。</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>./udp-echo<span class="w"> </span>client<span class="w"> </span>udp4<span class="w"> </span><span class="m">192</span>.0.2.2:19090<span class="w"> </span><span class="m">46300</span><span class="w"> </span>set-pass<span class="w"> </span><span class="m">2</span>
 ./udp-echo<span class="w"> </span>client<span class="w"> </span>udp6<span class="w"> </span><span class="s1">'[fd00:200::2]:19090'</span><span class="w"> </span><span class="m">46300</span><span class="w"> </span>set-pass<span class="w"> </span><span class="m">2</span>
 </pre></div>
@@ -3321,7 +3321,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>
 <section id="id4">
 <h2>动作切换与实测<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <p>在各地址族的 output / rule 10 视图，分别配置 <code class="docutils literal notranslate"><span class="pre">action</span> <span class="pre">drop</span></code>、<code class="docutils literal notranslate"><span class="pre">action</span> <span class="pre">reject</span></code>、<code class="docutils literal notranslate"><span class="pre">action</span> <span class="pre">limit</span> <span class="pre">rate</span> <span class="pre">1</span> <span class="pre">kbps</span> <span class="pre">burst</span> <span class="pre">64</span> <span class="pre">bytes</span></code>、<code class="docutils literal notranslate"><span class="pre">action</span> <span class="pre">permit</span></code> 并提交。Drop 静默丢弃，Reject 主动拒绝；本机发包可能在发送阶段直接收到权限错误。限速的超过部分被丢弃，并非排队整形。初始 permit 阶段，集合内两个地址均有应答。</p>
-<p>以下为每个阶段的实际计数；<code class="docutils literal notranslate"><span class="pre">statistic</span> <span class="pre">enable</span></code> 计量规则命中，不能只凭计数推断放行包数。</p>
+<p>下面列出了各阶段的规则命中计数。对照 UDP Echo 返回结果检查报文是否放行。</p>
 <section id="ipv4-drop">
 <h3>IPv4 drop<a class="headerlink" href="#ipv4-drop" title="Link to this heading"></a></h3>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display control-plane policy ip statistics chain output rule 10

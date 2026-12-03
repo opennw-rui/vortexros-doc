@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3236,7 +3236,7 @@
 <p><span id="principles"></span></p>
 <section id="section-operator-05-dynamic-routing-ospfv3-2">
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-05-dynamic-routing-ospfv3-2" title="Link to this heading"></a></h2>
-<p>OSPFv3 使用 IPv6 链路本地地址建立邻接，发布待转发的 IPv6 前缀。对端链路本地地址只在所在接口有效，因此路由表应同时显示正确的一跳地址和出接口。Full 及实包分别证明邻接和业务。</p>
+<p>OSPFv3 使用 IPv6 链路本地地址建立邻接，并发布 IPv6 前缀。对端链路本地地址只在所在接口有效，查询路由时同时核对下一跳和出接口。邻居达到 Full 后，再从业务端点检查连通性。</p>
 <p>按三层接口建立 IPv6 邻接，可用独立 VPN 的进程和不同区域组织路由。</p>
 <p>NSSA 中的外部路由通过 Type-7 通告，由区域边界路由器转换为 Type-5 后传到普通区域。需要向区域外传播的 Type-7 必须携带全局 IPv6 转发地址；仅有链路本地地址足以建立 OSPFv3 邻接，却不足以完成这种外部路由通告。转发地址位于直连网段时，它是外部路由的下一跳，远端目的前缀本身不属于该直连网段。</p>
 <section id="id2">
@@ -3251,7 +3251,7 @@
 <tbody>
 <tr class="row-even"><td><p>Router ID</p></td>
 <td><p>标识路由器，仍为 32 位标识</p></td>
-<td><p>不把 Router ID 当作接口 IPv6 地址；在同一域内保证唯一。</p></td>
+<td><p>在同一 OSPF 域内使用唯一的 Router ID。</p></td>
 </tr>
 <tr class="row-odd"><td><p>链路本地邻居</p></td>
 <td><p>在指定接口交换 OSPFv3 协议报文</p></td>
@@ -3275,7 +3275,7 @@
 </tr>
 </tbody>
 </table>
-<p>切换区域类型、撤销导入或修改策略后，应再次观察相同前缀：旧外部通告是否撤销、下一跳是否正确、实际业务是否变化。不能只重建邻接后检查一次 Full。</p>
+<p>切换区域类型、撤销导入或修改策略后，重新查询目标前缀。确认旧外部通告已撤销，并根据变更目的核对下一跳和业务连通性。</p>
 </section>
 <section id="id3">
 <h3>接口带宽与自动成本<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>

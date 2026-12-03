@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3254,22 +3254,22 @@
 <td><p>本设备案例使用 authPriv，同时进行身份认证和报文加密；两端算法及凭据需一致。</p></td>
 </tr>
 <tr class="row-even"><td><p>MIB 视图</p></td>
-<td><p>限定允许读取的对象范围，不能用“用户认证成功”推断所有 OID 都可访问。</p></td>
+<td><p>限定允许读取的对象范围。认证后仍按视图检查每个 OID 的访问权限。</p></td>
 </tr>
 <tr class="row-odd"><td><p>GET / GETNEXT / GETBULK</p></td>
 <td><p>分别读取对象或遍历表；表索引、对象可用性和访问权限分别判断。</p></td>
 </tr>
 <tr class="row-even"><td><p>Trap / Inform</p></td>
-<td><p>主动通知事件；轮询成功不等于接收端已经收到通知。Inform 还涉及确认。</p></td>
+<td><p>主动通知事件。Inform 要求接收端确认。在通知接收端核对实际收到的事件。</p></td>
 </tr>
 <tr class="row-odd"><td><p>计数与速率</p></td>
 <td><p>设备返回累计计数，网管按时间差计算速率。重启或计数不连续后不能继续按旧差值计算。</p></td>
 </tr>
 </tbody>
 </table>
-<p>查询端应优先使用 64 位字节计数，并在两次采样之间产生已知方向的业务。描述变更时比较 ifIndex、ifName、ifAlias 三项；网管低级发现的刷新周期和历史对象保留是另一层行为，不能只看图表标题就判断设备更换了索引。</p>
+<p>优先查询 64 位字节计数，并在两次采样之间发送指定方向的业务。修改描述后，比较设备返回的 ifIndex、ifName 和 ifAlias。设备查询已更新而监控图表仍显示旧描述时，检查网管发现规则的刷新周期。</p>
 <p>接口以 <code class="docutils literal notranslate"><span class="pre">ifIndex</span></code> 标识，<code class="docutils literal notranslate"><span class="pre">ifName</span></code> 是接口名，<code class="docutils literal notranslate"><span class="pre">ifAlias</span></code> 是接口描述。修改或撤销 description 会更新 <code class="docutils literal notranslate"><span class="pre">ifAlias</span></code>，不会更换同一接口的 <code class="docutils literal notranslate"><span class="pre">ifIndex</span></code>。接口改名属于接口身份变更；监控模板不应使用描述作为监控项的唯一键。</p>
-<p>物理接口提供有可信来源的入向丢弃计数；当前不提供 <code class="docutils literal notranslate"><span class="pre">ifOutDiscards</span></code>。网管将该项显示为不可用或无数据，不能将其解释为零丢包，也不能用它判断出向是否发生拥塞。</p>
+<p>网卡驱动提供入向丢弃计数时，设备会上报该值。当前出向丢弃字段 <code class="docutils literal notranslate"><span class="pre">ifOutDiscards</span></code> 未提供，网管显示为不可用或无数据。</p>
 <p><span id="examples"></span></p>
 </section>
 </section>

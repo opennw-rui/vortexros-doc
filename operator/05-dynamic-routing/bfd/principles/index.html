@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3245,7 +3245,7 @@
 <tbody>
 <tr class="row-even"><td><p>静态会话名称</p></td>
 <td><p>管理员创建的探测对象</p></td>
-<td><p>名称不等于线侧判别符，也不能直接当作动态会话的身份。</p></td>
+<td><p>关联静态与动态会话时，按接口、地址和判别符核对。</p></td>
 </tr>
 <tr class="row-odd"><td><p>动态会话</p></td>
 <td><p>路由协议等按邻居需要申请的探测</p></td>
@@ -3253,23 +3253,23 @@
 </tr>
 <tr class="row-even"><td><p>发送/接收间隔</p></td>
 <td><p>与对端协商实际探测速率</p></td>
-<td><p>本端配置值不等于最终协商值；不能仅用本端发送值计算两端检测时间。</p></td>
+<td><p>从会话查询查看协商后的间隔。</p></td>
 </tr>
 <tr class="row-odd"><td><p>检测倍数</p></td>
 <td><p>与协商间隔共同决定判 Down 的时间</p></td>
 <td><p>虚拟机调度、链路拥塞与 CPU 负载会影响过小计时的稳定性。</p></td>
 </tr>
 <tr class="row-even"><td><p>上层订阅</p></td>
-<td><p>把探测结果传给 OSPF、BGP 等使用者</p></td>
-<td><p>BFD Down 不自动证明路由已切换；需要上层启用并实际验证备用路径。</p></td>
+<td><p>将探测结果通知已启用 BFD 的 OSPF、BGP 等协议</p></td>
+<td><p>会话变为 Down 后，在相应协议中检查备用路径。</p></td>
 </tr>
 </tbody>
 </table>
-<p>验证按 <strong>会话对应关系 → Up 状态 → 断链后的 Down → 路由切换 → 实际业务恢复</strong> 的顺序进行。静态和动态会话对照时使用地址族、接口、源/目的地址与判别符，不能只按对端 IP 合并判断。</p>
+<p>先按地址族、接口、源地址、目的地址和判别符核对会话。随后观察断链前后的 Up、Down、路由切换和业务恢复。</p>
 </section>
 <section id="id3">
 <h2>单跳与多跳<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>单跳会话关联相邻链路，多跳会话沿选定的三层路径到对端。检测成功证明的是对应探测路径；故障是否触发业务切换取决于上层协议是否使用该会话。IPv6 链路本地对端必须与接口一起识别。</p>
+<p>单跳会话使用相邻链路，多跳会话沿选定的三层路径探测对端。需要故障切换时，在上层协议中启用 BFD 并检查备用路径。配置 IPv6 链路本地对端时同时指定接口。</p>
 </section>
 <section id="id4">
 <h2>状态与故障解释<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
@@ -3295,7 +3295,7 @@
 </tbody>
 </table>
 <p>异步模式下，本端接收检测时间使用对端通告的检测倍数，乘以“本端要求的最小接收间隔”与“对端期望的最小发送间隔”中的较大值。不能把本端配置的发送间隔乘以本端倍数就当成所有方向的检测时间。协商与状态机见 <a class="reference external" href="https://www.rfc-editor.org/rfc/rfc5880.html">RFC 5880</a>。</p>
-<p>接口 shutdown 会同时影响接口状态与协议可达性，适合验证路径撤销和恢复；它不能单独测出纯 BFD 超时的精确性能。测量检测耗时需要独立的报文时间戳与故障起点。</p>
+<p>用接口 <code class="docutils literal notranslate"><span class="pre">shutdown</span></code> 检查路径撤销和恢复。测量 BFD 检测耗时需单独记录故障发生时间和报文时间戳。</p>
 </section>
 </section>
 

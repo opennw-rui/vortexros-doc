@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3233,7 +3233,7 @@
 <h1>NAT 回流<a class="headerlink" href="#nat" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>功能与条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p>NAT 回流用于内侧客户端通过对外发布地址访问内侧服务器。外部客户端访问发布地址成功，并不代表内侧访问也已满足回流条件。</p>
+<p>NAT 回流支持内侧客户端通过对外发布地址访问内侧服务器。验证回流时，从内侧客户端连接发布地址。</p>
 <p>全局开关与承载发布映射的策略开关都需开启：</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>nat-policy hairpin enable
 #
@@ -3272,7 +3272,7 @@ return
 <section id="id3">
 <h2>查询与验证<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">nat-policy</span> <span class="pre">sessions</span></code> 对照原始与转换后的五元组，使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">nat-policy</span> <span class="pre">workers</span></code> 检查回流命中及失败指标。在客户端和服务器两侧确认实际地址与返回路径。</p>
-<p>分别关闭全局开关、策略开关以及撤销发布映射，使用新连接对照。需要观察已有连接时保持原会话单独验证；清会话会影响业务，不能把清理后新建的连接当作原连接保持正常的证据。</p>
+<p>检查各开关时，分别关闭全局回流、策略回流或撤销发布映射，并发起新连接。若要检查已有业务受变更的影响，请保留原会话单独观察。清理会话会中断相应连接。</p>
 <p><a class="reference internal" href="../cases/hairpin-published-service/"><span class="std std-doc">完整配置与当前版本实测</span></a>：含允许、限制、撤销与对应的真实结果。</p>
 </section>
 </section>

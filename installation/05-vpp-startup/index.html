@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../08-hardware-acceptance/">真机验收</a>
+<a href="../08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3268,7 +3268,7 @@ save
 reset dataplane
 </pre></div>
 </div>
-<p>遇到<code class="docutils literal notranslate"><span class="pre">Saved</span> <span class="pre">boot</span> <span class="pre">settings</span> <span class="pre">...</span> <span class="pre">Reboot</span> <span class="pre">is</span> <span class="pre">required</span> <span class="pre">before</span> <span class="pre">these</span> <span class="pre">settings</span> <span class="pre">can</span> <span class="pre">be</span> <span class="pre">used</span></code>时，本次只完成了引导参数暂存，尚不能据此认定端口已接管。在Console执行<code class="docutils literal notranslate"><span class="pre">reboot</span></code>，重新登录后再次执行<code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">dataplane</span></code>。初次从Linux模式切换到DPDK时尤其要核对这一阶段；只改变配置文件后先重启，并不等于已经通过激活命令写入所需引导参数。</p>
+<p>看到 <code class="docutils literal notranslate"><span class="pre">Saved</span> <span class="pre">boot</span> <span class="pre">settings</span> <span class="pre">...</span> <span class="pre">Reboot</span> <span class="pre">is</span> <span class="pre">required</span> <span class="pre">before</span> <span class="pre">these</span> <span class="pre">settings</span> <span class="pre">can</span> <span class="pre">be</span> <span class="pre">used</span></code> 时，引导参数已保存，等待重启生效。通过控制台执行 <code class="docutils literal notranslate"><span class="pre">reboot</span></code>，重新登录后再次执行 <code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">dataplane</span></code>，再用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span></code> 核对活动模式和端口归属。初次从 Linux 切换到 DPDK 时，先执行激活命令写入引导参数，再按提示重启。</p>
 <p>只有<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interfaces</span> <span class="pre">topological</span></code>中目标端口的<code class="docutils literal notranslate"><span class="pre">Active</span></code>为DPDK、驱动为实际使用的DPDK绑定驱动，并且<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span> <span class="pre">brief</span></code>与实际收发均正确，才完成接管。<code class="docutils literal notranslate"><span class="pre">Desired=dpdk</span></code>只表示配置目标。</p>
 </section>
 <section id="case-verification-installation-05-vpp-startup">

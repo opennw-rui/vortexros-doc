@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3231,7 +3231,7 @@
              
   <section id="id1">
 <h1>本地用户与口令<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
-<p>在 AAA 视图创建本地用户，设置口令、状态与接入方式。密码配置在用户可见 CFG 中保存不可逆校验值，不在手册中放真实凭据。</p>
+<p>在 AAA 视图创建本地用户，配置口令、状态和接入方式。已保存的口令在 CFG 中显示为不可逆校验值。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>配置</p></th>
@@ -3253,7 +3253,7 @@
 </tr>
 </tbody>
 </table>
-<p>用户创建、修改密码和删除后都使用独立连接核对。口令提示与公钥录入是交互流程，不把敏感输入过程改写成可以原样加载的 CFG。默认用户、首次改密与重置行为见 <a class="reference internal" href="../../../09-operations/factory-reset/"><span class="std std-doc">配置恢复</span></a>。</p>
+<p>创建用户、修改口令或删除用户后，通过新连接检查登录结果。按 CLI 提示输入口令或公钥。默认用户、首次改密与恢复出厂后的行为见 <a class="reference internal" href="../../../09-operations/factory-reset/"><span class="std std-doc">配置恢复</span></a>。</p>
 <p>配置完成后先查询目标用户，再分别验证锁定、恢复及删除后的新登录。不要从仍保持在线的旧会话推断新用户状态已经生效。</p>
 <p><a class="reference internal" href="../cases/levels-and-state/"><span class="std std-doc">本地权限与状态完整案例</span></a>。</p>
 </section>

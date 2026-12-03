@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3252,12 +3252,12 @@
 <td><p>提交对应 undo 后复查已撤销的链与真实访问。</p></td>
 </tr>
 <tr class="row-even"><td><p>本机与业务转发</p></td>
-<td><p>Linux 与 VPP 路径分开判断；本机规则命中不证明过境策略也生效。</p></td>
+<td><p>分别检查 Linux 控制面策略的命中以及 VPP 过境业务的实际转发。</p></td>
 </tr>
 </tbody>
 </table>
 <p>定时恢复会重新建立已提交配置中的受管规则，不会自动撤销刚提交的策略，也不会自动恢复到变更前的配置。变更后仍需按实际链和地址族验证访问，不能把定时恢复当作错误策略的自动回退。</p>
-<p>原生 <code class="docutils literal notranslate"><span class="pre">nft</span> <span class="pre">list</span> <span class="pre">ruleset</span></code> 可能显示名为 <code class="docutils literal notranslate"><span class="pre">policy_</span></code> 加十六进制字符串的空链。这是受管策略的配置版本标记，没有报文入口，不参与过滤，不需要手动清理。查看策略内容和命中情况仍使用对应的 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">control-plane</span> <span class="pre">policy</span></code> 查询，标记存在不代表每条规则都已正确匹配。</p>
+<p><code class="docutils literal notranslate"><span class="pre">nft</span> <span class="pre">list</span> <span class="pre">ruleset</span></code> 中名称以 <code class="docutils literal notranslate"><span class="pre">policy_</span></code> 开头的空链用于标识受管策略版本，可保留。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">control-plane</span> <span class="pre">policy</span></code> 查看已配置的规则和统计。</p>
 </section>
 
 

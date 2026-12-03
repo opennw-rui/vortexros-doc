@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3391,7 +3391,7 @@ ping ipv6 -c 3 2001:db8:240::3
 <li><p><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">description</span></code> 不删除节点的匹配条件与动作；<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">ip-prefix</span> <span class="pre">META4</span> <span class="pre">description</span></code> 不删除列表条目。IPv6 使用对应的 <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">ipv6-prefix</span></code>。</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">this</span></code> 显示已提交的当前视图；未提交修改通过 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">configuration</span> <span class="pre">candidate</span> <span class="pre">merge</span></code> 查看。</p></li>
 <li><p>描述不能作为策略引用名，也不会改变协议属性。静态路由组仍使用自己的模板参数。</p></li>
-<li><p>本案例使用普通三层静态路由，下一跳必须真实可达；仅看到配置项不能证明转发正常。</p></li>
+<li><p>确认静态路由的下一跳可达，再从业务端点探测目标地址。</p></li>
 </ul>
 </section>
 </section>

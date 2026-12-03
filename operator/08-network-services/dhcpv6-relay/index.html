@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3241,7 +3241,7 @@
 <p>支持按指定目的地址或上联接口把 IPv6 客户租约交换转发到服务端。</p>
 <section id="relay-forward-relay-reply">
 <h3>Relay-forward 与 Relay-reply<a class="headerlink" href="#relay-forward-relay-reply" title="Link to this heading"></a></h3>
-<p>客户端报文由中继封装进 Relay-forward，服务器用 Relay-reply 返回。中继信息中的客户端链路和对端地址用于交付回复；不能按 IPv4 广播的方式理解 IPv6 中继。客户端链路地址用于服务端选择业务池，服务器地址及其所属 VPN 决定上联路径。</p>
+<p>中继将客户端报文封装为 Relay-forward，服务端通过 Relay-reply 回复。服务端根据中继提供的客户端链路地址选择业务池，按回复中的对端地址交付。上联路径由服务器地址和所属 VPN 决定。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>检查项</p></th>
@@ -3258,8 +3258,8 @@
 <tr class="row-even"><td><p>回程</p></td>
 <td><p>服务器能把回复送回中继；链路本地地址还必须与正确接口共同使用。</p></td>
 </tr>
-<tr class="row-odd"><td><p>成功证据</p></td>
-<td><p>客户端地址/PD、服务端租约、中继状态与实际业务对应，而非只看 UDP 报文已发出。</p></td>
+<tr class="row-odd"><td><p>验证结果</p></td>
+<td><p>在客户端检查地址和 PD，在服务端查询对应租约，在中继查询转发状态，再探测业务。</p></td>
 </tr>
 </tbody>
 </table>

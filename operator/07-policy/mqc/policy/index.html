@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3272,12 +3272,11 @@
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display traffic policy user-defined WEB-POLICY
 </pre></div>
 </div>
-<p>核对分类器、行为与 Precedence，再从实际端点发出目标业务。运行查询本身不能证明业务已命中。</p>
+<p>核对分类器、行为和 Precedence，再从业务端点发送匹配和不匹配的报文，对照实际处理结果。</p>
 </section>
 <section id="id5">
 <h2>注意事项<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <p>删除策略前先撤销接口和 VLAN 引用；删除被引用分类器或行为前先解除策略项。<code class="docutils literal notranslate"><span class="pre">commit</span></code> 激活变更，确认业务后再 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
-<p>本页的增量与撤销片段依赖前文已创建的接口、对象和功能，按所述视图追加并提交；它们不代表空设备的完整配置文件。</p>
 </section>
 </section>
 

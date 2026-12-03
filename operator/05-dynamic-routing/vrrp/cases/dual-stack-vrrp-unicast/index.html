@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3310,7 +3310,7 @@ interface Vlanif100
 return
 </pre></div>
 </div>
-<p>IPv6 <code class="docutils literal notranslate"><span class="pre">peer-ip</span></code> 使用对端 Vlanif100 的链路本地地址。上例值来自本轮实际接口；自己的设备应先配置 VLAN 和接口，再执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">interface</span> <span class="pre">Vlanif100</span></code>，互换实际地址后添加两族 Peer。IPv4 两端使用 <code class="docutils literal notranslate"><span class="pre">vrrp</span> <span class="pre">version</span> <span class="pre">v3</span></code>。</p>
+<p>IPv6 <code class="docutils literal notranslate"><span class="pre">peer-ip</span></code> 使用对端 Vlanif100 的链路本地地址。配置 VLAN 和接口后，在两端执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">interface</span> <span class="pre">Vlanif100</span></code> 取得相应地址，再互相配置双栈 Peer。IPv4 两端使用 <code class="docutils literal notranslate"><span class="pre">vrrp</span> <span class="pre">version</span> <span class="pre">v3</span></code>。</p>
 <p><strong>PC（Linux）</strong></p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.100.0.101/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0
 sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:100::101/64<span class="w"> </span>dev<span class="w"> </span>Ethernet0

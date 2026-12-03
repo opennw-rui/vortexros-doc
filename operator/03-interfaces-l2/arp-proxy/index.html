@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3266,7 +3266,7 @@
 </section>
 <section id="id4">
 <h2>注意事项<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>不要替没有实际路径的地址应答，否则终端能解析 MAC 却无法通信。撤销代理配置后，在终端清理旧邻居再重新验证；已缓存的 MAC 不能证明代理仍在响应。</p>
+<p>只为设备有转发路径的地址启用代理 ARP。撤销后清除终端上的对应邻居缓存，再发起新的 ARP 请求检查响应。</p>
 </section>
 </section>
 

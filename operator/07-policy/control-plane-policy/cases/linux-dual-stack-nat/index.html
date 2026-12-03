@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3275,7 +3275,7 @@ sysctl<span class="w"> </span>-w<span class="w"> </span>net.ipv4.ip_forward<span
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cppnat-server<span class="w"> </span>iperf3<span class="w"> </span>-s<span class="w"> </span>-p<span class="w"> </span><span class="m">19090</span>
 </pre></div>
 </div>
-<p>以下策略以 CFG 形式给出，按缩进逐层录入，<code class="docutils literal notranslate"><span class="pre">#</span></code> 是分节符。各阶段修改后执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>，全部验证后再 <code class="docutils literal notranslate"><span class="pre">save</span></code>。不将局部修改片段作为整机配置文件直接加载。</p>
+<p>先录入下方的初始策略。后续按相应视图追加或撤销配置，每次修改后执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>，全部验证后执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
 </section>
 <section id="snat-masquerade">
 <h2>显式 SNAT 与 masquerade<a class="headerlink" href="#snat-masquerade" title="Link to this heading"></a></h2>

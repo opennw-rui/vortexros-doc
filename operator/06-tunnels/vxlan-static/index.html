@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3254,7 +3254,7 @@
 </tr>
 <tr class="row-odd"><td><p>Bridge Domain</p></td>
 <td><p>限定 MAC 学习、泛洪与本地转发范围</p></td>
-<td><p>不同业务各自隔离；不把 BD 编号当作客户 VLAN。</p></td>
+<td><p>分别配置业务桥域和客户接入 VLAN。</p></td>
 </tr>
 <tr class="row-even"><td><p>VNI</p></td>
 <td><p>标识跨 IP 网络的 VXLAN 服务</p></td>
@@ -3274,7 +3274,7 @@
 </tr>
 </tbody>
 </table>
-<p>底层链路传输外层 IP/UDP/VXLAN，客户以太帧在其中承载。检查外层 Ping 只证明底层可达；完整验收还包括客户同域互通、不同业务隔离、撤销远端后的停止及恢复。</p>
+<p>底层链路传输外层 IP/UDP/VXLAN，隧道内承载客户以太帧。先检查外层地址可达，再从客户侧检查同域互通及跨业务隔离。撤销远端后复查客户流量，恢复配置后再探测。</p>
 <p><span id="examples"></span></p>
 </section>
 </section>

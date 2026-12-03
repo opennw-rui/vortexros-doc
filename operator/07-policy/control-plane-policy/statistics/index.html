@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3250,7 +3250,7 @@
 </tr>
 </tbody>
 </table>
-<p>限速的详细统计还需区分额度内与超额报文。匹配次数增加不等于服务登录成功，登录仍需现有 SSH 等服务认证。</p>
+<p>查看限速规则的额度内和超额报文计数。验证 SSH 登录时，另从客户端发起认证并检查登录结果。</p>
 <section id="id2">
 <h2>已有实测结果<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p><a class="reference internal" href="../cases/dual-stack-input/"><span class="std std-doc">双栈本机过滤案例</span></a>保留 ICMP 与 ICMPv6 拒绝规则各命中 3 包的原始查询，并展示本机被拒、过境仍通以及撤销后恢复。<a class="reference internal" href="../cases/conntrack-established-related/"><span class="std std-doc">连接状态案例</span></a>另有 forward 的 established/related 统计及链首优先级结果；两个案例分别对应不同的规则与流量。</p>

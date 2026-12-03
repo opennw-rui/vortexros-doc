@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3257,7 +3257,7 @@
 <tbody>
 <tr class="row-even"><td><p>静态会话名称</p></td>
 <td><p>管理员创建的探测对象</p></td>
-<td><p>名称不等于线侧判别符，也不能直接当作动态会话的身份。</p></td>
+<td><p>关联静态与动态会话时，按接口、地址和判别符核对。</p></td>
 </tr>
 <tr class="row-odd"><td><p>动态会话</p></td>
 <td><p>路由协议等按邻居需要申请的探测</p></td>
@@ -3265,19 +3265,19 @@
 </tr>
 <tr class="row-even"><td><p>发送/接收间隔</p></td>
 <td><p>与对端协商实际探测速率</p></td>
-<td><p>本端配置值不等于最终协商值；不能仅用本端发送值计算两端检测时间。</p></td>
+<td><p>从会话查询查看协商后的间隔。</p></td>
 </tr>
 <tr class="row-odd"><td><p>检测倍数</p></td>
 <td><p>与协商间隔共同决定判 Down 的时间</p></td>
 <td><p>虚拟机调度、链路拥塞与 CPU 负载会影响过小计时的稳定性。</p></td>
 </tr>
 <tr class="row-even"><td><p>上层订阅</p></td>
-<td><p>把探测结果传给 OSPF、BGP 等使用者</p></td>
-<td><p>BFD Down 不自动证明路由已切换；需要上层启用并实际验证备用路径。</p></td>
+<td><p>将探测结果通知已启用 BFD 的 OSPF、BGP 等协议</p></td>
+<td><p>会话变为 Down 后，在相应协议中检查备用路径。</p></td>
 </tr>
 </tbody>
 </table>
-<p>验证按 <strong>会话对应关系 → Up 状态 → 断链后的 Down → 路由切换 → 实际业务恢复</strong> 的顺序进行。静态和动态会话对照时使用地址族、接口、源/目的地址与判别符，不能只按对端 IP 合并判断。</p>
+<p>先按地址族、接口、源地址、目的地址和判别符核对会话。随后观察断链前后的 Up、Down、路由切换和业务恢复。</p>
 <p><span id="examples"></span></p>
 </section>
 </section>

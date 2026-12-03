@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3513,7 +3513,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>
 </section>
 <section id="display">
 <h2>Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下节选来自当前版本的上述业务拓扑。原始记录中的物理端口名按图整理为 EthernetX，地址、标签、计数和状态保留实测值；标签编号与邻居运行时间可能随启动顺序变化。</p>
+<p>下面是上述拓扑的查询回显，接口名与图中 EthernetX 对应。标签编号和邻居运行时间随启动顺序变化。</p>
 <p><strong>P1</strong>（节选）</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;P1&gt; display current-configuration
 #
@@ -3557,7 +3557,7 @@ Total: 18
 </section>
 <section id="id3">
 <h2>实际业务验证<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>已分别核对 Pipe 和恢复 Uniform 后的转发路径属性。下面的探测只证明业务持续可达；两段回显的返回 Hop Limit 相同，不能将其写成两种模式没有区别。</p>
+<p>分别查询 Pipe 和恢复 Uniform 后的转发路径属性。下方探测均收到回包，返回的 Hop Limit 相同。判断 TTL 模式时查看路径属性。</p>
 <p><strong>P1 Pipe</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>PING 2001:db8:104::1 (2001:db8:104::1) from 2001:db8:101::1 : 56 data bytes
 64 bytes from 2001:db8:104::1: icmp_seq=1 ttl=62 time=34.4 ms

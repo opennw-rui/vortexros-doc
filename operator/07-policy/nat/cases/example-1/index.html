@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3329,11 +3329,11 @@ Policy      Rule  Priority  Statistics  Packets  Bytes
 13:05:44.128239 IP 198.51.100.1.49021 &gt; 198.51.100.2.5201: Flags [.], ack 2, win 126, options [nop,nop,TS val 2889218574 ecr 3775894626], length 0
 </pre></div>
 </div>
-<p>本轮TCP接收字节数为 <code class="docutils literal notranslate"><span class="pre">6508249088</span></code>。源地址与策略一致。会话结束后表项可能清除，空会话表不能单独证明活动连接没有做转换。</p>
+<p>服务端接收 <code class="docutils literal notranslate"><span class="pre">6508249088</span></code> 字节，源地址与策略一致。会话表可能在连接结束后清除条目，在连接进行时查询转换地址。</p>
 </section>
 <section id="id3">
 <h2>撤销和统计<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>在R1 Ethernet1下执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">nat-policy</span> <span class="pre">INTERNET</span> <span class="pre">outbound</span></code> 并提交，重新建立连接。撤销绑定后本轮新连接仍成功，接收字节数为 <code class="docutils literal notranslate"><span class="pre">1755054080</span></code>，使用原始路由，不再依赖该策略。删除策略与地址对象前先解除接口引用。</p>
+<p>在 R1 Ethernet1 下执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">nat-policy</span> <span class="pre">INTERNET</span> <span class="pre">outbound</span></code> 并提交，重新建立连接。撤销后新连接沿原始路由到达，服务端接收 <code class="docutils literal notranslate"><span class="pre">1755054080</span></code> 字节。删除策略和地址对象前先解除接口引用。</p>
 <p>统计默认关闭，本例显式执行 <code class="docutils literal notranslate"><span class="pre">statistic</span> <span class="pre">enable</span></code>。需要重新观察命中时，可执行 <code class="docutils literal notranslate"><span class="pre">clear</span> <span class="pre">nat-policy</span> <span class="pre">counters</span></code>，确认后重建业务，再执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">nat-policy</span> <span class="pre">statistics</span> <span class="pre">name</span> <span class="pre">INTERNET</span></code>。已有连接按会话状态处理，规则热改后的验证应另建新连接。</p>
 </section>
 </section>

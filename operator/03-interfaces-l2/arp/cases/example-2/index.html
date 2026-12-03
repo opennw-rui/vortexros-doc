@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3272,7 +3272,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>
 </pre></div>
 </div>
 <p>静态表项使用本例终端MAC：A为<code class="docutils literal notranslate"><span class="pre">5254-0056-0100</span></code>，B为<code class="docutils literal notranslate"><span class="pre">5254-0056-0101</span></code>。在实际终端用<code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">link</span> <span class="pre">show</span> <span class="pre">Ethernet0</span></code>查询MAC，并同步替换R1的静态配置，不能照抄一个不属于对端的MAC。</p>
-<p>静态ARP是该桥域内的固定IPv4与MAC应答映射。它不证明终端在线，也不能用来替代完整的三层下一跳和回程检查。下方对照在终端B临时执行 <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">ip</span> <span class="pre">address</span> <span class="pre">del</span> <span class="pre">192.0.2.22/24</span> <span class="pre">dev</span> <span class="pre">Ethernet0</span></code>，排除终端自己应答ARP；终端A清除该邻居后探测目标，检查实际学习到的MAC。随后撤销静态ARP并重复查询。</p>
+<p>静态 ARP 在该桥域内提供固定的 IPv4 与 MAC 映射。下面的对照先在终端 B 执行 <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">ip</span> <span class="pre">address</span> <span class="pre">del</span> <span class="pre">192.0.2.22/24</span> <span class="pre">dev</span> <span class="pre">Ethernet0</span></code>，让终端 B 暂停对该地址的 ARP 应答。终端 A 清除缓存并探测目标，核对实际学到的 MAC。撤销静态 ARP 后重复查询。</p>
 </section>
 <section id="display">
 <h2>Display实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>

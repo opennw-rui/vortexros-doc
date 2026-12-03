@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3310,11 +3310,11 @@ return
 return
 </pre></div>
 </div>
-<p>简表是每接口摘要，不把它显示的一条地址当作接口全部地址清单。双向探测下面新增的地址，同时检查端到端基础连通性。</p>
+<p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span> <span class="pre">Ethernet0</span></code> 核对两端接口的全部地址，再双向探测本例新增的地址。</p>
 </section>
 <section id="display">
 <h2>Display 与业务实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下节选来自本页配置的当前版本实际记录；只整理命令提示符及行尾空格，未改动表项、计数或探测结果。邻居解析阶段与正式探测分开记录；正式探测要求三次全部收到。</p>
+<p>下面是本例拓扑的查询和探测结果。IPv6 简表回显使用较早的列式布局，当前简表在接口行下逐个列出地址。邻居解析后，两端各发送三个探测请求。</p>
 <section id="id4">
 <h3>附加地址生效后<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <p><strong>R1</strong></p>

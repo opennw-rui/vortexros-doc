@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3300,7 +3300,7 @@ BGP Local router ID is 192.0.2.22
 </tr>
 <tr class="row-odd"><td><p>地址族</p></td>
 <td><p>决定会话交换 IPv4、IPv6 或 VPN 等哪类路由</p></td>
-<td><p>在需要的地址族激活 peer；全局存在 peer 不等于该族已经启用。</p></td>
+<td><p>在需要交换路由的地址族下启用对应邻居。</p></td>
 </tr>
 <tr class="row-even"><td><p>路由导入/导出</p></td>
 <td><p>通过 network、import-route 和路由策略控制发布</p></td>
@@ -3308,7 +3308,7 @@ BGP Local router ID is 192.0.2.22
 </tr>
 <tr class="row-odd"><td><p>路径选择</p></td>
 <td><p>在合法且下一跳可达的路径中选择最优路由</p></td>
-<td><p>接收前缀数量不能替代最优路径、下一跳和出接口查询。</p></td>
+<td><p>查询目标前缀的优选路径、下一跳和出接口。</p></td>
 </tr>
 <tr class="row-even"><td><p>iBGP 与路由反射</p></td>
 <td><p>处理 AS 内路径传播；RR 向其客户端反射路由</p></td>
@@ -3324,7 +3324,7 @@ BGP Local router ID is 192.0.2.22
 </tr>
 </tbody>
 </table>
-<p>对等体组用于复用会话或策略设置，组属性与成员覆盖分层生效。修改组、地址族或成员参数后，分别查询受影响成员，不能只看组配置。BGP 的控制报文保护与业务接口 ACL 是不同功能，不要用业务放行结果推断邻居 TCP 已被允许。</p>
+<p>对等体组用于复用会话和策略设置。成员可在相应地址族覆盖组属性。修改后逐个查询受影响成员的配置和会话状态。邻居 TCP 流量按 BGP 控制报文保护策略检查。</p>
 <p><span id="examples"></span></p>
 </section>
 </section>
@@ -3361,7 +3361,7 @@ display ipv6 routing-table
 display bgp routing-table peer 10.0.0.2 received-routes
 </pre></div>
 </div>
-<p>IPv6 在 <code class="docutils literal notranslate"><span class="pre">ipv6-family</span> <span class="pre">unicast</span></code> 下配置对应邻居。撤销时在同一地址族使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">peer</span> <span class="pre">10.0.0.2</span> <span class="pre">keep-all-routes</span></code>，再提交。启用前的历史记录不能凭空恢复；检查新收到的更新，不把查询命令当作启用配置或重置会话的操作。</p>
+<p>IPv6 在 <code class="docutils literal notranslate"><span class="pre">ipv6-family</span> <span class="pre">unicast</span></code> 下配置对应邻居。启用后用新收到的路由更新检查接收记录。撤销 IPv4 示例时，在原地址族执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">peer</span> <span class="pre">10.0.0.2</span> <span class="pre">keep-all-routes</span></code> 并提交。</p>
 </section>
 <section id="section-operator-05-dynamic-routing-bgp-4">
 <span id="id9"></span><h3>验证与撤销<a class="headerlink" href="#section-operator-05-dynamic-routing-bgp-4" title="Link to this heading"></a></h3>

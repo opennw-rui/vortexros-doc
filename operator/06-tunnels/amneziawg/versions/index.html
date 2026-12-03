@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3233,7 +3233,7 @@
 <h1>AmneziaWG 版本差异与参数对照<a class="headerlink" href="#amneziawg" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>功能介绍<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p>AmneziaWG 的协议代际、客户端应用版本和 VortexROS 系统版本是三个不同的编号。对接时以对端实际使用的报文参数为准，不能只看应用名称。VortexROS 当前版本提供以下参数能力；本机没有 <code class="docutils literal notranslate"><span class="pre">amneziawg</span> <span class="pre">version</span></code> 命令，通过不同 Profile 表达所需的参数组合。</p>
+<p>AmneziaWG 的协议代际、客户端应用版本和 VortexROS 系统版本分别编号。对接时核对对端使用的报文参数，在 VortexROS 用 Profile 配置对应的参数组合。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>协议代际</p></th>
@@ -3264,7 +3264,7 @@
 </tr>
 </tbody>
 </table>
-<p>代际差异参考<a class="reference external" href="https://github.com/amnezia-vpn/amneziawg-tools/releases">官方工具发布记录</a>、<a class="reference external" href="https://docs.amnezia.org/documentation/amnezia-wg/">官方协议说明</a>和<a class="reference external" href="https://github.com/amnezia-vpn/amneziawg-go#configuration">官方 3.x 参数说明</a>。上表的“支持”表示当前版本提供对应的配置与报文机制，并不代表任意版本的手机、桌面客户端都已逐个互通验证。对端还须支持实际启用的参数、地址族与取值。</p>
+<p>启用参数前，确认对端支持所选参数、地址族及取值。代际差异见<a class="reference external" href="https://github.com/amnezia-vpn/amneziawg-tools/releases">官方工具发布记录</a>、<a class="reference external" href="https://docs.amnezia.org/documentation/amnezia-wg/">官方协议说明</a>和<a class="reference external" href="https://github.com/amnezia-vpn/amneziawg-go#configuration">官方 3.x 参数说明</a>。</p>
 </section>
 <section id="cli">
 <h2>参数与 CLI 对照<a class="headerlink" href="#cli" title="Link to this heading"></a></h2>
@@ -3383,7 +3383,7 @@
 return
 </pre></div>
 </div>
-<p>本段只说明代际参数，Peer、公私钥、监听端口、接口地址和路由按<a class="reference internal" href="../cases/example-1/"><span class="std std-doc">完整双端案例</span></a>配置。新 Profile 的 S3/S4、Header Protection、内容填充和尾部填充默认关闭。复用已有 3.x Profile 时，必须明确撤销额外机制，不能只修改 H1–H4。</p>
+<p>Peer、公私钥、监听端口、接口地址和路由按<a class="reference internal" href="../cases/example-1/"><span class="std std-doc">完整双端案例</span></a>配置。新 Profile 的 S3/S4、Header Protection、内容填充和尾部填充默认关闭。把已有 3.x Profile 用于较早代际时，按上表关闭对端不支持的额外机制，并检查 H1–H4 的范围。</p>
 </section>
 <section id="id3">
 <h3>对接 1.5<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
@@ -3394,7 +3394,7 @@ return
 return
 </pre></div>
 </div>
-<p>这段表达式仅演示字段映射，不代表一个完整的应用协议。CPS 的固定字节、时间、随机字节、字母、数字分别使用 <code class="docutils literal notranslate"><span class="pre">b</span></code>、<code class="docutils literal notranslate"><span class="pre">t</span></code>、<code class="docutils literal notranslate"><span class="pre">r</span></code>、<code class="docutils literal notranslate"><span class="pre">rc</span></code>、<code class="docutils literal notranslate"><span class="pre">rd</span></code>。本机另外提供 <code class="docutils literal notranslate"><span class="pre">c</span></code> 计数标签，不能假设其他客户端也接受该标签。</p>
+<p>示例用 <code class="docutils literal notranslate"><span class="pre">b</span></code>、<code class="docutils literal notranslate"><span class="pre">t</span></code>、<code class="docutils literal notranslate"><span class="pre">r</span></code>、<code class="docutils literal notranslate"><span class="pre">rc</span></code>、<code class="docutils literal notranslate"><span class="pre">rd</span></code> 分别配置固定字节、时间、随机字节、字母和数字。使用 VortexROS 的 <code class="docutils literal notranslate"><span class="pre">c</span></code> 计数标签前，先确认对端支持相同字段。</p>
 </section>
 <section id="id4">
 <h3>对接 2.0<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
@@ -3446,7 +3446,7 @@ display amneziawg peer AWG31 REMOTE
 display interface Tunnel20
 </pre></div>
 </div>
-<p>先核对 Profile 的填充、Header 范围和开关，再用新流量触发握手，核对接口收发和两端业务。Tunnel 为 UP、配置可见或客户端显示已连接，都不能替代双向内层业务验证。完整的外层、内层与对端配置见<a class="reference internal" href="../cases/example-1/"><span class="std std-doc">固定对端案例</span></a>和<a class="reference internal" href="../cases/example-2/"><span class="std std-doc">主动端与漫游应答端</span></a>。</p>
+<p>先核对 Profile 的填充、Header 范围和开关，再用新流量触发握手。查看接口收发，分别从两端探测隧道内业务。完整配置见<a class="reference internal" href="../cases/example-1/"><span class="std std-doc">固定对端案例</span></a>和<a class="reference internal" href="../cases/example-2/"><span class="std std-doc">主动端与漫游应答端</span></a>。</p>
 <p>普通 WireGuard 使用独立的 <code class="docutils literal notranslate"><span class="pre">tunnel-protocol</span> <span class="pre">wireguard</span></code>。需要与普通 WireGuard 对接时，优先按该功能页配置，不要依靠遗留 Profile 中的默认值猜测是否已关闭全部额外机制。</p>
 </section>
 <section id="id7">

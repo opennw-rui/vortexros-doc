@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3254,7 +3254,7 @@
 </tbody>
 </table>
 <p>权限等级通过 <code class="docutils literal notranslate"><span class="pre">local-user</span> <span class="pre">NAME</span> <span class="pre">privilege</span> <span class="pre">level</span> <span class="pre">N</span></code> 配置，允许的服务另外通过 <code class="docutils literal notranslate"><span class="pre">service-type</span></code> 授予。用户可以有查询权限但不具备远程服务权限；也不能因允许 SSH 就自动得到 STelnet 与 SCP 两项服务。</p>
-<p>SSH 认证、STelnet/VTY、SCP 的功能分别位于 <a class="reference internal" href="../../../topics/management-access/"><span class="std std-doc">OpenSSH</span></a>。修改权限后用新会话分别执行允许与拒绝的操作；原有管理员会话继续在线不能证明新授权有效。</p>
+<p>SSH 认证、STelnet/VTY、SCP 的配置参见 <a class="reference internal" href="../../../topics/management-access/"><span class="std std-doc">OpenSSH</span></a>。修改权限后重新登录，分别执行应允许和应拒绝的操作。</p>
 </section>
 
 

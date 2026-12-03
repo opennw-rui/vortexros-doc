@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3235,7 +3235,7 @@
 <p><span id="principles"></span></p>
 <section id="section-operator-02-system-services-dns-2">
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-02-system-services-dns-2" title="Link to this heading"></a></h2>
-<p>本机解析服务负责把主机名交给所配置的 DNS 服务器查询。能 ping 到服务器只证明 IP 可达。用实际域名查询确认应答，同时核对超时与无记录的区别。</p>
+<p>本机解析服务把主机名交给配置的 DNS 服务器。检查服务时查询实际域名，区分请求超时和服务器返回无记录。</p>
 <p>支持配置本机的 IPv4、IPv6 DNS 服务器和搜索域，DNS 查询从默认路由表发送。</p>
 <p><span id="examples"></span></p>
 </section>

@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3267,7 +3267,7 @@
 </section>
 <section id="pe">
 <h2>三台 PE 的完整配置<a class="headerlink" href="#pe" title="Link to this heading"></a></h2>
-<p>先完成接口准备和数据面激活。以下来自实际 Running 配置，仅把实验物理端口名一致地整理成图中的 EthernetX；地址、BD、VNI和协议参数没有改写。没有配置的物理口保留空段。分别在系统视图录入并执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>，验证后 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
+<p>先按图准备接口并激活数据面。分别在各设备的系统视图输入对应配置并提交，用 <code class="docutils literal notranslate"><span class="pre">return</span></code> 返回用户视图，验证后执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。下面的接口名与图中的 EthernetX 对应。</p>
 <p><strong>P1</strong></p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>#
 sysname P1
@@ -3624,7 +3624,7 @@ Tunnel ID   Source                                    Destination               
 </section>
 <section id="id3">
 <h2>业务、隔离与恢复结果<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>本轮在相同三PE配置下完成以下实际报文验证：</p>
+<p>在本例的三台 PE 上，组播订阅和转发生效时的探测结果如下。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>操作</p></th>
@@ -3655,7 +3655,7 @@ Tunnel ID   Source                                    Destination               
 </tr>
 </tbody>
 </table>
-<p>组播订阅由配套组播控制器维护，当前没有手工配置桥域 MDB 的公开 CLI。仅录入本例业务配置不会自动产生这些订阅。VLAN、桥域和 VNI 分别使用各自的编号；不要将桥域编号填入 STP/MSTP 的 VLAN 参数。</p>
+<p>本例的桥域组播订阅由配套组播控制器维护，配置后通过 MDB 查询检查订阅。当前 CLI 提供 MDB 查询。配置 STP 或 MSTP 时使用接入 VLAN 编号。</p>
 </section>
 <section id="id4">
 <h2>维护和撤销<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>

@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3237,7 +3237,7 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="双栈 DHCP 中继的运行状态查询" src="../../../../../_images/runtime-query.svg" /></p>
-<p>中继设备的 Ethernet0 是服务器侧，Ethernet1 是客户端侧。地址规划与三节点租约案例一致：IPv4 上联 10.252.12.0/24、下联 10.252.23.0/24；IPv6 上联 2001:db8:252:12::/64、下联 2001:db8:252:23::/64。本页只补充中继运行查询，不把运行状态表当作客户端已取得租约。</p>
+<p>中继设备的 Ethernet0 为服务器侧，Ethernet1 为客户端侧。地址规划沿用三节点租约案例。IPv4 上联为 <code class="docutils literal notranslate"><span class="pre">10.252.12.0/24</span></code>，下联为 <code class="docutils literal notranslate"><span class="pre">10.252.23.0/24</span></code>。IPv6 上联为 <code class="docutils literal notranslate"><span class="pre">2001:db8:252:12::/64</span></code>，下联为 <code class="docutils literal notranslate"><span class="pre">2001:db8:252:23::/64</span></code>。用中继查询核对转发状态，并在客户端查看获得的租约。</p>
 </section>
 <section id="id2">
 <h2>完整配置与操作<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>

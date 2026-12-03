@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3235,7 +3235,7 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="路由、BFD 与双栈 VRRP 的状态日志" src="../../../../../_images/routing-bfd-vrrp.svg" /></p>
-<p>R1、R2 的 Ethernet0 直连，同时建立 OSPF、OSPFv3、BFD 与两个地址族的 VRRP；R1 优先级 120、R2 100。两台设备分别有独立 Console。这里只验证状态变化及日志，不把管理关闭当作 BFD 超时测量。</p>
+<p>R1 与 R2 的 Ethernet0 直连，同时建立 OSPF、OSPFv3、BFD 和双栈 VRRP，R1 优先级为 120，R2 为 100。两台设备各用独立控制台。本例通过关闭接口观察协议状态和日志。</p>
 </section>
 <section id="id2">
 <h2>完整配置与操作<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>

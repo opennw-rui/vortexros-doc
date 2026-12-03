@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3430,7 +3430,7 @@ Total: 1
 </section>
 <section id="id9">
 <h2>撤销与注意事项<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
-<p>地址、路由与池内租约按客户端及服务器的租期管理。本例实际覆盖默认路由 preference 恢复、停用清理和重新取得地址；没有将服务端选项回显当作 DNS 服务可用证明。退出客户端模式时在 R2 先撤销 DHCP 地址分配，再按新的接入方式配置静态地址。</p>
+<p>地址、路由和池内租约随租期更新。本例演示恢复默认路由优先级、停用后清理，以及重新启用后取得地址。验证 DNS 时，从客户端查询实际域名。退出 DHCP 模式时，在 R2 撤销 DHCP 地址分配，再配置所需的静态地址。</p>
 </section>
 </section>
 

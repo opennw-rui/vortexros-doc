@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3293,7 +3293,7 @@ PING fd42:40::11 (fd42:40::11): 56 data bytes
 round-trip min/avg/max = 0.089/0.108/0.127 ms
 </pre></div>
 </div>
-<p>本例在 Docker 的 <code class="docutils literal notranslate"><span class="pre">iptables</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ip6tables</span></code> 均为 <code class="docutils literal notranslate"><span class="pre">false</span></code> 的默认设置下完成。<code class="docutils literal notranslate"><span class="pre">--internal</span></code> 配置可见不等于主机所有转发边界已经受控；隔离需求仍须核对主机防火墙与路由。</p>
+<p>本例沿用 Docker 默认设置，<code class="docutils literal notranslate"><span class="pre">iptables</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ip6tables</span></code> 均为 <code class="docutils literal notranslate"><span class="pre">false</span></code>。使用 <code class="docutils literal notranslate"><span class="pre">--internal</span></code> 建立内部网络后，如需核对主机侧隔离，请检查主机防火墙和路由。</p>
 </section>
 </section>
 

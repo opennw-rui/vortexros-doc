@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3272,7 +3272,7 @@ return
 </section>
 <section id="pc">
 <h2>下游 PC<a class="headerlink" href="#pc" title="Link to this heading"></a></h2>
-<p>租约实际分配的/64见下面查询。使用该前缀为 PC 配置地址和网关，本轮为：</p>
+<p>查询显示本例分配的 <code class="docutils literal notranslate"><span class="pre">/64</span></code>。使用该前缀为 PC 配置地址与网关。</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:100:1::2/64<span class="w"> </span>dev<span class="w"> </span>Ethernet0
 sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
 sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">2001</span>:db8:100:1::1

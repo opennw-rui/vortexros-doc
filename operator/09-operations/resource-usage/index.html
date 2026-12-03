@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3249,7 +3249,7 @@
 <tbody>
 <tr class="row-even"><td><p>系统与各 CPU 利用率</p></td>
 <td><p>对比当前值、短期平均及分钟窗口，辨别突发或持续负载。</p></td>
-<td><p>一次高值不能证明持续拥塞；一次低值也不能覆盖业务高峰。</p></td>
+<td><p>在业务高峰时连续采样，排查持续负载。</p></td>
 </tr>
 <tr class="row-odd"><td><p>服务用量</p></td>
 <td><p>用于定位主要消耗来源。</p></td>
@@ -3269,7 +3269,7 @@
 </tr>
 <tr class="row-odd"><td><p>CPU / NUMA 拓扑</p></td>
 <td><p>CPU ID 用于绑核，NUMA 信息用于理解内存位置。</p></td>
-<td><p>相同 CPU 编号不代表不同平台有相同插槽或物理核心布局。</p></td>
+<td><p>按当前设备查询到的 CPU 和 NUMA 映射配置绑核。</p></td>
 </tr>
 </tbody>
 </table>
@@ -3298,7 +3298,6 @@ display memory-usage
 </section>
 <section id="case-verification-09-operations-resource-usage">
 <span id="id7"></span><h3>验证方法<a class="headerlink" href="#case-verification-09-operations-resource-usage" title="Link to this heading"></a></h3>
-<p>对照以下命令和预期结果核对设备状态。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display cpu-usage vpp verbose
 display memory-usage vpp verbose
 display dataplane cpu topological

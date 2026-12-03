@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../08-hardware-acceptance/">真机验收</a>
+<a href="../../../08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3306,7 +3306,7 @@ User-Intf   Delay      Type  Network Address  AuthenStatus  AuthorcmdFlag
 </section>
 <section id="id6">
 <h2>撤销与注意事项<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
-<p>验签通过只证明所选载荷的完整性，不代表业务配置一定正确。导出文件实际权限为 0600，应经管理员处理后安全传出；不要为下载而开放整个 install 目录。正常启动后再核对 health 和业务。需要回退时，从 status 读取可用镜像，使用对应产品流程；本例没有通过破坏系统制造救援条件。</p>
+<p>验签通过时，所选载荷的完整性检查已完成。导出文件权限为 <code class="docutils literal notranslate"><span class="pre">0600</span></code>，由管理员将其传出。正常启动后，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">health</span></code> 和业务探测检查恢复结果。需要回退时，先从救援环境的 <code class="docutils literal notranslate"><span class="pre">status</span></code> 查看可用镜像，再按回退流程操作。</p>
 </section>
 </section>
 

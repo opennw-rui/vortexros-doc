@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3250,7 +3250,7 @@
 <tbody>
 <tr class="row-even"><td><p>前缀与 A 标志</p></td>
 <td><p>允许终端按前缀进行 SLAAC</p></td>
-<td><p>终端可形成地址，不等于已经学习到默认路由。</p></td>
+<td><p>默认路由由 RA 中的路由器有效期决定。</p></td>
 </tr>
 <tr class="row-odd"><td><p>前缀与 L 标志</p></td>
 <td><p>告诉终端哪些目的在本链路</p></td>
@@ -3274,7 +3274,7 @@
 </tr>
 </tbody>
 </table>
-<p>配置后分别验证终端的 <strong>IPv6 地址、默认路由、下一跳邻居、实际业务</strong>。撤销前缀或停止通告时考虑旧地址与路由的有效期，不能仅凭服务端配置消失推定客户端立即清理。</p>
+<p>在终端分别检查 IPv6 地址、默认路由及下一跳邻居，再发起业务探测。撤销前缀或停止通告后，按终端显示的剩余有效期复查地址和路由。</p>
 <p><span id="examples"></span></p>
 </section>
 </section>

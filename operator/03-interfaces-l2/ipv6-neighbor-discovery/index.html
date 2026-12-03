@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3258,7 +3258,7 @@
 </tr>
 <tr class="row-even"><td><p>邻居可达性</p></td>
 <td><p>随请求、反馈和老化改变状态</p></td>
-<td><p>看到 STALE 不等于已经断链，应结合后续探测与流量。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STALE</span></code> 表示近期没有确认该邻居的可达性。可发送业务流量触发重新确认。</p></td>
 </tr>
 <tr class="row-odd"><td><p>链路本地作用域</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">fe80::</span></code> 地址只在具体链路有意义</p></td>
@@ -3266,7 +3266,7 @@
 </tr>
 <tr class="row-even"><td><p>静态邻居</p></td>
 <td><p>固定 IPv6、MAC 与接口的关联</p></td>
-<td><p>不证明对端在线；撤销静态项后再检查动态解析是否恢复。</p></td>
+<td><p>撤销静态项后，发起新探测并检查动态邻居是否重新出现。</p></td>
 </tr>
 <tr class="row-odd"><td><p>RA 与 SLAAC</p></td>
 <td><p>通告路由器、前缀并用于无状态地址配置</p></td>

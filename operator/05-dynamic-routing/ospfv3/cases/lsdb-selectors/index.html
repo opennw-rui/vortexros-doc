@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3280,7 +3280,7 @@
 </section>
 <section id="id3">
 <h2>实际查询<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>先用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospfv3</span> <span class="pre">1</span> <span class="pre">peer</span></code> 确认对端达到 Full，再检查双方的 Router LSA。邻接和 LSDB 分别查看，不把一条状态回显代替全部协议对象已经就绪。</p>
+<p>先用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospfv3</span> <span class="pre">1</span> <span class="pre">peer</span></code> 确认对端达到 Full，再查询双方的 Router LSA。</p>
 <p>以下为 R1 的真实查询节选。区域、发布者、类型及 Link State ID 同时限定对象：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospfv3 1 lsdb area 0 originate-router 73.0.0.2 router 0.0.0.0
 OSPFv3 Process (1) Link State Database

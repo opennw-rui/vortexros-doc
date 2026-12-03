@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3262,7 +3262,7 @@
 </tr>
 <tr class="row-odd"><td><p>IPv4/IPv6</p></td>
 <td><p>根据启用的地址族发布前缀</p></td>
-<td><p>邻接建立不代表两个地址族的业务前缀都已发布。</p></td>
+<td><p>分别查询 IPv4 和 IPv6 业务前缀。</p></td>
 </tr>
 <tr class="row-even"><td><p>开销与策略</p></td>
 <td><p>影响路径选择及路由导入、导出</p></td>
@@ -3570,7 +3570,7 @@ Peer information for ISIS(20)
 </tr>
 </tbody>
 </table>
-<p>生成间隔须小于刷新间隔，生存期须比刷新至少大 300 秒。修改相互依赖的值时一次提交。在独立两节点试验中，生成 1 秒、刷新 6 秒、生存期 350 秒的配置下，对端 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">isis</span> <span class="pre">1</span> <span class="pre">lsdb</span></code> 读到相应 LSP 的 Holdtime 为 333 和 336。使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">timer</span></code> 加对应定时器恢复默认。</p>
+<p>生成间隔须小于刷新间隔，生存期至少比刷新间隔长 300 秒。一次提交相互依赖的值。在两节点示例中，生成间隔为 1 秒、刷新间隔为 6 秒、生存期为 350 秒，对端 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">isis</span> <span class="pre">1</span> <span class="pre">lsdb</span></code> 显示对应 LSP 的 Holdtime 为 333 和 336。使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">timer</span></code> 加对应定时器恢复默认值。</p>
 </section>
 <section id="id11">
 <h3>启动期间通告过载标志<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>

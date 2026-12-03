@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3428,7 +3428,7 @@ route-policy F16-V6 permit node 10
 return
 </pre></div>
 </div>
-<p>提交后，原来的 cost 0 直连路由不再匹配。R3 查询同一目标，两族均不应再有该 OSPF 路径。此时原地址还在 R1，本地接口存在不能证明远端还应该保留路由。</p>
+<p>提交后，R1 保留原直连地址，cost 0 的前缀已退出重分发。在 R3 查询同一目的前缀，IPv4 和 IPv6 路由表都不应保留该 OSPF 路径。</p>
 <p><strong>R3</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table 198.19.61.2 32
 Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
@@ -3483,7 +3483,7 @@ ospfv3 1
 return
 </pre></div>
 </div>
-<p>提交后 R3 的实际结果如下。不能只查接口是否存在，必须查询之前发布的目标路由。</p>
+<p>提交后在 R3 查询此前发布的目标前缀，结果如下。</p>
 <p><strong>R3</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table 198.19.61.2 32
 Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
@@ -3531,7 +3531,7 @@ rtt min/avg/max/mdev = 0.991/1.096/1.154/0.074 ms
 <ul class="simple">
 <li><p>本例按度量筛选直连路由，可能包含其他度量相同的直连前缀。生产配置应按业务需要进一步明确发布范围，不能原样开放所有直连重分发。</p></li>
 <li><p>两个协议分别绑定同地址族策略；只改未被引用的策略，不会改变协议输出。</p></li>
-<li><p>撤销重分发不会关闭 OSPF 邻接，也不删除本机 LoopBack。检查目标路由与业务，不把邻居仍为 Full 误认为撤销失败。</p></li>
+<li><p>撤销重分发后，OSPF 邻接及本机 LoopBack 保留。查询目标外部路由是否已经退出，并检查对应业务。</p></li>
 <li><p>区域类型必须在区域内设备保持一致。变更会影响外部路由传播，先准备独立管理入口，再安排切换。</p></li>
 </ul>
 </section>

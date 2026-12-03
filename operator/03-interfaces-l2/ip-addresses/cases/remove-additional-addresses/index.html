@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3437,7 +3437,7 @@ PING 2001:db8:110::1 (2001:db8:110::1) 56 data bytes
 </section>
 <section id="id6">
 <h2>撤销与注意事项<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
-<p>IPv4 用 sub 区分附加地址，IPv6 多地址使用同一 address 命令。删除指定附加地址不应清除主地址；链路本地 IPv6 地址也不随单个全局地址删除。查询和探测分别证明配置状态与可达性，不把旧邻居缓存当成地址仍在。</p>
+<p>IPv4 附加地址使用 <code class="docutils literal notranslate"><span class="pre">sub</span></code>，多个 IPv6 地址逐条使用 <code class="docutils literal notranslate"><span class="pre">ipv6</span> <span class="pre">address</span></code> 配置。删除单条附加地址后，在接口详细信息中确认主地址、其他附加地址及 IPv6 链路本地地址仍在，再探测保留的地址。</p>
 </section>
 </section>
 

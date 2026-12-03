@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3234,12 +3234,12 @@
 <section id="id2">
 <h2>静态前缀映射<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">action</span> <span class="pre">static-nat</span> <span class="pre">PREFIX</span></code> 将匹配的源前缀映射到等长的外部前缀。规划时保证两侧长度匹配，使用同一主机部分检查地址对应关系，并设置外部前缀的回程。</p>
-<p>静态映射是无状态转换，活动会话表没有条目不能单独作为失败依据。应核对策略配置、规则统计及正反向真实报文。</p>
+<p>静态映射采用无状态转换。通过策略、规则统计和双向报文核对转换后的地址。</p>
 <p><a class="reference internal" href="../cases/static-prefix/"><span class="std std-doc">静态前缀 NAT 案例</span></a>使用 /24 等长前缀，包含服务器回程路由与实际转换后的报文。</p>
 </section>
 <section id="id3">
 <h2>验证方法与注意事项<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>分别发送命中前缀和未命中前缀的流量，在两端核对实际地址、回程与撤销后的变化。使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">nat-policy</span> <span class="pre">configuration</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">nat-policy</span> <span class="pre">statistics</span></code> 配合线侧观察；不能拿动态 PAT 的活动会话作为无状态映射的替代证据。</p>
+<p>分别发送命中和未命中前缀的流量，在两端核对地址、回程及撤销后的变化。使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">nat-policy</span> <span class="pre">configuration</span></code> 和 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">nat-policy</span> <span class="pre">statistics</span></code> 查询静态规则及匹配情况。</p>
 <p>不转换的例外使用 <a class="reference internal" href="../no-nat/"><span class="std std-doc">No-NAT</span></a>；内侧访问发布地址的条件见 <a class="reference internal" href="../hairpin/"><span class="std std-doc">NAT 回流</span></a>。</p>
 </section>
 </section>

@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3305,7 +3305,7 @@
 </tr>
 </tbody>
 </table>
-<p>物理接口、三层子接口、Vlanif、Vbdif、Tunnel 的能力并不完全相同。“三层支持”不表示所有接口类型都支持该协议。具体接口条件参见相应功能页。下面的策略顺序适用于 DPDK/VPP 数据面；Linux 接口不能据此推定具有相同的策略能力。</p>
+<p>下表说明 DPDK/VPP 数据面的处理顺序。选择物理接口、三层子接口、Vlanif、Vbdif 或 Tunnel 时，按对应功能页确认接口要求。Linux 数据面的适用条件见各功能页。</p>
 </section>
 <section id="id3">
 <h2>处理顺序<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -3438,7 +3438,7 @@
 </tr>
 <tr class="row-odd"><td><p>VLAN 策略、成员口策略、网关策略</p></td>
 <td><p>在各自应用点分别生效</p></td>
-<td><p>同一报文经过多处绑定可能被多次分类或限速；VLAN 绑定不等于 Vlanif 绑定。</p></td>
+<td><p>同一报文经过多个绑定点时，可能被多次分类或限速。按业务经过的 VLAN、成员口或 Vlanif 选择应用点。</p></td>
 </tr>
 <tr class="row-even"><td><p>隧道封装与解封装</p></td>
 <td><p>外层与内层在不同接口阶段处理</p></td>
@@ -3446,7 +3446,7 @@
 </tr>
 <tr class="row-odd"><td><p>Control-Plane Policy</p></td>
 <td><p>作用于 Linux 的 input、forward、output 路径</p></td>
-<td><p>不插入上面的 VPP 过境转发流水线；不能替代接口业务 ACL。</p></td>
+<td><p>VPP 过境转发使用对应业务接口的 ACL。</p></td>
 </tr>
 </tbody>
 </table>

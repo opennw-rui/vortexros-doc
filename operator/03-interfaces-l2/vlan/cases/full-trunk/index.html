@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3346,7 +3346,6 @@ display vlan
 </pre></div>
 </div>
 <p>本案例完成撤销后，实测 <code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">total</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">vlans</span> <span class="pre">is</span> <span class="pre">:</span> <span class="pre">1</span></code>，只保留默认 VLAN 1。两个测试 VLAN 的探测均没有应答。<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">port</span> <span class="pre">trunk</span> <span class="pre">allow-pass</span> <span class="pre">vlan</span> <span class="pre">all</span></code> 也清除对 VLAN 1 的默认放行，端口的 PVID 配置与放行列表分别检查。另需撤回原来的交换模式时，按现场原配置恢复接口。</p>
-<p>本页的增量与撤销片段依赖前文已创建的接口、对象和功能，按所述视图追加并提交；它们不代表空设备的完整配置文件。</p>
 </section>
 </section>
 

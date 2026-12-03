@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3358,7 +3358,7 @@ User Defined Traffic Policy Information:
     192.0.2.2.37924 &gt; 198.51.100.2.12345: Flags [.], cksum 0xed74 (correct), ack 2367428536, win 126, options [nop,nop,TS val 773498775 ecr 2874272767], length 0
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">tos</span> <span class="pre">0x40</span></code> 表示 DSCP 16、ECN 0；撤销后的 <code class="docutils literal notranslate"><span class="pre">tos</span> <span class="pre">0x0</span></code> 表示恢复原始标记。修改分类器时保留接口绑定，再用新的匹配条件发流，不能只看配置是否存在。</p>
+<p><code class="docutils literal notranslate"><span class="pre">tos</span> <span class="pre">0x40</span></code> 表示 DSCP 16、ECN 0。撤销后出现 <code class="docutils literal notranslate"><span class="pre">tos</span> <span class="pre">0x0</span></code>，原始标记已恢复。修改分类器时保留接口绑定，按新的匹配条件发流并检查 DSCP。</p>
 </section>
 </section>
 <section id="id5">

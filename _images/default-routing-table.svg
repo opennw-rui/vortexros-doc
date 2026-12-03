@@ -8,11 +8,11 @@
 <text x="685" y="125" text-anchor="end" class="port">Ethernet0</text>
 <path class="wire logical" d="M120 84 V48 H720 V84"/>
 <text x="420" y="39" text-anchor="middle" class="note">Tunnel1 · GRE · 10.0.12.0/30 · key 100</text>
-<g transform="translate(120 106)"><ellipse class="device" cx="0" cy="0" rx="32" ry="21"/><path class="symbol" d="M-17 -8h12m-12 0 4-4m-4 4 4 4M17 -8H5m12 0-4-4m4 4-4 4M-5 9h-12m12 0-4-4m4 4-4 4M5 9h12m-12 0 4-4m-4 4 4 4"/></g>
+<g transform="translate(120 106)"><ellipse class="device" cx="0" cy="0" rx="32" ry="21" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(-17.00 -17.00) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g></g>
 <text x="120" y="147" text-anchor="middle" class="name">R1</text>
 <text x="120" y="167" text-anchor="middle" class="note">192.0.2.1/24</text>
 <text x="120" y="184" text-anchor="middle" class="note">Tunnel1 · 10.0.12.1/30</text>
-<g transform="translate(720 106)"><ellipse class="device" cx="0" cy="0" rx="32" ry="21"/><path class="symbol" d="M-17 -8h12m-12 0 4-4m-4 4 4 4M17 -8H5m12 0-4-4m4 4-4 4M-5 9h-12m12 0-4-4m4 4-4 4M5 9h12m-12 0 4-4m-4 4 4 4"/></g>
+<g transform="translate(720 106)"><ellipse class="device" cx="0" cy="0" rx="32" ry="21" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(-17.00 -17.00) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g></g>
 <text x="720" y="147" text-anchor="middle" class="name">R2</text>
 <text x="720" y="167" text-anchor="middle" class="note">192.0.2.2/24</text>
 <text x="720" y="184" text-anchor="middle" class="note">Tunnel1 · 10.0.12.2/30</text>

@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3253,7 +3253,7 @@
 </tr>
 <tr class="row-odd"><td><p>Request / ACK</p></td>
 <td><p>客户端申请选中的租约，服务器确认。</p></td>
-<td><p>实际租约、掩码、网关和 DNS，不能只看服务进程。</p></td>
+<td><p>在客户端核对租约、掩码、网关和 DNS。</p></td>
 </tr>
 <tr class="row-even"><td><p>Renew</p></td>
 <td><p>客户端在续租阶段联系原服务器。</p></td>
@@ -3265,7 +3265,7 @@
 </tr>
 </tbody>
 </table>
-<p>地址池配置不等于接口已经提供服务，还要启用全局服务并正确绑定监听接口。服务器只分配规划范围内的地址；网关、静态保留地址与其他 DHCP 服务要避免冲突。协议过程参见 <a class="reference external" href="https://www.rfc-editor.org/rfc/rfc2131.html">RFC 2131</a>。</p>
+<p>先启用 DHCP 服务，再绑定监听接口和地址池。规划可分配范围时，为网关和静态地址保留空间，并核对同网段是否还有其他 DHCP 服务器。协议过程见 <a class="reference external" href="https://www.rfc-editor.org/rfc/rfc2131.html">RFC 2131</a>。</p>
 <p>服务端根据客户端所在链路选择地址池。经过中继时，使用中继提供的链路信息选择子网。可用地址池、已经分配的租约和客户端实际可用状态需要分别核对。</p>
 <p>支持全局池和基于接口的地址池。可指定起止地址、网关、DNS 与租期。</p>
 <p><span id="examples"></span></p>

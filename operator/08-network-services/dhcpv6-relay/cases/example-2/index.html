@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3282,7 +3282,7 @@ return
 </section>
 <section id="display">
 <h2>Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下为该组配置的实际租约回显。物理端口名统一整理为上图的 EthernetX，地址、租约类型、VPN 和状态保留原始值。记录使用与当前版本相同的 DHCP 配置语义；不把另一套地址规划的结果拼入本例。</p>
+<p>下面是本例的租约回显。接口名按拓扑标为 EthernetX。核对地址、租约类型、VPN 和状态。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;R3&gt; display dhcpv6 client interface Ethernet0
 Interface   Address-Family  Role    Pool/Servers  VPN-Instance  State    Address                 Delegated-Prefix
 Ethernet0  IPv6            client                default       running  2001:db8:252:23::3/128  -

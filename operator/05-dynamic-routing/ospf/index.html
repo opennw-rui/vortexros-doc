@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3310,7 +3310,7 @@
 </tbody>
 </table>
 <p>普通接口自动 Cost 最小为 1，最大为 65535。参考带宽为 100 时，40 Mbit/s 的 Cost 为 2，60 Mbit/s 的 Cost 为 1。大于等于 100 Mbit/s 的接口默认都为 1；需要区分高速链路时，在整个 OSPF 域内统一提高参考带宽。</p>
-<p>逻辑 LoopBack 的自动 Cost 为 0。<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospf</span> <span class="pre">cost</span></code> 恢复自动计算；<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">bandwidth</span></code> 删除逻辑带宽配置；<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">bandwidth-config</span> <span class="pre">enable</span></code> 恢复使用实际链路速率；<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">bandwidth-reference</span></code> 恢复默认参考带宽。修改后检查接口开销、远端 OSPF 路由与实际业务，不能只查看本机配置。</p>
+<p>逻辑 LoopBack 的自动 Cost 为 0。<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospf</span> <span class="pre">cost</span></code> 恢复自动计算。<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">bandwidth</span></code> 删除逻辑带宽配置。<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">bandwidth-config</span> <span class="pre">enable</span></code> 恢复使用实际链路速率。<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">bandwidth-reference</span></code> 恢复默认参考带宽。修改后检查本端接口开销、远端 OSPF 路由和业务连通性。</p>
 </section>
 <section id="id3">
 <h3>查询顺序<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>

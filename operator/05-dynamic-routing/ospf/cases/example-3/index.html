@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3358,7 +3358,7 @@ return
 </section>
 <section id="display">
 <h2>Display 与业务实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下节选来自上面的三节点配置，地址、端口及链路本地下一跳保留实测值。目标环回应作为外部路由到达骨干侧，不能只依据邻居 Full 判断完成。</p>
+<p>下面是三节点组网的实际回显。检查骨干侧路由表，目标环回应显示为外部路由。</p>
 <p><strong>CORE</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table 198.19.61.2 32
 Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route

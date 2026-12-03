@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3250,7 +3250,7 @@
 <tbody>
 <tr class="row-even"><td><p>接口项</p></td>
 <td><p>本机接口的 IPv4 与 MAC</p></td>
-<td><p>用于区分本机地址，不代表已经学习到对端。</p></td>
+<td><p>用于核对本机地址。对端地址与 MAC 见动态或静态邻居条目。</p></td>
 </tr>
 <tr class="row-odd"><td><p>动态邻居</p></td>
 <td><p>对下一跳发送 ARP 并收到有效响应</p></td>
@@ -3258,7 +3258,7 @@
 </tr>
 <tr class="row-even"><td><p>桥域静态映射</p></td>
 <td><p>管理员指定 IPv4、MAC 和桥域</p></td>
-<td><p>不依靠动态老化撤销，需显式删除；配置存在不证明目标在线。</p></td>
+<td><p>需要清理时显式删除映射，再从客户端检查实际连通性。</p></td>
 </tr>
 <tr class="row-odd"><td><p>ARP-Proxy</p></td>
 <td><p>设备代其他目标响应</p></td>

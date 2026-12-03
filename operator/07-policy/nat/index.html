@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3266,7 +3266,7 @@
 </tr>
 <tr class="row-odd"><td><p>PAT</p></td>
 <td><p>多个内侧连接复用地址，以端口等信息区分</p></td>
-<td><p>同时测试多个源和多个连接，不能只看一条 Ping。</p></td>
+<td><p>从多个内侧源建立并发连接，再查询转换后的地址和端口。</p></td>
 </tr>
 <tr class="row-even"><td><p>目的转换/端口发布</p></td>
 <td><p>把目的地址或端口改为实际服务位置</p></td>
@@ -3274,7 +3274,7 @@
 </tr>
 <tr class="row-odd"><td><p>静态前缀映射</p></td>
 <td><p>按规则将前缀中的地址映射到另一前缀</p></td>
-<td><p>核对前缀和目标地址的对应关系，不用一条会话证明整个地址段正确。</p></td>
+<td><p>选择前缀中的多个目标地址，核对转换后的对应地址。</p></td>
 </tr>
 <tr class="row-even"><td><p>Hairpin</p></td>
 <td><p>内侧客户端经发布地址访问内侧服务</p></td>

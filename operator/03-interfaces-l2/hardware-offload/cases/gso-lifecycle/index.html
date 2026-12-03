@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3278,7 +3278,7 @@ software    gso               yes          yes       online
 </section>
 <section id="id5">
 <h2>撤销与注意事项<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>Supported 与 Active 分别表示能力和运行状态，不能仅由配置存在推断实际开启。不支持的 checksum / TSO 不在本例成功范围。GSO 是软件分段功能，关闭后不能用本例限速流量断言性能不变；本例只验证功能及恢复。</p>
+<p><code class="docutils literal notranslate"><span class="pre">Supported</span></code> 表示接口能力，<code class="docutils literal notranslate"><span class="pre">Active</span></code> 表示当前运行状态。本例检查 GSO 的启用、关闭与恢复。配置其他卸载项前，先查看接口的 <code class="docutils literal notranslate"><span class="pre">Supported</span></code> 字段。</p>
 </section>
 </section>
 

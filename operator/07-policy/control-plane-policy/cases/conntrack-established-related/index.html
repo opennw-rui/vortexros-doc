@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3275,7 +3275,7 @@ sysctl<span class="w"> </span>-w<span class="w"> </span>net.ipv4.ip_forward<span
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cppnat-server<span class="w"> </span>iperf3<span class="w"> </span>-s<span class="w"> </span>-p<span class="w"> </span><span class="m">19090</span>
 </pre></div>
 </div>
-<p>以下策略以 CFG 形式给出，按缩进逐层录入，<code class="docutils literal notranslate"><span class="pre">#</span></code> 是分节符。各阶段修改后执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>，全部验证后再 <code class="docutils literal notranslate"><span class="pre">save</span></code>。不将局部修改片段作为整机配置文件直接加载。</p>
+<p>先录入初始策略。后续各阶段按相应视图追加或撤销规则，每次修改后执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>，全部验证后执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
 </section>
 <section id="id3">
 <h2>初始完整策略<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -3393,7 +3393,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </sp
 </section>
 <section id="related">
 <h2>RELATED 与链首放行<a class="headerlink" href="#related" title="Link to this heading"></a></h2>
-<p>本次向未监听的 UDP/19091 发送数据，服务器返回 ICMP/ICMPv6 端口不可达。rule 30 为 conntrack permit 时客户端实际收到 connection refused；改为 drop 后超时，恢复后再次收到错误反馈。以下查询对应原始采样，不把超时对照写成成功。</p>
+<p>向未监听的 UDP/19091 发送数据时，服务器返回 ICMP 或 ICMPv6 端口不可达。rule 30 设为 <code class="docutils literal notranslate"><span class="pre">conntrack</span> <span class="pre">permit</span></code> 时，客户端收到 <code class="docutils literal notranslate"><span class="pre">connection</span> <span class="pre">refused</span></code>。改为 <code class="docutils literal notranslate"><span class="pre">drop</span></code> 后客户端超时，恢复放行后再次收到错误反馈。</p>
 <p>链首放行阶段另外加入 rule 1 丢弃 UDP 服务回包、rule 2 丢弃 ICMP/ICMPv6，再在链视图启用 <code class="docutils literal notranslate"><span class="pre">default-action</span> <span class="pre">conntrack</span> <span class="pre">permit</span></code>。状态放行在它们之前执行，TCP/UDP 回程和相关错误均通过；使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">default-action</span> <span class="pre">conntrack</span> <span class="pre">permit</span></code> 后，这两条 drop 生效。</p>
 <p>切换 <code class="docutils literal notranslate"><span class="pre">default-action</span> <span class="pre">permit</span></code> 与 <code class="docutils literal notranslate"><span class="pre">default-action</span> <span class="pre">drop</span></code> 时，Conntrack 开关仍保持 Enabled。保存并独立重启控制服务、重新登录后，开关、链尾及实际双栈业务均保持。</p>
 </section>

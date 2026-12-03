@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3357,7 +3357,7 @@ rtt min/avg/max/mdev = 0.727/0.842/0.949/0.090 ms
 rtt min/avg/max/mdev = 0.919/1.089/1.423/0.236 ms
 </pre></div>
 </div>
-<p>新建标签接口后的首轮 IPv4 探测曾有一个请求未回应；邻居解析完成后的上列三次探测全部收到回复。复现时分别观察 ARP/ND 建立与稳定转发，不把首轮解析过程隐去或写成始终零丢包。</p>
+<p>新建标签接口后，首轮 IPv4 探测有一个请求未收到回复。邻居解析完成后，上列三个请求均收到回复。遇到首包超时时，先查看 ARP 或 ND 邻居状态，再执行连通性探测。</p>
 </section>
 <section id="id4">
 <h2>撤销与注意事项<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>

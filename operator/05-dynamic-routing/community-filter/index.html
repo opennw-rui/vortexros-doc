@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3264,7 +3264,7 @@
 </tr>
 </tbody>
 </table>
-<p>标准属性是集合，输入顺序不改变含义，重复属性也不形成多个独立值。一个路由可以同时带有标准和扩展团体；标准属性的 whole-match 不把路由的 VPN Target 当成标准 Community 比较。</p>
+<p>标准团体按集合匹配，忽略顺序和重复值。路由可以同时携带标准团体和扩展团体，标准团体的 <code class="docutils literal notranslate"><span class="pre">whole-match</span></code> 只比较标准团体值。</p>
 <section id="id4">
 <h3>扩展团体和大团体<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
@@ -3291,7 +3291,7 @@
 </tr>
 </tbody>
 </table>
-<p>标准、扩展、大团体分别管理对象名称。三个类别可以使用相同名称，引用时由命令指定类别；同一类别的 basic 与 advanced 仍共用名称空间。当前扩展基本列表只接受 RT，不将其解释为 SOO 过滤器。</p>
+<p>标准、扩展和大团体分别管理对象名称，引用时用命令指定类别。同类别的 basic 和 advanced 共用名称范围。扩展团体基本列表匹配 RT。</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ip extcommunity-filter basic TENANT index 10 permit rt 65000</span><span class="o">:</span><span class="s">1</span>
 <span class="na">ip large-community-filter basic SERVICE index 10 permit 65023</span><span class="o">:</span><span class="s">10:1</span>
 <span class="c1">#</span>
@@ -3343,7 +3343,7 @@ display bgp routing-table community 65023:10 whole-match
 <li><p>不应把 <code class="docutils literal notranslate"><span class="pre">internet</span></code> 当作数值 0:0。当前不提供该关键字的任意路由匹配；要保留其余路由，在 route-policy 中明确添加后续 permit 节点。</p></li>
 <li><p>规则的 deny 表示该列表不匹配，不能直接等同于整个策略最终拒绝该路由。</p></li>
 <li><p>撤一条规则使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">community-filter</span> <span class="pre">CUST</span> <span class="pre">index</span> <span class="pre">10</span></code>，撤整个列表使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">community-filter</span> <span class="pre">CUST</span></code>。先解除引用，再删除对象。</p></li>
-<li><p>whole-match 只用于标准列表；高级正则列表后不会提示该选项，输入时明确拒绝，不把字符串正则冒充完整属性集合比较。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">whole-match</span></code> 仅适用于标准团体和大团体的 basic 列表，用于匹配完整属性集合。高级列表按正则表达式匹配。</p></li>
 </ul>
 </section>
 </section>

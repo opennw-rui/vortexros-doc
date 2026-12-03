@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3237,7 +3237,7 @@
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="R1 与 R2 通过 Ethernet0 建立 MP-BGP" src="../../../../../_images/vpn-route-filters.svg" /></p>
 <p>R1 的 AS 为 65022、Ethernet0 为 198.18.220.1/24；R2 的 AS 为 65023、Ethernet0 为 198.18.220.254/24。两端 BLUE 的 RT 都为 65000:1，RD 分别为 65000:22 和 65000:23。R2 发布两条 VPNv4 路由，分别携带不同的大团体。</p>
-<p>本案例检查协议路由筛选、修改和撤销。跨骨干业务转发还需要相应的 MPLS 或隧道配置；不能用本例 RIB 结果证明业务转发已配置。</p>
+<p>本例展示如何筛选路由、修改策略和撤销。跨骨干转发时，按组网配置对应的 MPLS 或隧道，再从业务端点验证。</p>
 </section>
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>

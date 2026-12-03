@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3237,7 +3237,7 @@
 </section>
 <section id="id3">
 <h2>工作原理<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>分类器、行为、策略的查询各自回答不同问题。配置存在不等于业务命中，重定向计数增加不等于对端收到报文。普通允许、CAR 和重标记也不能借用重定向计数作为通用逐包统计。</p>
+<p>先查询分类器、行为和策略绑定，再发送目标业务并在对端检查接收结果。重定向计数用于观察该动作的匹配情况。普通允许、CAR 和重标记分别用对应业务结果、速率或报文字段核对。</p>
 </section>
 <section id="id4">
 <h2>配置与验证<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>

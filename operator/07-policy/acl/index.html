@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3259,13 +3259,13 @@
 <td><p>没有规则可命中，继续后续处理。</p></td>
 </tr>
 <tr class="row-even"><td><p>IPv4 ACL 与 IPv6 报文</p></td>
-<td><p>不把某一地址族的规则解释为另一地址族的匹配条件。</p></td>
+<td><p>按报文的地址族选择对应的 IPv4 或 IPv6 ACL。</p></td>
 </tr>
 <tr class="row-odd"><td><p>ACL 被 MQC 分类器引用</p></td>
-<td><p>用于分类条件，不等于已经把同一 ACL 作为接口过滤器绑定。</p></td>
+<td><p>在该分类器中匹配报文。需要接口过滤时，在接口上另行绑定 ACL。</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">established</span></code> 条件</p></td>
-<td><p>按 TCP 标志进行匹配，不代表建立了有状态防火墙连接追踪。</p></td>
+<td><p>匹配 TCP 的 ACK 或 RST 标志。有状态过滤使用连接跟踪。</p></td>
 </tr>
 </tbody>
 </table>
@@ -3362,7 +3362,7 @@
 <td><p>使用 MQC 的分类、行为与策略统计，不累加到接口 ACL 命中数。</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">applied</span></code></p></td>
-<td><p>当前没有接口过滤引用；不将它解释成已绑定但命中数为零。</p></td>
+<td><p>当前 ACL 未用于接口过滤。</p></td>
 </tr>
 <tr class="row-odd"><td><p>计数生命周期</p></td>
 <td><p>修改规则、重建对象或重启数据面会重置相应计数；单独重启控制服务保留数据面已有计数。</p></td>
@@ -3429,7 +3429,6 @@ display interface Vlanif 100
 </section>
 <section id="case-verification-07-policy-acl">
 <span id="id10"></span><h3>验证方法<a class="headerlink" href="#case-verification-07-policy-acl" title="Link to this heading"></a></h3>
-<p>对照以下命令和预期结果核对设备状态。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display acl name WEB-IN
 display interface Vlanif 100
 </pre></div>
@@ -3466,7 +3465,6 @@ Rule                    Packets                Bytes
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-07-policy-acl">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-07-policy-acl">验证配置</a></p>
-<p>本页的增量与撤销片段依赖前文已创建的接口、对象和功能，按所述视图追加并提交；它们不代表空设备的完整配置文件。</p>
 </section>
 </section>
 

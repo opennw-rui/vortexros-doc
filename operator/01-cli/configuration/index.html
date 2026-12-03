@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3352,14 +3352,13 @@ save
 </section>
 <section id="case-verification-01-cli-configuration">
 <span id="id7"></span><h3>验证方法<a class="headerlink" href="#case-verification-01-cli-configuration" title="Link to this heading"></a></h3>
-<p>对照以下命令和预期结果核对设备状态。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display configuration candidate
 display current-configuration
 display startup
 display configuration storage
 </pre></div>
 </div>
-<p>提交前确认变更列表，提交后确认实际运行配置已更新。业务复验通过后执行 save，再核对启动文件。</p>
+<p>提交前查看变更列表，提交后查询运行配置。确认业务可用后执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>，再核对启动文件。</p>
 <p><span id="observed"></span></p>
 </section>
 <section id="r4-result-operator-01-cli-configuration">

@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3344,7 +3344,7 @@ Policy      Rule  Priority  Statistics  Packets  Bytes
 <section id="id3">
 <h2>撤销与注意事项<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>先在绑定接口视图执行对应 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">nat-policy</span> <span class="pre">NAME</span> <span class="pre">inbound</span></code> 或 <code class="docutils literal notranslate"><span class="pre">outbound</span></code> 并提交，再复查新建连接和接收端报文。需要删除策略和地址池时先解除引用。已有连接可能沿用先前映射，不用其存活状态代替新连接的撤销验证。本页上述采样是配置生效阶段；撤销步骤是操作指导，不冒充已采集的撤销结果。</p>
-<p>两侧入方向均绑定 PUBLISH，以覆盖请求与返回报文的处理入口。发布端口与服务器监听端口不同，不能只测试直接访问真实服务器地址。</p>
+<p>两侧入方向均绑定 PUBLISH，分别处理请求与回包。从客户端访问发布地址和发布端口，再在服务器上核对收到的地址和监听端口。</p>
 </section>
 </section>
 

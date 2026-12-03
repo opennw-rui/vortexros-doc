@@ -2116,7 +2116,7 @@
   
   
   
-<a href="../../../../installation/08-hardware-acceptance/">真机验收</a>
+<a href="../../../../installation/08-hardware-acceptance/">设备部署检查</a>
 
   
   
@@ -3238,7 +3238,7 @@ display ssh user audit login-info succeeded
 display ssh user audit login-info failed
 </pre></div>
 </div>
-<p>分别核对用户配置、当前会话和认证历史。<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">users</span></code> 仅证明已建立的会话，不代替密码校验值、权限等级、服务列表或用户状态的查询。</p>
+<p>分别核对用户配置、当前会话和认证历史。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">users</span></code> 查看已建立的会话，再查询该用户的权限等级、服务列表和状态。</p>
 <p>概览中的实际节选显示 qa-role1 的本地会话，不能作为 audit 用户全部设置的对应回显。按自己的用户名核对配置、状态及新登录结果，分别检查允许和拒绝的操作。</p>
 <p><a class="reference internal" href="../cases/levels-and-state/"><span class="std std-doc">本地权限与状态完整案例</span></a>。</p>
 <p><a class="reference internal" href="../cases/delete-user/"><span class="std std-doc">账户删除与系统清理</span></a>验证删除后的产品查询和系统账户；<a class="reference internal" href="../../../09-operations/factory-reset/cases/initial-password/"><span class="std std-doc">出厂与空配置首次改密</span></a>说明默认管理员的恢复。</p>
