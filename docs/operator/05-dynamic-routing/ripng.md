@@ -51,7 +51,55 @@ RIPng 视图支持 `import-route PROTOCOL route-policy NAME cost N`。策略使�
 
 RIPng 的下一跳通常为链路本地地址，必须连同出接口验证。[RIP/RIPng 策略引入案例](rip/cases/redistribution-policy.md)提供双栈完整配置、实际路由及业务结果，并说明策略修改后的老化时序。
 
+### 用 IPv6 前缀列表过滤路由
+
+在 RIPng 视图配置 `filter-policy ipv6-prefix NAME import` 过滤收到的路由，或用 `export` 过滤发给邻居的路由。命令末尾可以指定当前 VPN 的三层接口，只过滤该接口的相应方向。没有接口名时，策略应用于整个 RIPng 进程。同一方向设有两种范围的策略时，路由须同时匹配。先建立包含规则的 IPv6 前缀列表，再绑定。为其他前缀保留通告时，列表须包含允许这些前缀的规则。
+
+使用 `display this` 查看绑定，使用 `display ripng 1 route PREFIX` 在接收设备查看指定前缀及出接口。出方向过滤需到对端核对。入方向策略改变后，等待此前学习的路径老化，再查看路由和实际转发。使用 `undo filter-policy ipv6-prefix NAME import IF` 或相应的 `export` 命令撤销原接口绑定；撤销进程级策略时省略接口。
+
+[双链路接口前缀过滤案例](ripng/cases/interface-prefix-filter.md)给出两端配置、出接口验证和撤销步骤。
+
+### 从 OSPFv3 引入路由
+
+拓扑为 OSPFv3 路由器的 Ethernet0 接边界路由器的 Ethernet0，边界的 Ethernet1 接 RIPng 路由器的 Ethernet0。边界先从 OSPFv3 学到源路由，RIPng 进程再将它发布给下游。
+
+```vortexros-cli
+ripng 1
+ network 2001:db8:186:13::/64
+ import-route ospfv3 cost 5
+#
+```
+
+在下游查询 `display ipv6 routing-table 2001:db8:186::2 128`。接收路由器增加入方向开销 1，实测如下。
+
+```text
+Destination  : 2001:db8:186::2                         PrefixLength : 128
+Cost         : 6                                       Protocol     : RIP
+```
+
+使用 `ping ipv6 -c 3 2001:db8:186::2` 验证。实测三个报文收到回复。执行 `undo import-route ospfv3` 后，复查下游路由已撤销。旧配置的 `import-route ospf` 仍可加载。
+
 (case-verification-05-dynamic-routing-ripng)=
+### 查询邻居与指定目的路由
+
+`display ripng 2 neighbor` 中的邻居使用链路本地 IPv6 地址。加 `verbose` 查看每个更新源的错误包数、错误路由数和优先级。用 `display ripng 2 route PREFIX` 精确核对学习到的 IPv6 前缀，也可在地址后输入独立的前缀长度。要核对 RIPng 数据库，可使用 `display ripng 2 database PREFIX`。
+
+两台设备通过 Ethernet0 直连并运行进程 1。接收设备从邻居的链路本地地址学习到对端 LoopBack 前缀，实际回显如下。
+
+```text
+<VortexROS> display ripng 1 neighbor verbose
+RIPng Process 1, VPN-Instance Public
+Neighbor                                BadPackets BadRoutes Distance Last Update
+fe80::5054:ff:fe56:0                             0         0      100 00:00:01
+Total Neighbors: 1
+
+<VortexROS> display ripng 1 route 2001:db8:243:1::1/128
+RIPng Process 1 Routing Table
+Destination/Mask                            Cost  NextHop                                  Interface/Source       Tag  TimeLeft
+2001:db8:243:1::1/128                       2     fe80::5054:ff:fe56:0                     Ethernet0              0    00:19
+Total Routes: 1
+```
+
 ### 通用验证
 
 ```vortexros-cli
@@ -82,6 +130,26 @@ Total Routes: 2
 <span id="precautions"></span>
 
 (section-operator-05-dynamic-routing-ripng-4)=
+### 发布缺省路由和汇总前缀
+
+在 RIPng 进程视图配置 `default-route originate` 可以显式发布 `::/0`。要以本机静态缺省路由为条件，配置 `import-route static route-policy NAME`，并精确匹配 `::/0`。观察接收端在源缺省路由出现或撤销后对应变化。
+
+使用 `aggregate-address 2001:db8:83::/48` 生成汇总。当前实际部署中在撤销汇总后，发送端恢复被覆盖的明细，接收端旧汇总会按 RIPng 的路由超时设置老化。分别检查汇总与实际目的前缀。以下是双设备实测中汇总存在时的路由表节选。
+
+```text
+         Destinations : 1         Routes : 1
+
+Destination  : 2001:db8:83::                           PrefixLength : 48
+NextHop      : fe80::5054:ff:fe56:100                  Preference   : 100
+Cost         : 2                                       Protocol     : RIP
+```
+
+```vortexros-cli
+display ipv6 routing-table :: 0
+display ipv6 routing-table 2001:db8:83:: 48
+display ipv6 routing-table 2001:db8:83:1::2 128
+```
+
 ## 注意事项
 
 核对启用的 IPv6 接口、链路本地下一跳及 VPN。变更通告后等待更新再查询。

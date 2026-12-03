@@ -42,6 +42,28 @@ nav_feature: true
 
 按路径与属性筛选路由，参见 [AS_Path 过滤器](as-path-filter.md)与[团体属性过滤器](community-filter.md)。它们可分别作为节点条件，也可在同一节点组合；不同类型条件同时满足才匹配。当前每节点每类一个列表。完整实测见[双栈 BGP 策略热改案例](route-policy/cases/bgp-filter-lifecycle.md)。
 
+在许可节点使用 `apply route-policy NAME` 可复用另一份策略。这是 VortexROS 扩展。先执行当前节点的属性设置，再求值被调用策略。被调用策略拒绝时，处理结束并拒绝该路由。被调用策略许可时，按当前节点的跳转或结束规则继续。先创建目标策略再引用，删除前先撤销引用。调用链最多十层，不能循环。参见[使用独立策略筛选 BGP 入方向路由](route-policy/cases/independent-policy-call.md)。
+
+使用 `if-match acl` 或 `if-match ipv6 acl` 可以用相同地址族的 ACL 选择目的路由。ACL 需要至少一条规则，每条规则只指定源前缀，协议设为任意。此处用 ACL 的源前缀字段匹配路由目的前缀。传输端口、报文目的地址和 TCP 标志只适用于报文过滤。一个节点中，同地址族的目的前缀列表和 ACL 只能选一种。参见[使用 ACL 筛选双栈 BGP 路由](route-policy/cases/route-acl-match.md)。
+
+IPv4 OSPF 重分发策略可用 `if-match interface INTERFACE` 按来源路由的出接口筛选。配置引用的是来源路由的实际出接口。策略应用于 OSPF 进程的 `import-route`，用另一台路由器的路由表核对哪些路由被发布。参见[按出接口引入 OSPF 路由](route-policy/cases/ospf-egress-match.md)。
+
+EVPN 邻居策略可使用 `if-match route-type` 筛选通告类型。每个节点匹配一种类型，多个节点可以为不同类型设置独立动作。该条件应用于 EVPN 地址族的邻居或邻居组策略。参见[按类型筛选 EVPN 路由](route-policy/cases/evpn-route-types.md)。
+
+`apply as-path 65090 65091 additive` 在原路径前加上两个 AS 号。作用于 EBGP 出策略时，后续正常的 EBGP 发送还会前置发送端自己的 AS。实测接收端通过 `display bgp routing-table` 读到 `65201 65090 65091`，执行 `undo apply as-path` 后恢复为 `65201`。
+
+在 BGP 策略节点使用 `apply origin igp`、`apply origin egp` 或 `apply origin incomplete` 更改路径的 Origin。使用 `undo apply origin` 恢复路径原有 Origin。EGP 取值无需 AS 号，路径中的 AS 号可通过独立的 AS_PATH 动作配置。
+
+以下是入策略把 Origin 调整为 EGP、本地优先级设为 123、MED 设为 31 后的实测节选。末尾的 `e` 表示 EGP，原有 AS_PATH 仍为 `65202`。
+
+```vortexros-cli
+<R1> display bgp routing-table 192.0.2.242
+     Network            NextHop             MED     LocPrf Path/Ogn
+ *>  192.0.2.242/32     198.18.242.2         31        123 65202 e
+
+ Total Number of Routes: 1
+```
+
 <span id="examples"></span>
 
 (section-operator-05-dynamic-routing-route-policy-3)=
@@ -114,19 +136,177 @@ display ipv6 prefix V6-IN
 (section-operator-05-dynamic-routing-route-policy-6)=
 ### 运行查询实测节选
 
-三节点实验中的前缀列表名为 LOOPBACKS。检查规则和掩码范围，再对照策略绑定方向及实际收到的路由。
+使用以下输出核对条目顺序、描述和前缀长度范围。两张表属于不同地址族，可以同名。
 
 ```text
-<VortexROS> display ip ip-prefix LOOPBACKS
-Prefix-list LOOPBACKS
+<VortexROS> display ip ip-prefix RC2-SHARED
+Prefix-list RC2-SHARED
+Description rc2-ip
 Permitted 1
-Denied 0
-        index: 10               permit  10.255.0.0/16 greater-equal 32 less-equal 32
+Denied 1
+        index: 10            permit  198.51.100.0/24            ge 32  le 32
+        index: 20            deny    203.0.113.12/32
 ```
+
+```text
+<VortexROS> display ip ipv6-prefix RC2-SHARED
+Prefix-list6 RC2-SHARED
+Description rc2-ipv6
+Permitted 1
+Denied 1
+        index: 10            permit  2001:db8:241::/48                            ge 128 le 128
+        index: 20            deny    2001:db8:242::12/128
+```
+
+Permitted 和 Denied 分别累计实际命中 permit 和 deny 条目的次数。未匹配任何条目的拒绝没有计数。策略重算或路由刷新可能再次求值，因此同一前缀可以计入多次。未使用的列表显示 0；查看单条规则的次数可用 `display ip ip-prefix NAME verbose`，IPv6 使用 `display ip ipv6-prefix NAME verbose`。 用前缀列表筛选 BGP 路由时，查询本身不增加命中次数。使用 `| include` 或 `| exclude` 筛选列表行时保留标题、描述和统计。
 
 <span id="precautions"></span>
 
 (section-operator-05-dynamic-routing-route-policy-7)=
+### 按 BGP 下一跳匹配
+
+在策略节点引用同地址族的前缀列表，按 BGP 路径的下一跳地址筛选路由。下一跳按主机地址匹配，IPv4 使用 `/32`，IPv6 使用 `/128`。IPv6 路径同时携带全局和链路本地下一跳时，任一个地址命中即可。
+
+以下是接收设备的策略片段。接收设备 Ethernet0、Ethernet1 分别连接两台发送设备的 Ethernet0。两台对端分别用 `198.18.242.2`、`198.18.243.2` 和 `2001:db8:242::2`、`2001:db8:243::2` 通告 IPv4、IPv6 路由。在对应 BGP 邻居的单播地址族引用本策略作为入策略。
+
+```text
+ip ip-prefix QA-NH index 10 permit 198.18.242.2 32
+ip ipv6-prefix QA-NH index 10 permit 2001:db8:242::2 128
+#
+route-policy NEXTHOP4 deny node 10
+ if-match ip next-hop ip-prefix QA-NH
+#
+route-policy NEXTHOP4 permit node 20
+#
+route-policy NEXTHOP6 deny node 10
+ if-match ipv6 next-hop prefix-list QA-NH
+#
+route-policy NEXTHOP6 permit node 20
+#
+```
+
+提交后用 `display bgp routing-table` 和 `display bgp ipv6 routing-table` 核对两族接收的前缀。实测中，以 `198.18.242.2` 为下一跳的 `192.0.2.242/32` 被拒绝，另一条前缀仍安装在 Ethernet1。IPv6 对应的两条路由得到相同的筛选结果，保留的双栈路由各通过 3 次探测。
+
+```text
+<VortexROS> display ip routing-table 192.0.2.243
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+  192.0.2.243/32   BGP     254  0         D    198.18.243.2     Ethernet1       default
+```
+
+在对应节点执行 `undo if-match ip next-hop ip-prefix NAME` 或 `undo if-match ipv6 next-hop prefix-list NAME` 可撤销条件。撤销拒绝节点的唯一条件后，该节点会匹配所有进入该节点的路由。提交前检查剩余条件，提交后重新查询 BGP 表和路由表。
+
+### 为 BGP 路由追加 Route Target
+
+在策略节点使用 `apply extcommunity rt RT [rt RT ...] additive` 为 BGP 路径追加一至十六个 Route Target。这个动作保留路径已经携带的 RT。一个节点再次配置此命令时，会替换该节点配置的追加列表。
+
+实测中，发送设备从 Ethernet0 向接收设备的 Ethernet0 通告 IPv4 和 IPv6 路由，两族均带原始 RT `65202:7`。接收设备在 IPv4 邻居入方向使用以下策略片段。
+
+```text
+route-policy RT4 permit node 10
+ apply extcommunity rt 65201:101 rt 192.0.2.42:13 additive
+#
+```
+
+提交后查看要应用的节点。参考实测节选。
+
+```text
+<VortexROS> display route-policy RT4
+Route-policy : RT4
+  permit : 10
+    Apply clauses :
+      apply extcommunity rt 65201:101 rt 192.0.2.42:13 additive
+```
+
+该路由同时保留 `65202:7` 并带有两个新目标。IPv6 邻居可引用另外一个策略。实测时两族路由分别通过 3 次探测。要恢复原始 RT，在节点视图执行 `undo apply extcommunity` 并提交，再检查对应地址族路由。撤销 IPv4 策略的动作与 IPv6 独立。
+
+### 删除指定的大团体
+
+先创建大团体过滤器，再在处理该邻居路由的策略节点引用它。基本过滤器每条写一个值。过滤器按编号检查每个大团体值，首条匹配为 `permit` 时删除该值，为 `deny` 时保留。高级过滤器可用正则检查同一个值。
+
+```vortexros-cli
+ip large-community-filter basic DELETE index 10 deny 65556:20:2
+ip large-community-filter basic DELETE index 20 permit 65556:10:1
+#
+route-policy RP16-IN permit node 10
+ apply large-community-filter DELETE delete
+#
+```
+
+本例将策略绑定到邻居入方向。双栈邻居收到的原始路由含 `65556:10:1`、`65556:20:2` 和 `65556:30:3`。提交后在接收端运行以下查询。第一条实测为 0 条，第二、第三条各保留一条。
+
+```vortexros-cli
+display bgp routing-table large-community 65556:10:1
+display bgp routing-table large-community 65556:20:2
+display bgp ipv6 routing-table large-community 65556:30:3
+```
+
+```text
+ *>  203.0.113.86/32    198.18.244.2          0            65556 i
+
+ Total Number of Routes: 1
+```
+
+执行 `undo apply large-community-filter DELETE delete` 撤销该动作。再次查询被删的值，并探测实际目的地址。实测撤销后该值恢复，标准团体的同名删除动作继续生效。
+
+### 设置 NO_EXPORT_SUBCONFED 团体
+
+
+在策略节点使用 `apply community no-export-subconfed` 设置该团体。已有配置使用的 `local-as` 含义相同。实测两种配置均产生同一个路由团体值 `65535:65283`。撤销动作后路由保持可达，团体值消失。使用 `undo apply community` 撤销节点中的团体动作。
+
+当前版本的团体赋值接受数值及已支持的团体名称。输入 `apply community internet` 会提示该动作不可用。
+
+### 在许可后继续检查节点
+
+`goto next-node` 从当前许可节点继续顺序检查后续节点。命中后续拒绝节点时，路由会被拒绝。指定编号时从该节点继续，编号必须大于当前节点且已存在。使用 `undo goto next-node` 恢复在当前许可节点结束检查。
+
+两台设备建立 IPv4 eBGP 后，发送端从 `198.18.242.2` 发布 `203.0.113.91/32` 和 `203.0.113.92/32`。接收端将以下策略用于邻居入方向。
+
+```vortexros-cli
+ip ip-prefix NEXT-PERMITTED index 10 permit 203.0.113.91 32
+ip ip-prefix NEXT-REJECTED index 10 permit 203.0.113.92 32
+#
+route-policy NEXT-POLICY permit node 10
+ apply local-preference 91
+ goto next-node
+#
+route-policy NEXT-POLICY deny node 20
+ if-match ip-prefix NEXT-REJECTED
+#
+route-policy NEXT-POLICY permit node 30
+ if-match ip-prefix NEXT-PERMITTED
+ apply cost 31
+ goto next-node
+#
+route-policy NEXT-POLICY permit node 40
+#
+```
+
+提交后执行 `display bgp routing-table`。下面是顺序跳转的实测节选，保留路由的 MED 为 31，本地优先级为 91。
+
+```text
+ *>  203.0.113.91/32    198.18.242.2         31         91 65202 i
+ Total Number of Routes: 1
+```
+
+在节点 10 改用 `goto next-node 40`，再提交查询。两个前缀都保留，MED 均为 0，本地优先级仍为 91。撤销跳转同样保留两个前缀，处理在节点 10 结束。
+
+### 查看 BGP 策略节点评估次数
+
+`display route-policy NAME verbose` 按节点显示 BGP 策略评估次数。路由重新计算时可能再次计数。执行继续节点后，设备会评估指定节点，即使该路由随后在别的节点通过。
+
+以下是实测节选。该路由由节点 5 跳转到节点 10。节点 10 的条件未命中，最终由节点 20 允许。三行评估次数均为 1。
+
+```text
+<VortexROS> display route-policy QACOUNT verbose
+Route-policy : QACOUNT
+Node  Action  Evaluations
+-------------------------------------------------------------------------------
+5     permit  1
+10    deny    1
+20    permit  1
+-------------------------------------------------------------------------------
+```
+
 ## 注意事项
 
 修改节点前先查所有调用者。验证时同时检查命中和未命中的前缀；删除前先解除引用。
@@ -135,3 +315,47 @@ Denied 0
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-05-dynamic-routing-route-policy">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-05-dynamic-routing-route-policy">验证配置</a></p>
+
+## 从 BGP 路径删除指定扩展团体
+
+在已应用到 BGP 邻居的许可节点，使用 `apply extcommunity-filter NAME delete`。基本过滤器每条规则指定一个 Route Target。高级过滤器的正则对各扩展团体值分别匹配，许可的属性会删除。已有其他 RT 可继续保留。
+
+下例在接收 IPv4 路由的设备上删除 RT 65253:999。路由策略 REMOVE4 已绑定至该邻居的入方向。
+
+```vortexros-config
+ip extcommunity-filter basic REMOVE index 10 permit rt 65253:999
+#
+route-policy REMOVE4 permit node 10
+ apply extcommunity-filter REMOVE delete
+#
+return
+```
+
+对比相同路径的实测详情。提交前，`display bgp routing-table 192.0.2.254 32 verbose` 显示 `RT:65253:253 RT:65253:999`。提交后，回显节选如下。
+
+```text
+<VortexROS> display bgp routing-table 192.0.2.254 32 verbose
+ Extended Community        : RT:65253:253
+```
+
+用 `display bgp routing-table extcommunity rt 65253:999` 检查选定 RT 在该场景下已无结果，继续测试目的地址可达。使用 `undo apply extcommunity-filter REMOVE delete` 撤销该动作。
+
+## 排除 eBGP 路径中的指定 AS
+
+在 BGP 路由策略节点使用 `apply as-path exclude ASNUM [ASNUM ...]`，可从 eBGP 学到的 AS_PATH 中删除指定编号。iBGP 学到的路径保留原有 AS_PATH。CLI 配置片段如下。
+
+```vortexros-config
+route-policy TEST4 permit node 10
+ apply as-path exclude 64497
+#
+return
+```
+
+将策略应用到实际接收邻居。以下是已经收到该路径时的精确详情节选，原始路径为 `65240 64496 64497`。
+
+```text
+<VortexROS> display bgp routing-table 192.0.2.239 32 verbose
+ AS Path                   : 65240 64496
+```
+
+确认策略未删除要保留的 AS，再检查目的前缀可达。使用 `undo apply as-path exclude` 撤销排除，节点的前置动作仍可独立配置。

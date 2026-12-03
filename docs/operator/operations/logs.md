@@ -53,6 +53,12 @@ display alarm active
 
 [BGP、SSH 审计与终端实时日志](../09-operations/logging/cases/bgp-ssh-audit.md)包含当前格式的实际历史、Console 通知及 SSH 拒绝查询。原始 journal 仍保留详细来源和审计；真实服务错误不会因无法翻译而被丢弃。
 
+在示例设备提交 LoopBack 配置后，`display logbuffer | include CONFIG` 的完成记录如下。可用这条记录核对操作用户及完成状态，再查询实际接口。
+
+```text
+16:06:17.688+00:00 INFO CONFIG/COMMIT: Configuration commit by user vortexros: completed
+```
+
 <span id="observed"></span>
 
 (recorded-result-operations-logs)=

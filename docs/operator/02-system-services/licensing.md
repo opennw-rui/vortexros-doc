@@ -49,6 +49,12 @@ license request export
 license import router01.vlic
 ```
 
+只有 Console 可用时，可以在管理终端将签发的 `.vlic` 文件编码成一行标准 Base64。设备端在用户视图执行 `license import terminal`，粘贴该行并按回车，输入期间无回显。按 Ctrl+C 可取消。也可用 `license import terminal base64 DATA` 一次输入，替换 `DATA` 为实际内容。这种写法在输入时可见，历史记录使用占位符。
+
+设备到期后，有授权管理权限的本地 AAA 用户仍可进入受限 CLI 执行导入。签名、设备绑定或有效期验证失败时，设备保留已有授权。导入成功后执行 `display license`，核对 `License status` 和 `Configuration access`。
+
+[通过 Console 续期](licensing/cases/terminal-import.md)给出编码、实际取消与错误授权回显，以及续期核对步骤。
+
 (case-verification-02-system-services-licensing)=
 ### 验证方法
 

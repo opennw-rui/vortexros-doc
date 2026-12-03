@@ -7,4 +7,6 @@
 
 /operator/05-dynamic-routing/rip/cases/example-2
 /operator/05-dynamic-routing/rip/cases/redistribution-policy
+/operator/05-dynamic-routing/rip/cases/interface-authentication
+/operator/05-dynamic-routing/rip/cases/named-keychain
 ```

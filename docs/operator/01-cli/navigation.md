@@ -73,6 +73,10 @@ display interface brief
 
 输入 `display system-software ?` 时可继续输入 `operation` 查询任务，也可按回车查看已安装软件。查询单一接口的 ICMP 策略时，`Ethernet0` 和 `Ethernet 0` 都可使用。完整接口名后可直接按回车。
 
+### 连续 Tab 的串口实测
+
+在系统视图输入 `user`，第一次按 Tab 切换到 `user-interface`，第二次回到 `user`。输入 `sysna` 时只有一个匹配项，按 Tab 后补齐为 `sysname` 并插入空格，光标可以直接输入设备名称。
+
 <span id="observed"></span>
 
 (closeout-result-operator-01-cli-navigation)=

@@ -7,4 +7,5 @@
 
 /operator/05-dynamic-routing/ospfv3/cases/example-2
 /operator/05-dynamic-routing/ospfv3/cases/lsdb-selectors
+/operator/05-dynamic-routing/ospfv3/cases/conditional-default
 ```

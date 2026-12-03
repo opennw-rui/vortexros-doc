@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 205" role="img" aria-labelledby="topology">
+<title id="topology">三台设备组成同一个 OSPF Area 0，R2 和 R3 分别连接 R1</title>
+<style>text{font:14px Arial,'Microsoft YaHei',sans-serif;fill:#183148;text-anchor:middle}.name{font-size:17px;font-weight:700}.port{font:13px Consolas,monospace;fill:#15517f}.note{font-size:13px;fill:#415971}.wire{fill:none;stroke:#476781;stroke-width:2}</style>
+<defs><g id="router"><ellipse rx="31" ry="20" fill="#e9f4fd" stroke="#28628e" stroke-width="2"/><path fill="none" stroke="#28628e" stroke-width="2" stroke-linecap="round" d="M-17 -8h12m-12 0 4-4m-4 4 4 4M17 -8H5m12 0-4-4m4 4-4 4M-5 9h-12m12 0-4-4m4 4 4 4M5 9h12m-12 0 4-4m-4 4 4 4"/></g></defs>
+<rect x="1" y="1" width="838" height="203" rx="12" fill="#fcfdff" stroke="#cedbe7"/>
+<path class="wire" d="M138 96H702"/>
+<text x="420" y="45">OSPFv2 Area 0</text>
+<text class="note" x="265" y="72">198.18.240.0/30</text>
+<text class="note" x="575" y="72">198.18.240.4/30</text>
+<text class="port" x="179" y="91">Ethernet0</text>
+<text class="port" x="347" y="91">Ethernet0</text>
+<text class="port" x="493" y="91">Ethernet1</text>
+<text class="port" x="661" y="91">Ethernet0</text>
+<use href="#router" x="110" y="96"/>
+<use href="#router" x="420" y="96"/>
+<use href="#router" x="730" y="96"/>
+<text class="name" x="110" y="142">R2</text>
+<text class="name" x="420" y="142">R1</text>
+<text class="name" x="730" y="142">R3</text>
+<text class="note" x="110" y="164">LoopBack240 · 192.0.2.241/32</text>
+<text class="note" x="420" y="164">LoopBack240 · 192.0.2.240/32</text>
+<text class="note" x="730" y="164">LoopBack240 · 192.0.2.242/32</text>
+</svg>

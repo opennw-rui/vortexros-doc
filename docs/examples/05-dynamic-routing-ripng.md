@@ -7,4 +7,5 @@
 
 /operator/05-dynamic-routing/ripng/cases/example-1
 /operator/05-dynamic-routing/ripng/cases/example-2
+/operator/05-dynamic-routing/ripng/cases/interface-prefix-filter
 ```

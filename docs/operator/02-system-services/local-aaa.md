@@ -27,6 +27,33 @@ local-aaa/verification
 
 本地 AAA 用 Level 1、2、3 区分用户权限，并使用 `local-user NAME service-type terminal ssh` 授予接入方式。省略服务列表时只允许 Console。SSH 用户还需在系统视图配置所需的 STelnet 或 SCP 服务。 [STelnet、VTY 和 SCP](stelnet.md)
 
+普通 Console 和 SSH 登录使用本地 AAA 账号。通过 Linux 创建的未登记用户和系统 `root` 无法从这两个入口登录。需要救援时，使用启动菜单中的离线救援入口。
+
+### Console 空闲超时
+
+串口和本地屏幕共用 `user-interface console 0` 的空闲策略，默认 10 分钟。以下配置将 Console 超时设为 5 分钟。
+
+```cfg
+user-interface console 0
+ idle-timeout 5 0
+#
+```
+
+在系统视图进入该 Console 视图后使用 `display this` 查看配置，提交后 `save` 可跨重启保留。空闲超时后会话断开并返回登录提示。`idle-timeout 0 0` 停用空闲断开，`undo idle-timeout` 恢复默认。SSH 的空闲时间在 VTY 视图独立配置。
+
+串口实测中，提交 `idle-timeout 0 6` 后，现有串口会话空闲 6 秒回到登录提示，同一台设备上的独立 SSH CLI 会话仍可查询。调试超时策略时，可先通过另一会话保持管理接入。
+
+下面是显式关闭空闲断开后的串口实测节选。撤销该配置后，`display this` 省略 `idle-timeout` 行。
+
+```text
+[~VortexROS-ui-console0] display this
+#
+user-interface console 0
+ idle-timeout 0 0
+#
+return
+```
+
 <span id="examples"></span>
 
 (section-operator-02-system-services-local-aaa-3)=

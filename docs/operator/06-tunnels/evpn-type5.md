@@ -401,3 +401,15 @@ Total: 1
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-06-tunnels-evpn-type5">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-06-tunnels-evpn-type5">验证配置</a></p>
+
+## 邻居长时间优雅重启
+
+对端共同启用 GR 和 LLGR 后，使用 `display bgp peer PEER graceful-restart` 检查 EVPN 的实际协商值。以下为两端已建立邻居时的实测节选。
+
+```text
+<VortexROS> display bgp peer 198.18.252.2 graceful-restart
+State: Established
+EVPN             90 s
+```
+
+测试中基础 GR 配为 5 秒。邻居会话中断超过基础 GR 后，BLUE 中 192.0.2.252/32 和 2001:db8:252:2::2/128 的探测仍各收到 2 个回应。LLGR 到期后，`display bgp evpn all routing-table prefix-route` 不再显示这两个远端前缀。邻居恢复后，前缀重新出现且业务恢复。该计时针对会话重启，业务路径本身也需要保持可用。

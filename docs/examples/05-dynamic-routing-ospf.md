@@ -10,5 +10,11 @@
 /operator/05-dynamic-routing/ospf/cases/area-zero-adjacency
 /operator/05-dynamic-routing/ospf/cases/vpn-adjacency
 /operator/05-dynamic-routing/ospf/cases/bandwidth-cost
+/operator/05-dynamic-routing/ospf/cases/nbma-static-neighbors
+/operator/05-dynamic-routing/ospf/cases/conditional-default
+/operator/05-dynamic-routing/ospf/cases/dual-stack-authentication
+/operator/05-dynamic-routing/ospf/cases/named-keychain
+/operator/05-dynamic-routing/ospf/cases/virtual-link-authentication
+/operator/05-dynamic-routing/ospf/cases/traffic-engineering
 /operator/05-dynamic-routing/route-policy/cases/ospf-redistribution-lifecycle
 ```

@@ -25,6 +25,15 @@ nav_feature: true
 
 [双栈默认优先级案例](../05-dynamic-routing/route-policy/cases/descriptions-and-static-preference.md)给出修改前、修改后和显式优先级的实际对照。
 
+### IPv4 目的前缀规范化
+
+当目的地址包含主机位时，设备按所给掩码生成网络前缀，并在交互终端显示提示。提交前核对生成的前缀。使用已经对齐的前缀时直接写入候选配置。
+
+```text
+[~VortexROS] ip route-static 1.1.1.1 30 10.0.2.2
+Warning: The destination address and mask of the configured static route mismatched, and the static route 1.1.1.0/30 was generated.
+```
+
 <span id="examples"></span>
 
 (section-operator-04-ip-routing-static-routes-3)=

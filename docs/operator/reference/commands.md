@@ -2,7 +2,7 @@
 
 本页列出当前版本实际提供的CLI。每条命令路径只出现一次；同一命令在不同视图中的合法写法会合并展示。配置命令先保存在当前登录会话中，执行 `commit` 成功后生效；显示命令不会改变设备配置。
 
-本参考包含 **1137** 条规范命令路径。
+本参考包含 **1282** 条规范命令路径。
 
 ## 阅读说明
 
@@ -312,7 +312,7 @@
 - 合法语法：
 
   ```text
-  display cpu-usage [history | vpp [verbose]]
+  display cpu-usage [history | temperature | cache | vpp [verbose]]
   ```
 
 ### `display current-configuration`
@@ -325,6 +325,18 @@
 
   ```text
   display current-configuration [configuration TYPE [name NAME] | interface [TYPE [N]] | all]
+  ```
+
+### `display device`
+
+- 类别：只读显示命令
+- 执行效果：显示平台与 CPU 型号，或查询风扇和电源。
+- 视图：`任意允许视图`
+- CLI 帮助：display device hardware
+- 合法语法：
+
+  ```text
+  display device [fan | power]
   ```
 
 ### `display health`
@@ -577,6 +589,8 @@
 
   ```text
   license import FILE
+  license import terminal
+  license import terminal base64 DATA
   ```
 
 ### `license request export`
@@ -1095,6 +1109,18 @@
   undo vpp startup-config
   ```
 
+### `user-interface console 0`
+
+- 类别：进入配置视图
+- 执行效果：进入本地 Console 视图，可配置串口和本地屏幕的会话空闲超时。
+- 视图：`系统视图`
+- CLI 帮助：Configure the local Console
+- 合法语法：
+
+  ```text
+  user-interface console 0
+  ```
+
 ### `user-interface maximum-vty`
 
 - 类别：配置命令
@@ -1215,6 +1241,18 @@
 
   ```text
   arp timeout INTEGER<60-86400>
+  ```
+
+### `bandwidth`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Configure the logical interface bandwidth
+- 合法语法：
+
+  ```text
+  bandwidth INTEGER<1-1000000>
   ```
 
 ### `bfd`
@@ -2258,6 +2296,18 @@
   isis INTEGER<1-65535> [vpn-instance NAME]
   ```
 
+### `isis authentication-mode`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Configure routing authentication
+- 合法语法：
+
+  ```text
+  isis authentication-mode { simple | md5 } { plain | cipher } KEY
+  ```
+
 ### `isis bfd`
 
 - 类别：配置命令
@@ -2354,16 +2404,76 @@
   isis passive
   ```
 
+### `isis prefix-sid`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Configure the loopback Prefix SID
+- 合法语法：
+
+  ```text
+  isis prefix-sid { index INDEX | absolute LABEL } [ no-php | explicit-null ] [ node-disable ]
+  ```
+
 ### `isis priority`
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
 - 视图：`接口视图`
-- CLI 帮助：set IS-IS interface priority
+- CLI 帮助：Set IS-IS DIS priority
 - 合法语法：
 
   ```text
-  isis priority INTEGER<0-127>
+  isis priority INTEGER<0-127> [level-1|level-2]
+  ```
+
+### `isis small-hello`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Send IS-IS Hello packets without padding
+- 合法语法：
+
+  ```text
+  isis small-hello
+  ```
+
+### `isis timer csnp`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Set the IS-IS CSNP interval
+- 合法语法：
+
+  ```text
+  isis timer csnp INTEGER<1-600> [level-1|level-2]
+  ```
+
+### `isis timer hello`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Set the IS-IS Hello interval
+- 合法语法：
+
+  ```text
+  isis timer hello INTEGER<1-600> [level-1|level-2]
+  ```
+
+### `isis timer psnp`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Set the IS-IS PSNP interval
+- 合法语法：
+
+  ```text
+  isis timer psnp INTEGER<1-120> [level-1|level-2]
   ```
 
 ### `l2 binding vlan`
@@ -2588,6 +2698,18 @@
   ospf INTEGER<1-65535> [router-id X.X.X.X] [vpn-instance NAME]
   ```
 
+### `ospf authentication-mode`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Configure routing protocol authentication
+- 合法语法：
+
+  ```text
+  ospf authentication-mode MODE
+  ```
+
 ### `ospf bfd`
 
 - 类别：配置命令
@@ -2657,7 +2779,7 @@
 - 合法语法：
 
   ```text
-  ospf network-type {broadcast|nbma|p2p|p2mp}
+  ospf network-type {broadcast|nbma|p2p|p2mp [non-broadcast]}
   ```
 
 ### `ospf passive`
@@ -2735,6 +2857,18 @@
   ospfv3 INTEGER<1-65535> area X.X.X.X
   ```
 
+### `ospfv3 authentication-mode`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Configure routing protocol authentication
+- 合法语法：
+
+  ```text
+  ospfv3 authentication-mode MODE
+  ```
+
 ### `ospfv3 bfd`
 
 - 类别：配置命令
@@ -2792,7 +2926,19 @@
 - 合法语法：
 
   ```text
-  ospfv3 network-type {broadcast|p2p|p2mp}
+  ospfv3 network-type {broadcast|p2p|p2mp [non-broadcast]}
+  ```
+
+### `ospfv3 peer`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Configure an OSPFv3 static neighbor
+- 合法语法：
+
+  ```text
+  ospfv3 peer X:X::X poll-interval INTEGER<1-65535>
   ```
 
 ### `ospfv3 timer dead`
@@ -3011,6 +3157,18 @@
   rip INTEGER<1-65535> [vpn-instance NAME]
   ```
 
+### `rip authentication-mode`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Configure routing authentication
+- 合法语法：
+
+  ```text
+  rip authentication-mode { simple { plain | cipher } KEY | md5 nonstandard { plain | cipher } KEY KEY-ID | keychain KEYCHAIN-NAME }
+  ```
+
 ### `rip bfd`
 
 - 类别：配置命令
@@ -3035,6 +3193,54 @@
   rip bfd enable
   ```
 
+### `rip input`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Receive RIP updates
+- 合法语法：
+
+  ```text
+  rip input
+  ```
+
+### `rip output`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Send RIP updates
+- 合法语法：
+
+  ```text
+  rip output
+  ```
+
+### `rip poison-reverse`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Enable poison reverse
+- 合法语法：
+
+  ```text
+  rip poison-reverse
+  ```
+
+### `rip split-horizon`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Enable split horizon
+- 合法语法：
+
+  ```text
+  rip split-horizon
+  ```
+
 ### `ripng`
 
 - 类别：配置命令
@@ -3045,6 +3251,30 @@
 
   ```text
   ripng INTEGER<1-65535> [vpn-instance NAME]
+  ```
+
+### `ripng poison-reverse`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Enable poison reverse
+- 合法语法：
+
+  ```text
+  ripng poison-reverse
+  ```
+
+### `ripng split-horizon`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Enable split horizon
+- 合法语法：
+
+  ```text
+  ripng split-horizon
   ```
 
 ### `route-policy`
@@ -3276,6 +3506,18 @@
 
   ```text
   undo arp timeout
+  ```
+
+### `undo bandwidth`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Remove the logical interface bandwidth
+- 合法语法：
+
+  ```text
+  undo bandwidth
   ```
 
 ### `undo bfd`
@@ -3980,6 +4222,18 @@
   undo ipv6 urpf
   ```
 
+### `undo isis authentication-mode`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Disable routing authentication
+- 合法语法：
+
+  ```text
+  undo isis authentication-mode
+  ```
+
 ### `undo isis bfd`
 
 - 类别：配置命令
@@ -4076,16 +4330,76 @@
   undo isis passive
   ```
 
+### `undo isis prefix-sid`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Withdraw the loopback Prefix SID
+- 合法语法：
+
+  ```text
+  undo isis prefix-sid
+  ```
+
 ### `undo isis priority`
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
 - 视图：`接口视图`
-- CLI 帮助：restore IS-IS interface priority
+- CLI 帮助：Restore the default IS-IS DIS priority
 - 合法语法：
 
   ```text
-  undo isis priority
+  undo isis priority [level-1|level-2]
+  ```
+
+### `undo isis small-hello`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Restore padding in IS-IS Hello packets
+- 合法语法：
+
+  ```text
+  undo isis small-hello
+  ```
+
+### `undo isis timer csnp`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Restore the default IS-IS CSNP interval
+- 合法语法：
+
+  ```text
+  undo isis timer csnp [level-1|level-2]
+  ```
+
+### `undo isis timer hello`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Restore the default IS-IS Hello interval
+- 合法语法：
+
+  ```text
+  undo isis timer hello [level-1|level-2]
+  ```
+
+### `undo isis timer psnp`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Restore the default IS-IS PSNP interval
+- 合法语法：
+
+  ```text
+  undo isis timer psnp [level-1|level-2]
   ```
 
 ### `undo l2 binding vlan`
@@ -4247,6 +4561,18 @@
   undo neighbor ipv6 limit
   ```
 
+### `undo ospf authentication-mode`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Restore inherited authentication
+- 合法语法：
+
+  ```text
+  undo ospf authentication-mode
+  ```
+
 ### `undo ospf bfd`
 
 - 类别：配置命令
@@ -4394,6 +4720,18 @@
   undo ospfv3 INTEGER<1-65535> area X.X.X.X
   ```
 
+### `undo ospfv3 authentication-mode`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Restore inherited authentication
+- 合法语法：
+
+  ```text
+  undo ospfv3 authentication-mode
+  ```
+
 ### `undo ospfv3 bfd`
 
 - 类别：配置命令
@@ -4452,6 +4790,18 @@
 
   ```text
   undo ospfv3 network-type
+  ```
+
+### `undo ospfv3 peer`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Remove an OSPFv3 static neighbor
+- 合法语法：
+
+  ```text
+  undo ospfv3 peer X:X::X
   ```
 
 ### `undo ospfv3 timer dead`
@@ -4658,6 +5008,18 @@
   undo rewrite pop
   ```
 
+### `undo rip authentication-mode`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Disable routing authentication
+- 合法语法：
+
+  ```text
+  undo rip authentication-mode
+  ```
+
 ### `undo rip bfd`
 
 - 类别：配置命令
@@ -4680,6 +5042,78 @@
 
   ```text
   undo rip bfd enable
+  ```
+
+### `undo rip input`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Stop receiving RIP updates
+- 合法语法：
+
+  ```text
+  undo rip input
+  ```
+
+### `undo rip output`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Stop sending RIP updates
+- 合法语法：
+
+  ```text
+  undo rip output
+  ```
+
+### `undo rip poison-reverse`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Disable poison reverse
+- 合法语法：
+
+  ```text
+  undo rip poison-reverse
+  ```
+
+### `undo rip split-horizon`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Disable split horizon
+- 合法语法：
+
+  ```text
+  undo rip split-horizon
+  ```
+
+### `undo ripng poison-reverse`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Disable poison reverse
+- 合法语法：
+
+  ```text
+  undo ripng poison-reverse
+  ```
+
+### `undo ripng split-horizon`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Disable split horizon
+- 合法语法：
+
+  ```text
+  undo ripng split-horizon
   ```
 
 ### `undo route-static group`
@@ -5077,6 +5511,18 @@
   auto-refresh interval INTEGER<5-10080>
   ```
 
+### `display ip extcommunity-filter`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：display ordered route filters
+- 合法语法：
+
+  ```text
+  display ip extcommunity-filter [NAME]
+  ```
+
 ### `display ip fib`
 
 - 类别：只读显示命令
@@ -5099,6 +5545,18 @@
 
   ```text
   display ip interface brief
+  ```
+
+### `display ip large-community-filter`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：display ordered route filters
+- 合法语法：
+
+  ```text
+  display ip large-community-filter [NAME]
   ```
 
 ### `display ip pool`
@@ -5329,6 +5787,54 @@
   display route-static group [name GROUP] [verbose]
   ```
 
+### `ip extcommunity-filter advanced`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：configure an ordered route filter
+- 合法语法：
+
+  ```text
+  ip extcommunity-filter advanced NAME [index INDEX] {permit|deny} EXPRESSION
+  ```
+
+### `ip extcommunity-filter basic`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：configure an ordered route filter
+- 合法语法：
+
+  ```text
+  ip extcommunity-filter basic NAME [index INDEX] {permit|deny} EXPRESSION
+  ```
+
+### `ip large-community-filter advanced`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：configure an ordered route filter
+- 合法语法：
+
+  ```text
+  ip large-community-filter advanced NAME [index INDEX] {permit|deny} EXPRESSION
+  ```
+
+### `ip large-community-filter basic`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：configure an ordered route filter
+- 合法语法：
+
+  ```text
+  ip large-community-filter basic NAME [index INDEX] {permit|deny} EXPRESSION
+  ```
+
 ### `ip route-static`
 
 - 类别：配置命令
@@ -5543,6 +6049,30 @@
 
   ```text
   undo auto-refresh interval
+  ```
+
+### `undo ip extcommunity-filter`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：remove a route filter or an indexed rule
+- 合法语法：
+
+  ```text
+  undo ip extcommunity-filter NAME [index INDEX]
+  ```
+
+### `undo ip large-community-filter`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：remove a route filter or an indexed rule
+- 合法语法：
+
+  ```text
+  undo ip large-community-filter NAME [index INDEX]
   ```
 
 ### `undo ip route-static`
@@ -5790,10 +6320,10 @@
 - 合法语法：
 
   ```text
-  abr-summary X.X.X.X X.X.X.X [not-advertise]
+  abr-summary X.X.X.X X.X.X.X [not-advertise | cost METRIC]
   ```
   ```text
-  abr-summary X:X::X:X INTEGER<0-128> [not-advertise]
+  abr-summary X:X::X:X INTEGER<0-128> [not-advertise | cost METRIC]
   ```
 
 ### `advertise l2vpn evpn`
@@ -5817,7 +6347,7 @@
 - 合法语法：
 
   ```text
-  aggregate ADDRESS MASK [as-set] [detail-suppressed]
+  aggregate ADDRESS MASK [as-set] [detail-suppressed | suppress-policy NAME] [attribute-policy NAME]
   ```
 
 ### `aggregate-address`
@@ -5832,16 +6362,40 @@
   aggregate-address X:X::X/M
   ```
 
+### `algorithm`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由密钥视图`
+- CLI 帮助：Set the key authentication algorithm
+- 合法语法：
+
+  ```text
+  algorithm { hmac-sha-256 | md5 }
+  ```
+
 ### `apply as-path`
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
 - 视图：`路由策略视图`
-- CLI 帮助：prepend AS numbers to the BGP AS path
+- CLI 帮助：Modify the BGP AS path
 - 合法语法：
 
   ```text
-  apply as-path ASNUM [ASNUM ...]
+  apply as-path {ASNUM [ASNUM ...] [additive] | exclude ASNUM [ASNUM ...]}
+  ```
+
+### `apply comm-filter`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：remove community attributes selected by a filter
+- 合法语法：
+
+  ```text
+  apply comm-filter NAME delete
   ```
 
 ### `apply community`
@@ -5853,7 +6407,7 @@
 - 合法语法：
 
   ```text
-  apply community VALUE [VALUE ...] [additive]
+  apply community {none|VALUE [VALUE ...] [additive]}
   ```
 
 ### `apply cost`
@@ -5866,6 +6420,30 @@
 
   ```text
   apply cost VALUE
+  ```
+
+### `apply extcommunity`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：Add BGP route targets
+- 合法语法：
+
+  ```text
+  apply extcommunity rt RT [rt RT ...] additive
+  ```
+
+### `apply extcommunity-filter`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：remove extcommunity attributes selected by a filter
+- 合法语法：
+
+  ```text
+  apply extcommunity-filter NAME delete
   ```
 
 ### `apply ip-address next-hop`
@@ -5901,7 +6479,19 @@
 - 合法语法：
 
   ```text
-  apply large-community VALUE [VALUE ...] [additive]
+  apply large-community {none|VALUE [VALUE ...] [additive]}
+  ```
+
+### `apply large-community-filter`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：remove large-community attributes selected by a filter
+- 合法语法：
+
+  ```text
+  apply large-community-filter NAME delete
   ```
 
 ### `apply local-preference`
@@ -5928,6 +6518,18 @@
   apply origin {igp|egp|incomplete}
   ```
 
+### `apply route-policy`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：Evaluate another route-policy
+- 合法语法：
+
+  ```text
+  apply route-policy NAME
+  ```
+
 ### `apply tag`
 
 - 类别：配置命令
@@ -5952,6 +6554,45 @@
   area X.X.X.X
   ```
 
+### `area-authentication-mode`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Configure routing authentication
+- 合法语法：
+
+  ```text
+  area-authentication-mode { simple | md5 } { plain | cipher } KEY
+  ```
+
+### `asbr-summary`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`OSPF视图`、`ospfv3`
+- CLI 帮助：Summarize external routes on the ASBR
+- 合法语法：
+
+  ```text
+  asbr-summary X.X.X.X MASK [not-advertise | tag TAG]
+  ```
+  ```text
+  asbr-summary X:X::X:X INTEGER<0-128> [not-advertise | tag TAG [cost COST] | cost COST]
+  ```
+
+### `authentication-mode`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`OSPF Area视图`、`ospfv3-area`
+- CLI 帮助：Configure routing protocol authentication
+- 合法语法：
+
+  ```text
+  authentication-mode MODE
+  ```
+
 ### `auto-cost reference-bandwidth`
 
 - 类别：配置命令
@@ -5964,16 +6605,76 @@
   auto-cost reference-bandwidth INTEGER<1-4294967>
   ```
 
+### `bandwidth-config enable`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`OSPF视图`、`ospfv3`
+- CLI 帮助：Use configured bandwidth for automatic interface costs
+- 合法语法：
+
+  ```text
+  bandwidth-config enable
+  ```
+
 ### `bandwidth-reference`
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`ospfv3`
-- CLI 帮助：set the OSPFv3 reference bandwidth
+- 视图：`OSPF视图`、`ospfv3`
+- CLI 帮助：set the OSPF reference bandwidth；set the OSPFv3 reference bandwidth
 - 合法语法：
 
   ```text
   bandwidth-reference INTEGER<1-4294967>
+  ```
+
+### `bestroute as-path-ignore`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`BGP视图`
+- CLI 帮助：Skip AS path length in best-path selection
+- 合法语法：
+
+  ```text
+  bestroute as-path-ignore
+  ```
+
+### `bestroute med-none-as-maximum`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`BGP视图`
+- CLI 帮助：Treat a missing MED as the least preferred value
+- 合法语法：
+
+  ```text
+  bestroute med-none-as-maximum
+  ```
+
+### `bgp dynamic-session-limit`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`BGP视图`
+- CLI 帮助：Set the maximum number of dynamic BGP sessions
+- 合法语法：
+
+  ```text
+  bgp dynamic-session-limit INTEGER<1-65535>
+  ```
+
+### `compare-different-as-med`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`BGP视图`
+- CLI 帮助：Compare MED across neighboring ASes
+- 合法语法：
+
+  ```text
+  compare-different-as-med
   ```
 
 ### `continue node`
@@ -5981,7 +6682,7 @@
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
 - 视图：`路由策略视图`
-- CLI 帮助：continue evaluation at a later route-policy node
+- CLI 帮助：Continue evaluation at a later route-policy node
 - 合法语法：
 
   ```text
@@ -5998,6 +6699,18 @@
 
   ```text
   cost-style {narrow|wide|transition}
+  ```
+
+### `dampening`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`BGP地址族视图`
+- CLI 帮助：Enable route-flap dampening
+- 合法语法：
+
+  ```text
+  dampening [half-life MINUTES reuse PENALTY suppress PENALTY max-suppress-time MINUTES]
   ```
 
 ### `default ipv4-unicast`
@@ -6067,12 +6780,27 @@
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`OSPF视图`、`ospfv3`
-- CLI 帮助：originate a default route into OSPF；originate an IPv6 default route into OSPFv3
+- 视图：`IS-IS视图`、`OSPF视图`、`ospfv3`
+- CLI 帮助：Advertise a default route；Advertise an IS-IS default route
 - 合法语法：
 
   ```text
-  default-route-advertise [always]
+  default-route-advertise [always] [cost INTEGER<0-16777214>] [type {1|2}]
+  ```
+  ```text
+  default-route-advertise {always|match default} [cost COST] {level-1|level-2|level-1-2}
+  ```
+
+### `default-route-advertise route-policy`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`OSPF视图`、`ospfv3`
+- CLI 帮助：Condition default route advertisement on a route policy
+- 合法语法：
+
+  ```text
+  default-route-advertise route-policy NAME [cost INTEGER<0-16777214>] [type {1|2}]
   ```
 
 ### `detect-multiplier`
@@ -6085,6 +6813,18 @@
 
   ```text
   detect-multiplier INTEGER
+  ```
+
+### `deterministic-med`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`BGP视图`
+- CLI 帮助：Select the best MED within each neighboring AS first
+- 合法语法：
+
+  ```text
+  deterministic-med
   ```
 
 ### `display bfd`
@@ -6180,7 +6920,19 @@
 - 合法语法：
 
   ```text
-  display isis [process-id] [brief|peer|lsdb|route|interface|spf-delay|traffic-eng]
+  display isis [process-id | vpn-instance NAME] [brief | peer | lsdb | route [ipv4|ipv6] [PREFIX] [level-1|level-2] [verbose|statistics] | statistics | interface | traffic-eng]
+  ```
+
+### `display keychain`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display configured routing keychains and key validity
+- 合法语法：
+
+  ```text
+  display keychain [KEYCHAIN-NAME]
   ```
 
 ### `display ospf`
@@ -6192,7 +6944,7 @@
 - 合法语法：
 
   ```text
-  display ospf [process-id] lsdb [{router|network|summary|asbr|ase|nssa|opaque-*} [link-state-id]] [originate-router router-id|self-originate] [age {min-value|max-value} seconds]
+  display ospf [process-id] lsdb [area AREA-ID] [{router|network|summary|asbr|ase|nssa|opaque-*} [link-state-id]] [originate-router router-id|self-originate] [age {min-value|max-value} seconds]
   ```
 
 ### `display ospfv3`
@@ -6204,7 +6956,7 @@
 - 合法语法：
 
   ```text
-  display ospfv3 [process-id|vpn-instance NAME] [brief|peer|interface|lsdb|routing]
+  display ospfv3 [process-id|vpn-instance NAME] [brief|peer [IF|ROUTER-ID] [brief|verbose]|interface [area AREA-ID] [IF]|lsdb|routing [ADDRESS PREFIX-LENGTH]]
   ```
 
 ### `display rip`
@@ -6216,7 +6968,7 @@
 - 合法语法：
 
   ```text
-  display rip [process-id] [database|route|interface|statistics]
+  display rip [process-id] [database [PREFIX]|route [PREFIX]|interface [IF]|neighbor [verbose]|statistics]
   ```
 
 ### `display ripng`
@@ -6228,7 +6980,7 @@
 - 合法语法：
 
   ```text
-  display ripng [process-id] [database|route|interface|statistics]
+  display ripng [process-id] [database [PREFIX]|route [PREFIX]|interface [IF]|neighbor [verbose]|statistics]
   ```
 
 ### `display route-policy`
@@ -6255,16 +7007,127 @@
   display vrrp [interface INTERFACE] [VRID] [brief|verbose|statistics|protocol-information]
   ```
 
+### `domain-authentication-mode`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Configure routing authentication
+- 合法语法：
+
+  ```text
+  domain-authentication-mode { simple | md5 } { plain | cipher } KEY
+  ```
+
+### `filter ip-prefix`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`OSPF Area视图`
+- CLI 帮助：Filter inter-area summaries by prefix list
+- 合法语法：
+
+  ```text
+  filter ip-prefix NAME {import|export}
+  ```
+
+### `filter ipv6-prefix`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`ospfv3-area`
+- CLI 帮助：Filter inter-area summaries by prefix list
+- 合法语法：
+
+  ```text
+  filter ipv6-prefix NAME {import|export}
+  ```
+
+### `filter-policy`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`OSPF视图`、`ospfv3`
+- CLI 帮助：Filter OSPF routes installed in the local routing table
+- 合法语法：
+
+  ```text
+  filter-policy route-policy NAME import
+  ```
+
+### `filter-policy ip-prefix`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`RIP视图`
+- CLI 帮助：filter RIP routes by prefix list
+- 合法语法：
+
+  ```text
+  filter-policy ip-prefix NAME {import|export} [IF]
+  ```
+
+### `filter-policy ipv6-prefix`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`RIPng视图`
+- CLI 帮助：filter RIP routes by prefix list
+- 合法语法：
+
+  ```text
+  filter-policy ipv6-prefix NAME {import|export} [IF]
+  ```
+
+### `goto next-node`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：Continue evaluation after a permit match
+- 合法语法：
+
+  ```text
+  goto next-node [INTEGER<1-65535>]
+  ```
+
 ### `graceful-restart`
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`BGP视图`
-- CLI 帮助：set BGP graceful-restart role
+- 视图：`BGP视图`、`OSPF视图`、`ospfv3`
+- CLI 帮助：Enable OSPF restarting support；set BGP graceful-restart role
 - 合法语法：
 
   ```text
+  graceful-restart [grace-period INTEGER<1-1800>]
+  ```
+  ```text
   graceful-restart {enable|helper-only|disable}
+  ```
+
+### `graceful-restart helper-role`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`OSPF视图`、`ospfv3`
+- CLI 帮助：Enable OSPF Graceful Restart helper
+- 合法语法：
+
+  ```text
+  graceful-restart helper-role [planned-only]
+  ```
+
+### `graceful-restart timer long-lived-stale`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`BGP视图`
+- CLI 帮助：set BGP graceful-restart long-lived-stale timer
+- 合法语法：
+
+  ```text
+  graceful-restart timer long-lived-stale INTEGER<1-16777215>
   ```
 
 ### `graceful-restart timer restart`
@@ -6315,6 +7178,18 @@
   hostname dynamic
   ```
 
+### `if-match acl`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：Match the route prefix using an ACL
+- 合法语法：
+
+  ```text
+  if-match acl {ACL-NUMBER|name ACL-NAME}
+  ```
+
 ### `if-match as-path-filter`
 
 - 类别：配置命令
@@ -6351,6 +7226,42 @@
   if-match cost INTEGER<0-4294967295>
   ```
 
+### `if-match extcommunity-filter`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：match a route filter
+- 合法语法：
+
+  ```text
+  if-match extcommunity-filter NAME
+  ```
+
+### `if-match interface`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：Match the route outgoing interface
+- 合法语法：
+
+  ```text
+  if-match interface INTERFACE
+  ```
+
+### `if-match ip next-hop ip-prefix`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：Match routes by next-hop address
+- 合法语法：
+
+  ```text
+  if-match ip next-hop ip-prefix NAME
+  ```
+
 ### `if-match ip-prefix`
 
 - 类别：配置命令
@@ -6361,6 +7272,18 @@
 
   ```text
   if-match ip-prefix NAME
+  ```
+
+### `if-match ipv6 acl`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：Match the route prefix using an ACL
+- 合法语法：
+
+  ```text
+  if-match ipv6 acl {ACL-NUMBER|name ACL-NAME}
   ```
 
 ### `if-match ipv6 address prefix-list`
@@ -6375,6 +7298,30 @@
   if-match ipv6 address prefix-list NAME
   ```
 
+### `if-match ipv6 next-hop prefix-list`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：Match routes by next-hop address
+- 合法语法：
+
+  ```text
+  if-match ipv6 next-hop prefix-list NAME
+  ```
+
+### `if-match large-community-filter`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：match a route filter
+- 合法语法：
+
+  ```text
+  if-match large-community-filter NAME
+  ```
+
 ### `if-match protocol`
 
 - 类别：配置命令
@@ -6385,6 +7332,18 @@
 
   ```text
   if-match protocol {direct|static|ospf|ospfv3|isis|rip|ripng|bgp}
+  ```
+
+### `if-match route-type`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：Match an EVPN route type
+- 合法语法：
+
+  ```text
+  if-match route-type {evpn-ad|evpn-mac|evpn-inclusive|evpn-es|evpn-prefix}
   ```
 
 ### `if-match tag`
@@ -6411,10 +7370,10 @@
   import-route PROTOCOL [route-policy NAME] [cost COST]
   ```
   ```text
-  import-route PROTOCOL [route-policy NAME] [cost COST] [type {1|2}]
+  import-route PROTOCOL [route-policy NAME] [cost COST] [level-1|level-2|level-1-2]
   ```
   ```text
-  import-route {direct|static|ospf|bgp}
+  import-route PROTOCOL [route-policy NAME] [cost COST] [type {1|2}]
   ```
 
 ### `ip as-path-filter`
@@ -6525,6 +7484,18 @@
   ipv4-family vpnv4
   ```
 
+### `ipv6 default-route-advertise`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Advertise an IS-IS default route
+- 合法语法：
+
+  ```text
+  ipv6 default-route-advertise always [cost COST] {level-1|level-2|level-1-2}
+  ```
+
 ### `ipv6 import-route`
 
 - 类别：配置命令
@@ -6534,7 +7505,7 @@
 - 合法语法：
 
   ```text
-  ipv6 import-route {direct|static|ospfv3|bgp}
+  ipv6 import-route PROTOCOL [route-policy NAME] [cost COST] [level-1|level-2|level-1-2]
   ```
 
 ### `ipv6-family unicast`
@@ -6583,6 +7554,42 @@
 
   ```text
   is-level {level-1|level-2|level-1-2}
+  ```
+
+### `key-id`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由密钥链视图`
+- CLI 帮助：Configure a key
+- 合法语法：
+
+  ```text
+  key-id INTEGER<1-65535>
+  ```
+
+### `key-string`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由密钥视图`
+- CLI 帮助：Set the authentication key
+- 合法语法：
+
+  ```text
+  key-string {plain|cipher} KEY
+  ```
+
+### `keychain`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：Configure a routing keychain
+- 合法语法：
+
+  ```text
+  keychain KEYCHAIN-NAME [mode absolute]
   ```
 
 ### `l2vpn-family evpn`
@@ -6634,6 +7641,33 @@
 
   ```text
   log-session-changes
+  ```
+
+### `lsa-arrival-interval`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`OSPF视图`、`ospfv3`
+- CLI 帮助：Set the minimum interval between receptions of the same LSA
+- 合法语法：
+
+  ```text
+  lsa-arrival-interval INTEGER<0-10000>
+  ```
+  ```text
+  lsa-arrival-interval INTEGER<0-5000>
+  ```
+
+### `lsa-originate-interval`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`OSPF视图`
+- CLI 帮助：Disable the minimum interval between originations of the same LSA
+- 合法语法：
+
+  ```text
+  lsa-originate-interval 0
   ```
 
 ### `maximum load-balancing`
@@ -6711,7 +7745,10 @@
 - 合法语法：
 
   ```text
-  nssa [no-summary]
+  nssa [no-summary] [default-route-advertise [cost INTEGER<0-16777214>] [type {1|2}]]
+  ```
+  ```text
+  nssa [no-summary] [default-route-advertise] [translator-always] [suppress-forwarding-address]
   ```
 
 ### `offset-list`
@@ -6778,12 +7815,30 @@
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`RIP视图`
-- CLI 帮助：set RIP route preference
+- 视图：`BGP地址族视图`、`OSPF视图`、`RIP视图`、`ospfv3`
+- CLI 帮助：Set the preference of external, internal and local BGP routes；Set the preference of internal or external OSPF routes；set RIP route preference
 - 合法语法：
 
   ```text
   preference INTEGER<1-255>
+  ```
+  ```text
+  preference INTEGER<1-255> INTEGER<1-255> INTEGER<1-255>
+  ```
+  ```text
+  preference [ase] INTEGER<1-255>
+  ```
+
+### `receive-time`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由密钥视图`
+- CLI 帮助：Set the absolute key validity interval
+- 合法语法：
+
+  ```text
+  receive-time START {to END|infinite}
   ```
 
 ### `reflect between-clients`
@@ -6822,6 +7877,54 @@
   router-id X.X.X.X
   ```
 
+### `segment-routing global-block`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Configure the Segment Routing Global Block
+- 合法语法：
+
+  ```text
+  segment-routing global-block LOWER UPPER
+  ```
+
+### `segment-routing mpls`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Enable SR-MPLS
+- 合法语法：
+
+  ```text
+  segment-routing mpls
+  ```
+
+### `send-time`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`路由密钥视图`
+- CLI 帮助：Set the absolute key validity interval
+- 合法语法：
+
+  ```text
+  send-time START {to END|infinite}
+  ```
+
+### `set-overload on-startup`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Advertise the overload bit while the IS-IS process starts
+- 合法语法：
+
+  ```text
+  set-overload on-startup [INTEGER<5-86400>]
+  ```
+
 ### `set-overload-bit`
 
 - 类别：配置命令
@@ -6858,6 +7961,18 @@
   spf-delay-ietf init-delay MS short-delay MS long-delay MS holddown MS time-to-learn MS
   ```
 
+### `spf-schedule-interval`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`OSPF视图`、`ospfv3`
+- CLI 帮助：Set a fixed minimum interval between SPF calculations
+- 合法语法：
+
+  ```text
+  spf-schedule-interval millisecond INTEGER<1-10000>
+  ```
+
 ### `stub`
 
 - 类别：配置命令
@@ -6882,6 +7997,42 @@
   timer keepalive INTEGER<0-21845> hold INTEGER<0-65535>
   ```
 
+### `timer lsp-generation`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Minimum interval between generations of the same LSP
+- 合法语法：
+
+  ```text
+  timer lsp-generation INTEGER<1-120>
+  ```
+
+### `timer lsp-max-age`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Maximum LSP lifetime
+- 合法语法：
+
+  ```text
+  timer lsp-max-age INTEGER<350-65535>
+  ```
+
+### `timer lsp-refresh`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：LSP refresh interval
+- 合法语法：
+
+  ```text
+  timer lsp-refresh INTEGER<2-65235>
+  ```
+
 ### `timers rip`
 
 - 类别：配置命令
@@ -6892,6 +8043,30 @@
 
   ```text
   timers rip INTEGER<1-32767> INTEGER<1-32767> INTEGER<1-32767>
+  ```
+
+### `traffic-eng`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Enable IS-IS traffic engineering advertisements
+- 合法语法：
+
+  ```text
+  traffic-eng { level-1 | level-1-2 | level-2 }
+  ```
+
+### `traffic-eng enable`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`OSPF视图`
+- CLI 帮助：Enable OSPFv2 traffic engineering advertisements
+- 合法语法：
+
+  ```text
+  traffic-eng enable
   ```
 
 ### `undo abr-summary`
@@ -6950,11 +8125,23 @@
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
 - 视图：`路由策略视图`
-- CLI 帮助：remove the AS-path prepend action
+- CLI 帮助：Remove an AS-path action
 - 合法语法：
 
   ```text
-  undo apply as-path
+  undo apply as-path [exclude]
+  ```
+
+### `undo apply comm-filter`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：remove the community deletion action
+- 合法语法：
+
+  ```text
+  undo apply comm-filter [NAME delete]
   ```
 
 ### `undo apply community`
@@ -6979,6 +8166,30 @@
 
   ```text
   undo apply cost
+  ```
+
+### `undo apply extcommunity`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：Remove route-target addition
+- 合法语法：
+
+  ```text
+  undo apply extcommunity
+  ```
+
+### `undo apply extcommunity-filter`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：remove the extcommunity deletion action
+- 合法语法：
+
+  ```text
+  undo apply extcommunity-filter [NAME delete]
   ```
 
 ### `undo apply ip-address next-hop`
@@ -7017,6 +8228,18 @@
   undo apply large-community
   ```
 
+### `undo apply large-community-filter`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：remove the large-community deletion action
+- 合法语法：
+
+  ```text
+  undo apply large-community-filter [NAME delete]
+  ```
+
 ### `undo apply local-preference`
 
 - 类别：配置命令
@@ -7041,6 +8264,18 @@
   undo apply origin
   ```
 
+### `undo apply route-policy`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：Remove the route-policy call
+- 合法语法：
+
+  ```text
+  undo apply route-policy
+  ```
+
 ### `undo apply tag`
 
 - 类别：配置命令
@@ -7051,6 +8286,45 @@
 
   ```text
   undo apply tag
+  ```
+
+### `undo area-authentication-mode`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Disable routing authentication
+- 合法语法：
+
+  ```text
+  undo area-authentication-mode
+  ```
+
+### `undo asbr-summary`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`OSPF视图`、`ospfv3`
+- CLI 帮助：Remove an ASBR external summary
+- 合法语法：
+
+  ```text
+  undo asbr-summary X.X.X.X MASK
+  ```
+  ```text
+  undo asbr-summary X:X::X:X INTEGER<0-128>
+  ```
+
+### `undo authentication-mode`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`OSPF Area视图`、`ospfv3-area`
+- CLI 帮助：Restore inherited authentication
+- 合法语法：
+
+  ```text
+  undo authentication-mode
   ```
 
 ### `undo auto-cost reference-bandwidth`
@@ -7065,16 +8339,52 @@
   undo auto-cost reference-bandwidth
   ```
 
+### `undo bandwidth-config enable`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`OSPF视图`、`ospfv3`
+- CLI 帮助：Use link speed for automatic interface costs
+- 合法语法：
+
+  ```text
+  undo bandwidth-config enable
+  ```
+
 ### `undo bandwidth-reference`
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`ospfv3`
-- CLI 帮助：restore the OSPFv3 reference bandwidth
+- 视图：`OSPF视图`、`ospfv3`
+- CLI 帮助：restore the OSPF reference bandwidth；restore the OSPFv3 reference bandwidth
 - 合法语法：
 
   ```text
   undo bandwidth-reference
+  ```
+
+### `undo bestroute as-path-ignore`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`BGP视图`
+- CLI 帮助：Restore the default setting for bestroute as-path-ignore
+- 合法语法：
+
+  ```text
+  undo bestroute as-path-ignore
+  ```
+
+### `undo bestroute med-none-as-maximum`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`BGP视图`
+- CLI 帮助：Restore the default setting for bestroute med-none-as-maximum
+- 合法语法：
+
+  ```text
+  undo bestroute med-none-as-maximum
   ```
 
 ### `undo bgp`
@@ -7089,16 +8399,52 @@
   undo bgp ASNUM
   ```
 
+### `undo bgp dynamic-session-limit`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`BGP视图`
+- CLI 帮助：Restore the default dynamic BGP session limit
+- 合法语法：
+
+  ```text
+  undo bgp dynamic-session-limit
+  ```
+
+### `undo compare-different-as-med`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`BGP视图`
+- CLI 帮助：Restore the default setting for compare-different-as-med
+- 合法语法：
+
+  ```text
+  undo compare-different-as-med
+  ```
+
 ### `undo continue`
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
 - 视图：`路由策略视图`
-- CLI 帮助：stop evaluation after this route-policy node
+- CLI 帮助：Stop evaluation after this route-policy node
 - 合法语法：
 
   ```text
   undo continue
+  ```
+
+### `undo dampening`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`BGP地址族视图`
+- CLI 帮助：Disable route-flap dampening
+- 合法语法：
+
+  ```text
+  undo dampening
   ```
 
 ### `undo default ipv4-unicast`
@@ -7165,8 +8511,8 @@
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`OSPF视图`、`ospfv3`
-- CLI 帮助：remove OSPF default route advertisement；stop originating an IPv6 default route
+- 视图：`IS-IS视图`、`OSPF视图`、`ospfv3`
+- CLI 帮助：Stop advertising a default route；Withdraw an originated default route
 - 合法语法：
 
   ```text
@@ -7185,16 +8531,124 @@
   undo detect-multiplier
   ```
 
-### `undo graceful-restart`
+### `undo deterministic-med`
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
 - 视图：`BGP视图`
-- CLI 帮助：restore the default BGP graceful-restart helper role
+- CLI 帮助：Restore the default setting for deterministic-med
+- 合法语法：
+
+  ```text
+  undo deterministic-med
+  ```
+
+### `undo domain-authentication-mode`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Disable routing authentication
+- 合法语法：
+
+  ```text
+  undo domain-authentication-mode
+  ```
+
+### `undo filter`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`OSPF Area视图`、`ospfv3-area`
+- CLI 帮助：Restore inter-area summary advertisement
+- 合法语法：
+
+  ```text
+  undo filter {import|export}
+  ```
+
+### `undo filter-policy import`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`OSPF视图`、`ospfv3`
+- CLI 帮助：Remove the local OSPF route installation filter
+- 合法语法：
+
+  ```text
+  undo filter-policy import
+  ```
+
+### `undo filter-policy ip-prefix`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`RIP视图`
+- CLI 帮助：remove a RIP route filter
+- 合法语法：
+
+  ```text
+  undo filter-policy ip-prefix NAME {import|export} [IF]
+  ```
+
+### `undo filter-policy ipv6-prefix`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`RIPng视图`
+- CLI 帮助：remove a RIP route filter
+- 合法语法：
+
+  ```text
+  undo filter-policy ipv6-prefix NAME {import|export} [IF]
+  ```
+
+### `undo goto next-node`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：Stop evaluation after this route-policy node
+- 合法语法：
+
+  ```text
+  undo goto next-node
+  ```
+
+### `undo graceful-restart`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`BGP视图`、`OSPF视图`、`ospfv3`
+- CLI 帮助：Disable OSPF restarting support；restore the default BGP graceful-restart helper role
 - 合法语法：
 
   ```text
   undo graceful-restart
+  ```
+
+### `undo graceful-restart helper-role`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`OSPF视图`、`ospfv3`
+- CLI 帮助：Disable OSPF Graceful Restart helper
+- 合法语法：
+
+  ```text
+  undo graceful-restart helper-role
+  ```
+
+### `undo graceful-restart timer long-lived-stale`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`BGP视图`
+- CLI 帮助：restore BGP graceful-restart long-lived-stale timer
+- 合法语法：
+
+  ```text
+  undo graceful-restart timer long-lived-stale
   ```
 
 ### `undo graceful-restart timer restart`
@@ -7245,6 +8699,18 @@
   undo hostname
   ```
 
+### `undo if-match acl`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：Remove the route prefix ACL match
+- 合法语法：
+
+  ```text
+  undo if-match acl
+  ```
+
 ### `undo if-match as-path-filter`
 
 - 类别：配置命令
@@ -7281,6 +8747,42 @@
   undo if-match cost
   ```
 
+### `undo if-match extcommunity-filter`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：remove a route filter match
+- 合法语法：
+
+  ```text
+  undo if-match extcommunity-filter [NAME]
+  ```
+
+### `undo if-match interface`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：Remove the outgoing interface match
+- 合法语法：
+
+  ```text
+  undo if-match interface
+  ```
+
+### `undo if-match ip next-hop ip-prefix`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：Remove next-hop matching
+- 合法语法：
+
+  ```text
+  undo if-match ip next-hop ip-prefix [NAME]
+  ```
+
 ### `undo if-match ip-prefix`
 
 - 类别：配置命令
@@ -7291,6 +8793,18 @@
 
   ```text
   undo if-match ip-prefix NAME
+  ```
+
+### `undo if-match ipv6 acl`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：Remove the route prefix ACL match
+- 合法语法：
+
+  ```text
+  undo if-match ipv6 acl
   ```
 
 ### `undo if-match ipv6 address prefix-list`
@@ -7305,6 +8819,30 @@
   undo if-match ipv6 address prefix-list NAME
   ```
 
+### `undo if-match ipv6 next-hop prefix-list`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：Remove next-hop matching
+- 合法语法：
+
+  ```text
+  undo if-match ipv6 next-hop prefix-list [NAME]
+  ```
+
+### `undo if-match large-community-filter`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：remove a route filter match
+- 合法语法：
+
+  ```text
+  undo if-match large-community-filter [NAME]
+  ```
+
 ### `undo if-match protocol`
 
 - 类别：配置命令
@@ -7315,6 +8853,18 @@
 
   ```text
   undo if-match protocol
+  ```
+
+### `undo if-match route-type`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由策略视图`
+- CLI 帮助：Remove the EVPN route type match
+- 合法语法：
+
+  ```text
+  undo if-match route-type
   ```
 
 ### `undo if-match tag`
@@ -7413,6 +8963,18 @@
   undo ipv4-family vpnv4
   ```
 
+### `undo ipv6 default-route-advertise`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Withdraw an originated default route
+- 合法语法：
+
+  ```text
+  undo ipv6 default-route-advertise
+  ```
+
 ### `undo ipv6 import-route`
 
 - 类别：配置命令
@@ -7485,6 +9047,30 @@
   undo isis INTEGER<1-65535>
   ```
 
+### `undo key-id`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由密钥链视图`
+- CLI 帮助：Remove a key
+- 合法语法：
+
+  ```text
+  undo key-id INTEGER<1-65535>
+  ```
+
+### `undo keychain`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`系统视图`
+- CLI 帮助：Remove a routing keychain
+- 合法语法：
+
+  ```text
+  undo keychain KEYCHAIN-NAME
+  ```
+
 ### `undo l2vpn-family evpn`
 
 - 类别：配置命令
@@ -7531,6 +9117,30 @@
 
   ```text
   undo log-session-changes
+  ```
+
+### `undo lsa-arrival-interval`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`OSPF视图`、`ospfv3`
+- CLI 帮助：Restore the default LSA arrival interval
+- 合法语法：
+
+  ```text
+  undo lsa-arrival-interval
+  ```
+
+### `undo lsa-originate-interval`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`OSPF视图`
+- CLI 帮助：Restore the default LSA origination interval
+- 合法语法：
+
+  ```text
+  undo lsa-originate-interval
   ```
 
 ### `undo maximum load-balancing`
@@ -7684,12 +9294,27 @@
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`RIP视图`
-- CLI 帮助：restore RIP route preference
+- 视图：`BGP地址族视图`、`OSPF视图`、`RIP视图`、`ospfv3`
+- CLI 帮助：Restore the default BGP route preferences；Restore the default route preference；restore RIP route preference
 - 合法语法：
 
   ```text
   undo preference
+  ```
+  ```text
+  undo preference [ase]
+  ```
+
+### `undo receive-time`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由密钥视图`
+- CLI 帮助：Remove the key validity interval
+- 合法语法：
+
+  ```text
+  undo receive-time
   ```
 
 ### `undo reflect between-clients`
@@ -7764,6 +9389,54 @@
   undo router-id
   ```
 
+### `undo segment-routing global-block`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Restore the default Segment Routing Global Block
+- 合法语法：
+
+  ```text
+  undo segment-routing global-block
+  ```
+
+### `undo segment-routing mpls`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Disable SR-MPLS
+- 合法语法：
+
+  ```text
+  undo segment-routing mpls
+  ```
+
+### `undo send-time`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`路由密钥视图`
+- CLI 帮助：Remove the key validity interval
+- 合法语法：
+
+  ```text
+  undo send-time
+  ```
+
+### `undo set-overload on-startup`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Remove the startup overload timer
+- 合法语法：
+
+  ```text
+  undo set-overload on-startup
+  ```
+
 ### `undo set-overload-bit`
 
 - 类别：配置命令
@@ -7800,6 +9473,18 @@
   undo spf-delay-ietf
   ```
 
+### `undo spf-schedule-interval`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`OSPF视图`、`ospfv3`
+- CLI 帮助：Restore default SPF scheduling
+- 合法语法：
+
+  ```text
+  undo spf-schedule-interval
+  ```
+
 ### `undo stub`
 
 - 类别：配置命令
@@ -7824,6 +9509,42 @@
   undo timer keepalive
   ```
 
+### `undo timer lsp-generation`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Restore the default lsp-generation timer
+- 合法语法：
+
+  ```text
+  undo timer lsp-generation
+  ```
+
+### `undo timer lsp-max-age`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Restore the default lsp-max-age timer
+- 合法语法：
+
+  ```text
+  undo timer lsp-max-age
+  ```
+
+### `undo timer lsp-refresh`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Restore the default lsp-refresh timer
+- 合法语法：
+
+  ```text
+  undo timer lsp-refresh
+  ```
+
 ### `undo timers rip`
 
 - 类别：配置命令
@@ -7834,6 +9555,42 @@
 
   ```text
   undo timers rip
+  ```
+
+### `undo traffic-eng`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`IS-IS视图`
+- CLI 帮助：Withdraw IS-IS traffic engineering advertisements
+- 合法语法：
+
+  ```text
+  undo traffic-eng
+  ```
+
+### `undo traffic-eng enable`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`OSPF视图`
+- CLI 帮助：Withdraw OSPFv2 traffic engineering advertisements
+- 合法语法：
+
+  ```text
+  undo traffic-eng enable
+  ```
+
+### `undo vlink-peer`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`OSPF Area视图`
+- CLI 帮助：Remove a virtual link
+- 合法语法：
+
+  ```text
+  undo vlink-peer X.X.X.X [authentication-mode MODE]
   ```
 
 ### `undo vrrp version`
@@ -7858,6 +9615,18 @@
 
   ```text
   version {1|2}
+  ```
+
+### `vlink-peer`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`OSPF Area视图`
+- CLI 帮助：Configure a virtual link to another area border router
+- 合法语法：
+
+  ```text
+  vlink-peer X.X.X.X [authentication-mode MODE]
   ```
 
 ### `vrrp version`
@@ -7982,6 +9751,18 @@
   mpls lsr-id A.B.C.D
   ```
 
+### `mpls te`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：enable traffic engineering parameters on the interface
+- 合法语法：
+
+  ```text
+  mpls te
+  ```
+
 ### `ttl`
 
 - 类别：配置命令
@@ -8040,6 +9821,18 @@
 
   ```text
   undo mpls lsr-id
+  ```
+
+### `undo mpls te`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：withdraw traffic engineering parameters from the interface
+- 合法语法：
+
+  ```text
+  undo mpls te
   ```
 
 ### `undo ttl`
@@ -8324,12 +10117,15 @@
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`BGP地址族视图`、`BGP视图`、`WireGuard Profile视图`、`amneziawg-profile`
-- CLI 帮助：configure a BGP neighbor；enter a WireGuard peer；enter an AmneziaWG peer
+- 视图：`BGP地址族视图`、`BGP视图`、`OSPF视图`、`WireGuard Profile视图`、`amneziawg-profile`
+- CLI 帮助：Configure a static NBMA peer；configure a BGP neighbor；enter a WireGuard peer；enter an AmneziaWG peer
 - 合法语法：
 
   ```text
   peer NAME
+  ```
+  ```text
+  peer X.X.X.X [dr-priority INTEGER<0-255>]
   ```
   ```text
   peer X.X.X.X [option ...]
@@ -8651,8 +10447,8 @@
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`BGP地址族视图`、`BGP视图`、`WireGuard Profile视图`、`amneziawg-profile`
-- CLI 帮助：delete a WireGuard peer；delete an AmneziaWG peer；remove or reset a BGP neighbor or peer-group
+- 视图：`BGP地址族视图`、`BGP视图`、`OSPF视图`、`WireGuard Profile视图`、`amneziawg-profile`
+- CLI 帮助：Remove a static NBMA peer；delete a WireGuard peer；delete an AmneziaWG peer；remove or reset a BGP neighbor or peer-group
 - 合法语法：
 
   ```text
@@ -8660,6 +10456,9 @@
   ```
   ```text
   undo peer PEER [option]
+  ```
+  ```text
+  undo peer X.X.X.X
   ```
 
 ### `undo presharedkey`
@@ -9176,7 +10975,7 @@
 - 类别：只读显示命令
 - 执行效果：显示设备配置或运行状态，不修改配置。
 - 视图：`任意允许视图`
-- CLI 帮助：list ACLs and their rules (name-based)
+- CLI 帮助：display ACLs and their rules
 - 合法语法：
 
   ```text
@@ -10506,7 +12305,7 @@
   rule ID
   ```
   ```text
-  rule [ID] permit|deny PROTO [source ...] [destination ...] [protocol fields]
+  rule [ID] [name NAME] permit|deny PROTO [source ...] [destination ...] [protocol fields]
   ```
 
 ### `session-limit`
@@ -12166,6 +13965,9 @@
   ```
   ```text
   undo rule ID
+  ```
+  ```text
+  undo rule ID | undo rule name NAME
   ```
 
 ### `undo session-limit`

@@ -77,6 +77,8 @@ reset dataplane
 
 [接口](../operator/interfaces.md) · [二层交换](../operator/layer2-switching.md)
 
+[调整 DPDK 队列并核对失败回退](05-vpp-startup/cases/queue-reset-recovery.md)提供双栈设备拓扑、三台设备的网络配置及实际回显。
+
 <span id="observed"></span>
 
 (section-installation-05-vpp-startup-6)=

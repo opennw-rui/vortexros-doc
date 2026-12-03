@@ -9,4 +9,8 @@
 /operator/05-dynamic-routing/route-policy/cases/bgp-filter-lifecycle
 /operator/05-dynamic-routing/route-policy/cases/vpn-route-filters
 /operator/05-dynamic-routing/route-policy/cases/extended-large-filters
+/operator/05-dynamic-routing/route-policy/cases/independent-policy-call
+/operator/05-dynamic-routing/route-policy/cases/route-acl-match
+/operator/05-dynamic-routing/route-policy/cases/evpn-route-types
+/operator/05-dynamic-routing/route-policy/cases/ospf-egress-match
 ```

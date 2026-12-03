@@ -72,6 +72,49 @@ display dataplane memory
 
 比较各核心占用、近期历史与 VPP 工作线程及内存分配。按需要对照接口吞吐和丢包变化。
 
+### 设备、CPU 缓存与温度
+
+| 命令 | 查询结果 |
+| --- | --- |
+| `display device` | 设备平台与 CPU 型号。 |
+| `display device fan` | 平台提供的风扇转速。 |
+| `display device power` | 平台提供的电源类型和状态。 |
+| `display cpu-usage cache` | 各级缓存的类型、容量和共享 CPU。 |
+| `display cpu-usage temperature` | CPU 当前温度，以及 3 分钟和 5 分钟平均温度。相应窗口缺少读数时显示 `Unavailable`。 |
+
+下列为当前版本在同一台 QEMU 虚拟机上取得的实测节选。该平台提供缓存信息，未提供风扇、电源及温度读数。
+
+```text
+<VortexROS> display device
+Device hardware
+  Platform: QEMU Standard PC (Q35 + ICH9, 2009)
+  CPU: Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz
+
+<VortexROS> display cpu-usage cache
+CPU cache
+Level  Type         Size    Shared CPUs
+L1     Data         32K     0
+L1     Instruction  32K     0
+L2     Unified      4096K   0
+L3     Unified      16384K  0-3
+```
+
+```text
+<VortexROS> display device fan
+Fan  Speed
+Unavailable
+
+<VortexROS> display device power
+Power supply  Type  State
+Unavailable
+
+<VortexROS> display cpu-usage temperature
+CPU package temperature
+  Current: Unavailable
+  3-minute average: Unavailable
+  5-minute average: Unavailable
+```
+
 <span id="observed"></span>
 
 (r4-result-operator-09-operations-resource-usage)=

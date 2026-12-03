@@ -47,6 +47,25 @@ cmp test.txt test-returned.txt
 
 文件传输使用该账户的 Linux 文件权限。相对路径从账户家目录解析。执行 `undo scp server enable` 并提交后，新 SCP 请求会被拒绝。STelnet 和 SCP 都关闭时，SSH 停止监听。 [OpenSSH scp 手册](https://man.openbsd.org/scp)
 
+(image-exchange-directory)=
+### 系统软件交换目录
+
+`/vortexros/install` 用于交换系统软件和运维文件。启用且已完成密码修改的本地 Level 3 用户可在新登录会话中使用该目录，Level 1 和 Level 2 不获得该目录的写权限。逐文件访问仍遵守文件自身的属主和权限。启动配置与生效授权继续使用各自受保护的目录。
+
+下列实测节选来自 Level 3 管理员会话。三行权限按命令顺序对应各路径，最后一行表示当前用户有交换目录写权限。
+
+```sh
+stat -c "%a %U %G" /vortexros /vortexros/config /vortexros/install
+test -w /vortexros/install && echo TRANSFER_WRITE_OK
+```
+
+```text
+755 root root
+700 root root
+2770 root vortexros-transfer
+TRANSFER_WRITE_OK
+```
+
 
 ## Display 实测结果
 

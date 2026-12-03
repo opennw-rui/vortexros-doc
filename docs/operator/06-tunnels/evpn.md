@@ -17,6 +17,28 @@
 
 在 BGP 视图定义传输邻居和组，在 `l2vpn-family evpn` 下用 `peer ADDRESS enable` 或 `peer GROUP enable` 激活 EVPN。普通单播族中的启用不代替 EVPN 激活。`peer ?` 和 Tab 读取当前 BGP 实例中已有的邻居与组；同一组用于其他地址族时，各族分别启用或撤销。删除仍有成员的组前，先解除成员引用；用 `display bgp evpn peer` 确认实际 EVPN 会话，不能仅以配置命令无报错判断已经建立。
 
+### 限制从 EVPN 邻居接收的路由
+
+在 `l2vpn-family evpn` 下为对端设置 `route-limit`。两台设备建立 EVPN 邻接时，以下配置把来自 198.18.244.2 的上限设为 2，提前告警阈值设为 50%，超限后 1 分钟尝试重连。
+
+```vortexros-cli
+bgp 65546
+ #
+ l2vpn-family evpn
+  peer 198.18.244.2 enable
+  peer 198.18.244.2 route-limit 2 50 idle-timeout 1
+ #
+#
+```
+
+实测对端发布两条 Type-3 路由时，`display bgp evpn peer` 显示如下。
+
+```text
+198.18.244.2    4       65556       12       12     0  00:00:20      Established       2
+```
+
+第三条路由使邻居进入 `Idle (PfxCt)`。让对端撤销额外路由后，用相同命令确认邻居定时恢复，再用 `display bgp evpn all routing-table inclusive-route` 核对 Type-3 路由。实测恢复后，VXLAN 对端 198.51.100.182 三次探测均收到回复。用 `undo peer 198.18.244.2 route-limit` 移除当前地址族的限制。
+
 ## 业务对象与工作原理
 
 | 对象 | 作用 | 不应混淆的概念 |

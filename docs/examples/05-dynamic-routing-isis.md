@@ -7,4 +7,7 @@
 
 /operator/05-dynamic-routing/isis/cases/example-1
 /operator/05-dynamic-routing/isis/cases/example-2
+/operator/05-dynamic-routing/isis/cases/route-detail-statistics
+/operator/05-dynamic-routing/isis/cases/traffic-engineering-segment-routing
+/operator/05-dynamic-routing/isis/cases/routing-authentication
 ```

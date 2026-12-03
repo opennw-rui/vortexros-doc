@@ -92,6 +92,7 @@ return
 
 ```vortexros-cli
 display bgp ipv6 routing-table
+display bgp ipv6 routing-table label
 display ipv6 routing-table
 display mpls forwarding-table
 ```
@@ -118,6 +119,17 @@ Total Number of Routes: 2
      Network             NextHop                MED     LocPrf Path/Ogn
  *>  2001:db8:101::1/128 ::                       0            i
  *>  2001:db8:104::1/128 ::ffff:4.4.4.4           0        100 i
+```
+
+另一组两台 PE 的实测中，标签查询只列收到的带标签路径。表内值为 BGP 路径上的标签栈，可与 MPLS 转发表分开核对。
+
+```text
+<VortexROS> display bgp ipv6 routing-table label
+BGP Local router ID is 192.0.2.111
+ Network                                      NextHop                                  Label Stack
+ 2001:db8:183::2/128                          ::ffff:192.0.2.112                       2
+
+ Total Number of Routes: 1
 ```
 
 <span id="precautions"></span>

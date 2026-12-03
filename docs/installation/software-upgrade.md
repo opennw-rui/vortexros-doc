@@ -34,6 +34,8 @@ nav_feature: true
 
 准备与设备架构相符的签名 TAR 和独立 Console。保存已生效的配置，将 TAR 放入 `/vortexros/install/`。下列 `IMAGE.tar` 应替换为实际文件名，可用问号和 Tab 补齐。
 
+使用本地 Level 3 管理员的文件交换权限可检查 TAR 是否已经到位。SCP 仍需按管理账户和服务配置启用。参见{ref}`系统软件交换目录 <image-exchange-directory>`。
+
 (section-installation-software-upgrade-5)=
 ### 配置步骤
 
