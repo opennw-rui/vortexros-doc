@@ -3275,6 +3275,120 @@
 </tbody>
 </table>
 <p>策略没有匹配的路由不会被该策略许可。要保留未专门匹配的其他路由时，应根据业务规划明确的后续 permit 节点。修改已引用的策略后，查询被允许和被拒绝的目标前缀，并核对对端的接收/撤销及实际业务，不只观察本地配置是否变化。</p>
+</section>
+<section id="if-match">
+<h3>支持的 if-match 条件<a class="headerlink" href="#if-match" title="Link to this heading"></a></h3>
+<p>在 <code class="docutils literal notranslate"><span class="pre">route-policy</span> <span class="pre">NAME</span> <span class="pre">permit</span> <span class="pre">node</span> <span class="pre">NUMBER</span></code> 或 <code class="docutils literal notranslate"><span class="pre">route-policy</span> <span class="pre">NAME</span> <span class="pre">deny</span> <span class="pre">node</span> <span class="pre">NUMBER</span></code> 视图配置。一个节点同时指定不同类型的条件时，路由必须满足所有条件。未配置匹配条件的节点匹配到达该节点的所有路由。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>命令</p></th>
+<th class="head"><p>匹配对象与条件</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">ip-prefix</span> <span class="pre">NAME</span></code></p></td>
+<td><p>用 IPv4 前缀列表匹配路由的目的前缀。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">ipv6</span> <span class="pre">address</span> <span class="pre">prefix-list</span> <span class="pre">NAME</span></code></p></td>
+<td><p>用 IPv6 前缀列表匹配路由的目的前缀。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">acl</span> <span class="pre">ACL-NUMBER</span></code> 或 <code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">acl</span> <span class="pre">name</span> <span class="pre">ACL-NAME</span></code></p></td>
+<td><p>用 IPv4 ACL 的源前缀条件匹配路由目的前缀。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">ipv6</span> <span class="pre">acl</span> <span class="pre">ACL-NUMBER</span></code> 或 <code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">ipv6</span> <span class="pre">acl</span> <span class="pre">name</span> <span class="pre">ACL-NAME</span></code></p></td>
+<td><p>用 IPv6 ACL 的源前缀条件匹配路由目的前缀。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">ip</span> <span class="pre">next-hop</span> <span class="pre">ip-prefix</span> <span class="pre">NAME</span></code></p></td>
+<td><p>用 IPv4 前缀列表匹配 BGP 下一跳。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">ipv6</span> <span class="pre">next-hop</span> <span class="pre">prefix-list</span> <span class="pre">NAME</span></code></p></td>
+<td><p>用 IPv6 前缀列表匹配 BGP 下一跳。有全局与链路本地下一跳时，任一个命中即可。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">as-path-filter</span> <span class="pre">NAME</span></code></p></td>
+<td><p>用 AS_Path 过滤器匹配 BGP 路径。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">community-filter</span> <span class="pre">NAME</span> <span class="pre">[whole-match]</span></code></p></td>
+<td><p>匹配 BGP 标准团体。基本列表支持 <code class="docutils literal notranslate"><span class="pre">whole-match</span></code>，要求属性集合完全匹配。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">extcommunity-filter</span> <span class="pre">NAME</span></code></p></td>
+<td><p>匹配 BGP 扩展团体，使用对应的 Route Target 列表。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">large-community-filter</span> <span class="pre">NAME</span> <span class="pre">[whole-match]</span></code></p></td>
+<td><p>匹配 BGP 大团体。基本列表支持 <code class="docutils literal notranslate"><span class="pre">whole-match</span></code>。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">cost</span> <span class="pre">INTEGER&lt;0-4294967295&gt;</span></code></p></td>
+<td><p>匹配路由的开销值。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">tag</span> <span class="pre">INTEGER&lt;1-4294967295&gt;</span></code></p></td>
+<td><p>匹配路由标记。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">protocol</span> <span class="pre">PROTOCOL</span></code></p></td>
+<td><p>匹配来源协议。可选 <code class="docutils literal notranslate"><span class="pre">direct</span></code>、<code class="docutils literal notranslate"><span class="pre">static</span></code>、<code class="docutils literal notranslate"><span class="pre">ospf</span></code>、<code class="docutils literal notranslate"><span class="pre">ospfv3</span></code>、<code class="docutils literal notranslate"><span class="pre">isis</span></code>、<code class="docutils literal notranslate"><span class="pre">rip</span></code>、<code class="docutils literal notranslate"><span class="pre">ripng</span></code>、<code class="docutils literal notranslate"><span class="pre">bgp</span></code>。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">interface</span> <span class="pre">INTERFACE</span></code></p></td>
+<td><p>匹配 IPv4 OSPF 重分发输入路由的出接口。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">route-type</span> <span class="pre">TYPE</span></code></p></td>
+<td><p>匹配 EVPN 路由类型。可选 <code class="docutils literal notranslate"><span class="pre">evpn-ad</span></code>、<code class="docutils literal notranslate"><span class="pre">evpn-mac</span></code>、<code class="docutils literal notranslate"><span class="pre">evpn-inclusive</span></code>、<code class="docutils literal notranslate"><span class="pre">evpn-es</span></code>、<code class="docutils literal notranslate"><span class="pre">evpn-prefix</span></code>，依次对应 Type 1 至 Type 5。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="apply">
+<h3>支持的 apply 动作<a class="headerlink" href="#apply" title="Link to this heading"></a></h3>
+<p>在许可节点配置。团体、AS_PATH、Origin、本地优先级和 BGP 下一跳动作应在适用地址族的 BGP 策略中使用。在其他协议中引用策略时，按对应协议的属性及引用位置配置。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>命令</p></th>
+<th class="head"><p>动作与条件</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">cost</span> <span class="pre">VALUE</span></code></p></td>
+<td><p>设置路由开销。在 BGP 中设置 MED。RIP 和 RIPng 引入策略使用 1 至 16，16 表示不可达。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">tag</span> <span class="pre">INTEGER&lt;0-4294967295&gt;</span></code></p></td>
+<td><p>设置路由标记。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">local-preference</span> <span class="pre">VALUE</span></code></p></td>
+<td><p>设置 BGP 本地优先级。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">origin</span> <span class="pre">igp</span></code>、<code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">origin</span> <span class="pre">egp</span></code> 或 <code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">origin</span> <span class="pre">incomplete</span></code></p></td>
+<td><p>设置 BGP Origin。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">ip-address</span> <span class="pre">next-hop</span> <span class="pre">X.X.X.X</span></code></p></td>
+<td><p>设置 IPv4 下一跳。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">ipv6</span> <span class="pre">next-hop</span> <span class="pre">X:X::X</span></code></p></td>
+<td><p>设置 IPv6 下一跳。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">as-path</span> <span class="pre">ASNUM</span> <span class="pre">[ASNUM</span> <span class="pre">...]</span> <span class="pre">[additive]</span></code> 或 <code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">as-path</span> <span class="pre">exclude</span> <span class="pre">ASNUM</span> <span class="pre">[ASNUM</span> <span class="pre">...]</span></code></p></td>
+<td><p>依序前置 AS，或删除 eBGP 学到的路径中的指定 AS。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">community</span> <span class="pre">VALUE</span> <span class="pre">[VALUE</span> <span class="pre">...]</span> <span class="pre">[additive]</span></code> 或 <code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">community</span> <span class="pre">none</span></code></p></td>
+<td><p>替换、追加或清除标准团体。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">large-community</span> <span class="pre">VALUE</span> <span class="pre">[VALUE</span> <span class="pre">...]</span> <span class="pre">[additive]</span></code> 或 <code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">large-community</span> <span class="pre">none</span></code></p></td>
+<td><p>替换、追加或清除大团体。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">extcommunity</span> <span class="pre">rt</span> <span class="pre">RT</span> <span class="pre">[rt</span> <span class="pre">RT</span> <span class="pre">...]</span> <span class="pre">additive</span></code></p></td>
+<td><p>追加 1 至 16 个 Route Target。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">comm-filter</span> <span class="pre">NAME</span> <span class="pre">delete</span></code></p></td>
+<td><p>删除过滤器许可的标准团体值。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">extcommunity-filter</span> <span class="pre">NAME</span> <span class="pre">delete</span></code></p></td>
+<td><p>删除过滤器许可的扩展团体值。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">large-community-filter</span> <span class="pre">NAME</span> <span class="pre">delete</span></code></p></td>
+<td><p>删除过滤器许可的大团体值。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">route-policy</span> <span class="pre">NAME</span></code></p></td>
+<td><p>执行当前节点的属性动作后，调用另一份策略。</p></td>
+</tr>
+</tbody>
+</table>
+<p>提交后用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">route-policy</span> <span class="pre">NAME</span></code> 检查节点配置，并从实际引用策略的协议或邻居查询命中结果。撤销单项条件或动作时，在同一节点使用对应的 <code class="docutils literal notranslate"><span class="pre">undo</span></code> 命令。</p>
 <p><a class="reference internal" href="cases/ospf-redistribution-lifecycle/"><span class="std std-doc">OSPF/OSPFv3 重分发策略热改、撤销与恢复案例</span></a>给出三台设备的完整配置及每阶段的双栈路由和业务结果。</p>
 <p>每个策略节点可配置 <code class="docutils literal notranslate"><span class="pre">description</span> <span class="pre">TEXT&lt;1-80&gt;</span></code>；列表通过 <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">ip-prefix</span> <span class="pre">NAME</span> <span class="pre">description</span> <span class="pre">TEXT&lt;1-80&gt;</span></code> 或 <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">ipv6-prefix</span> <span class="pre">NAME</span> <span class="pre">description</span> <span class="pre">TEXT&lt;1-80&gt;</span></code> 配置独立描述。描述只用于说明用途，不参与匹配或选路。撤销节点描述使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">description</span></code>，撤销列表描述使用对应命令的 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">...</span> <span class="pre">description</span></code>，保留原规则。</p>
 <p><a class="reference internal" href="cases/descriptions-and-static-preference/"><span class="std std-doc">节点和前缀列表描述案例</span></a>包含完整配置、实际查询，以及保存和恢复注意事项。</p>
