@@ -54,8 +54,6 @@ return
 (case-verification-03-interfaces-l2-vlanif)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display vlan
 display interface Vlanif 100

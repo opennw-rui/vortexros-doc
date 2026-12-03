@@ -58,7 +58,7 @@ save
 reset dataplane
 ```
 
-遇到`Saved boot settings ... Reboot is required before these settings can be used`时，本次只完成了引导参数暂存，尚不能据此认定端口已接管。在Console执行`reboot`，重新登录后再次执行`reset dataplane`。初次从Linux模式切换到DPDK时尤其要核对这一阶段；只改变配置文件后先重启，并不等于已经通过激活命令写入所需引导参数。
+看到 `Saved boot settings ... Reboot is required before these settings can be used` 时，引导参数已保存，等待重启生效。通过控制台执行 `reboot`，重新登录后再次执行 `reset dataplane`，再用 `display dataplane` 核对活动模式和端口归属。初次从 Linux 切换到 DPDK 时，先执行激活命令写入引导参数，再按提示重启。
 
 只有`display dataplane interfaces topological`中目标端口的`Active`为DPDK、驱动为实际使用的DPDK绑定驱动，并且`display interface brief`与实际收发均正确，才完成接管。`Desired=dpdk`只表示配置目标。
 

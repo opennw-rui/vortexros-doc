@@ -52,7 +52,7 @@ return
 
 ## 实际查询
 
-先用 `display ospfv3 1 peer` 确认对端达到 Full，再检查双方的 Router LSA。邻接和 LSDB 分别查看，不把一条状态回显代替全部协议对象已经就绪。
+先用 `display ospfv3 1 peer` 确认对端达到 Full，再查询双方的 Router LSA。
 
 以下为 R1 的真实查询节选。区域、发布者、类型及 Link State ID 同时限定对象：
 

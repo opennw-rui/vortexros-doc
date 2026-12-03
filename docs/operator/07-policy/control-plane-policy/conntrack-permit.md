@@ -65,6 +65,6 @@ display control-plane policy ipv6 statistics chain forward
 
 ## 注意事项
 
-连接存在不代表应用已经完成认证；原有 SSH、AAA 等服务仍执行自己的认证。修改策略后，用已有连接与新连接分别核对。连接到期、服务端关闭连接或退出地址转换阶段会改变后续行为，不能用已经到期的连接判断状态放行是否有效。
+修改策略后，分别用仍有效的已有连接和新连接核对。连接结束、到期或地址转换变化后，后续报文可能不再属于同一连接。SSH 等服务继续使用各自的认证机制。
 
 [完整配置、拓扑与实测结果](cases/conntrack-established-related.md)

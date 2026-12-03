@@ -29,4 +29,4 @@ display current-configuration configuration vlan
 
 ## 注意事项
 
-`inbound`、`outbound` 相对本设备转发方向。物理接口、显式子接口、Vlanif、Vbdif 和三层隧道的作用位置不同，不能只凭同名策略推断覆盖了同一批报文。
+`inbound` 和 `outbound` 相对设备的转发方向。根据报文经过的物理口、子接口、Vlanif、Vbdif 或三层隧道选择策略应用位置。

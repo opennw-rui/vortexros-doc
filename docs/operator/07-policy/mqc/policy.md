@@ -32,10 +32,8 @@ traffic policy WEB-POLICY
 display traffic policy user-defined WEB-POLICY
 ```
 
-核对分类器、行为与 Precedence，再从实际端点发出目标业务。运行查询本身不能证明业务已命中。
+核对分类器、行为和 Precedence，再从业务端点发送匹配和不匹配的报文，对照实际处理结果。
 
 ## 注意事项
 
 删除策略前先撤销接口和 VLAN 引用；删除被引用分类器或行为前先解除策略项。`commit` 激活变更，确认业务后再 `save`。
-
-本页的增量与撤销片段依赖前文已创建的接口、对象和功能，按所述视图追加并提交；它们不代表空设备的完整配置文件。

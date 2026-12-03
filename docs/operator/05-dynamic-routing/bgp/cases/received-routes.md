@@ -95,7 +95,7 @@ Error: received routes are not retained (inbound soft reconfiguration is disable
 
 ### 开启后查询接收记录
 
-启用保留并提交后，让 R2 发布 LoopBack23 的新路由，再查询。以下 IPv4、IPv6 输出均为实际结果；不把开启前的历史路由记录当作必然可立即恢复。
+启用并提交后，让 R2 发布 LoopBack23 的新路由，再分别查询两族的接收记录。
 
 ```text
 <VortexROS> display bgp routing-table peer 198.18.220.254 received-routes
@@ -149,4 +149,4 @@ display bgp peer
 display bgp ipv6 peer
 ```
 
-本例撤销后两种接收记录查询均重新提示未保留，邻居仍处于 Established。撤销路由保留不等于删除邻居或重置会话。
+撤销后，两族查询均重新提示未保留接收记录，邻居仍为 Established。

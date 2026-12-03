@@ -24,7 +24,7 @@ nav_feature: true
 | NAT-Policy | 不支持 | 支持 IPv4 | 在相应三层入口、出口应用；当前不提供 IPv6 NAT。 |
 | Flow Steering | 物理 Ethernet 接收口可配置 | 物理 Ethernet 接收口可配置 | 接收侧分配处理线程，不是按路由选择出口；不配置在 Vlanif、Vbdif、LoopBack 或 Tunnel 上。 |
 
-物理接口、三层子接口、Vlanif、Vbdif、Tunnel 的能力并不完全相同。“三层支持”不表示所有接口类型都支持该协议。具体接口条件参见相应功能页。下面的策略顺序适用于 DPDK/VPP 数据面；Linux 接口不能据此推定具有相同的策略能力。
+下表说明 DPDK/VPP 数据面的处理顺序。选择物理接口、三层子接口、Vlanif、Vbdif 或 Tunnel 时，按对应功能页确认接口要求。Linux 数据面的适用条件见各功能页。
 
 ## 处理顺序
 
@@ -70,9 +70,9 @@ nav_feature: true
 | MQC `permit` | 允许报文继续后续阶段 | 不绕过后面的 ACL、NAT、MSS 或限速。 |
 | MQC `deny`、CAR 丢弃 | 在 MQC 阶段结束该报文处理 | 后续阶段没有命中并不一定是故障。 |
 | MQC 重定向 | 命中后按指定下一跳、出接口或 VPN 选择路径 | 不保证继续原入向 MQC 后面的 MSS/NAT 阶段；仍需按实际选中出口核对出向策略。 |
-| VLAN 策略、成员口策略、网关策略 | 在各自应用点分别生效 | 同一报文经过多处绑定可能被多次分类或限速；VLAN 绑定不等于 Vlanif 绑定。 |
+| VLAN 策略、成员口策略、网关策略 | 在各自应用点分别生效 | 同一报文经过多个绑定点时，可能被多次分类或限速。按业务经过的 VLAN、成员口或 Vlanif 选择应用点。 |
 | 隧道封装与解封装 | 外层与内层在不同接口阶段处理 | 物理口匹配外层，三层 Tunnel 按实际经过的内层匹配；不要把同一策略名理解成同一组字段。 |
-| Control-Plane Policy | 作用于 Linux 的 input、forward、output 路径 | 不插入上面的 VPP 过境转发流水线；不能替代接口业务 ACL。 |
+| Control-Plane Policy | 作用于 Linux 的 input、forward、output 路径 | VPP 过境转发使用对应业务接口的 ACL。 |
 
 ## MQC 行为内的动作顺序
 

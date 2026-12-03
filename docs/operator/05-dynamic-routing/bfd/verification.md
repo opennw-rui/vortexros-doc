@@ -18,4 +18,4 @@ display bfd statistics
 | Mode、State | 区分单跳/多跳和当前协商阶段。 |
 | Rx/Tx、Multiplier、Detect | 核对实际协商计时。 |
 
-静态会话的已确认回显见 [双端案例](cases/example-3.md)。故障联动还必须附上同一拓扑的路由变化与业务恢复，单独一行 Up 或协议日志不足以证明完整切换。
+静态会话的查询回显见[双端案例](cases/example-3.md)。核对故障联动时，按顺序查看会话状态、路由变化和业务恢复。

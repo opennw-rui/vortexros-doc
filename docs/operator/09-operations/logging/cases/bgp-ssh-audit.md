@@ -165,6 +165,6 @@ undo terminal monitor
 [~VortexROS] return
 ```
 
-不要删除仍在使用的管理账号和 BGP 邻居。接口通知、BGP 状态和 SSH 鉴权各自有独立来源，时间接近不能据此推断因果关系。`display logbuffer` 默认最新在前，`reverse` 按相同查询窗口反向显示；原始 journal 保留完整日期和详细审计。
+清理示例时，保留仍在使用的管理账号和 BGP 邻居。按接口、BGP 或 SSH 的消息类型分别查询相关事件。`display logbuffer` 默认最新在前，`reverse` 将同一查询窗口反向排列。完整日期和详细审计可查 journal。
 
 `last N` 限定选取的原始记录数，常规内部记录不在默认视图展示，因此可见行数可能少于 N。保留真实服务错误；正常引号和路径不重复转义，终端控制字符仍以单行安全形式显示。

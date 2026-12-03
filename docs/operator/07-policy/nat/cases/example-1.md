@@ -115,10 +115,10 @@ reading from file /tmp/manual-nat.pcap, link-type EN10MB (Ethernet), snapshot le
 13:05:44.128239 IP 198.51.100.1.49021 > 198.51.100.2.5201: Flags [.], ack 2, win 126, options [nop,nop,TS val 2889218574 ecr 3775894626], length 0
 ```
 
-本轮TCP接收字节数为 `6508249088`。源地址与策略一致。会话结束后表项可能清除，空会话表不能单独证明活动连接没有做转换。
+服务端接收 `6508249088` 字节，源地址与策略一致。会话表可能在连接结束后清除条目，在连接进行时查询转换地址。
 
 ## 撤销和统计
 
-在R1 Ethernet1下执行 `undo nat-policy INTERNET outbound` 并提交，重新建立连接。撤销绑定后本轮新连接仍成功，接收字节数为 `1755054080`，使用原始路由，不再依赖该策略。删除策略与地址对象前先解除接口引用。
+在 R1 Ethernet1 下执行 `undo nat-policy INTERNET outbound` 并提交，重新建立连接。撤销后新连接沿原始路由到达，服务端接收 `1755054080` 字节。删除策略和地址对象前先解除接口引用。
 
 统计默认关闭，本例显式执行 `statistic enable`。需要重新观察命中时，可执行 `clear nat-policy counters`，确认后重建业务，再执行 `display nat-policy statistics name INTERNET`。已有连接按会话状态处理，规则热改后的验证应另建新连接。

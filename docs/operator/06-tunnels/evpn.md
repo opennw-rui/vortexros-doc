@@ -43,13 +43,13 @@ bgp 65546
 
 | 对象 | 作用 | 不应混淆的概念 |
 | --- | --- | --- |
-| Bridge Domain | 隔离本地二层广播域，组织接入口和网关。 | 客户 VLAN 标签是接入封装，不等于所有站点都必须使用相同接入口 VID。 |
+| Bridge Domain | 隔离本地二层广播域，组织接入口和网关。 | 各站点可按本地接入规划使用不同的 VID。 |
 | VNI | 标识 VXLAN 覆盖网络中的业务。 | 不代替底层到 VTEP 的 IP 路由。 |
 | RD | 使不同来源的相同业务前缀在 BGP 中可区分。 | RD 相同与否不是租户导入隔离的主要开关。 |
 | RT | 决定 EVPN 路由允许导出和导入哪些业务实例。 | 两端 BGP Established 不保证 RT 已匹配。 |
-| VTEP | 对客户报文封装或解封装。 | VTEP 可达只证明底层条件，不证明客户 MAC、网关或租户路由就绪。 |
+| VTEP | 对客户报文封装或解封装。 | 核对底层 VTEP 可达性，再查询对应客户 MAC、网关或租户路由。 |
 
-EVPN 使用 BGP 传递业务可达信息。二层业务的 MAC 学习、广播复制和三层租户前缀分别核对，不能只看 BGP 会话。基本机制参见 [RFC 7432](https://www.rfc-editor.org/rfc/rfc7432.html)，VXLAN 覆盖网络的对应关系参见 [RFC 8365](https://www.rfc-editor.org/rfc/rfc8365.html)。
+EVPN 使用 BGP 传递业务可达信息。建立会话后，分别检查二层 MAC 学习、广播复制及三层租户前缀。基本机制见 [RFC 7432](https://www.rfc-editor.org/rfc/rfc7432.html)，VXLAN 对应关系见 [RFC 8365](https://www.rfc-editor.org/rfc/rfc8365.html)。
 
 ## 路由类型与场景选择
 

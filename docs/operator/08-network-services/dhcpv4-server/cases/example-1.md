@@ -39,7 +39,7 @@ return
 
 ## Display 实测结果
 
-以下为该组配置的实际租约回显。物理端口名统一整理为上图的 EthernetX，地址、租约类型、VPN 和状态保留原始值。记录使用与当前版本相同的 DHCP 配置语义；不把另一套地址规划的结果拼入本例。
+下面是本例的租约回显。接口名按拓扑标为 EthernetX。核对地址、租约类型、VPN 和状态。
 
 ```text
 <R2> display dhcp client interface Ethernet0

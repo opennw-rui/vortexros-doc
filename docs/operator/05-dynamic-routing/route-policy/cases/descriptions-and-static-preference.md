@@ -149,4 +149,4 @@ ping ipv6 -c 3 2001:db8:240::3
 - `undo description` 不删除节点的匹配条件与动作；`undo ip ip-prefix META4 description` 不删除列表条目。IPv6 使用对应的 `ip ipv6-prefix`。
 - `display this` 显示已提交的当前视图；未提交修改通过 `display configuration candidate merge` 查看。
 - 描述不能作为策略引用名，也不会改变协议属性。静态路由组仍使用自己的模板参数。
-- 本案例使用普通三层静态路由，下一跳必须真实可达；仅看到配置项不能证明转发正常。
+- 确认静态路由的下一跳可达，再从业务端点探测目标地址。

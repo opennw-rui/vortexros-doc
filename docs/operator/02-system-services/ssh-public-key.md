@@ -52,8 +52,6 @@ Ed25519 使用 `ed25519 peer-public-key`、`authentication-type ed25519` 和 `as
 (case-verification-02-system-services-ssh-public-key)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display aaa user vortexros
 display ssh user vortexros login-info succeeded

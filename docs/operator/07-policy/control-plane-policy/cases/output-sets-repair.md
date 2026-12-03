@@ -4,7 +4,7 @@
 
 ![本机出口访问测试服务器](output-sets-repair.svg)
 
-R1 使用 Linux 后端，Ethernet102 连接服务器 Ethernet0。R1 地址为 192.0.2.1/24、fd00:200::1/64；服务器使用 192.0.2.2/.3 和 fd00:200::2/::3。服务器运行 UDP Echo，端口 19090；19091 仅作为集合的另一个成员，不代表该端口已启动服务。使用独立 Console。这里的 output 处理本机发出的报文，不是 VPP 业务转发接口的出向 ACL。
+R1 使用 Linux 数据面，Ethernet102 连接服务器 Ethernet0。R1 使用 `192.0.2.1/24` 和 `fd00:200::1/64`。服务器使用 `192.0.2.2`、`192.0.2.3`、`fd00:200::2` 和 `fd00:200::3`，UDP Echo 监听 19090，19091 仅用于演示集合成员。通过独立控制台管理 R1。`output` 处理设备本机发出的报文。
 
 ## 完整配置
 
@@ -88,7 +88,7 @@ go build -o udp-echo udp-echo.go
 ./udp-echo server udp6 '[fd00:200::2]:19090'
 ```
 
-R1 在 Linux 维护终端运行两个客户端命令。命令中的源端口 46300 用于本次探测，不代表受管服务监听端口：
+在 R1 的 Linux 维护终端运行以下客户端命令。46300 是探测请求的源端口。
 
 ```sh
 ./udp-echo client udp4 192.0.2.2:19090 46300 set-pass 2
@@ -101,7 +101,7 @@ R1 在 Linux 维护终端运行两个客户端命令。命令中的源端口 463
 
 在各地址族的 output / rule 10 视图，分别配置 `action drop`、`action reject`、`action limit rate 1 kbps burst 64 bytes`、`action permit` 并提交。Drop 静默丢弃，Reject 主动拒绝；本机发包可能在发送阶段直接收到权限错误。限速的超过部分被丢弃，并非排队整形。初始 permit 阶段，集合内两个地址均有应答。
 
-以下为每个阶段的实际计数；`statistic enable` 计量规则命中，不能只凭计数推断放行包数。
+下面列出了各阶段的规则命中计数。对照 UDP Echo 返回结果检查报文是否放行。
 
 ### IPv4 drop
 

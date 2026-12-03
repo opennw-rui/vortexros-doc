@@ -58,8 +58,6 @@ return
 (case-verification-04-ip-routing-vpn-instance)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display ip vpn-instance
 display ip vpn-instance interface

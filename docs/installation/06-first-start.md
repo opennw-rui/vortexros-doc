@@ -59,8 +59,6 @@ return
 (case-verification-installation-06-first-start)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display ip interface brief
 display ip routing-table protocol static

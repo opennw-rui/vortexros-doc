@@ -70,4 +70,4 @@ PING fd42:40::11 (fd42:40::11): 56 data bytes
 round-trip min/avg/max = 0.089/0.108/0.127 ms
 ```
 
-本例在 Docker 的 `iptables` 和 `ip6tables` 均为 `false` 的默认设置下完成。`--internal` 配置可见不等于主机所有转发边界已经受控；隔离需求仍须核对主机防火墙与路由。
+本例沿用 Docker 默认设置，`iptables` 和 `ip6tables` 均为 `false`。使用 `--internal` 建立内部网络后，如需核对主机侧隔离，请检查主机防火墙和路由。

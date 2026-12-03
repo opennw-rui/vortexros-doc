@@ -58,8 +58,6 @@ license import router01.vlic
 (case-verification-02-system-services-licensing)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display license
 ```
@@ -98,7 +96,7 @@ Configuration access : enabled
 (section-operator-02-system-services-licensing-6)=
 ## 注意事项
 
-申请文件和授权文件分别交给对应设备。验收时记录授权状态，避免将不同设备的文件混用。
+按设备分别保管申请文件和授权文件。导入后查询当前设备的授权状态。
 
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-02-system-services-licensing">配置准备</a></p>

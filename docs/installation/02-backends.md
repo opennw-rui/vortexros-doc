@@ -47,8 +47,6 @@ Linux、DPDK 和所管理的系统服务可通过设备状态命令查询。
 (case-verification-installation-02-backends)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display dataplane interfaces topological
 display health

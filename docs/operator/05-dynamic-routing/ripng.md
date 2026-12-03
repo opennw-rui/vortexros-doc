@@ -31,7 +31,7 @@ RIPng 根据跳数发布 IPv6 路由，可在独立 VPN 内运行。
 | 更新与老化 | 周期更新维持路由，触发更新传播变化；超时后路由进入失效和清理过程。 |
 | 环路约束 | 水平分割等机制限制反向通告，重分发仍需检查路由回灌。 |
 
-先查协议表中收到的前缀，再查所选 IPv6 路由及接口，最后从两端发流。只看到路由不能证明对端已有返回路径。VPN 内查询和探测使用同一 VPN；不要用默认表的 Ping 代替。协议说明见 [RFC 2080](https://datatracker.ietf.org/doc/html/rfc2080)。
+先查 RIPng 协议表中收到的前缀，再查所选 IPv6 路由和出接口，最后从两端发流。VPN 内查询和探测使用同一 VPN。协议说明见 [RFC 2080](https://datatracker.ietf.org/doc/html/rfc2080)。
 
 <span id="examples"></span>
 

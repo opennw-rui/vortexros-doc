@@ -88,7 +88,7 @@ interface Vlanif100
 return
 ```
 
-IPv6 `peer-ip` 使用对端 Vlanif100 的链路本地地址。上例值来自本轮实际接口；自己的设备应先配置 VLAN 和接口，再执行 `display ipv6 interface Vlanif100`，互换实际地址后添加两族 Peer。IPv4 两端使用 `vrrp version v3`。
+IPv6 `peer-ip` 使用对端 Vlanif100 的链路本地地址。配置 VLAN 和接口后，在两端执行 `display ipv6 interface Vlanif100` 取得相应地址，再互相配置双栈 Peer。IPv4 两端使用 `vrrp version v3`。
 
 **PC（Linux）**
 

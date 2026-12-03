@@ -44,7 +44,7 @@ ssh-keygen -t rsa -b 2048 -N "" -f /tmp/handbook-rsa
 cat /tmp/handbook-rsa.pub
 ```
 
-本例为独立验证使用无口令临时私钥；实际私钥按管理制度保管。下面是公钥导入的交互步骤。把占位符换成 `.pub` 文件中 `ssh-rsa` 后面的完整 Base64 字段；允许分成多条 `key-code`，本次实测按 64 字符分段。公钥正文不属于可以原样复制的示例凭据。
+下面展示公钥导入步骤。用自己的 `.pub` 文件中 `ssh-rsa` 后面的完整 Base64 字段替换占位符。公钥可分成多条 `key-code` 录入，示例每行使用 64 个字符。
 
 ```console
 system-view
@@ -68,7 +68,7 @@ ssh -tt -o PubkeyAuthentication=no -o PreferredAuthentications=password vortexro
 ssh -tt -o IdentitiesOnly=yes -o PasswordAuthentication=no -i /tmp/handbook-rsa vortexros@192.0.2.1
 ```
 
-首次连接先核对服务器指纹；本次隔离终端使用单独 known_hosts 文件，正式管理不要忽略指纹校验。密码连接按提示输入现有管理员口令。以下为实际设置和成功后的会话查询：
+首次连接时，先用可信渠道核对服务器指纹。下面示例使用单独的 known_hosts 文件。选择口令认证时，按提示输入管理员口令，再查询会话。
 
 ```text
 <EDGE-01> display ssh user-information vortexros
@@ -157,7 +157,7 @@ User-Intf   Delay      Type  Network Address  AuthenStatus  AuthorcmdFlag
 
 ## 撤销与注意事项
 
-`all` 是可选认证，不是双因素；`password-rsa` 是 RSA 公钥与密码的组合。修改后使用新连接验证，已在线会话不能证明新策略。
+`all` 允许使用其中一种已配置的认证方式。`password-rsa` 要求 RSA 公钥和口令均验证通过。修改后通过新连接验证。
 
 撤销时先解除用户的公钥绑定，再删除命名公钥。关闭 STelnet 会影响后续远程 CLI 接入；SCP 是独立服务。变更或撤销管理入口时保留 Console。
 

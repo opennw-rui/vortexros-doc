@@ -16,7 +16,7 @@ aaa
 #
 return
 ```
-设置口令时在 AAA 视图执行 `local-user qa-cleanup password irreversible-cipher`，按两次提示输入同一个符合要求的口令，不把明文写进命令历史。提交后查询；再进入 AAA 执行 `undo local-user qa-cleanup`，提交后再次查询。
+在 AAA 视图执行 `local-user qa-cleanup password irreversible-cipher`，按两次提示输入相同口令。提交后查询该用户，然后回到 AAA 视图执行 `undo local-user qa-cleanup`，提交并查询用户是否已删除。
 
 ## 实测结果
 

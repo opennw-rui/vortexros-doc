@@ -36,7 +36,7 @@ VortexROS 开发版面向 amd64。测试环境可使用 BIOS 或 UEFI 的虚拟�
 
 ### 操作流程
 
-![设备硬件和引导方式 → 安装或升级制品 → 维护与验收计划](00-planning/cases.svg)
+![设备硬件和引导方式 → 安装或升级镜像 → 部署检查与维护计划](00-planning/cases.svg)
 
 (case-conditions-installation-00-planning)=
 ### 配置条件

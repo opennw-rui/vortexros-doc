@@ -25,7 +25,7 @@ nav_feature: true
 | --- | --- |
 | permit | 放行该策略命中的报文，仍需满足系统其他独立限制及服务认证。 |
 | drop | 直接丢弃。 |
-| reject | 拒绝并按协议产生相应反馈；不等于服务已完成认证。 |
+| reject | 拒绝报文，并按协议返回相应的拒绝信息。 |
 | limit | 额度内放行，超额丢弃；速率单位 kbps、mbps、gbps，burst 使用字节。 |
 | conntrack permit | 原规则条件与 established/related 状态同时满足才放行；未命中时继续后续规则。 |
 | statistic enable | 记录匹配包数和字节数；不自动引入连接状态追踪。 |

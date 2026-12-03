@@ -49,8 +49,6 @@ display startup
 (case-verification-01-cli-configuration-files)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display configuration candidate
 display configuration storage

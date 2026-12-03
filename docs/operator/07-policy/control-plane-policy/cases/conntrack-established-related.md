@@ -50,7 +50,7 @@ PC-S 的 TCP 服务：
 sudo ip netns exec cppnat-server iperf3 -s -p 19090
 ```
 
-以下策略以 CFG 形式给出，按缩进逐层录入，`#` 是分节符。各阶段修改后执行 `commit`，全部验证后再 `save`。不将局部修改片段作为整机配置文件直接加载。
+先录入初始策略。后续各阶段按相应视图追加或撤销规则，每次修改后执行 `commit`，全部验证后执行 `save`。
 
 ## 初始完整策略
 
@@ -179,7 +179,7 @@ sudo ip netns exec cppnat-client iperf3 -c fd00:200::2 -p 19090 -t 15 -b 1M -J
 
 ## RELATED 与链首放行
 
-本次向未监听的 UDP/19091 发送数据，服务器返回 ICMP/ICMPv6 端口不可达。rule 30 为 conntrack permit 时客户端实际收到 connection refused；改为 drop 后超时，恢复后再次收到错误反馈。以下查询对应原始采样，不把超时对照写成成功。
+向未监听的 UDP/19091 发送数据时，服务器返回 ICMP 或 ICMPv6 端口不可达。rule 30 设为 `conntrack permit` 时，客户端收到 `connection refused`。改为 `drop` 后客户端超时，恢复放行后再次收到错误反馈。
 
 链首放行阶段另外加入 rule 1 丢弃 UDP 服务回包、rule 2 丢弃 ICMP/ICMPv6，再在链视图启用 `default-action conntrack permit`。状态放行在它们之前执行，TCP/UDP 回程和相关错误均通过；使用 `undo default-action conntrack permit` 后，这两条 drop 生效。
 

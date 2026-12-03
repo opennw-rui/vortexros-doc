@@ -69,4 +69,4 @@ Matched                               1               42
 
 ## 注意事项
 
-Link 只在受管 Linux 以太网设备及相应 LCP TAP 上挂接，TUN 和回环不承载以太网帧。设备当前没有可绑定接口时显示 Unbound。AF_PACKET 抓包程序可能先于 ingress 策略收到副本，看到抓包不等于后续已经放行。撤销 Link 规则与链尾丢弃后解除挂接。
+Link 可绑定到受管的 Linux 以太网及对应的 LCP TAP。TUN 和回环接口不承载以太网帧。没有可绑定接口时显示 `Unbound`。排查策略时结合 ingress 规则计数和接收端结果，AF_PACKET 抓包可能先于 ingress 策略收到副本。撤销 Link 规则与链尾丢弃后解除挂接。

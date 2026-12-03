@@ -57,7 +57,7 @@ return
 
 ## Linux 客户端
 
-本例使用包含 `udhcpc6` 的BusyBox申请地址。客户端接口必须已启用IPv6并具有可用链路本地地址。本轮显式使用fe80::2；通常Linux会自动生成，不要在同一链路重复使用该地址。
+本例用 BusyBox 的 `udhcpc6` 申请地址。客户端接口须启用 IPv6 并有链路本地地址，本例使用 `fe80::2`。实际配置时可使用系统自动生成的链路本地地址，确保同一链路内地址唯一。
 
 ```sh
 sudo ip link set Ethernet0 up
@@ -88,7 +88,7 @@ sudo busybox udhcpc6 -f -n -q -i Ethernet0 -s "$PWD/dhcp6-address.sh"
 
 ## Display 与租约实测结果
 
-以下来自同一当前版本拓扑。本轮分配地址为 `2001:db8:252:23::5`；实际部署的租约地址和DUID会不同。同一DUID可以保留不同IAID的租约记录，按本次客户端地址与对应记录核对，不能用 `Used` 总数直接推导终端台数。
+本例分配的地址为 `2001:db8:252:23::5`。设备的实际租约地址和 DUID 会变化。同一 DUID 可拥有不同 IAID 的租约，按客户端地址核对对应记录。`Used` 统计租约条目。
 
 **R1**
 
@@ -198,7 +198,7 @@ return
 display dhcpv6 relay
 ```
 
-本轮撤销后的真实查询：
+撤销后，用下列查询核对中继状态。
 
 ```text
 <VortexROS> display dhcpv6 relay

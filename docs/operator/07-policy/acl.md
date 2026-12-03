@@ -29,9 +29,9 @@ ACL 规则按顺序匹配。绑定至接口方向或给其它策略引用后才�
 | 接口按方向应用 | 对该方向和对应地址族按规则序号从小到大检查，第一条命中决定 permit/deny。 |
 | 对应地址族没有规则命中 | 跳过该过滤点，继续后续处理；后续策略仍可能丢弃报文。 |
 | 空 ACL 绑定到接口 | 没有规则可命中，继续后续处理。 |
-| IPv4 ACL 与 IPv6 报文 | 不把某一地址族的规则解释为另一地址族的匹配条件。 |
-| ACL 被 MQC 分类器引用 | 用于分类条件，不等于已经把同一 ACL 作为接口过滤器绑定。 |
-| `established` 条件 | 按 TCP 标志进行匹配，不代表建立了有状态防火墙连接追踪。 |
+| IPv4 ACL 与 IPv6 报文 | 按报文的地址族选择对应的 IPv4 或 IPv6 ACL。 |
+| ACL 被 MQC 分类器引用 | 在该分类器中匹配报文。需要接口过滤时，在接口上另行绑定 ACL。 |
+| `established` 条件 | 匹配 TCP 的 ACK 或 RST 标志。有状态过滤使用连接跟踪。 |
 
 匹配 NAT 转换前还是转换后的地址，取决于应用的入/出方向，见 [接口功能特性](../interfaces/features.md)。本机 Linux 服务的控制策略在独立的 Control-Plane Policy 中配置，不以接口业务 ACL 代替。
 
@@ -86,7 +86,7 @@ undo rule name HTTPS
 | 未匹配报文 | 继续后续处理，不计入任何一条用户规则。 |
 | 多接口或方向引用同一 ACL | 显示该 ACL 的接口过滤聚合计数。 |
 | 仅供 MQC 引用 | 使用 MQC 的分类、行为与策略统计，不累加到接口 ACL 命中数。 |
-| `not applied` | 当前没有接口过滤引用；不将它解释成已绑定但命中数为零。 |
+| `not applied` | 当前 ACL 未用于接口过滤。 |
 | 计数生命周期 | 修改规则、重建对象或重启数据面会重置相应计数；单独重启控制服务保留数据面已有计数。 |
 
 统计查询不改变过滤配置。读取失败时报告错误，不能把无法取得的统计解释为零。
@@ -167,8 +167,6 @@ commit
 (case-verification-07-policy-acl)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display acl name WEB-IN
 display interface Vlanif 100
@@ -212,5 +210,3 @@ Rule                    Packets                Bytes
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-07-policy-acl">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-07-policy-acl">验证配置</a></p>
-
-本页的增量与撤销片段依赖前文已创建的接口、对象和功能，按所述视图追加并提交；它们不代表空设备的完整配置文件。

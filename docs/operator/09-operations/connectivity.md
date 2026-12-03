@@ -55,8 +55,6 @@ mtr -vpn-instance BLUE 10.0.0.1
 (case-verification-09-operations-connectivity)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display ip routing-table vpn-instance BLUE
 display ip interface brief

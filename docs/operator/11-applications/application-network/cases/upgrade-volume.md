@@ -31,7 +31,7 @@ sudo docker run --rm --network none -v r21-volume:/data vros-r21-qa /bin/sh -ec 
 sudo docker run --rm --network none -v r21-volume:/data vros-r21-qa /bin/sh -ec 'cat /data/marker; sha256sum /data/marker'
 ```
 
-按[系统升级流程](../../../../installation/software-upgrade.md)选择已校验签名的新软件，重启并确认；然后用产品命令选择前一已安装软件、重启完成手动回退。每个阶段重新显式启动 Docker 并读同一命名卷。下面还包含隔离环境通过系统启动健康失败触发自动回退后的结果；不向生产设备提供人为破坏启动的操作步骤。
+按[系统升级流程](../../../../installation/software-upgrade.md)选择已验签的新软件，重启并确认。需要手动回退时，选择前一份已安装软件并重启。各阶段启动 Docker 后读取同一命名卷。下面还列出系统自动回退后读取该卷的结果。
 
 ## 实测结果
 
@@ -170,4 +170,4 @@ vortexros-native-volume-r21-persistent
 
 ## 撤销与注意事项
 
-四个阶段的内容与 SHA-256 相同，证明这一组未更换 Docker 版本的系统切换保留了命名卷。不能据此保证任意 Docker 大版本数据格式降级。不要把应用数据放在容器可写层或单个系统镜像的只读根中；按原生 Docker 方法管理卷和备份。测试结束后，确认数据不再需要才删除卷和临时镜像。
+四个阶段的卷内容和 SHA-256 一致。本例在使用同一 Docker 版本的系统镜像之间切换。跨 Docker 大版本回退前，先查明目标版本是否兼容现有卷和存储格式。应用数据保存在 Docker 卷中，并按原生 Docker 方式备份。确认数据无需保留后，可删除示例卷和镜像。

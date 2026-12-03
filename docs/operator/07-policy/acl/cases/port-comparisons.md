@@ -171,7 +171,7 @@ Rule                    Packets                Bytes
 10                           36                 2112
 ```
 
-这里计数包含命中的 ACK/RST 和数据报文，不等于连接数。IPv6 使用 `acl ipv6 name TCPPORTS6 advance` 与相同规则，得到相同的连接允许、拒绝结果；保存加载后再次验证通过。`established` 只匹配 TCP 标志，不提供有状态连接跟踪。
+计数以报文为单位，包含匹配的 ACK、RST 和数据报文。IPv6 使用 `acl ipv6 name TCPPORTS6 advance` 配置同样的规则，允许和拒绝结果与 IPv4 一致。保存、加载后结果相同。`established` 匹配 TCP 标志，有状态过滤使用连接跟踪。
 
 ## 撤销与注意事项
 

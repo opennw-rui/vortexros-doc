@@ -56,8 +56,6 @@ IPv4和IPv6 uRPF是两个独立配置对象，修改或撤销其中一个不会�
 (case-verification-04-ip-routing-urpf)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display urpf
 display ipv6 urpf

@@ -50,7 +50,7 @@ PC-S 的 TCP 服务：
 sudo ip netns exec cppnat-server iperf3 -s -p 19090
 ```
 
-以下策略以 CFG 形式给出，按缩进逐层录入，`#` 是分节符。各阶段修改后执行 `commit`，全部验证后再 `save`。不将局部修改片段作为整机配置文件直接加载。
+先录入下方的初始策略。后续按相应视图追加或撤销配置，每次修改后执行 `commit`，全部验证后执行 `save`。
 
 ## 显式 SNAT 与 masquerade
 

@@ -88,8 +88,6 @@ return
 (case-verification-02-system-services-local-aaa)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display aaa user audit
 display current-configuration configuration aaa

@@ -68,8 +68,6 @@ interface Ethernet 1
 (case-verification-08-network-services-dhcpv4-client)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display dhcp client
 display ip interface brief

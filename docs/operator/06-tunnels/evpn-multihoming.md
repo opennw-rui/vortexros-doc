@@ -17,7 +17,7 @@ All-Active 允许一个客户以太网段同时通过两台 PE 转发。
 (section-operator-06-tunnels-evpn-multihoming-2)=
 ## 工作原理
 
-同一 Ethernet Segment 以 ESI 标识。Type-4 用于发现同段 PE 和参与 DF 选举，Type-1 辅助发现和撤销可用路径。All-Active 可以有多条单播路径，DF 负责指定方向的某些泛洪流量。验收需要检查链路故障切换。
+同一 Ethernet Segment 以 ESI 标识。Type-4 用于发现同段 PE 和参与 DF 选举，Type-1 辅助发现和撤销可用路径。All-Active 可以有多条单播路径，DF 负责指定方向的某些泛洪流量。核对切换时，关闭一条接入链路，观察剩余路径和客户侧连通性。
 
 All-Active 允许多个 PE 承载同一 Ethernet Segment。DF 和不同路径的 EVPN 通告共同控制泛洪与冗余。
 

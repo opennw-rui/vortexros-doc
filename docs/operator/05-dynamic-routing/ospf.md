@@ -48,7 +48,7 @@ OSPF 路由器通过 Hello 发现同链路邻居，再在区域内同步链路�
 
 普通接口自动 Cost 最小为 1，最大为 65535。参考带宽为 100 时，40 Mbit/s 的 Cost 为 2，60 Mbit/s 的 Cost 为 1。大于等于 100 Mbit/s 的接口默认都为 1；需要区分高速链路时，在整个 OSPF 域内统一提高参考带宽。
 
-逻辑 LoopBack 的自动 Cost 为 0。`undo ospf cost` 恢复自动计算；`undo bandwidth` 删除逻辑带宽配置；`undo bandwidth-config enable` 恢复使用实际链路速率；`undo bandwidth-reference` 恢复默认参考带宽。修改后检查接口开销、远端 OSPF 路由与实际业务，不能只查看本机配置。
+逻辑 LoopBack 的自动 Cost 为 0。`undo ospf cost` 恢复自动计算。`undo bandwidth` 删除逻辑带宽配置。`undo bandwidth-config enable` 恢复使用实际链路速率。`undo bandwidth-reference` 恢复默认参考带宽。修改后检查本端接口开销、远端 OSPF 路由和业务连通性。
 
 ### 查询顺序
 

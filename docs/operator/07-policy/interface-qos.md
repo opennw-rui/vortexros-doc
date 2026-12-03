@@ -64,8 +64,6 @@ commit
 (case-verification-07-policy-interface-qos)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display current-configuration | include qos lr
 display interface Ethernet 1

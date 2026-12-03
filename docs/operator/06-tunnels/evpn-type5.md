@@ -136,8 +136,6 @@ return
 (case-verification-06-tunnels-evpn-type5)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display bgp evpn peer
 display bgp evpn all routing-table prefix-route

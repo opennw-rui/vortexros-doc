@@ -53,8 +53,6 @@ return
 (case-verification-03-interfaces-l2-vbdif)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display interface Vbdif 11
 display bridge-domain 11

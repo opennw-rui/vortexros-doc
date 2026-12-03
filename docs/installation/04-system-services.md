@@ -48,8 +48,6 @@ OpenSSH 负责受管登录，设备本地 AAA 决定访问权限。FRR 和数据
 (case-verification-installation-04-system-services)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display service
 display health

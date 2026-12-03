@@ -106,8 +106,6 @@ save
 (case-verification-01-cli-configuration)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display configuration candidate
 display current-configuration
@@ -115,7 +113,7 @@ display startup
 display configuration storage
 ```
 
-提交前确认变更列表，提交后确认实际运行配置已更新。业务复验通过后执行 save，再核对启动文件。
+提交前查看变更列表，提交后查询运行配置。确认业务可用后执行 `save`，再核对启动文件。
 
 <span id="observed"></span>
 

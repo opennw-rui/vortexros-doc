@@ -38,7 +38,7 @@ display traffic classifier user-defined WEB-CLASS
 display current-configuration configuration traffic classifier WEB-CLASS
 ```
 
-前者核对运算符和各条件，后者核对可保存的配置。仅有分类器对象不证明策略已经绑定或报文命中。
+分别核对分类器的运算符和匹配条件、策略是否应用到接口，以及实际流量是否命中。
 
 ## 注意事项
 

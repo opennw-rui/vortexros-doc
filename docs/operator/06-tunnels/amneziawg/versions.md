@@ -7,7 +7,7 @@ nav_feature: true
 
 ## 功能介绍
 
-AmneziaWG 的协议代际、客户端应用版本和 VortexROS 系统版本是三个不同的编号。对接时以对端实际使用的报文参数为准，不能只看应用名称。VortexROS 当前版本提供以下参数能力；本机没有 `amneziawg version` 命令，通过不同 Profile 表达所需的参数组合。
+AmneziaWG 的协议代际、客户端应用版本和 VortexROS 系统版本分别编号。对接时核对对端使用的报文参数，在 VortexROS 用 Profile 配置对应的参数组合。
 
 | 协议代际 | 配置上的主要区别 | 当前版本对应能力 |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ AmneziaWG 的协议代际、客户端应用版本和 VortexROS 系统版本是�
 | 3.0 | 增加 Header Protection、Content Padding 和会话定时范围 | 提供对应的 Profile 命令。Peer 的持久 Keepalive 仍是单一秒数。 |
 | 3.1 | 在 3.x 参数上增加 RandomTrailers、DisableCookies | 提供对应开关，按对端配置启用；默认关闭。 |
 
-代际差异参考[官方工具发布记录](https://github.com/amnezia-vpn/amneziawg-tools/releases)、[官方协议说明](https://docs.amnezia.org/documentation/amnezia-wg/)和[官方 3.x 参数说明](https://github.com/amnezia-vpn/amneziawg-go#configuration)。上表的“支持”表示当前版本提供对应的配置与报文机制，并不代表任意版本的手机、桌面客户端都已逐个互通验证。对端还须支持实际启用的参数、地址族与取值。
+启用参数前，确认对端支持所选参数、地址族及取值。代际差异见[官方工具发布记录](https://github.com/amnezia-vpn/amneziawg-tools/releases)、[官方协议说明](https://docs.amnezia.org/documentation/amnezia-wg/)和[官方 3.x 参数说明](https://github.com/amnezia-vpn/amneziawg-go#configuration)。
 
 ## 参数与 CLI 对照
 
@@ -69,7 +69,7 @@ amneziawg profile LEGACY
 return
 ```
 
-本段只说明代际参数，Peer、公私钥、监听端口、接口地址和路由按[完整双端案例](cases/example-1.md)配置。新 Profile 的 S3/S4、Header Protection、内容填充和尾部填充默认关闭。复用已有 3.x Profile 时，必须明确撤销额外机制，不能只修改 H1–H4。
+Peer、公私钥、监听端口、接口地址和路由按[完整双端案例](cases/example-1.md)配置。新 Profile 的 S3/S4、Header Protection、内容填充和尾部填充默认关闭。把已有 3.x Profile 用于较早代际时，按上表关闭对端不支持的额外机制，并检查 H1–H4 的范围。
 
 ### 对接 1.5
 
@@ -82,7 +82,7 @@ amneziawg profile LEGACY15
 return
 ```
 
-这段表达式仅演示字段映射，不代表一个完整的应用协议。CPS 的固定字节、时间、随机字节、字母、数字分别使用 `b`、`t`、`r`、`rc`、`rd`。本机另外提供 `c` 计数标签，不能假设其他客户端也接受该标签。
+示例用 `b`、`t`、`r`、`rc`、`rd` 分别配置固定字节、时间、随机字节、字母和数字。使用 VortexROS 的 `c` 计数标签前，先确认对端支持相同字段。
 
 ### 对接 2.0
 
@@ -137,7 +137,7 @@ display amneziawg peer AWG31 REMOTE
 display interface Tunnel20
 ```
 
-先核对 Profile 的填充、Header 范围和开关，再用新流量触发握手，核对接口收发和两端业务。Tunnel 为 UP、配置可见或客户端显示已连接，都不能替代双向内层业务验证。完整的外层、内层与对端配置见[固定对端案例](cases/example-1.md)和[主动端与漫游应答端](cases/example-2.md)。
+先核对 Profile 的填充、Header 范围和开关，再用新流量触发握手。查看接口收发，分别从两端探测隧道内业务。完整配置见[固定对端案例](cases/example-1.md)和[主动端与漫游应答端](cases/example-2.md)。
 
 普通 WireGuard 使用独立的 `tunnel-protocol wireguard`。需要与普通 WireGuard 对接时，优先按该功能页配置，不要依靠遗留 Profile 中的默认值猜测是否已关闭全部额外机制。
 

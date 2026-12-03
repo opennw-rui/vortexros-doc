@@ -74,8 +74,6 @@ ping -f -s 8972 192.0.2.1
 (case-verification-03-interfaces-l2-physical-interfaces)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display interface brief
 display interface Ethernet 1

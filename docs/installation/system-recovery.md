@@ -45,8 +45,6 @@ nav_feature: true
 (case-verification-installation-system-recovery)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 恢复后从 Console 登录常规 CLI。
 
 ```vortexros-cli

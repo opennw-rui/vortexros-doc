@@ -32,7 +32,7 @@ DHCPv6 客户端可请求 IPv6 地址或可委派前缀。前缀委派用于给�
 | Preferred lifetime | 首选使用期限；结束后不再优先选择该地址建立新通信。 |
 | Valid lifetime | 地址或前缀仍可使用的期限；为零或到期后应停止使用并清理相应派生状态。 |
 
-同时请求 IA_NA 和 IA_PD 时分别检查两类结果；取得地址不证明委派成功，取得前缀也不证明默认路由已存在。DHCPv6 不负责通告默认网关，网关通常由 RA 或静态路由提供。租约机制参见 [RFC 8415](https://www.rfc-editor.org/rfc/rfc8415.html)。
+同时请求 IA_NA 和 IA_PD 时，分别检查客户端地址和委派前缀。默认网关由 RA 或静态路由提供，需单独查询。租约机制见 [RFC 8415](https://www.rfc-editor.org/rfc/rfc8415.html)。
 
 <span id="examples"></span>
 

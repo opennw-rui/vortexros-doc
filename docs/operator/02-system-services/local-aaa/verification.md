@@ -13,7 +13,7 @@ display ssh user audit login-info succeeded
 display ssh user audit login-info failed
 ```
 
-分别核对用户配置、当前会话和认证历史。`display users` 仅证明已建立的会话，不代替密码校验值、权限等级、服务列表或用户状态的查询。
+分别核对用户配置、当前会话和认证历史。用 `display users` 查看已建立的会话，再查询该用户的权限等级、服务列表和状态。
 
 概览中的实际节选显示 qa-role1 的本地会话，不能作为 audit 用户全部设置的对应回显。按自己的用户名核对配置、状态及新登录结果，分别检查允许和拒绝的操作。
 

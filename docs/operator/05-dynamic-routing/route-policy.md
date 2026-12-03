@@ -166,8 +166,6 @@ undo ip ip-prefix PL-IN
 (case-verification-05-dynamic-routing-route-policy)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display ip ip-prefix PL-IN
 display route-policy RP-IN

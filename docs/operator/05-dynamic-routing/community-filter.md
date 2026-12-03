@@ -20,7 +20,7 @@ nav_feature: true
 | whole-match | 标准列表要求完整属性集合相同，而不只是包含列表中的值。 |
 | 引用关系 | 基本和高级列表共用名称空间；同一名称不能同时表示两种类型。 |
 
-标准属性是集合，输入顺序不改变含义，重复属性也不形成多个独立值。一个路由可以同时带有标准和扩展团体；标准属性的 whole-match 不把路由的 VPN Target 当成标准 Community 比较。
+标准团体按集合匹配，忽略顺序和重复值。路由可以同时携带标准团体和扩展团体，标准团体的 `whole-match` 只比较标准团体值。
 
 ### 扩展团体和大团体
 
@@ -32,7 +32,7 @@ nav_feature: true
 | `ip large-community-filter advanced` | 对实际大团体字符串执行正则匹配。 |
 | 大团体 `whole-match` | 仅用于 basic 列表，要求完整的大团体集合相同。 |
 
-标准、扩展、大团体分别管理对象名称。三个类别可以使用相同名称，引用时由命令指定类别；同一类别的 basic 与 advanced 仍共用名称空间。当前扩展基本列表只接受 RT，不将其解释为 SOO 过滤器。
+标准、扩展和大团体分别管理对象名称，引用时用命令指定类别。同类别的 basic 和 advanced 共用名称范围。扩展团体基本列表匹配 RT。
 
 ```cfg
 ip extcommunity-filter basic TENANT index 10 permit rt 65000:1
@@ -89,4 +89,4 @@ display bgp routing-table community 65023:10 whole-match
 - 不应把 `internet` 当作数值 0:0。当前不提供该关键字的任意路由匹配；要保留其余路由，在 route-policy 中明确添加后续 permit 节点。
 - 规则的 deny 表示该列表不匹配，不能直接等同于整个策略最终拒绝该路由。
 - 撤一条规则使用 `undo ip community-filter CUST index 10`，撤整个列表使用 `undo ip community-filter CUST`。先解除引用，再删除对象。
-- whole-match 只用于标准列表；高级正则列表后不会提示该选项，输入时明确拒绝，不把字符串正则冒充完整属性集合比较。
+- `whole-match` 仅适用于标准团体和大团体的 basic 列表，用于匹配完整属性集合。高级列表按正则表达式匹配。
