@@ -34,6 +34,51 @@ nav_feature: true
 
 策略没有匹配的路由不会被该策略许可。要保留未专门匹配的其他路由时，应根据业务规划明确的后续 permit 节点。修改已引用的策略后，查询被允许和被拒绝的目标前缀，并核对对端的接收/撤销及实际业务，不只观察本地配置是否变化。
 
+### 支持的 if-match 条件
+
+在 `route-policy NAME permit node NUMBER` 或 `route-policy NAME deny node NUMBER` 视图配置。一个节点同时指定不同类型的条件时，路由必须满足所有条件。未配置匹配条件的节点匹配到达该节点的所有路由。
+
+| 命令 | 匹配对象与条件 |
+| --- | --- |
+| `if-match ip-prefix NAME` | 用 IPv4 前缀列表匹配路由的目的前缀。 |
+| `if-match ipv6 address prefix-list NAME` | 用 IPv6 前缀列表匹配路由的目的前缀。 |
+| `if-match acl ACL-NUMBER` 或 `if-match acl name ACL-NAME` | 用 IPv4 ACL 的源前缀条件匹配路由目的前缀。 |
+| `if-match ipv6 acl ACL-NUMBER` 或 `if-match ipv6 acl name ACL-NAME` | 用 IPv6 ACL 的源前缀条件匹配路由目的前缀。 |
+| `if-match ip next-hop ip-prefix NAME` | 用 IPv4 前缀列表匹配 BGP 下一跳。 |
+| `if-match ipv6 next-hop prefix-list NAME` | 用 IPv6 前缀列表匹配 BGP 下一跳。有全局与链路本地下一跳时，任一个命中即可。 |
+| `if-match as-path-filter NAME` | 用 AS_Path 过滤器匹配 BGP 路径。 |
+| `if-match community-filter NAME [whole-match]` | 匹配 BGP 标准团体。基本列表支持 `whole-match`，要求属性集合完全匹配。 |
+| `if-match extcommunity-filter NAME` | 匹配 BGP 扩展团体，使用对应的 Route Target 列表。 |
+| `if-match large-community-filter NAME [whole-match]` | 匹配 BGP 大团体。基本列表支持 `whole-match`。 |
+| `if-match cost INTEGER<0-4294967295>` | 匹配路由的开销值。 |
+| `if-match tag INTEGER<1-4294967295>` | 匹配路由标记。 |
+| `if-match protocol PROTOCOL` | 匹配来源协议。可选 `direct`、`static`、`ospf`、`ospfv3`、`isis`、`rip`、`ripng`、`bgp`。 |
+| `if-match interface INTERFACE` | 匹配 IPv4 OSPF 重分发输入路由的出接口。 |
+| `if-match route-type TYPE` | 匹配 EVPN 路由类型。可选 `evpn-ad`、`evpn-mac`、`evpn-inclusive`、`evpn-es`、`evpn-prefix`，依次对应 Type 1 至 Type 5。 |
+
+### 支持的 apply 动作
+
+在许可节点配置。团体、AS_PATH、Origin、本地优先级和 BGP 下一跳动作应在适用地址族的 BGP 策略中使用。在其他协议中引用策略时，按对应协议的属性及引用位置配置。
+
+| 命令 | 动作与条件 |
+| --- | --- |
+| `apply cost VALUE` | 设置路由开销。在 BGP 中设置 MED。RIP 和 RIPng 引入策略使用 1 至 16，16 表示不可达。 |
+| `apply tag INTEGER<0-4294967295>` | 设置路由标记。 |
+| `apply local-preference VALUE` | 设置 BGP 本地优先级。 |
+| `apply origin igp`、`apply origin egp` 或 `apply origin incomplete` | 设置 BGP Origin。 |
+| `apply ip-address next-hop X.X.X.X` | 设置 IPv4 下一跳。 |
+| `apply ipv6 next-hop X:X::X` | 设置 IPv6 下一跳。 |
+| `apply as-path ASNUM [ASNUM ...] [additive]` 或 `apply as-path exclude ASNUM [ASNUM ...]` | 依序前置 AS，或删除 eBGP 学到的路径中的指定 AS。 |
+| `apply community VALUE [VALUE ...] [additive]` 或 `apply community none` | 替换、追加或清除标准团体。 |
+| `apply large-community VALUE [VALUE ...] [additive]` 或 `apply large-community none` | 替换、追加或清除大团体。 |
+| `apply extcommunity rt RT [rt RT ...] additive` | 追加 1 至 16 个 Route Target。 |
+| `apply comm-filter NAME delete` | 删除过滤器许可的标准团体值。 |
+| `apply extcommunity-filter NAME delete` | 删除过滤器许可的扩展团体值。 |
+| `apply large-community-filter NAME delete` | 删除过滤器许可的大团体值。 |
+| `apply route-policy NAME` | 执行当前节点的属性动作后，调用另一份策略。 |
+
+提交后用 `display route-policy NAME` 检查节点配置，并从实际引用策略的协议或邻居查询命中结果。撤销单项条件或动作时，在同一节点使用对应的 `undo` 命令。
+
 [OSPF/OSPFv3 重分发策略热改、撤销与恢复案例](route-policy/cases/ospf-redistribution-lifecycle.md)给出三台设备的完整配置及每阶段的双栈路由和业务结果。
 
 每个策略节点可配置 `description TEXT<1-80>`；列表通过 `ip ip-prefix NAME description TEXT<1-80>` 或 `ip ipv6-prefix NAME description TEXT<1-80>` 配置独立描述。描述只用于说明用途，不参与匹配或选路。撤销节点描述使用 `undo description`，撤销列表描述使用对应命令的 `undo ... description`，保留原规则。

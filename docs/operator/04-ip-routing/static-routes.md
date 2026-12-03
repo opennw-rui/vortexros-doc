@@ -59,6 +59,58 @@ display ipv6 fib
 
 检查优选路由的目的前缀、下一跳和出接口。DPDK 数据面还可查看 FIB。存在多条等价路径时，核对每条有效路径并验证实际转发。
 
+FIB 中同一目的前缀的等价路径集中在该前缀下。IPv4 用续行显示，IPv6 按字段分行显示。表头的 `Destinations` 是目的前缀数，`Paths` 是有效路径记录数。
+
+| 字段 | 如何读取 |
+| --- | --- |
+| `Flag` | `G` 表示有下一跳地址，`H` 表示主机前缀，`B` 表示丢弃路径 |
+| `LookupTable` | 表示下一步在哪个 FIB 继续查找。优先显示 VPN 名称。设备无法映射名称时显示 `Table ID N`，无需再次查表的路径显示 `-` |
+| `PathType` | 表示路径类型，例如 `normal` 或 `drop` |
+| `PathFlags` | 表示转发路径的属性 |
+
+匹配任一下一跳时，`| section` 保留完整的目的前缀和全部等价路径。IPv6 路由表中的 `VPN-Instance` 可用于核对下一跳所在的 VPN。
+
+### 跨 VPN 查表实测
+
+三台设备通过两段链路互联。中间设备的 Ethernet0 属于 INT，Ethernet1 属于 BLUE，两侧各通过自己的 Ethernet0 接入。中间设备为目标网段配置了直接跨表查找。下面截取从 INT 到 BLUE 的实际查询，表头计数仍针对整个 INT 表。
+
+```text
+<VortexROS> display ip fib vpn-instance INT | section 198.18.2.0/24
+Route Flags: G - Gateway, H - Host, B - Black Hole
+IPv4 FIB Table: INT
+Destinations: 10    Paths: 10
+
+Destination/Mask    NextHop     Flag  Interface  PathType  Pre  Weight  Lookup-Table  PathFlags
+198.18.2.0/24       -           -     -          normal    60   1       BLUE          -
+```
+
+
+```text
+<VortexROS> display ipv6 fib vpn-instance INT | section 2001:db8:2::
+Route Flags: G - Gateway, H - Host, B - Black Hole
+IPv6 FIB Table: INT
+Destinations: 5    Paths: 5
+
+Destination  : 2001:db8:2::                             PrefixLength : 64
+NextHop      : -                                        Flag         : -
+Interface    : -                                        PathType     : normal
+Preference   : 60                                       Weight       : 1
+LookupTable  : BLUE                                     PathFlags    : -
+```
+
+
+```text
+<VortexROS> display ipv6 routing-table vpn-instance INT | section BLUE
+Routing Table : INT
+         Destinations : 3         Routes : 3
+
+Destination  : 2001:db8:2::                             PrefixLength : 64
+NextHop      : -                                        Preference   : 60
+Cost         : 0                                        Protocol     : Static
+RelayNextHop : -                                        Flags        : DT
+Interface    : -                                        VPN-Instance : BLUE
+```
+
 <span id="observed"></span>
 
 实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。

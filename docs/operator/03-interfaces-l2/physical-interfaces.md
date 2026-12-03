@@ -95,7 +95,7 @@ display ipv6 interface brief
 
 `display interface brief`中的`CRC`只显示网卡驱动提供的硬件CRC/FCS坏帧计数；驱动或虚拟接口不支持该计数时显示`--`。它不会把接口down期间的发送尝试、转发丢弃或其他软件错误混入CRC。使用`display interface <接口>`查看CRC/FCS、丢弃、punt以及收发方向的软件错误明细。
 
-如果 IP 简表暂时显示 unavailable 或 unknown，等待接口恢复后重新查看。
+IPv6 简表每个接口先列物理状态、协议状态和 VPN，随后逐行列出 IPv6 地址和前缀长度。接口之间空一行，保留表头。链路本地地址到接口详情中查看。`Unassigned` 表示没有 IPv6 地址，`Unavailable` 表示暂时无法读取地址，接口恢复后可重新查询。通过 `| section` 匹配任何一个 IPv6 地址时，同接口的其他地址也会显示。详见 [IP 地址查询](../04-ip-routing/ip-addresses.md)。
 
 本例预期两端 Ethernet1 均为 `up`，`MTU` 为 `9000`。若执行了卸载配置，检查 R1 对应的活动卸载状态。只看到接口 Up 时，从实际对端再确认收发。
 

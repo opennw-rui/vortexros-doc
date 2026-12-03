@@ -92,6 +92,33 @@ ping -a 198.51.100.2 198.51.100.1
 ping ipv6 2001:db8:10::1
 ```
 
+### 查看接口的多个 IPv6 地址
+
+接口简表列出每个接口的全局 IPv6 地址和前缀长度。使用 `display interface Ethernet0` 可查看链路本地地址。`| section` 可按组内任意一个地址查找整组。
+
+下面是不同拓扑的实测节选。Ethernet0 有三个 IPv6 地址，Ethernet1 有一个。各接口的地址都列在自己的状态行下面。
+
+```text
+<VortexROS> display ipv6 interface brief
+*down: administratively down
+^down: standby down
+(s): spoofing
+
+The number of interface that is UP in Physical is 2
+The number of interface that is DOWN in Physical is 0
+The number of interface that is UP in Protocol is 2
+The number of interface that is DOWN in Protocol is 0
+
+Interface                Physical  Protocol  VPN-Instance
+Ethernet0                up        up        default
+[IPv6 Address] 2001:db8:10::1/64
+[IPv6 Address] 2001:db8:11::1/64
+[IPv6 Address] 2001:db8:1::1/64
+
+Ethernet1                up        up        default
+[IPv6 Address] 2001:db8:2::1/64
+```
+
 <span id="observed"></span>
 
 (section-operator-04-ip-routing-ip-addresses-6)=
