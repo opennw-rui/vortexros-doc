@@ -7,4 +7,5 @@
 
 /operator/06-tunnels/wireguard/cases/example-1
 /operator/06-tunnels/wireguard/cases/example-2
+/operator/06-tunnels/wireguard/cases/rotate-peer-key
 ```

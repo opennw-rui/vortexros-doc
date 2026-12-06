@@ -64,11 +64,13 @@ FIB 中同一目的前缀的等价路径集中在该前缀下。IPv4 用续行�
 | 字段 | 如何读取 |
 | --- | --- |
 | `Flag` | `G` 表示有下一跳地址，`H` 表示主机前缀，`B` 表示丢弃路径 |
-| `LookupTable` | 表示下一步在哪个 FIB 继续查找。优先显示 VPN 名称。设备无法映射名称时显示 `Table ID N`，无需再次查表的路径显示 `-` |
+| `LookupTable` | 表示下一步在哪个 FIB 继续查找。优先显示 VPN 名称。设备无法映射名称时显示 `Unknown`，无需再次查表的路径显示 `-` |
 | `PathType` | 表示路径类型，例如 `normal` 或 `drop` |
 | `PathFlags` | 表示转发路径的属性 |
 
 匹配任一下一跳时，`| section` 保留完整的目的前缀和全部等价路径。IPv6 路由表中的 `VPN-Instance` 可用于核对下一跳所在的 VPN。
+
+[跨 VPN 指定双栈静态路由下一跳](static-routes/cases/cross-vpn-next-hop.md)给出通过另一张表解析网关的配置和验证。以下示例则通过目标 VPN 对报文目的地址继续查表。
 
 ### 跨 VPN 查表实测
 

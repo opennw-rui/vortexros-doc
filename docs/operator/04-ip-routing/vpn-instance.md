@@ -109,3 +109,5 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-04-ip-routing-vpn-instance">验证配置</a></p>
 
 [重叠地址隔离案例](vpn-instance/cases/overlapping-addresses.md)使用相同 IPv4/IPv6 互联地址的两个 VPN，完整列出两端配置、RIB/FIB、VPN 内访问和跨 VPN 的拒绝结果。
+
+需要让两个 VPN 之间的指定业务互通时，参见[跨 VPN 指定双栈静态路由下一跳](static-routes/cases/cross-vpn-next-hop.md)。
