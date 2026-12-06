@@ -143,6 +143,12 @@
 
   
   
+  
+  
+<a href="../../02-system-services/scp/cases/service-access/">分别开放 STelnet 与 SCP</a>
+
+  
+  
 
     </div>
   </details>
@@ -517,6 +523,12 @@
   
   
 <a href="cases/example-2/">双栈主机路由与回程</a>
+
+  
+  
+  
+  
+<a href="cases/cross-vpn-next-hop/">跨 VPN 指定双栈静态路由下一跳</a>
 
   
   
@@ -1128,6 +1140,12 @@
   
   
 <a href="../../06-tunnels/wireguard/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+  
+  
+<a href="../../06-tunnels/wireguard/cases/rotate-peer-key/">更换一个 WireGuard 对端的密钥</a>
 
   
   
@@ -1753,6 +1771,12 @@
 
   
   
+  
+  
+<a href="../../08-network-services/dhcpv6-relay/cases/vpn-server-address/">在 VPN 实例内中继到指定服务器</a>
+
+  
+  
 
     </div>
   </details>
@@ -1791,7 +1815,7 @@
   
   
   
-<a href="../../02-system-services/dns/cases/example-2/">使用管理域名及搜索后缀</a>
+<a href="../../02-system-services/dns/cases/example-2/">双栈 DNS 与搜索后缀</a>
 
   
   
@@ -3279,7 +3303,7 @@ display ipv6 fib
 <td><p><code class="docutils literal notranslate"><span class="pre">G</span></code> 表示有下一跳地址，<code class="docutils literal notranslate"><span class="pre">H</span></code> 表示主机前缀，<code class="docutils literal notranslate"><span class="pre">B</span></code> 表示丢弃路径</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LookupTable</span></code></p></td>
-<td><p>表示下一步在哪个 FIB 继续查找。优先显示 VPN 名称。设备无法映射名称时显示 <code class="docutils literal notranslate"><span class="pre">Table</span> <span class="pre">ID</span> <span class="pre">N</span></code>，无需再次查表的路径显示 <code class="docutils literal notranslate"><span class="pre">-</span></code></p></td>
+<td><p>表示下一步在哪个 FIB 继续查找。优先显示 VPN 名称。设备无法映射名称时显示 <code class="docutils literal notranslate"><span class="pre">Unknown</span></code>，无需再次查表的路径显示 <code class="docutils literal notranslate"><span class="pre">-</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PathType</span></code></p></td>
 <td><p>表示路径类型，例如 <code class="docutils literal notranslate"><span class="pre">normal</span></code> 或 <code class="docutils literal notranslate"><span class="pre">drop</span></code></p></td>
@@ -3290,6 +3314,7 @@ display ipv6 fib
 </tbody>
 </table>
 <p>匹配任一下一跳时，<code class="docutils literal notranslate"><span class="pre">|</span> <span class="pre">section</span></code> 保留完整的目的前缀和全部等价路径。IPv6 路由表中的 <code class="docutils literal notranslate"><span class="pre">VPN-Instance</span></code> 可用于核对下一跳所在的 VPN。</p>
+<p><a class="reference internal" href="cases/cross-vpn-next-hop/"><span class="std std-doc">跨 VPN 指定双栈静态路由下一跳</span></a>给出通过另一张表解析网关的配置和验证。以下示例则通过目标 VPN 对报文目的地址继续查表。</p>
 </section>
 <section id="vpn">
 <h3>跨 VPN 查表实测<a class="headerlink" href="#vpn" title="Link to this heading"></a></h3>

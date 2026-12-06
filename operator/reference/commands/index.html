@@ -142,6 +142,12 @@
 
   
   
+  
+  
+<a href="../../02-system-services/scp/cases/service-access/">分别开放 STelnet 与 SCP</a>
+
+  
+  
 
     </div>
   </details>
@@ -516,6 +522,12 @@
   
   
 <a href="../../04-ip-routing/static-routes/cases/example-2/">双栈主机路由与回程</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/static-routes/cases/cross-vpn-next-hop/">跨 VPN 指定双栈静态路由下一跳</a>
 
   
   
@@ -1127,6 +1139,12 @@
   
   
 <a href="../../06-tunnels/wireguard/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+  
+  
+<a href="../../06-tunnels/wireguard/cases/rotate-peer-key/">更换一个 WireGuard 对端的密钥</a>
 
   
   
@@ -1752,6 +1770,12 @@
 
   
   
+  
+  
+<a href="../../08-network-services/dhcpv6-relay/cases/vpn-server-address/">在 VPN 实例内中继到指定服务器</a>
+
+  
+  
 
     </div>
   </details>
@@ -1790,7 +1814,7 @@
   
   
   
-<a href="../../02-system-services/dns/cases/example-2/">使用管理域名及搜索后缀</a>
+<a href="../../02-system-services/dns/cases/example-2/">双栈 DNS 与搜索后缀</a>
 
   
   
@@ -3275,7 +3299,7 @@
 <ul>
 <li><p>类别：配置文件/恢复命令</p></li>
 <li><p>执行效果：把已提交配置导出到指定文件，不改变设备状态。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code>、<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code></p></li>
 <li><p>CLI 帮助：export protected committed configuration in CLI language</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>export configuration FILE
@@ -3289,7 +3313,7 @@
 <ul>
 <li><p>类别：Candidate管理命令</p></li>
 <li><p>执行效果：检查配置文件并载入当前会话；执行 commit 前不会改变设备当前配置。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code>、<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code></p></li>
 <li><p>CLI 帮助：parse CLI-language configuration into candidate</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>load configuration FILE
@@ -3373,7 +3397,7 @@
 <ul>
 <li><p>类别：配置文件/恢复命令</p></li>
 <li><p>执行效果：将已经提交并生效的配置保存为下次启动配置，不包含其他会话尚未提交的修改。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code></p></li>
 <li><p>CLI 帮助：render the committed running configuration to a .cfg file</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>save [FILE.cfg]
@@ -3387,7 +3411,7 @@
 <ul>
 <li><p>类别：配置文件/恢复命令</p></li>
 <li><p>执行效果：选择设备下次启动时读取的配置文件，不改变当前运行配置。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code></p></li>
 <li><p>CLI 帮助：select a .cfg file as the next startup configuration</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>startup saved-configuration FILE.cfg
@@ -3783,7 +3807,7 @@
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
-<li><p>CLI 帮助：Configure a DNS server in the default routing table</p></li>
+<li><p>CLI 帮助：Configure a DNS server for use when dns resolve is enabled</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>dns server IP-ADDRESS
 </pre></div>
@@ -3797,7 +3821,7 @@
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
-<li><p>CLI 帮助：Configure a DNS server in the default routing table</p></li>
+<li><p>CLI 帮助：Configure a DNS server for use when dns resolve is enabled</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>dns server ipv6 IPV6-ADDRESS
 </pre></div>
@@ -20993,7 +21017,7 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：只读显示命令</p></li>
 <li><p>执行效果：显示设备配置或运行状态，不修改配置。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code></p></li>
 <li><p>CLI 帮助：display the active startup CFG or a named CFG</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display saved-configuration [FILE.cfg]
@@ -21343,7 +21367,7 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：即时运维命令</p></li>
 <li><p>执行效果：立即执行受权限控制的运维动作，不写入配置。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code>、<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code></p></li>
 <li><p>CLI 帮助：replace the active startup CFG or a named CFG with factory configuration</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>reset saved-configuration [FILE.cfg]

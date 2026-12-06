@@ -143,6 +143,12 @@
 
   
   
+  
+  
+<a href="../../02-system-services/scp/cases/service-access/">分别开放 STelnet 与 SCP</a>
+
+  
+  
 
     </div>
   </details>
@@ -517,6 +523,12 @@
   
   
 <a href="../../04-ip-routing/static-routes/cases/example-2/">双栈主机路由与回程</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/static-routes/cases/cross-vpn-next-hop/">跨 VPN 指定双栈静态路由下一跳</a>
 
   
   
@@ -1128,6 +1140,12 @@
   
   
 <a href="../../06-tunnels/wireguard/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+  
+  
+<a href="../../06-tunnels/wireguard/cases/rotate-peer-key/">更换一个 WireGuard 对端的密钥</a>
 
   
   
@@ -1753,6 +1771,12 @@
 
   
   
+  
+  
+<a href="../../08-network-services/dhcpv6-relay/cases/vpn-server-address/">在 VPN 实例内中继到指定服务器</a>
+
+  
+  
 
     </div>
   </details>
@@ -1791,7 +1815,7 @@
   
   
   
-<a href="../../02-system-services/dns/cases/example-2/">使用管理域名及搜索后缀</a>
+<a href="../../02-system-services/dns/cases/example-2/">双栈 DNS 与搜索后缀</a>
 
   
   
@@ -3331,7 +3355,7 @@ display service verbose
 </pre></div>
 </div>
 <p>已执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code> 但尚未 <code class="docutils literal notranslate"><span class="pre">save</span></code> 的配置，在控制服务或设备重启后不会自动保留。建议先验证业务，再执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
-<p>可用 <code class="docutils literal notranslate"><span class="pre">save</span> <span class="pre">maintenance.cfg</span></code> 写入指定配置文件。使用 <code class="docutils literal notranslate"><span class="pre">startup</span> <span class="pre">saved-configuration</span> <span class="pre">?</span></code> 查看配置目录中可用的 <code class="docutils literal notranslate"><span class="pre">.cfg</span></code>，选定后以 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">startup</span></code> 核对下一次启动所用文件。授权管理员可用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">saved-configuration</span></code> 读取保存文件的原文。普通 <code class="docutils literal notranslate"><span class="pre">save</span></code> 不保存其他会话的修改。</p>
+<p>返回用户视图后，可用 <code class="docutils literal notranslate"><span class="pre">save</span> <span class="pre">maintenance.cfg</span></code> 写入指定配置文件。使用 <code class="docutils literal notranslate"><span class="pre">startup</span> <span class="pre">saved-configuration</span> <span class="pre">?</span></code> 查看配置目录中可用的 <code class="docutils literal notranslate"><span class="pre">.cfg</span></code>，选定后以 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">startup</span></code> 核对下一次启动所用文件。授权管理员可用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">saved-configuration</span></code> 读取保存文件的原文。普通 <code class="docutils literal notranslate"><span class="pre">save</span></code> 不保存其他会话的修改。</p>
 <p>下面的配置修改设备名称。输入后先查看待提交内容，再提交并保存。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>#
 sysname Manual-Test

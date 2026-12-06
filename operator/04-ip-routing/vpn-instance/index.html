@@ -143,6 +143,12 @@
 
   
   
+  
+  
+<a href="../../02-system-services/scp/cases/service-access/">分别开放 STelnet 与 SCP</a>
+
+  
+  
 
     </div>
   </details>
@@ -517,6 +523,12 @@
   
   
 <a href="../static-routes/cases/example-2/">双栈主机路由与回程</a>
+
+  
+  
+  
+  
+<a href="../static-routes/cases/cross-vpn-next-hop/">跨 VPN 指定双栈静态路由下一跳</a>
 
   
   
@@ -1128,6 +1140,12 @@
   
   
 <a href="../../06-tunnels/wireguard/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+  
+  
+<a href="../../06-tunnels/wireguard/cases/rotate-peer-key/">更换一个 WireGuard 对端的密钥</a>
 
   
   
@@ -1753,6 +1771,12 @@
 
   
   
+  
+  
+<a href="../../08-network-services/dhcpv6-relay/cases/vpn-server-address/">在 VPN 实例内中继到指定服务器</a>
+
+  
+  
 
     </div>
   </details>
@@ -1791,7 +1815,7 @@
   
   
   
-<a href="../../02-system-services/dns/cases/example-2/">使用管理域名及搜索后缀</a>
+<a href="../../02-system-services/dns/cases/example-2/">双栈 DNS 与搜索后缀</a>
 
   
   
@@ -3311,6 +3335,7 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-04-ip-routing-vpn-instance">验证配置</a></p>
 <p><a class="reference internal" href="cases/overlapping-addresses/"><span class="std std-doc">重叠地址隔离案例</span></a>使用相同 IPv4/IPv6 互联地址的两个 VPN，完整列出两端配置、RIB/FIB、VPN 内访问和跨 VPN 的拒绝结果。</p>
+<p>需要让两个 VPN 之间的指定业务互通时，参见<a class="reference internal" href="../static-routes/cases/cross-vpn-next-hop/"><span class="std std-doc">跨 VPN 指定双栈静态路由下一跳</span></a>。</p>
 </section>
 </section>
 

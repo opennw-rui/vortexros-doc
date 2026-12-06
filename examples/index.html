@@ -143,6 +143,12 @@
 
   
   
+  
+  
+<a href="../operator/02-system-services/scp/cases/service-access/">分别开放 STelnet 与 SCP</a>
+
+  
+  
 
     </div>
   </details>
@@ -517,6 +523,12 @@
   
   
 <a href="../operator/04-ip-routing/static-routes/cases/example-2/">双栈主机路由与回程</a>
+
+  
+  
+  
+  
+<a href="../operator/04-ip-routing/static-routes/cases/cross-vpn-next-hop/">跨 VPN 指定双栈静态路由下一跳</a>
 
   
   
@@ -1128,6 +1140,12 @@
   
   
 <a href="../operator/06-tunnels/wireguard/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+  
+  
+<a href="../operator/06-tunnels/wireguard/cases/rotate-peer-key/">更换一个 WireGuard 对端的密钥</a>
 
   
   
@@ -1753,6 +1771,12 @@
 
   
   
+  
+  
+<a href="../operator/08-network-services/dhcpv6-relay/cases/vpn-server-address/">在 VPN 实例内中继到指定服务器</a>
+
+  
+  
 
     </div>
   </details>
@@ -1791,7 +1815,7 @@
   
   
   
-<a href="../operator/02-system-services/dns/cases/example-2/">使用管理域名及搜索后缀</a>
+<a href="../operator/02-system-services/dns/cases/example-2/">双栈 DNS 与搜索后缀</a>
 
   
   
@@ -3295,6 +3319,13 @@
 <li class="toctree-l3"><a class="reference internal" href="../operator/02-system-services/ssh/cases/authentication-methods/#id3">撤销与注意事项</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../operator/02-system-services/scp/cases/service-access/">分别开放 STelnet 与 SCP</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../operator/02-system-services/scp/cases/service-access/#id1">拓扑与配置条件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/02-system-services/scp/cases/service-access/#id2">配置设备和终端</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/02-system-services/scp/cases/service-access/#display">Display 和业务实测结果</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/02-system-services/scp/cases/service-access/#id3">撤销与复查</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="interfaces/">接口</a><ul>
@@ -3413,6 +3444,7 @@
 <li class="toctree-l1"><a class="reference internal" href="static-routing/">静态路由</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="04-ip-routing-static-routes/">IPv4 与 IPv6 静态路由</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../operator/04-ip-routing/static-routes/cases/example-2/">双栈主机路由与回程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/04-ip-routing/static-routes/cases/cross-vpn-next-hop/">跨 VPN 指定双栈静态路由下一跳</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="04-ip-routing-static-route-groups/">静态路由组</a><ul>
@@ -3561,6 +3593,14 @@
 <li class="toctree-l3"><a class="reference internal" href="../operator/06-tunnels/wireguard/cases/example-2/#id4">完整配置</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operator/06-tunnels/wireguard/cases/example-2/#display">Display 与业务实测结果</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operator/06-tunnels/wireguard/cases/example-2/#id5">注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../operator/06-tunnels/wireguard/cases/rotate-peer-key/">更换一个 WireGuard 对端的密钥</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../operator/06-tunnels/wireguard/cases/rotate-peer-key/#id1">拓扑与配置条件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/06-tunnels/wireguard/cases/rotate-peer-key/#id2">完整配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/06-tunnels/wireguard/cases/rotate-peer-key/#r1">更换 R1 密钥</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/06-tunnels/wireguard/cases/rotate-peer-key/#display">Display 实测结果</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/06-tunnels/wireguard/cases/rotate-peer-key/#id3">实际业务验证</a></li>
 </ul>
 </li>
 </ul>
@@ -3832,7 +3872,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../operator/02-system-services/dns/cases/example-2/">使用管理域名及搜索后缀</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../operator/02-system-services/dns/cases/example-2/#id2">拓扑与配置条件</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operator/02-system-services/dns/cases/example-2/#id3">完整配置</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../operator/02-system-services/dns/cases/example-2/#display">Display实测结果</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operator/02-system-services/dns/cases/example-2/#display">Display 实测结果</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operator/02-system-services/dns/cases/example-2/#id4">实际业务验证</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../operator/02-system-services/dns/cases/example-2/#id5">撤销与复查</a></li>
 </ul>

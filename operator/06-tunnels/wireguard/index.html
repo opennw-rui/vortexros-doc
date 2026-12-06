@@ -143,6 +143,12 @@
 
   
   
+  
+  
+<a href="../../02-system-services/scp/cases/service-access/">分别开放 STelnet 与 SCP</a>
+
+  
+  
 
     </div>
   </details>
@@ -517,6 +523,12 @@
   
   
 <a href="../../04-ip-routing/static-routes/cases/example-2/">双栈主机路由与回程</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/static-routes/cases/cross-vpn-next-hop/">跨 VPN 指定双栈静态路由下一跳</a>
 
   
   
@@ -1128,6 +1140,12 @@
   
   
 <a href="cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+  
+  
+<a href="cases/rotate-peer-key/">更换一个 WireGuard 对端的密钥</a>
 
   
   
@@ -1753,6 +1771,12 @@
 
   
   
+  
+  
+<a href="../../08-network-services/dhcpv6-relay/cases/vpn-server-address/">在 VPN 实例内中继到指定服务器</a>
+
+  
+  
 
     </div>
   </details>
@@ -1791,7 +1815,7 @@
   
   
   
-<a href="../../02-system-services/dns/cases/example-2/">使用管理域名及搜索后缀</a>
+<a href="../../02-system-services/dns/cases/example-2/">双栈 DNS 与搜索后缀</a>
 
   
   
@@ -3247,9 +3271,10 @@
 <p>交换公钥，规划内层地址、外层路由及监听 UDP 端口。准备每端独立生成的私钥。</p>
 <p>交换两端公钥，规划底层 VPN、业务前缀及 UDP 端口。配置备份可能含有密钥，按凭据保护。</p>
 <p><a class="reference internal" href="../../../examples/06-tunnels-wireguard/"><span class="std std-doc">查看配置案例</span></a>：拓扑、完整配置、Display 实测结果与撤销步骤。</p>
+<p id="case-verification-06-tunnels-wireguard"><a class="reference internal" href="cases/rotate-peer-key/"><span class="std std-doc">更换一个 WireGuard 对端的密钥</span></a>包含两条隧道同时运行时的变更顺序、双栈检查和回退步骤。</p>
 </section>
-<section id="case-verification-06-tunnels-wireguard">
-<span id="id4"></span><h3>通用验证<a class="headerlink" href="#case-verification-06-tunnels-wireguard" title="Link to this heading"></a></h3>
+<section id="id4">
+<h3>通用验证<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display wireguard interface
 display interface Tunnel 10
 display ip routing-table

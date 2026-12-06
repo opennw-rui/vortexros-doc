@@ -143,6 +143,12 @@
 
   
   
+  
+  
+<a href="../scp/cases/service-access/">分别开放 STelnet 与 SCP</a>
+
+  
+  
 
     </div>
   </details>
@@ -517,6 +523,12 @@
   
   
 <a href="../../04-ip-routing/static-routes/cases/example-2/">双栈主机路由与回程</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/static-routes/cases/cross-vpn-next-hop/">跨 VPN 指定双栈静态路由下一跳</a>
 
   
   
@@ -1128,6 +1140,12 @@
   
   
 <a href="../../06-tunnels/wireguard/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+  
+  
+<a href="../../06-tunnels/wireguard/cases/rotate-peer-key/">更换一个 WireGuard 对端的密钥</a>
 
   
   
@@ -1753,6 +1771,12 @@
 
   
   
+  
+  
+<a href="../../08-network-services/dhcpv6-relay/cases/vpn-server-address/">在 VPN 实例内中继到指定服务器</a>
+
+  
+  
 
     </div>
   </details>
@@ -1791,7 +1815,7 @@
   
   
   
-<a href="cases/example-2/">使用管理域名及搜索后缀</a>
+<a href="cases/example-2/">双栈 DNS 与搜索后缀</a>
 
   
   
@@ -3235,32 +3259,32 @@
 <p><span id="principles"></span></p>
 <section id="section-operator-02-system-services-dns-2">
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-02-system-services-dns-2" title="Link to this heading"></a></h2>
-<p>本机解析服务把主机名交给配置的 DNS 服务器。检查服务时查询实际域名，区分请求超时和服务器返回无记录。</p>
-<p>支持配置本机的 IPv4、IPv6 DNS 服务器和搜索域，DNS 查询从默认路由表发送。</p>
+<p><code class="docutils literal notranslate"><span class="pre">dns</span> <span class="pre">resolve</span></code> 控制设备是否向 DNS 服务器查询，出厂默认关闭。<code class="docutils literal notranslate"><span class="pre">dns</span> <span class="pre">server</span></code> 和 <code class="docutils literal notranslate"><span class="pre">dns</span> <span class="pre">server</span> <span class="pre">ipv6</span></code> 分别保存 IPv4 和 IPv6 服务器地址。启用解析并提交后，设备将已配置的服务器用于本机查询。<code class="docutils literal notranslate"><span class="pre">dns</span> <span class="pre">domain</span></code> 可为短主机名指定搜索后缀。</p>
 <p><span id="examples"></span></p>
 </section>
 <section id="section-operator-02-system-services-dns-3">
 <span id="id2"></span><h2>配置与验证<a class="headerlink" href="#section-operator-02-system-services-dns-3" title="Link to this heading"></a></h2>
 <section id="case-conditions-02-system-services-dns">
 <span id="id3"></span><h3>配置条件<a class="headerlink" href="#case-conditions-02-system-services-dns" title="Link to this heading"></a></h3>
-<p>确认 DNS 服务器在默认路由表中可达。192.0.2.53 是示例地址。</p>
-<p><a class="reference internal" href="../../../examples/02-system-services-dns/"><span class="std std-doc">查看配置案例</span></a>：拓扑、完整配置、Display 实测结果与撤销步骤。</p>
+<p>确认至少一台 DNS 服务器在默认路由表中可达。已有服务器地址时，执行 <code class="docutils literal notranslate"><span class="pre">dns</span> <span class="pre">resolve</span></code> 和 <code class="docutils literal notranslate"><span class="pre">commit</span></code> 即可启用。解析已经启用时，可单独修改服务器地址并提交。</p>
+<p><a class="reference internal" href="../../../examples/02-system-services-dns/"><span class="std std-doc">查看配置案例</span></a>，包括双栈服务器、搜索后缀和停用后的复查。</p>
 </section>
 <section id="case-verification-02-system-services-dns">
 <span id="id4"></span><h3>通用验证<a class="headerlink" href="#case-verification-02-system-services-dns" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dns server
+display dns domain
 </pre></div>
 </div>
-<p>确认服务器列表显示配置地址，再用实际可解析的主机名测试。</p>
+<p>在 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dns</span> <span class="pre">server</span></code> 中同时确认 <code class="docutils literal notranslate"><span class="pre">DNS</span> <span class="pre">resolution</span></code> 为 <code class="docutils literal notranslate"><span class="pre">enabled</span></code>、服务器地址正确。使用搜索后缀时检查 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dns</span> <span class="pre">domain</span></code>，再从设备查询完整域名或短主机名。DNS 查询超时的话，先检查服务器的可达性。服务器返回 <code class="docutils literal notranslate"><span class="pre">NXDOMAIN</span></code> 时，核对域名和搜索后缀。</p>
 <p><span id="observed"></span></p>
 </section>
 <section id="result-operator-02-system-services-dns">
 <span id="recorded-result-02-system-services-dns"></span><span id="id5"></span><h3>默认表 DNS 的实测结果<a class="headerlink" href="#result-operator-02-system-services-dns" title="Link to this heading"></a></h3>
-<p>两台设备分别通过 IPv4 DNS 服务器解析带搜索域的短名称，并通过 IPv6 DNS 服务器查询完整域名。保存配置并重启后复查，关闭 DNS 配置后验证变更生效。</p>
+<p><a class="reference internal" href="cases/example-2/"><span class="std std-doc">双栈 DNS 与搜索后缀案例</span></a>展示同一设备使用 IPv4、IPv6 服务器的查询结果，包括短主机名和只保留 IPv6 服务器时的查询。</p>
 </section>
 <section id="r4-result-operator-02-system-services-dns">
 <span id="id6"></span><h3>尚未启用 DNS 的实测回显<a class="headerlink" href="#r4-result-operator-02-system-services-dns" title="Link to this heading"></a></h3>
-<p>示例设备空盘启动时，解析状态为 disabled，服务器列表为空。完成启用及地址配置后，再核对状态、地址列表和实测域名解析。</p>
+<p>初次启动时解析状态为 <code class="docutils literal notranslate"><span class="pre">disabled</span></code>，服务器列表为空。仅添加服务器地址后，仍需启用解析。执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns</span> <span class="pre">resolve</span></code> 并提交会停用解析，已配置的服务器地址和搜索后缀会保留。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dns server
 DNS resolution : disabled
 No.   IP address
@@ -3271,7 +3295,7 @@ No.   IP address
 </section>
 <section id="section-operator-02-system-services-dns-4">
 <span id="id7"></span><h2>注意事项<a class="headerlink" href="#section-operator-02-system-services-dns-4" title="Link to this heading"></a></h2>
-<p>系统预装 SmartDNS Release48.5，默认不启动，不影响本机 DNS 配置。本页的 <code class="docutils literal notranslate"><span class="pre">dns</span></code> 命令不配置 SmartDNS。需要使用时由管理员按原生 SmartDNS 配置及 systemd 管理；先确认监听地址和端口。</p>
+<p>系统预装 SmartDNS Release48.5，默认不启动。管理员通过 Linux Bash 和 systemd 管理 SmartDNS，启用前先核对监听地址和端口。</p>
 <p>系统提供 <code class="docutils literal notranslate"><span class="pre">smartdns.service</span></code>。启用前在 <code class="docutils literal notranslate"><span class="pre">/etc/smartdns/smartdns.conf</span></code> 中配置上游服务器，或确保系统已有有效 DNS 来源；仅安装程序不意味着已经具备可用的解析配置。先用 <code class="docutils literal notranslate"><span class="pre">systemctl</span> <span class="pre">start</span> <span class="pre">smartdns</span></code> 测试，确认能够实际解析后，再按需要执行 <code class="docutils literal notranslate"><span class="pre">systemctl</span> <span class="pre">enable</span> <span class="pre">smartdns</span></code>。<code class="docutils literal notranslate"><span class="pre">systemctl</span> <span class="pre">stop</span> <span class="pre">smartdns</span></code> 停止当前进程，<code class="docutils literal notranslate"><span class="pre">systemctl</span> <span class="pre">disable</span> <span class="pre">smartdns</span></code> 关闭开机启动，两者作用不同。</p>
 <p>配置 DHCP 地址池的 DNS 选项只影响客户端。本机解析失败时，先验证默认路由表能到达 DNS 服务器。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>

@@ -143,6 +143,12 @@
 
   
   
+  
+  
+<a href="../../../../02-system-services/scp/cases/service-access/">分别开放 STelnet 与 SCP</a>
+
+  
+  
 
     </div>
   </details>
@@ -517,6 +523,12 @@
   
   
 <a href="../../../../04-ip-routing/static-routes/cases/example-2/">双栈主机路由与回程</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/static-routes/cases/cross-vpn-next-hop/">跨 VPN 指定双栈静态路由下一跳</a>
 
   
   
@@ -1128,6 +1140,12 @@
   
   
 <a href="../../../../06-tunnels/wireguard/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/wireguard/cases/rotate-peer-key/">更换一个 WireGuard 对端的密钥</a>
 
   
   
@@ -1753,6 +1771,12 @@
 
   
   
+  
+  
+<a href="../../../../08-network-services/dhcpv6-relay/cases/vpn-server-address/">在 VPN 实例内中继到指定服务器</a>
+
+  
+  
 
     </div>
   </details>
@@ -1791,7 +1815,7 @@
   
   
   
-<a href="../../../../02-system-services/dns/cases/example-2/">使用管理域名及搜索后缀</a>
+<a href="../../../../02-system-services/dns/cases/example-2/">双栈 DNS 与搜索后缀</a>
 
   
   
@@ -3246,8 +3270,8 @@
 return
 </pre></div>
 </div>
-<p>提交后执行 <code class="docutils literal notranslate"><span class="pre">save</span> <span class="pre">handbook-lifecycle.cfg</span></code> 并确认。然后将描述临时改为 <code class="docutils literal notranslate"><span class="pre">TEMPORARY-LINK</span></code> 并提交，再执行 <code class="docutils literal notranslate"><span class="pre">load</span> <span class="pre">configuration</span> <span class="pre">handbook-lifecycle.cfg</span></code>。加载先写候选，核对候选后执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>。</p>
-<p>选择启动文件使用 <code class="docutils literal notranslate"><span class="pre">startup</span> <span class="pre">saved-configuration</span> <span class="pre">handbook-lifecycle.cfg</span></code> 并确认。本例随后实际重启设备，重新登录后核对当前及下次启动文件、接口描述与健康状态。</p>
+<p>提交后返回用户视图，执行 <code class="docutils literal notranslate"><span class="pre">save</span> <span class="pre">handbook-lifecycle.cfg</span></code> 并确认。进入系统视图，将描述临时改为 <code class="docutils literal notranslate"><span class="pre">TEMPORARY-LINK</span></code> 并提交。返回用户视图执行 <code class="docutils literal notranslate"><span class="pre">load</span> <span class="pre">configuration</span> <span class="pre">handbook-lifecycle.cfg</span></code>，随后进入系统视图核对候选并执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>。</p>
+<p>返回用户视图，执行 <code class="docutils literal notranslate"><span class="pre">startup</span> <span class="pre">saved-configuration</span> <span class="pre">handbook-lifecycle.cfg</span></code> 并确认。本例随后实际重启设备，重新登录后核对当前及下次启动文件、接口描述与健康状态。</p>
 <section id="id4">
 <h3>保存文件后<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <p><strong>R1</strong></p>

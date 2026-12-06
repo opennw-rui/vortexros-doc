@@ -143,6 +143,12 @@
 
   
   
+  
+  
+<a href="../../../scp/cases/service-access/">分别开放 STelnet 与 SCP</a>
+
+  
+  
 
     </div>
   </details>
@@ -517,6 +523,12 @@
   
   
 <a href="../../../../04-ip-routing/static-routes/cases/example-2/">双栈主机路由与回程</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/static-routes/cases/cross-vpn-next-hop/">跨 VPN 指定双栈静态路由下一跳</a>
 
   
   
@@ -1128,6 +1140,12 @@
   
   
 <a href="../../../../06-tunnels/wireguard/cases/example-2/">主动端与自动学习端点的应答端</a>
+
+  
+  
+  
+  
+<a href="../../../../06-tunnels/wireguard/cases/rotate-peer-key/">更换一个 WireGuard 对端的密钥</a>
 
   
   
@@ -1753,6 +1771,12 @@
 
   
   
+  
+  
+<a href="../../../../08-network-services/dhcpv6-relay/cases/vpn-server-address/">在 VPN 实例内中继到指定服务器</a>
+
+  
+  
 
     </div>
   </details>
@@ -1791,7 +1815,7 @@
   
   
   
-<a href="#" aria-current="page">使用管理域名及搜索后缀</a>
+<a href="#" aria-current="page">双栈 DNS 与搜索后缀</a>
 
   
   
@@ -3234,86 +3258,106 @@
 <h1>使用管理域名及搜索后缀<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
 <h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><img alt="使用管理域名及搜索后缀的设备互联" src="../../../../../_images/example-2.svg" /></p>
-<p>R1的Ethernet0连接终端A，Ethernet1连接终端B或服务器。R1已按<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活步骤</span></a>完成接口准备。两端使用Linux，下面的终端网卡名Ethernet0应按实际系统替换。地址、桥域与VPN须与既有业务分开。</p>
+<p><img alt="R1 的 Ethernet0 直连双栈 DNS 服务器" src="../../../../../_images/example-2.svg" /></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>设备</p></th>
+<th class="head"><p>接口</p></th>
+<th class="head"><p>IPv4</p></th>
+<th class="head"><p>IPv6</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>R1</p></td>
+<td><p>Ethernet0</p></td>
+<td><p>10.0.2.15/24</p></td>
+<td><p>2001:db8:206::1/64</p></td>
+</tr>
+<tr class="row-odd"><td><p>DNS 服务器</p></td>
+<td><p>Linux 网卡</p></td>
+<td><p>10.0.2.2/24</p></td>
+<td><p>2001:db8:206::2/64</p></td>
+</tr>
+</tbody>
+</table>
+<p>R1 通过默认路由表访问 DNS 服务器。使用自有服务器时，替换地址、记录和搜索后缀。案例中 <code class="docutils literal notranslate"><span class="pre">probe.qa-dns.test</span></code> 有一条 A 记录和一条 AAAA 记录。</p>
 </section>
 <section id="id3">
 <h2>完整配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p><strong>R1</strong>：在系统视图逐层录入后执行<code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>。确认实际业务后再<code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
+<p><strong>DNS 服务器</strong>使用 Linux 与 dnsmasq。下列命令在隔离链路上配置示例地址，并启动只回答本例域名的服务。把 <code class="docutils literal notranslate"><span class="pre">ens3</span></code> 换成接入 R1 的网卡，并确认该网卡的 53 端口可用。</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>ens3<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.0.2.2/24<span class="w"> </span>dev<span class="w"> </span>ens3
+sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:206::2/64<span class="w"> </span>dev<span class="w"> </span>ens3
+sudo<span class="w"> </span>dnsmasq<span class="w"> </span>--keep-in-foreground<span class="w"> </span>--conf-file<span class="o">=</span>/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--no-hosts<span class="w"> </span>--no-resolv<span class="w"> </span>--bind-interfaces<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--listen-address<span class="o">=</span><span class="m">10</span>.0.2.2,2001:db8:206::2<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--local<span class="o">=</span>/qa-dns.test/<span class="w"> </span>--local-ttl<span class="o">=</span><span class="m">90</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--address<span class="o">=</span>/probe.qa-dns.test/192.0.2.106<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--address<span class="o">=</span>/probe.qa-dns.test/2001:db8:106::106
+</pre></div>
+</div>
+<p><strong>R1</strong> 在系统视图配置并提交。先确认地址和解析状态，再执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+ ip address 10.0.2.15 255.255.255.0
  ipv6 enable
- ip address 192.0.2.1 255.255.255.0
- ipv6 address 2001:db8:10::1 64
-#
-interface Ethernet1
- ipv6 enable
- ip address 198.51.100.1 255.255.255.0
- ipv6 address 2001:db8:20::1 64
+ ipv6 address 2001:db8:206::1 64
 #
 dns resolve
-dns server 198.51.100.2
-dns domain example.test
+dns server 10.0.2.2
+dns server ipv6 2001:db8:206::2
+dns domain qa-dns.test
 #
 return
 </pre></div>
 </div>
-<p><strong>终端A（Linux）</strong>：</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
-sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.2/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0
-sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:10::2/64<span class="w"> </span>dev<span class="w"> </span>Ethernet0
-sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">192</span>.0.2.1
-sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">2001</span>:db8:10::1
-</pre></div>
-</div>
-<p><strong>终端B / 服务器（Linux）</strong>：</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
-sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">198</span>.51.100.2/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0
-sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:20::2/64<span class="w"> </span>dev<span class="w"> </span>Ethernet0
-sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">198</span>.51.100.1
-sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">2001</span>:db8:20::1
-</pre></div>
-</div>
-<p><strong>独立DNS服务器</strong>：终端B提前安装SmartDNS。在终端B创建<code class="docutils literal notranslate"><span class="pre">/tmp/example-dns.conf</span></code>：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bind :53
-server 1.1.1.1
-address /router.example.test/198.51.100.2
-</pre></div>
-</div>
-<p>执行<code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">smartdns</span> <span class="pre">-c</span> <span class="pre">/tmp/example-dns.conf</span> <span class="pre">-p</span> <span class="pre">/tmp/example-dns.pid</span></code>后再查询。这里启动的是示例服务器；R1本机只配置解析客户端，不会自动启动默认禁用的SmartDNS。<code class="docutils literal notranslate"><span class="pre">router.example.test</span></code>由本地记录应答；其他名称使用上游1.1.1.1，实际部署应替换为自己的可用上游。</p>
 </section>
 <section id="display">
-<h2>Display实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下结果对应上面的配置和端口；运行计数、采样时间及接口状态会随实际设备变化。</p>
+<h2>Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dns server
 DNS resolution : enabled
 No.   IP address
-1     198.51.100.2
-</pre></div>
-</div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display current-configuration | include dns
-dns resolve
-dns server 198.51.100.2
-dns domain example.test
+1     10.0.2.2
+2     2001:db8:206::2
+
+&lt;VortexROS&gt; display dns domain
+No.   Domain-name
+1     qa-dns.test
 </pre></div>
 </div>
 </section>
 <section id="id4">
 <h2>实际业务验证<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>在R1或对应终端执行的查询与业务结果：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>PING router.example.test (198.51.100.2) 56(84) bytes of data.
-64 bytes from VortexROS (198.51.100.2): icmp_seq=1 ttl=64 time=0.621 ms
-64 bytes from VortexROS (198.51.100.2): icmp_seq=2 ttl=64 time=0.998 ms
-64 bytes from VortexROS (198.51.100.2): icmp_seq=3 ttl=64 time=0.948 ms
+<p>在 R1 的 Linux Bash 中查询。前两条分别查询 A 和 AAAA 记录。第三条用短主机名验证搜索后缀。</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>dig<span class="w"> </span>probe.qa-dns.test<span class="w"> </span>A<span class="w"> </span>+time<span class="o">=</span><span class="m">2</span><span class="w"> </span>+tries<span class="o">=</span><span class="m">1</span>
+dig<span class="w"> </span>+tcp<span class="w"> </span>probe.qa-dns.test<span class="w"> </span>AAAA<span class="w"> </span>+time<span class="o">=</span><span class="m">2</span><span class="w"> </span>+tries<span class="o">=</span><span class="m">1</span>
+dig<span class="w"> </span>+search<span class="w"> </span>probe<span class="w"> </span>A<span class="w"> </span>+time<span class="o">=</span><span class="m">2</span><span class="w"> </span>+tries<span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+<p>对应的 A、AAAA 回答和查询服务器节选如下。短名称查询返回同一条 A 记录。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>probe.qa-dns.test.	90	IN	A	192.0.2.106
+;; SERVER: 10.0.2.2#53(10.0.2.2) (UDP)
 
---- router.example.test ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2003ms
-rtt min/avg/max/mdev = 0.621/0.855/0.998/0.167 ms
+probe.qa-dns.test.	90	IN	AAAA	2001:db8:106::106
+;; SERVER: 10.0.2.2#53(10.0.2.2) (TCP)
+</pre></div>
+</div>
+<p>查询 AAAA 记录仍可通过 IPv4 服务器。要验证向 IPv6 服务器发出查询，在系统视图临时执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns</span> <span class="pre">server</span> <span class="pre">10.0.2.2</span></code> 并提交，再执行第一条 <code class="docutils literal notranslate"><span class="pre">dig</span></code>。实际结果如下。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>probe.qa-dns.test.	90	IN	A	192.0.2.106
+;; SERVER: 2001:db8:206::2#53(2001:db8:206::2) (UDP)
 </pre></div>
 </div>
 </section>
 <section id="id5">
 <h2>撤销与复查<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>用对应的<code class="docutils literal notranslate"><span class="pre">undo</span></code>命令撤销本例新增的功能配置并提交，重新查询相同对象及业务。删除桥域、VLAN或VPN之前，先解除接口和策略引用；不要删除仍被其他业务使用的对象。</p>
+<p>在系统视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns</span> <span class="pre">resolve</span></code> 并提交，停用本机 DNS 解析。下面是恢复了 IPv4 服务器地址后再停用解析的回显。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dns server
+DNS resolution : disabled
+No.   IP address
+1     2001:db8:206::2
+2     10.0.2.2
+</pre></div>
+</div>
+<p>恢复查询时执行 <code class="docutils literal notranslate"><span class="pre">dns</span> <span class="pre">resolve</span></code> 并提交。需要删除本例配置时，执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns</span> <span class="pre">server</span> <span class="pre">10.0.2.2</span></code>、<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns</span> <span class="pre">server</span> <span class="pre">ipv6</span> <span class="pre">2001:db8:206::2</span></code> 和 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns</span> <span class="pre">domain</span> <span class="pre">qa-dns.test</span></code>，提交后用两个 <code class="docutils literal notranslate"><span class="pre">display</span></code> 命令复查。</p>
 </section>
 </section>
 
