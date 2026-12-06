@@ -80,7 +80,7 @@ display service verbose
 
 已执行 `commit` 但尚未 `save` 的配置，在控制服务或设备重启后不会自动保留。建议先验证业务，再执行 `save`。
 
-可用 `save maintenance.cfg` 写入指定配置文件。使用 `startup saved-configuration ?` 查看配置目录中可用的 `.cfg`，选定后以 `display startup` 核对下一次启动所用文件。授权管理员可用 `display saved-configuration` 读取保存文件的原文。普通 `save` 不保存其他会话的修改。
+返回用户视图后，可用 `save maintenance.cfg` 写入指定配置文件。使用 `startup saved-configuration ?` 查看配置目录中可用的 `.cfg`，选定后以 `display startup` 核对下一次启动所用文件。授权管理员可用 `display saved-configuration` 读取保存文件的原文。普通 `save` 不保存其他会话的修改。
 
 下面的配置修改设备名称。输入后先查看待提交内容，再提交并保存。
 

@@ -41,7 +41,7 @@
 
 - 类别：配置文件/恢复命令
 - 执行效果：把已提交配置导出到指定文件，不改变设备状态。
-- 视图：`用户视图`、`系统视图`
+- 视图：`用户视图`
 - CLI 帮助：export protected committed configuration in CLI language
 - 合法语法：
 
@@ -53,7 +53,7 @@
 
 - 类别：Candidate管理命令
 - 执行效果：检查配置文件并载入当前会话；执行 commit 前不会改变设备当前配置。
-- 视图：`用户视图`、`系统视图`
+- 视图：`用户视图`
 - CLI 帮助：parse CLI-language configuration into candidate
 - 合法语法：
 
@@ -125,7 +125,7 @@
 
 - 类别：配置文件/恢复命令
 - 执行效果：将已经提交并生效的配置保存为下次启动配置，不包含其他会话尚未提交的修改。
-- 视图：`任意允许视图`
+- 视图：`用户视图`
 - CLI 帮助：render the committed running configuration to a .cfg file
 - 合法语法：
 
@@ -137,7 +137,7 @@
 
 - 类别：配置文件/恢复命令
 - 执行效果：选择设备下次启动时读取的配置文件，不改变当前运行配置。
-- 视图：`任意允许视图`
+- 视图：`用户视图`
 - CLI 帮助：select a .cfg file as the next startup configuration
 - 合法语法：
 
@@ -476,7 +476,7 @@
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
 - 视图：`系统视图`
-- CLI 帮助：Configure a DNS server in the default routing table
+- CLI 帮助：Configure a DNS server for use when dns resolve is enabled
 - 合法语法：
 
   ```text
@@ -488,7 +488,7 @@
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
 - 视图：`系统视图`
-- CLI 帮助：Configure a DNS server in the default routing table
+- CLI 帮助：Configure a DNS server for use when dns resolve is enabled
 - 合法语法：
 
   ```text
@@ -15256,7 +15256,7 @@
 
 - 类别：只读显示命令
 - 执行效果：显示设备配置或运行状态，不修改配置。
-- 视图：`任意允许视图`
+- 视图：`用户视图`
 - CLI 帮助：display the active startup CFG or a named CFG
 - 合法语法：
 
@@ -15556,7 +15556,7 @@
 
 - 类别：即时运维命令
 - 执行效果：立即执行受权限控制的运维动作，不写入配置。
-- 视图：`用户视图`、`系统视图`
+- 视图：`用户视图`
 - CLI 帮助：replace the active startup CFG or a named CFG with factory configuration
 - 合法语法：
 

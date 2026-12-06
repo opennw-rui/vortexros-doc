@@ -85,3 +85,5 @@ SCP server                : Enable
 `undo scp server enable` 提交后拒绝新的传输。改变服务、端口或用户权限后用新连接验证；已建立会话不能代替新连接测试。不要向无写入权限的系统目录上传文件。STelnet、SCP 都关闭时 SSH 不监听。
 
 [加密备份与 SCP 完整实测案例](/operator/09-operations/backup-support/cases/encrypted-export.md)：含家目录中转、受保护目录权限、实际归档与离线解密。
+
+[分别开放 STelnet 与 SCP](scp/cases/service-access.md)展示服务器开关与用户服务类型的组合及实测结果。

@@ -37,14 +37,16 @@ nav_feature: true
 (section-operator-01-cli-configuration-files-5)=
 ### 配置步骤
 
+在用户视图执行配置文件的保存、导出、载入、查阅以及下次启动文件选择。使用相对文件名时，配置目录为 `/vortexros/config`。
+
 ```vortexros-cli
-export configuration /tmp/backup.cfg
+export configuration backup.cfg
 save maintenance.cfg
 startup saved-configuration maintenance.cfg
 display startup
 ```
 
-需要手工回放配置时，先使用 `load configuration FILE` 查看待提交内容，确认后再执行 commit。按实际路径替换 FILE。
+需要回放配置时，在用户视图执行 `load configuration maintenance.cfg`。进入系统视图，执行 `display configuration candidate` 核对差异，再执行 `commit`。
 
 (case-verification-01-cli-configuration-files)=
 ### 验证方法

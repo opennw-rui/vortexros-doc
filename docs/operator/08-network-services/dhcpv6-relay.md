@@ -81,3 +81,5 @@ Ethernet0  IPv6            relay  interface Ethernet1  default       running  - 
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="cases/example-2/">上联接口模式与三节点租约</a></p>
 
 [双栈中继运行查询](dhcpv6-relay/cases/runtime-query.md)补充实际上联选择和运行状态，与客户端租约分开判断。
+
+[在 VPN 实例内中继到指定服务器](dhcpv6-relay/cases/vpn-server-address.md)使用同地址的默认表网段核对报文的实际出口。
