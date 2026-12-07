@@ -9,7 +9,7 @@
   <title>策略会话配额、撤销与 ICMP 空闲到期 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/nat/cases/session-quota-expiry/" />
@@ -3254,6 +3254,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="icmp">
 <h1>策略会话配额、撤销与 ICMP 空闲到期<a class="headerlink" href="#icmp" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3486,6 +3489,28 @@ rtt min/avg/max/mdev = 0.444/0.503/0.565/0.047 ms
 <p>先撤销 Ethernet0 的 QUOTA 绑定并提交，再删除策略；<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">nat-policy</span> <span class="pre">timeout</span> <span class="pre">icmp</span></code> 恢复全局默认超时。全局 timeout 会影响其他相关业务，不能在共享生产设备上直接套用本例的短超时。三流是否恰好有哪两条先成功取决于到达次序。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">策略会话配额、撤销与 ICMP 空闲到期</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整配置</a></li>
+<li><a class="reference internal" href="#id3">验证步骤</a></li>
+<li><a class="reference internal" href="#display">Display 与实际业务结果</a><ul>
+<li><a class="reference internal" href="#id4">配额为 2</a></li>
+<li><a class="reference internal" href="#id5">停止发包并等待后</a></li>
+<li><a class="reference internal" href="#id6">撤销配额后</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id7">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

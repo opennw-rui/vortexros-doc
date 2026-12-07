@@ -9,7 +9,7 @@
   <title>配置双栈动态 BGP 邻居 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/bgp/cases/dynamic-neighbors/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="bgp">
 <h1>配置双栈动态 BGP 邻居<a class="headerlink" href="#bgp" title="Link to this heading"></a></h1>
 <p>动态邻居适合从指定网段接入一组路由器。监听端根据连接来源选择邻居组，由组统一约束远端 AS 和路由策略。发起端将监听端配置为普通 BGP 邻居。监听网段按来源地址选择，地址族的启用和路由发布由对应的单播配置决定。</p>
@@ -3410,6 +3413,21 @@ Dropped packets: 1
 <p>不同邻居组的监听网段应互不重叠。删除邻居组前先撤销其监听网段。动态会话上限适用于整个公网 BGP 进程，取值 1 至 65535。使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">bgp</span> <span class="pre">dynamic-session-limit</span></code> 恢复默认值 100。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">配置双栈动态 BGP 邻居</a><ul>
+<li><a class="reference internal" href="#id1">拓扑</a></li>
+<li><a class="reference internal" href="#id2">配置</a></li>
+<li><a class="reference internal" href="#id3">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

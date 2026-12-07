@@ -9,7 +9,7 @@
   <title>普通 VLAN 与BD 并存、隔离及恢复 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/06-tunnels/vxlan-evpn/cases/example-3/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="vlan-bd">
 <h1>普通 VLAN 与BD 并存、隔离及恢复<a class="headerlink" href="#vlan-bd" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3686,6 +3689,24 @@ Tunnel ID   Source                                    Destination               
 <p>在P1 Nve1下执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">vni</span> <span class="pre">65010</span> <span class="pre">head-end</span> <span class="pre">peer-list</span> <span class="pre">protocol</span> <span class="pre">bgp</span></code> 并提交，重复两个业务域的报文探测及MAC查询。重新加入该VNI后重测；只有发生故障的域应受影响。删除整个业务时，先撤销接入接口和NVE引用，再删除无引用的BD。VPP运行编号由系统分配，不是本页用户配置的BD编号，不能从一次运行结果推定下一次仍相同。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">普通 VLAN 与BD 并存、隔离及恢复</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#pe">三台 PE 的完整配置</a></li>
+<li><a class="reference internal" href="#id2">客户终端</a></li>
+<li><a class="reference internal" href="#display">Display 实测结果</a></li>
+<li><a class="reference internal" href="#id3">业务、隔离与恢复结果</a></li>
+<li><a class="reference internal" href="#id4">维护和撤销</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

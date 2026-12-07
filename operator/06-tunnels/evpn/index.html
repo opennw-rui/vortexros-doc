@@ -9,7 +9,7 @@
   <title>EVPN &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/06-tunnels/evpn/" />
@@ -3252,6 +3252,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="evpn">
 <h1>EVPN<a class="headerlink" href="#evpn" title="Link to this heading"></a></h1>
 <p>按业务目标选择 EVPN 功能。动态 VXLAN 负责发现远端 VTEP 和学习二层端点，Type-5 承载租户 IP 前缀，多归属让客户网段同时接入两台 PE，Vbdif 网关通告发布网关的 MAC/IP。</p>
@@ -3356,6 +3359,25 @@
 <p>按“底层 VTEP 路由 → EVPN 邻居 → 对应路由类型与 RT → 本地 MAC/邻居/租户路由 → 客户双向业务”核对。撤销端点后同时观察本地学习项、BGP 通告和远端表项；MAC 迁移时确认远端更新到新位置。二层环路与多归属的分割机制分别规划，不用 STP 自动替代 EVPN 的 DF 与分割行为。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">EVPN</a><ul>
+<li><a class="reference internal" href="#id1">邻居与邻居组</a><ul>
+<li><a class="reference internal" href="#id2">限制从 EVPN 邻居接收的路由</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id3">业务对象与工作原理</a></li>
+<li><a class="reference internal" href="#id4">路由类型与场景选择</a></li>
+<li><a class="reference internal" href="#id5">验证顺序与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

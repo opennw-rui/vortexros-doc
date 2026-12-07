@@ -9,7 +9,7 @@
   <title>调整 DPDK 队列并核对失败回退 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/installation/05-vpp-startup/cases/queue-reset-recovery/" />
@@ -3254,6 +3254,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="dpdk">
 <h1>调整 DPDK 队列并核对失败回退<a class="headerlink" href="#dpdk" title="Link to this heading"></a></h1>
 <p>本例在三台虚拟机之间核对数据面重置前后的双栈转发。R2 使用 DPDK，R1、R3 使用 Linux 接口。通过独立 Console 操作 R2，并分别从 R1、R3 发起业务探测。</p>
@@ -3391,6 +3394,21 @@ Dataplane interfaces
 <p>双侧抓包显示，首包抵达 R2 时出接口仍需解析 ARP 或 IPv6 邻居。三种场景的随后四组双栈探测均收到 3/3。回退恢复运行中的旧设置。修正保存配置中不适用于设备的队列或描述符值，再提交、保存和激活。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">调整 DPDK 队列并核对失败回退</a><ul>
+<li><a class="reference internal" href="#id1">配置准备</a></li>
+<li><a class="reference internal" href="#id2">网络配置</a></li>
+<li><a class="reference internal" href="#id3">失败回退与业务验证</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

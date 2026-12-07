@@ -9,7 +9,7 @@
   <title>双标签 QinQ 三层终结 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/03-interfaces-l2/subinterfaces/cases/example-1/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="qinq">
 <h1>双标签 QinQ 三层终结<a class="headerlink" href="#qinq" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3388,6 +3391,23 @@ rtt min/avg/max/mdev = 0.919/1.089/1.423/0.236 ms
 <p>先停用终端的测试流，撤销 R1 的子接口或 VLAN/BD 关联并提交，再删除未被其他业务引用的对象。终端上的 VLAN 子接口按内层、外层顺序删除。QinQ 的物理路径 MTU应容纳两层标签；<code class="docutils literal notranslate"><span class="pre">rewrite</span> <span class="pre">pop</span> <span class="pre">none</span></code>保留标签，并不表示把报文当作无标签三层流量处理。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">双标签 QinQ 三层终结</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整配置</a></li>
+<li><a class="reference internal" href="#display">Display 实测结果</a></li>
+<li><a class="reference internal" href="#id3">终端业务实测</a></li>
+<li><a class="reference internal" href="#id4">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

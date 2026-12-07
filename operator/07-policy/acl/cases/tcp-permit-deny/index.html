@@ -9,7 +9,7 @@
   <title>按 TCP 端口允许与拒绝访问 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/acl/cases/tcp-permit-deny/" />
@@ -3254,6 +3254,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="tcp">
 <h1>按 TCP 端口允许与拒绝访问<a class="headerlink" href="#tcp" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3369,6 +3372,23 @@ Dataplane statistics:
 <p>在 Ethernet0 下执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">traffic-filter</span> <span class="pre">inbound</span></code>，提交后用同样的流量重新验证。删除 ACL 或流量对象之前先解除引用；不要从正在受限制的远程管理链路修改其唯一放行条件。确认实际业务后再保存。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">按 TCP 端口允许与拒绝访问</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整配置</a></li>
+<li><a class="reference internal" href="#display">Display 实测结果</a></li>
+<li><a class="reference internal" href="#id3">实际业务结果</a></li>
+<li><a class="reference internal" href="#id4">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

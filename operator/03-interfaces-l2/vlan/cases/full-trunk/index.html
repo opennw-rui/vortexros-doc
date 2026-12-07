@@ -9,7 +9,7 @@
   <title>让两条 Trunk 同时承载 4094 个 VLAN &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/03-interfaces-l2/vlan/cases/full-trunk/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="trunk-4094-vlan">
 <h1>让两条 Trunk 同时承载 4094 个 VLAN<a class="headerlink" href="#trunk-4094-vlan" title="Link to this heading"></a></h1>
 <p>此案例用于核对 Trunk 批量配置、保存回放和高、低 VID 转发。请在独立测试设备或维护窗口执行。</p>
@@ -3372,6 +3375,23 @@ display vlan
 <p>本案例完成撤销后，实测 <code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">total</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">vlans</span> <span class="pre">is</span> <span class="pre">:</span> <span class="pre">1</span></code>，只保留默认 VLAN 1。两个测试 VLAN 的探测均没有应答。<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">port</span> <span class="pre">trunk</span> <span class="pre">allow-pass</span> <span class="pre">vlan</span> <span class="pre">all</span></code> 也清除对 VLAN 1 的默认放行，端口的 PVID 配置与放行列表分别检查。另需撤回原来的交换模式时，按现场原配置恢复接口。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">让两条 Trunk 同时承载 4094 个 VLAN</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">配置步骤</a></li>
+<li><a class="reference internal" href="#id3">终端完整配置</a></li>
+<li><a class="reference internal" href="#id4">验证</a></li>
+<li><a class="reference internal" href="#id5">撤销和复查</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

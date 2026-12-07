@@ -9,7 +9,7 @@
   <title>VPNv4 与 VPNv6 路由属性筛选 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/route-policy/cases/vpn-route-filters/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="vpnv4-vpnv6">
 <h1>VPNv4 与 VPNv6 路由属性筛选<a class="headerlink" href="#vpnv4-vpnv6" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3494,6 +3497,31 @@ BGP Local router ID is 192.0.2.22
 <p>撤销查询过滤器前先核对是否有 route-policy 引用。仅用于本案例查询的 CUST、REG、EDGE、MISS、VPN4、VPN6 可通过相应 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">...</span></code> 删除；删除前缀发布或 VPN 实例会改变收到的路由，不是清理查询条件的必要步骤。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">VPNv4 与 VPNv6 路由属性筛选</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整查询场景配置</a></li>
+<li><a class="reference internal" href="#id3">实测结果</a><ul>
+<li><a class="reference internal" href="#vpnv4">VPNv4 会话与收路数量</a></li>
+<li><a class="reference internal" href="#vpnv4-rd">全局 VPNv4 表同时显示两条路由及 RD</a></li>
+<li><a class="reference internal" href="#id4">标准团体筛选只留下第一条</a></li>
+<li><a class="reference internal" href="#vpnv6-ipv6">VPNv6 使用相同团体条件，保留 IPv6 下一跳</a></li>
+<li><a class="reference internal" href="#vpn-ipv4">每 VPN 实例 IPv4 表的筛选结果</a></li>
+<li><a class="reference internal" href="#vpn-ipv6">每 VPN 实例 IPv6 表的筛选结果</a></li>
+<li><a class="reference internal" href="#as-path">AS_Path 不命中时返回有表头的空表</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">其他筛选及注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

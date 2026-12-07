@@ -9,7 +9,7 @@
   <title>OSPFv3（IPv6） &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/ospfv3/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="ospfv3-ipv6">
 <span id="section-operator-05-dynamic-routing-ospfv3-1"></span><h1>OSPFv3（IPv6）<a class="headerlink" href="#ospfv3-ipv6" title="Link to this heading"></a></h1>
 <p><span id="overview"></span></p>
@@ -3676,6 +3679,53 @@ Total LSAs: 1
 </section>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">OSPFv3（IPv6）</a><ul>
+<li><a class="reference internal" href="#section-operator-05-dynamic-routing-ospfv3-2">工作原理</a><ul>
+<li><a class="reference internal" href="#id2">协议对象与检查顺序</a></li>
+<li><a class="reference internal" href="#id3">接口带宽与自动成本</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#section-operator-05-dynamic-routing-ospfv3-3">配置与验证</a><ul>
+<li><a class="reference internal" href="#case-conditions-05-dynamic-routing-ospfv3">配置条件</a></li>
+<li><a class="reference internal" href="#case-verification-05-dynamic-routing-ospfv3">通用验证</a></li>
+<li><a class="reference internal" href="#id7">定向查询邻居与接口</a></li>
+<li><a class="reference internal" href="#lsdb">LSDB 选择</a><ul>
+<li><a class="reference internal" href="#recorded-result-05-dynamic-routing-ospfv3">查看一条链路状态通告的详情</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id9">邻接建成、断开和恢复的实测结果</a></li>
+<li><a class="reference internal" href="#section-operator-05-dynamic-routing-ospfv3-4">运行查询实测节选</a></li>
+<li><a class="reference internal" href="#section-operator-05-dynamic-routing-ospfv3-5">发布缺省路由</a></li>
+<li><a class="reference internal" href="#lsa">调整 LSA 接收间隔</a></li>
+<li><a class="reference internal" href="#spf">设置固定 SPF 调度间隔</a></li>
+<li><a class="reference internal" href="#id12">汇总引入的外部路由</a></li>
+<li><a class="reference internal" href="#id13">按目的前缀过滤本机安装的路由</a></li>
+<li><a class="reference internal" href="#id14">调整本机路由优先级</a></li>
+<li><a class="reference internal" href="#id15">指定区域汇总开销</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id16">注意事项</a><ul>
+<li><a class="reference internal" href="#id17">进程和区域选项</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ipv6">按 IPv6 前缀过滤区域摘要</a></li>
+<li><a class="reference internal" href="#id18">重启协助</a></li>
+<li><a class="reference internal" href="#id19">非广播点到多点</a><ul>
+<li><a class="reference internal" href="#id20">本端计划重启</a></li>
+<li><a class="reference internal" href="#nssa-asbr">由 NSSA 内部 ASBR 发布缺省路由</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

@@ -9,7 +9,7 @@
   <title>使用管理域名及搜索后缀 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/02-system-services/dns/cases/example-2/" />
@@ -3254,6 +3254,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="id1">
 <h1>使用管理域名及搜索后缀<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
@@ -3360,6 +3363,23 @@ No.   IP address
 <p>恢复查询时执行 <code class="docutils literal notranslate"><span class="pre">dns</span> <span class="pre">resolve</span></code> 并提交。需要删除本例配置时，执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns</span> <span class="pre">server</span> <span class="pre">10.0.2.2</span></code>、<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns</span> <span class="pre">server</span> <span class="pre">ipv6</span> <span class="pre">2001:db8:206::2</span></code> 和 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns</span> <span class="pre">domain</span> <span class="pre">qa-dns.test</span></code>，提交后用两个 <code class="docutils literal notranslate"><span class="pre">display</span></code> 命令复查。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">使用管理域名及搜索后缀</a><ul>
+<li><a class="reference internal" href="#id2">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id3">完整配置</a></li>
+<li><a class="reference internal" href="#display">Display 实测结果</a></li>
+<li><a class="reference internal" href="#id4">实际业务验证</a></li>
+<li><a class="reference internal" href="#id5">撤销与复查</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

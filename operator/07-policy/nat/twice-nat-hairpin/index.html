@@ -9,7 +9,7 @@
   <title>Twice NAT 双向转换 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/nat/twice-nat-hairpin/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="twice-nat">
 <h1>Twice NAT 双向转换<a class="headerlink" href="#twice-nat" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3261,7 +3264,7 @@
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>action twice-nat source IP [port PORT] destination IP [port PORT]
 </pre></div>
 </div>
-<p>需分别核对客户端看到的发布地址、服务器看到的来源及实际回程。端口修改用于 TCP/UDP，不能把地址改写成功扩大为所有协议和组合都已验证。</p>
+<p>适用于服务端必须通过同一设备回包的发布场景。客户端访问发布地址，服务器收到以转换地址为来源的请求。若还需改写端口，在规则中指定 TCP 或 UDP。</p>
 <p><a class="reference internal" href="../cases/twice-nat/"><span class="std std-doc">Twice NAT 案例</span></a>展示源地址和目的地址同时转换、服务器收到的端口及返回流量。</p>
 </section>
 <section id="id2">
@@ -3270,6 +3273,20 @@
 <p>撤销规则后使用新连接复查，已有连接的生命周期另行观察。客户端和服务器都在内侧、经发布地址访问时，另见 <a class="reference internal" href="../hairpin/"><span class="std std-doc">NAT 回流</span></a>的开关与匹配条件。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">Twice NAT 双向转换</a><ul>
+<li><a class="reference internal" href="#id1">Twice NAT</a></li>
+<li><a class="reference internal" href="#id2">验证方法与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

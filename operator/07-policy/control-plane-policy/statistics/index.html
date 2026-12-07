@@ -9,7 +9,7 @@
   <title>命中统计与结果验证 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/control-plane-policy/statistics/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="id1">
 <h1>命中统计与结果验证<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <p><code class="docutils literal notranslate"><span class="pre">statistic</span> <span class="pre">enable</span></code> 在规则视图开启计数；<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">statistic</span> <span class="pre">enable</span></code> 关闭。没有命中且统计已启用时显示零，统计关闭时显示 Disabled。</p>
@@ -3269,8 +3272,8 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">control-plane</span> <span class="pre">policy</span> <span class="pre">ip</span> <span class="pre">statistics</span> <span class="pre">chain</span> <span class="pre">input</span> <span class="pre">rule</span> <span class="pre">10</span></code></p></td>
 <td><p>目标规则的动作、Statistics、Packets 和 Bytes。</p></td>
 </tr>
-<tr class="row-even"><td><p>IPv6 对应查询</p></td>
-<td><p>独立核对 IPv6 规则，不能用 IPv4 结果代替。</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">control-plane</span> <span class="pre">policy</span> <span class="pre">ipv6</span> <span class="pre">statistics</span> <span class="pre">chain</span> <span class="pre">input</span> <span class="pre">rule</span> <span class="pre">10</span></code></p></td>
+<td><p>查看 IPv6 链中指定规则的计数。</p></td>
 </tr>
 </tbody>
 </table>
@@ -3308,6 +3311,19 @@
 <p>比较两个时间点前，先确认规则是否被替换或整体重建。过滤计数和 NAT 首包计数不能直接作为同一口径比较。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">命中统计与结果验证</a><ul>
+<li><a class="reference internal" href="#id2">已有实测结果</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

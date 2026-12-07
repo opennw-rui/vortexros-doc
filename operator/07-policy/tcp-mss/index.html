@@ -9,7 +9,7 @@
   <title>TCP MSS &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/tcp-mss/" />
@@ -3252,6 +3252,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="tcp-mss">
 <span id="section-operator-07-policy-tcp-mss-1"></span><h1>TCP MSS<a class="headerlink" href="#tcp-mss" title="Link to this heading"></a></h1>
 <p><span id="overview"></span></p>
@@ -3260,7 +3263,7 @@
 <section id="section-operator-07-policy-tcp-mss-2">
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-07-policy-tcp-mss-2" title="Link to this heading"></a></h2>
 <p>MSS 约束 TCP 对端可发送的最大数据段，主要在 SYN 协商时出现。调整之后用新连接抓取 SYN 验证；已有连接和 UDP 不适合验证这项设置。</p>
-<p>可对三层 TCP SYN 按接口 MTU 自动限制 MSS，也可配置固定 MSS。</p>
+<p>三层接口可按 MTU 自动限制 TCP SYN 和 SYN-ACK 的 MSS，也可指定固定值。经 MQC 入向重定向的报文跳过原入向 MSS，仍可由所选出口的三层规则处理。普通路径在<a class="reference internal" href="../../interfaces/features/#interface-packet-order"><span class="std std-ref">接口功能特性</span></a>中按地址族和方向列出。</p>
 <p><span id="examples"></span></p>
 </section>
 <section id="section-operator-07-policy-tcp-mss-3">
@@ -3295,6 +3298,26 @@ display current-configuration | include tcp mss
 <p data-legacy-id="gre-mss" class="manual-previous-section" data-section-moved><a href="cases/example-2/">两端 GRE 上的双向 MSS 调整</a></p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">TCP MSS</a><ul>
+<li><a class="reference internal" href="#section-operator-07-policy-tcp-mss-2">工作原理</a></li>
+<li><a class="reference internal" href="#section-operator-07-policy-tcp-mss-3">配置与验证</a><ul>
+<li><a class="reference internal" href="#case-conditions-07-policy-tcp-mss">配置条件</a></li>
+<li><a class="reference internal" href="#case-verification-07-policy-tcp-mss">通用验证</a></li>
+<li><a class="reference internal" href="#ipv4-ipv6-tcp">IPv4 与 IPv6 的 TCP 握手实测结果</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#section-operator-07-policy-tcp-mss-4">注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

@@ -9,7 +9,7 @@
   <title>查询实际卸载能力并关闭、恢复 GSO &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/03-interfaces-l2/hardware-offload/cases/gso-lifecycle/" />
@@ -3254,6 +3254,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="gso">
 <h1>查询实际卸载能力并关闭、恢复 GSO<a class="headerlink" href="#gso" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3305,6 +3308,26 @@ software    gso               yes          yes       online
 <p><code class="docutils literal notranslate"><span class="pre">Supported</span></code> 表示接口能力，<code class="docutils literal notranslate"><span class="pre">Active</span></code> 表示当前运行状态。本例检查 GSO 的启用、关闭与恢复。配置其他卸载项前，先查看接口的 <code class="docutils literal notranslate"><span class="pre">Supported</span></code> 字段。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">查询实际卸载能力并关闭、恢复 GSO</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整配置与操作</a></li>
+<li><a class="reference internal" href="#id3">实测结果</a><ul>
+<li><a class="reference internal" href="#gso-r1">GSO 已关闭 · R1</a></li>
+<li><a class="reference internal" href="#id4">GSO 已恢复 · R1</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

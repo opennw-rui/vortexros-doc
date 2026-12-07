@@ -9,7 +9,7 @@
   <title>实现原理 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/control-plane-policy/principles/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="id1">
 <h1>实现原理<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
@@ -3325,9 +3328,24 @@
 <section id="id4">
 <h2>维护边界<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <p>提供<a class="reference internal" href="../conntrack-permit/"><span class="std std-doc">连接状态放行</span></a>的软件允许显式启用 established/related 放行；未配置时保持上述逐包策略。该开关不会改变原 permit/drop 链尾，也不会由 NAT 自动开启。</p>
-<p>配置生效后由设备定期核对受管规则。删除受管规则后的恢复不改变用户配置；规则重建时计数重新起算。独立的 BGP 保护不并入通用规则中。</p>
+<p>设备定期检查自身 IPv4、IPv6 策略表的链、规则标识、集合结构和计数器。缺失的受管结构可根据已提交配置重建，重建的计数从零开始。规则内容和集合成员通过 CLI 修改。BGP TCP 保护与 Docker 各自管理自己的表。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">实现原理</a><ul>
+<li><a class="reference internal" href="#id2">处理模型</a></li>
+<li><a class="reference internal" href="#id3">逐包匹配与连接状态动作</a></li>
+<li><a class="reference internal" href="#id4">维护边界</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

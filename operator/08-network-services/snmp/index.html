@@ -9,7 +9,7 @@
   <title>SNMP 监控 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/08-network-services/snmp/" />
@@ -3252,6 +3252,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="snmp">
 <span id="section-operator-08-network-services-snmp-1"></span><h1>SNMP 监控<a class="headerlink" href="#snmp" title="Link to this heading"></a></h1>
 <p><span id="overview"></span></p>
@@ -3311,7 +3314,7 @@ display snmp-agent community
 display process udp listen
 </pre></div>
 </div>
-<p>预期 UDP 161 监听在所配置的管理地址或接口。再从实际管理站发起只读查询，确认返回设备的 <code class="docutils literal notranslate"><span class="pre">sysName.0</span></code>。使用管理 VPN 时，从该 VPN 内的管理站验证请求和应答。配置通知时同时在接收端确认收到了对应事件。</p>
+<p>固定源接口时，UDP/161 仍可显示为 <code class="docutils literal notranslate"><span class="pre">0.0.0.0:161</span></code>。设备只转交目的为所选三层接口主 IPv4 的请求，子地址不属于该监听范围。需要限定管理 VPN 时，在 <code class="docutils literal notranslate"><span class="pre">snmp-agent</span> <span class="pre">protocol</span> <span class="pre">source-interface</span></code> 后指定 <code class="docutils literal notranslate"><span class="pre">vpn-instance</span> <span class="pre">NAME</span></code> 和接口。用同一管理站分别对所选主地址和另一可达本机地址发起 GET，核对前者返回 <code class="docutils literal notranslate"><span class="pre">sysName.0</span></code>、后者没有响应。需要各接口均可接入时，使用 <code class="docutils literal notranslate"><span class="pre">all-interface</span></code>。配置 Trap 或 Inform 后，在实际接收端检查通知。</p>
 <p><span id="observed"></span></p>
 </section>
 <section id="get-agentx">
@@ -3339,6 +3342,29 @@ display process udp listen
 <p><a class="reference internal" href="cases/link-notifications/"><span class="std std-doc">真实 LinkDown/LinkUp 接收案例</span></a>给出完整通知配置、接收端程序和实际 OID；接口通知按约 60 秒轮询观察。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">SNMP 监控</a><ul>
+<li><a class="reference internal" href="#section-operator-08-network-services-snmp-2">工作原理</a><ul>
+<li><a class="reference internal" href="#id2">认证、授权与采样</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#section-operator-08-network-services-snmp-3">配置与验证</a><ul>
+<li><a class="reference internal" href="#case-conditions-08-network-services-snmp">配置条件</a></li>
+<li><a class="reference internal" href="#case-verification-08-network-services-snmp">通用验证</a></li>
+<li><a class="reference internal" href="#get-agentx">实际 GET 查询和 AgentX 连接</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#section-operator-08-network-services-snmp-4">注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

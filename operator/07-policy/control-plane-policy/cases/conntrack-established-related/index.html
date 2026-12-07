@@ -9,7 +9,7 @@
   <title>双栈连接状态放行与链首优先级 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/control-plane-policy/cases/conntrack-established-related/" />
@@ -3254,6 +3254,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="id1">
 <h1>双栈连接状态放行与链首优先级<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
@@ -3519,6 +3522,24 @@ Rule         Name                             Action                            
 <p>结束隔离案例后停止端点服务，删除本例的两个网络命名空间、Ethernet101/102 及 lo 上的示例地址，并恢复原来的 Linux 转发设置。不要在承载其他业务的系统上直接复制清理操作。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">双栈连接状态放行与链首优先级</a><ul>
+<li><a class="reference internal" href="#id2">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id3">初始完整策略</a></li>
+<li><a class="reference internal" href="#tcp">已有 TCP 与新连接</a></li>
+<li><a class="reference internal" href="#related">RELATED 与链首放行</a></li>
+<li><a class="reference internal" href="#display">Display 实测结果</a></li>
+<li><a class="reference internal" href="#id4">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

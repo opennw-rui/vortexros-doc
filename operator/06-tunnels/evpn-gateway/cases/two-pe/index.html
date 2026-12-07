@@ -9,7 +9,7 @@
   <title>双 VTEP 的桥域网关 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/06-tunnels/evpn-gateway/cases/two-pe/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="vtep">
 <h1>双 VTEP 的桥域网关<a class="headerlink" href="#vtep" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3628,6 +3631,22 @@ rtt min/avg/max/mdev = 0.647/0.791/0.959/0.128 ms
 <p>删除 R1 的网关使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">interface</span> <span class="pre">Vbdif65536</span></code> 并提交，再检查 R2 的两条网关 MAC/IP 通告消失。此时桥域和 VNI 仍在，不能把撤销网关等同于删除整个二层业务。Anycast 部署须在每台提供相同网关的 PE 上配置一致的 IP/MAC，并在对应 Vbdif 下启用 <code class="docutils literal notranslate"><span class="pre">vxlan</span> <span class="pre">anycast-gateway</span> <span class="pre">enable</span></code>；不要仅复制普通网关地址而遗漏 Anycast 语义。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">双 VTEP 的桥域网关</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整配置</a></li>
+<li><a class="reference internal" href="#id3">对应配置的当前版本实测结果</a></li>
+<li><a class="reference internal" href="#id4">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

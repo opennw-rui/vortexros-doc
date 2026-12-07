@@ -9,7 +9,7 @@
   <title>源 NAT 与 PAT &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/nat/source-nat/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="nat-pat">
 <h1>源 NAT 与 PAT<a class="headerlink" href="#nat-pat" title="Link to this heading"></a></h1>
 <table class="docutils align-default">
@@ -3282,11 +3285,23 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="../cases/example-1/"><span class="std std-doc">接口地址 PAT</span></a>：实际五元组、命中统计、接收端抓包及撤销对照。</p></li>
 <li><p><a class="reference internal" href="../cases/outbound-pat/"><span class="std std-doc">地址池 PAT</span></a>：含外侧到转换地址的回程路由与真实会话。</p></li>
+<li><p><a class="reference internal" href="../cases/source-no-pat/"><span class="std std-doc">地址池 No-PAT</span></a>：检查转换后的源地址、保留的源端口和实际返回流。</p></li>
 </ul>
-<p>两个完整案例展示 PAT。使用 no-pat 时另核对原端口是否保留、转换地址是否冲突及实际返回流，不能用端口复用的 PAT 结果代替这些检查。</p>
-<p><a class="reference internal" href="../cases/source-no-pat/"><span class="std std-doc">地址池 No-PAT 案例</span></a>提供完整配置、真实会话和接收端抓包，可对照源端口保留行为。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">源 NAT 与 PAT</a><ul>
+<li><a class="reference internal" href="#id1">完整案例与实测</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

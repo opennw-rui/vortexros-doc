@@ -9,7 +9,7 @@
   <title>OSPF 虚连接 MD5 认证 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/ospf/cases/virtual-link-authentication/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="ospf-md5">
 <h1>OSPF 虚连接 MD5 认证<a class="headerlink" href="#ospf-md5" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3377,6 +3380,22 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 <p>分别在 R2 与 R3 的 Area 7 执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">vlink-peer</span> <span class="pre">&lt;对端Router-ID&gt;</span> <span class="pre">authentication-mode</span></code>。虚连接继续使用骨干区域的认证配置，提交后检查 VLINK0 和双向业务。仅在不再需要虚连接时删除整个 <code class="docutils literal notranslate"><span class="pre">vlink-peer</span></code>。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">OSPF 虚连接 MD5 认证</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">配置三台设备</a></li>
+<li><a class="reference internal" href="#id3">验证配置</a></li>
+<li><a class="reference internal" href="#id4">撤销认证</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

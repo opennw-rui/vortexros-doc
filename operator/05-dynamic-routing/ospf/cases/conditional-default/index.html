@@ -9,7 +9,7 @@
   <title>按路由策略发布 OSPF 缺省路由 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/ospf/cases/conditional-default/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="ospf">
 <h1>按路由策略发布 OSPF 缺省路由<a class="headerlink" href="#ospf" title="Link to this heading"></a></h1>
 <p>R1 已向 R2 通告一条明细，另有一条本机静态缺省。使用不同的策略分别控制明细引入和缺省通告。只有本机缺省通过通告策略时，R2 才能经 R1 到达未单独通告的探测地址。</p>
@@ -3383,6 +3386,21 @@ rtt min/avg/max/mdev = 1.559/1.933/2.355/0.326 ms
 <p>在 R1 加入 <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">ip-prefix</span> <span class="pre">OF4CANDIDATE</span> <span class="pre">index</span> <span class="pre">5</span> <span class="pre">deny</span> <span class="pre">0.0.0.0</span> <span class="pre">0</span></code> 并提交。本地静态缺省继续存在，R2 收回缺省，但仍保留明细。执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">ip-prefix</span> <span class="pre">OF4CANDIDATE</span> <span class="pre">index</span> <span class="pre">5</span></code> 后提交可恢复发布。完全停止通告时，在 R1 的 OSPF 进程视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">default-route-advertise</span></code> 并提交，再从 R2 验证。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">按路由策略发布 OSPF 缺省路由</a><ul>
+<li><a class="reference internal" href="#id1">完整配置</a></li>
+<li><a class="reference internal" href="#id2">验证默认路由和明细独立</a></li>
+<li><a class="reference internal" href="#id3">拒绝和撤销</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

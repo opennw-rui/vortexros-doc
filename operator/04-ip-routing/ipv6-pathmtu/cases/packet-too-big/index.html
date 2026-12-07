@@ -9,7 +9,7 @@
   <title>真实 Packet Too Big 与路径 MTU 学习 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/04-ip-routing/ipv6-pathmtu/cases/packet-too-big/" />
@@ -3254,6 +3254,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="packet-too-big-mtu">
 <h1>真实 Packet Too Big 与路径 MTU 学习<a class="headerlink" href="#packet-too-big-mtu" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3334,6 +3337,26 @@ rtt min/avg/max/mdev = 0.622/0.657/0.721/0.044 ms
 <p>IPv6 路由器不分片过境大包，返回 Packet Too Big，客户端学习 MTU 1280。<code class="docutils literal notranslate"><span class="pre">-s</span></code> 指 ICMP 负载而非整个 IPv6 包长。不能阻止必需的 ICMPv6 错误消息，否则会出现小包可达、大包不通。撤销测试后恢复接口 MTU 和静态路由。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">真实 Packet Too Big 与路径 MTU 学习</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整配置与操作</a></li>
+<li><a class="reference internal" href="#id3">实测结果</a><ul>
+<li><a class="reference internal" href="#packet-too-big-r2">收到 Packet Too Big · R2</a></li>
+<li><a class="reference internal" href="#r2">减小负载后 · R2</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id4">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

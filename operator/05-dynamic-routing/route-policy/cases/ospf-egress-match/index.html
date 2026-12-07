@@ -9,7 +9,7 @@
   <title>按出接口引入 OSPF 路由 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/route-policy/cases/ospf-egress-match/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="ospf">
 <h1>按出接口引入 OSPF 路由<a class="headerlink" href="#ospf" title="Link to this heading"></a></h1>
 <p>R2 的两个环回各有一条 IPv4 直连路由。R2 的 OSPF 重分发策略只发布指定环回的直连路由。R1 为接收端。两台设备的 Ethernet0 直接相连，建立骨干区邻接。</p>
@@ -3323,6 +3326,22 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 <p>在 R2 的策略节点执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">if-match</span> <span class="pre">interface</span></code> 并提交。节点应用于所有可引入的直连路由，本例的两条环回前缀均恢复。若要停止重分发，在 OSPF 进程撤销 <code class="docutils literal notranslate"><span class="pre">import-route</span> <span class="pre">direct</span></code>。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">按出接口引入 OSPF 路由</a><ul>
+<li><a class="reference internal" href="#r1">配置 R1</a></li>
+<li><a class="reference internal" href="#r2">配置 R2</a></li>
+<li><a class="reference internal" href="#id1">验证</a></li>
+<li><a class="reference internal" href="#id2">撤销</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

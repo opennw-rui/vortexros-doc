@@ -9,7 +9,7 @@
   <title>连接状态放行 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/control-plane-policy/conntrack-permit/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="id1">
 <h1>连接状态放行<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <p>本页需要设备提供 <code class="docutils literal notranslate"><span class="pre">action</span> <span class="pre">conntrack</span> <span class="pre">permit</span></code> 和 <code class="docutils literal notranslate"><span class="pre">default-action</span> <span class="pre">conntrack</span> <span class="pre">permit</span></code>，使用前需确认设备已安装包含这两条命令的软件包。它们用于 IPv4/IPv6 的 input、forward、output，不用于 Link 或只处理连接首包的 NAT 链。</p>
@@ -3347,6 +3350,22 @@ display control-plane policy ipv6 statistics chain forward
 <p><a class="reference internal" href="../cases/conntrack-established-related/"><span class="std std-doc">完整配置、拓扑与实测结果</span></a></p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">连接状态放行</a><ul>
+<li><a class="reference internal" href="#id2">功能介绍与原理</a></li>
+<li><a class="reference internal" href="#id3">链首放行与链尾动作独立</a></li>
+<li><a class="reference internal" href="#id4">优先级、统计与撤销</a></li>
+<li><a class="reference internal" href="#id5">注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

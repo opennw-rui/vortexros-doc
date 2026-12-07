@@ -9,7 +9,7 @@
   <title>Flow Steering &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/03-interfaces-l2/flow-steering/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="flow-steering">
 <h1>Flow Steering<a class="headerlink" href="#flow-steering" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3275,11 +3278,11 @@
 <td><p>已启用的接口按当前模式选择 worker；隧道业务可使用 inner-flow。</p></td>
 </tr>
 <tr class="row-even"><td><p>后续转发</p></td>
-<td><p>在相应 worker 继续正常的交换、路由及已挂载策略处理，实际功能顺序见接口功能特性页。</p></td>
+<td><p>对 Eth-Trunk，先在收到帧的物理成员选择 worker，再按聚合口及子接口的绑定处理业务。顺序见<a class="reference internal" href="../../interfaces/features/#receive-interface-selection"><span class="std std-ref">接口功能特性</span></a>。</p></td>
 </tr>
 </tbody>
 </table>
-<p>在 VPP 端口上配置软件分流，至少准备两个可用的转发 worker。按设备 CPU 拓扑配置主线程、worker 和队列。修改数据面 CPU 配置后先保存，再按命令提示激活或重启。</p>
+<p>在实际收包的 VPP 物理 Ethernet 上启用。VLAN、隧道及 Eth-Trunk 继续使用各自的转发配置。需要分散到不同线程时，数据面必须有至少两个可用转发 worker。变更数据面 CPU 或队列后，保存配置并按<a class="reference internal" href="../../../installation/05-vpp-startup/"><span class="std std-doc">数据面配置说明</span></a>激活。</p>
 </section>
 <section id="id3">
 <h2>配置与验证<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -3297,6 +3300,22 @@ return
 <p>在接口视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">flow-steering</span> <span class="pre">enable</span></code> 并提交，即可恢复普通转发路径。接口可保留，撤销无需重启设备。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">Flow Steering</a><ul>
+<li><a class="reference internal" href="#id1">功能介绍</a></li>
+<li><a class="reference internal" href="#id2">工作原理与配置条件</a></li>
+<li><a class="reference internal" href="#id3">配置与验证</a></li>
+<li><a class="reference internal" href="#id4">注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

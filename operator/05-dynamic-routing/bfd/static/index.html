@@ -9,7 +9,7 @@
   <title>静态 BFD 会话 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/bfd/static/" />
@@ -3253,6 +3253,8 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+
   <section id="bfd">
 <h1>静态 BFD 会话<a class="headerlink" href="#bfd" title="Link to this heading"></a></h1>
 <p>静态 BFD 由管理员显式建立。配置会话名称、对端、源地址与接口，再设置发送、接收间隔和检测倍数。名称用于管理，不能当成线侧 Local/Remote 判别符。</p>
@@ -3277,8 +3279,10 @@
 </tr>
 </tbody>
 </table>
-<p>完整双端配置与实际 Up/300 ms 回显见 <a class="reference internal" href="../cases/example-3/"><span class="std std-doc">直连静态会话案例</span></a>。静态会话和动态会话可能有同一对端，核查时仍需完整的接口、地址族和判别符信息。</p>
+<p>完整双端配置与实际 Up/300 ms 回显见 <a class="reference internal" href="../cases/example-3/"><span class="std std-doc">直连静态会话案例</span></a>。需要按会话状态切换时，将明确的 IPv4 或 IPv6 下一跳绑定到具名会话，见<a class="reference internal" href="../../../04-ip-routing/static-routes/#section-operator-04-ip-routing-static-routes-2"><span class="std std-ref">静态路由</span></a>。删除会话前先解除静态路由引用。静态会话和动态会话可能有同一对端，核查时仍需完整的接口、地址族和判别符信息。</p>
 </section>
+
+
 
 
            </div>

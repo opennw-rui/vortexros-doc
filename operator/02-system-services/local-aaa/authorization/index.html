@@ -9,7 +9,7 @@
   <title>权限等级与服务授权 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/02-system-services/local-aaa/authorization/" />
@@ -3253,6 +3253,8 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+
   <section id="id1">
 <h1>权限等级与服务授权<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <table class="docutils align-default">
@@ -3277,9 +3279,11 @@
 </tr>
 </tbody>
 </table>
-<p>权限等级通过 <code class="docutils literal notranslate"><span class="pre">local-user</span> <span class="pre">NAME</span> <span class="pre">privilege</span> <span class="pre">level</span> <span class="pre">N</span></code> 配置，允许的服务另外通过 <code class="docutils literal notranslate"><span class="pre">service-type</span></code> 授予。用户可以有查询权限但不具备远程服务权限；也不能因允许 SSH 就自动得到 STelnet 与 SCP 两项服务。</p>
+<p>在 AAA 视图用 <code class="docutils literal notranslate"><span class="pre">local-user</span> <span class="pre">NAME</span> <span class="pre">privilege</span> <span class="pre">level</span> <span class="pre">N</span></code> 设置操作等级，用 <code class="docutils literal notranslate"><span class="pre">local-user</span> <span class="pre">NAME</span> <span class="pre">service-type</span> <span class="pre">terminal</span> <span class="pre">ssh</span></code> 设置允许的接入方式。<code class="docutils literal notranslate"><span class="pre">terminal</span></code> 对应 Console，<code class="docutils literal notranslate"><span class="pre">ssh</span></code> 允许通过 SSH 接入。远程 CLI 或 SCP 还需要配置同名 <code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">user</span></code> 的认证方式与对应服务，并启用该服务。</p>
 <p>SSH 认证、STelnet/VTY、SCP 的配置参见 <a class="reference internal" href="../../../topics/management-access/"><span class="std std-doc">OpenSSH</span></a>。修改权限后重新登录，分别执行应允许和应拒绝的操作。</p>
 </section>
+
+
 
 
            </div>

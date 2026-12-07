@@ -9,7 +9,7 @@
   <title>三PE、独立RR与双归CE的完整配置 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/06-tunnels/evpn-multihoming/cases/all-active-rr/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="perrce">
 <h1>三PE、独立RR与双归CE的完整配置<a class="headerlink" href="#perrce" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3789,6 +3792,30 @@ rtt min/avg/max/mdev = 13.428/17.055/18.978/2.566 ms
 <p>下线整个业务时，先迁移客户流量并解除两端 ES 接入，再撤销 NVE 和 BGP 引用，最后删除已无引用的 BD、聚合和 VLAN。只撤销一条接入时，保留共享的 EVPN BGP 会话。DF 负责指定方向的广播、未知单播和组播转发。本例检查 IPv4 二层业务。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">三PE、独立RR与双归CE的完整配置</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#vortexros-pe">三台 VortexROS PE 的完整配置</a></li>
+<li><a class="reference internal" href="#p4">P4 路由反射器</a></li>
+<li><a class="reference internal" href="#id2">客户终端</a></li>
+<li><a class="reference internal" href="#display">初始 Display 实测结果</a></li>
+<li><a class="reference internal" href="#id3">成员故障与恢复</a><ul>
+<li><a class="reference internal" href="#id4">初始双活</a></li>
+<li><a class="reference internal" href="#cep2">仅保留CE到P2的链路</a></li>
+<li><a class="reference internal" href="#p1ce">恢复P1成员和CE对应端口</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

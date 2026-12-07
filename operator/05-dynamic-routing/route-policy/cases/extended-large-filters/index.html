@@ -9,7 +9,7 @@
   <title>VPN 路由的 RT 与大团体组合筛选 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/route-policy/cases/extended-large-filters/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="vpn-rt">
 <h1>VPN 路由的 RT 与大团体组合筛选<a class="headerlink" href="#vpn-rt" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3425,6 +3428,23 @@ BGP Local router ID is 192.0.2.22
 <p>实测解除入策略后恢复两条 VPNv4 路由，删除扩展和大团体对象不影响同名标准团体对象。basic 和 advanced 在同一类别内不能同时使用相同名称；高级正则列表不支持 whole-match。当前扩展基本列表仅匹配 RT，不是 SOO 或 RD 过滤器。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">VPN 路由的 RT 与大团体组合筛选</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整配置</a></li>
+<li><a class="reference internal" href="#id3">实际路由与热改</a></li>
+<li><a class="reference internal" href="#rt">RT 与大团体同时匹配</a></li>
+<li><a class="reference internal" href="#id4">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

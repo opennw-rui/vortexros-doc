@@ -9,7 +9,7 @@
   <title>BGP 与 MP-BGP &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/bgp/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="bgp-mp-bgp">
 <span id="section-operator-05-dynamic-routing-bgp-1"></span><h1>BGP 与 MP-BGP<a class="headerlink" href="#bgp-mp-bgp" title="Link to this heading"></a></h1>
 <p><span id="overview"></span></p>
@@ -3841,6 +3844,57 @@ commit
 <p>执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span> <span class="pre">extcommunity</span> <span class="pre">rt</span> <span class="pre">65253:253</span> <span class="pre">whole-match</span></code> 时，同场景只显示 2001:db8:254::1/128。此查询独立于进出方向策略，只影响回显。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">BGP 与 MP-BGP</a><ul>
+<li><a class="reference internal" href="#section-operator-05-dynamic-routing-bgp-2">工作原理</a><ul>
+<li><a class="reference internal" href="#id2">团体属性的通告</a></li>
+<li><a class="reference internal" href="#id3">按大团体筛选路由</a></li>
+<li><a class="reference internal" href="#id4">从会话到转发的处理层次</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#section-operator-05-dynamic-routing-bgp-3">配置与验证</a><ul>
+<li><a class="reference internal" href="#case-conditions-05-dynamic-routing-bgp">配置条件</a></li>
+<li><a class="reference internal" href="#case-verification-05-dynamic-routing-bgp">通用验证</a></li>
+<li><a class="reference internal" href="#id8">保留邻居接收路由</a></li>
+<li><a class="reference internal" href="#section-operator-05-dynamic-routing-bgp-4">验证与撤销</a></li>
+<li><a class="reference internal" href="#recorded-result-05-dynamic-routing-bgp">运行查询实测节选</a></li>
+<li><a class="reference internal" href="#id11">接收路由上限</a></li>
+<li><a class="reference internal" href="#id12">按路径更新时间筛选路由</a></li>
+<li><a class="reference internal" href="#update">查看 UPDATE 更新组</a></li>
+<li><a class="reference internal" href="#id13">查询精确前缀及路径属性</a></li>
+<li><a class="reference internal" href="#as">允许入方向路径包含本地 AS</a></li>
+<li><a class="reference internal" href="#vpn">按地址族引入 VPN 缺省路由</a></li>
+<li><a class="reference internal" href="#section-operator-05-dynamic-routing-bgp-5">聚合时选择性抑制明细</a></li>
+<li><a class="reference internal" href="#id15">配置和查询四字节 AS</a></li>
+<li><a class="reference internal" href="#bgp">通告多个 BGP 路径</a></li>
+<li><a class="reference internal" href="#id16">按扩展团体检索 BGP 路径</a></li>
+<li><a class="reference internal" href="#id17">查看 VPN 路径标签</a></li>
+<li><a class="reference internal" href="#id18">查询同一前缀的不同起源 AS</a></li>
+<li><a class="reference internal" href="#id19">长时优雅重启</a></li>
+<li><a class="reference internal" href="#id20">抑制反复变动的 BGP 路径</a></li>
+<li><a class="reference internal" href="#id21">本机路由优先级</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ebgp">静态 eBGP 路由服务器</a></li>
+<li><a class="reference internal" href="#id22">动态邻居</a><ul>
+<li><a class="reference internal" href="#med-as-path">MED 与 AS_PATH 选路</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id23">注意事项</a><ul>
+<li><a class="reference internal" href="#section-operator-05-dynamic-routing-bgp-6">验证与撤销</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#route-target-bgp">查询带指定 Route Target 的 BGP 路由</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

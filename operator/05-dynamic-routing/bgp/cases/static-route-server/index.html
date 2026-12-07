@@ -9,7 +9,7 @@
   <title>双栈静态 eBGP 路由服务器 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/bgp/cases/static-route-server/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="ebgp">
 <h1>双栈静态 eBGP 路由服务器<a class="headerlink" href="#ebgp" title="Link to this heading"></a></h1>
 <p>R2 与 R3 各与 R1 建立双栈 eBGP。R1 转发路由通告，两台客户端在同一二层网络直接转发业务。建立会话前，确认三台设备的 Ethernet0 位于同一个广播域。R2 和 R3 分别通告自己的环回前缀。</p>
@@ -3425,6 +3428,23 @@ BGP Local router ID is 198.18.215.3
 <p>在 R1 对相应地址族下两个客户端分别执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">peer</span> <span class="pre">PEER</span> <span class="pre">route-server-client</span></code>。在 R2 和 R3 的 BGP 视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">peer</span> <span class="pre">PEER</span> <span class="pre">check-first-as</span></code>，恢复对服务器会话的默认首 AS 检查。修改服务器角色期间邻接可能短时重建。恢复普通 eBGP 后，实测 R3 路由的 AS_PATH 为 <code class="docutils literal notranslate"><span class="pre">65215</span> <span class="pre">65216</span></code>。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">双栈静态 eBGP 路由服务器</a><ul>
+<li><a class="reference internal" href="#r1">配置 R1</a></li>
+<li><a class="reference internal" href="#r2">配置 R2</a></li>
+<li><a class="reference internal" href="#r3">配置 R3</a></li>
+<li><a class="reference internal" href="#id1">验证</a></li>
+<li><a class="reference internal" href="#id2">撤销</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

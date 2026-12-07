@@ -9,7 +9,7 @@
   <title>RIPv2 接口认证 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/rip/cases/interface-authentication/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="ripv2">
 <h1>RIPv2 接口认证<a class="headerlink" href="#ripv2" title="Link to this heading"></a></h1>
 <p>RIPv2 进程使用 <code class="docutils literal notranslate"><span class="pre">version</span> <span class="pre">2</span></code>，再按三层链路启用认证。<code class="docutils literal notranslate"><span class="pre">simple</span></code> 兼容明文认证。<code class="docutils literal notranslate"><span class="pre">md5</span> <span class="pre">nonstandard</span></code> 沿用 NE40E 的命令命名，发送 IETF Keyed-MD5 格式，认证数据长度为 16 字节。两端须使用相同的格式、密钥和 <code class="docutils literal notranslate"><span class="pre">0–255</span></code> Key ID。NE40E <code class="docutils literal notranslate"><span class="pre">usual</span></code> 私有格式及 HMAC-SHA256 使用其他报文，不能直接互通。 <a class="reference external" href="https://www.rfc-editor.org/rfc/rfc4822.html">RFC 4822</a></p>
@@ -3325,6 +3328,20 @@ return
 <p>使用 <code class="docutils literal notranslate"><span class="pre">ping</span> <span class="pre">-c</span> <span class="pre">3</span> <span class="pre">198.19.199.44</span></code> 验证转发，实测三包均收到。仅将一端 Key ID 改为 <code class="docutils literal notranslate"><span class="pre">21</span></code> 后，RIP 路由超时撤销，探测不可达。两端改用相同 ID 后恢复。使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">rip</span> <span class="pre">authentication-mode</span></code> 撤销相应接口的认证。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">RIPv2 接口认证</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">配置两端</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

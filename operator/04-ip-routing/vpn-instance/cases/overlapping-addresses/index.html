@@ -9,7 +9,7 @@
   <title>两个 VPN 使用重叠地址并保持隔离 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/04-ip-routing/vpn-instance/cases/overlapping-addresses/" />
@@ -3254,6 +3254,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="vpn">
 <h1>两个 VPN 使用重叠地址并保持隔离<a class="headerlink" href="#vpn" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3657,6 +3660,26 @@ ping: connect: Network is unreachable
 <p>相同地址不意味着两个 VPN 互通，转发查表受入口 VPN 约束。本例未配置路由泄漏，跨 VPN 探测失败是预期。删除时先撤销静态路由和接口业务，再解除 VPN 绑定，最后删除不再使用的 VPN 实例。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">两个 VPN 使用重叠地址并保持隔离</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整配置与操作</a></li>
+<li><a class="reference internal" href="#id3">实测结果</a><ul>
+<li><a class="reference internal" href="#vpn-r1">VPN 内转发 · R1</a></li>
+<li><a class="reference internal" href="#id4">跨 VPN 未配置路由 · R1</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

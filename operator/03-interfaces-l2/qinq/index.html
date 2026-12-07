@@ -9,7 +9,7 @@
   <title>QinQ 二层接入 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/03-interfaces-l2/qinq/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="qinq">
 <h1>QinQ 二层接入<a class="headerlink" href="#qinq" title="Link to this heading"></a></h1>
 <p>QinQ 在已有的客户 VLAN 标签外再加一层服务 VLAN 标签。运营商或园区汇聚可按服务 VLAN 区分客户线路，同时保留客户自己的 VLAN 编号。</p>
@@ -3341,6 +3344,25 @@ display mac-address vlan 691
 <p>简单 QinQ 客户口的整个物理口都用于接入，该父口不配置显式子接口。计划撤销业务时，先确认服务 VLAN 上的其他接入口，撤除本链路的成员后再决定是否删除 VLAN。修改后复查标签和双向流量。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">QinQ 二层接入</a><ul>
+<li><a class="reference internal" href="#id1">工作原理</a></li>
+<li><a class="reference internal" href="#id2">配置与验证</a><ul>
+<li><a class="reference internal" href="#id3">简单 QinQ 保留客户标签</a></li>
+<li><a class="reference internal" href="#id4">灵活 QinQ 按标签范围接入桥域</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

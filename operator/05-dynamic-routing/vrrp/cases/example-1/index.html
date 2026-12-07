@@ -9,7 +9,7 @@
   <title>IPv4 VRRPv2 与链路跟踪切换 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/vrrp/cases/example-1/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="ipv4-vrrpv2">
 <h1>IPv4 VRRPv2 与链路跟踪切换<a class="headerlink" href="#ipv4-vrrpv2" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3439,6 +3442,27 @@ rtt min/avg/max/mdev = 0.570/0.601/0.637/0.027 ms
 <p>未显式写 priority 的组使用默认优先级 100；主设备保留本例显式的较高优先级。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">IPv4 VRRPv2 与链路跟踪切换</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整配置</a></li>
+<li><a class="reference internal" href="#id3">选举、切换与恢复实测</a><ul>
+<li><a class="reference internal" href="#master-r1">初始 Master 为 R1</a></li>
+<li><a class="reference internal" href="#r1-r2">R1 跟踪口关闭，R2 接管</a></li>
+<li><a class="reference internal" href="#r1">恢复 R1 后抢占</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id4">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

@@ -9,7 +9,7 @@
   <title>跨 VPN 指定双栈静态路由下一跳 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/04-ip-routing/static-routes/cases/cross-vpn-next-hop/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="vpn">
 <h1>跨 VPN 指定双栈静态路由下一跳<a class="headerlink" href="#vpn" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3441,6 +3444,22 @@ ping ipv6 -a 2001:db8:644::2 -c 3 2001:db8:643::2
 <p>撤销对照由 R2 在系统视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ipv6</span> <span class="pre">route-static</span> <span class="pre">vpn-instance</span> <span class="pre">QALEFT</span> <span class="pre">2001:db8:644::2</span> <span class="pre">128</span> <span class="pre">vpn-instance</span> <span class="pre">QARIGHT</span> <span class="pre">2001:db8:642::2</span></code> 后提交。回到 QALEFT 的 IPv6 路由表确认目标前缀已撤回，QARIGHT 中对应的回程路由仍在。按原配置重加并提交后复查两侧。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">跨 VPN 指定双栈静态路由下一跳</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整配置</a></li>
+<li><a class="reference internal" href="#display">Display 实测结果</a></li>
+<li><a class="reference internal" href="#id3">实际业务与撤销</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

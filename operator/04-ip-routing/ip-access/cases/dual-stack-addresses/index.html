@@ -9,7 +9,7 @@
   <title>IPv4 主从地址与多个 IPv6 地址 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/04-ip-routing/ip-access/cases/dual-stack-addresses/" />
@@ -3254,6 +3254,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="ipv4-ipv6">
 <h1>IPv4 主从地址与多个 IPv6 地址<a class="headerlink" href="#ipv4-ipv6" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3460,6 +3463,26 @@ rtt min/avg/max/mdev = 0.692/0.733/0.811/0.054 ms
 <p>在对应设备接口视图用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">address</span> <span class="pre">192.0.2.101</span> <span class="pre">24</span></code> 和 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ipv6</span> <span class="pre">address</span> <span class="pre">2001:db8:12::101</span> <span class="pre">64</span></code> 删除 R1 附加地址；R2 改用 <code class="docutils literal notranslate"><span class="pre">.102</span></code> 与 <code class="docutils literal notranslate"><span class="pre">::102</span></code>。提交后复查地址与直连路由，勿删除仍用于管理或路由下一跳的主地址。本页实际采样覆盖添加与双向连通，删除步骤为操作指导。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">IPv4 主从地址与多个 IPv6 地址</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整基础配置</a></li>
+<li><a class="reference internal" href="#id3">添加和查询附加地址</a></li>
+<li><a class="reference internal" href="#display">Display 与业务实测结果</a><ul>
+<li><a class="reference internal" href="#id4">附加地址生效后</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

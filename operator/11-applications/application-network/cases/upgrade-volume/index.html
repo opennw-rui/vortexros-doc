@@ -9,7 +9,7 @@
   <title>原生 Docker 命名卷跨系统升级与回退 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/11-applications/application-network/cases/upgrade-volume/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="docker">
 <h1>原生 Docker 命名卷跨系统升级与回退<a class="headerlink" href="#docker" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3418,6 +3421,28 @@ vortexros-native-volume-r21-persistent
 <p>四个阶段的卷内容和 SHA-256 一致。本例在使用同一 Docker 版本的系统镜像之间切换。跨 Docker 大版本回退前，先查明目标版本是否兼容现有卷和存储格式。应用数据保存在 Docker 卷中，并按原生 Docker 方式备份。确认数据无需保留后，可删除示例卷和镜像。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">原生 Docker 命名卷跨系统升级与回退</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整配置与操作</a></li>
+<li><a class="reference internal" href="#id3">实测结果</a><ul>
+<li><a class="reference internal" href="#r1">升级前 · R1</a></li>
+<li><a class="reference internal" href="#id4">升级确认后 · R1</a></li>
+<li><a class="reference internal" href="#id5">手动回退后 · R1</a></li>
+<li><a class="reference internal" href="#id6">自动回退后 · R1</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id7">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

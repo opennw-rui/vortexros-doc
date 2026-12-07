@@ -9,7 +9,7 @@
   <title>OSPF 具名密钥链与轮换 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/ospf/cases/named-keychain/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="ospf">
 <h1>OSPF 具名密钥链与轮换<a class="headerlink" href="#ospf" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3386,6 +3389,22 @@ Neighbor ID     Pri  State          Dead Time  Interface
 <p>撤销前，在 OSPFv2 的接口视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospf</span> <span class="pre">authentication-mode</span></code>，在 OSPFv3 的区域视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">authentication-mode</span></code>。解除所有引用后可以执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">keychain</span> <span class="pre">of09-lab</span></code> 并提交。双方应协同调整认证以避免中断邻接。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">OSPF 具名密钥链与轮换</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">配置两端</a></li>
+<li><a class="reference internal" href="#id3">验证配置</a></li>
+<li><a class="reference internal" href="#id4">轮换与撤销</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

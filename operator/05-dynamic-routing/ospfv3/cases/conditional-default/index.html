@@ -9,7 +9,7 @@
   <title>按路由策略发布 OSPFv3 缺省路由 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/ospfv3/cases/conditional-default/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="ospfv3">
 <h1>按路由策略发布 OSPFv3 缺省路由<a class="headerlink" href="#ospfv3" title="Link to this heading"></a></h1>
 <p>R1 根据本机选中的 IPv6 缺省路由决定是否向 R3 发布缺省。R2 提供上联和探测目的。三台设备均加入骨干区域 0，R2 的探测地址仅供实际转发验证。</p>
@@ -3396,6 +3399,20 @@ Routing Table : default
 <p>在 R1 执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">ipv6-prefix</span> <span class="pre">OF6SOURCE</span> <span class="pre">index</span> <span class="pre">5</span></code> 并提交。R3 重新装入开销 106 的缺省，探测恢复。完全停止发布时，在 R1 的 OSPFv3 进程视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">default-route-advertise</span></code> 并提交，再检查接收端。有关缺省来源、无条件通告及度量选项，见 <a class="reference internal" href="../../"><span class="std std-doc">OSPFv3</span></a> 的「发布缺省路由」。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">按路由策略发布 OSPFv3 缺省路由</a><ul>
+<li><a class="reference internal" href="#id1">完整配置</a></li>
+<li><a class="reference internal" href="#id2">验证发布与撤销</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

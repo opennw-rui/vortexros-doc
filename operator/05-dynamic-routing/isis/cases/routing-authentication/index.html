@@ -9,7 +9,7 @@
   <title>IS-IS 链路与区域认证 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/isis/cases/routing-authentication/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="is-is">
 <h1>IS-IS 链路与区域认证<a class="headerlink" href="#is-is" title="Link to this heading"></a></h1>
 <p>IS-IS 的接口认证校验 Hello 报文，决定对端能否建立邻接。区域认证校验 Level-1 的链路状态报文，域认证校验 Level-2 的链路状态报文。区域或域认证错配时，邻居仍可能显示 <code class="docutils literal notranslate"><span class="pre">Up</span></code>，需同时检查相应层级的路由是否已学习。</p>
@@ -3343,6 +3346,22 @@ return
 <p>两端需要保护 Level-1 链路状态时，在 IS-IS 进程使用 <code class="docutils literal notranslate"><span class="pre">area-authentication-mode</span> <span class="pre">md5</span> <span class="pre">plain</span> <span class="pre">AREA-KEY</span></code>。撤销某个作用域时，两端执行对应的 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">isis</span> <span class="pre">authentication-mode</span></code>、<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">area-authentication-mode</span></code> 或 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">domain-authentication-mode</span></code>，再确认邻居、路由和探测结果。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">IS-IS 链路与区域认证</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">配置两端</a></li>
+<li><a class="reference internal" href="#id3">验证配置</a></li>
+<li><a class="reference internal" href="#id4">修改与撤销</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

@@ -9,7 +9,7 @@
   <title>PD-only 前缀委派与下游地址 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/08-network-services/dhcpv6-client/cases/example-2/" />
@@ -3256,6 +3256,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="pd-only">
 <h1>PD-only 前缀委派与下游地址<a class="headerlink" href="#pd-only" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3363,6 +3366,23 @@ rtt min/avg/max/mdev = 0.343/0.486/0.726/0.170 ms
 <p>先解除下游接口的命名前缀引用，再在上联执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dhcpv6</span> <span class="pre">client</span> <span class="pre">pd</span> <span class="pre">CPE-PREFIX</span></code> 并提交。随后撤销服务器监听和未使用的池。前缀来自租约，重连后不保证仍分配同一子网；终端配置也应随实际前缀更新。续租或零有效期撤销后，应同时核对前缀记录与派生接口地址。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">PD-only 前缀委派与下游地址</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整配置</a></li>
+<li><a class="reference internal" href="#pc">下游 PC</a></li>
+<li><a class="reference internal" href="#display">Display 与业务实测结果</a></li>
+<li><a class="reference internal" href="#id3">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

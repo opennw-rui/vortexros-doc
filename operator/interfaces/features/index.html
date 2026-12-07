@@ -9,7 +9,7 @@
   <title>接口功能特性 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/interfaces/features/" />
@@ -3253,89 +3253,92 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="id1">
 <h1>接口功能特性<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
-<p>接口模式决定地址、协议和策略的作用位置。先选择二层交换或三层路由，再选择入口、出口和相应的策略；配置命令的录入先后不会改变报文处理顺序。</p>
+<p>接口的工作模式决定报文是交换还是路由。配置策略时，先确定报文经过的逻辑接口，再选择入向或出向。同一报文可以先经过二层接入口，再进入本机三层网关。每处绑定独立生效。</p>
 <section id="id2">
 <h2>二层与三层功能范围<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>功能</p></th>
-<th class="head"><p>二层接口</p></th>
+<th class="head"><p>二层接口或 VLAN</p></th>
 <th class="head"><p>三层接口</p></th>
-<th class="head"><p>配置位置与注意事项</p></th>
+<th class="head"><p>绑定位置</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>VLAN、Access、Trunk、Hybrid、二层 QinQ</p></td>
 <td><p>支持</p></td>
-<td><p>不适用</p></td>
-<td><p>使用 <code class="docutils literal notranslate"><span class="pre">portswitch</span></code> 选择交换模式；聚合成员通过 Eth-Trunk 统一配置交换属性。</p></td>
+<td><p>三层子接口可识别接入标签</p></td>
+<td><p>桥接端口用 <code class="docutils literal notranslate"><span class="pre">portswitch</span></code>。聚合的业务属性配置在 Eth-Trunk。</p></td>
 </tr>
-<tr class="row-odd"><td><p>Bridge Domain 成员</p></td>
+<tr class="row-odd"><td><p>Bridge Domain</p></td>
+<td><p>二层接入口加入桥域</p></td>
+<td><p>同号 Vbdif 作为网关</p></td>
+<td><p>客户 VID、桥域和 VXLAN VNI 各有用途。</p></td>
+</tr>
+<tr class="row-even"><td><p>IPv4、IPv6 地址、VPN 绑定</p></td>
+<td><p>在其网关配置</p></td>
 <td><p>支持</p></td>
-<td><p>不适用</p></td>
-<td><p>业务口归入桥域；网关地址配置在同号 Vbdif。</p></td>
+<td><p>VLAN 网关用 Vlanif，桥域网关用 Vbdif。</p></td>
 </tr>
-<tr class="row-even"><td><p>IPv4/IPv6 地址、VPN 绑定</p></td>
-<td><p>不适用</p></td>
+<tr class="row-odd"><td><p>DHCP/DHCPv6、IPv6 RA/ND、ARP-Proxy</p></td>
+<td><p>在其网关配置</p></td>
+<td><p>按接口类型支持</p></td>
+<td><p>DHCP 服务器还需全局启用及配置地址池。ARP-Proxy 使用具有 MAC 的 IPv4 三层接口。</p></td>
+</tr>
+<tr class="row-even"><td><p>OSPF、IS-IS、RIP、BFD、VRRP</p></td>
+<td><p>在其网关配置</p></td>
+<td><p>按协议和接口类型支持</p></td>
+<td><p>接口地址、链路状态和邻接条件按各协议配置。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../07-policy/acl/"><span class="std std-doc">接口 ACL</span></a></p></td>
+<td><p>可在支持的交换端点过滤 IP 报文</p></td>
 <td><p>支持</p></td>
-<td><p>二层接入的网关配置在 Vlanif 或 Vbdif，不在成员口上配置 IP。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">traffic-filter</span></code> 按地址族和方向应用。单独创建 ACL 不会过滤业务。</p></td>
 </tr>
-<tr class="row-odd"><td><p>DHCP/DHCPv6 客户端、中继与服务器监听</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../07-policy/mqc/"><span class="std std-doc">MQC</span></a></p></td>
+<td><p>端口和 VLAN 支持分类、CAR 与重标记</p></td>
+<td><p>支持，含三层入向策略重定向</p></td>
+<td><p>用 <code class="docutils literal notranslate"><span class="pre">traffic-policy</span></code> 选择方向。VLAN 与 Vlanif 是两个挂载点。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../07-policy/interface-qos/"><span class="std std-doc">接口 QoS</span></a></p></td>
+<td><p>交换端口及 VLAN 可配置</p></td>
+<td><p>支持入向和出向</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">qos</span> <span class="pre">lr</span></code> 对该绑定点限速。与 MQC CAR 同向配置时分别执行。</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../04-ip-routing/urpf/"><span class="std std-doc">uRPF</span></a></p></td>
 <td><p>不适用</p></td>
-<td><p>按对应服务支持的接口类型配置</p></td>
-<td><p>二层接入使用其三层网关；服务器还需全局开关与地址池。</p></td>
+<td><p>IPv4/IPv6 入向单播</p></td>
+<td><p>按地址族检查源地址的回程路由。</p></td>
 </tr>
-<tr class="row-even"><td><p>IPv6 RA、SLAAC、邻居与 ARP-Proxy</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../07-policy/tcp-mss/"><span class="std std-doc">TCP MSS</span></a></p></td>
 <td><p>不适用</p></td>
-<td><p>按协议和接口类型配置</p></td>
-<td><p>要有对应地址族及可用链路；ARP-Proxy 要求具备 MAC 的接口。</p></td>
-</tr>
-<tr class="row-odd"><td><p>OSPF、IS-IS、RIP、BFD、VRRP 等三层协议</p></td>
-<td><p>不适用</p></td>
-<td><p>按各协议支持的接口类型配置</p></td>
-<td><p>本机 IP、接口状态、组网条件分别满足后再启用协议。</p></td>
-</tr>
-<tr class="row-even"><td><p>接口 ACL（<code class="docutils literal notranslate"><span class="pre">traffic-filter</span></code>）</p></td>
-<td><p>支持 IP 报文过滤</p></td>
-<td><p>支持</p></td>
-<td><p>绑定地址族与方向；创建 ACL 本身不影响流量。</p></td>
-</tr>
-<tr class="row-odd"><td><p>MQC（<code class="docutils literal notranslate"><span class="pre">traffic-policy</span></code>）</p></td>
-<td><p>支持 IP 业务分类与行为</p></td>
-<td><p>支持</p></td>
-<td><p>二层接入和三层网关是不同作用点，见下方顺序与重定向例外。</p></td>
-</tr>
-<tr class="row-even"><td><p>接口 QoS（<code class="docutils literal notranslate"><span class="pre">qos</span> <span class="pre">lr</span></code>）</p></td>
-<td><p>支持</p></td>
-<td><p>支持</p></td>
-<td><p>接口与 VLAN 限速各自配置；同方向叠加 CAR 会重复限速。</p></td>
-</tr>
-<tr class="row-odd"><td><p>TCP MSS</p></td>
-<td><p>不支持</p></td>
 <td><p>支持 IPv4/IPv6 TCP</p></td>
-<td><p>仅处理 SYN/SYN-ACK；二层透传报文保持普通交换路径。</p></td>
+<td><p>调整经过该接口的 SYN 和 SYN-ACK。</p></td>
 </tr>
-<tr class="row-even"><td><p>NAT-Policy</p></td>
-<td><p>不支持</p></td>
-<td><p>支持 IPv4</p></td>
-<td><p>在相应三层入口、出口应用；当前不提供 IPv6 NAT。</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../07-policy/nat/"><span class="std std-doc">NAT-Policy</span></a></p></td>
+<td><p>不适用</p></td>
+<td><p>处理 IPv4 三层转发</p></td>
+<td><p>按进入和离开 NAT 阶段时可见的地址、端口匹配。</p></td>
 </tr>
-<tr class="row-odd"><td><p>Flow Steering</p></td>
-<td><p>物理 Ethernet 接收口可配置</p></td>
-<td><p>物理 Ethernet 接收口可配置</p></td>
-<td><p>接收侧分配处理线程，不是按路由选择出口；不配置在 Vlanif、Vbdif、LoopBack 或 Tunnel 上。</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../03-interfaces-l2/flow-steering/"><span class="std std-doc">Flow Steering</span></a></p></td>
+<td><p>VPP 物理 Ethernet 接收口</p></td>
+<td><p>VPP 物理 Ethernet 接收口</p></td>
+<td><p>接收时选择 worker。适用于聚合成员物理口，成员转交给 Eth-Trunk 后再应用逻辑口业务策略。</p></td>
 </tr>
 </tbody>
 </table>
-<p>下表说明 DPDK/VPP 数据面的处理顺序。选择物理接口、三层子接口、Vlanif、Vbdif 或 Tunnel 时，按对应功能页确认接口要求。Linux 数据面的适用条件见各功能页。</p>
+<p>选择物理口、三层子接口、Vlanif、Vbdif 或 Tunnel 时，按各功能页核对接口类型和数据面要求。</p>
 </section>
-<section id="id3">
-<h2>处理顺序<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>表中的箭头表示报文沿正常路径转发时的处理顺序。设备跳过未启用的功能，丢弃报文时结束处理。入向限速、源地址校验和 MQC 重定向见下文。</p>
-<section id="id4">
-<h3>接收与接口识别<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<section id="interface-packet-order">
+<span id="id3"></span><h2>处理顺序<a class="headerlink" href="#interface-packet-order" title="Link to this heading"></a></h2>
+<p>以下为 VPP 数据面的正常路径。只有启用的功能参与处理，命中丢弃条件时结束该报文的转发。三层入向 ACL、uRPF、接口限速及 MQC 的固定顺序适用于包含该数据面更新的镜像。较早的 RC2 镜像也支持入向接口限速，其位置在查路之前，但这几项的相对顺序可能不同。</p>
+<section id="receive-interface-selection">
+<span id="id4"></span><h3>接收与接口识别<a class="headerlink" href="#receive-interface-selection" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>顺序</p></th>
@@ -3345,20 +3348,20 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>1</p></td>
-<td><p>网卡接收、接收队列</p></td>
-<td><p>报文进入数据面。</p></td>
+<td><p>网卡和 RX 队列接收</p></td>
+<td><p>网卡将帧交给数据面。</p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
-<td><p>Flow Steering（物理口启用时）</p></td>
-<td><p>根据支持的封装与流特征选择 worker；单 worker 不产生跨线程分配。</p></td>
+<td><p>物理口 Flow Steering</p></td>
+<td><p>启用且有多个 worker 时，按流选择后续处理线程。</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
-<td><p>以太网与 VLAN 识别</p></td>
-<td><p>按端口、标签和接入配置选择实际二层或三层接口。</p></td>
+<td><p>聚合成员识别、以太网和标签分类</p></td>
+<td><p>确定实际接收的 Eth-Trunk、子接口或交换接入口。</p></td>
 </tr>
 <tr class="row-odd"><td><p>4</p></td>
 <td><p>二层交换或三层路由</p></td>
-<td><p>按下列对应路径处理。</p></td>
+<td><p>进入下列对应路径。</p></td>
 </tr>
 </tbody>
 </table>
@@ -3368,18 +3371,18 @@
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>方向</p></th>
-<th class="head"><p>顺序</p></th>
+<th class="head"><p>正常路径</p></th>
 <th class="head"><p>此时匹配的地址与字段</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>入方向</p></td>
-<td><p><strong>ACL → MQC → TCP MSS → NAT-Policy 入向 → 三层查路</strong></p></td>
-<td><p>ACL、MQC 看到入向 NAT 转换前的地址与端口。</p></td>
+<td><p><strong>浅层重组 → ACL → uRPF → 接口 QoS → MQC → TCP MSS → NAT-Policy 入向 → 目的查路</strong></p></td>
+<td><p>ACL 和 MQC 使用入向 NAT 转换前的字段。接口限速先执行颜色动作，允许通过且已重标记的报文以新 DSCP 进入 MQC。</p></td>
 </tr>
 <tr class="row-odd"><td><p>出方向</p></td>
 <td><p><strong>NAT-Policy 出向 → ACL → MQC → TCP MSS → 接口 QoS → 发送</strong></p></td>
-<td><p>出向 ACL、MQC 看到该出向 NAT 阶段处理后的地址与端口。</p></td>
+<td><p>出向 ACL 和 MQC 看到经过该出向 NAT 阶段后的字段。</p></td>
 </tr>
 </tbody>
 </table>
@@ -3389,14 +3392,14 @@
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>方向</p></th>
-<th class="head"><p>顺序</p></th>
+<th class="head"><p>正常路径</p></th>
 <th class="head"><p>此时匹配的地址与字段</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>入方向</p></td>
-<td><p><strong>ACL → MQC → TCP MSS → 三层查路</strong></p></td>
-<td><p>使用 IPv6 地址、协议与端口；没有 NAT-Policy 阶段。</p></td>
+<td><p><strong>浅层重组 → ACL → uRPF → 接口 QoS → MQC → TCP MSS → 目的查路</strong></p></td>
+<td><p>ACL 和 MQC 处理 IPv6。接口限速改变 DSCP 后，MQC 使用更新后的值。</p></td>
 </tr>
 <tr class="row-odd"><td><p>出方向</p></td>
 <td><p><strong>ACL → MQC → TCP MSS → 接口 QoS → 发送</strong></p></td>
@@ -3404,28 +3407,37 @@
 </tr>
 </tbody>
 </table>
+<p>浅层重组为启用的检查提供分片字段。ARP、组播和本机专用协议报文走下表相应路径。</p>
 </section>
 <section id="ipv4-ipv6">
 <h3>二层 IPv4/IPv6 业务<a class="headerlink" href="#ipv4-ipv6" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>方向</p></th>
-<th class="head"><p>顺序</p></th>
-<th class="head"><p>作用范围</p></th>
+<tr class="row-odd"><th class="head"><p>路径</p></th>
+<th class="head"><p>处理关系</p></th>
+<th class="head"><p>生效条件</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>入方向</p></td>
-<td><p><strong>ACL → MQC → 接口 QoS → MAC 学习/查表与桥接</strong></p></td>
-<td><p>对进入该交换端点的 IP 业务生效；不增加 MSS 或 NAT 阶段。</p></td>
+<tr class="row-even"><td><p>二层入向</p></td>
+<td><p><strong>接口 ACL → MQC → 入向接口 QoS</strong></p></td>
+<td><p>按实际接入口或 VLAN 的绑定处理。</p></td>
 </tr>
-<tr class="row-odd"><td><p>出方向</p></td>
-<td><p><strong>接口 QoS → ACL → MQC → 发送</strong></p></td>
-<td><p>二层出向限速位置与三层出向不同；CAR 与整口限速均启用时会分别执行。</p></td>
+<tr class="row-odd"><td><p>原生桥域监听</p></td>
+<td><p><strong>入向接口 ACL → MQC → IGMP/MLD 组播成员学习</strong></p></td>
+<td><p>被策略丢弃的报告不进入成员表。</p></td>
 </tr>
-<tr class="row-even"><td><p>经本机网关转发</p></td>
-<td><p><strong>二层接入路径 → Vlanif/Vbdif 三层路径 → 二层出接口路径</strong></p></td>
-<td><p>只有实际经过相应绑定位置的阶段才生效；不能把成员口与网关当作同一作用点。</p></td>
+<tr class="row-even"><td><p>二层出向</p></td>
+<td><p><strong>出向接口 QoS → EVPN 出口资格检查 → 接口 ACL → MQC → 发送</strong></p></td>
+<td><p>EVPN DF 与同网段隔离判断适用于相应的多归属流量。</p></td>
+</tr>
+<tr class="row-odd"><td><p>本机网关</p></td>
+<td><p><strong>二层接入 → Vlanif 或 Vbdif 三层处理 → 选定的出向路径</strong></p></td>
+<td><p>若业务从另一个二层成员口发送，按该成员口或 VLAN 的出向绑定继续处理。</p></td>
+</tr>
+<tr class="row-even"><td><p>IPv6 桥接分片</p></td>
+<td><p><strong>按适用的 ACL 处理 → 从首片关联协议和端口 → MQC</strong></p></td>
+<td><p>仅包含相应 IPv6 分片更新且配置需要这些字段的策略启用此阶段。分片按原有边界逐片转发。</p></td>
 </tr>
 </tbody>
 </table>
@@ -3436,23 +3448,23 @@
 <thead>
 <tr class="row-odd"><th class="head"><p>功能</p></th>
 <th class="head"><p>挂载位置</p></th>
-<th class="head"><p>对报文的处理</p></th>
+<th class="head"><p>处理</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>接口入向限速</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">qos</span> <span class="pre">lr</span> <span class="pre">inbound</span></code> 绑定配置接口的 IPv4、IPv6 单播输入路径，位于目的地址查路前</p></td>
-<td><p>按该接口的入向速率限速。与入向 ACL、MQC、MSS 和 NAT 的相对次序按当前数据面节点调度。</p></td>
+<tr class="row-even"><td><p>源地址校验</p></td>
+<td><p>业务三层接口的对应地址族入向</p></td>
+<td><p>默认用入接口所属路由表查询源地址。宽松模式要求源地址可达。严格模式还要求可用的反向路径包含该入接口。</p></td>
 </tr>
-<tr class="row-odd"><td><p>入向 uRPF</p></td>
-<td><p>绑定相应地址族的单播输入路径。正常路径先做 uRPF，再做入向 MSS，IPv4 随后进入入向 NAT</p></td>
-<td><p>在指定路由表中检查源地址的反向路由，默认使用入接口所属路由表。严格模式要求反向路径包含该入接口。</p></td>
+<tr class="row-odd"><td><p>接口入向限速</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">qos</span> <span class="pre">lr</span> <span class="pre">inbound</span></code>，绑定三层物理口或支持的逻辑三层接口</p></td>
+<td><p>按该接口方向限制通过的业务。包含顺序更新的镜像先做 ACL 与 uRPF，再限速。引流报文也经过该入向限速。</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="mqc">
-<h3>MQC 重定向后的报文路径<a class="headerlink" href="#mqc" title="Link to this heading"></a></h3>
+<span id="mqc-redirect-path"></span><h3>MQC 重定向后的报文路径<a class="headerlink" href="#mqc" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>命中动作</p></th>
@@ -3461,13 +3473,13 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">permit</span></code></p></td>
-<td><p>沿原路径进入后续阶段。</p></td>
+<td><p>沿原路径执行后续策略和转发。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deny</span></code> 或 CAR 丢弃</p></td>
 <td><p>结束本报文的处理。</p></td>
 </tr>
-<tr class="row-even"><td><p>重定向到指定下一跳、接口或 VPN</p></td>
-<td><p>进入对应的下一跳、接口邻接或目标 VPN 查表节点，跳过原入向路径剩余的 MSS 和 IPv4 NAT。报文进入所选接口的普通三层出向路径时，执行该出口绑定的策略。</p></td>
+<tr class="row-even"><td><p>重定向到下一跳、接口或 VPN</p></td>
+<td><p>成功引流后进入相应的邻接或目标 VPN 查路，跳过原入向路径余下的 TCP MSS 和 IPv4 NAT。若进入所选接口的普通三层出向路径，仍执行该出口策略。</p></td>
 </tr>
 </tbody>
 </table>
@@ -3481,14 +3493,17 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>VLAN、成员口、网关</p></td>
-<td><p>各自在绑定点生效。同一报文经过多个绑定点时，可能被多次分类或限速。</p></td>
+<tr class="row-even"><td><p>交换端口、VLAN、网关</p></td>
+<td><p>用交换端口或 VLAN 处理二层业务。用 Vlanif/Vbdif 处理实际交给本机网关的路由业务。</p></td>
 </tr>
-<tr class="row-odd"><td><p>物理接口与三层 Tunnel</p></td>
-<td><p>物理口匹配隧道外层，三层 Tunnel 按实际经过的内层报文匹配。</p></td>
+<tr class="row-odd"><td><p>物理接口和三层 Tunnel</p></td>
+<td><p>物理口处理外层报文。Tunnel 处理经过该接口的内层报文。</p></td>
 </tr>
-<tr class="row-even"><td><p>Control-Plane Policy</p></td>
-<td><p>作用于 Linux 的 input、forward、output 路径。VPP 过境转发由相应业务接口的 ACL 处理。</p></td>
+<tr class="row-even"><td><p>本机 IPv6 RA/ND 与单播 VRRP</p></td>
+<td><p>进入本机协议处理前，按该报文的实际接收路径应用适用的接口策略。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../07-policy/control-plane-policy/"><span class="std std-doc">Control-Plane Policy</span></a></p></td>
+<td><p>只检查经过 Linux 的本机收发和 Linux 转发业务。VPP 直接转发的过境报文使用其业务接口策略。</p></td>
 </tr>
 </tbody>
 </table>
@@ -3504,16 +3519,16 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>仅允许、丢弃、标记或重定向</p></td>
-<td><p>执行该动作；丢弃结束，允许或标记继续，重定向改变路径。</p></td>
+<td><p>执行该动作。允许或标记后继续，丢弃后结束，重定向后改变路径。</p></td>
 </tr>
 <tr class="row-odd"><td><p>CAR 与其他动作组合</p></td>
-<td><p><strong>CAR 判色 → 按颜色放行/丢弃 → 行为 DSCP 重标记 → 颜色 DSCP 重标记 → deny 或重定向 → 正常继续</strong></p></td>
+<td><p><strong>CAR 判色 → 按颜色放行或丢弃 → 行为 DSCP 重标记 → 颜色 DSCP 重标记 → deny 或重定向 → 正常继续</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>CAR 判定为丢弃</p></td>
-<td><p>立即丢弃，不继续后面的标记与重定向。</p></td>
+<td><p>立即结束本报文的处理。</p></td>
 </tr>
 <tr class="row-odd"><td><p>行为 DSCP 与颜色 DSCP 都配置</p></td>
-<td><p>同一报文后执行的颜色 DSCP 值覆盖前一次标记。</p></td>
+<td><p>后执行的颜色 DSCP 值作为报文的最终 DSCP。</p></td>
 </tr>
 </tbody>
 </table>
@@ -3522,68 +3537,101 @@
 <h2>配置与业务核对<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>要核对的内容</p></th>
-<th class="head"><p>产品查询</p></th>
-<th class="head"><p>对应实际案例</p></th>
+<tr class="row-odd"><th class="head"><p>核对内容</p></th>
+<th class="head"><p>命令或验证方法</p></th>
+<th class="head"><p>对应功能</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>模式、地址和接口状态</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span> <span class="pre">Ethernet0</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">interface</span> <span class="pre">brief</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span> <span class="pre">Ethernet0</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">interface</span> <span class="pre">brief</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">interface</span> <span class="pre">brief</span></code></p></td>
 <td><p><a class="reference internal" href="../../03-interfaces-l2/physical-interfaces/"><span class="std std-doc">物理接口</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>ACL 的匹配与方向</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">acl</span> <span class="pre">all</span></code>、接口配置</p></td>
+<tr class="row-odd"><td><p>ACL 规则与方向</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">acl</span> <span class="pre">all</span></code>，并在对应接口用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">this</span></code> 查看绑定</p></td>
 <td><p><a class="reference internal" href="../../07-policy/acl/"><span class="std std-doc">ACL</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>分类、行为与策略引用</p></td>
+<tr class="row-even"><td><p>uRPF 与回程</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">urpf</span></code>，并查询相应地址族及 VPN 的源地址路由</p></td>
+<td><p><a class="reference internal" href="../../04-ip-routing/urpf/"><span class="std std-doc">uRPF</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>限速与流量</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">current-configuration</span> <span class="pre">|</span> <span class="pre">include</span> <span class="pre">qos</span> <span class="pre">lr</span></code>，从绑定方向发送可持续的业务流</p></td>
+<td><p><a class="reference internal" href="../../07-policy/interface-qos/"><span class="std std-doc">接口限速</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>分类、行为和策略</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">traffic</span> <span class="pre">classifier</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">traffic</span> <span class="pre">behavior</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">traffic</span> <span class="pre">policy</span></code></p></td>
 <td><p><a class="reference internal" href="../../07-policy/mqc/cases/"><span class="std std-doc">MQC 配置案例</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>NAT 会话与实际地址</p></td>
+<tr class="row-odd"><td><p>NAT 会话与实际映射</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">nat-policy</span> <span class="pre">sessions</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">nat-policy</span> <span class="pre">statistics</span></code></p></td>
 <td><p><a class="reference internal" href="../../07-policy/nat/"><span class="std std-doc">NAT 策略</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>TCP 握手的 MSS</p></td>
-<td><p>接口配置与两端新 TCP 连接</p></td>
-<td><p><a class="reference internal" href="../../07-policy/tcp-mss/"><span class="std std-doc">TCP MSS 案例</span></a></p></td>
+<td><p>用新建 TCP 连接检查 SYN 通告的值</p></td>
+<td><p><a class="reference internal" href="../../07-policy/tcp-mss/"><span class="std std-doc">TCP MSS</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>worker 分流</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">flow-steering</span> <span class="pre">interface</span> <span class="pre">Ethernet0</span></code></p></td>
-<td><p>同时检查 worker 数量和接收接口，不用它判断路由出口。</p></td>
+<tr class="row-odd"><td><p>接收侧分流</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">flow-steering</span> <span class="pre">interface</span> <span class="pre">Ethernet0</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span></code></p></td>
+<td><p><a class="reference internal" href="../../03-interfaces-l2/flow-steering/"><span class="std std-doc">Flow Steering</span></a></p></td>
 </tr>
 </tbody>
 </table>
-<p>查询语法及可选参数以设备 <code class="docutils literal notranslate"><span class="pre">?</span></code> 为准。表中是核对入口，不是新采集的回显。实际结果保留在链接案例中；组合策略必须同时验证命中流、未命中流、出口抓包和撤销后的恢复。</p>
 </section>
 <section id="id8">
 <h2>注意事项<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>场景</p></th>
-<th class="head"><p>要求</p></th>
+<th class="head"><p>操作</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>二层/三层切换</p></td>
-<td><p>先规划地址、VPN、VLAN 和网关迁移，再提交；切换会改变可用命令和业务路径。</p></td>
+<tr class="row-even"><td><p>改变二层或三层模式</p></td>
+<td><p>先规划地址、VPN、VLAN 与网关的迁移，再提交接口变更。</p></td>
 </tr>
 <tr class="row-odd"><td><p>聚合成员</p></td>
-<td><p>交换与路由属性按 Eth-Trunk 的角色配置，避免把成员口作为独立网关。</p></td>
+<td><p>在 Eth-Trunk 配置交换或路由业务，在实际收包物理口配置 Flow Steering。</p></td>
 </tr>
-<tr class="row-even"><td><p>多处限速</p></td>
-<td><p>接口 QoS 与 MQC CAR 是独立限速，不会自动合并成一个速率。</p></td>
+<tr class="row-even"><td><p>同一路径多处限速</p></td>
+<td><p>分别核对入口、出口和网关的限速方向。要按某类业务限速时，选用相应的 MQC 分类和 CAR。</p></td>
 </tr>
-<tr class="row-odd"><td><p>修改规则</p></td>
-<td><p>先对照匹配字段所处的 NAT 前后位置，用新连接和负对照验证。</p></td>
+<tr class="row-odd"><td><p>修改 NAT 前后的策略</p></td>
+<td><p>用新连接分别核对 NAT 前后的地址与端口。</p></td>
 </tr>
 <tr class="row-even"><td><p>保存与恢复</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">commit</span></code> 激活配置，业务验证通过后 <code class="docutils literal notranslate"><span class="pre">save</span></code>；重启后重新核对接口模式、策略与转发。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">commit</span></code> 激活配置，确认转发后执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">接口功能特性</a><ul>
+<li><a class="reference internal" href="#id2">二层与三层功能范围</a></li>
+<li><a class="reference internal" href="#interface-packet-order">处理顺序</a><ul>
+<li><a class="reference internal" href="#receive-interface-selection">接收与接口识别</a></li>
+<li><a class="reference internal" href="#ipv4">三层 IPv4</a></li>
+<li><a class="reference internal" href="#ipv6">三层 IPv6</a></li>
+<li><a class="reference internal" href="#ipv4-ipv6">二层 IPv4/IPv6 业务</a></li>
+<li><a class="reference internal" href="#id5">三层入向限速与源地址校验</a></li>
+<li><a class="reference internal" href="#mqc">MQC 重定向后的报文路径</a></li>
+<li><a class="reference internal" href="#vlan">VLAN、隧道与本机策略的绑定点</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id6">MQC 行为内的动作顺序</a></li>
+<li><a class="reference internal" href="#id7">配置与业务核对</a></li>
+<li><a class="reference internal" href="#id8">注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

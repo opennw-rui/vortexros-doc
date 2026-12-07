@@ -9,7 +9,7 @@
   <title>本机出口策略、集合、限速与规则恢复 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/control-plane-policy/cases/output-sets-repair/" />
@@ -3254,6 +3254,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="id1">
 <h1>本机出口策略、集合、限速与规则恢复<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
@@ -3447,6 +3450,30 @@ Matched                               2              208
 <p>执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">control-plane</span> <span class="pre">policy</span> <span class="pre">ip</span></code>、<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">control-plane</span> <span class="pre">policy</span> <span class="pre">ipv6</span></code> 后提交。两种地址族分别 2 发 2 收，恢复访问。引用的地址集、端口集不会随策略自动删除，确认无其他引用后再删除。计数在规则重建后重新起算。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">本机出口策略、集合、限速与规则恢复</a><ul>
+<li><a class="reference internal" href="#id2">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id3">完整配置</a></li>
+<li><a class="reference internal" href="#id4">动作切换与实测</a><ul>
+<li><a class="reference internal" href="#ipv4-drop">IPv4 drop</a></li>
+<li><a class="reference internal" href="#ipv4-reject">IPv4 reject</a></li>
+<li><a class="reference internal" href="#ipv4-limit">IPv4 limit</a></li>
+<li><a class="reference internal" href="#ipv6-drop">IPv6 drop</a></li>
+<li><a class="reference internal" href="#ipv6-reject">IPv6 reject</a></li>
+<li><a class="reference internal" href="#ipv6-limit">IPv6 limit</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">定时恢复与撤销</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

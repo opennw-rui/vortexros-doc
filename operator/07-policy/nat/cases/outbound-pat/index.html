@@ -9,7 +9,7 @@
   <title>使用地址池进行 PAT &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/nat/cases/outbound-pat/" />
@@ -3254,6 +3254,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="pat">
 <h1>使用地址池进行 PAT<a class="headerlink" href="#pat" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3373,6 +3376,22 @@ PUBLIC  203.0.113.10/32  20000-65535
 <p>统计默认关闭，本例显式执行 <code class="docutils literal notranslate"><span class="pre">statistic</span> <span class="pre">enable</span></code>。需要重新观察命中时，可执行 <code class="docutils literal notranslate"><span class="pre">clear</span> <span class="pre">nat-policy</span> <span class="pre">counters</span></code>，确认后重建业务，再执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">nat-policy</span> <span class="pre">statistics</span> <span class="pre">name</span> <span class="pre">INTERNET</span></code>。已有连接按会话状态处理，规则热改后的验证应另建新连接。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">使用地址池进行 PAT</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整配置</a></li>
+<li><a class="reference internal" href="#display">Display 实测结果</a></li>
+<li><a class="reference internal" href="#id3">撤销和统计</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

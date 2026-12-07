@@ -9,7 +9,7 @@
   <title>扩展匹配与 Link 策略 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/control-plane-policy/extended-matches/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="link">
 <h1>扩展匹配与 Link 策略<a class="headerlink" href="#link" title="Link to this heading"></a></h1>
 <p>本页适用于提供 <code class="docutils literal notranslate"><span class="pre">control-plane</span> <span class="pre">policy</span> <span class="pre">link</span></code>、协议专属字段和 <code class="docutils literal notranslate"><span class="pre">rule</span> <span class="pre">...</span> <span class="pre">renumber</span> <span class="pre">...</span></code> 的软件。使用前需确认设备已安装包含这些扩展的软件包。先通过设备 <code class="docutils literal notranslate"><span class="pre">?</span></code> 核对可用命令；IPv4/IPv6 的原有 input、forward、output 过滤语义不变。</p>
@@ -3350,6 +3353,23 @@ Matched                               1               42
 <p>Link 可绑定到受管的 Linux 以太网及对应的 LCP TAP。TUN 和回环接口不承载以太网帧。没有可绑定接口时显示 <code class="docutils literal notranslate"><span class="pre">Unbound</span></code>。排查策略时结合 ingress 规则计数和接收端结果，AF_PACKET 抓包可能先于 ingress 策略收到副本。撤销 Link 规则与链尾丢弃后解除挂接。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">扩展匹配与 Link 策略</a><ul>
+<li><a class="reference internal" href="#id1">功能介绍</a></li>
+<li><a class="reference internal" href="#id2">多值、集合与排除条件</a></li>
+<li><a class="reference internal" href="#id3">接口与方向</a></li>
+<li><a class="reference internal" href="#id4">规则顺序、限速与统计</a></li>
+<li><a class="reference internal" href="#id5">注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

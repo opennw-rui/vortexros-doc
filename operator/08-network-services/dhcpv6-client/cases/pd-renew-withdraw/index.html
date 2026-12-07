@@ -9,7 +9,7 @@
   <title>PD-only 自动续租与服务端撤销前缀 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/08-network-services/dhcpv6-client/cases/pd-renew-withdraw/" />
@@ -3256,6 +3256,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="pd-only">
 <h1>PD-only 自动续租与服务端撤销前缀<a class="headerlink" href="#pd-only" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3389,6 +3392,27 @@ Output: 0 packets, 0 bytes
 <p>多 IA 申请可能部分成功，不能用某个 IA 的失败直接覆盖其他 IA 的有效结果。本例专门覆盖仅 IA_PD 的自动续租和零寿命撤销；普通地址租约、客户端主动停用和中继分别参见对应案例。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">PD-only 自动续租与服务端撤销前缀</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">客户端完整配置</a></li>
+<li><a class="reference internal" href="#id3">服务端配置与撤销方法</a></li>
+<li><a class="reference internal" href="#id4">实测结果</a><ul>
+<li><a class="reference internal" href="#id5">有效租约期间</a></li>
+<li><a class="reference internal" href="#reply">收到零寿命 Reply 后</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id6">注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

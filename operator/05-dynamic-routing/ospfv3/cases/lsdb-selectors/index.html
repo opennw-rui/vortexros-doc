@@ -9,7 +9,7 @@
   <title>按区域、发布者和类型查询 OSPFv3 LSDB &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/ospfv3/cases/lsdb-selectors/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="ospfv3-lsdb">
 <h1>按区域、发布者和类型查询 OSPFv3 LSDB<a class="headerlink" href="#ospfv3-lsdb" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3350,6 +3353,22 @@ rtt min/avg/max/mdev = 0.840/1.059/1.426/0.260 ms
 <p><code class="docutils literal notranslate"><span class="pre">external</span></code> 选择 AS 作用域的外部 LSA，不与 area 组合。<code class="docutils literal notranslate"><span class="pre">nssa</span></code> 选择区域作用域的 Type-7；两者用途不同。Link State ID 是 IPv4 格式的标识，不能填 IPv6 目的地址。实测两轮查询均区分命中、排除和空结果，帮助与 Tab 也按相同作用域选择后续参数。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">按区域、发布者和类型查询 OSPFv3 LSDB</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与条件</a></li>
+<li><a class="reference internal" href="#id2">完整配置</a></li>
+<li><a class="reference internal" href="#id3">实际查询</a></li>
+<li><a class="reference internal" href="#id4">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

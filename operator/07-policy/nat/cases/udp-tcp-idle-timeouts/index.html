@@ -9,7 +9,7 @@
   <title>UDP 空闲回收与 TCP 活动、关闭超时 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/nat/cases/udp-tcp-idle-timeouts/" />
@@ -3254,6 +3254,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="udp-tcp">
 <h1>UDP 空闲回收与 TCP 活动、关闭超时<a class="headerlink" href="#udp-tcp" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3415,6 +3418,29 @@ return
 <p>未写 protocol 的规则按默认不限制协议处理，等效于 protocol any。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">UDP 空闲回收与 TCP 活动、关闭超时</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整配置</a></li>
+<li><a class="reference internal" href="#display">Display 实测结果</a><ul>
+<li><a class="reference internal" href="#udp">UDP 活动时</a></li>
+<li><a class="reference internal" href="#id3">UDP 空闲超过超时后</a></li>
+<li><a class="reference internal" href="#tcp">持续读写的 TCP 连接</a></li>
+<li><a class="reference internal" href="#id4">TCP 关闭并回收后</a></li>
+<li><a class="reference internal" href="#id5">恢复全局默认值后</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id6">恢复与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

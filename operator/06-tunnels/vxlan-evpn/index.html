@@ -9,7 +9,7 @@
   <title>BGP EVPN 与动态 VXLAN &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/06-tunnels/vxlan-evpn/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="bgp-evpn-vxlan">
 <span id="section-operator-06-tunnels-vxlan-evpn-1"></span><h1>BGP EVPN 与动态 VXLAN<a class="headerlink" href="#bgp-evpn-vxlan" title="Link to this heading"></a></h1>
 <p><span id="overview"></span></p>
@@ -3268,7 +3271,7 @@
 <span id="id2"></span><h2>配置与验证<a class="headerlink" href="#section-operator-06-tunnels-vxlan-evpn-3" title="Link to this heading"></a></h2>
 <section id="case-conditions-06-tunnels-vxlan-evpn">
 <span id="id3"></span><h3>配置条件<a class="headerlink" href="#case-conditions-06-tunnels-vxlan-evpn" title="Link to this heading"></a></h3>
-<p>先配置两端底层接口、BGP EVPN 邻居和 VTEP 源。两个站点的 VNI 与 RT 相同，RD 分别配置。</p>
+<p>先配置两端底层接口、BGP EVPN 邻居和 VTEP 源。两个站点的 VNI 与 RT 相同，RD 分别配置。静态远端可在同一 NVE 并存，完全重合的端点按<a class="reference internal" href="../vxlan-static/#section-operator-06-tunnels-vxlan-static-4"><span class="std std-ref">静态 VXLAN</span></a>的优先顺序转发。若 Type-2 路由存在而隧道显示 <code class="docutils literal notranslate"><span class="pre">static</span></code>，按实际选中的隧道及桥域 MAC 项核对。</p>
 <p><a class="reference internal" href="../../../examples/06-tunnels-vxlan-evpn/"><span class="std std-doc">查看配置案例</span></a>：拓扑、完整配置、Display 实测结果与撤销步骤。</p>
 </section>
 <section id="case-verification-06-tunnels-vxlan-evpn">
@@ -3377,6 +3380,28 @@ Total items displayed = 2
 <p data-legacy-id="mac-ip" class="manual-previous-section" data-section-moved><a href="cases/example-3/">桥域隔离、组播订阅与 MAC/IP 迁移</a></p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">BGP EVPN 与动态 VXLAN</a><ul>
+<li><a class="reference internal" href="#section-operator-06-tunnels-vxlan-evpn-2">工作原理</a></li>
+<li><a class="reference internal" href="#section-operator-06-tunnels-vxlan-evpn-3">配置与验证</a><ul>
+<li><a class="reference internal" href="#case-conditions-06-tunnels-vxlan-evpn">配置条件</a></li>
+<li><a class="reference internal" href="#case-verification-06-tunnels-vxlan-evpn">通用验证</a></li>
+<li><a class="reference internal" href="#recorded-result-06-tunnels-vxlan-evpn">运行查询实测节选</a></li>
+<li><a class="reference internal" href="#vxlan-mac">动态 VXLAN 隧道和实际 MAC 学习</a></li>
+<li><a class="reference internal" href="#vni">两个二层 VNI 的独立撤销</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#section-operator-06-tunnels-vxlan-evpn-5">注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

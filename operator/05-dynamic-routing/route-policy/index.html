@@ -9,7 +9,7 @@
   <title>前缀列表与路由策略 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/route-policy/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="section-operator-05-dynamic-routing-route-policy-1">
 <span id="id1"></span><h1>前缀列表与路由策略<a class="headerlink" href="#section-operator-05-dynamic-routing-route-policy-1" title="Link to this heading"></a></h1>
 <p><span id="overview"></span></p>
@@ -3672,6 +3675,41 @@ return
 <p>确认策略未删除要保留的 AS，再检查目的前缀可达。使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">apply</span> <span class="pre">as-path</span> <span class="pre">exclude</span></code> 撤销排除，节点的前置动作仍可独立配置。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">前缀列表与路由策略</a><ul>
+<li><a class="reference internal" href="#section-operator-05-dynamic-routing-route-policy-2">工作原理</a><ul>
+<li><a class="reference internal" href="#id3">列表、策略节点与引用方向</a></li>
+<li><a class="reference internal" href="#if-match">支持的 if-match 条件</a></li>
+<li><a class="reference internal" href="#apply">支持的 apply 动作</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#section-operator-05-dynamic-routing-route-policy-3">配置与验证</a><ul>
+<li><a class="reference internal" href="#section-operator-05-dynamic-routing-route-policy-4">操作流程</a></li>
+<li><a class="reference internal" href="#case-conditions-05-dynamic-routing-route-policy">配置条件</a></li>
+<li><a class="reference internal" href="#section-operator-05-dynamic-routing-route-policy-5">配置步骤</a></li>
+<li><a class="reference internal" href="#case-verification-05-dynamic-routing-route-policy">验证方法</a></li>
+<li><a class="reference internal" href="#section-operator-05-dynamic-routing-route-policy-6">运行查询实测节选</a></li>
+<li><a class="reference internal" href="#bgp">按 BGP 下一跳匹配</a></li>
+<li><a class="reference internal" href="#bgp-route-target">为 BGP 路由追加 Route Target</a></li>
+<li><a class="reference internal" href="#id10">删除指定的大团体</a></li>
+<li><a class="reference internal" href="#no-export-subconfed">设置 NO_EXPORT_SUBCONFED 团体</a></li>
+<li><a class="reference internal" href="#id11">在许可后继续检查节点</a></li>
+<li><a class="reference internal" href="#id12">查看 BGP 策略节点评估次数</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id13">注意事项</a></li>
+<li><a class="reference internal" href="#id14">从 BGP 路径删除指定扩展团体</a></li>
+<li><a class="reference internal" href="#ebgp-as">排除 eBGP 路径中的指定 AS</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

@@ -9,7 +9,7 @@
   <title>接口与 VLAN 应用 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/mqc/policy-attachment/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="vlan">
 <h1>接口与 VLAN 应用<a class="headerlink" href="#vlan" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3262,7 +3265,7 @@
 <section id="id2">
 <h2>工作原理<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>在 <code class="docutils literal notranslate"><span class="pre">traffic</span> <span class="pre">policy</span> <span class="pre">NAME</span></code> 下用 <code class="docutils literal notranslate"><span class="pre">classifier</span> <span class="pre">C</span> <span class="pre">behavior</span> <span class="pre">B</span> <span class="pre">precedence</span> <span class="pre">N</span></code> 建立策略项。较小的 precedence 优先。分类器和行为必须已经存在，修改被引用对象会影响已有绑定。</p>
-<p>接口视图使用 <code class="docutils literal notranslate"><span class="pre">traffic-policy</span> <span class="pre">NAME</span> <span class="pre">inbound</span></code> 或 <code class="docutils literal notranslate"><span class="pre">outbound</span></code>；VLAN 视图的绑定作用于该 VLAN 当前有效成员，与 Vlanif 网关绑定是不同位置。应用到二层成员和三层网关时，应明确报文会经过哪些策略位置。</p>
+<p>接口视图用 <code class="docutils literal notranslate"><span class="pre">traffic-policy</span> <span class="pre">NAME</span> <span class="pre">inbound</span></code> 或 <code class="docutils literal notranslate"><span class="pre">traffic-policy</span> <span class="pre">NAME</span> <span class="pre">outbound</span></code>。VLAN 视图的策略作用于该 VLAN 的有效交换成员，Vlanif 策略只处理经过本机三层网关的报文。若报文经过多个已绑定位置，各处分别分类。接口 ACL、MQC、整口限速和 NAT 的先后见<a class="reference internal" href="../../../interfaces/features/#interface-packet-order"><span class="std std-ref">接口功能特性</span></a>。</p>
 </section>
 <section id="id3">
 <h2>配置与验证<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -3279,6 +3282,22 @@ display current-configuration configuration vlan
 <p><code class="docutils literal notranslate"><span class="pre">inbound</span></code> 和 <code class="docutils literal notranslate"><span class="pre">outbound</span></code> 相对设备的转发方向。根据报文经过的物理口、子接口、Vlanif、Vbdif 或三层隧道选择策略应用位置。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">接口与 VLAN 应用</a><ul>
+<li><a class="reference internal" href="#id1">功能介绍</a></li>
+<li><a class="reference internal" href="#id2">工作原理</a></li>
+<li><a class="reference internal" href="#id3">配置与验证</a></li>
+<li><a class="reference internal" href="#id4">注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

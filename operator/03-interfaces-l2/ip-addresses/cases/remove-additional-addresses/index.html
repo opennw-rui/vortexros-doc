@@ -9,7 +9,7 @@
   <title>附加 IPv4、IPv6 地址的增加与撤销 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/03-interfaces-l2/ip-addresses/cases/remove-additional-addresses/" />
@@ -3254,6 +3254,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="ipv4ipv6">
 <h1>附加 IPv4、IPv6 地址的增加与撤销<a class="headerlink" href="#ipv4ipv6" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3464,6 +3467,28 @@ PING 2001:db8:110::1 (2001:db8:110::1) 56 data bytes
 <p>IPv4 附加地址使用 <code class="docutils literal notranslate"><span class="pre">sub</span></code>，多个 IPv6 地址逐条使用 <code class="docutils literal notranslate"><span class="pre">ipv6</span> <span class="pre">address</span></code> 配置。删除单条附加地址后，在接口详细信息中确认主地址、其他附加地址及 IPv6 链路本地地址仍在，再探测保留的地址。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">附加 IPv4、IPv6 地址的增加与撤销</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整配置与操作</a></li>
+<li><a class="reference internal" href="#id3">实测结果</a><ul>
+<li><a class="reference internal" href="#r2">附加地址已配置 · R2</a></li>
+<li><a class="reference internal" href="#r1">附加地址已配置 · R1</a></li>
+<li><a class="reference internal" href="#id4">附加地址已删除 · R1</a></li>
+<li><a class="reference internal" href="#id5">附加地址已删除 · R2</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id6">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

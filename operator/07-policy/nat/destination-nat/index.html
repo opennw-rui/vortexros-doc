@@ -9,7 +9,7 @@
   <title>目的 NAT 与端口发布 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/nat/destination-nat/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="nat">
 <h1>目的 NAT 与端口发布<a class="headerlink" href="#nat" title="Link to this heading"></a></h1>
 <p>DNAT 将客户端访问的目的地址改为真实服务器地址，需要时同时修改目的端口。</p>
@@ -3290,6 +3293,19 @@
 <p>使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">nat-policy</span> <span class="pre">configuration</span></code> 核对匹配及转换目标，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">nat-policy</span> <span class="pre">sessions</span></code> 对照原始和转换五元组，并在真实服务端抓包。服务监听、转换后路由和返回路径缺少任何一项，都可能造成命中转换规则但无法完成连接。本页给出原理与验证方法，完整 PAT 案例位于 <a class="reference internal" href="../../../../examples/07-policy-nat/"><span class="std std-doc">NAT 配置案例目录</span></a>。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">目的 NAT 与端口发布</a><ul>
+<li><a class="reference internal" href="#id1">查询与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

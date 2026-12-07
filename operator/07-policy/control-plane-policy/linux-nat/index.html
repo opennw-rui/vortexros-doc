@@ -9,7 +9,7 @@
   <title>Linux NAT &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/control-plane-policy/linux-nat/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="linux-nat">
 <h1>Linux NAT<a class="headerlink" href="#linux-nat" title="Link to this heading"></a></h1>
 <p>此功能需要设备提供 <code class="docutils literal notranslate"><span class="pre">chain</span> <span class="pre">prerouting</span></code> 和 <code class="docutils literal notranslate"><span class="pre">chain</span> <span class="pre">postrouting</span></code>。使用前需确认设备已安装包含这些命令的软件包。它处理 Linux 收发和转发路径，VPP 中的 NAT-Policy 使用其原有配置。</p>
@@ -3343,6 +3346,23 @@ display control-plane policy ipv6 statistics chain prerouting
 <p><a class="reference internal" href="../cases/linux-dual-stack-nat/"><span class="std std-doc">完整配置、拓扑与实测结果</span></a></p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">Linux NAT</a><ul>
+<li><a class="reference internal" href="#id1">功能介绍与处理顺序</a></li>
+<li><a class="reference internal" href="#id2">配置</a></li>
+<li><a class="reference internal" href="#id3">有状态转换与无状态过滤</a></li>
+<li><a class="reference internal" href="#id4">查询与统计</a></li>
+<li><a class="reference internal" href="#id5">注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

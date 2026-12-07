@@ -9,7 +9,7 @@
   <title>同号 VLAN 与独立桥域的网关状态 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/03-interfaces-l2/bridge-domain/cases/same-number-gateway-states/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="vlan">
 <h1>同号 VLAN 与独立桥域的网关状态<a class="headerlink" href="#vlan" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -4054,6 +4057,29 @@ Dataplane statistics:
 <p>同号普通 VLAN 与独立 BD 不自动互联。最后一个有效成员关闭后，仅对应网关的协议状态 Down，另一网关仍 Up；恢复成员后对应协议状态 Up。日志按最新在前显示，结合接口字段定位。撤销先删除成员关联和网关地址，再删除网关及不再使用的 VLAN / BD。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">同号 VLAN 与独立桥域的网关状态</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整配置与操作</a></li>
+<li><a class="reference internal" href="#id3">实测结果</a><ul>
+<li><a class="reference internal" href="#r1">两个独立网关 · R1</a></li>
+<li><a class="reference internal" href="#vlanif100-r1">Vlanif100 最后成员关闭 · R1</a></li>
+<li><a class="reference internal" href="#id4">Vlanif100 恢复 · R1</a></li>
+<li><a class="reference internal" href="#vbdif100-r1">Vbdif100 最后成员关闭 · R1</a></li>
+<li><a class="reference internal" href="#id5">Vbdif100 恢复 · R1</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id6">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

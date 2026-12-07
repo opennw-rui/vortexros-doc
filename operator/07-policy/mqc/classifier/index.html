@@ -9,7 +9,7 @@
   <title>流分类 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/mqc/classifier/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="id1">
 <h1>流分类<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
@@ -3284,7 +3287,7 @@
 </tr>
 <tr class="row-odd"><td><p>IP 协议号</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">protocol-number</span> <span class="pre">6</span></code></p></td>
-<td><p>例如 TCP6、UDP17；不是端口号。</p></td>
+<td><p>常用值为 TCP 6、UDP 17、ICMPv6 58。</p></td>
 </tr>
 <tr class="row-even"><td><p>地址前缀</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">source-ip</span> <span class="pre">192.0.2.0/24</span></code>、<code class="docutils literal notranslate"><span class="pre">if-match</span> <span class="pre">destination-ip</span> <span class="pre">198.51.100.0/24</span></code></p></td>
@@ -3324,6 +3327,8 @@
 </tr>
 </tbody>
 </table>
+<p>使用包含 IPv6 协议识别更新的数据面时，协议号条件使用可解析的上层协议。带 Hop-by-Hop 头的 MLDv2 报告仍可按 ICMPv6 58 匹配。IPv6 扩展头检查限于报文首缓冲区及从 IPv6 头起算的 256 字节。超过范围或不能到达上层头时，协议号条件无法命中。</p>
+<p>桥接分片需要协议或端口匹配时，从首片取得这些字段。首片到达前，先到的后续分片只在已有等待范围内保留。设备转发的是原始分片。</p>
 </section>
 <section id="id4">
 <h2>配置与验证<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
@@ -3339,6 +3344,22 @@ display current-configuration configuration traffic classifier WEB-CLASS
 <p>在分类器中用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">if-match</span> <span class="pre">destination-port</span></code> 等命令撤销对应条件，再录入新条件并 <code class="docutils literal notranslate"><span class="pre">commit</span></code>。对象有策略引用时，先解除引用再删除整个分类器。ACL 热改不要求先解绑策略，提交后用新流复查。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">流分类</a><ul>
+<li><a class="reference internal" href="#id2">功能介绍</a></li>
+<li><a class="reference internal" href="#id3">工作原理</a></li>
+<li><a class="reference internal" href="#id4">配置与验证</a></li>
+<li><a class="reference internal" href="#id5">注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

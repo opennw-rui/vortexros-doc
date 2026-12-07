@@ -9,7 +9,7 @@
   <title>按类型筛选 EVPN 路由 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/route-policy/cases/evpn-route-types/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="evpn">
 <h1>按类型筛选 EVPN 路由<a class="headerlink" href="#evpn" title="Link to this heading"></a></h1>
 <p>在 EVPN 邻居或邻居组上应用路由策略，可以按 EVPN 路由类型控制接收或发送。每个策略节点匹配一种类型。为多种类型设置不同动作时使用多个节点。未命中允许节点的路由不会通过该策略。</p>
@@ -3382,6 +3385,20 @@ R1 Vbdif2222 网关 198.19.222.1/24
 <p>在 R1 的 EVPN 地址族执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">peer</span> <span class="pre">198.18.222.2</span> <span class="pre">route-policy</span> <span class="pre">QA-EVPN-TYPES</span> <span class="pre">export</span></code> 并提交，R2 两类各收到一条。在 R2 使用相同的 Type-3 策略并通过 <code class="docutils literal notranslate"><span class="pre">peer</span> <span class="pre">198.18.222.1</span> <span class="pre">route-policy</span> <span class="pre">QA-EVPN-TYPES</span> <span class="pre">import</span></code> 绑定时，R2 自己筛选接收路由。配置和绑定可保存并回放。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">按类型筛选 EVPN 路由</a><ul>
+<li><a class="reference internal" href="#id1">拓扑和配置</a></li>
+<li><a class="reference internal" href="#id2">验证</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

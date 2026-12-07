@@ -9,7 +9,7 @@
   <title>NBMA 静态邻居 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/ospf/cases/nbma-static-neighbors/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="nbma">
 <h1>NBMA 静态邻居<a class="headerlink" href="#nbma" title="Link to this heading"></a></h1>
 <section id="id1">
@@ -3357,6 +3360,22 @@ OSPF Process 1 with Router ID 227.0.0.2
 <p>在两端的 OSPF 进程视图使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">peer</span></code> 加对端 IPv4 地址，分别提交。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">current-configuration</span></code> 检查静态邻居条目已消失。已有邻接可能继续交换 Hello。待两端 OSPFv2 接口重新启用时，未配置静态邻居的链路无法从空状态建立邻接。补回静态邻居后，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">peer</span></code> 确认恢复 Full。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">NBMA 静态邻居</a><ul>
+<li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id2">完整配置</a></li>
+<li><a class="reference internal" href="#id3">验证邻接与转发</a></li>
+<li><a class="reference internal" href="#id4">撤销静态邻居</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

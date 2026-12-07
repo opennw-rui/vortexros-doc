@@ -9,7 +9,7 @@
   <title>上联接口模式与三节点租约 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/08-network-services/dhcpv6-relay/cases/example-2/" />
@@ -3256,6 +3256,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="id1">
 <h1>上联接口模式与三节点租约<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
@@ -3324,6 +3327,22 @@ ping ipv6 -n -c 3 -t 1000 2001:db8:252:23::1
 <p>本例 <code class="docutils literal notranslate"><span class="pre">dhcpv6</span> <span class="pre">relay</span> <span class="pre">interface</span> <span class="pre">Ethernet0</span></code> 使用服务器侧三层上联传递请求，不需要为二层口增加单独的 DHCPv6 路径。DHCPv6 分配地址，默认路由仍需 RA 或显式配置。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">上联接口模式与三节点租约</a><ul>
+<li><a class="reference internal" href="#id2">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id3">完整配置</a></li>
+<li><a class="reference internal" href="#display">Display 实测结果</a></li>
+<li><a class="reference internal" href="#id4">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

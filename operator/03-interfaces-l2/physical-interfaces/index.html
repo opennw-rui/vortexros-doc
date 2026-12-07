@@ -9,7 +9,7 @@
   <title>物理接口与硬件卸载 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/03-interfaces-l2/physical-interfaces/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="section-operator-03-interfaces-l2-physical-interfaces-1">
 <span id="id1"></span><h1>物理接口与硬件卸载<a class="headerlink" href="#section-operator-03-interfaces-l2-physical-interfaces-1" title="Link to this heading"></a></h1>
 <p><span id="overview"></span></p>
@@ -3435,6 +3438,33 @@ Dataplane interfaces
 <p>匹配配置、实际能力、GSO 关闭/恢复及双栈 GRE 实测见<a class="reference internal" href="../hardware-offload/cases/gso-lifecycle/"><span class="std std-doc">卸载生命周期案例</span></a>。本页的 9000 MTU 是通用配置示例，下方 1500 简表来自已接管基线，不是该示例的配置后回显。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">物理接口与硬件卸载</a><ul>
+<li><a class="reference internal" href="#section-operator-03-interfaces-l2-physical-interfaces-2">工作原理</a></li>
+<li><a class="reference internal" href="#section-operator-03-interfaces-l2-physical-interfaces-3">配置与验证</a><ul>
+<li><a class="reference internal" href="#section-operator-03-interfaces-l2-physical-interfaces-4">拓扑</a></li>
+<li><a class="reference internal" href="#case-conditions-03-interfaces-l2-physical-interfaces">配置条件</a></li>
+<li><a class="reference internal" href="#section-operator-03-interfaces-l2-physical-interfaces-5">配置步骤</a></li>
+<li><a class="reference internal" href="#case-verification-03-interfaces-l2-physical-interfaces">验证方法</a></li>
+<li><a class="reference internal" href="#id8">批量配置同类端口</a></li>
+<li><a class="reference internal" href="#section-operator-03-interfaces-l2-physical-interfaces-6">两口已接管的实测回显</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#physical-link-mode">速率、双工和自协商</a><ul>
+<li><a class="reference internal" href="#phy">PHY 失配告警</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#section-operator-03-interfaces-l2-physical-interfaces-7">注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

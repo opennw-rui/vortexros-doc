@@ -9,7 +9,7 @@
   <title>委派前缀池与客户端租约查询 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/08-network-services/dhcpv6-server/cases/pd-pool-query/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="id1">
 <h1>委派前缀池与客户端租约查询<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
@@ -3309,6 +3312,25 @@ PD         default       0                 1            0    -
 <p><code class="docutils literal notranslate"><span class="pre">PD-prefixes</span> <span class="pre">1</span></code> 表示配置了一个 PD 范围，不表示只分配了一条租约。当前 Used 为 <code class="docutils literal notranslate"><span class="pre">-</span></code>，表示没有提供该统计，不能解释成 0 或成功统计的租约数。客户端的前缀状态与派生接口地址应分别查询。删除时先撤销派生地址与客户端 PD，再撤销服务端监听和地址池。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">委派前缀池与客户端租约查询</a><ul>
+<li><a class="reference internal" href="#id2">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id3">完整配置与操作</a></li>
+<li><a class="reference internal" href="#id4">实测结果</a><ul>
+<li><a class="reference internal" href="#r1">续租阶段 · R1</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

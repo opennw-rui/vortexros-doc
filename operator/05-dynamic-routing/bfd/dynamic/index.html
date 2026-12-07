@@ -9,7 +9,7 @@
   <title>动态 BFD 与路由联动 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/bfd/dynamic/" />
@@ -3253,6 +3253,8 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+
   <section id="bfd">
 <h1>动态 BFD 与路由联动<a class="headerlink" href="#bfd" title="Link to this heading"></a></h1>
 <p>动态会话由使用 BFD 的路由协议按邻居需要建立。先使协议的链路、地址族和邻接条件成立，再开启 BFD；不能把没有上层邻居的空 BFD 表当成运行正常的动态会话。</p>
@@ -3279,6 +3281,8 @@
 </table>
 <p><a class="reference internal" href="../cases/example-4/"><span class="std std-doc">OSPFv3 主备链路联动案例</span></a>给出双端配置和当前版本的实际结果：两组邻接 Full、主链路 BFD Up、主链路关闭后经备用口转发、恢复后主路径重新生效，以及撤销 BFD 后 OSPFv3 继续运行。其他协议的联动需要各自核对，不能用 OSPFv3 的一条会话替代所有协议的联动结果。</p>
 </section>
+
+
 
 
            </div>

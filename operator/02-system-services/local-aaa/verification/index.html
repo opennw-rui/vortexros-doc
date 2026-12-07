@@ -9,7 +9,7 @@
   <title>账户与登录核查 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/02-system-services/local-aaa/verification/" />
@@ -3253,6 +3253,8 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+
   <section id="id1">
 <h1>账户与登录核查<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display aaa user audit
@@ -3263,10 +3265,12 @@ display ssh user audit login-info failed
 </pre></div>
 </div>
 <p>分别核对用户配置、当前会话和认证历史。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">users</span></code> 查看已建立的会话，再查询该用户的权限等级、服务列表和状态。</p>
-<p>概览中的实际节选显示 qa-role1 的本地会话，不能作为 audit 用户全部设置的对应回显。按自己的用户名核对配置、状态及新登录结果，分别检查允许和拒绝的操作。</p>
+<p>把命令中的 <code class="docutils literal notranslate"><span class="pre">audit</span></code> 替换为目标用户名。查询配置核对等级、状态和服务列表，再用新连接分别检查登录和允许的操作。查看认证失败记录时，对照发生时间、账户与接入服务。</p>
 <p><a class="reference internal" href="../cases/levels-and-state/"><span class="std std-doc">本地权限与状态完整案例</span></a>。</p>
 <p><a class="reference internal" href="../cases/delete-user/"><span class="std std-doc">账户删除与系统清理</span></a>验证删除后的产品查询和系统账户；<a class="reference internal" href="../../../09-operations/factory-reset/cases/initial-password/"><span class="std std-doc">出厂与空配置首次改密</span></a>说明默认管理员的恢复。</p>
 </section>
+
+
 
 
            </div>

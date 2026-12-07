@@ -9,7 +9,7 @@
   <title>指定地址中继的完整租约案例 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/08-network-services/dhcpv6-relay/cases/example-1/" />
@@ -3256,6 +3256,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="id1">
 <h1>指定地址中继的完整租约案例<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
@@ -3451,6 +3454,23 @@ Interface  Address-Family  Role  Pool/Servers  VPN-Instance  State  Address  Del
 <p>撤销中继不会立即抹除客户端已经持有的租约。停止客户端或删除测试地址后，再按顺序撤销服务器监听、无引用的池和返回路由。不能将“客户端地址仍在”解释为中继仍在工作；应重新申请并检查中继配置、服务器租约和实际通信。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">指定地址中继的完整租约案例</a><ul>
+<li><a class="reference internal" href="#id2">拓扑与配置条件</a></li>
+<li><a class="reference internal" href="#id3">完整配置</a></li>
+<li><a class="reference internal" href="#linux">Linux 客户端</a></li>
+<li><a class="reference internal" href="#display">Display 与租约实测结果</a></li>
+<li><a class="reference internal" href="#id4">撤销与注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

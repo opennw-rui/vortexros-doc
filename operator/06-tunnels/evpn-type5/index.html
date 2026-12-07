@@ -9,7 +9,7 @@
   <title>EVPN Type-5 租户路由 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/06-tunnels/evpn-type5/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="evpn-type-5">
 <span id="section-operator-06-tunnels-evpn-type5-1"></span><h1>EVPN Type-5 租户路由<a class="headerlink" href="#evpn-type-5" title="Link to this heading"></a></h1>
 <p><span id="overview"></span></p>
@@ -3606,6 +3609,32 @@ EVPN             90 s
 <p>测试中基础 GR 配为 5 秒。邻居会话中断超过基础 GR 后，BLUE 中 192.0.2.252/32 和 2001:db8:252:2::2/128 的探测仍各收到 2 个回应。LLGR 到期后，<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">evpn</span> <span class="pre">all</span> <span class="pre">routing-table</span> <span class="pre">prefix-route</span></code> 不再显示这两个远端前缀。邻居恢复后，前缀重新出现且业务恢复。该计时针对会话重启，业务路径本身也需要保持可用。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">EVPN Type-5 租户路由</a><ul>
+<li><a class="reference internal" href="#section-operator-06-tunnels-evpn-type5-2">工作原理</a></li>
+<li><a class="reference internal" href="#section-operator-06-tunnels-evpn-type5-3">配置与验证</a><ul>
+<li><a class="reference internal" href="#section-operator-06-tunnels-evpn-type5-4">拓扑</a></li>
+<li><a class="reference internal" href="#case-conditions-06-tunnels-evpn-type5">配置条件</a></li>
+<li><a class="reference internal" href="#section-operator-06-tunnels-evpn-type5-5">配置步骤</a></li>
+<li><a class="reference internal" href="#case-verification-06-tunnels-evpn-type5">验证方法</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id7">对应配置的当前版本实测结果</a><ul>
+<li><a class="reference internal" href="#section-operator-06-tunnels-evpn-type5-6">两个租户的双栈转发实测结果</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#section-operator-06-tunnels-evpn-type5-7">注意事项</a></li>
+<li><a class="reference internal" href="#id10">邻居长时间优雅重启</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

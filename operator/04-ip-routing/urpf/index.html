@@ -9,7 +9,7 @@
   <title>uRPF 反向路径检查 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/04-ip-routing/urpf/" />
@@ -3253,6 +3253,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="urpf">
 <span id="section-operator-04-ip-routing-urpf-1"></span><h1>uRPF 反向路径检查<a class="headerlink" href="#urpf" title="Link to this heading"></a></h1>
 <p><span id="overview"></span></p>
@@ -3260,8 +3263,7 @@
 <p><span id="principles"></span></p>
 <section id="section-operator-04-ip-routing-urpf-2">
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-04-ip-routing-urpf-2" title="Link to this heading"></a></h2>
-<p>uRPF 用源地址做反向路由查询。宽松模式判断源地址是否可达，严格模式还比较反向出接口和实际入接口。非对称路径可能通过宽松检查而被严格检查丢弃。</p>
-<p>严格模式要求源地址的最佳回程走入接口，宽松模式检查源地址在路由表中存在可达路径。</p>
+<p>uRPF 在入向用源地址反查路由，默认使用入接口所属 VPN 的路由表。宽松模式要求源地址可达。严格模式还要求选中的反向路径包含实际入接口，因此非对称路径可能通过宽松检查而被严格检查丢弃。与 ACL、接口限速及 MQC 同用时，查看<a class="reference internal" href="../../interfaces/features/#interface-packet-order"><span class="std std-ref">接口处理顺序</span></a>。</p>
 <p><span id="examples"></span></p>
 </section>
 <section id="section-operator-04-ip-routing-urpf-3">
@@ -3277,11 +3279,13 @@
 <section id="section-operator-04-ip-routing-urpf-5">
 <span id="id5"></span><h3>配置步骤<a class="headerlink" href="#section-operator-04-ip-routing-urpf-5" title="Link to this heading"></a></h3>
 <p>接口可以启用严格或宽松的反向路径检查：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface Vlanif 100
- ip urpf strict
- ipv6 urpf strict
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Vlanif100</span>
+<span class="w"> </span><span class="na">ip urpf strict</span>
+<span class="w"> </span><span class="na">ipv6 urpf strict</span>
+<span class="c1">#</span>
 </pre></div>
 </div>
+<p>以上片段应用在已配置的 Vlanif100 上。</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">strict</span></code>：源地址的最佳返回路径必须从收到报文的接口到达；</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">loose</span></code>：源地址只需在路由表中可达；</p></li>
@@ -3315,6 +3319,28 @@ display ip routing-table
 <p><a class="reference internal" href="../ip-access/cases/urpf-strict-loose/"><span class="std std-doc">完整配置与当前版本实测案例</span></a>。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">uRPF 反向路径检查</a><ul>
+<li><a class="reference internal" href="#section-operator-04-ip-routing-urpf-2">工作原理</a></li>
+<li><a class="reference internal" href="#section-operator-04-ip-routing-urpf-3">配置与验证</a><ul>
+<li><a class="reference internal" href="#section-operator-04-ip-routing-urpf-4">拓扑</a></li>
+<li><a class="reference internal" href="#case-conditions-04-ip-routing-urpf">配置条件</a></li>
+<li><a class="reference internal" href="#section-operator-04-ip-routing-urpf-5">配置步骤</a></li>
+<li><a class="reference internal" href="#case-verification-04-ip-routing-urpf">验证方法</a></li>
+<li><a class="reference internal" href="#section-operator-04-ip-routing-urpf-6">严格模式的实际丢弃计数</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#section-operator-04-ip-routing-urpf-7">注意事项</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>

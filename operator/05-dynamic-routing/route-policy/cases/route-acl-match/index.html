@@ -9,7 +9,7 @@
   <title>使用 ACL 筛选双栈 BGP 路由 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=b00d9107" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=0061d63c" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/05-dynamic-routing/route-policy/cases/route-acl-match/" />
@@ -3255,6 +3255,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
+
+<div class="manual-document">
+  <div class="manual-document-body">
   <section id="acl-bgp">
 <h1>使用 ACL 筛选双栈 BGP 路由<a class="headerlink" href="#acl-bgp" title="Link to this heading"></a></h1>
 <p>R2 从两个环回发布双栈前缀。R3 用 IPv4 编号 ACL 和 IPv6 具名 ACL 筛选接收的前缀。两台设备的 Ethernet1 直接相连，使用隔离的测试网络。</p>
@@ -3361,6 +3364,22 @@ Ethernet1 ───────────────────────�
 <p>在 IPv4 策略节点执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">if-match</span> <span class="pre">acl</span></code> 并提交。本例的许可节点此时没有其他匹配条件，实测两条 IPv4 路由均恢复，IPv6 仍只接收原前缀。若要保留原有过滤，先设置新的匹配条件再提交。删除 ACL 前先移除策略中的引用。</p>
 </section>
 </section>
+
+</div>
+  <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
+    <p id="manual-page-toc-heading">本页目录</p>
+    <ul>
+<li><a class="reference internal" href="#">使用 ACL 筛选双栈 BGP 路由</a><ul>
+<li><a class="reference internal" href="#r2">配置 R2</a></li>
+<li><a class="reference internal" href="#r3">配置 R3</a></li>
+<li><a class="reference internal" href="#id1">修改规则并验证</a></li>
+<li><a class="reference internal" href="#id2">撤销</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+</div>
 
 
            </div>
