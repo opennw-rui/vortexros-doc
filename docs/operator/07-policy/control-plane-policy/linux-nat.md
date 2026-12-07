@@ -22,22 +22,22 @@ Linux 本机发起的连接还会经过 output 过滤及 postrouting。本功能
 
 ## 配置
 
-系统视图分别进入 `control-plane policy ip` 或 `control-plane policy ipv6`。地址必须是本地址族的单个 IP 地址，不是前缀、地址池或端口映射。
+系统视图分别进入 `control-plane policy ip` 或 `control-plane policy ipv6`。转换动作指定本地址族的单个 IP 地址。源和目的匹配条件可使用本地址族的主机地址或网段，见{ref}`源和目的匹配 <control-plane-policy-packet-match>`。
 
 ```vortexros-config
 control-plane policy ip
  chain prerouting
   rule 10 name PUBLISH
    protocol tcp
-   destination 198.51.100.100
-   destination-port 19090
+   destination address 198.51.100.100
+   destination port 19090
    action dnat 192.0.2.2
    statistic enable
   #
  #
  chain postrouting
   rule 10 name OUTBOUND
-   source 198.18.200.0/24
+   source address 198.18.200.0 24
    interface Ethernet102
    action snat masquerade
    statistic enable
