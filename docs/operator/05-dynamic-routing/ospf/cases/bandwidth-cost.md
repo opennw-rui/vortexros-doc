@@ -28,7 +28,7 @@ ospfv3 1
 interface Ethernet0
  ip address 198.18.220.1 255.255.255.0
  ipv6 enable
- ipv6 address 2001:db8:220::1/64
+ ipv6 address 2001:db8:220::1 64
  bandwidth 40
  ospf enable 1 area 0.0.0.0
  ospf network-type p2p
@@ -38,7 +38,7 @@ interface Ethernet0
 interface LoopBack246
  ip address 198.19.246.1 255.255.255.255
  ipv6 enable
- ipv6 address 2001:db8:246::1/128
+ ipv6 address 2001:db8:246::1 128
  ospf enable 1 area 0.0.0.0
  ospfv3 1 area 0.0.0.0
 #
@@ -60,7 +60,7 @@ ospfv3 1
 interface Ethernet0
  ip address 198.18.220.254 255.255.255.0
  ipv6 enable
- ipv6 address 2001:db8:220::fe/64
+ ipv6 address 2001:db8:220::fe 64
  ospf network-type p2p
  ospfv3 1 area 0.0.0.0
  ospfv3 network-type p2p
@@ -68,7 +68,7 @@ interface Ethernet0
 interface LoopBack246
  ip address 198.19.246.2 255.255.255.255
  ipv6 enable
- ipv6 address 2001:db8:246::2/128
+ ipv6 address 2001:db8:246::2 128
  ospfv3 1 area 0.0.0.0
 #
 return

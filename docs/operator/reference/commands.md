@@ -2,7 +2,7 @@
 
 本页列出当前版本实际提供的CLI。每条命令路径只出现一次；同一命令在不同视图中的合法写法会合并展示。配置命令先保存在当前登录会话中，执行 `commit` 成功后生效；显示命令不会改变设备配置。
 
-本参考包含 **1282** 条规范命令路径。
+本参考包含 **1280** 条规范命令路径。
 
 ## 阅读说明
 
@@ -1159,24 +1159,12 @@
 
 ## 接口、二层与邻居
 
-### `acl ipv6 name`
-
-- 类别：配置命令
-- 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`系统视图`（也可从其他配置视图直接调用）
-- CLI 帮助：create an IPv6 ACL and enter ACL view
-- 合法语法：
-
-  ```text
-  acl ipv6 name NAME [advance]
-  ```
-
 ### `acl name`
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
 - 视图：`系统视图`（也可从其他配置视图直接调用）
-- CLI 帮助：create an IPv4 ACL and enter ACL view
+- CLI 帮助：create an IP ACL and enter ACL view
 - 合法语法：
 
   ```text
@@ -10979,7 +10967,7 @@
 - 合法语法：
 
   ```text
-  display acl [ipv6] [all | name NAME] [statistics]
+  display acl [all | name NAME] [statistics]
   ```
 
 ### `display control-plane address-set ip`
@@ -12294,7 +12282,7 @@
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`ACL视图`、`NAT策略视图`、`acl6`、`control-plane-chain`
+- 视图：`ACL视图`、`NAT策略视图`、`control-plane-chain`
 - CLI 帮助：Configure or renumber a rule；configure an ACL rule；create/enter a NAT rule
 - 合法语法：
 
@@ -12305,7 +12293,7 @@
   rule ID
   ```
   ```text
-  rule [ID] [name NAME] permit|deny PROTO [source ...] [destination ...] [protocol fields]
+  rule [ID] [name NAME] {permit|deny} {ip|ipv6|PROTOCOL} [source ...] [destination ...] [protocol PROTOCOL ...]
   ```
 
 ### `session-limit`
@@ -12438,18 +12426,6 @@
 
   ```text
   source-set [not] NAME
-  ```
-
-### `undo acl ipv6 name`
-
-- 类别：配置命令
-- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`系统视图`
-- CLI 帮助：delete an ACL
-- 合法语法：
-
-  ```text
-  undo acl ipv6 name NAME
   ```
 
 ### `undo acl name`
@@ -13956,7 +13932,7 @@
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`ACL视图`、`NAT策略视图`、`acl6`、`control-plane-chain`
+- 视图：`ACL视图`、`NAT策略视图`、`control-plane-chain`
 - CLI 帮助：Remove a rule；delete a NAT rule；delete an ACL rule
 - 合法语法：
 

@@ -78,9 +78,9 @@ return
 
 ## 限制 R1 的通告接口
 
-在 R1 的 RIPng 视图添加出方向策略并提交。
+提交上文 R1 的完整配置后，在 R1 的 RIPng 视图添加出方向策略并提交。以下增量复用 R1 上的 `RI08-DENY` 前缀列表。
 
-```vortexros-config
+```cfg
 ripng 1
  filter-policy ipv6-prefix RI08-DENY export Ethernet0
 #
@@ -114,9 +114,9 @@ rtt min/avg/max/mdev = 0.990/1.103/1.197/0.085 ms
 
 ## 限制 R2 的接收接口
 
-在 R1 的 RIPng 视图执行 `undo filter-policy ipv6-prefix RI08-DENY export Ethernet0`，然后提交。待两条链路重新通告后，在 R2 的 RIPng 视图添加入方向策略并提交。
+在 R1 的 RIPng 视图执行 `undo filter-policy ipv6-prefix RI08-DENY export Ethernet0` 并提交。等待两条链路重新通告，再在已提交完整配置的 R2 上添加入方向策略并提交。以下增量复用 R2 上的 `RI08-DENY` 前缀列表。
 
-```vortexros-config
+```cfg
 ripng 1
  filter-policy ipv6-prefix RI08-DENY import Ethernet0
 #

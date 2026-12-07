@@ -77,7 +77,7 @@ return
 
 R3 的实测节选显示父策略调用了子策略。BGP 表只保留 198.19.227.10/32，同时显示 MED 77 和本地优先级 191。对该目的发起的三个 ICMP 探测均收到应答。
 
-```vortexros-cli
+```text
 <VortexROS> display route-policy QA-A14-A-PARENT
 Route-policy : QA-A14-A-PARENT
   permit : 10

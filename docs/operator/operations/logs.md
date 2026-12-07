@@ -19,7 +19,7 @@ nav_feature: true
 
 可按服务和记录数查询历史。实时监视可按终端控制，也可由设备配置启停。
 
-历史查询默认最新在前。加 `reverse` 可对相同查询范围按旧到新查看，例如 `display logbuffer service control last 30 reverse`。`service`、`last`、`since` 与 `reverse` 可以组合，最近记录数和时间范围不变。实时通知仍按发生顺序显示。
+历史查询默认取本次启动最近的 1024 条，最新在前。需要更多记录时用 `display logbuffer last 4096`，`last N` 允许 1 至 10000。日志不足或过滤后，实际显示的条数可能少于查询上限。加 `reverse` 可对相同查询范围按旧到新查看，例如 `display logbuffer service control last 30 reverse`。`service`、`last`、`since` 与 `reverse` 可以组合，最近记录数和时间范围不变。实时通知仍按发生顺序显示。
 
 接口状态包括显式配置的 Vlanif、Vbdif、LoopBack 和 Tunnel。运行中新接口满足启用条件时显示一次 UP，随后显示关闭、依赖失效及恢复；启动初次读取状态不伪造一次故障恢复。内部派生接口不会作为用户接口通知。
 
@@ -42,6 +42,7 @@ NTP 首次校时可能使系统时间跳变。`WARN vpp CLOCK_SAMPLE_REJECTED` �
 
 ```vortexros-cli
 display logbuffer
+display logbuffer last 4096
 display logbuffer service frr last 30
 display logbuffer last 20 since 15
 display alarm active

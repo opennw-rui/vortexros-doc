@@ -132,6 +132,54 @@ Ethernet0               up     up       0.0%    0.0%   --    DPDK      1500
 Ethernet1               up     up       0.0%    0.0%   --    DPDK      1500
 ```
 
+(physical-link-mode)=
+## 速率、双工和自协商
+
+接口视图下使用 `speed`、`duplex` 和 `negotiation auto` 配置链路模式。先用各命令的 `?` 查看选项，再根据两端网卡与驱动能力选择参数。关闭自协商时，同时指定速率和双工。下面以支持固定 10 Gbit/s 全双工的链路为例，两端设置相同的速率和双工。
+
+```vortexros-config
+interface Ethernet0
+ speed 10000
+ duplex full
+ undo negotiation auto
+#
+return
+```
+
+| 端口归属 | 生效步骤 | 查询 |
+| --- | --- | --- |
+| Linux | 执行 `commit`，检查实际链路状态 | `display interface Ethernet0` |
+| DPDK | 执行 `commit` 和 `save`，在维护窗口执行 `reset dataplane`。重置期间转发会中断 | `display dataplane interfaces` |
+
+执行 `negotiation auto` 恢复自协商。执行 `undo speed` 和 `undo duplex` 撤销固定值，然后按端口归属应用配置。
+
+| DPDK 的 PHY mode | 含义 |
+| --- | --- |
+| `-` | 端口未配置需要确认的链路模式 |
+| `awaiting carrier` | 等待载波，接通链路后重新读回 |
+| `awaiting link settings`、`unconfirmed` | 已尝试应用，尚未读到足以确认的链路属性 |
+| `unknown` | 暂时无法读取该端口的 PHY 状态 |
+| `confirmed` | 实际链路属性与配置一致 |
+| `mismatch` | 实际链路属性与配置不一致 |
+
+### PHY 失配告警
+
+在使用 DPDK 的双 Virtio 口设备上，Ethernet0 配置关闭自协商，接通后设备仍报告开启。Ethernet1 则读回一致。下面是该场景的实际回显。
+
+```text
+<VortexROS> display dataplane interfaces
+Dataplane interfaces
+  PCI            Interface       NUMA     Group    Desired    Active       Driver           RX queues  PHY mode
+  0000:00:10.0   Ethernet0       unknown  3        dpdk       DPDK         vfio-pci         1/1        mismatch
+  0000:00:11.0   Ethernet1       unknown  4        dpdk       DPDK         vfio-pci         1/1        confirmed
+
+<VortexROS> display alarm active
+  Severity  Subsystem    Code                     Resource             Count   Detail
+  warning   interface    DPDK_LINK_MODE_MISMATCH  Ethernet0            1       Negotiated link settings differ from the configured DPDK mode
+```
+
+设备在 `display alarm active` 中列出失配端口。此时 `display health` 可显示 `degraded`，基础恢复状态仍可显示 `ready`。载波断开期间原告警保留。配置与实际状态重新一致，或撤销该链路模式并成功生效后，活动告警清除，可用 `display alarm history` 查询历史。
+
 <span id="precautions"></span>
 
 (section-operator-03-interfaces-l2-physical-interfaces-7)=

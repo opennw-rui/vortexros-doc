@@ -11,8 +11,6 @@
 ## 客户端完整配置
 
 ```vortexros-config
-enable dhcp
-#
 interface Ethernet0
  ipv6 enable
  dhcpv6 client pd R15-PD

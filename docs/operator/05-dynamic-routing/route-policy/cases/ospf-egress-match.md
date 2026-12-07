@@ -56,7 +56,7 @@ return
 
 R1 运行 `display ip routing-table`，实测只从 OSPF 收到 LoopBack233 的前缀。标志 D 表示已安装到转发表。三个 ICMP 探测均收到应答。
 
-```vortexros-cli
+```text
 <VortexROS> display ip routing-table
 Routing Table : default
          Destinations : 3         Routes : 3
