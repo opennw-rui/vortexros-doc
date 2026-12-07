@@ -59,14 +59,14 @@ control-plane policy ip
  chain forward
   rule 90 name KEEP-FILTER
    protocol udp
-   destination-port 19090
+   destination port 19090
    action permit
    statistic enable
   #
  #
  chain postrouting
   rule 10 name OUTBOUND
-   source 198.18.200.0/24
+   source address 198.18.200.0 24
    interface Ethernet102
    action snat 192.0.2.77
    statistic enable
@@ -77,14 +77,14 @@ control-plane policy ipv6
  chain forward
   rule 90 name KEEP-FILTER
    protocol udp
-   destination-port 19090
+   destination port 19090
    action permit
    statistic enable
   #
  #
  chain postrouting
   rule 10 name OUTBOUND
-   source fd00:100::/64
+   source address fd00:100:: 64
    interface Ethernet102
    action snat fd00:200::77
    statistic enable
@@ -181,8 +181,8 @@ control-plane policy ip
   rule 10 name PUBLISH
    protocol udp
    protocol tcp
-   destination 198.51.100.100
-   destination-port 19090
+   destination address 198.51.100.100
+   destination port 19090
    action dnat 192.0.2.2
    statistic enable
   #
@@ -193,8 +193,8 @@ control-plane policy ipv6
   rule 10 name PUBLISH
    protocol udp
    protocol tcp
-   destination fd00:300::100
-   destination-port 19090
+   destination address fd00:300::100
+   destination port 19090
    action dnat fd00:200::2
    statistic enable
   #
@@ -207,7 +207,7 @@ PC-C 改用 198.51.100.100 或 fd00:300::100 访问 TCP/19090。本次两族均�
 
 ## Display 实测结果
 
-以下为上述阶段的设备原始回显。计数是采样时的累计值，包含变更前未清零的数据；端口和流量数量不同会改变数值。
+以下为实测阶段的设备原始回显，保留当时软件版本的命令与字段。配置时使用本页步骤中的当前语法。计数是采样时的累计值，包含变更前未清零的数据；端口和流量数量不同会改变数值。
 
 **指定地址 SNAT**
 

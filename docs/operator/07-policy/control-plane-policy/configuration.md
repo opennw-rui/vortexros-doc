@@ -19,6 +19,22 @@ nav_feature: true
 
 配置显示时，链级的 `default-action drop`、`default-action conntrack permit` 位于该链的编号规则之前。配置排版不改变报文匹配顺序：连接状态放行在编号规则前执行，普通默认动作在所有规则未命中时生效。
 
+(control-plane-policy-packet-match)=
+## 源和目的匹配
+
+在 IPv4 和 IPv6 的规则视图使用下列命令。过滤链和 Linux NAT 链使用相同的匹配语法。
+
+| 条件 | 源命令 | 目的命令 |
+| --- | --- | --- |
+| 地址 | `source address [not] ADDRESS` | `destination address [not] ADDRESS` |
+| 地址集 | `source address-set [not] name NAME` | `destination address-set [not] name NAME` |
+| 端口 | `source port [not] PORT` | `destination port [not] PORT` |
+| 端口集 | `source port-set [not] name NAME` | `destination port-set [not] name NAME` |
+
+地址可写为主机地址、CIDR 或地址加前缀长度。IPv4 也支持地址加点分掩码。规则只查询同地址族的地址集，集合名称保留大小写。匹配多个连续端口时，规则中的端口和端口集中的成员都写成 `LOW-HIGH`，包括两端，例如 `destination port 2222-2224`。
+
+`display this`、规则查询、当前配置和保存的 CFG 都用单个地址回显主机，用 `ADDRESS LENGTH` 回显网段，用 `LOW-HIGH` 回显端口区间。规则视图中的 `undo` 需要带完整条件，例如 `undo source address 192.0.2.0 24` 或 `undo source address-set not name MANAGEMENT`。
+
 ## 查询与撤销
 
 ```vortexros-cli

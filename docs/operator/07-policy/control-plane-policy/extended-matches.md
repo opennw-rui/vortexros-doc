@@ -21,7 +21,7 @@ nav_feature: true
 
 ## 多值、集合与排除条件
 
-同字段的直接值和集合成员做 OR；不同字段做 AND。`not` 排除同字段列出的值。例如 `source-set not TRUSTED` 排除 TRUSTED 地址集，`protocol tcp flags not syn` 要求报文属于 TCP 且 SYN 未置位。
+同一字段的直接值和集合成员任一匹配即可，不同字段必须同时匹配。`not` 排除同一字段列出的值。`source address-set not name TRUSTED` 排除 TRUSTED 地址集，`protocol tcp flags not syn` 要求报文属于 TCP 且 SYN 未置位。参见{ref}`源和目的匹配 <control-plane-policy-packet-match>`。
 
 集合分别通过 `control-plane address-set { ip | ipv6 } name NAME`、`port-set`、`interface-set`、`protocol-set`、`mac-address-set`、`ethertype-set` 配置。地址集区分地址族。正向引用空集合时不匹配任何报文；排除空集合不增加限制。先移除规则引用，再删除集合。
 
@@ -40,16 +40,16 @@ prerouting/postrouting 还需要支持 [Linux NAT](linux-nat.md) 的软件。使
 
 链内规则按编号升序执行。使用链视图的 `rule 30 renumber 50` 移动规则；匹配、动作、名称和计数开关一起移动，编号 50 已存在时拒绝覆盖。改号后的计数作为新规则重新开始，其他未改动规则保留原计数。
 
-除按 bit rate 限速外，还可使用 `action limit 100 pps burst 200` 按包限速。`counter` 与 `statistic enable` 均启用统计。Link 的动作支持 permit、drop、limit；IPv4/IPv6 过滤还支持 reject。
+除按 bit rate 限速外，还可使用 `action limit 100 pps burst 200` 按包限速。使用 `statistic enable` 启用统计。Link 的动作支持 permit、drop、limit；IPv4/IPv6 过滤还支持 reject。
 
-以下是 `0.1.0-dev-amd64-control-policy-nos114-qa` 中真实的 Link 查询节选。规则匹配 egress 的 ARP request 并放行；一帧命中为 42 字节。仅清理了串口控制字符和重复空行。
+以下配置在 Link 的 egress 链匹配并放行 ARP 请求。随后附对应规则的实测计数，一帧命中为 42 字节。
 
 ```vortexros-config
 control-plane policy link
  chain egress
   rule 10 name COUNT-ARP
    ethertype arp opcode request
-   counter
+   statistic enable
    action permit
   #
  #

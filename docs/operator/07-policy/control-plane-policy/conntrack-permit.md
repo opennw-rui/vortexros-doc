@@ -35,7 +35,7 @@ control-plane policy ip
  chain forward
   rule 10 name SERVICE
    protocol tcp
-   destination-port 19090
+   destination port 19090
    action permit
    statistic enable
   #
@@ -50,7 +50,7 @@ return
 
 ## 优先级、统计与撤销
 
-链首放行优先于所有用户编号规则，所以已经建立的连接会先放行，即使后面配置了对应 drop。它不占用用户规则编号，也不自动增加 counter。需要按条件记录 established/related 命中时，使用编号规则的 `action conntrack permit` 与 `statistic enable`。
+链首放行优先于所有用户编号规则，所以已经建立的连接会先放行，即使后面配置了对应 drop。它不占用用户规则编号，也不自动增加规则计数。需要按条件记录 established/related 命中时，使用编号规则的 `action conntrack permit` 与 `statistic enable`。
 
 规则统计在连接状态和其他条件都满足时才累加。未命中的 NEW 报文不会因为先满足地址或端口条件就计入该条规则。链首已放行的报文不再累计后面的规则计数。
 

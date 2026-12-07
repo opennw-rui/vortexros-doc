@@ -62,14 +62,14 @@ control-plane policy ip
   rule 10 name SERVICE
    protocol udp
    protocol tcp
-   destination-port 19090
+   destination port 19090
    action permit
    statistic enable
   #
   rule 20 name SERVICE-RETURN
    protocol udp
    protocol tcp
-   source-port 19090
+   source port 19090
    action permit
   #
   rule 30 name RELATED-ERROR
@@ -79,7 +79,7 @@ control-plane policy ip
   #
   rule 40 name UDP-CLOSED
    protocol udp
-   destination-port 19091
+   destination port 19091
    action permit
   #
   default-action drop
@@ -90,14 +90,14 @@ control-plane policy ipv6
   rule 10 name SERVICE
    protocol udp
    protocol tcp
-   destination-port 19090
+   destination port 19090
    action permit
    statistic enable
   #
   rule 20 name SERVICE-RETURN
    protocol udp
    protocol tcp
-   source-port 19090
+   source port 19090
    action permit
   #
   rule 30 name RELATED-ERROR
@@ -107,7 +107,7 @@ control-plane policy ipv6
   #
   rule 40 name UDP-CLOSED
    protocol udp
-   destination-port 19091
+   destination port 19091
    action permit
   #
   default-action drop

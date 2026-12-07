@@ -55,14 +55,14 @@ IPv4 用 `control-plane policy ip`，IPv6 用 `control-plane policy ipv6`。每�
 管理终端 ── 管理网络 ── Ethernet0 [R1]
 ```
 
-先建立同名双栈地址集和共享端口集，再明确放行管理来源及拒绝其余访问 TCP/2222 的来源。
+先建立同名双栈地址集和共享端口集，再明确放行管理来源及拒绝其余访问 TCP/2222 的来源。规则和集合的其他用法见{ref}`源和目的匹配 <control-plane-policy-packet-match>`。
 
 ```vortexros-config
 control-plane address-set ip name management
- address 192.0.2.0/24
+ address 192.0.2.0 24
 #
 control-plane address-set ipv6 name management
- address 2001:db8:10::/64
+ address 2001:db8:10:: 64
 #
 control-plane port-set name ssh-ports
  port 2222
@@ -71,28 +71,28 @@ control-plane policy ip
  chain input
   rule 10 name management-ssh
    protocol tcp
-   source-address address-set management
-   destination-port port-set ssh-ports
+   source address-set name management
+   destination port-set name ssh-ports
    action permit
    statistic enable
   #
   rule 20 name deny-other-ssh
    protocol tcp
-   destination-port port-set ssh-ports
+   destination port-set name ssh-ports
    action drop
 #
 control-plane policy ipv6
  chain input
   rule 10 name management-ssh
    protocol tcp
-   source-address address-set management
-   destination-port port-set ssh-ports
+   source address-set name management
+   destination port-set name ssh-ports
    action permit
    statistic enable
   #
   rule 20 name deny-other-ssh
    protocol tcp
-   destination-port port-set ssh-ports
+   destination port-set name ssh-ports
    action drop
 #
 return

@@ -27,15 +27,15 @@ control-plane policy ip
  chain output
   rule 10 name ECHO
    protocol icmp
-   destination-set SERVERS
+   destination address-set name SERVERS
    action permit
    statistic enable
   #
   rule 20 name SERVICE
    protocol tcp
    protocol udp
-   destination-set SERVERS
-   destination-port-set SERVICES
+   destination address-set name SERVERS
+   destination port-set name SERVICES
    action permit
    statistic enable
   #
@@ -45,15 +45,15 @@ control-plane policy ipv6
  chain output
   rule 10 name ECHO
    protocol icmpv6
-   destination-set SERVERS
+   destination address-set name SERVERS
    action permit
    statistic enable
   #
   rule 20 name SERVICE
    protocol tcp
    protocol udp
-   destination-set SERVERS
-   destination-port-set SERVICES
+   destination address-set name SERVERS
+   destination port-set name SERVICES
    action permit
    statistic enable
   #
