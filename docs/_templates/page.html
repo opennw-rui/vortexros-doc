@@ -2,7 +2,7 @@
 
 {% block body %}
 {% if display_toc and toc %}
-<div class="manual-document{% if pagename == root_doc %} manual-home{% endif %}">
+<div class="manual-document">
   <div class="manual-document-body">{{ super() }}</div>
   <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
     <p id="manual-page-toc-heading">本页目录</p>
