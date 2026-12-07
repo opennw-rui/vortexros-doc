@@ -122,6 +122,10 @@
     max-width: 1440px;
 }
 
+.wy-nav-content:has(.manual-home) {
+    max-width: 1120px;
+}
+
 .manual-page-toc {
     display: none;
 }
