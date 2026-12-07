@@ -9,7 +9,7 @@
   <title>ACL 访问控制 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=28a8cd56" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=4725dee4" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/acl/" />
@@ -3266,6 +3266,12 @@
 <p>规则按序匹配，接口绑定时用首条命中决定允许或拒绝。ACL 还可供流量分类引用。</p>
 <section id="id2">
 <h3>匹配、引用与默认结果<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<figure class="manual-flow-diagram align-default" id="id13">
+<img alt="接口 ACL 按报文地址族和绑定方向匹配。首条命中决定允许或拒绝，未命中时继续后续处理。" src="../../../_images/acl-match.svg" />
+<figcaption>
+<p><span class="caption-text">接口 ACL 按相应地址族的规则顺序匹配。继续转发的报文仍会经过后续策略。</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>情况</p></th>

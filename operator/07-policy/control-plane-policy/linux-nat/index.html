@@ -9,7 +9,7 @@
   <title>Linux NAT &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=28a8cd56" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=4725dee4" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/control-plane-policy/linux-nat/" />
@@ -3261,6 +3261,12 @@
 <p>此功能需要设备提供 <code class="docutils literal notranslate"><span class="pre">chain</span> <span class="pre">prerouting</span></code> 和 <code class="docutils literal notranslate"><span class="pre">chain</span> <span class="pre">postrouting</span></code>。使用前需确认设备已安装包含这些命令的软件包。它处理 Linux 收发和转发路径，VPP 中的 NAT-Policy 使用其原有配置。</p>
 <section id="id1">
 <h2>功能介绍与处理顺序<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<figure class="manual-flow-diagram align-default" id="id6">
+<img alt="外部来包先进入 prerouting，再按路由进入 input 或 forward。转发流量在 postrouting 执行源地址转换。本机发包走 output 和 postrouting。" src="../../../../_images/linux-nat-flow.svg" />
+<figcaption>
+<p><span class="caption-text">Linux 入向先按配置执行 DNAT，再按转换后的目的地址查路。实际经过 postrouting 的流量可按已配置的规则执行 SNAT。</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <p>Linux 容器或其他原生 Linux 网络可以通过 SNAT 访问外部网络，也可通过 DNAT 发布服务。Docker 继续使用原生 Docker/Compose；这里配置的是 Linux 地址转换，不会自动修改 Docker 的防火墙开关。</p>
 <table class="docutils align-default">
 <thead>

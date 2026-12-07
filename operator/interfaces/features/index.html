@@ -9,7 +9,7 @@
   <title>接口功能特性 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=28a8cd56" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/manual.css?v=4725dee4" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/interfaces/features/" />
@@ -3339,6 +3339,12 @@
 <p>以下为 VPP 数据面的正常路径。只有启用的功能参与处理，命中丢弃条件时结束该报文的转发。三层入向 ACL、uRPF、接口限速及 MQC 的固定顺序适用于包含该数据面更新的镜像。较早的 RC2 镜像也支持入向接口限速，其位置在查路之前，但这几项的相对顺序可能不同。</p>
 <section id="receive-interface-selection">
 <span id="id4"></span><h3>接收与接口识别<a class="headerlink" href="#receive-interface-selection" title="Link to this heading"></a></h3>
+<figure class="manual-flow-diagram align-default" id="id9">
+<img alt="网卡接收和物理口分流后，设备识别聚合成员与 VLAN 标签，再进入二层交换或三层路由。" src="../../../_images/receive-flow.svg" />
+<figcaption>
+<p><span class="caption-text">已启用 Flow Steering 且有多个 worker 时，先在物理接收口选线程，再识别逻辑接口。</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>顺序</p></th>
@@ -3368,6 +3374,12 @@
 </section>
 <section id="ipv4">
 <h3>三层 IPv4<a class="headerlink" href="#ipv4" title="Link to this heading"></a></h3>
+<figure class="manual-flow-diagram align-default" id="id10">
+<img alt="IPv4 入向在查路前执行 ACL、uRPF、接口 QoS、MQC、TCP MSS 和入向 NAT，出向先处理出向 NAT。" src="../../../_images/ipv4-flow.svg" />
+<figcaption>
+<p><span class="caption-text">图示为包含顺序更新的镜像。入向 ACL 和 MQC 使用入向 NAT 前的字段，出向策略使用出向 NAT 后的字段。</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>方向</p></th>
@@ -3389,6 +3401,12 @@
 </section>
 <section id="ipv6">
 <h3>三层 IPv6<a class="headerlink" href="#ipv6" title="Link to this heading"></a></h3>
+<figure class="manual-flow-diagram align-default" id="id11">
+<img alt="IPv6 入向经过浅层重组、ACL、uRPF、接口 QoS、MQC 和 TCP MSS，再查路。出向执行 ACL、MQC、TCP MSS 和接口 QoS。" src="../../../_images/ipv6-flow.svg" />
+<figcaption>
+<p><span class="caption-text">图示为包含顺序更新的镜像。入向 QoS 重标记后的 DSCP 可用于随后执行的 MQC 分类。</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>方向</p></th>
@@ -3411,6 +3429,12 @@
 </section>
 <section id="ipv4-ipv6">
 <h3>二层 IPv4/IPv6 业务<a class="headerlink" href="#ipv4-ipv6" title="Link to this heading"></a></h3>
+<figure class="manual-flow-diagram align-default" id="id12">
+<img alt="二层入向先执行 ACL 和 MQC，出向先执行接口限速。另列桥域组播、网关与 IPv6 分片路径。" src="../../../_images/layer2-flow.svg" />
+<figcaption>
+<p><span class="caption-text">按报文实际经过的接入端口、VLAN 或桥域核对生效的策略。EVPN 出口资格检查仅适用于相应的多归属流量。</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>路径</p></th>
@@ -3465,6 +3489,12 @@
 </section>
 <section id="mqc">
 <span id="mqc-redirect-path"></span><h3>MQC 重定向后的报文路径<a class="headerlink" href="#mqc" title="Link to this heading"></a></h3>
+<figure class="manual-flow-diagram align-default" id="id13">
+<img alt="MQC 放行时继续原入向路径，丢弃时停止，成功重定向时进入目标邻接或 VPN。" src="../../../_images/mqc-redirect.svg" />
+<figcaption>
+<p><span class="caption-text">重定向成功后，若报文进入所选接口的普通三层出向路径，继续执行该出口策略。</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>命中动作</p></th>
@@ -3486,6 +3516,12 @@
 </section>
 <section id="vlan">
 <h3>VLAN、隧道与本机策略的绑定点<a class="headerlink" href="#vlan" title="Link to this heading"></a></h3>
+<figure class="manual-flow-diagram align-default" id="id14">
+<img alt="交换端口和 VLAN 或桥域处理二层流量，网关处理三层流量。物理接口处理隧道外层，Tunnel 处理内层。" src="../../../_images/attachment-points.svg" />
+<figcaption>
+<p><span class="caption-text">按实际绑定点判断策略看到的是接入流量、网关流量、隧道外层还是内层。</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>配置位置</p></th>
@@ -3511,6 +3547,12 @@
 </section>
 <section id="id6">
 <h2>MQC 行为内的动作顺序<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<figure class="manual-flow-diagram align-default" id="id15">
+<img alt="启用 CAR 的行为先判色，再按颜色动作继续或丢弃。继续的报文随后重标记并执行转发动作。" src="../../../_images/mqc-actions.svg" />
+<figcaption>
+<p><span class="caption-text">同一报文同时配置行为 DSCP 和颜色 DSCP 时，后执行的颜色 DSCP 生效。</span><a class="headerlink" href="#id15" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>配置组合</p></th>

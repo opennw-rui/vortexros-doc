@@ -9,7 +9,7 @@
   <title>接口与 VLAN 应用 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=28a8cd56" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/manual.css?v=4725dee4" />
 
   
     <link rel="canonical" href="https://opennw-rui.github.io/vortexros-doc/operator/07-policy/mqc/policy-attachment/" />
@@ -3264,6 +3264,12 @@
 </section>
 <section id="id2">
 <h2>工作原理<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<figure class="manual-flow-diagram align-default" id="id5">
+<img alt="交换端口和 VLAN 或桥域处理二层流量，网关处理三层流量。物理接口处理隧道外层，Tunnel 处理内层。" src="../../../../_images/attachment-points.svg" />
+<figcaption>
+<p><span class="caption-text">按实际绑定点判断策略看到的是接入流量、网关流量、隧道外层还是内层。</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <p>在 <code class="docutils literal notranslate"><span class="pre">traffic</span> <span class="pre">policy</span> <span class="pre">NAME</span></code> 下用 <code class="docutils literal notranslate"><span class="pre">classifier</span> <span class="pre">C</span> <span class="pre">behavior</span> <span class="pre">B</span> <span class="pre">precedence</span> <span class="pre">N</span></code> 建立策略项。较小的 precedence 优先。分类器和行为必须已经存在，修改被引用对象会影响已有绑定。</p>
 <p>接口视图用 <code class="docutils literal notranslate"><span class="pre">traffic-policy</span> <span class="pre">NAME</span> <span class="pre">inbound</span></code> 或 <code class="docutils literal notranslate"><span class="pre">traffic-policy</span> <span class="pre">NAME</span> <span class="pre">outbound</span></code>。VLAN 视图的策略作用于该 VLAN 的有效交换成员，Vlanif 策略只处理经过本机三层网关的报文。若报文经过多个已绑定位置，各处分别分类。接口 ACL、MQC、整口限速和 NAT 的先后见<a class="reference internal" href="../../../interfaces/features/#interface-packet-order"><span class="std std-ref">接口功能特性</span></a>。</p>
 </section>
