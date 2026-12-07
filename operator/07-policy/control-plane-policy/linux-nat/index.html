@@ -3294,20 +3294,20 @@
 </section>
 <section id="id2">
 <h2>配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>系统视图分别进入 <code class="docutils literal notranslate"><span class="pre">control-plane</span> <span class="pre">policy</span> <span class="pre">ip</span></code> 或 <code class="docutils literal notranslate"><span class="pre">control-plane</span> <span class="pre">policy</span> <span class="pre">ipv6</span></code>。地址必须是本地址族的单个 IP 地址，不是前缀、地址池或端口映射。</p>
+<p>系统视图分别进入 <code class="docutils literal notranslate"><span class="pre">control-plane</span> <span class="pre">policy</span> <span class="pre">ip</span></code> 或 <code class="docutils literal notranslate"><span class="pre">control-plane</span> <span class="pre">policy</span> <span class="pre">ipv6</span></code>。转换动作指定本地址族的单个 IP 地址。源和目的匹配条件可使用本地址族的主机地址或网段，见<a class="reference internal" href="../configuration/#control-plane-policy-packet-match"><span class="std std-ref">源和目的匹配</span></a>。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>control-plane policy ip
  chain prerouting
   rule 10 name PUBLISH
    protocol tcp
-   destination 198.51.100.100
-   destination-port 19090
+   destination address 198.51.100.100
+   destination port 19090
    action dnat 192.0.2.2
    statistic enable
   #
  #
  chain postrouting
   rule 10 name OUTBOUND
-   source 198.18.200.0/24
+   source address 198.18.200.0 24
    interface Ethernet102
    action snat masquerade
    statistic enable

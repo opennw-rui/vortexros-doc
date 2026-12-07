@@ -3319,10 +3319,10 @@ Total LSAs: 1
 </div>
 <p>继续执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span> <span class="pre">::</span> <span class="pre">0</span></code>，并从区域内探测经 ABR 可达的目的。实测目的 <code class="docutils literal notranslate"><span class="pre">2001:db8:119::2</span></code> 的三次探测均收到回复。重新配置该区域的 <code class="docutils literal notranslate"><span class="pre">nssa</span></code> 并省略缺省通告选项后，Type-7 清除。</p>
 <p>可以为该 Type-7 设置 <code class="docutils literal notranslate"><span class="pre">cost</span></code> 和 <code class="docutils literal notranslate"><span class="pre">type</span></code>。使用 <code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">1</span></code> 时，总开销包含到 ABR 的内部开销。使用 <code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">2</span></code> 时，路由表的开销为通告的外部度量。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>ospfv3 1
- area 0.0.0.7
-  nssa default-route-advertise cost 23 type 1
-#
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ospfv3 1</span>
+<span class="w"> </span><span class="na">area 0.0.0.7</span>
+<span class="w">  </span><span class="na">nssa default-route-advertise cost 23 type 1</span>
+<span class="c1">#</span>
 </pre></div>
 </div>
 <p>实测到 ABR 的内部开销为 1。在区域内查询 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span> <span class="pre">::</span> <span class="pre">0</span></code> 时，结果的开销为 24。</p>
@@ -3491,9 +3491,9 @@ OSPFv3 Process (1) with Router ID 241.0.0.1
 <section id="spf">
 <h3>设置固定 SPF 调度间隔<a class="headerlink" href="#spf" title="Link to this heading"></a></h3>
 <p>在 OSPFv3 进程视图设置 <code class="docutils literal notranslate"><span class="pre">spf-schedule-interval</span> <span class="pre">millisecond</span> <span class="pre">1250</span></code>。范围为 1 至 10000 毫秒。该设置作用于本机 SPF 调度，和 OSPFv2 分别生效。执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">spf-schedule-interval</span></code> 后恢复该进程的默认调度。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>ospfv3 1
- spf-schedule-interval millisecond 1250
-#
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ospfv3 1</span>
+<span class="w"> </span><span class="na">spf-schedule-interval millisecond 1250</span>
+<span class="c1">#</span>
 </pre></div>
 </div>
 <p>在邻接建立后检查进程状态。以下是实测输出的两行节选。调整链路开销后，远端 IPv6 前缀重新计算并保持可达。</p>
@@ -3564,11 +3564,11 @@ Cost         : 20                                      Protocol     : OSPF
 <section id="id15">
 <h3>指定区域汇总开销<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
 <p>在 ABR 的源区域使用 <code class="docutils literal notranslate"><span class="pre">abr-summary</span></code> 汇总 IPv6 前缀。可选 <code class="docutils literal notranslate"><span class="pre">cost</span></code> 为 0 至 16777214。以下为源区域的实测配置。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>ospfv3 1
- area 0.0.0.7
-  abr-summary 2001:db8:118:: 48 cost 57
- #
-#
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ospfv3 1</span>
+<span class="w"> </span><span class="na">area 0.0.0.7</span>
+<span class="w">  </span><span class="na">abr-summary 2001</span><span class="o">:</span><span class="s">db8:118:: 48 cost 57</span>
+<span class="w"> </span><span class="c1">#</span>
+<span class="c1">#</span>
 </pre></div>
 </div>
 <p>骨干设备到 ABR 的开销为 1。提交后，<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span> <span class="pre">2001:db8:118::</span> <span class="pre">48</span></code> 的实测条目显示如下。</p>

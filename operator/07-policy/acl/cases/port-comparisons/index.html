@@ -3283,7 +3283,7 @@ ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span
 </div>
 <p>R1 的 IPv4 测试阶段配置：</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">acl name PORTS4 advance</span>
-<span class="w"> </span><span class="na">rule 10 name PORT-MATCH deny udp destination-port gt 40001</span>
+<span class="w"> </span><span class="na">rule 10 name PORT-MATCH deny ip protocol udp destination-port gt 40001</span>
 <span class="c1">#</span>
 <span class="na">interface Ethernet0</span>
 <span class="w"> </span><span class="na">ip address 198.18.220.1 24</span>
@@ -3314,7 +3314,7 @@ Rule                    Packets                Bytes
 </div>
 <p>将同一条规则改为 <code class="docutils literal notranslate"><span class="pre">lt</span> <span class="pre">40001</span></code>，只有 40000 匹配；改为 <code class="docutils literal notranslate"><span class="pre">neq</span> <span class="pre">40001</span></code>，40000 和 40002 都匹配。每次提交后重新发送 27 个请求，匹配条件变化后的统计重新起算。</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">acl name PORTS4 advance</span>
-<span class="w"> </span><span class="na">rule 10 name PORT-MATCH deny udp destination-port neq 40001</span>
+<span class="w"> </span><span class="na">rule 10 name PORT-MATCH deny ip protocol udp destination-port neq 40001</span>
 <span class="c1">#</span>
 <span class="na">return</span>
 </pre></div>
@@ -3338,8 +3338,8 @@ Rule                    Packets                Bytes
 <span class="c1">#</span>
 <span class="na">undo acl name PORTS4</span>
 <span class="c1">#</span>
-<span class="na">acl ipv6 name PORTS6 advance</span>
-<span class="w"> </span><span class="na">rule 10 name PORT-MATCH deny udp source-port neq 30001 destination-port neq 40001</span>
+<span class="na">acl name PORTS6 advance</span>
+<span class="w"> </span><span class="na">rule 10 name PORT-MATCH deny ipv6 protocol udp source-port neq 30001 destination-port neq 40001</span>
 <span class="c1">#</span>
 <span class="na">interface Ethernet0</span>
 <span class="w"> </span><span class="na">traffic-filter inbound acl PORTS6</span>
@@ -3364,10 +3364,10 @@ Rule                    Packets                Bytes
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
 <span class="w"> </span><span class="na">undo traffic-filter inbound</span>
 <span class="c1">#</span>
-<span class="na">undo acl ipv6 name PORTS6</span>
+<span class="na">undo acl name PORTS6</span>
 <span class="c1">#</span>
 <span class="na">acl name TCPPORTS4 advance</span>
-<span class="w"> </span><span class="na">rule 10 name CONNECT deny tcp source-port neq 30001 destination-port neq 40001</span>
+<span class="w"> </span><span class="na">rule 10 name CONNECT deny ip protocol tcp source-port neq 30001 destination-port neq 40001</span>
 <span class="c1">#</span>
 <span class="na">interface Ethernet0</span>
 <span class="w"> </span><span class="na">traffic-filter inbound acl TCPPORTS4</span>
@@ -3386,7 +3386,7 @@ Rule                    Packets                Bytes
 </div>
 <p>将该规则改为只匹配 ACK 或 RST：</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">acl name TCPPORTS4 advance</span>
-<span class="w"> </span><span class="na">rule 10 name CONNECT deny tcp source-port neq 30001 destination-port neq 40001 tcp-flag established</span>
+<span class="w"> </span><span class="na">rule 10 name CONNECT deny ip protocol tcp source-port neq 30001 destination-port neq 40001 tcp-flag established</span>
 <span class="c1">#</span>
 <span class="na">return</span>
 </pre></div>
@@ -3400,7 +3400,7 @@ Rule                    Packets                Bytes
 10                           36                 2112
 </pre></div>
 </div>
-<p>计数以报文为单位，包含匹配的 ACK、RST 和数据报文。IPv6 使用 <code class="docutils literal notranslate"><span class="pre">acl</span> <span class="pre">ipv6</span> <span class="pre">name</span> <span class="pre">TCPPORTS6</span> <span class="pre">advance</span></code> 配置同样的规则，允许和拒绝结果与 IPv4 一致。保存、加载后结果相同。<code class="docutils literal notranslate"><span class="pre">established</span></code> 匹配 TCP 标志，有状态过滤使用连接跟踪。</p>
+<p>计数以报文为单位，包含匹配的 ACK、RST 和数据报文。IPv6 使用 <code class="docutils literal notranslate"><span class="pre">acl</span> <span class="pre">name</span> <span class="pre">TCPPORTS6</span> <span class="pre">advance</span></code> 创建 ACL，规则用 <code class="docutils literal notranslate"><span class="pre">deny</span> <span class="pre">ipv6</span> <span class="pre">protocol</span> <span class="pre">tcp</span></code>，沿用相同的端口条件。允许和拒绝的实测结果与 IPv4 一致。保存、加载后结果相同。<code class="docutils literal notranslate"><span class="pre">established</span></code> 匹配 TCP 标志，有状态过滤使用连接跟踪。</p>
 </section>
 <section id="id3">
 <h2>撤销与注意事项<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -3412,7 +3412,7 @@ Rule                    Packets                Bytes
 <span class="na">return</span>
 </pre></div>
 </div>
-<p>提交后两种地址族的请求均恢复正常。IPv6 阶段对应删除 <code class="docutils literal notranslate"><span class="pre">acl</span> <span class="pre">ipv6</span> <span class="pre">name</span> <span class="pre">TCPPORTS6</span></code>。<code class="docutils literal notranslate"><span class="pre">gt</span></code>、<code class="docutils literal notranslate"><span class="pre">lt</span></code> 是严格比较，<code class="docutils literal notranslate"><span class="pre">range</span></code> 包含两端；不要将 <code class="docutils literal notranslate"><span class="pre">gt</span> <span class="pre">40001</span></code> 理解为包含 40001。<code class="docutils literal notranslate"><span class="pre">neq</span></code> 仍是一条逻辑规则，其两侧范围的命中数在同一编号下汇总。</p>
+<p>提交后两种地址族的请求均恢复正常。IPv6 阶段对应删除 <code class="docutils literal notranslate"><span class="pre">acl</span> <span class="pre">name</span> <span class="pre">TCPPORTS6</span></code>。<code class="docutils literal notranslate"><span class="pre">gt</span></code>、<code class="docutils literal notranslate"><span class="pre">lt</span></code> 是严格比较，<code class="docutils literal notranslate"><span class="pre">range</span></code> 包含两端；不要将 <code class="docutils literal notranslate"><span class="pre">gt</span> <span class="pre">40001</span></code> 理解为包含 40001。<code class="docutils literal notranslate"><span class="pre">neq</span></code> 仍是一条逻辑规则，其两侧范围的命中数在同一编号下汇总。</p>
 </section>
 </section>
 

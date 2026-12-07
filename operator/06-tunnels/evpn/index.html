@@ -3270,13 +3270,14 @@
 <section id="id2">
 <h3>限制从 EVPN 邻居接收的路由<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
 <p>在 <code class="docutils literal notranslate"><span class="pre">l2vpn-family</span> <span class="pre">evpn</span></code> 下为对端设置 <code class="docutils literal notranslate"><span class="pre">route-limit</span></code>。两台设备建立 EVPN 邻接时，以下配置把来自 198.18.244.2 的上限设为 2，提前告警阈值设为 50%，超限后 1 分钟尝试重连。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>bgp 65546
- #
- l2vpn-family evpn
-  peer 198.18.244.2 enable
-  peer 198.18.244.2 route-limit 2 50 idle-timeout 1
- #
-#
+<p>先在 BGP 65546 创建对端 198.18.244.2 并配置对端 AS，再在 EVPN 地址族执行以下配置。</p>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">bgp 65546</span>
+<span class="w"> </span><span class="c1">#</span>
+<span class="w"> </span><span class="na">l2vpn-family evpn</span>
+<span class="w">  </span><span class="na">peer 198.18.244.2 enable</span>
+<span class="w">  </span><span class="na">peer 198.18.244.2 route-limit 2 50 idle-timeout 1</span>
+<span class="w"> </span><span class="c1">#</span>
+<span class="c1">#</span>
 </pre></div>
 </div>
 <p>实测对端发布两条 Type-3 路由时，<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">evpn</span> <span class="pre">peer</span></code> 显示如下。</p>

@@ -3339,7 +3339,7 @@ Ethernet1 ───────────────────────�
 <section id="id1">
 <h2>验证<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p>R3 的实测节选显示父策略调用了子策略。BGP 表只保留 198.19.227.10/32，同时显示 MED 77 和本地优先级 191。对该目的发起的三个 ICMP 探测均收到应答。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display route-policy QA-A14-A-PARENT
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display route-policy QA-A14-A-PARENT
 Route-policy : QA-A14-A-PARENT
   permit : 10
     Apply clauses :

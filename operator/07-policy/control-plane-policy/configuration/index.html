@@ -3290,8 +3290,40 @@
 <p>双栈管理 SSH 的完整配置与查询入口保留在 <a class="reference internal" href="../"><span class="std std-doc">专题概览</span></a>，三端组网与真实回显见 <a class="reference internal" href="../cases/dual-stack-input/"><span class="std std-doc">本机访问控制案例</span></a>。两套案例的地址、规则名和采样不混用。</p>
 <p>配置显示时，链级的 <code class="docutils literal notranslate"><span class="pre">default-action</span> <span class="pre">drop</span></code>、<code class="docutils literal notranslate"><span class="pre">default-action</span> <span class="pre">conntrack</span> <span class="pre">permit</span></code> 位于该链的编号规则之前。配置排版不改变报文匹配顺序：连接状态放行在编号规则前执行，普通默认动作在所有规则未命中时生效。</p>
 </section>
-<section id="id3">
-<h2>查询与撤销<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<section id="control-plane-policy-packet-match">
+<span id="id3"></span><h2>源和目的匹配<a class="headerlink" href="#control-plane-policy-packet-match" title="Link to this heading"></a></h2>
+<p>在 IPv4 和 IPv6 的规则视图使用下列命令。过滤链和 Linux NAT 链使用相同的匹配语法。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>条件</p></th>
+<th class="head"><p>源命令</p></th>
+<th class="head"><p>目的命令</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>地址</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">address</span> <span class="pre">[not]</span> <span class="pre">ADDRESS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">destination</span> <span class="pre">address</span> <span class="pre">[not]</span> <span class="pre">ADDRESS</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>地址集</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">address-set</span> <span class="pre">[not]</span> <span class="pre">name</span> <span class="pre">NAME</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">destination</span> <span class="pre">address-set</span> <span class="pre">[not]</span> <span class="pre">name</span> <span class="pre">NAME</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>端口</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">port</span> <span class="pre">[not]</span> <span class="pre">PORT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">destination</span> <span class="pre">port</span> <span class="pre">[not]</span> <span class="pre">PORT</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>端口集</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">port-set</span> <span class="pre">[not]</span> <span class="pre">name</span> <span class="pre">NAME</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">destination</span> <span class="pre">port-set</span> <span class="pre">[not]</span> <span class="pre">name</span> <span class="pre">NAME</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>地址可写为主机地址、CIDR 或地址加前缀长度。IPv4 也支持地址加点分掩码。规则只查询同地址族的地址集，集合名称保留大小写。匹配多个连续端口时，规则中的端口和端口集中的成员都写成 <code class="docutils literal notranslate"><span class="pre">LOW-HIGH</span></code>，包括两端，例如 <code class="docutils literal notranslate"><span class="pre">destination</span> <span class="pre">port</span> <span class="pre">2222-2224</span></code>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">this</span></code>、规则查询、当前配置和保存的 CFG 都用单个地址回显主机，用 <code class="docutils literal notranslate"><span class="pre">ADDRESS</span> <span class="pre">LENGTH</span></code> 回显网段，用 <code class="docutils literal notranslate"><span class="pre">LOW-HIGH</span></code> 回显端口区间。规则视图中的 <code class="docutils literal notranslate"><span class="pre">undo</span></code> 需要带完整条件，例如 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">address</span> <span class="pre">192.0.2.0</span> <span class="pre">24</span></code> 或 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">address-set</span> <span class="pre">not</span> <span class="pre">name</span> <span class="pre">MANAGEMENT</span></code>。</p>
+</section>
+<section id="id4">
+<h2>查询与撤销<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display control-plane policy
 display control-plane policy ip chain input rule 10
 display control-plane policy statistics

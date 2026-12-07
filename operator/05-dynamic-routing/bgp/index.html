@@ -3515,12 +3515,13 @@ BGP Local router ID is 192.0.2.196
 <h3>允许入方向路径包含本地 AS<a class="headerlink" href="#as" title="Link to this heading"></a></h3>
 <p>两处网络使用相同 AS，经不同 AS 互通时，可在接收端地址族视图对指定 eBGP 邻居用 <code class="docutils literal notranslate"><span class="pre">peer</span> <span class="pre">PEER</span> <span class="pre">allow-as-loop</span> <span class="pre">COUNT</span></code>。只在确有该拓扑需求时启用，并设置所需的最小次数。</p>
 <p>实测接收端 AS 为 65201，对端 AS 为 65202，出方向策略在路径中加入两次 65201。按以下方式配置接收端 IPv4 地址族。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>bgp 65201
- #
- ipv4-family unicast
-  peer 198.18.239.2 allow-as-loop 2
- #
-#
+<p>先在 BGP 65201 创建对端 198.18.239.2 并配置对端 AS，再进入 IPv4 单播地址族应用以下增量。</p>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">bgp 65201</span>
+<span class="w"> </span><span class="c1">#</span>
+<span class="w"> </span><span class="na">ipv4-family unicast</span>
+<span class="w">  </span><span class="na">peer 198.18.239.2 allow-as-loop 2</span>
+<span class="w"> </span><span class="c1">#</span>
+<span class="c1">#</span>
 </pre></div>
 </div>
 <p>实际使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">routing-table</span></code> 看到该路径。次数为 1 时同一前缀不出现在表中。探测 <code class="docutils literal notranslate"><span class="pre">203.0.113.111</span></code> 的三次请求均收到回复。</p>
@@ -3532,17 +3533,18 @@ BGP Local router ID is 192.0.2.196
 <section id="vpn">
 <h3>按地址族引入 VPN 缺省路由<a class="headerlink" href="#vpn" title="Link to this heading"></a></h3>
 <p>PE 间已有 VPNv4、VPNv6 和 MPLS 传输。发布端 BLUE 实例已有可用静态缺省。在 BGP 的 BLUE 地址族配置以下命令。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>bgp 65202
- #
- ipv4-family vpn-instance BLUE
-  import-route static
-  default-route imported
- #
- ipv6-family vpn-instance BLUE
-  import-route static
-  default-route imported
- #
-#
+<p>先创建 VPN 实例 BLUE 并启用所需地址族，再在 BGP 65202 下应用以下增量。</p>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">bgp 65202</span>
+<span class="w"> </span><span class="c1">#</span>
+<span class="w"> </span><span class="na">ipv4-family vpn-instance BLUE</span>
+<span class="w">  </span><span class="na">import-route static</span>
+<span class="w">  </span><span class="na">default-route imported</span>
+<span class="w"> </span><span class="c1">#</span>
+<span class="w"> </span><span class="na">ipv6-family vpn-instance BLUE</span>
+<span class="w">  </span><span class="na">import-route static</span>
+<span class="w">  </span><span class="na">default-route imported</span>
+<span class="w"> </span><span class="c1">#</span>
+<span class="c1">#</span>
 </pre></div>
 </div>
 <p>接收端分别用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">vpnv4</span> <span class="pre">vpn-instance</span> <span class="pre">BLUE</span> <span class="pre">routing-table</span></code> 和 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">vpnv6</span> <span class="pre">vpn-instance</span> <span class="pre">BLUE</span> <span class="pre">routing-table</span></code> 查缺省路由。IPv4 实测如下。</p>
@@ -3587,7 +3589,7 @@ bgp 65201
 <h3>配置和查询四字节 AS<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
 <p>输入 BGP 进程或邻居 AS 时，可以使用十进制，也可以把高、低两个 16 位值用点连接。输入 <code class="docutils literal notranslate"><span class="pre">1.20</span></code> 与输入 <code class="docutils literal notranslate"><span class="pre">65556</span></code> 含义相同。设备保存配置、显示邻居和路由时使用十进制。</p>
 <p>使用 AS_Path 正则查询或编写过滤器时，匹配路由回显中的十进制值。两端邻居建立后，以下查询实测匹配到对端发布的一条路由。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp routing-table regular-expression _65556$
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp routing-table regular-expression _65556$
      Network            NextHop             MED     LocPrf Path/Ogn
  *&gt;  203.0.113.84/32    198.18.244.2          0            65556 i
  Total Number of Routes: 1

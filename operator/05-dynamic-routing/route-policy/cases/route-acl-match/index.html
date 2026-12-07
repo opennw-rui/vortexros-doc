@@ -3310,7 +3310,7 @@ Ethernet1 ───────────────────────�
 <span class="na">acl name 2998 advance</span>
 <span class="w"> </span><span class="na">rule 10 permit ip source 198.19.228.10 0</span>
 <span class="c1">#</span>
-<span class="na">acl ipv6 name QA-A09-V6 advance</span>
+<span class="na">acl name QA-A09-V6 advance</span>
 <span class="w"> </span><span class="na">rule 10 permit ipv6 source 2001</span><span class="o">:</span><span class="s">db8:228:1::10/128</span>
 <span class="c1">#</span>
 <span class="na">route-policy QA-A09-V4-POLICY permit node 10</span>
@@ -3342,7 +3342,7 @@ Ethernet1 ───────────────────────�
 <section id="id1">
 <h2>修改规则并验证<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p>在 R3 的 ACL 2998 视图改写规则 10 为 <code class="docutils literal notranslate"><span class="pre">rule</span> <span class="pre">10</span> <span class="pre">permit</span> <span class="pre">ip</span> <span class="pre">source</span> <span class="pre">198.19.228.11</span> <span class="pre">0</span></code> 并提交。实测 IPv4 改为接收 198.19.228.11/32，IPv6 保持原前缀。两个获准目的仍可达。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp routing-table
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp routing-table
      Network            NextHop             MED     LocPrf Path/Ogn
  *&gt;  198.19.228.11/32   198.18.228.1          0            65281 i
 

@@ -3260,7 +3260,7 @@
 <section id="section-operator-operations-logs-2">
 <span id="id2"></span><h2>工作原理<a class="headerlink" href="#section-operator-operations-logs-2" title="Link to this heading"></a></h2>
 <p>可按服务和记录数查询历史。实时监视可按终端控制，也可由设备配置启停。</p>
-<p>历史查询默认最新在前。加 <code class="docutils literal notranslate"><span class="pre">reverse</span></code> 可对相同查询范围按旧到新查看，例如 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">logbuffer</span> <span class="pre">service</span> <span class="pre">control</span> <span class="pre">last</span> <span class="pre">30</span> <span class="pre">reverse</span></code>。<code class="docutils literal notranslate"><span class="pre">service</span></code>、<code class="docutils literal notranslate"><span class="pre">last</span></code>、<code class="docutils literal notranslate"><span class="pre">since</span></code> 与 <code class="docutils literal notranslate"><span class="pre">reverse</span></code> 可以组合，最近记录数和时间范围不变。实时通知仍按发生顺序显示。</p>
+<p>历史查询默认取本次启动最近的 1024 条，最新在前。需要更多记录时用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">logbuffer</span> <span class="pre">last</span> <span class="pre">4096</span></code>，<code class="docutils literal notranslate"><span class="pre">last</span> <span class="pre">N</span></code> 允许 1 至 10000。日志不足或过滤后，实际显示的条数可能少于查询上限。加 <code class="docutils literal notranslate"><span class="pre">reverse</span></code> 可对相同查询范围按旧到新查看，例如 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">logbuffer</span> <span class="pre">service</span> <span class="pre">control</span> <span class="pre">last</span> <span class="pre">30</span> <span class="pre">reverse</span></code>。<code class="docutils literal notranslate"><span class="pre">service</span></code>、<code class="docutils literal notranslate"><span class="pre">last</span></code>、<code class="docutils literal notranslate"><span class="pre">since</span></code> 与 <code class="docutils literal notranslate"><span class="pre">reverse</span></code> 可以组合，最近记录数和时间范围不变。实时通知仍按发生顺序显示。</p>
 <p>接口状态包括显式配置的 Vlanif、Vbdif、LoopBack 和 Tunnel。运行中新接口满足启用条件时显示一次 UP，随后显示关闭、依赖失效及恢复；启动初次读取状态不伪造一次故障恢复。内部派生接口不会作为用户接口通知。</p>
 <p>NTP 首次校时可能使系统时间跳变。<code class="docutils literal notranslate"><span class="pre">WARN</span> <span class="pre">vpp</span> <span class="pre">CLOCK_SAMPLE_REJECTED</span></code> 表示本次频率校准样本被拒绝、继续使用原频率；<code class="docutils literal notranslate"><span class="pre">change_percent</span></code> 是样本偏差，不是 CPU 频率实际变化。偶发记录需结合校时事件判断，持续出现时应核对时钟来源与实际转发。</p>
 <p><span id="examples"></span></p>
@@ -3275,6 +3275,7 @@
 <section id="case-verification-operations-logs">
 <span id="id5"></span><h3>通用验证<a class="headerlink" href="#case-verification-operations-logs" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display logbuffer
+display logbuffer last 4096
 display logbuffer service frr last 30
 display logbuffer last 20 since 15
 display alarm active

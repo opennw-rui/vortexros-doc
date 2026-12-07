@@ -3285,7 +3285,7 @@
 </section>
 <section id="id2">
 <h2>多值、集合与排除条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>同字段的直接值和集合成员做 OR；不同字段做 AND。<code class="docutils literal notranslate"><span class="pre">not</span></code> 排除同字段列出的值。例如 <code class="docutils literal notranslate"><span class="pre">source-set</span> <span class="pre">not</span> <span class="pre">TRUSTED</span></code> 排除 TRUSTED 地址集，<code class="docutils literal notranslate"><span class="pre">protocol</span> <span class="pre">tcp</span> <span class="pre">flags</span> <span class="pre">not</span> <span class="pre">syn</span></code> 要求报文属于 TCP 且 SYN 未置位。</p>
+<p>同一字段的直接值和集合成员任一匹配即可，不同字段必须同时匹配。<code class="docutils literal notranslate"><span class="pre">not</span></code> 排除同一字段列出的值。<code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">address-set</span> <span class="pre">not</span> <span class="pre">name</span> <span class="pre">TRUSTED</span></code> 排除 TRUSTED 地址集，<code class="docutils literal notranslate"><span class="pre">protocol</span> <span class="pre">tcp</span> <span class="pre">flags</span> <span class="pre">not</span> <span class="pre">syn</span></code> 要求报文属于 TCP 且 SYN 未置位。参见<a class="reference internal" href="../configuration/#control-plane-policy-packet-match"><span class="std std-ref">源和目的匹配</span></a>。</p>
 <p>集合分别通过 <code class="docutils literal notranslate"><span class="pre">control-plane</span> <span class="pre">address-set</span> <span class="pre">{</span> <span class="pre">ip</span> <span class="pre">|</span> <span class="pre">ipv6</span> <span class="pre">}</span> <span class="pre">name</span> <span class="pre">NAME</span></code>、<code class="docutils literal notranslate"><span class="pre">port-set</span></code>、<code class="docutils literal notranslate"><span class="pre">interface-set</span></code>、<code class="docutils literal notranslate"><span class="pre">protocol-set</span></code>、<code class="docutils literal notranslate"><span class="pre">mac-address-set</span></code>、<code class="docutils literal notranslate"><span class="pre">ethertype-set</span></code> 配置。地址集区分地址族。正向引用空集合时不匹配任何报文；排除空集合不增加限制。先移除规则引用，再删除集合。</p>
 </section>
 <section id="id3">
@@ -3321,13 +3321,13 @@
 <section id="id4">
 <h2>规则顺序、限速与统计<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <p>链内规则按编号升序执行。使用链视图的 <code class="docutils literal notranslate"><span class="pre">rule</span> <span class="pre">30</span> <span class="pre">renumber</span> <span class="pre">50</span></code> 移动规则；匹配、动作、名称和计数开关一起移动，编号 50 已存在时拒绝覆盖。改号后的计数作为新规则重新开始，其他未改动规则保留原计数。</p>
-<p>除按 bit rate 限速外，还可使用 <code class="docutils literal notranslate"><span class="pre">action</span> <span class="pre">limit</span> <span class="pre">100</span> <span class="pre">pps</span> <span class="pre">burst</span> <span class="pre">200</span></code> 按包限速。<code class="docutils literal notranslate"><span class="pre">counter</span></code> 与 <code class="docutils literal notranslate"><span class="pre">statistic</span> <span class="pre">enable</span></code> 均启用统计。Link 的动作支持 permit、drop、limit；IPv4/IPv6 过滤还支持 reject。</p>
-<p>以下是 <code class="docutils literal notranslate"><span class="pre">0.1.0-dev-amd64-control-policy-nos114-qa</span></code> 中真实的 Link 查询节选。规则匹配 egress 的 ARP request 并放行；一帧命中为 42 字节。仅清理了串口控制字符和重复空行。</p>
+<p>除按 bit rate 限速外，还可使用 <code class="docutils literal notranslate"><span class="pre">action</span> <span class="pre">limit</span> <span class="pre">100</span> <span class="pre">pps</span> <span class="pre">burst</span> <span class="pre">200</span></code> 按包限速。使用 <code class="docutils literal notranslate"><span class="pre">statistic</span> <span class="pre">enable</span></code> 启用统计。Link 的动作支持 permit、drop、limit；IPv4/IPv6 过滤还支持 reject。</p>
+<p>以下配置在 Link 的 egress 链匹配并放行 ARP 请求。随后附对应规则的实测计数，一帧命中为 42 字节。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>control-plane policy link
  chain egress
   rule 10 name COUNT-ARP
    ethertype arp opcode request
-   counter
+   statistic enable
    action permit
   #
  #

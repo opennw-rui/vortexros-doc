@@ -3282,8 +3282,8 @@
 <tr class="row-odd"><td><p>空 ACL 绑定到接口</p></td>
 <td><p>没有规则可命中，继续后续处理。</p></td>
 </tr>
-<tr class="row-even"><td><p>IPv4 ACL 与 IPv6 报文</p></td>
-<td><p>按报文的地址族选择对应的 IPv4 或 IPv6 ACL。</p></td>
+<tr class="row-even"><td><p>双栈接口</p></td>
+<td><p>同一方向绑定一个具名 ACL。报文只匹配该 ACL 中对应地址族的规则。</p></td>
 </tr>
 <tr class="row-odd"><td><p>ACL 被 MQC 分类器引用</p></td>
 <td><p>在该分类器中匹配报文。需要接口过滤时，在接口上另行绑定 ACL。</p></td>
@@ -3298,14 +3298,21 @@
 <section id="id3">
 <h3>规则编号、名称和地址写法<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
 <p>规则编号范围为 0～4294967294。未指定编号时按步长 5 自动分配。名称在同一 ACL 内唯一；使用名称修改规则时保留原编号，使用编号修改已有具名规则时保留名称。删除可按编号或名称进行。</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">acl name EDGE advance</span>
-<span class="w"> </span><span class="na">rule 10 name HTTPS permit tcp source 192.0.2.0 24 destination 198.51.100.10 0 destination-port eq 443</span>
-<span class="c1">#</span>
-<span class="na">return</span>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>acl name EDGE advance
+ rule 10 name HTTPS permit ip source 192.0.2.0 0.0.0.255 destination 198.51.100.10 0 protocol tcp destination-port eq 443
+ rule 20 permit ipv6 source 2001:db8:10:: 64 protocol tcp destination-port eq 443
+ rule 30 permit icmpv6 icmp6-type packet-too-big
+ rule 40 permit gre source 2001:db8:20::/64
+#
+return
 </pre></div>
 </div>
-<p>IPv4 地址后可以写独立前缀长度 1～32，也可以写反掩码；<code class="docutils literal notranslate"><span class="pre">0</span></code> 是单主机反掩码，不能解释为默认路由。上例的源范围为 192.0.2.0/24，目的仅为 198.51.100.10。IPv6 地址支持独立前缀长度 0～128 或 CIDR。已写 CIDR 时，不再追加另一份掩码。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>undo rule name HTTPS
+<p>IPv4 地址可用地址加掩码长度、CIDR 或连续反掩码。以源地址为例，<code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">198.18.220.2</span> <span class="pre">24</span></code>、<code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">198.18.220.2/24</span></code> 和 <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">198.18.220.2</span> <span class="pre">0.0.0.255</span></code> 均可使用。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">this</span></code> 查看时，三种输入统一显示为地址和连续反掩码。<code class="docutils literal notranslate"><span class="pre">0</span></code> 和 <code class="docutils literal notranslate"><span class="pre">0.0.0.0</span></code> 都匹配单个主机。IPv6 地址可用 <code class="docutils literal notranslate"><span class="pre">2001:db8:10::</span> <span class="pre">64</span></code> 或 <code class="docutils literal notranslate"><span class="pre">2001:db8:10::/64</span></code>。保存和回显统一使用地址加前缀长度。</p>
+<p><code class="docutils literal notranslate"><span class="pre">permit</span> <span class="pre">ip</span></code> 和 <code class="docutils literal notranslate"><span class="pre">permit</span> <span class="pre">ipv6</span></code> 分别选择 IPv4、IPv6，可跟 <code class="docutils literal notranslate"><span class="pre">protocol</span></code> 和具体协议。直接写 <code class="docutils literal notranslate"><span class="pre">permit</span> <span class="pre">icmp</span></code> 或 <code class="docutils literal notranslate"><span class="pre">permit</span> <span class="pre">icmpv6</span></code> 时，协议确定地址族。对 GRE、TCP、UDP 等两族均可承载的协议，可以从源或目的地址判断地址族。两边都是 <code class="docutils literal notranslate"><span class="pre">any</span></code> 或省略时，写出地址族，例如 <code class="docutils literal notranslate"><span class="pre">permit</span> <span class="pre">ip</span> <span class="pre">protocol</span> <span class="pre">gre</span></code>。源和目的必须同族。</p>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">acl name EDGE advance</span>
+<span class="w"> </span><span class="na">undo rule name HTTPS</span>
+<span class="c1">#</span>
+<span class="na">return</span>
 </pre></div>
 </div>
 <p>该撤销命令在所属 ACL 视图执行并提交。改变名称不改变报文匹配条件，也不清除已有规则计数。</p>
@@ -3329,7 +3336,7 @@
 <td><p>TCP/UDP 源、目的端口，支持 eq、range、gt、lt、neq</p></td>
 </tr>
 <tr class="row-odd"><td><p>ICMP</p></td>
-<td><p>对应地址族的类型和代码</p></td>
+<td><p>IPv4 使用 <code class="docutils literal notranslate"><span class="pre">icmp-type</span></code>，IPv6 使用 <code class="docutils literal notranslate"><span class="pre">icmp6-type</span></code>。名称匹配指定类型和代码。数字类型可附带代码，IPv6 也接受 <code class="docutils literal notranslate"><span class="pre">icmp6-type</span> <span class="pre">133</span> <span class="pre">to</span> <span class="pre">136</span></code>。</p></td>
 </tr>
 <tr class="row-even"><td><p>TCP 标志</p></td>
 <td><p>ACK、FIN、PSH、RST、SYN、URG；established 匹配 ACK 或 RST</p></td>
@@ -3365,7 +3372,7 @@
 </section>
 <section id="id5">
 <h3>规则命中统计<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">acl</span> <span class="pre">name</span> <span class="pre">NAME</span></code> 在每条规则后显示 <code class="docutils literal notranslate"><span class="pre">(N</span> <span class="pre">times</span> <span class="pre">matched)</span></code>。IPv6 使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">acl</span> <span class="pre">ipv6</span> <span class="pre">name</span> <span class="pre">NAME</span></code>。追加 <code class="docutils literal notranslate"><span class="pre">statistics</span></code> 可查看各规则的 Packets 和 Bytes。</p>
+<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">acl</span> <span class="pre">name</span> <span class="pre">NAME</span></code> 按规则编号显示两族规则，每条规则后显示 <code class="docutils literal notranslate"><span class="pre">(N</span> <span class="pre">times</span> <span class="pre">matched)</span></code>。追加 <code class="docutils literal notranslate"><span class="pre">statistics</span></code> 可查看各规则的 Packets 和 Bytes。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>观察项</p></th>

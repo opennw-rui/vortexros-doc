@@ -3602,11 +3602,11 @@ Active neighbors: 1
 <section id="id15">
 <h3>指定区域汇总开销<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
 <p>在 ABR 的源区域下用 <code class="docutils literal notranslate"><span class="pre">abr-summary</span></code> 汇总区域内前缀。选填 <code class="docutils literal notranslate"><span class="pre">cost</span></code>，范围为 0 至 16777214。接收设备的路由总开销是到 ABR 的路径开销加上该汇总开销。以下为源区域配置。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>ospf 1
- area 0.0.0.7
-  abr-summary 203.0.113.64 255.255.255.192 cost 47
- #
-#
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ospf 1</span>
+<span class="w"> </span><span class="na">area 0.0.0.7</span>
+<span class="w">  </span><span class="na">abr-summary 203.0.113.64 255.255.255.192 cost 47</span>
+<span class="w"> </span><span class="c1">#</span>
+<span class="c1">#</span>
 </pre></div>
 </div>
 <p>骨干路由器到 ABR 的接口开销为 1 时，<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span> <span class="pre">203.0.113.64</span> <span class="pre">26</span></code> 的实测条目如下。</p>
@@ -3619,11 +3619,11 @@ Active neighbors: 1
 <h3>指定 NSSA 的 Type-7 转换与转发地址<a class="headerlink" href="#nssa-type-7" title="Link to this heading"></a></h3>
 <p>在连接 NSSA 和骨干的 ABR 上进入对应区域。使用 <code class="docutils literal notranslate"><span class="pre">translator-always</span></code> 可让本机始终参与符合转换条件的 Type-7 通告转换。存在另一个活跃转换者时，骨干区域可能同时收到两个 ABR 发布的 Type-5。</p>
 <p>必要时使用 <code class="docutils literal notranslate"><span class="pre">suppress-forwarding-address</span></code> 将本机转换的 Type-5 转发地址置为 <code class="docutils literal notranslate"><span class="pre">0.0.0.0</span></code>，使外部到达路径指向发布该 Type-5 的 ABR。NSSA 内原始 Type-7 的转发地址保留。重新配置 <code class="docutils literal notranslate"><span class="pre">nssa</span></code> 时写全需要保留的选项。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>ospf 1
- area 0.0.0.7
-  nssa no-summary translator-always suppress-forwarding-address
- #
-#
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ospf 1</span>
+<span class="w"> </span><span class="na">area 0.0.0.7</span>
+<span class="w">  </span><span class="na">nssa no-summary translator-always suppress-forwarding-address</span>
+<span class="w"> </span><span class="c1">#</span>
+<span class="c1">#</span>
 </pre></div>
 </div>
 <p>先在 NSSA 侧查询源 Type-7，再在骨干侧按 ABR 的 Router ID 核对 Type-5。以下节选来自同一个外部前缀的实测，其他仍有效的 Type-5 由各自发布者标识。</p>
@@ -3659,10 +3659,10 @@ Forwarding Address : 0.0.0.0
 <section id="nssa-abr-type-7">
 <h3>从 NSSA 的 ABR 通告 Type-7 缺省<a class="headerlink" href="#nssa-abr-type-7" title="Link to this heading"></a></h3>
 <p>ABR 的一侧接骨干区域 0，另一侧接 NSSA 区域 7。两侧邻接建立后，在 ABR 的区域 7 配置缺省通告。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>ospf 1
- area 0.0.0.7
-  nssa default-route-advertise
-#
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ospf 1</span>
+<span class="w"> </span><span class="na">area 0.0.0.7</span>
+<span class="w">  </span><span class="na">nssa default-route-advertise</span>
+<span class="c1">#</span>
 </pre></div>
 </div>
 <p>在 NSSA 内查询 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">lsdb</span> <span class="pre">nssa</span> <span class="pre">0.0.0.0</span></code>。实测下列 LSA 由 ABR 244.6.0.1 发布。</p>

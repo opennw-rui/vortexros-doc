@@ -3424,7 +3424,7 @@
 <p><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">as-path</span> <span class="pre">65090</span> <span class="pre">65091</span> <span class="pre">additive</span></code> 在原路径前加上两个 AS 号。作用于 EBGP 出策略时，后续正常的 EBGP 发送还会前置发送端自己的 AS。实测接收端通过 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">routing-table</span></code> 读到 <code class="docutils literal notranslate"><span class="pre">65201</span> <span class="pre">65090</span> <span class="pre">65091</span></code>，执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">apply</span> <span class="pre">as-path</span></code> 后恢复为 <code class="docutils literal notranslate"><span class="pre">65201</span></code>。</p>
 <p>在 BGP 策略节点使用 <code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">origin</span> <span class="pre">igp</span></code>、<code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">origin</span> <span class="pre">egp</span></code> 或 <code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">origin</span> <span class="pre">incomplete</span></code> 更改路径的 Origin。使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">apply</span> <span class="pre">origin</span></code> 恢复路径原有 Origin。EGP 取值无需 AS 号，路径中的 AS 号可通过独立的 AS_PATH 动作配置。</p>
 <p>以下是入策略把 Origin 调整为 EGP、本地优先级设为 123、MED 设为 31 后的实测节选。末尾的 <code class="docutils literal notranslate"><span class="pre">e</span></code> 表示 EGP，原有 AS_PATH 仍为 <code class="docutils literal notranslate"><span class="pre">65202</span></code>。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>&lt;R1&gt; display bgp routing-table 192.0.2.242
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;R1&gt; display bgp routing-table 192.0.2.242
      Network            NextHop             MED     LocPrf Path/Ogn
  *&gt;  192.0.2.242/32     198.18.242.2         31        123 65202 e
 
@@ -3556,12 +3556,12 @@ Route-policy : RT4
 <section id="id10">
 <h3>删除指定的大团体<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
 <p>先创建大团体过滤器，再在处理该邻居路由的策略节点引用它。基本过滤器每条写一个值。过滤器按编号检查每个大团体值，首条匹配为 <code class="docutils literal notranslate"><span class="pre">permit</span></code> 时删除该值，为 <code class="docutils literal notranslate"><span class="pre">deny</span></code> 时保留。高级过滤器可用正则检查同一个值。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>ip large-community-filter basic DELETE index 10 deny 65556:20:2
-ip large-community-filter basic DELETE index 20 permit 65556:10:1
-#
-route-policy RP16-IN permit node 10
- apply large-community-filter DELETE delete
-#
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ip large-community-filter basic DELETE index 10 deny 65556</span><span class="o">:</span><span class="s">20:2</span>
+<span class="na">ip large-community-filter basic DELETE index 20 permit 65556</span><span class="o">:</span><span class="s">10:1</span>
+<span class="c1">#</span>
+<span class="na">route-policy RP16-IN permit node 10</span>
+<span class="w"> </span><span class="na">apply large-community-filter DELETE delete</span>
+<span class="c1">#</span>
 </pre></div>
 </div>
 <p>本例将策略绑定到邻居入方向。双栈邻居收到的原始路由含 <code class="docutils literal notranslate"><span class="pre">65556:10:1</span></code>、<code class="docutils literal notranslate"><span class="pre">65556:20:2</span></code> 和 <code class="docutils literal notranslate"><span class="pre">65556:30:3</span></code>。提交后在接收端运行以下查询。第一条实测为 0 条，第二、第三条各保留一条。</p>
@@ -3586,23 +3586,23 @@ display bgp ipv6 routing-table large-community 65556:30:3
 <h3>在许可后继续检查节点<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">goto</span> <span class="pre">next-node</span></code> 从当前许可节点继续顺序检查后续节点。命中后续拒绝节点时，路由会被拒绝。指定编号时从该节点继续，编号必须大于当前节点且已存在。使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">goto</span> <span class="pre">next-node</span></code> 恢复在当前许可节点结束检查。</p>
 <p>两台设备建立 IPv4 eBGP 后，发送端从 <code class="docutils literal notranslate"><span class="pre">198.18.242.2</span></code> 发布 <code class="docutils literal notranslate"><span class="pre">203.0.113.91/32</span></code> 和 <code class="docutils literal notranslate"><span class="pre">203.0.113.92/32</span></code>。接收端将以下策略用于邻居入方向。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>ip ip-prefix NEXT-PERMITTED index 10 permit 203.0.113.91 32
-ip ip-prefix NEXT-REJECTED index 10 permit 203.0.113.92 32
-#
-route-policy NEXT-POLICY permit node 10
- apply local-preference 91
- goto next-node
-#
-route-policy NEXT-POLICY deny node 20
- if-match ip-prefix NEXT-REJECTED
-#
-route-policy NEXT-POLICY permit node 30
- if-match ip-prefix NEXT-PERMITTED
- apply cost 31
- goto next-node
-#
-route-policy NEXT-POLICY permit node 40
-#
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ip ip-prefix NEXT-PERMITTED index 10 permit 203.0.113.91 32</span>
+<span class="na">ip ip-prefix NEXT-REJECTED index 10 permit 203.0.113.92 32</span>
+<span class="c1">#</span>
+<span class="na">route-policy NEXT-POLICY permit node 10</span>
+<span class="w"> </span><span class="na">apply local-preference 91</span>
+<span class="w"> </span><span class="na">goto next-node</span>
+<span class="c1">#</span>
+<span class="na">route-policy NEXT-POLICY deny node 20</span>
+<span class="w"> </span><span class="na">if-match ip-prefix NEXT-REJECTED</span>
+<span class="c1">#</span>
+<span class="na">route-policy NEXT-POLICY permit node 30</span>
+<span class="w"> </span><span class="na">if-match ip-prefix NEXT-PERMITTED</span>
+<span class="w"> </span><span class="na">apply cost 31</span>
+<span class="w"> </span><span class="na">goto next-node</span>
+<span class="c1">#</span>
+<span class="na">route-policy NEXT-POLICY permit node 40</span>
+<span class="c1">#</span>
 </pre></div>
 </div>
 <p>提交后执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">routing-table</span></code>。下面是顺序跳转的实测节选，保留路由的 MED 为 31，本地优先级为 91。</p>

@@ -3282,7 +3282,7 @@ ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span
 </div>
 <p>R1 的 IPv4 测试阶段配置：</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>acl name NAMED4 advance
- rule 10 name PROBE permit icmp source 198.18.220.2 24 destination 198.18.221.2 0 icmp-type echo
+ rule 10 name PROBE permit ip source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 protocol icmp icmp-type echo
 #
 interface Ethernet0
  ip address 198.18.220.1 24
@@ -3298,7 +3298,7 @@ interface Ethernet1
 return
 </pre></div>
 </div>
-<p>源地址后的 24 表示网段前缀长度。目的地址后的 0 表示主机反掩码。提交后，客户端向服务器发送 3 个 IPv4 ICMP 请求。</p>
+<p>源地址的反掩码 <code class="docutils literal notranslate"><span class="pre">0.0.0.255</span></code> 匹配整个 /24 网段。目的地址的 <code class="docutils literal notranslate"><span class="pre">0</span></code> 匹配单个主机。提交后，客户端向服务器发送 3 个 IPv4 ICMP 请求。</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>ping<span class="w"> </span>-4<span class="w"> </span>-n<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">198</span>.18.221.2
 </pre></div>
 </div>
@@ -3315,14 +3315,14 @@ Rule                    Packets                Bytes
 </div>
 <p>修改名称，保持其他匹配字段和动作不变：</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">acl name NAMED4 advance</span>
-<span class="w"> </span><span class="na">rule 10 name RENAMED permit icmp source 198.18.220.2 24 destination 198.18.221.2 0 icmp-type echo</span>
+<span class="w"> </span><span class="na">rule 10 name RENAMED permit ip source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 protocol icmp icmp-type echo</span>
 <span class="c1">#</span>
 <span class="na">return</span>
 </pre></div>
 </div>
 <p>提交后实测计数仍为 3 包、252 字节。名称变化未重建实际匹配对象。随后按名称修改动作为 deny，编号仍为 10：</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">acl name NAMED4 advance</span>
-<span class="w"> </span><span class="na">rule name RENAMED deny icmp source 198.18.220.2 24 destination 198.18.221.2 0 icmp-type echo</span>
+<span class="w"> </span><span class="na">rule name RENAMED deny ip source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 protocol icmp icmp-type echo</span>
 <span class="c1">#</span>
 <span class="na">return</span>
 </pre></div>
@@ -3354,8 +3354,8 @@ ACL's step is 5
 <section id="ipv6">
 <h2>IPv6 阶段<a class="headerlink" href="#ipv6" title="Link to this heading"></a></h2>
 <p>在相同接口地址和客户端、服务器配置下，创建独立 IPv6 ACL 并绑定。此时已经解除上面的 IPv4 ACL。</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">acl ipv6 name NAMED6 advance</span>
-<span class="w"> </span><span class="na">rule 10 name PROBE permit icmpv6 source 2001</span><span class="o">:</span><span class="s">db8:220::2 64 destination 2001:db8:221::2 128 icmp6-type echo-request</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">acl name NAMED6 advance</span>
+<span class="w"> </span><span class="na">rule 10 name PROBE permit ipv6 source 2001</span><span class="o">:</span><span class="s">db8:220::2 64 destination 2001:db8:221::2 128 protocol icmpv6 icmp6-type echo</span>
 <span class="c1">#</span>
 <span class="na">interface Ethernet0</span>
 <span class="w"> </span><span class="na">traffic-filter inbound acl NAMED6</span>

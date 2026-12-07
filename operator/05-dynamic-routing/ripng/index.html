@@ -3313,10 +3313,10 @@
 <section id="ospfv3">
 <h3>从 OSPFv3 引入路由<a class="headerlink" href="#ospfv3" title="Link to this heading"></a></h3>
 <p>拓扑为 OSPFv3 路由器的 Ethernet0 接边界路由器的 Ethernet0，边界的 Ethernet1 接 RIPng 路由器的 Ethernet0。边界先从 OSPFv3 学到源路由，RIPng 进程再将它发布给下游。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>ripng 1
- network 2001:db8:186:13::/64
- import-route ospfv3 cost 5
-#
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ripng 1</span>
+<span class="w"> </span><span class="na">network 2001</span><span class="o">:</span><span class="s">db8:186:13::/64</span>
+<span class="w"> </span><span class="na">import-route ospfv3 cost 5</span>
+<span class="c1">#</span>
 </pre></div>
 </div>
 <p>在下游查询 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span> <span class="pre">2001:db8:186::2</span> <span class="pre">128</span></code>。接收路由器增加入方向开销 1，实测如下。</p>

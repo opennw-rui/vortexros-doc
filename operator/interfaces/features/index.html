@@ -3333,7 +3333,7 @@
 </section>
 <section id="id3">
 <h2>处理顺序<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>表中的箭头表示同一报文正常继续转发时的先后。未启用的功能跳过；任一阶段丢弃后，报文不会继续到后续阶段。MQC 重定向见单独的例外表。</p>
+<p>表中的箭头表示报文沿正常路径转发时的处理顺序。设备跳过未启用的功能，丢弃报文时结束处理。入向限速、源地址校验和 MQC 重定向见下文。</p>
 <section id="id4">
 <h3>接收与接口识别<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
@@ -3431,53 +3431,71 @@
 </table>
 </section>
 <section id="id5">
-<h3>不能简化成固定串行次序的功能<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<h3>三层入向限速与源地址校验<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>功能或分支</p></th>
-<th class="head"><p>已确定的位置与结果</p></th>
-<th class="head"><p>配置时的处理方式</p></th>
+<tr class="row-odd"><th class="head"><p>功能</p></th>
+<th class="head"><p>挂载位置</p></th>
+<th class="head"><p>对报文的处理</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>三层入向接口 QoS</p></td>
-<td><p>在三层查路前；与入向 ACL、MQC、MSS、NAT 的相对次序未定义为固定配置语义</p></td>
-<td><p>不依赖先命中哪一计数器判断报文是否通过；不要以叠加限速的颜色变化驱动业务逻辑。</p></td>
+<tr class="row-even"><td><p>接口入向限速</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">qos</span> <span class="pre">lr</span> <span class="pre">inbound</span></code> 绑定配置接口的 IPv4、IPv6 单播输入路径，位于目的地址查路前</p></td>
+<td><p>按该接口的入向速率限速。与入向 ACL、MQC、MSS 和 NAT 的相对次序按当前数据面节点调度。</p></td>
 </tr>
 <tr class="row-odd"><td><p>入向 uRPF</p></td>
-<td><p>在正常三层查路前检查源地址反向路径；与上述所有策略没有统一的全排列顺序</p></td>
-<td><p>NAT、跨 VPN 重定向与 strict uRPF 共存时分别核对反向路由和实际收发。</p></td>
+<td><p>绑定相应地址族的单播输入路径。正常路径先做 uRPF，再做入向 MSS，IPv4 随后进入入向 NAT</p></td>
+<td><p>在指定路由表中检查源地址的反向路由，默认使用入接口所属路由表。严格模式要求反向路径包含该入接口。</p></td>
 </tr>
-<tr class="row-even"><td><p>MQC <code class="docutils literal notranslate"><span class="pre">permit</span></code></p></td>
-<td><p>允许报文继续后续阶段</p></td>
-<td><p>不绕过后面的 ACL、NAT、MSS 或限速。</p></td>
+</tbody>
+</table>
+</section>
+<section id="mqc">
+<h3>MQC 重定向后的报文路径<a class="headerlink" href="#mqc" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>命中动作</p></th>
+<th class="head"><p>后续路径</p></th>
 </tr>
-<tr class="row-odd"><td><p>MQC <code class="docutils literal notranslate"><span class="pre">deny</span></code>、CAR 丢弃</p></td>
-<td><p>在 MQC 阶段结束该报文处理</p></td>
-<td><p>后续阶段没有命中并不一定是故障。</p></td>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">permit</span></code></p></td>
+<td><p>沿原路径进入后续阶段。</p></td>
 </tr>
-<tr class="row-even"><td><p>MQC 重定向</p></td>
-<td><p>命中后按指定下一跳、出接口或 VPN 选择路径</p></td>
-<td><p>不保证继续原入向 MQC 后面的 MSS/NAT 阶段；仍需按实际选中出口核对出向策略。</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deny</span></code> 或 CAR 丢弃</p></td>
+<td><p>结束本报文的处理。</p></td>
 </tr>
-<tr class="row-odd"><td><p>VLAN 策略、成员口策略、网关策略</p></td>
-<td><p>在各自应用点分别生效</p></td>
-<td><p>同一报文经过多个绑定点时，可能被多次分类或限速。按业务经过的 VLAN、成员口或 Vlanif 选择应用点。</p></td>
+<tr class="row-even"><td><p>重定向到指定下一跳、接口或 VPN</p></td>
+<td><p>进入对应的下一跳、接口邻接或目标 VPN 查表节点，跳过原入向路径剩余的 MSS 和 IPv4 NAT。报文进入所选接口的普通三层出向路径时，执行该出口绑定的策略。</p></td>
 </tr>
-<tr class="row-even"><td><p>隧道封装与解封装</p></td>
-<td><p>外层与内层在不同接口阶段处理</p></td>
-<td><p>物理口匹配外层，三层 Tunnel 按实际经过的内层匹配；不要把同一策略名理解成同一组字段。</p></td>
+</tbody>
+</table>
+</section>
+<section id="vlan">
+<h3>VLAN、隧道与本机策略的绑定点<a class="headerlink" href="#vlan" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>配置位置</p></th>
+<th class="head"><p>生效范围</p></th>
 </tr>
-<tr class="row-odd"><td><p>Control-Plane Policy</p></td>
-<td><p>作用于 Linux 的 input、forward、output 路径</p></td>
-<td><p>VPP 过境转发使用对应业务接口的 ACL。</p></td>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>VLAN、成员口、网关</p></td>
+<td><p>各自在绑定点生效。同一报文经过多个绑定点时，可能被多次分类或限速。</p></td>
+</tr>
+<tr class="row-odd"><td><p>物理接口与三层 Tunnel</p></td>
+<td><p>物理口匹配隧道外层，三层 Tunnel 按实际经过的内层报文匹配。</p></td>
+</tr>
+<tr class="row-even"><td><p>Control-Plane Policy</p></td>
+<td><p>作用于 Linux 的 input、forward、output 路径。VPP 过境转发由相应业务接口的 ACL 处理。</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 </section>
-<section id="mqc">
-<h2>MQC 行为内的动作顺序<a class="headerlink" href="#mqc" title="Link to this heading"></a></h2>
+<section id="id6">
+<h2>MQC 行为内的动作顺序<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>配置组合</p></th>
@@ -3500,8 +3518,8 @@
 </tbody>
 </table>
 </section>
-<section id="id6">
-<h2>配置与业务核对<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<section id="id7">
+<h2>配置与业务核对<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>要核对的内容</p></th>
@@ -3538,8 +3556,8 @@
 </table>
 <p>查询语法及可选参数以设备 <code class="docutils literal notranslate"><span class="pre">?</span></code> 为准。表中是核对入口，不是新采集的回显。实际结果保留在链接案例中；组合策略必须同时验证命中流、未命中流、出口抓包和撤销后的恢复。</p>
 </section>
-<section id="id7">
-<h2>注意事项<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<section id="id8">
+<h2>注意事项<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>场景</p></th>

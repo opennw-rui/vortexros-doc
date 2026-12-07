@@ -3318,7 +3318,13 @@ display ipv6 fib
 </section>
 <section id="vpn">
 <h3>跨 VPN 查表实测<a class="headerlink" href="#vpn" title="Link to this heading"></a></h3>
-<p>三台设备通过两段链路互联。中间设备的 Ethernet0 属于 INT，Ethernet1 属于 BLUE，两侧各通过自己的 Ethernet0 接入。中间设备为目标网段配置了直接跨表查找。下面截取从 INT 到 BLUE 的实际查询，表头计数仍针对整个 INT 表。</p>
+<p>三台设备通过两段链路互联。中间设备的 Ethernet0 属于 INT，Ethernet1 属于 BLUE，两侧各通过自己的 Ethernet0 接入。中间设备为目标网段配置了直接跨表查找。在中间设备查询从 INT 到 BLUE 的路由。表头计数针对整个 INT 表。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display ip fib vpn-instance INT | section 198.18.2.0/24
+display ipv6 fib vpn-instance INT | section 2001:db8:2::
+display ipv6 routing-table vpn-instance INT | section BLUE
+</pre></div>
+</div>
+<p>以下为实际回显。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip fib vpn-instance INT | section 198.18.2.0/24
 Route Flags: G - Gateway, H - Host, B - Black Hole
 IPv4 FIB Table: INT

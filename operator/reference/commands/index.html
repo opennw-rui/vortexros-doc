@@ -3254,7 +3254,7 @@
   <section id="vortexros">
 <h1>VortexROS 全命令参考<a class="headerlink" href="#vortexros" title="Link to this heading"></a></h1>
 <p>本页列出当前版本实际提供的CLI。每条命令路径只出现一次；同一命令在不同视图中的合法写法会合并展示。配置命令先保存在当前登录会话中，执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code> 成功后生效；显示命令不会改变设备配置。</p>
-<p>本参考包含 <strong>1282</strong> 条规范命令路径。</p>
+<p>本参考包含 <strong>1280</strong> 条规范命令路径。</p>
 <section id="id1">
 <h2>阅读说明<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -4604,27 +4604,13 @@ license import terminal base64 DATA
 </section>
 <section id="id3">
 <h2>接口、二层与邻居<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<section id="acl-ipv6-name">
-<h3><code class="docutils literal notranslate"><span class="pre">acl</span> <span class="pre">ipv6</span> <span class="pre">name</span></code><a class="headerlink" href="#acl-ipv6-name" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code>（也可从其他配置视图直接调用）</p></li>
-<li><p>CLI 帮助：create an IPv6 ACL and enter ACL view</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>acl ipv6 name NAME [advance]
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
 <section id="acl-name">
 <h3><code class="docutils literal notranslate"><span class="pre">acl</span> <span class="pre">name</span></code><a class="headerlink" href="#acl-name" title="Link to this heading"></a></h3>
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code>（也可从其他配置视图直接调用）</p></li>
-<li><p>CLI 帮助：create an IPv4 ACL and enter ACL view</p></li>
+<li><p>CLI 帮助：create an IP ACL and enter ACL view</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>acl name NAME [advance]
 </pre></div>
@@ -16036,7 +16022,7 @@ license import terminal base64 DATA
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：display ACLs and their rules</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display acl [ipv6] [all | name NAME] [statistics]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display acl [all | name NAME] [statistics]
 </pre></div>
 </div>
 </li>
@@ -17571,7 +17557,7 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">ACL视图</span></code>、<code class="docutils literal notranslate"><span class="pre">NAT策略视图</span></code>、<code class="docutils literal notranslate"><span class="pre">acl6</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-chain</span></code></p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">ACL视图</span></code>、<code class="docutils literal notranslate"><span class="pre">NAT策略视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-chain</span></code></p></li>
 <li><p>CLI 帮助：Configure or renumber a rule；configure an ACL rule；create/enter a NAT rule</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rule &lt;RULE-ID&gt; [name NAME | renumber NEW-RULE-ID]
@@ -17580,7 +17566,7 @@ license import terminal base64 DATA
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rule ID
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rule [ID] [name NAME] permit|deny PROTO [source ...] [destination ...] [protocol fields]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rule [ID] [name NAME] {permit|deny} {ip|ipv6|PROTOCOL} [source ...] [destination ...] [protocol PROTOCOL ...]
 </pre></div>
 </div>
 </li>
@@ -17735,20 +17721,6 @@ license import terminal base64 DATA
 <li><p>CLI 帮助：Match a source set</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source-set [not] NAME
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="undo-acl-ipv6-name">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">acl</span> <span class="pre">ipv6</span> <span class="pre">name</span></code><a class="headerlink" href="#undo-acl-ipv6-name" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
-<li><p>CLI 帮助：delete an ACL</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo acl ipv6 name NAME
 </pre></div>
 </div>
 </li>
@@ -19505,7 +19477,7 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">ACL视图</span></code>、<code class="docutils literal notranslate"><span class="pre">NAT策略视图</span></code>、<code class="docutils literal notranslate"><span class="pre">acl6</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-chain</span></code></p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">ACL视图</span></code>、<code class="docutils literal notranslate"><span class="pre">NAT策略视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-chain</span></code></p></li>
 <li><p>CLI 帮助：Remove a rule；delete a NAT rule；delete an ACL rule</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo rule &lt;RULE-ID&gt;

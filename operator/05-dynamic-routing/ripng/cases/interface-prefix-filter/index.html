@@ -3342,11 +3342,11 @@ return
 </section>
 <section id="r1">
 <h2>限制 R1 的通告接口<a class="headerlink" href="#r1" title="Link to this heading"></a></h2>
-<p>在 R1 的 RIPng 视图添加出方向策略并提交。</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ripng 1
- filter-policy ipv6-prefix RI08-DENY export Ethernet0
-#
-return
+<p>提交上文 R1 的完整配置后，在 R1 的 RIPng 视图添加出方向策略并提交。以下增量复用 R1 上的 <code class="docutils literal notranslate"><span class="pre">RI08-DENY</span></code> 前缀列表。</p>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ripng 1</span>
+<span class="w"> </span><span class="na">filter-policy ipv6-prefix RI08-DENY export Ethernet0</span>
+<span class="c1">#</span>
+<span class="na">return</span>
 </pre></div>
 </div>
 <p>在 R2 等待旧路径老化，验证目标经 Ethernet1 学习且可以转发。</p>
@@ -3371,11 +3371,11 @@ rtt min/avg/max/mdev = 0.990/1.103/1.197/0.085 ms
 </section>
 <section id="r2">
 <h2>限制 R2 的接收接口<a class="headerlink" href="#r2" title="Link to this heading"></a></h2>
-<p>在 R1 的 RIPng 视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter-policy</span> <span class="pre">ipv6-prefix</span> <span class="pre">RI08-DENY</span> <span class="pre">export</span> <span class="pre">Ethernet0</span></code>，然后提交。待两条链路重新通告后，在 R2 的 RIPng 视图添加入方向策略并提交。</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ripng 1
- filter-policy ipv6-prefix RI08-DENY import Ethernet0
-#
-return
+<p>在 R1 的 RIPng 视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter-policy</span> <span class="pre">ipv6-prefix</span> <span class="pre">RI08-DENY</span> <span class="pre">export</span> <span class="pre">Ethernet0</span></code> 并提交。等待两条链路重新通告，再在已提交完整配置的 R2 上添加入方向策略并提交。以下增量复用 R2 上的 <code class="docutils literal notranslate"><span class="pre">RI08-DENY</span></code> 前缀列表。</p>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ripng 1</span>
+<span class="w"> </span><span class="na">filter-policy ipv6-prefix RI08-DENY import Ethernet0</span>
+<span class="c1">#</span>
+<span class="na">return</span>
 </pre></div>
 </div>
 <p>验证目标仍从 Ethernet1 学习。临时关闭 R2 的 Ethernet1 后，重复查询目标，待旧路径超时后应查不到该前缀。从 R2 探测 <code class="docutils literal notranslate"><span class="pre">2001:db8:248:100::2</span></code>，确认 Ethernet0 仍接收其他路由并正常转发。</p>

@@ -3348,11 +3348,85 @@ Ethernet0               up     up       0.0%    0.0%   --    DPDK      1500
 Ethernet1               up     up       0.0%    0.0%   --    DPDK      1500
 </pre></div>
 </div>
+</section>
+</section>
+<section id="physical-link-mode">
+<span id="id10"></span><h2>速率、双工和自协商<a class="headerlink" href="#physical-link-mode" title="Link to this heading"></a></h2>
+<p>接口视图下使用 <code class="docutils literal notranslate"><span class="pre">speed</span></code>、<code class="docutils literal notranslate"><span class="pre">duplex</span></code> 和 <code class="docutils literal notranslate"><span class="pre">negotiation</span> <span class="pre">auto</span></code> 配置链路模式。先用各命令的 <code class="docutils literal notranslate"><span class="pre">?</span></code> 查看选项，再根据两端网卡与驱动能力选择参数。关闭自协商时，同时指定速率和双工。下面以支持固定 10 Gbit/s 全双工的链路为例，两端设置相同的速率和双工。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+ speed 10000
+ duplex full
+ undo negotiation auto
+#
+return
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>端口归属</p></th>
+<th class="head"><p>生效步骤</p></th>
+<th class="head"><p>查询</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Linux</p></td>
+<td><p>执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>，检查实际链路状态</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span> <span class="pre">Ethernet0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>DPDK</p></td>
+<td><p>执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code> 和 <code class="docutils literal notranslate"><span class="pre">save</span></code>，在维护窗口执行 <code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">dataplane</span></code>。重置期间转发会中断</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interfaces</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>执行 <code class="docutils literal notranslate"><span class="pre">negotiation</span> <span class="pre">auto</span></code> 恢复自协商。执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">speed</span></code> 和 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">duplex</span></code> 撤销固定值，然后按端口归属应用配置。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>DPDK 的 PHY mode</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-</span></code></p></td>
+<td><p>端口未配置需要确认的链路模式</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">awaiting</span> <span class="pre">carrier</span></code></p></td>
+<td><p>等待载波，接通链路后重新读回</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">awaiting</span> <span class="pre">link</span> <span class="pre">settings</span></code>、<code class="docutils literal notranslate"><span class="pre">unconfirmed</span></code></p></td>
+<td><p>已尝试应用，尚未读到足以确认的链路属性</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">unknown</span></code></p></td>
+<td><p>暂时无法读取该端口的 PHY 状态</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">confirmed</span></code></p></td>
+<td><p>实际链路属性与配置一致</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mismatch</span></code></p></td>
+<td><p>实际链路属性与配置不一致</p></td>
+</tr>
+</tbody>
+</table>
+<section id="phy">
+<h3>PHY 失配告警<a class="headerlink" href="#phy" title="Link to this heading"></a></h3>
+<p>在使用 DPDK 的双 Virtio 口设备上，Ethernet0 配置关闭自协商，接通后设备仍报告开启。Ethernet1 则读回一致。下面是该场景的实际回显。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dataplane interfaces
+Dataplane interfaces
+  PCI            Interface       NUMA     Group    Desired    Active       Driver           RX queues  PHY mode
+  0000:00:10.0   Ethernet0       unknown  3        dpdk       DPDK         vfio-pci         1/1        mismatch
+  0000:00:11.0   Ethernet1       unknown  4        dpdk       DPDK         vfio-pci         1/1        confirmed
+
+&lt;VortexROS&gt; display alarm active
+  Severity  Subsystem    Code                     Resource             Count   Detail
+  warning   interface    DPDK_LINK_MODE_MISMATCH  Ethernet0            1       Negotiated link settings differ from the configured DPDK mode
+</pre></div>
+</div>
+<p>设备在 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">alarm</span> <span class="pre">active</span></code> 中列出失配端口。此时 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">health</span></code> 可显示 <code class="docutils literal notranslate"><span class="pre">degraded</span></code>，基础恢复状态仍可显示 <code class="docutils literal notranslate"><span class="pre">ready</span></code>。载波断开期间原告警保留。配置与实际状态重新一致，或撤销该链路模式并成功生效后，活动告警清除，可用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">alarm</span> <span class="pre">history</span></code> 查询历史。</p>
 <p><span id="precautions"></span></p>
 </section>
 </section>
 <section id="section-operator-03-interfaces-l2-physical-interfaces-7">
-<span id="id10"></span><h2>注意事项<a class="headerlink" href="#section-operator-03-interfaces-l2-physical-interfaces-7" title="Link to this heading"></a></h2>
+<span id="id11"></span><h2>注意事项<a class="headerlink" href="#section-operator-03-interfaces-l2-physical-interfaces-7" title="Link to this heading"></a></h2>
 <p>卸载选项依网卡和活动驱动而异。调整 MTU、端口模式和硬件卸载前先核对对端及当前管理链路。</p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-03-interfaces-l2-physical-interfaces">配置准备</a></p>
