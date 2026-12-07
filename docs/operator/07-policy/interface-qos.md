@@ -17,9 +17,14 @@ nav_feature: true
 (section-operator-07-policy-interface-qos-2)=
 ## 工作原理
 
-限速使用速率及突发参数控制一段时间内允许通过的流量。只看瞬时速率容易误判。按实际方向发持续流，读回作用对象并对照接收端速率。物理口、VLAN、子接口和网关的挂载点各自独立。
+接口限速按报文消耗计算绿、黄、红三种颜色，分别执行通过或丢弃动作。CIR 和 PIR 分别为承诺速率和峰值速率，默认单位为 kbit/s。CBS 和 PBS 分别为承诺和峰值突发量，单位为字节。用持续流量测量限速结果，突发量会影响短时间内测得的速率。
 
-可按接口方向做速率限制和颜色动作。配置后用持续流量及接口计数核对。
+| 绑定位置 | 入方向 | 出方向 |
+| --- | --- | --- |
+| 二层端口或 VLAN | 从该端点进入的交换流量 | 向该端点发送的交换流量 |
+| 三层物理口、子接口或网关 | 进入该三层接口的 IPv4/IPv6 单播。包含顺序更新的镜像先通过 ACL 和 uRPF，再限速并进入 MQC。 | 经该三层接口发出的 IPv4/IPv6 单播，在该出口的 MQC 和 MSS 后限速。 |
+
+VLAN 限速与同号 Vlanif 限速独立。按业务的实际入口、出口和路由位置选择绑点。双栈和二层顺序参见{ref}`接口功能特性 <interface-packet-order>`。
 
 <span id="examples"></span>
 
@@ -41,17 +46,16 @@ nav_feature: true
 (section-operator-07-policy-interface-qos-5)=
 ### 配置步骤
 
-若接口已经使用MQC police又配置接口QoS限速，CLI会给出INFO提示：高负载时两层限速可能产生额外丢包抖动，建议统一使用MQC限速。提示不会自动删除或合并用户配置。
+同一接口方向已经绑定 MQC 时，录入接口限速会提示存在策略叠加。只需限制某项业务时，在 MQC 分类后使用 CAR。需要同时限制整口及个别业务时，分别设置接口限速和相应分类的 CAR。
 
 ```text
 interface Ethernet 1
  qos lr outbound cir 1000000 pir 1000000 cbs 187500000 pbs 312500000 green pass yellow pass red discard
 ```
 
-提交后，对接口出方向使用两速率三色限速；速率和突发参数以命令提示中的单位为准。查看接口配置与计数，确认实际流量是否达到预期：
+上述配置对 Ethernet1 出向限速。对应的入向命令为 `qos lr inbound`，在相同位置录入速率和颜色参数。在已进入目标接口视图时可用 `display this` 核对方向。
 
 ```vortexros-cli
-display this
 display interface Ethernet 1
 ```
 

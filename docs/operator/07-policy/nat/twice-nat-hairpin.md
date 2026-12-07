@@ -13,7 +13,7 @@ nav_feature: true
 action twice-nat source IP [port PORT] destination IP [port PORT]
 ```
 
-需分别核对客户端看到的发布地址、服务器看到的来源及实际回程。端口修改用于 TCP/UDP，不能把地址改写成功扩大为所有协议和组合都已验证。
+适用于服务端必须通过同一设备回包的发布场景。客户端访问发布地址，服务器收到以转换地址为来源的请求。若还需改写端口，在规则中指定 TCP 或 UDP。
 
 [Twice NAT 案例](cases/twice-nat.md)展示源地址和目的地址同时转换、服务器收到的端口及返回流量。
 

@@ -83,6 +83,8 @@ Tunnel ID   Source                                    Destination               
 
 静态对端列表应双向配置。先保证底层可达和 MTU 足够，再检查同 VNI 的桥域成员。删除整个 NVE 前确认没有其他 VNI 依赖它。
 
+同一设备使用一个 NVE。静态和普通 EVPN 动态端点共用 `source`。当本端、对端、VNI 及底层 VPN 相同时，静态端点负责转发，EVPN 邻居和已接收路由可继续存在。撤销静态对端后，有效的动态条目可恢复。核对时同时查看 `display vxlan tunnel`、EVPN 路由和业务桥域的 MAC 表。
+
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#principles">功能特性</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>

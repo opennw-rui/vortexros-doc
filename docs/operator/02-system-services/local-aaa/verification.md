@@ -15,7 +15,7 @@ display ssh user audit login-info failed
 
 分别核对用户配置、当前会话和认证历史。用 `display users` 查看已建立的会话，再查询该用户的权限等级、服务列表和状态。
 
-概览中的实际节选显示 qa-role1 的本地会话，不能作为 audit 用户全部设置的对应回显。按自己的用户名核对配置、状态及新登录结果，分别检查允许和拒绝的操作。
+把命令中的 `audit` 替换为目标用户名。查询配置核对等级、状态和服务列表，再用新连接分别检查登录和允许的操作。查看认证失败记录时，对照发生时间、账户与接入服务。
 
 [本地权限与状态完整案例](/operator/02-system-services/local-aaa/cases/levels-and-state.md)。
 

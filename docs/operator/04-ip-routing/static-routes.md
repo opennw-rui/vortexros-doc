@@ -25,6 +25,16 @@ nav_feature: true
 
 [双栈默认优先级案例](../05-dynamic-routing/route-policy/cases/descriptions-and-static-preference.md)给出修改前、修改后和显式优先级的实际对照。
 
+普通 IPv4、IPv6 静态路由支持 `track bfd-session NAME`。先创建具名 BFD 会话，再在静态路由的明确 IP 下一跳后追加跟踪。下一跳与会话的地址族、对端地址和所属 VPN 必须相同，两者都指定接口时也须相同。丢弃路由、仅查表的静态路由和静态路由组不支持此绑定。
+
+| BFD 状态 | 被跟踪路径 |
+| --- | --- |
+| Up | 路径可以参与常规选路。 |
+| 尚未建立或超时 Down | 路径撤出选路，配置仍可查询。有其他可用下一跳时，由正常选路接管。 |
+| AdminDown | 路径可参与选路。若要验证故障切换，从链路或探测路径触发故障。 |
+
+用 `display bfd session NAME` 查看会话。在目的前缀的双栈路由详情中核对 `BFD Session`、`BFD Detect` 和选中路径。撤销跟踪时，用对应的 `undo ip route-static` 或 `undo ipv6 route-static` 指定原路径，并追加 `track bfd-session`。该操作保留路由本身及优先级、tag 和描述。
+
 ### IPv4 目的前缀规范化
 
 当目的地址包含主机位时，设备按所给掩码生成网络前缀，并在交互终端显示提示。提交前核对生成的前缀。使用已经对齐的前缀时直接写入候选配置。

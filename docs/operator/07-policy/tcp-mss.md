@@ -19,7 +19,7 @@ nav_feature: true
 
 MSS 约束 TCP 对端可发送的最大数据段，主要在 SYN 协商时出现。调整之后用新连接抓取 SYN 验证；已有连接和 UDP 不适合验证这项设置。
 
-可对三层 TCP SYN 按接口 MTU 自动限制 MSS，也可配置固定 MSS。
+三层接口可按 MTU 自动限制 TCP SYN 和 SYN-ACK 的 MSS，也可指定固定值。经 MQC 入向重定向的报文跳过原入向 MSS，仍可由所选出口的三层规则处理。普通路径在{ref}`接口功能特性 <interface-packet-order>`中按地址族和方向列出。
 
 <span id="examples"></span>
 

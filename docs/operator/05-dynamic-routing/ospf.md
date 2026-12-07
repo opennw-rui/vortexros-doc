@@ -520,6 +520,19 @@ commit
 
 撤销接口激活只影响该接口；删除进程会撤销该进程的全部邻居和路由。
 
+(ospfv2-adjacency-logs)=
+## 邻接日志
+
+在 OSPF 进程视图设置邻接日志模式。同一邻居状态稳定时，周期性 Hello 不产生邻接状态日志。
+
+| 设置 | 记录范围 |
+| --- | --- |
+| 默认或 `log-adjacency-changes detail` | 记录各阶段的邻接状态变化。 |
+| `log-adjacency-changes` 或 `undo log-adjacency-changes detail` | 记录邻居进入 Full 和状态回退。 |
+| `undo log-adjacency-changes` | 关闭该进程的邻接状态日志。 |
+
+使用 `display ospf peer` 查询当前状态，用 `display logbuffer service ospf` 查看状态变化的时间、接口、邻居 ID 和原因。配置中没有日志设置行时，使用默认详细模式。
+
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-05-dynamic-routing-ospf">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>

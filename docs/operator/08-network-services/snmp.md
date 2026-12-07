@@ -61,7 +61,7 @@ display snmp-agent community
 display process udp listen
 ```
 
-预期 UDP 161 监听在所配置的管理地址或接口。再从实际管理站发起只读查询，确认返回设备的 `sysName.0`。使用管理 VPN 时，从该 VPN 内的管理站验证请求和应答。配置通知时同时在接收端确认收到了对应事件。
+固定源接口时，UDP/161 仍可显示为 `0.0.0.0:161`。设备只转交目的为所选三层接口主 IPv4 的请求，子地址不属于该监听范围。需要限定管理 VPN 时，在 `snmp-agent protocol source-interface` 后指定 `vpn-instance NAME` 和接口。用同一管理站分别对所选主地址和另一可达本机地址发起 GET，核对前者返回 `sysName.0`、后者没有响应。需要各接口均可接入时，使用 `all-interface`。配置 Trap 或 Inform 后，在实际接收端检查通知。
 
 <span id="observed"></span>
 

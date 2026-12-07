@@ -19,6 +19,4 @@ nav_feature: true
 - [接口地址 PAT](cases/example-1.md)：实际五元组、命中统计、接收端抓包及撤销对照。
 - [地址池 PAT](cases/outbound-pat.md)：含外侧到转换地址的回程路由与真实会话。
 
-两个完整案例展示 PAT。使用 no-pat 时另核对原端口是否保留、转换地址是否冲突及实际返回流，不能用端口复用的 PAT 结果代替这些检查。
-
-[地址池 No-PAT 案例](cases/source-no-pat.md)提供完整配置、真实会话和接收端抓包，可对照源端口保留行为。
+- [地址池 No-PAT](cases/source-no-pat.md)：检查转换后的源地址、保留的源端口和实际返回流。
