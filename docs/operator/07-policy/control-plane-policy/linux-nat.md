@@ -9,6 +9,13 @@ nav_feature: true
 
 ## 功能介绍与处理顺序
 
+```{figure} ../../interfaces/diagrams/linux-nat-flow.svg
+:alt: 外部来包先进入 prerouting，再按路由进入 input 或 forward。转发流量在 postrouting 执行源地址转换。本机发包走 output 和 postrouting。
+:figclass: manual-flow-diagram
+
+Linux 入向先按配置执行 DNAT，再按转换后的目的地址查路。实际经过 postrouting 的流量可按已配置的规则执行 SNAT。
+```
+
 Linux 容器或其他原生 Linux 网络可以通过 SNAT 访问外部网络，也可通过 DNAT 发布服务。Docker 继续使用原生 Docker/Compose；这里配置的是 Linux 地址转换，不会自动修改 Docker 的防火墙开关。
 
 | 顺序 | 阶段 | 本模块动作 | 使用的地址 |

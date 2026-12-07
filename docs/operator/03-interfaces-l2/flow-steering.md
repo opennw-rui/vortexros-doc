@@ -6,6 +6,13 @@
 
 ## 工作原理与配置条件
 
+```{figure} ../interfaces/diagrams/receive-flow.svg
+:alt: 网卡接收和物理口分流后，设备识别聚合成员与 VLAN 标签，再进入二层交换或三层路由。
+:figclass: manual-flow-diagram
+
+已启用 Flow Steering 且有多个 worker 时，先在物理接收口选线程，再识别逻辑接口。
+```
+
 | 阶段 | 作用 |
 | --- | --- |
 | 硬件队列接收 | 网卡及活动驱动决定 RX 队列数，数据面配置决定转发 worker 数。 |

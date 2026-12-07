@@ -11,6 +11,13 @@ nav_feature: true
 
 ## 工作原理
 
+```{figure} ../../interfaces/diagrams/mqc-redirect.svg
+:alt: MQC 放行时继续原入向路径，丢弃时停止，成功重定向时进入目标邻接或 VPN。
+:figclass: manual-flow-diagram
+
+重定向成功后，若报文进入所选接口的普通三层出向路径，继续执行该出口策略。
+```
+
 `redirect vpn-instance BLUE` 不改目的 IP。IPv4 和 IPv6 分别进入 BLUE 的对应路由表查目的地址；该表中的直连、静态、动态、递归、ECMP 和缺省路由按已有规则选路。没有匹配路由时丢弃，不静默改回原 VPN。
 
 重定向绑定在三层入方向。命中并成功引流后，报文进入指定邻接或目标 VPN 查路，跳过原入向路径余下的 MSS 和 IPv4 NAT。进入普通三层出向路径时，所选出口的策略仍然生效。包含顺序更新的镜像会在引流前执行入向接口限速，见{ref}`接口功能特性 <mqc-redirect-path>`。

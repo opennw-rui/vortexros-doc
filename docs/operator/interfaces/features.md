@@ -34,6 +34,13 @@ nav_feature: true
 (receive-interface-selection)=
 ### 接收与接口识别
 
+```{figure} diagrams/receive-flow.svg
+:alt: 网卡接收和物理口分流后，设备识别聚合成员与 VLAN 标签，再进入二层交换或三层路由。
+:figclass: manual-flow-diagram
+
+已启用 Flow Steering 且有多个 worker 时，先在物理接收口选线程，再识别逻辑接口。
+```
+
 | 顺序 | 处理 | 后续路径 |
 | --- | --- | --- |
 | 1 | 网卡和 RX 队列接收 | 网卡将帧交给数据面。 |
@@ -43,12 +50,26 @@ nav_feature: true
 
 ### 三层 IPv4
 
+```{figure} diagrams/ipv4-flow.svg
+:alt: IPv4 入向在查路前执行 ACL、uRPF、接口 QoS、MQC、TCP MSS 和入向 NAT，出向先处理出向 NAT。
+:figclass: manual-flow-diagram
+
+图示为包含顺序更新的镜像。入向 ACL 和 MQC 使用入向 NAT 前的字段，出向策略使用出向 NAT 后的字段。
+```
+
 | 方向 | 正常路径 | 此时匹配的地址与字段 |
 | --- | --- | --- |
 | 入方向 | **浅层重组 → ACL → uRPF → 接口 QoS → MQC → TCP MSS → NAT-Policy 入向 → 目的查路** | ACL 和 MQC 使用入向 NAT 转换前的字段。接口限速先执行颜色动作，允许通过且已重标记的报文以新 DSCP 进入 MQC。 |
 | 出方向 | **NAT-Policy 出向 → ACL → MQC → TCP MSS → 接口 QoS → 发送** | 出向 ACL 和 MQC 看到经过该出向 NAT 阶段后的字段。 |
 
 ### 三层 IPv6
+
+```{figure} diagrams/ipv6-flow.svg
+:alt: IPv6 入向经过浅层重组、ACL、uRPF、接口 QoS、MQC 和 TCP MSS，再查路。出向执行 ACL、MQC、TCP MSS 和接口 QoS。
+:figclass: manual-flow-diagram
+
+图示为包含顺序更新的镜像。入向 QoS 重标记后的 DSCP 可用于随后执行的 MQC 分类。
+```
 
 | 方向 | 正常路径 | 此时匹配的地址与字段 |
 | --- | --- | --- |
@@ -58,6 +79,13 @@ nav_feature: true
 浅层重组为启用的检查提供分片字段。ARP、组播和本机专用协议报文走下表相应路径。
 
 ### 二层 IPv4/IPv6 业务
+
+```{figure} diagrams/layer2-flow.svg
+:alt: 二层入向先执行 ACL 和 MQC，出向先执行接口限速。另列桥域组播、网关与 IPv6 分片路径。
+:figclass: manual-flow-diagram
+
+按报文实际经过的接入端口、VLAN 或桥域核对生效的策略。EVPN 出口资格检查仅适用于相应的多归属流量。
+```
 
 | 路径 | 处理关系 | 生效条件 |
 | --- | --- | --- |
@@ -77,6 +105,13 @@ nav_feature: true
 (mqc-redirect-path)=
 ### MQC 重定向后的报文路径
 
+```{figure} diagrams/mqc-redirect.svg
+:alt: MQC 放行时继续原入向路径，丢弃时停止，成功重定向时进入目标邻接或 VPN。
+:figclass: manual-flow-diagram
+
+重定向成功后，若报文进入所选接口的普通三层出向路径，继续执行该出口策略。
+```
+
 | 命中动作 | 后续路径 |
 | --- | --- |
 | `permit` | 沿原路径执行后续策略和转发。 |
@@ -84,6 +119,13 @@ nav_feature: true
 | 重定向到下一跳、接口或 VPN | 成功引流后进入相应的邻接或目标 VPN 查路，跳过原入向路径余下的 TCP MSS 和 IPv4 NAT。若进入所选接口的普通三层出向路径，仍执行该出口策略。 |
 
 ### VLAN、隧道与本机策略的绑定点
+
+```{figure} diagrams/attachment-points.svg
+:alt: 交换端口和 VLAN 或桥域处理二层流量，网关处理三层流量。物理接口处理隧道外层，Tunnel 处理内层。
+:figclass: manual-flow-diagram
+
+按实际绑定点判断策略看到的是接入流量、网关流量、隧道外层还是内层。
+```
 
 | 配置位置 | 生效范围 |
 | --- | --- |
@@ -93,6 +135,13 @@ nav_feature: true
 | [Control-Plane Policy](../07-policy/control-plane-policy.md) | 只检查经过 Linux 的本机收发和 Linux 转发业务。VPP 直接转发的过境报文使用其业务接口策略。 |
 
 ## MQC 行为内的动作顺序
+
+```{figure} diagrams/mqc-actions.svg
+:alt: 启用 CAR 的行为先判色，再按颜色动作继续或丢弃。继续的报文随后重标记并执行转发动作。
+:figclass: manual-flow-diagram
+
+同一报文同时配置行为 DSCP 和颜色 DSCP 时，后执行的颜色 DSCP 生效。
+```
 
 | 配置组合 | 处理顺序 |
 | --- | --- |

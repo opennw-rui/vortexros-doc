@@ -191,6 +191,16 @@
     }
 }
 
+.rst-content .manual-flow-diagram {
+    overflow-x: auto;
+}
+
+.rst-content .manual-flow-diagram img {
+    display: block;
+    width: 100%;
+    min-width: 720px;
+}
+
 .wy-table-responsive table {
     width: 100%;
 }

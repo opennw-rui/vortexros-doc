@@ -11,6 +11,13 @@ nav_feature: true
 
 ## 工作原理
 
+```{figure} ../../interfaces/diagrams/attachment-points.svg
+:alt: 交换端口和 VLAN 或桥域处理二层流量，网关处理三层流量。物理接口处理隧道外层，Tunnel 处理内层。
+:figclass: manual-flow-diagram
+
+按实际绑定点判断策略看到的是接入流量、网关流量、隧道外层还是内层。
+```
+
 在 `traffic policy NAME` 下用 `classifier C behavior B precedence N` 建立策略项。较小的 precedence 优先。分类器和行为必须已经存在，修改被引用对象会影响已有绑定。
 
 接口视图用 `traffic-policy NAME inbound` 或 `traffic-policy NAME outbound`。VLAN 视图的策略作用于该 VLAN 的有效交换成员，Vlanif 策略只处理经过本机三层网关的报文。若报文经过多个已绑定位置，各处分别分类。接口 ACL、MQC、整口限速和 NAT 的先后见{ref}`接口功能特性 <interface-packet-order>`。
