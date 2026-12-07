@@ -119,7 +119,8 @@
 }
 
 .wy-nav-content {
-    max-width: 1120px;
+    --manual-content-width: 1120px;
+    max-width: var(--manual-content-width);
 }
 
 .manual-page-toc {
@@ -127,10 +128,18 @@
 }
 
 @media (min-width: 1600px) {
+    .wy-nav-content-wrap {
+        container-type: inline-size;
+    }
+
+    .wy-nav-content {
+        --manual-content-padding: 3.236rem;
+        padding-inline: var(--manual-content-padding);
+    }
+
     .manual-document {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 200px;
-        gap: 2rem;
+        grid-template-columns: minmax(0, 1fr) 0;
         align-items: start;
     }
 
@@ -138,6 +147,9 @@
         display: block;
         position: sticky;
         top: 1.5rem;
+        /* Place the outline beyond the white panel and size it to the available margin. */
+        margin-inline-start: calc(var(--manual-content-padding) + 1rem);
+        inline-size: min(200px, calc(100cqi - var(--manual-content-width) - 2rem));
         max-height: calc(100vh - 3rem);
         overflow: auto;
         padding: 0.8rem 0.85rem;
