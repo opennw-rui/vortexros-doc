@@ -35,12 +35,12 @@ interface Ethernet1
  ipv6 address 2001:db8:221::1 64
 #
 acl name R22-IN4 advance
- rule 5 permit icmp destination 198.18.221.2 0 icmp-type echo
- rule 10 deny icmp destination 198.18.221.3 0 icmp-type echo
+ rule 5 permit ip destination 198.18.221.2 0 protocol icmp icmp-type echo
+ rule 10 deny ip destination 198.18.221.3 0 protocol icmp icmp-type echo
 #
-acl ipv6 name R22-IN6 advance
- rule 5 permit icmpv6 destination 2001:db8:221::2 icmp6-type echo-request
- rule 10 deny icmpv6 destination 2001:db8:221::3 icmp6-type echo-request
+acl name R22-IN6 advance
+ rule 5 permit ipv6 destination 2001:db8:221::2 protocol icmpv6 icmp6-type echo
+ rule 10 deny ipv6 destination 2001:db8:221::3 protocol icmpv6 icmp6-type echo
 #
 return
 ```
@@ -180,7 +180,7 @@ interface Ethernet0
  undo traffic-filter inbound
 #
 undo acl name R22-IN4
-undo acl ipv6 name R22-IN6
+undo acl name R22-IN6
 #
 return
 ```

@@ -34,7 +34,7 @@ R1 的 IPv4 测试阶段配置：
 
 ```vortexros-config
 acl name NAMED4 advance
- rule 10 name PROBE permit icmp source 198.18.220.2 24 destination 198.18.221.2 0 icmp-type echo
+ rule 10 name PROBE permit ip source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 protocol icmp icmp-type echo
 #
 interface Ethernet0
  ip address 198.18.220.1 24
@@ -50,7 +50,7 @@ interface Ethernet1
 return
 ```
 
-源地址后的 24 表示网段前缀长度。目的地址后的 0 表示主机反掩码。提交后，客户端向服务器发送 3 个 IPv4 ICMP 请求。
+源地址的反掩码 `0.0.0.255` 匹配整个 /24 网段。目的地址的 `0` 匹配单个主机。提交后，客户端向服务器发送 3 个 IPv4 ICMP 请求。
 
 ```sh
 ping -4 -n -c 3 198.18.221.2
@@ -71,7 +71,7 @@ Rule                    Packets                Bytes
 
 ```cfg
 acl name NAMED4 advance
- rule 10 name RENAMED permit icmp source 198.18.220.2 24 destination 198.18.221.2 0 icmp-type echo
+ rule 10 name RENAMED permit ip source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 protocol icmp icmp-type echo
 #
 return
 ```
@@ -80,7 +80,7 @@ return
 
 ```cfg
 acl name NAMED4 advance
- rule name RENAMED deny icmp source 198.18.220.2 24 destination 198.18.221.2 0 icmp-type echo
+ rule name RENAMED deny ip source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 protocol icmp icmp-type echo
 #
 return
 ```
@@ -119,8 +119,8 @@ return
 在相同接口地址和客户端、服务器配置下，创建独立 IPv6 ACL 并绑定。此时已经解除上面的 IPv4 ACL。
 
 ```cfg
-acl ipv6 name NAMED6 advance
- rule 10 name PROBE permit icmpv6 source 2001:db8:220::2 64 destination 2001:db8:221::2 128 icmp6-type echo-request
+acl name NAMED6 advance
+ rule 10 name PROBE permit ipv6 source 2001:db8:220::2 64 destination 2001:db8:221::2 128 protocol icmpv6 icmp6-type echo
 #
 interface Ethernet0
  traffic-filter inbound acl NAMED6

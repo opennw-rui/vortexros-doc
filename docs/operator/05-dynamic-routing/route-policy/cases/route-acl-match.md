@@ -60,7 +60,7 @@ interface Ethernet1
 acl name 2998 advance
  rule 10 permit ip source 198.19.228.10 0
 #
-acl ipv6 name QA-A09-V6 advance
+acl name QA-A09-V6 advance
  rule 10 permit ipv6 source 2001:db8:228:1::10/128
 #
 route-policy QA-A09-V4-POLICY permit node 10
@@ -93,7 +93,7 @@ return
 
 在 R3 的 ACL 2998 视图改写规则 10 为 `rule 10 permit ip source 198.19.228.11 0` 并提交。实测 IPv4 改为接收 198.19.228.11/32，IPv6 保持原前缀。两个获准目的仍可达。
 
-```vortexros-cli
+```text
 <VortexROS> display bgp routing-table
      Network            NextHop             MED     LocPrf Path/Ogn
  *>  198.19.228.11/32   198.18.228.1          0            65281 i

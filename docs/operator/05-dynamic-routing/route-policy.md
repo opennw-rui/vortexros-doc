@@ -101,7 +101,7 @@ EVPN 邻居策略可使用 `if-match route-type` 筛选通告类型。每个节�
 
 以下是入策略把 Origin 调整为 EGP、本地优先级设为 123、MED 设为 31 后的实测节选。末尾的 `e` 表示 EGP，原有 AS_PATH 仍为 `65202`。
 
-```vortexros-cli
+```text
 <R1> display bgp routing-table 192.0.2.242
      Network            NextHop             MED     LocPrf Path/Ogn
  *>  192.0.2.242/32     198.18.242.2         31        123 65202 e
@@ -266,7 +266,7 @@ Route-policy : RT4
 
 先创建大团体过滤器，再在处理该邻居路由的策略节点引用它。基本过滤器每条写一个值。过滤器按编号检查每个大团体值，首条匹配为 `permit` 时删除该值，为 `deny` 时保留。高级过滤器可用正则检查同一个值。
 
-```vortexros-cli
+```cfg
 ip large-community-filter basic DELETE index 10 deny 65556:20:2
 ip large-community-filter basic DELETE index 20 permit 65556:10:1
 #
@@ -304,7 +304,7 @@ display bgp ipv6 routing-table large-community 65556:30:3
 
 两台设备建立 IPv4 eBGP 后，发送端从 `198.18.242.2` 发布 `203.0.113.91/32` 和 `203.0.113.92/32`。接收端将以下策略用于邻居入方向。
 
-```vortexros-cli
+```cfg
 ip ip-prefix NEXT-PERMITTED index 10 permit 203.0.113.91 32
 ip ip-prefix NEXT-REJECTED index 10 permit 203.0.113.92 32
 #

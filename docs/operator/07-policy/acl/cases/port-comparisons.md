@@ -36,7 +36,7 @@ R1 的 IPv4 测试阶段配置：
 
 ```cfg
 acl name PORTS4 advance
- rule 10 name PORT-MATCH deny udp destination-port gt 40001
+ rule 10 name PORT-MATCH deny ip protocol udp destination-port gt 40001
 #
 interface Ethernet0
  ip address 198.18.220.1 24
@@ -71,7 +71,7 @@ Rule                    Packets                Bytes
 
 ```cfg
 acl name PORTS4 advance
- rule 10 name PORT-MATCH deny udp destination-port neq 40001
+ rule 10 name PORT-MATCH deny ip protocol udp destination-port neq 40001
 #
 return
 ```
@@ -99,8 +99,8 @@ interface Ethernet0
 #
 undo acl name PORTS4
 #
-acl ipv6 name PORTS6 advance
- rule 10 name PORT-MATCH deny udp source-port neq 30001 destination-port neq 40001
+acl name PORTS6 advance
+ rule 10 name PORT-MATCH deny ipv6 protocol udp source-port neq 30001 destination-port neq 40001
 #
 interface Ethernet0
  traffic-filter inbound acl PORTS6
@@ -129,10 +129,10 @@ Rule                    Packets                Bytes
 interface Ethernet0
  undo traffic-filter inbound
 #
-undo acl ipv6 name PORTS6
+undo acl name PORTS6
 #
 acl name TCPPORTS4 advance
- rule 10 name CONNECT deny tcp source-port neq 30001 destination-port neq 40001
+ rule 10 name CONNECT deny ip protocol tcp source-port neq 30001 destination-port neq 40001
 #
 interface Ethernet0
  traffic-filter inbound acl TCPPORTS4
@@ -155,7 +155,7 @@ Rule                    Packets                Bytes
 
 ```cfg
 acl name TCPPORTS4 advance
- rule 10 name CONNECT deny tcp source-port neq 30001 destination-port neq 40001 tcp-flag established
+ rule 10 name CONNECT deny ip protocol tcp source-port neq 30001 destination-port neq 40001 tcp-flag established
 #
 return
 ```
@@ -171,7 +171,7 @@ Rule                    Packets                Bytes
 10                           36                 2112
 ```
 
-计数以报文为单位，包含匹配的 ACK、RST 和数据报文。IPv6 使用 `acl ipv6 name TCPPORTS6 advance` 配置同样的规则，允许和拒绝结果与 IPv4 一致。保存、加载后结果相同。`established` 匹配 TCP 标志，有状态过滤使用连接跟踪。
+计数以报文为单位，包含匹配的 ACK、RST 和数据报文。IPv6 使用 `acl name TCPPORTS6 advance` 创建 ACL，规则用 `deny ipv6 protocol tcp`，沿用相同的端口条件。允许和拒绝的实测结果与 IPv4 一致。保存、加载后结果相同。`established` 匹配 TCP 标志，有状态过滤使用连接跟踪。
 
 ## 撤销与注意事项
 
@@ -184,4 +184,4 @@ undo acl name TCPPORTS4
 return
 ```
 
-提交后两种地址族的请求均恢复正常。IPv6 阶段对应删除 `acl ipv6 name TCPPORTS6`。`gt`、`lt` 是严格比较，`range` 包含两端；不要将 `gt 40001` 理解为包含 40001。`neq` 仍是一条逻辑规则，其两侧范围的命中数在同一编号下汇总。
+提交后两种地址族的请求均恢复正常。IPv6 阶段对应删除 `acl name TCPPORTS6`。`gt`、`lt` 是严格比较，`range` 包含两端；不要将 `gt 40001` 理解为包含 40001。`neq` 仍是一条逻辑规则，其两侧范围的命中数在同一编号下汇总。

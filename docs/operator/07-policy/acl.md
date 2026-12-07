@@ -29,7 +29,7 @@ ACL 规则按顺序匹配。绑定至接口方向或给其它策略引用后才�
 | 接口按方向应用 | 对该方向和对应地址族按规则序号从小到大检查，第一条命中决定 permit/deny。 |
 | 对应地址族没有规则命中 | 跳过该过滤点，继续后续处理；后续策略仍可能丢弃报文。 |
 | 空 ACL 绑定到接口 | 没有规则可命中，继续后续处理。 |
-| IPv4 ACL 与 IPv6 报文 | 按报文的地址族选择对应的 IPv4 或 IPv6 ACL。 |
+| 双栈接口 | 同一方向绑定一个具名 ACL。报文只匹配该 ACL 中对应地址族的规则。 |
 | ACL 被 MQC 分类器引用 | 在该分类器中匹配报文。需要接口过滤时，在接口上另行绑定 ACL。 |
 | `established` 条件 | 匹配 TCP 的 ACK 或 RST 标志。有状态过滤使用连接跟踪。 |
 
@@ -39,17 +39,25 @@ ACL 规则按顺序匹配。绑定至接口方向或给其它策略引用后才�
 
 规则编号范围为 0～4294967294。未指定编号时按步长 5 自动分配。名称在同一 ACL 内唯一；使用名称修改规则时保留原编号，使用编号修改已有具名规则时保留名称。删除可按编号或名称进行。
 
-```cfg
+```vortexros-config
 acl name EDGE advance
- rule 10 name HTTPS permit tcp source 192.0.2.0 24 destination 198.51.100.10 0 destination-port eq 443
+ rule 10 name HTTPS permit ip source 192.0.2.0 0.0.0.255 destination 198.51.100.10 0 protocol tcp destination-port eq 443
+ rule 20 permit ipv6 source 2001:db8:10:: 64 protocol tcp destination-port eq 443
+ rule 30 permit icmpv6 icmp6-type packet-too-big
+ rule 40 permit gre source 2001:db8:20::/64
 #
 return
 ```
 
-IPv4 地址后可以写独立前缀长度 1～32，也可以写反掩码；`0` 是单主机反掩码，不能解释为默认路由。上例的源范围为 192.0.2.0/24，目的仅为 198.51.100.10。IPv6 地址支持独立前缀长度 0～128 或 CIDR。已写 CIDR 时，不再追加另一份掩码。
+IPv4 地址使用连续反掩码。`0` 和 `0.0.0.0` 都匹配单个主机。IPv6 地址可用 `2001:db8:10:: 64` 或 `2001:db8:10::/64`。保存和回显统一使用地址加前缀长度。
 
-```vortexros-cli
-undo rule name HTTPS
+`permit ip` 和 `permit ipv6` 分别选择 IPv4、IPv6，可跟 `protocol` 和具体协议。直接写 `permit icmp` 或 `permit icmpv6` 时，协议确定地址族。对 GRE、TCP、UDP 等两族均可承载的协议，可以从源或目的地址判断地址族。两边都是 `any` 或省略时，写出地址族，例如 `permit ip protocol gre`。源和目的必须同族。
+
+```cfg
+acl name EDGE advance
+ undo rule name HTTPS
+#
+return
 ```
 
 该撤销命令在所属 ACL 视图执行并提交。改变名称不改变报文匹配条件，也不清除已有规则计数。
@@ -61,7 +69,7 @@ undo rule name HTTPS
 | 协议 | IPv4/IPv6、TCP、UDP、ICMP、ICMPv6，以及帮助中列出的协议别名和 1～255 协议号 |
 | 地址 | 源、目的前缀与 IPv4 连续反掩码 |
 | 端口 | TCP/UDP 源、目的端口，支持 eq、range、gt、lt、neq |
-| ICMP | 对应地址族的类型和代码 |
+| ICMP | IPv4 使用 `icmp-type`，IPv6 使用 `icmp6-type`。名称匹配指定类型和代码。数字类型可附带代码，IPv6 也接受 `icmp6-type 133 to 136`。 |
 | TCP 标志 | ACK、FIN、PSH、RST、SYN、URG；established 匹配 ACK 或 RST |
 
 当前接口 ACL 不提供 DSCP、ToS、优先级、TTL、报文长度、分片类型、时间范围、地址池或 VPN 实例匹配。SCTP 可按协议号匹配，不能按端口匹配。`zero` 不作为协议号 0 的匹配入口。不要把 MQC 的分类条件当作接口 ACL 已支持的字段。
@@ -78,7 +86,7 @@ undo rule name HTTPS
 
 ### 规则命中统计
 
-`display acl name NAME` 在每条规则后显示 `(N times matched)`。IPv6 使用 `display acl ipv6 name NAME`。追加 `statistics` 可查看各规则的 Packets 和 Bytes。
+`display acl name NAME` 按规则编号显示两族规则，每条规则后显示 `(N times matched)`。追加 `statistics` 可查看各规则的 Packets 和 Bytes。
 
 | 观察项 | 含义与边界 |
 | --- | --- |

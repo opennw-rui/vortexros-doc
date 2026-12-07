@@ -353,7 +353,7 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 
 在 ABR 的源区域下用 `abr-summary` 汇总区域内前缀。选填 `cost`，范围为 0 至 16777214。接收设备的路由总开销是到 ABR 的路径开销加上该汇总开销。以下为源区域配置。
 
-```vortexros-cli
+```cfg
 ospf 1
  area 0.0.0.7
   abr-summary 203.0.113.64 255.255.255.192 cost 47
@@ -375,7 +375,7 @@ ospf 1
 
 必要时使用 `suppress-forwarding-address` 将本机转换的 Type-5 转发地址置为 `0.0.0.0`，使外部到达路径指向发布该 Type-5 的 ABR。NSSA 内原始 Type-7 的转发地址保留。重新配置 `nssa` 时写全需要保留的选项。
 
-```vortexros-cli
+```cfg
 ospf 1
  area 0.0.0.7
   nssa no-summary translator-always suppress-forwarding-address
@@ -410,7 +410,7 @@ Forwarding Address : 0.0.0.0
 
 ABR 的一侧接骨干区域 0，另一侧接 NSSA 区域 7。两侧邻接建立后，在 ABR 的区域 7 配置缺省通告。
 
-```vortexros-cli
+```cfg
 ospf 1
  area 0.0.0.7
   nssa default-route-advertise

@@ -61,7 +61,7 @@ Total LSAs: 1
 
 可以为该 Type-7 设置 `cost` 和 `type`。使用 `type 1` 时，总开销包含到 ABR 的内部开销。使用 `type 2` 时，路由表的开销为通告的外部度量。
 
-```vortexros-cli
+```cfg
 ospfv3 1
  area 0.0.0.7
   nssa default-route-advertise cost 23 type 1
@@ -253,7 +253,7 @@ OSPFv3 Process (1) with Router ID 241.0.0.1
 
 在 OSPFv3 进程视图设置 `spf-schedule-interval millisecond 1250`。范围为 1 至 10000 毫秒。该设置作用于本机 SPF 调度，和 OSPFv2 分别生效。执行 `undo spf-schedule-interval` 后恢复该进程的默认调度。
 
-```vortexros-cli
+```cfg
 ospfv3 1
  spf-schedule-interval millisecond 1250
 #
@@ -342,7 +342,7 @@ Cost         : 20                                      Protocol     : OSPF
 
 在 ABR 的源区域使用 `abr-summary` 汇总 IPv6 前缀。可选 `cost` 为 0 至 16777214。以下为源区域的实测配置。
 
-```vortexros-cli
+```cfg
 ospfv3 1
  area 0.0.0.7
   abr-summary 2001:db8:118:: 48 cost 57

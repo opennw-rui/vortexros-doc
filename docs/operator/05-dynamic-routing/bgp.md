@@ -274,7 +274,9 @@ BGP Local router ID is 192.0.2.196
 
 实测接收端 AS 为 65201，对端 AS 为 65202，出方向策略在路径中加入两次 65201。按以下方式配置接收端 IPv4 地址族。
 
-```vortexros-cli
+先在 BGP 65201 创建对端 198.18.239.2 并配置对端 AS，再进入 IPv4 单播地址族应用以下增量。
+
+```cfg
 bgp 65201
  #
  ipv4-family unicast
@@ -295,7 +297,9 @@ IPv6 邻居在 `ipv6-family unicast` 单独设置，对应查询为 `display bgp
 
 PE 间已有 VPNv4、VPNv6 和 MPLS 传输。发布端 BLUE 实例已有可用静态缺省。在 BGP 的 BLUE 地址族配置以下命令。
 
-```vortexros-cli
+先创建 VPN 实例 BLUE 并启用所需地址族，再在 BGP 65202 下应用以下增量。
+
+```cfg
 bgp 65202
  #
  ipv4-family vpn-instance BLUE
@@ -362,7 +366,7 @@ bgp 65201
 
 使用 AS_Path 正则查询或编写过滤器时，匹配路由回显中的十进制值。两端邻居建立后，以下查询实测匹配到对端发布的一条路由。
 
-```vortexros-cli
+```text
 <VortexROS> display bgp routing-table regular-expression _65556$
      Network            NextHop             MED     LocPrf Path/Ogn
  *>  203.0.113.84/32    198.18.244.2          0            65556 i

@@ -63,7 +63,7 @@ RIPng 的下一跳通常为链路本地地址，必须连同出接口验证。[R
 
 拓扑为 OSPFv3 路由器的 Ethernet0 接边界路由器的 Ethernet0，边界的 Ethernet1 接 RIPng 路由器的 Ethernet0。边界先从 OSPFv3 学到源路由，RIPng 进程再将它发布给下游。
 
-```vortexros-cli
+```cfg
 ripng 1
  network 2001:db8:186:13::/64
  import-route ospfv3 cost 5

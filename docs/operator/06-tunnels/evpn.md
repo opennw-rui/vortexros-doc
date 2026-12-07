@@ -21,7 +21,9 @@
 
 在 `l2vpn-family evpn` 下为对端设置 `route-limit`。两台设备建立 EVPN 邻接时，以下配置把来自 198.18.244.2 的上限设为 2，提前告警阈值设为 50%，超限后 1 分钟尝试重连。
 
-```vortexros-cli
+先在 BGP 65546 创建对端 198.18.244.2 并配置对端 AS，再在 EVPN 地址族执行以下配置。
+
+```cfg
 bgp 65546
  #
  l2vpn-family evpn

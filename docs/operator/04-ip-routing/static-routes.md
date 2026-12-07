@@ -74,7 +74,15 @@ FIB 中同一目的前缀的等价路径集中在该前缀下。IPv4 用续行�
 
 ### 跨 VPN 查表实测
 
-三台设备通过两段链路互联。中间设备的 Ethernet0 属于 INT，Ethernet1 属于 BLUE，两侧各通过自己的 Ethernet0 接入。中间设备为目标网段配置了直接跨表查找。下面截取从 INT 到 BLUE 的实际查询，表头计数仍针对整个 INT 表。
+三台设备通过两段链路互联。中间设备的 Ethernet0 属于 INT，Ethernet1 属于 BLUE，两侧各通过自己的 Ethernet0 接入。中间设备为目标网段配置了直接跨表查找。在中间设备查询从 INT 到 BLUE 的路由。表头计数针对整个 INT 表。
+
+```vortexros-cli
+display ip fib vpn-instance INT | section 198.18.2.0/24
+display ipv6 fib vpn-instance INT | section 2001:db8:2::
+display ipv6 routing-table vpn-instance INT | section BLUE
+```
+
+以下为实际回显。
 
 ```text
 <VortexROS> display ip fib vpn-instance INT | section 198.18.2.0/24

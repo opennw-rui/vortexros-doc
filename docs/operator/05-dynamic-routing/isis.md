@@ -265,7 +265,9 @@ Peer information for ISIS(20)
 
 同一广播链路的 Level-1 与 Level-2 分别选举 DIS。优先级越高越优先，缺省为 64。省略级别时设置两级。在本例中，对端两级优先级均为 70。本端的 Level-1 优先级为 95，Level-2 为 10，因此本端担任 Level-1 DIS，对端担任 Level-2 DIS。
 
-```vortexros-config
+先配置带 NET 的 IS-IS 进程，并在 Ethernet0 下用 `isis enable 1` 启用该进程，再应用以下接口增量。
+
+```cfg
 interface Ethernet0
  isis priority 95 level-1
  isis priority 10 level-2
@@ -274,7 +276,7 @@ interface Ethernet0
 
 查询两级运行值。以下是选举收敛后的实测节选。
 
-```vortexros-cli
+```text
 <VortexROS> display isis 1 interface Ethernet0 verbose
    L1:
      Cost            : 10
@@ -296,7 +298,9 @@ interface Ethernet0
 
 广播链路由 DIS 定期发送完整序列号报文，让邻居核对链路状态数据库。如果接口同时运行 Level-1 和 Level-2，可以分级配置 CSNP 间隔。合法范围为 1 至 600 秒，默认 10 秒。这是设定的调度间隔，实际发送时间受协议抖动影响。
 
-```vortexros-config
+先配置带 NET 的 IS-IS 进程，并在 Ethernet0 下用 `isis enable 1` 启用该进程，再应用以下接口增量。
+
+```cfg
 interface Ethernet0
  isis timer csnp 2 level-1
  isis timer csnp 5 level-2
@@ -319,7 +323,9 @@ interface Ethernet0
 
 PSNP 用于确认接收或请求缺失的链路状态通告。`isis timer psnp` 的默认值为 2 秒，范围为 1 至 120 秒。点到点接口的两级使用同一个间隔。示例将 PSNP 调度改为 4 秒，并将 CSNP 调度改为 5 秒。
 
-```vortexros-config
+先配置带 NET 的 IS-IS 进程，并在 Ethernet0 下用 `isis enable 1` 启用该进程，再应用以下接口增量。
+
+```cfg
 interface Ethernet0
  isis timer csnp 5
  isis timer psnp 4

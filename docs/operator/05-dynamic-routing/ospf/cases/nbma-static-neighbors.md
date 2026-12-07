@@ -25,7 +25,7 @@ ospfv3 1
 interface Ethernet0
  ip address 198.18.227.1 255.255.255.0
  ipv6 enable
- ipv6 address 2001:db8:254::1/64
+ ipv6 address 2001:db8:254::1 64
  ospf enable 1 area 0.0.0.0
  ospf network-type nbma
  ospf timer hello 1
@@ -37,7 +37,7 @@ interface Ethernet0
 interface LoopBack227
  ip address 192.0.2.227 255.255.255.255
  ipv6 enable
- ipv6 address 2001:db8:227::1/128
+ ipv6 address 2001:db8:227::1 128
  ospf enable 1 area 0.0.0.0
  ospfv3 1 area 0.0.0.0
 #
@@ -57,7 +57,7 @@ ospfv3 1
 interface Ethernet0
  ip address 198.18.227.2 255.255.255.0
  ipv6 enable
- ipv6 address 2001:db8:254::2/64
+ ipv6 address 2001:db8:254::2 64
  ospf enable 1 area 0.0.0.0
  ospf network-type nbma
  ospf timer hello 1
