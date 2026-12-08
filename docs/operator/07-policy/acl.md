@@ -101,10 +101,38 @@ return
 | 未匹配报文 | 继续后续处理，不计入任何一条用户规则。 |
 | 多接口或方向引用同一 ACL | 显示该 ACL 的接口过滤聚合计数。 |
 | 仅供 MQC 引用 | 使用 MQC 的分类、行为与策略统计，不累加到接口 ACL 命中数。 |
-| `not applied` | 当前 ACL 未用于接口过滤。 |
+| 规则计数 `not applied` | 当前无法给出接口过滤计数。结合下方的挂载状态判断原因。 |
+| `Interface attachment: no interface attachment` | 未绑定接口过滤，包括仅供 MQC 引用的 ACL。 |
+| `Interface attachment: not installed` | 已配置接口绑定，当前数据面未安装过滤对象。 |
+| `Interface attachment: installed` | 已读回实际挂载。计数为 0 表示本次快照未命中。 |
+| `Interface attachment: readback unavailable`、`readback failed` 或具体原因 | 保留配置规则，请检查数据面状态及接口绑定。 |
 | 计数生命周期 | 修改规则、重建对象或重启数据面会重置相应计数；单独重启控制服务保留数据面已有计数。 |
 
-统计查询不改变过滤配置。读取失败时报告错误，不能把无法取得的统计解释为零。
+统计查询只读取状态。查询报错时，先核对表中已显示的规则与挂载状态，再用 `display health` 检查数据面。
+
+### 接口过滤挂载状态实测
+
+该规则仅定义时，统计显示 `not applied`，挂载状态为 `no interface attachment`。在 `Ethernet0` 录入 `traffic-filter inbound acl DOC-CHECK` 并提交后，显示 `installed`。此时未发送匹配探测，读到的计数是 0。
+
+```text
+[~VortexROS] display acl name DOC-CHECK statistics
+Advanced Name ACL DOC-CHECK, 1 rules
+ACL's step is 5
+Interface traffic-filter statistics (all interfaces and directions)
+Rule                    Packets                Bytes
+5                   not applied          not applied
+Interface attachment: no interface attachment
+```
+
+```text
+[~VortexROS] display acl name DOC-CHECK statistics
+Advanced Name ACL DOC-CHECK, 1 rules
+ACL's step is 5
+Interface traffic-filter statistics (all interfaces and directions)
+Rule                    Packets                Bytes
+5                             0                    0
+Interface attachment: installed
+```
 
 <span id="examples"></span>
 
@@ -153,12 +181,12 @@ ACL仅创建、未绑定接口时不会过滤接口流量。未命中不记作�
 
 ```text
 acl name BLOCK-TELNET advance
- rule 10 deny tcp destination-port eq 23
+ rule 10 deny ip protocol tcp destination-port eq 23
 ```
 
 如果需要白名单，在允许规则之后显式配置`deny ip`；IPv6 ACL使用`deny ipv6`。
 上例WEB-IN的`rule 20 deny ip`保证未被允许的IPv4流量仍会丢弃。
-从接口ACL未命中默认拒绝的旧版本升级前，检查所有依赖隐式拒绝的白名单并补上相应地址族的末尾拒绝规则。
+接口白名单应按地址族显式配置末尾拒绝规则。未命中的流量继续执行后续处理。
 已有显式permit/deny规则保持原作用，升级不会自动改写用户规则。
 
 ```vortexros-cli

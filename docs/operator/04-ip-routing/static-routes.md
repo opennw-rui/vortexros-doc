@@ -44,6 +44,8 @@ nav_feature: true
 Warning: The destination address and mask of the configured static route mismatched, and the static route 1.1.1.0/30 was generated.
 ```
 
+[双栈静态路由的 BFD 主备切换](static-routes/cases/bfd-failover.md)包含两端配置、停止探测时的选路与转发结果。
+
 <span id="examples"></span>
 
 (section-operator-04-ip-routing-static-routes-3)=
@@ -153,6 +155,35 @@ Static routing table status : <Active>
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
   10.201.23.0/24   Static  60   0         D    10.201.12.2      Ethernet0       default
+```
+
+### 签名镜像的双栈 FIB 表头
+
+默认 VPN 的三个 IPv4 路径与一个 IPv6 直连路径节选。总计数是实际整表查询结果。
+
+```text
+<VortexROS> display ip fib
+Route Flags: G - Gateway, H - Host, B - Black Hole
+IPv4 FIB Table: default
+Destinations: 9    Paths: 9
+
+Destination/Mask    NextHop    Flag  Interface  PathType  Pre  Weight  Lookup-Table  PathFlags
+192.0.2.0/24        -          -     Ethernet0  normal    0    1       -             -
+192.0.2.1/32        192.0.2.1  H     Ethernet0  local     0    1       -             -
+192.0.2.255/32      -          H     Ethernet0  local     0    1       -             -
+```
+
+```text
+<VortexROS> display ipv6 fib
+Route Flags: G - Gateway, H - Host, B - Black Hole
+IPv6 FIB Table: default
+Destinations: 4    Paths: 4
+
+Destination  : 2001:db8:610::                           PrefixLength : 64
+NextHop      : -                                        Flag         : -
+Interface    : Ethernet0                                PathType     : normal
+Preference   : 0                                        Weight       : 1
+LookupTable  : -                                        PathFlags    : -
 ```
 
 <span id="precautions"></span>

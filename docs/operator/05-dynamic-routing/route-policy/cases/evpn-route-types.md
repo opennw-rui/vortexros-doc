@@ -16,14 +16,7 @@ nav_title: 按类型筛选 EVPN 路由
 
 ## 拓扑和配置
 
-```text
-R1 发布网关 MAC/IP 和 IMET          R2 查询接收的 EVPN 路由
-Ethernet0 198.18.222.1/30 --------- Ethernet0 198.18.222.2/30
-             iBGP EVPN  AS 65222
-
-R1 Bridge Domain 2222，VNI 12222
-R1 Vbdif2222 网关 198.19.222.1/24
-```
+![iBGP EVPN 路由类型筛选](evpn-route-types.svg)
 
 R1 配置底层接口、BGP EVPN 和用于产生两类路由的 VNI 网关。
 

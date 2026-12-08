@@ -2,10 +2,7 @@
 
 R1 根据本机选中的 IPv6 缺省路由决定是否向 R3 发布缺省。R2 提供上联和探测目的。三台设备均加入骨干区域 0，R2 的探测地址仅供实际转发验证。
 
-```text
-上联 R2 Ethernet0 ── Ethernet0 R1 Ethernet1 ── Ethernet0 R3 分支
-       LoopBack247
-```
+![OSPFv3 缺省路由的上联和分支](conditional-default.svg)
 
 | 链路或用途 | 接口 | IPv6 地址 |
 | --- | --- | --- |

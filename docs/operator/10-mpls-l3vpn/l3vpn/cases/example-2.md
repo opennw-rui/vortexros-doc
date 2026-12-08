@@ -34,8 +34,6 @@ mpls
 #
 mpls ldp
 #
-enable vpn-instance
-#
 ip vpn-instance CUST-A
  ipv4-family
   route-distinguisher 65000:101
@@ -181,8 +179,6 @@ mpls lsr-id 4.4.4.4
 mpls
 #
 mpls ldp
-#
-enable vpn-instance
 #
 ip vpn-instance CUST-A
  ipv4-family

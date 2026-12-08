@@ -4,7 +4,7 @@
 
 ![本机出口访问测试服务器](output-sets-repair.svg)
 
-R1 使用 Linux 数据面，Ethernet102 连接服务器 Ethernet0。R1 使用 `192.0.2.1/24` 和 `fd00:200::1/64`。服务器使用 `192.0.2.2`、`192.0.2.3`、`fd00:200::2` 和 `fd00:200::3`，UDP Echo 监听 19090，19091 仅用于演示集合成员。通过独立控制台管理 R1。`output` 处理设备本机发出的报文。
+R1 使用 Linux 数据面，Ethernet12 连接服务器 Ethernet0。R1 使用 `192.0.2.1/24` 和 `fd00:200::1/64`。服务器使用 `192.0.2.2`、`192.0.2.3`、`fd00:200::2` 和 `fd00:200::3`，UDP Echo 监听 19090，19091 仅用于演示集合成员。通过独立控制台管理 R1。`output` 处理设备本机发出的报文。
 
 ## 完整配置
 
@@ -65,9 +65,9 @@ return
 **R1 地址准备（Linux Shell）**：
 
 ```sh
-sudo ip link set Ethernet102 up
-sudo ip address add 192.0.2.1/24 dev Ethernet102
-sudo ip -6 address add fd00:200::1/64 dev Ethernet102
+sudo ip link set Ethernet12 up
+sudo ip address add 192.0.2.1/24 dev Ethernet12
+sudo ip -6 address add fd00:200::1/64 dev Ethernet12
 ```
 
 **服务器地址准备**：

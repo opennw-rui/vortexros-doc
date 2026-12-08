@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 194" role="img" aria-labelledby="label">
 <title id="label">R1 和 R2 通过 Ethernet2 与 Ethernet0 建立 Level-2 IS-IS 邻接</title>
-<style>text{font:14px Arial,'Microsoft YaHei',sans-serif;fill:#183148}.name{font-size:17px;font-weight:700}.port{font:13px Consolas,monospace;fill:#15517f}.note{font-size:13px;fill:#415971}.device{fill:#e9f4fd;stroke:#28628e;stroke-width:2}.symbol{fill:none;stroke:#28628e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.wire{stroke:#476781;stroke-width:2}</style>
+<style>text{font:14px Arial,'Microsoft YaHei',sans-serif;fill:#2d2d2d}.name{font-size:17px;font-weight:700}.port{font:13px Consolas,monospace;fill:#484848}.note{font-size:13px;fill:#565656}.device{fill:#f2f2f2;stroke:#595959;stroke-width:2}.symbol{fill:none;stroke:#595959;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.wire{stroke:#626262;stroke-width:2}</style>
 <defs>
   <g id="router"><ellipse class="device" rx="32" ry="21" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(-17.00 -17.00) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g></g>
 </defs>
-<rect x="1" y="1" width="798" height="192" rx="12" fill="#fcfdff" stroke="#cedbe7"/>
+<rect x="1" y="1" width="798" height="192" rx="12" fill="#fdfdfd" stroke="#d9d9d9"/>
 <path class="wire" d="M145 70H655"/>
 <text x="400" y="59" text-anchor="middle" class="note">198.19.188.0/30 · IS-IS Level-2</text>
 <text x="155" y="92" class="port">Ethernet2 · 198.19.188.1</text>

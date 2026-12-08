@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 205" role="img" aria-labelledby="topology">
 <title id="topology">Area 7 中的 R2、R3 虚连接和物理拓扑</title>
-<style>text{font:14px Arial,'Microsoft YaHei',sans-serif;fill:#183148}.name{font-size:17px;font-weight:700}.port{font:13px Consolas,monospace;fill:#15517f}.note{font-size:13px;fill:#415971}.wire{fill:none;stroke:#476781;stroke-width:2}.virtual{stroke:#30768f;stroke-dasharray:7 5}</style>
-<defs><g id="router"><ellipse rx="31" ry="20" fill="#e9f4fd" stroke="#28628e" stroke-width="2" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(-17.00 -17.00) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g></g></defs>
-<rect x="1" y="1" width="838" height="203" rx="12" fill="#fcfdff" stroke="#cedbe7"/>
+<style>text{font:14px Arial,'Microsoft YaHei',sans-serif;fill:#2d2d2d}.name{font-size:17px;font-weight:700}.port{font:13px Consolas,monospace;fill:#484848}.note{font-size:13px;fill:#565656}.wire{fill:none;stroke:#626262;stroke-width:2}.virtual{stroke:#696969;stroke-dasharray:7 5}</style>
+<defs><g id="router"><ellipse rx="31" ry="20" fill="#f2f2f2" stroke="#595959" stroke-width="2" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(-17.00 -17.00) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g></g></defs>
+<rect x="1" y="1" width="838" height="203" rx="12" fill="#fdfdfd" stroke="#d9d9d9"/>
 <path class="wire" d="M137 110H703"/>
 <path class="wire virtual" d="M420 88V56H730V88"/>
 <text x="580" y="42" class="note" text-anchor="middle">VLINK0 · Area 0 · MD5</text>

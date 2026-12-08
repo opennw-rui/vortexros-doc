@@ -416,6 +416,7 @@ Active neighbors: 1
 
 ```vortexros-config
 interface Ethernet 0
+ ipv6 enable
  ospfv3 1 area 0.0.0.0
  ospfv3 network-type p2mp non-broadcast
  ospfv3 timer hello 2

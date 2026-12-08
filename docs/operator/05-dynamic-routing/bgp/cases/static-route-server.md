@@ -6,15 +6,7 @@ nav_title: 双栈静态 eBGP 路由服务器
 
 R2 与 R3 各与 R1 建立双栈 eBGP。R1 转发路由通告，两台客户端在同一二层网络直接转发业务。建立会话前，确认三台设备的 Ethernet0 位于同一个广播域。R2 和 R3 分别通告自己的环回前缀。
 
-```text
-                        R1 · AS 65215
-                          Ethernet0
-                              |
-         +--------------------+--------------------+
-         |              同一二层交换网络             |
-      Ethernet0                                Ethernet0
-      R2 · AS 65216                            R3 · AS 65217
-```
+![同一交换网络上的双栈 eBGP 路由服务器](static-route-server.svg)
 
 | 设备 | Ethernet0 IPv4 | Ethernet0 IPv6 | 通告的环回前缀 |
 | --- | --- | --- | --- |

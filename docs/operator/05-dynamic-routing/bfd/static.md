@@ -15,3 +15,5 @@ nav_feature: true
 | 查询 | 同时核对名称、Peer、Local/Remote、接口、模式和 State。 |
 
 完整双端配置与实际 Up/300 ms 回显见 [直连静态会话案例](cases/example-3.md)。需要按会话状态切换时，将明确的 IPv4 或 IPv6 下一跳绑定到具名会话，见{ref}`静态路由 <section-operator-04-ip-routing-static-routes-2>`。删除会话前先解除静态路由引用。静态会话和动态会话可能有同一对端，核查时仍需完整的接口、地址族和判别符信息。
+
+使用静态路由跟踪会话时，参见[双栈静态路由的 BFD 主备切换](../../04-ip-routing/static-routes/cases/bfd-failover.md)。

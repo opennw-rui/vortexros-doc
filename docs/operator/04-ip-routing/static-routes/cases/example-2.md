@@ -108,6 +108,8 @@ RelayNextHop : 2001:db8:12::2                          Flags        : DR
 Interface    : Ethernet0                               VPN-Instance : default
 ```
 
+下面的原始回显保留早期镜像的 FIB 列名。当前签名镜像的表头、路径标志和跨表字段见[静态路由查询](../../static-routes.md)。
+
 **R1**
 
 ```text

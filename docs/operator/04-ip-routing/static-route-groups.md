@@ -43,7 +43,7 @@ display route-static group name CDN verbose
 display ip routing-table group name CDN verbose
 ```
 
-确认组内的前缀数量、数据来源和刷新状态。检查相关路由是否使用预期的下一跳，随后测试一个新增前缀和一个已撤销前缀。
+确认组内的前缀数量、数据来源和刷新状态。具名 VPN 中省略下一跳 VPN 时继承目的 VPN。查看[具名 VPN 内的路由组路径诊断](static-route-groups/cases/vpn-ecmp-partial.md)，对照路由组反馈和实际安装的路径。检查相关路由是否使用预期的下一跳，随后测试一个新增前缀和一个已撤销前缀。
 
 <span id="observed"></span>
 

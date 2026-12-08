@@ -4,7 +4,7 @@
 
 ![PC-C、R2 与 PC-S 的实际接口互联](linux-dual-stack-nat.svg)
 
-使用前在设备帮助中确认本例所需命令可用。R2 为 VortexROS，策略作用于 Linux 原生网络；Ethernet101/102 是 Linux 虚拟以太网端口。本例不验证 VPP 转发或物理接管。管理员从独立 Console 配置。
+使用前在设备帮助中确认本例所需命令可用。R2 为 VortexROS，策略作用于 Linux 原生网络；Ethernet11/12 是 Linux 虚拟以太网端口。本例不验证 VPP 转发或物理接管。管理员从独立 Console 配置。
 
 PC-C 和 PC-S 是独立 Linux 终端。下面使用两个 Linux 网络命名空间部署这两个终端，完整建立与图中相同的连接和双栈路由；已有等效接线时按实际接口配置对应地址。使用前确认这些示例接口、命名空间与地址未被其他业务使用。
 
@@ -13,20 +13,20 @@ PC-C 和 PC-S 是独立 Linux 终端。下面使用两个 Linux 网络命名空�
 ```sh
 ip netns add cppnat-client
 ip netns add cppnat-server
-ip link add Ethernet101 type veth peer name cpclient
-ip link add Ethernet102 type veth peer name cpserver
+ip link add Ethernet11 type veth peer name cpclient
+ip link add Ethernet12 type veth peer name cpserver
 ip link set cpclient netns cppnat-client
 ip link set cpserver netns cppnat-server
 ip -n cppnat-client link set cpclient name Ethernet0
 ip -n cppnat-server link set cpserver name Ethernet0
-ip link set Ethernet101 up
-ip link set Ethernet102 up
-ip addr add 198.18.200.1/24 dev Ethernet101
-ip addr add 192.0.2.1/24 dev Ethernet102
-ip addr add 192.0.2.77/24 dev Ethernet102
-ip -6 addr add fd00:100::1/64 dev Ethernet101 nodad
-ip -6 addr add fd00:200::1/64 dev Ethernet102 nodad
-ip -6 addr add fd00:200::77/64 dev Ethernet102 nodad
+ip link set Ethernet11 up
+ip link set Ethernet12 up
+ip addr add 198.18.200.1/24 dev Ethernet11
+ip addr add 192.0.2.1/24 dev Ethernet12
+ip addr add 192.0.2.77/24 dev Ethernet12
+ip -6 addr add fd00:100::1/64 dev Ethernet11 nodad
+ip -6 addr add fd00:200::1/64 dev Ethernet12 nodad
+ip -6 addr add fd00:200::77/64 dev Ethernet12 nodad
 ip addr add 198.51.100.100/32 dev lo
 ip -6 addr add fd00:300::100/128 dev lo nodad
 for ns in cppnat-client cppnat-server; do
@@ -67,7 +67,7 @@ control-plane policy ip
  chain postrouting
   rule 10 name OUTBOUND
    source address 198.18.200.0 24
-   interface Ethernet102
+   interface Ethernet12
    action snat 192.0.2.77
    statistic enable
   #
@@ -85,7 +85,7 @@ control-plane policy ipv6
  chain postrouting
   rule 10 name OUTBOUND
    source address fd00:100:: 64
-   interface Ethernet102
+   interface Ethernet12
    action snat fd00:200::77
    statistic enable
   #
@@ -380,4 +380,4 @@ Services recovery         : ready
 
 NAT 只匹配新连接首包；已有连接、源端口与返回路径要单独核对。规则撤销不会清空其他会话；显式撤销 NAT 链则可能停止已有转换。NAT 不自动放行 forward。完整撤销时删除对应规则，确认不再需要已有映射后再移除空 NAT 链。
 
-结束隔离案例后停止端点服务，删除本例的两个网络命名空间、Ethernet101/102 及 lo 上的示例地址，并恢复原来的 Linux 转发设置。不要在承载其他业务的系统上直接复制清理操作。
+结束隔离案例后停止端点服务，删除本例的两个网络命名空间、Ethernet11/12 及 lo 上的示例地址，并恢复原来的 Linux 转发设置。不要在承载其他业务的系统上直接复制清理操作。

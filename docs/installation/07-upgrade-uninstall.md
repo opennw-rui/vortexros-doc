@@ -2,7 +2,7 @@
 
 ## 试启动新镜像
 
-先执行 `save`，把签名 TAR 放入 `/vortexros/install/`。在用户视图依次执行以下命令，文件名使用已有制品。可用 `?` 与 Tab 查找支持的文件。
+先执行 `save`，把签名 TAR 放入当前管理员的家目录。使用共享交换目录时，在命令中填写软件包的绝对路径。在用户视图依次执行以下命令，文件名使用已有制品。可用 `?` 与 Tab 查找支持的文件。
 
 ```text
 <VortexROS> check system-software IMAGE.tar

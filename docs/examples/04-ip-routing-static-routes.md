@@ -7,4 +7,5 @@
 
 /operator/04-ip-routing/static-routes/cases/example-2
 /operator/04-ip-routing/static-routes/cases/cross-vpn-next-hop
+/operator/04-ip-routing/static-routes/cases/bfd-failover
 ```

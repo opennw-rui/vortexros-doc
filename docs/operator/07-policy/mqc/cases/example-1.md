@@ -26,7 +26,7 @@ interface Ethernet1
  ipv6 address 2001:db8:20::1 64
 #
 acl name WEB-IN advance
- rule 10 permit udp destination-port eq 5201
+ rule 10 permit ip protocol udp destination-port eq 5201
 #
 traffic classifier WEB-CLASS operator and
  if-match acl WEB-IN

@@ -19,7 +19,7 @@ nav_feature: true
 
 手工聚合依赖两端一致的成员和模式。LACP 通过周期性交互判断哪些成员可参与收发。聚合成员变化后先看可用成员，再用跨对端流量验证聚合仍可转发。单条流量的速率还受它所选成员链路限制。
 
-支持手工聚合和 LACP。成员集中归属于聚合口，接口简表将成员显示在 Eth-Trunk 项下。
+支持手工聚合和 LACP。成员集中归属于聚合口，接口简表将成员显示在 Eth-Trunk 项下。采用固定接口编号的镜像使用 `Eth-Trunk0` 至 `Eth-Trunk9`。
 
 <span id="examples"></span>
 
@@ -37,11 +37,11 @@ nav_feature: true
 ### 通用验证
 
 ```vortexros-cli
-display eth-trunk 10
+display eth-trunk 1
 display interface brief
 ```
 
-确认成员状态符合预期。检查 Eth-Trunk10 及其成员，再断开一根链路验证剩余成员是否仍能转发。
+确认成员状态符合预期。检查 Eth-Trunk1 及其成员，再断开一根链路验证剩余成员是否仍能转发。
 
 <span id="observed"></span>
 
@@ -51,7 +51,7 @@ display interface brief
 (r4-result-operator-03-interfaces-l2-eth-trunk)=
 ### 成员加入、迁移和退出时的实测回显
 
-三个配置步骤在示例设备逐次核对，成员加入 Eth-Trunk10 后缩进显示在该组下面。迁至 Eth-Trunk11 后只在新组下出现，撤销时恢复为独立行。下面的对照只检查本机显示和成员关系，未在对端完成 LACP，聚合口读回 down。
+以下历史回显使用固定编号前的组号。三个配置步骤在示例设备逐次核对，成员加入 Eth-Trunk10 后缩进显示在该组下面。迁至 Eth-Trunk11 后只在新组下出现，撤销时恢复为独立行。下面的对照只检查本机显示和成员关系，未在对端完成 LACP，聚合口读回 down。
 
 ```text
 <VortexROS> display interface brief
@@ -64,7 +64,7 @@ Eth-Trunk10             down   down     0.0%    0.0%   --    bond          1500
 (lab-result-operator-03-interfaces-l2-eth-trunk)=
 ### 双端聚合进入转发状态后的实测回显
 
-两台设备都启用静态 LACP，聚合端口实际 Up，两条成员处于 Selected。实测断开一条成员后仍能转发，恢复链路后两条成员重新入组。以下为首端节选。
+历史组网中，两台设备都启用静态 LACP，聚合端口实际 Up，两条成员处于 Selected。实测断开一条成员后仍能转发，恢复链路后两条成员重新入组。以下为首端节选。
 
 ```text
 <P1> display eth-trunk 10

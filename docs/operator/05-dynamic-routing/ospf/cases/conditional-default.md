@@ -2,10 +2,7 @@
 
 R1 已向 R2 通告一条明细，另有一条本机静态缺省。使用不同的策略分别控制明细引入和缺省通告。只有本机缺省通过通告策略时，R2 才能经 R1 到达未单独通告的探测地址。
 
-```text
-LoopBack225、LoopBack226 ── R1 Ethernet1 ── Ethernet1 R2
-                                   区域 0
-```
+![OSPF 缺省发布与明细路由](conditional-default.svg)
 
 | 设备与接口 | IPv4 地址 | 用途 |
 | --- | --- | --- |

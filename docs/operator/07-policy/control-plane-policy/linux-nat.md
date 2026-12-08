@@ -45,7 +45,7 @@ control-plane policy ip
  chain postrouting
   rule 10 name OUTBOUND
    source address 198.18.200.0 24
-   interface Ethernet102
+   interface Ethernet12
    action snat masquerade
    statistic enable
   #
@@ -62,7 +62,12 @@ NAT 链内 `action permit` 表示跳过当前阶段的转换，可作排除例�
 
 首包建立地址映射，后续报文和回包复用连接跟踪。修改或删除规则时，未到期的已有连接可继续使用旧映射；用新连接验证新规则。设备不会为此清空其他连接。
 
-删除最后一条规则后保留空 NAT 链，以继续处理已有映射。显式 `undo chain prerouting`、`undo chain postrouting` 或删除整套策略会解除相应处理阶段，可能影响已有连接。
+(nat-chain-lifecycle)=
+### 空 NAT 链与已有连接
+
+在已配置的 NAT 链中，删除规则和撤销链是两项独立操作。用 `display control-plane policy ip chain postrouting` 查看指定链的规则。IPv6 使用对应的 `ipv6` 查询。显式 `undo chain prerouting` 或 `undo chain postrouting` 会撤销该处理阶段。
+
+删除最后一条规则时，已配置的空 NAT 链仍处理未到期的连接映射，新连接按剩余规则匹配。显式撤销链会停用该地址转换阶段。
 
 NAT 不自动创建 forward 放行或 established/related 规则。链尾丢弃时还需规划回程。Linux 路由、转发设置、目标服务与返回路由也必须具备。
 

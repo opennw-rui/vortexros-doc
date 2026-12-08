@@ -36,7 +36,26 @@ SNMP 可用只读轮询查询设备信息，并支持通知。v3 支持 authPriv
 
 优先查询 64 位字节计数，并在两次采样之间发送指定方向的业务。修改描述后，比较设备返回的 ifIndex、ifName 和 ifAlias。设备查询已更新而监控图表仍显示旧描述时，检查网管发现规则的刷新周期。
 
-接口以 `ifIndex` 标识，`ifName` 是接口名，`ifAlias` 是接口描述。修改或撤销 description 会更新 `ifAlias`，不会更换同一接口的 `ifIndex`。接口改名属于接口身份变更；监控模板不应使用描述作为监控项的唯一键。
+接口以 `ifIndex` 标识，`ifName` 是接口名，`ifAlias` 是接口描述。修改或撤销 `description` 只更新 `ifAlias`。监控发现使用 `ifIndex` 关联计数，使用 `ifName` 和 `ifAlias` 标注图表。
+
+固定编号版按产品接口编号保留身份。接口重建后若名称与类型相同，索引仍可复用。改变逻辑槽位或接口编号后，在网管侧重新运行接口发现，核对监控项的 OID 实例。
+
+| 接口 | 编号 | IF-MIB 索引 |
+| --- | --- | --- |
+| Ethernet | 0–99 | 1 + 接口号 |
+| Eth-Trunk | 0–9 | 1,000 + 接口号 |
+| VLAN / Vlanif | 1–4094 | 分别为 10,000 + VLAN ID、20,000 + VLAN ID |
+| LoopBack | 0–255 | 30,000 + 接口号 |
+| Tunnel | 0–9999 | 40,000 + 接口号 |
+| Vbdif | 1–16777215 | 10,000,000 + 接口号 |
+| 显式子接口 | 1–9999 | 1,000,000 + 父口槽位 × 10,000 + 子接口号。Ethernet 槽位取接口号，Eth-Trunk 槽位取 256 + 接口号 |
+| LCP 诊断行 | 由产品接口对应 | 100,000,000 + 产品接口索引 |
+
+### 核对网管接口发现
+
+从管理站查询同一设备的 `IF-MIB::ifName` 和 `IF-MIB::ifAlias`。例如执行 `snmpbulkwalk -v2c -c COMMUNITY DEVICE IF-MIB::ifName`，将 `COMMUNITY` 和 `DEVICE` 换成已有只读凭据与设备地址。再查询 `IF-MIB::ifAlias`，比较同一 OID 实例在修改描述前后的内容。
+
+签名整合镜像实测，`Ethernet0.37` 与 `Eth-Trunk0.37` 分别返回索引 `1000037` 和 `3560037`。另一个实测中，同一 PCI 口从 `Ethernet1` 改编为 `Ethernet2` 后，网管读到的索引从 `2` 变为 `3`，`Ethernet0` 始终为 `1`。
 
 网卡驱动提供入向丢弃计数时，设备会上报该值。当前出向丢弃字段 `ifOutDiscards` 未提供，网管显示为不可用或无数据。
 

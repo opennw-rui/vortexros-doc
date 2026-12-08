@@ -68,8 +68,6 @@ interface LoopBack1
  ipv6 enable
  ipv6 address 2001:db8:101::1 128
 #
-enable vpn-instance
-#
 ip vpn-instance CUST-A
  ipv4-family
   route-distinguisher 65000:101
@@ -225,8 +223,6 @@ interface LoopBack0
 interface LoopBack1
  ipv6 enable
  ipv6 address 2001:db8:104::1 128
-#
-enable vpn-instance
 #
 ip vpn-instance CUST-A
  ipv4-family

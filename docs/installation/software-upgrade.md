@@ -32,9 +32,14 @@ nav_feature: true
 (case-conditions-installation-software-upgrade)=
 ### 配置条件
 
-准备与设备架构相符的签名 TAR 和独立 Console。保存已生效的配置，将 TAR 放入 `/vortexros/install/`。下列 `IMAGE.tar` 应替换为实际文件名，可用问号和 Tab 补齐。
+准备与设备架构相符的签名 TAR 和独立 Console。保存已生效的配置，将 TAR 放入当前管理员的家目录。下列 `IMAGE.tar` 应替换为实际文件名，可用问号和 Tab 补齐。
 
-使用本地 Level 3 管理员的文件交换权限可检查 TAR 是否已经到位。SCP 仍需按管理账户和服务配置启用。参见{ref}`系统软件交换目录 <image-exchange-directory>`。
+使用共享交换目录时，为 TAR 指定完整路径，例如 `/vortexros/install/IMAGE.tar`。文件须可由当前 Level 3 管理员读取。用 SCP 上传时，先启用对应账户和服务。参见{ref}`系统软件交换目录 <image-exchange-directory>`。
+
+(fixed-interface-and-cfg-check)=
+### 用目标镜像核对启动配置
+
+通过 `display current-configuration` 与 `display saved-configuration` 核对运行和启动配置，并保留完整 CFG。在使用目标签名镜像的虚拟机中，按[配置文件加载方法](../operator/01-cli/configuration-files.md)读取该 CFG，提交后核对管理登录及业务，再安排正式切换。接口编号和子接口编号以[接口范围](../operator/03-interfaces-l2/subinterfaces.md)为准。`check system-software` 用于校验镜像，CFG 读回和业务检查独立进行。
 
 (section-installation-software-upgrade-5)=
 ### 配置步骤
@@ -71,10 +76,10 @@ display health
 ```text
 <VortexROS> display startup
 LocalDevice:
-  Configured startup system software:      0.1.0-dev-amd64-routing-r14
-  Startup system software:                 0.1.0-dev-amd64-routing-r14
-  Next startup system software:            0.1.0-dev-amd64-routing-r14
-  Backup system software:                  0.1.0-dev-amd64-ssh-rss-r13
+  Configured startup system software:      0.1.0-dev-rc2-r8-amd64
+  Startup system software:                 0.1.0-dev-rc2-r8-amd64
+  Next startup system software:            0.1.0-dev-rc2-r8-amd64
+  Backup system software:                  0.1.0-dev-rc2-r7-amd64
   Startup saved-configuration file:        /vortexros/config/config.cfg
   Next startup saved-configuration file:   /vortexros/config/config.cfg
 ```
@@ -85,8 +90,6 @@ LocalDevice:
 ## 注意事项
 
 升级前保存配置和校验签名，并保留独立 Console。重启后核对运行、默认和后备镜像。
-
-升级到采用显式 SSH 授权的版本后，依赖旧版默认 SSH 行为的设备需从 Console 配置 AAA 的 `ssh` 权限、SSH 用户及 `stelnet server enable`。通过新会话验证后保存配置。 [STelnet 配置与验证](../operator/02-system-services/stelnet.md)
 
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-installation-software-upgrade">配置准备</a></p>

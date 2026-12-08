@@ -17,6 +17,8 @@ nav_feature: true
 (section-operator-03-interfaces-l2-physical-interfaces-2)=
 ## 工作原理
 
+采用固定接口编号的镜像使用 `Ethernet0` 至 `Ethernet99`。接口编号由逻辑槽位决定。网卡换到映射为不同编号的槽位后，监控以新接口身份采集。子接口范围见[802.1Q 与 QinQ 三层子接口](subinterfaces.md)。
+
 接口简表的 PHY 表示物理链路或管理状态，Proto 表示接口可承载上层协议的状态。先确认管理开关和线侧载波，再检查三层地址或二层成员资格。网卡从 Linux 切换到 VPP 后，用 Type 和数据面拓扑表确认当前归属。
 
 物理接口可在三层地址配置与二层交换之间切换，支持查询链路、错误、MTU 和网卡卸载能力。

@@ -22,7 +22,7 @@ nav_feature: true
 | 绑定位置 | 入方向 | 出方向 |
 | --- | --- | --- |
 | 二层端口或 VLAN | 从该端点进入的交换流量 | 向该端点发送的交换流量 |
-| 三层物理口、子接口或网关 | 进入该三层接口的 IPv4/IPv6 单播。包含顺序更新的镜像先通过 ACL 和 uRPF，再限速并进入 MQC。 | 经该三层接口发出的 IPv4/IPv6 单播，在该出口的 MQC 和 MSS 后限速。 |
+| 三层物理口、子接口或网关 | 进入该三层接口的 IPv4/IPv6 单播。按[接口处理顺序](../interfaces/features.md)核对，当前版在 ACL 和 uRPF 之后、MQC 之前限速。 | 经该三层接口发出的 IPv4/IPv6 单播，在该出口的 MQC 和 MSS 后限速。 |
 
 VLAN 限速与同号 Vlanif 限速独立。按业务的实际入口、出口和路由位置选择绑点。双栈和二层顺序参见{ref}`接口功能特性 <interface-packet-order>`。
 

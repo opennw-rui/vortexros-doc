@@ -81,6 +81,7 @@ sudo ip -6 route replace default via 2001:db8:102::1
 ```vortexros-config
 interface Ethernet 0
  ip address 192.0.2.101 24 sub
+ ipv6 enable
  ipv6 address 2001:db8:12::101 64
 #
 return
@@ -91,6 +92,7 @@ return
 ```vortexros-config
 interface Ethernet 0
  ip address 192.0.2.102 24 sub
+ ipv6 enable
  ipv6 address 2001:db8:12::102 64
 #
 return
