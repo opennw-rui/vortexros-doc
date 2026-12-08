@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../../04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../../04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3317,7 +3329,7 @@
  chain postrouting
   rule 10 name OUTBOUND
    source address 198.18.200.0 24
-   interface Ethernet102
+   interface Ethernet12
    action snat masquerade
    statistic enable
   #
@@ -3332,9 +3344,13 @@ return
 <section id="id3">
 <h2>有状态转换与无状态过滤<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>首包建立地址映射，后续报文和回包复用连接跟踪。修改或删除规则时，未到期的已有连接可继续使用旧映射；用新连接验证新规则。设备不会为此清空其他连接。</p>
-<p>删除最后一条规则后保留空 NAT 链，以继续处理已有映射。显式 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">chain</span> <span class="pre">prerouting</span></code>、<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">chain</span> <span class="pre">postrouting</span></code> 或删除整套策略会解除相应处理阶段，可能影响已有连接。</p>
+<section id="nat">
+<span id="nat-chain-lifecycle"></span><h3>空 NAT 链与已有连接<a class="headerlink" href="#nat" title="Link to this heading"></a></h3>
+<p>在已配置的 NAT 链中，删除规则和撤销链是两项独立操作。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">control-plane</span> <span class="pre">policy</span> <span class="pre">ip</span> <span class="pre">chain</span> <span class="pre">postrouting</span></code> 查看指定链的规则。IPv6 使用对应的 <code class="docutils literal notranslate"><span class="pre">ipv6</span></code> 查询。显式 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">chain</span> <span class="pre">prerouting</span></code> 或 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">chain</span> <span class="pre">postrouting</span></code> 会撤销该处理阶段。</p>
+<p>删除最后一条规则时，已配置的空 NAT 链仍处理未到期的连接映射，新连接按剩余规则匹配。显式撤销链会停用该地址转换阶段。</p>
 <p>NAT 不自动创建 forward 放行或 established/related 规则。链尾丢弃时还需规划回程。Linux 路由、转发设置、目标服务与返回路由也必须具备。</p>
 <p>需要显式放行回程连接状态时，可按<a class="reference internal" href="../conntrack-permit/"><span class="std std-doc">连接状态放行</span></a>配置；这仍是过滤策略的独立选择。</p>
+</section>
 </section>
 <section id="id4">
 <h2>查询与统计<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
@@ -3360,7 +3376,10 @@ display control-plane policy ipv6 statistics chain prerouting
 <li><a class="reference internal" href="#">Linux NAT</a><ul>
 <li><a class="reference internal" href="#id1">功能介绍与处理顺序</a></li>
 <li><a class="reference internal" href="#id2">配置</a></li>
-<li><a class="reference internal" href="#id3">有状态转换与无状态过滤</a></li>
+<li><a class="reference internal" href="#id3">有状态转换与无状态过滤</a><ul>
+<li><a class="reference internal" href="#nat">空 NAT 链与已有连接</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#id4">查询与统计</a></li>
 <li><a class="reference internal" href="#id5">注意事项</a></li>
 </ul>

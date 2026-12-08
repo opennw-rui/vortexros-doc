@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3265,6 +3277,25 @@
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-03-interfaces-l2-subinterfaces-2" title="Link to this heading"></a></h2>
 <p>多个带标签的业务可共用一条物理链路。收包时按封装标记选择子接口，之后按该子接口的二层桥域或三层配置处理。选错标签通常表现为父口已 up，但预期子接口没有收到业务。</p>
 <p>子接口实例编号与标签独立。三层子接口终结标签，二层子接口按配置匹配帧并接入桥域。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>父接口与子接口</p></th>
+<th class="head"><p>固定编号版本的配置范围</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Ethernet 物理口</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code> 至 <code class="docutils literal notranslate"><span class="pre">Ethernet99</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Eth-Trunk 聚合口</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Eth-Trunk0</span></code> 至 <code class="docutils literal notranslate"><span class="pre">Eth-Trunk9</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>显式子接口</p></td>
+<td><p>每个父口下 <code class="docutils literal notranslate"><span class="pre">.1</span></code> 至 <code class="docutils literal notranslate"><span class="pre">.9999</span></code>。例如 <code class="docutils literal notranslate"><span class="pre">Ethernet99.9999</span></code>、<code class="docutils literal notranslate"><span class="pre">Eth-Trunk9.9999</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>在目标镜像上核对启动配置的方法见<a class="reference internal" href="../../../installation/software-upgrade/#fixed-interface-and-cfg-check"><span class="std std-ref">签名镜像升级</span></a>。挂载的 VLAN 标签仍按封装命令的编号范围配置。</p>
 <p><span id="examples"></span></p>
 </section>
 <section id="section-operator-03-interfaces-l2-subinterfaces-3">
@@ -3302,6 +3333,7 @@ Ethernet1.321           up     down     0.0%    0.0%   --    SubInterface  1500
 <section id="section-operator-03-interfaces-l2-subinterfaces-4">
 <span id="id6"></span><h2>注意事项<a class="headerlink" href="#section-operator-03-interfaces-l2-subinterfaces-4" title="Link to this heading"></a></h2>
 <p>核对两端标签和端口模式。多内层或 any 匹配时须显式配置需要的标签改写方式。</p>
+<p>父口切换 VPN 时，三层子接口保留各自的 VPN、地址和管理状态。切换可能短暂中断经父口转发的报文。提交后分别查询父口和子接口的状态、地址与 VPN，再测试业务。只迁移子接口的业务时，在对应子接口配置 VPN。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-03-interfaces-l2-subinterfaces">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>

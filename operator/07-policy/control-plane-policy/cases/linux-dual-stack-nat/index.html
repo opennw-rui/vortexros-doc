@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../../../04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3262,25 +3274,25 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="PC-C、R2 与 PC-S 的实际接口互联" src="../../../../../_images/linux-dual-stack-nat.svg" /></p>
-<p>使用前在设备帮助中确认本例所需命令可用。R2 为 VortexROS，策略作用于 Linux 原生网络；Ethernet101/102 是 Linux 虚拟以太网端口。本例不验证 VPP 转发或物理接管。管理员从独立 Console 配置。</p>
+<p>使用前在设备帮助中确认本例所需命令可用。R2 为 VortexROS，策略作用于 Linux 原生网络；Ethernet11/12 是 Linux 虚拟以太网端口。本例不验证 VPP 转发或物理接管。管理员从独立 Console 配置。</p>
 <p>PC-C 和 PC-S 是独立 Linux 终端。下面使用两个 Linux 网络命名空间部署这两个终端，完整建立与图中相同的连接和双栈路由；已有等效接线时按实际接口配置对应地址。使用前确认这些示例接口、命名空间与地址未被其他业务使用。</p>
 <p>在 R2 <code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">bash</span></code> 后以管理员权限初始化本例网络：</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>cppnat-client
 ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>cppnat-server
-ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>Ethernet101<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>cpclient
-ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>Ethernet102<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>cpserver
+ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>Ethernet11<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>cpclient
+ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>Ethernet12<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>cpserver
 ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>cpclient<span class="w"> </span>netns<span class="w"> </span>cppnat-client
 ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>cpserver<span class="w"> </span>netns<span class="w"> </span>cppnat-server
 ip<span class="w"> </span>-n<span class="w"> </span>cppnat-client<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>cpclient<span class="w"> </span>name<span class="w"> </span>Ethernet0
 ip<span class="w"> </span>-n<span class="w"> </span>cppnat-server<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>cpserver<span class="w"> </span>name<span class="w"> </span>Ethernet0
-ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet101<span class="w"> </span>up
-ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet102<span class="w"> </span>up
-ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">198</span>.18.200.1/24<span class="w"> </span>dev<span class="w"> </span>Ethernet101
-ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.1/24<span class="w"> </span>dev<span class="w"> </span>Ethernet102
-ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.77/24<span class="w"> </span>dev<span class="w"> </span>Ethernet102
-ip<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span>fd00:100::1/64<span class="w"> </span>dev<span class="w"> </span>Ethernet101<span class="w"> </span>nodad
-ip<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span>fd00:200::1/64<span class="w"> </span>dev<span class="w"> </span>Ethernet102<span class="w"> </span>nodad
-ip<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span>fd00:200::77/64<span class="w"> </span>dev<span class="w"> </span>Ethernet102<span class="w"> </span>nodad
+ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet11<span class="w"> </span>up
+ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet12<span class="w"> </span>up
+ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">198</span>.18.200.1/24<span class="w"> </span>dev<span class="w"> </span>Ethernet11
+ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.1/24<span class="w"> </span>dev<span class="w"> </span>Ethernet12
+ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.77/24<span class="w"> </span>dev<span class="w"> </span>Ethernet12
+ip<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span>fd00:100::1/64<span class="w"> </span>dev<span class="w"> </span>Ethernet11<span class="w"> </span>nodad
+ip<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span>fd00:200::1/64<span class="w"> </span>dev<span class="w"> </span>Ethernet12<span class="w"> </span>nodad
+ip<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span>fd00:200::77/64<span class="w"> </span>dev<span class="w"> </span>Ethernet12<span class="w"> </span>nodad
 ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">198</span>.51.100.100/32<span class="w"> </span>dev<span class="w"> </span>lo
 ip<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span>fd00:300::100/128<span class="w"> </span>dev<span class="w"> </span>lo<span class="w"> </span>nodad
 <span class="k">for</span><span class="w"> </span>ns<span class="w"> </span><span class="k">in</span><span class="w"> </span>cppnat-client<span class="w"> </span>cppnat-server<span class="p">;</span><span class="w"> </span><span class="k">do</span>
@@ -3318,7 +3330,7 @@ sysctl<span class="w"> </span>-w<span class="w"> </span>net.ipv4.ip_forward<span
  chain postrouting
   rule 10 name OUTBOUND
    source address 198.18.200.0 24
-   interface Ethernet102
+   interface Ethernet12
    action snat 192.0.2.77
    statistic enable
   #
@@ -3336,7 +3348,7 @@ control-plane policy ipv6
  chain postrouting
   rule 10 name OUTBOUND
    source address fd00:100:: 64
-   interface Ethernet102
+   interface Ethernet12
    action snat fd00:200::77
    statistic enable
   #
@@ -3594,7 +3606,7 @@ Services recovery         : ready
 <section id="id2">
 <h2>撤销与注意事项<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>NAT 只匹配新连接首包；已有连接、源端口与返回路径要单独核对。规则撤销不会清空其他会话；显式撤销 NAT 链则可能停止已有转换。NAT 不自动放行 forward。完整撤销时删除对应规则，确认不再需要已有映射后再移除空 NAT 链。</p>
-<p>结束隔离案例后停止端点服务，删除本例的两个网络命名空间、Ethernet101/102 及 lo 上的示例地址，并恢复原来的 Linux 转发设置。不要在承载其他业务的系统上直接复制清理操作。</p>
+<p>结束隔离案例后停止端点服务，删除本例的两个网络命名空间、Ethernet11/12 及 lo 上的示例地址，并恢复原来的 Linux 转发设置。不要在承载其他业务的系统上直接复制清理操作。</p>
 </section>
 </section>
 

@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3309,7 +3321,7 @@ cmp<span class="w"> </span>test.txt<span class="w"> </span>test-returned.txt
 <p>文件传输使用该账户的 Linux 文件权限。相对路径从账户家目录解析。执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">scp</span> <span class="pre">server</span> <span class="pre">enable</span></code> 并提交后，新 SCP 请求会被拒绝。STelnet 和 SCP 都关闭时，SSH 停止监听。 <a class="reference external" href="https://man.openbsd.org/scp">OpenSSH scp 手册</a></p>
 <section id="image-exchange-directory">
 <span id="id4"></span><h3>系统软件交换目录<a class="headerlink" href="#image-exchange-directory" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">/vortexros/install</span></code> 用于交换系统软件和运维文件。启用且已完成密码修改的本地 Level 3 用户可在新登录会话中使用该目录，Level 1 和 Level 2 不获得该目录的写权限。逐文件访问仍遵守文件自身的属主和权限。启动配置与生效授权继续使用各自受保护的目录。</p>
+<p>系统软件的相对路径以当前管理员的家目录为准。共享交换目录 <code class="docutils literal notranslate"><span class="pre">/vortexros/install</span></code> 可按绝对路径访问。启用且已完成密码修改的本地 Level 3 用户可在新登录会话中使用该目录，Level 1 和 Level 2 不获得该目录的写权限。逐文件访问仍遵守文件自身的属主和权限。启动配置与生效授权继续使用各自受保护的目录。</p>
 <p>下列实测节选来自 Level 3 管理员会话。三行权限按命令顺序对应各路径，最后一行表示当前用户有交换目录写权限。</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>stat<span class="w"> </span>-c<span class="w"> </span><span class="s2">"%a %U %G"</span><span class="w"> </span>/vortexros<span class="w"> </span>/vortexros/config<span class="w"> </span>/vortexros/install
 <span class="nb">test</span><span class="w"> </span>-w<span class="w"> </span>/vortexros/install<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span>TRANSFER_WRITE_OK

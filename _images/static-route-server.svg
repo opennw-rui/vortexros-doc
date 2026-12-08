@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 262" role="img" aria-labelledby="title">
+<title id="title">同一交换网络上的双栈 eBGP 路由服务器</title>
+<style>text{font:14px Arial,"Microsoft YaHei",sans-serif;fill:#232323;text-anchor:middle}.name{font-weight:bold;font-size:16px}.line{fill:none;stroke:#232323;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.meta{font-size:13px}</style>
+<rect x="1" y="1" width="1118" height="260" rx="12" fill="#fff" stroke="#d8d8d8"/>
+<path class="line" d="M560 66 V125 H230 V136 M560 125 H890 V136"/>
+<text x="642" y="116" class="meta">交换网络</text>
+<text x="505" y="95" class="meta">Ethernet0</text>
+<text x="230" y="115" class="meta">Ethernet0</text>
+<text x="890" y="115" class="meta">Ethernet0</text>
+<g class="device-icon" data-role="router" transform="translate(560 45)"><ellipse rx="31" ry="21" fill="#fff" stroke="#232323" stroke-width="2"/><path class="line" d="M-13 -6 H13 m-5 -5 5 5 -5 5 M13 6 H-13 m5 -5 -5 5 5 5"/></g>
+<text x="720" y="43" class="name">R1 · 路由服务器 · AS 65215</text>
+<text x="720" y="64" class="meta">198.18.215.1/24 · 2001:db8:215::1/64</text>
+<g class="device-icon" data-role="router" transform="translate(230 157)"><ellipse rx="31" ry="21" fill="#fff" stroke="#232323" stroke-width="2"/><path class="line" d="M-13 -6 H13 m-5 -5 5 5 -5 5 M13 6 H-13 m5 -5 -5 5 5 5"/></g>
+<text x="230" y="197" class="name">R2 · 客户端 · AS 65216</text>
+<text x="230" y="217" class="meta">198.18.215.2/24</text>
+<text x="230" y="233" class="meta">2001:db8:215::2/64</text>
+<g class="device-icon" data-role="router" transform="translate(890 157)"><ellipse rx="31" ry="21" fill="#fff" stroke="#232323" stroke-width="2"/><path class="line" d="M-13 -6 H13 m-5 -5 5 5 -5 5 M13 6 H-13 m5 -5 -5 5 5 5"/></g>
+<text x="890" y="197" class="name">R3 · 客户端 · AS 65217</text>
+<text x="890" y="217" class="meta">198.18.215.3/24</text>
+<text x="890" y="233" class="meta">2001:db8:215::3/64</text>
+</svg>

@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3628,6 +3640,7 @@ Active neighbors: 1
 <h2>非广播点到多点<a class="headerlink" href="#id19" title="Link to this heading"></a></h2>
 <p>当链路无法传送组播时，在已启用 OSPFv3 的三层口上配置非广播点到多点。对端地址使用同链路的 IPv6 链路本地地址，可先执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">interface</span> <span class="pre">Ethernet0</span></code> 查询。两端使用一致的 Hello 与 Dead 定时。以下配置为 R1 的对应接口片段。对端配置同一模式和定时，静态邻居指向 R1 的 fe80::5054:ff:fe56:0。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+ ipv6 enable
  ospfv3 1 area 0.0.0.0
  ospfv3 network-type p2mp non-broadcast
  ospfv3 timer hello 2

@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../../04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../../04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3327,8 +3339,8 @@
 </tr>
 </tbody>
 </table>
-<p>使用包含 IPv6 协议识别更新的数据面时，协议号条件使用可解析的上层协议。带 Hop-by-Hop 头的 MLDv2 报告仍可按 ICMPv6 58 匹配。IPv6 扩展头检查限于报文首缓冲区及从 IPv6 头起算的 256 字节。超过范围或不能到达上层头时，协议号条件无法命中。</p>
-<p>桥接分片需要协议或端口匹配时，从首片取得这些字段。首片到达前，先到的后续分片只在已有等待范围内保留。设备转发的是原始分片。</p>
+<p>协议号条件使用可解析的上层协议。带 Hop-by-Hop 头的 MLDv2 报告可以按 ICMPv6 58 匹配。IPv6 扩展头检查限于报文首缓冲区及从 IPv6 头起算的 256 字节。无法在该范围内到达上层头时，协议号条件无法命中。</p>
+<p>桥接分片需要协议或端口匹配时，从首片取得这些字段。首片到达前，先到的后续分片在等待队列中保留。设备按原有边界逐片转发。</p>
 </section>
 <section id="id4">
 <h2>配置与验证<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>

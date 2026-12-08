@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" role="img" aria-labelledby="title">
 <title id="title">R1 和 R2 通过 Ethernet0 建立 OSPFv3 邻接</title>
-<style>text{font:14px Arial,'Microsoft YaHei',sans-serif;fill:#183148}.title{font-size:18px;font-weight:bold}.device{fill:#e9f4fd;stroke:#28628e;stroke-width:2}.symbol{fill:none;stroke:#28628e;stroke-width:2}.port{font:13px Consolas,monospace}.note{font-size:13px;fill:#415971}</style>
-<rect x="1" y="1" width="838" height="248" rx="12" fill="#fcfdff" stroke="#cedbe7"/>
-<path d="M175 102 H665" stroke="#476781" stroke-width="3"/>
+<style>text{font:14px Arial,'Microsoft YaHei',sans-serif;fill:#2d2d2d}.title{font-size:18px;font-weight:bold}.device{fill:#f2f2f2;stroke:#595959;stroke-width:2}.symbol{fill:none;stroke:#595959;stroke-width:2}.port{font:13px Consolas,monospace}.note{font-size:13px;fill:#565656}</style>
+<rect x="1" y="1" width="838" height="248" rx="12" fill="#fdfdfd" stroke="#d9d9d9"/>
+<path d="M175 102 H665" stroke="#626262" stroke-width="3"/>
 <text x="420" y="79" text-anchor="middle">Area 0 · Point-to-Point</text>
 <text x="420" y="125" text-anchor="middle" class="port">2001:db8:220::/64</text>
 <circle class="device" cx="130" cy="102" r="45" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(113.00 85.00) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g><circle class="device" cx="710" cy="102" r="45" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(693.00 85.00) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g>

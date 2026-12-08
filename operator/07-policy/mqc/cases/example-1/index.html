@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../../../04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3278,7 +3290,7 @@ interface Ethernet1
  ipv6 address 2001:db8:20::1 64
 #
 acl name WEB-IN advance
- rule 10 permit udp destination-port eq 5201
+ rule 10 permit ip protocol udp destination-port eq 5201
 #
 traffic classifier WEB-CLASS operator and
  if-match acl WEB-IN

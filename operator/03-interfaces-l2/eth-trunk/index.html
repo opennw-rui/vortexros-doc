@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3264,7 +3276,7 @@
 <section id="section-operator-03-interfaces-l2-eth-trunk-2">
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-03-interfaces-l2-eth-trunk-2" title="Link to this heading"></a></h2>
 <p>手工聚合依赖两端一致的成员和模式。LACP 通过周期性交互判断哪些成员可参与收发。聚合成员变化后先看可用成员，再用跨对端流量验证聚合仍可转发。单条流量的速率还受它所选成员链路限制。</p>
-<p>支持手工聚合和 LACP。成员集中归属于聚合口，接口简表将成员显示在 Eth-Trunk 项下。</p>
+<p>支持手工聚合和 LACP。成员集中归属于聚合口，接口简表将成员显示在 Eth-Trunk 项下。采用固定接口编号的镜像使用 <code class="docutils literal notranslate"><span class="pre">Eth-Trunk0</span></code> 至 <code class="docutils literal notranslate"><span class="pre">Eth-Trunk9</span></code>。</p>
 <p><span id="examples"></span></p>
 </section>
 <section id="section-operator-03-interfaces-l2-eth-trunk-3">
@@ -3276,17 +3288,17 @@
 </section>
 <section id="case-verification-03-interfaces-l2-eth-trunk">
 <span id="id4"></span><h3>通用验证<a class="headerlink" href="#case-verification-03-interfaces-l2-eth-trunk" title="Link to this heading"></a></h3>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display eth-trunk 10
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display eth-trunk 1
 display interface brief
 </pre></div>
 </div>
-<p>确认成员状态符合预期。检查 Eth-Trunk10 及其成员，再断开一根链路验证剩余成员是否仍能转发。</p>
+<p>确认成员状态符合预期。检查 Eth-Trunk1 及其成员，再断开一根链路验证剩余成员是否仍能转发。</p>
 <p><span id="observed"></span></p>
 <p>实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。</p>
 </section>
 <section id="r4-result-operator-03-interfaces-l2-eth-trunk">
 <span id="recorded-result-03-interfaces-l2-eth-trunk"></span><span id="id5"></span><h3>成员加入、迁移和退出时的实测回显<a class="headerlink" href="#r4-result-operator-03-interfaces-l2-eth-trunk" title="Link to this heading"></a></h3>
-<p>三个配置步骤在示例设备逐次核对，成员加入 Eth-Trunk10 后缩进显示在该组下面。迁至 Eth-Trunk11 后只在新组下出现，撤销时恢复为独立行。下面的对照只检查本机显示和成员关系，未在对端完成 LACP，聚合口读回 down。</p>
+<p>以下历史回显使用固定编号前的组号。三个配置步骤在示例设备逐次核对，成员加入 Eth-Trunk10 后缩进显示在该组下面。迁至 Eth-Trunk11 后只在新组下出现，撤销时恢复为独立行。下面的对照只检查本机显示和成员关系，未在对端完成 LACP，聚合口读回 down。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface brief
 Interface               PHY    Proto   InUti  OutUti  CRC    Type          MTU
 Eth-Trunk10             down   down     0.0%    0.0%   --    bond          1500
@@ -3297,7 +3309,7 @@ Eth-Trunk10             down   down     0.0%    0.0%   --    bond          1500
 </section>
 <section id="lab-result-operator-03-interfaces-l2-eth-trunk">
 <span id="id6"></span><h3>双端聚合进入转发状态后的实测回显<a class="headerlink" href="#lab-result-operator-03-interfaces-l2-eth-trunk" title="Link to this heading"></a></h3>
-<p>两台设备都启用静态 LACP，聚合端口实际 Up，两条成员处于 Selected。实测断开一条成员后仍能转发，恢复链路后两条成员重新入组。以下为首端节选。</p>
+<p>历史组网中，两台设备都启用静态 LACP，聚合端口实际 Up，两条成员处于 Selected。实测断开一条成员后仍能转发，恢复链路后两条成员重新入组。以下为首端节选。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;P1&gt; display eth-trunk 10
 Eth-Trunk10's state information is:
 Local:

@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../../../04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3261,13 +3273,7 @@
   <section id="ospf">
 <h1>按出接口引入 OSPF 路由<a class="headerlink" href="#ospf" title="Link to this heading"></a></h1>
 <p>R2 的两个环回各有一条 IPv4 直连路由。R2 的 OSPF 重分发策略只发布指定环回的直连路由。R1 为接收端。两台设备的 Ethernet0 直接相连，建立骨干区邻接。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>R1 · 接收端                         R2 · 引入直连路由
-Ethernet0 ───────────────────────── Ethernet0
-198.18.229.1/30                    198.18.229.2/30
-                                    LoopBack233  198.19.229.10/32
-                                    LoopBack234  198.19.229.11/32
-</pre></div>
-</div>
+<p><img alt="按出接口引入 OSPF 路由" src="../../../../../_images/ospf-egress-match.svg" /></p>
 <section id="r1">
 <h2>配置 R1<a class="headerlink" href="#r1" title="Link to this heading"></a></h2>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ospf 1 router-id 198.18.229.1</span>

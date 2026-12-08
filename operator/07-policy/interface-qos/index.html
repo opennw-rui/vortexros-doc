@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3277,7 +3289,7 @@
 <td><p>向该端点发送的交换流量</p></td>
 </tr>
 <tr class="row-odd"><td><p>三层物理口、子接口或网关</p></td>
-<td><p>进入该三层接口的 IPv4/IPv6 单播。包含顺序更新的镜像先通过 ACL 和 uRPF，再限速并进入 MQC。</p></td>
+<td><p>进入该三层接口的 IPv4/IPv6 单播。按<a class="reference internal" href="../../interfaces/features/"><span class="std std-doc">接口处理顺序</span></a>核对，当前版在 ACL 和 uRPF 之后、MQC 之前限速。</p></td>
 <td><p>经该三层接口发出的 IPv4/IPv6 单播，在该出口的 MQC 和 MSS 后限速。</p></td>
 </tr>
 </tbody>

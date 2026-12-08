@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../../../04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3263,18 +3275,7 @@
 <p>动态邻居适合从指定网段接入一组路由器。监听端根据连接来源选择邻居组，由组统一约束远端 AS 和路由策略。发起端将监听端配置为普通 BGP 邻居。监听网段按来源地址选择，地址族的启用和路由发布由对应的单播配置决定。</p>
 <section id="id1">
 <h2>拓扑<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>     R1 监听端                                R2 发起端
-     AS 65219                                 AS 65220
-
-    Ethernet1 ------------------------------- Ethernet1
-    198.18.219.1/24                           198.18.219.2/24
-    2001:db8:219::1/64                       2001:db8:219::2/64
-
-    LoopBack219                              LoopBack219
-    192.0.2.218/32                           192.0.2.219/32
-    2001:db8:219:1::1/128                    2001:db8:219:2::2/128
-</pre></div>
-</div>
+<p><img alt="双栈动态 BGP 邻居" src="../../../../../_images/dynamic-neighbors.svg" /></p>
 </section>
 <section id="id2">
 <h2>配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>

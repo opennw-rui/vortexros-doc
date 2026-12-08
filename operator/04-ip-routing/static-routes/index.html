@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3294,6 +3306,7 @@
 Warning: The destination address and mask of the configured static route mismatched, and the static route 1.1.1.0/30 was generated.
 </pre></div>
 </div>
+<p><a class="reference internal" href="cases/bfd-failover/"><span class="std std-doc">双栈静态路由的 BFD 主备切换</span></a>包含两端配置、停止探测时的选路与转发结果。</p>
 <p><span id="examples"></span></p>
 </section>
 </section>
@@ -3400,6 +3413,33 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
   10.201.23.0/24   Static  60   0         D    10.201.12.2      Ethernet0       default
 </pre></div>
 </div>
+</section>
+<section id="fib">
+<h3>签名镜像的双栈 FIB 表头<a class="headerlink" href="#fib" title="Link to this heading"></a></h3>
+<p>默认 VPN 的三个 IPv4 路径与一个 IPv6 直连路径节选。总计数是实际整表查询结果。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip fib
+Route Flags: G - Gateway, H - Host, B - Black Hole
+IPv4 FIB Table: default
+Destinations: 9    Paths: 9
+
+Destination/Mask    NextHop    Flag  Interface  PathType  Pre  Weight  Lookup-Table  PathFlags
+192.0.2.0/24        -          -     Ethernet0  normal    0    1       -             -
+192.0.2.1/32        192.0.2.1  H     Ethernet0  local     0    1       -             -
+192.0.2.255/32      -          H     Ethernet0  local     0    1       -             -
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ipv6 fib
+Route Flags: G - Gateway, H - Host, B - Black Hole
+IPv6 FIB Table: default
+Destinations: 4    Paths: 4
+
+Destination  : 2001:db8:610::                           PrefixLength : 64
+NextHop      : -                                        Flag         : -
+Interface    : Ethernet0                                PathType     : normal
+Preference   : 0                                        Weight       : 1
+LookupTable  : -                                        PathFlags    : -
+</pre></div>
+</div>
 <p><span id="precautions"></span></p>
 </section>
 </section>
@@ -3428,6 +3468,7 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 <li><a class="reference internal" href="#case-verification-04-ip-routing-static-routes">通用验证</a></li>
 <li><a class="reference internal" href="#vpn">跨 VPN 查表实测</a></li>
 <li><a class="reference internal" href="#recorded-result-04-ip-routing-static-routes">运行查询实测节选</a></li>
+<li><a class="reference internal" href="#fib">签名镜像的双栈 FIB 表头</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#section-operator-04-ip-routing-static-routes-4">注意事项</a></li>

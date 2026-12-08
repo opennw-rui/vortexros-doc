@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3266,10 +3278,10 @@
 <p>规则按序匹配，接口绑定时用首条命中决定允许或拒绝。ACL 还可供流量分类引用。</p>
 <section id="id2">
 <h3>匹配、引用与默认结果<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
-<figure class="manual-flow-diagram align-default" id="id13">
+<figure class="manual-flow-diagram align-default" id="id14">
 <img alt="接口 ACL 按报文地址族和绑定方向匹配。首条命中决定允许或拒绝，未命中时继续后续处理。" src="../../../_images/acl-match.svg" />
 <figcaption>
-<p><span class="caption-text">接口 ACL 按相应地址族的规则顺序匹配。继续转发的报文仍会经过后续策略。</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
+<p><span class="caption-text">接口 ACL 按相应地址族的规则顺序匹配。继续转发的报文仍会经过后续策略。</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <table class="docutils align-default">
@@ -3401,33 +3413,67 @@ return
 <tr class="row-odd"><td><p>仅供 MQC 引用</p></td>
 <td><p>使用 MQC 的分类、行为与策略统计，不累加到接口 ACL 命中数。</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">applied</span></code></p></td>
-<td><p>当前 ACL 未用于接口过滤。</p></td>
+<tr class="row-even"><td><p>规则计数 <code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">applied</span></code></p></td>
+<td><p>当前无法给出接口过滤计数。结合下方的挂载状态判断原因。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Interface</span> <span class="pre">attachment:</span> <span class="pre">no</span> <span class="pre">interface</span> <span class="pre">attachment</span></code></p></td>
+<td><p>未绑定接口过滤，包括仅供 MQC 引用的 ACL。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Interface</span> <span class="pre">attachment:</span> <span class="pre">not</span> <span class="pre">installed</span></code></p></td>
+<td><p>已配置接口绑定，当前数据面未安装过滤对象。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Interface</span> <span class="pre">attachment:</span> <span class="pre">installed</span></code></p></td>
+<td><p>已读回实际挂载。计数为 0 表示本次快照未命中。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Interface</span> <span class="pre">attachment:</span> <span class="pre">readback</span> <span class="pre">unavailable</span></code>、<code class="docutils literal notranslate"><span class="pre">readback</span> <span class="pre">failed</span></code> 或具体原因</p></td>
+<td><p>保留配置规则，请检查数据面状态及接口绑定。</p></td>
 </tr>
 <tr class="row-odd"><td><p>计数生命周期</p></td>
 <td><p>修改规则、重建对象或重启数据面会重置相应计数；单独重启控制服务保留数据面已有计数。</p></td>
 </tr>
 </tbody>
 </table>
-<p>统计查询不改变过滤配置。读取失败时报告错误，不能把无法取得的统计解释为零。</p>
+<p>统计查询只读取状态。查询报错时，先核对表中已显示的规则与挂载状态，再用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">health</span></code> 检查数据面。</p>
+</section>
+<section id="id6">
+<h3>接口过滤挂载状态实测<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>该规则仅定义时，统计显示 <code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">applied</span></code>，挂载状态为 <code class="docutils literal notranslate"><span class="pre">no</span> <span class="pre">interface</span> <span class="pre">attachment</span></code>。在 <code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code> 录入 <code class="docutils literal notranslate"><span class="pre">traffic-filter</span> <span class="pre">inbound</span> <span class="pre">acl</span> <span class="pre">DOC-CHECK</span></code> 并提交后，显示 <code class="docutils literal notranslate"><span class="pre">installed</span></code>。此时未发送匹配探测，读到的计数是 0。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[~VortexROS] display acl name DOC-CHECK statistics
+Advanced Name ACL DOC-CHECK, 1 rules
+ACL's step is 5
+Interface traffic-filter statistics (all interfaces and directions)
+Rule                    Packets                Bytes
+5                   not applied          not applied
+Interface attachment: no interface attachment
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[~VortexROS] display acl name DOC-CHECK statistics
+Advanced Name ACL DOC-CHECK, 1 rules
+ACL's step is 5
+Interface traffic-filter statistics (all interfaces and directions)
+Rule                    Packets                Bytes
+5                             0                    0
+Interface attachment: installed
+</pre></div>
+</div>
 <p><span id="examples"></span></p>
 </section>
 </section>
 <section id="section-operator-07-policy-acl-3">
-<span id="id6"></span><h2>配置与验证<a class="headerlink" href="#section-operator-07-policy-acl-3" title="Link to this heading"></a></h2>
+<span id="id7"></span><h2>配置与验证<a class="headerlink" href="#section-operator-07-policy-acl-3" title="Link to this heading"></a></h2>
 <p><a class="reference internal" href="../../../examples/07-policy-acl/"><span class="std std-doc">查看配置案例</span></a>：拓扑、完整配置、Display 实测结果与撤销步骤。</p>
 <p><a class="reference internal" href="cases/named-rules/"><span class="std std-doc">具名规则与双栈前缀长度</span></a>展示两端配置、名称修改、实际计数和两轮撤销恢复。</p>
 <p><a class="reference internal" href="cases/port-comparisons/"><span class="std std-doc">端口比较与规则统计</span></a>包含两端网络配置、gt/lt/neq 的边界、双端口组合及实测计数。</p>
 <section id="section-operator-07-policy-acl-4">
-<span id="id7"></span><h3>拓扑<a class="headerlink" href="#section-operator-07-policy-acl-4" title="Link to this heading"></a></h3>
+<span id="id8"></span><h3>拓扑<a class="headerlink" href="#section-operator-07-policy-acl-4" title="Link to this heading"></a></h3>
 <p><img alt="源终端、R1、目的终端 的设备互联" src="../../../_images/cases30.svg" /></p>
 </section>
 <section id="case-conditions-07-policy-acl">
-<span id="id8"></span><h3>配置条件<a class="headerlink" href="#case-conditions-07-policy-acl" title="Link to this heading"></a></h3>
+<span id="id9"></span><h3>配置条件<a class="headerlink" href="#case-conditions-07-policy-acl" title="Link to this heading"></a></h3>
 <p>明确允许与拒绝的网段和端口，并预留独立管理路径。接口方向按业务流向选择。</p>
 </section>
 <section id="section-operator-07-policy-acl-5">
-<span id="id9"></span><h3>配置步骤<a class="headerlink" href="#section-operator-07-policy-acl-5" title="Link to this heading"></a></h3>
+<span id="id10"></span><h3>配置步骤<a class="headerlink" href="#section-operator-07-policy-acl-5" title="Link to this heading"></a></h3>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>acl name WEB-IN advance
  rule 10 permit tcp source 10.0.0.0 0.0.0.255 destination-port eq 443
  rule 20 deny ip
@@ -3444,12 +3490,12 @@ return
 ACL仅创建、未绑定接口时不会过滤接口流量。未命中不记作某条permit规则命中。</p>
 <p>例如只拒绝Telnet、其余IPv4流量继续处理：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>acl name BLOCK-TELNET advance
- rule 10 deny tcp destination-port eq 23
+ rule 10 deny ip protocol tcp destination-port eq 23
 </pre></div>
 </div>
 <p>如果需要白名单，在允许规则之后显式配置<code class="docutils literal notranslate"><span class="pre">deny</span> <span class="pre">ip</span></code>；IPv6 ACL使用<code class="docutils literal notranslate"><span class="pre">deny</span> <span class="pre">ipv6</span></code>。
 上例WEB-IN的<code class="docutils literal notranslate"><span class="pre">rule</span> <span class="pre">20</span> <span class="pre">deny</span> <span class="pre">ip</span></code>保证未被允许的IPv4流量仍会丢弃。
-从接口ACL未命中默认拒绝的旧版本升级前，检查所有依赖隐式拒绝的白名单并补上相应地址族的末尾拒绝规则。
+接口白名单应按地址族显式配置末尾拒绝规则。未命中的流量继续执行后续处理。
 已有显式permit/deny规则保持原作用，升级不会自动改写用户规则。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display acl name WEB-IN
 display interface Vlanif 100
@@ -3468,7 +3514,7 @@ display interface Vlanif 100
 </div>
 </section>
 <section id="case-verification-07-policy-acl">
-<span id="id10"></span><h3>验证方法<a class="headerlink" href="#case-verification-07-policy-acl" title="Link to this heading"></a></h3>
+<span id="id11"></span><h3>验证方法<a class="headerlink" href="#case-verification-07-policy-acl" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display acl name WEB-IN
 display interface Vlanif 100
 </pre></div>
@@ -3477,7 +3523,7 @@ display interface Vlanif 100
 <p><span id="observed"></span></p>
 </section>
 <section id="section-operator-07-policy-acl-6">
-<span id="id11"></span><h3>运行查询实测节选<a class="headerlink" href="#section-operator-07-policy-acl-6" title="Link to this heading"></a></h3>
+<span id="id12"></span><h3>运行查询实测节选<a class="headerlink" href="#section-operator-07-policy-acl-6" title="Link to this heading"></a></h3>
 <p>以下为<a class="reference internal" href="cases/interface-statistics/"><span class="std std-doc">双栈接口过滤与统计案例</span></a>的真实查询：显式允许 5 包、显式拒绝 3 包，未匹配 4 包继续转发。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display acl name R22-IN4
 Advanced Name ACL R22-IN4, 2 rules
@@ -3499,7 +3545,7 @@ Rule                    Packets                Bytes
 </section>
 </section>
 <section id="section-operator-07-policy-acl-7">
-<span id="id12"></span><h2>注意事项<a class="headerlink" href="#section-operator-07-policy-acl-7" title="Link to this heading"></a></h2>
+<span id="id13"></span><h2>注意事项<a class="headerlink" href="#section-operator-07-policy-acl-7" title="Link to this heading"></a></h2>
 <p>保留独立管理入口，检查末尾策略和未匹配流量。撤销前核对 ACL 是否仍被接口或分类器引用。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-07-policy-acl">配置准备</a></p>
@@ -3518,6 +3564,7 @@ Rule                    Packets                Bytes
 <li><a class="reference internal" href="#id3">规则编号、名称和地址写法</a></li>
 <li><a class="reference internal" href="#id4">可用匹配条件</a></li>
 <li><a class="reference internal" href="#id5">规则命中统计</a></li>
+<li><a class="reference internal" href="#id6">接口过滤挂载状态实测</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#section-operator-07-policy-acl-3">配置与验证</a><ul>

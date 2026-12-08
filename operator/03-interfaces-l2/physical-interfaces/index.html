@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3263,6 +3275,7 @@
 <p><span id="principles"></span></p>
 <section id="section-operator-03-interfaces-l2-physical-interfaces-2">
 <span id="id2"></span><h2>工作原理<a class="headerlink" href="#section-operator-03-interfaces-l2-physical-interfaces-2" title="Link to this heading"></a></h2>
+<p>采用固定接口编号的镜像使用 <code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code> 至 <code class="docutils literal notranslate"><span class="pre">Ethernet99</span></code>。接口编号由逻辑槽位决定。网卡换到映射为不同编号的槽位后，监控以新接口身份采集。子接口范围见<a class="reference internal" href="../subinterfaces/"><span class="std std-doc">802.1Q 与 QinQ 三层子接口</span></a>。</p>
 <p>接口简表的 PHY 表示物理链路或管理状态，Proto 表示接口可承载上层协议的状态。先确认管理开关和线侧载波，再检查三层地址或二层成员资格。网卡从 Linux 切换到 VPP 后，用 Type 和数据面拓扑表确认当前归属。</p>
 <p>物理接口可在三层地址配置与二层交换之间切换，支持查询链路、错误、MTU 和网卡卸载能力。</p>
 <p><span id="examples"></span></p>

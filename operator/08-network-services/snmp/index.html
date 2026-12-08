@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3295,20 +3307,68 @@
 </tbody>
 </table>
 <p>优先查询 64 位字节计数，并在两次采样之间发送指定方向的业务。修改描述后，比较设备返回的 ifIndex、ifName 和 ifAlias。设备查询已更新而监控图表仍显示旧描述时，检查网管发现规则的刷新周期。</p>
-<p>接口以 <code class="docutils literal notranslate"><span class="pre">ifIndex</span></code> 标识，<code class="docutils literal notranslate"><span class="pre">ifName</span></code> 是接口名，<code class="docutils literal notranslate"><span class="pre">ifAlias</span></code> 是接口描述。修改或撤销 description 会更新 <code class="docutils literal notranslate"><span class="pre">ifAlias</span></code>，不会更换同一接口的 <code class="docutils literal notranslate"><span class="pre">ifIndex</span></code>。接口改名属于接口身份变更；监控模板不应使用描述作为监控项的唯一键。</p>
+<p>接口以 <code class="docutils literal notranslate"><span class="pre">ifIndex</span></code> 标识，<code class="docutils literal notranslate"><span class="pre">ifName</span></code> 是接口名，<code class="docutils literal notranslate"><span class="pre">ifAlias</span></code> 是接口描述。修改或撤销 <code class="docutils literal notranslate"><span class="pre">description</span></code> 只更新 <code class="docutils literal notranslate"><span class="pre">ifAlias</span></code>。监控发现使用 <code class="docutils literal notranslate"><span class="pre">ifIndex</span></code> 关联计数，使用 <code class="docutils literal notranslate"><span class="pre">ifName</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ifAlias</span></code> 标注图表。</p>
+<p>固定编号版按产品接口编号保留身份。接口重建后若名称与类型相同，索引仍可复用。改变逻辑槽位或接口编号后，在网管侧重新运行接口发现，核对监控项的 OID 实例。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>接口</p></th>
+<th class="head"><p>编号</p></th>
+<th class="head"><p>IF-MIB 索引</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Ethernet</p></td>
+<td><p>0–99</p></td>
+<td><p>1 + 接口号</p></td>
+</tr>
+<tr class="row-odd"><td><p>Eth-Trunk</p></td>
+<td><p>0–9</p></td>
+<td><p>1,000 + 接口号</p></td>
+</tr>
+<tr class="row-even"><td><p>VLAN / Vlanif</p></td>
+<td><p>1–4094</p></td>
+<td><p>分别为 10,000 + VLAN ID、20,000 + VLAN ID</p></td>
+</tr>
+<tr class="row-odd"><td><p>LoopBack</p></td>
+<td><p>0–255</p></td>
+<td><p>30,000 + 接口号</p></td>
+</tr>
+<tr class="row-even"><td><p>Tunnel</p></td>
+<td><p>0–9999</p></td>
+<td><p>40,000 + 接口号</p></td>
+</tr>
+<tr class="row-odd"><td><p>Vbdif</p></td>
+<td><p>1–16777215</p></td>
+<td><p>10,000,000 + 接口号</p></td>
+</tr>
+<tr class="row-even"><td><p>显式子接口</p></td>
+<td><p>1–9999</p></td>
+<td><p>1,000,000 + 父口槽位 × 10,000 + 子接口号。Ethernet 槽位取接口号，Eth-Trunk 槽位取 256 + 接口号</p></td>
+</tr>
+<tr class="row-odd"><td><p>LCP 诊断行</p></td>
+<td><p>由产品接口对应</p></td>
+<td><p>100,000,000 + 产品接口索引</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h3>核对网管接口发现<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>从管理站查询同一设备的 <code class="docutils literal notranslate"><span class="pre">IF-MIB::ifName</span></code> 和 <code class="docutils literal notranslate"><span class="pre">IF-MIB::ifAlias</span></code>。例如执行 <code class="docutils literal notranslate"><span class="pre">snmpbulkwalk</span> <span class="pre">-v2c</span> <span class="pre">-c</span> <span class="pre">COMMUNITY</span> <span class="pre">DEVICE</span> <span class="pre">IF-MIB::ifName</span></code>，将 <code class="docutils literal notranslate"><span class="pre">COMMUNITY</span></code> 和 <code class="docutils literal notranslate"><span class="pre">DEVICE</span></code> 换成已有只读凭据与设备地址。再查询 <code class="docutils literal notranslate"><span class="pre">IF-MIB::ifAlias</span></code>，比较同一 OID 实例在修改描述前后的内容。</p>
+<p>签名整合镜像实测，<code class="docutils literal notranslate"><span class="pre">Ethernet0.37</span></code> 与 <code class="docutils literal notranslate"><span class="pre">Eth-Trunk0.37</span></code> 分别返回索引 <code class="docutils literal notranslate"><span class="pre">1000037</span></code> 和 <code class="docutils literal notranslate"><span class="pre">3560037</span></code>。另一个实测中，同一 PCI 口从 <code class="docutils literal notranslate"><span class="pre">Ethernet1</span></code> 改编为 <code class="docutils literal notranslate"><span class="pre">Ethernet2</span></code> 后，网管读到的索引从 <code class="docutils literal notranslate"><span class="pre">2</span></code> 变为 <code class="docutils literal notranslate"><span class="pre">3</span></code>，<code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code> 始终为 <code class="docutils literal notranslate"><span class="pre">1</span></code>。</p>
 <p>网卡驱动提供入向丢弃计数时，设备会上报该值。当前出向丢弃字段 <code class="docutils literal notranslate"><span class="pre">ifOutDiscards</span></code> 未提供，网管显示为不可用或无数据。</p>
 <p><span id="examples"></span></p>
 </section>
 </section>
 <section id="section-operator-08-network-services-snmp-3">
-<span id="id3"></span><h2>配置与验证<a class="headerlink" href="#section-operator-08-network-services-snmp-3" title="Link to this heading"></a></h2>
+<span id="id4"></span><h2>配置与验证<a class="headerlink" href="#section-operator-08-network-services-snmp-3" title="Link to this heading"></a></h2>
 <section id="case-conditions-08-network-services-snmp">
-<span id="id4"></span><h3>配置条件<a class="headerlink" href="#case-conditions-08-network-services-snmp" title="Link to this heading"></a></h3>
+<span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-08-network-services-snmp" title="Link to this heading"></a></h3>
 <p>准备管理站和设备管理接口。下例使用 v2c 联调，请将 COMMUNITY 替换为设备专用的团体名。</p>
 <p><a class="reference internal" href="../../../examples/08-network-services-snmp/"><span class="std std-doc">查看配置案例</span></a>：拓扑、完整配置、Display 实测结果与撤销步骤。</p>
 </section>
 <section id="case-verification-08-network-services-snmp">
-<span id="id5"></span><h3>通用验证<a class="headerlink" href="#case-verification-08-network-services-snmp" title="Link to this heading"></a></h3>
+<span id="id6"></span><h3>通用验证<a class="headerlink" href="#case-verification-08-network-services-snmp" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display snmp-agent sys-info
 display snmp-agent community
 display process udp listen
@@ -3331,7 +3391,7 @@ display process udp listen
 </section>
 </section>
 <section id="section-operator-08-network-services-snmp-4">
-<span id="id6"></span><h2>注意事项<a class="headerlink" href="#section-operator-08-network-services-snmp-4" title="Link to this heading"></a></h2>
+<span id="id7"></span><h2>注意事项<a class="headerlink" href="#section-operator-08-network-services-snmp-4" title="Link to this heading"></a></h2>
 <p>将监听限制在所需管理接口，保护团体名及 v3 口令。应从真实网管终端核对请求和响应。</p>
 <p>修改描述后，若 Zabbix 同时出现带旧描述和新描述的图表，应先比较两图引用的监控项和 SNMP 索引。图表名称变化与接口索引变化是两回事；同一组监控项可以被多个图表引用。Zabbix 的已丢失图表会按发现规则的保留期清理，部分版本另有图表改名后重复创建的<a class="reference external" href="https://support.zabbix.com/browse/ZBX-28189">已报告问题</a>。不要仅因重复图表就删除接口或重建监控项，否则会影响监控历史的连续性。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
@@ -3350,6 +3410,7 @@ display process udp listen
 <li><a class="reference internal" href="#">SNMP 监控</a><ul>
 <li><a class="reference internal" href="#section-operator-08-network-services-snmp-2">工作原理</a><ul>
 <li><a class="reference internal" href="#id2">认证、授权与采样</a></li>
+<li><a class="reference internal" href="#id3">核对网管接口发现</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#section-operator-08-network-services-snmp-3">配置与验证</a><ul>

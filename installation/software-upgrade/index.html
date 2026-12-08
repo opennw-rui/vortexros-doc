@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../operator/04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../operator/04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../operator/04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3275,11 +3287,15 @@
 </section>
 <section id="case-conditions-installation-software-upgrade">
 <span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-installation-software-upgrade" title="Link to this heading"></a></h3>
-<p>准备与设备架构相符的签名 TAR 和独立 Console。保存已生效的配置，将 TAR 放入 <code class="docutils literal notranslate"><span class="pre">/vortexros/install/</span></code>。下列 <code class="docutils literal notranslate"><span class="pre">IMAGE.tar</span></code> 应替换为实际文件名，可用问号和 Tab 补齐。</p>
-<p>使用本地 Level 3 管理员的文件交换权限可检查 TAR 是否已经到位。SCP 仍需按管理账户和服务配置启用。参见<a class="reference internal" href="../../operator/02-system-services/scp/#image-exchange-directory"><span class="std std-ref">系统软件交换目录</span></a>。</p>
+<p>准备与设备架构相符的签名 TAR 和独立 Console。保存已生效的配置，将 TAR 放入当前管理员的家目录。下列 <code class="docutils literal notranslate"><span class="pre">IMAGE.tar</span></code> 应替换为实际文件名，可用问号和 Tab 补齐。</p>
+<p>使用共享交换目录时，为 TAR 指定完整路径，例如 <code class="docutils literal notranslate"><span class="pre">/vortexros/install/IMAGE.tar</span></code>。文件须可由当前 Level 3 管理员读取。用 SCP 上传时，先启用对应账户和服务。参见<a class="reference internal" href="../../operator/02-system-services/scp/#image-exchange-directory"><span class="std std-ref">系统软件交换目录</span></a>。</p>
+</section>
+<section id="fixed-interface-and-cfg-check">
+<span id="id6"></span><h3>用目标镜像核对启动配置<a class="headerlink" href="#fixed-interface-and-cfg-check" title="Link to this heading"></a></h3>
+<p>通过 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">current-configuration</span></code> 与 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">saved-configuration</span></code> 核对运行和启动配置，并保留完整 CFG。在使用目标签名镜像的虚拟机中，按<a class="reference internal" href="../../operator/01-cli/configuration-files/"><span class="std std-doc">配置文件加载方法</span></a>读取该 CFG，提交后核对管理登录及业务，再安排正式切换。接口编号和子接口编号以<a class="reference internal" href="../../operator/03-interfaces-l2/subinterfaces/"><span class="std std-doc">接口范围</span></a>为准。<code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">system-software</span></code> 用于校验镜像，CFG 读回和业务检查独立进行。</p>
 </section>
 <section id="section-installation-software-upgrade-5">
-<span id="id6"></span><h3>配置步骤<a class="headerlink" href="#section-installation-software-upgrade-5" title="Link to this heading"></a></h3>
+<span id="id7"></span><h3>配置步骤<a class="headerlink" href="#section-installation-software-upgrade-5" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>save
 check system-software IMAGE.tar
 startup system-software IMAGE.tar
@@ -3290,7 +3306,7 @@ display startup
 <p>在准备作业完成、确认下次启动镜像正确后，执行 <code class="docutils literal notranslate"><span class="pre">reboot</span></code>。要在重启前取消，用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">startup</span> <span class="pre">system-software</span></code>。</p>
 </section>
 <section id="case-verification-installation-software-upgrade">
-<span id="id7"></span><h3>验证方法<a class="headerlink" href="#case-verification-installation-software-upgrade" title="Link to this heading"></a></h3>
+<span id="id8"></span><h3>验证方法<a class="headerlink" href="#case-verification-installation-software-upgrade" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display version
 display startup
 display system-software operation
@@ -3301,14 +3317,14 @@ display health
 <p><span id="observed"></span></p>
 </section>
 <section id="section-installation-software-upgrade-6">
-<span id="id8"></span><h3>正常试启动的实测回显<a class="headerlink" href="#section-installation-software-upgrade-6" title="Link to this heading"></a></h3>
+<span id="id9"></span><h3>正常试启动的实测回显<a class="headerlink" href="#section-installation-software-upgrade-6" title="Link to this heading"></a></h3>
 <p>示例设备导入新软件并确认后，运行、默认和下次启动均指向新软件，升级前的软件留作后备。下方镜像 ID 保留实际查询值，使用时以本机结果为准。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display startup
 LocalDevice:
-  Configured startup system software:      0.1.0-dev-amd64-routing-r14
-  Startup system software:                 0.1.0-dev-amd64-routing-r14
-  Next startup system software:            0.1.0-dev-amd64-routing-r14
-  Backup system software:                  0.1.0-dev-amd64-ssh-rss-r13
+  Configured startup system software:      0.1.0-dev-rc2-r8-amd64
+  Startup system software:                 0.1.0-dev-rc2-r8-amd64
+  Next startup system software:            0.1.0-dev-rc2-r8-amd64
+  Backup system software:                  0.1.0-dev-rc2-r7-amd64
   Startup saved-configuration file:        /vortexros/config/config.cfg
   Next startup saved-configuration file:   /vortexros/config/config.cfg
 </pre></div>
@@ -3317,9 +3333,8 @@ LocalDevice:
 </section>
 </section>
 <section id="section-installation-software-upgrade-7">
-<span id="id9"></span><h2>注意事项<a class="headerlink" href="#section-installation-software-upgrade-7" title="Link to this heading"></a></h2>
+<span id="id10"></span><h2>注意事项<a class="headerlink" href="#section-installation-software-upgrade-7" title="Link to this heading"></a></h2>
 <p>升级前保存配置和校验签名，并保留独立 Console。重启后核对运行、默认和后备镜像。</p>
-<p>升级到采用显式 SSH 授权的版本后，依赖旧版默认 SSH 行为的设备需从 Console 配置 AAA 的 <code class="docutils literal notranslate"><span class="pre">ssh</span></code> 权限、SSH 用户及 <code class="docutils literal notranslate"><span class="pre">stelnet</span> <span class="pre">server</span> <span class="pre">enable</span></code>。通过新会话验证后保存配置。 <a class="reference internal" href="../../operator/02-system-services/stelnet/"><span class="std std-doc">STelnet 配置与验证</span></a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-installation-software-upgrade">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
@@ -3336,6 +3351,7 @@ LocalDevice:
 <li><a class="reference internal" href="#section-installation-software-upgrade-3">配置与验证</a><ul>
 <li><a class="reference internal" href="#section-installation-software-upgrade-4">操作流程</a></li>
 <li><a class="reference internal" href="#case-conditions-installation-software-upgrade">配置条件</a></li>
+<li><a class="reference internal" href="#fixed-interface-and-cfg-check">用目标镜像核对启动配置</a></li>
 <li><a class="reference internal" href="#section-installation-software-upgrade-5">配置步骤</a></li>
 <li><a class="reference internal" href="#case-verification-installation-software-upgrade">验证方法</a></li>
 <li><a class="reference internal" href="#section-installation-software-upgrade-6">正常试启动的实测回显</a></li>

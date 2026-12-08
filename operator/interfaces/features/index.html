@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3336,7 +3348,7 @@
 </section>
 <section id="interface-packet-order">
 <span id="id3"></span><h2>处理顺序<a class="headerlink" href="#interface-packet-order" title="Link to this heading"></a></h2>
-<p>以下为 VPP 数据面的正常路径。只有启用的功能参与处理，命中丢弃条件时结束该报文的转发。三层入向 ACL、uRPF、接口限速及 MQC 的固定顺序适用于包含该数据面更新的镜像。较早的 RC2 镜像也支持入向接口限速，其位置在查路之前，但这几项的相对顺序可能不同。</p>
+<p>下图和表格按当前版本的报文处理顺序排列。只有启用并适用于当前报文的功能参与处理，命中丢弃条件时停止处理该报文。</p>
 <section id="receive-interface-selection">
 <span id="id4"></span><h3>接收与接口识别<a class="headerlink" href="#receive-interface-selection" title="Link to this heading"></a></h3>
 <figure class="manual-flow-diagram align-default" id="id9">
@@ -3377,7 +3389,7 @@
 <figure class="manual-flow-diagram align-default" id="id10">
 <img alt="IPv4 入向在查路前执行 ACL、uRPF、接口 QoS、MQC、TCP MSS 和入向 NAT，出向先处理出向 NAT。" src="../../../_images/ipv4-flow.svg" />
 <figcaption>
-<p><span class="caption-text">图示为包含顺序更新的镜像。入向 ACL 和 MQC 使用入向 NAT 前的字段，出向策略使用出向 NAT 后的字段。</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+<p><span class="caption-text">入向 ACL 和 MQC 使用入向 NAT 前的字段，出向策略使用出向 NAT 后的字段。</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <table class="docutils align-default">
@@ -3404,7 +3416,7 @@
 <figure class="manual-flow-diagram align-default" id="id11">
 <img alt="IPv6 入向经过浅层重组、ACL、uRPF、接口 QoS、MQC 和 TCP MSS，再查路。出向执行 ACL、MQC、TCP MSS 和接口 QoS。" src="../../../_images/ipv6-flow.svg" />
 <figcaption>
-<p><span class="caption-text">图示为包含顺序更新的镜像。入向 QoS 重标记后的 DSCP 可用于随后执行的 MQC 分类。</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+<p><span class="caption-text">入向 QoS 重标记后的 DSCP 可用于随后执行的 MQC 分类。</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <table class="docutils align-default">
@@ -3461,7 +3473,7 @@
 </tr>
 <tr class="row-even"><td><p>IPv6 桥接分片</p></td>
 <td><p><strong>按适用的 ACL 处理 → 从首片关联协议和端口 → MQC</strong></p></td>
-<td><p>仅包含相应 IPv6 分片更新且配置需要这些字段的策略启用此阶段。分片按原有边界逐片转发。</p></td>
+<td><p>配置需要上层协议和端口字段时启用此阶段。分片按原有边界逐片转发。</p></td>
 </tr>
 </tbody>
 </table>
@@ -3482,7 +3494,7 @@
 </tr>
 <tr class="row-odd"><td><p>接口入向限速</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">qos</span> <span class="pre">lr</span> <span class="pre">inbound</span></code>，绑定三层物理口或支持的逻辑三层接口</p></td>
-<td><p>按该接口方向限制通过的业务。包含顺序更新的镜像先做 ACL 与 uRPF，再限速。引流报文也经过该入向限速。</p></td>
+<td><p>按该接口方向限制通过的业务。先做 ACL 与 uRPF，再限速。引流报文也经过该入向限速。</p></td>
 </tr>
 </tbody>
 </table>

@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../operator/04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../operator/04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../operator/04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3260,7 +3272,7 @@
 <h1>验签、升级、回退与救援<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
 <h2>试启动新镜像<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>先执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>，把签名 TAR 放入 <code class="docutils literal notranslate"><span class="pre">/vortexros/install/</span></code>。在用户视图依次执行以下命令，文件名使用已有制品。可用 <code class="docutils literal notranslate"><span class="pre">?</span></code> 与 Tab 查找支持的文件。</p>
+<p>先执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>，把签名 TAR 放入当前管理员的家目录。使用共享交换目录时，在命令中填写软件包的绝对路径。在用户视图依次执行以下命令，文件名使用已有制品。可用 <code class="docutils literal notranslate"><span class="pre">?</span></code> 与 Tab 查找支持的文件。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; check system-software IMAGE.tar
 &lt;VortexROS&gt; startup system-software IMAGE.tar
 &lt;VortexROS&gt; display system-software operation

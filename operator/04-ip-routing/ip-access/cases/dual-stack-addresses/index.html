@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../../static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../../static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../../static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3324,6 +3336,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>
 <p><strong>R1</strong></p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
  ip address 192.0.2.101 24 sub
+ ipv6 enable
  ipv6 address 2001:db8:12::101 64
 #
 return
@@ -3332,6 +3345,7 @@ return
 <p><strong>R2</strong></p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
  ip address 192.0.2.102 24 sub
+ ipv6 enable
  ipv6 address 2001:db8:12::102 64
 #
 return

@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../../../04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3261,10 +3273,7 @@
   <section id="ospfv3">
 <h1>按路由策略发布 OSPFv3 缺省路由<a class="headerlink" href="#ospfv3" title="Link to this heading"></a></h1>
 <p>R1 根据本机选中的 IPv6 缺省路由决定是否向 R3 发布缺省。R2 提供上联和探测目的。三台设备均加入骨干区域 0，R2 的探测地址仅供实际转发验证。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>上联 R2 Ethernet0 ── Ethernet0 R1 Ethernet1 ── Ethernet0 R3 分支
-       LoopBack247
-</pre></div>
-</div>
+<p><img alt="OSPFv3 缺省路由的上联和分支" src="../../../../../_images/conditional-default1.svg" /></p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>链路或用途</p></th>

@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../../../04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3269,7 +3281,7 @@
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>分别在系统视图录入以下配置，执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>，验证后再 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Eth-Trunk10
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Eth-Trunk1
  mode lacp-static
  trunkport Ethernet0 to Ethernet1
  ip address 192.0.2.1 255.255.255.0
@@ -3280,7 +3292,7 @@ return
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Eth-Trunk10
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Eth-Trunk1
  mode lacp-static
  trunkport Ethernet0 to Ethernet1
  ip address 192.0.2.2 255.255.255.0
@@ -3293,6 +3305,7 @@ return
 </section>
 <section id="display">
 <h2>Display 与业务实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
+<p>以下原始回显使用固定编号前的 Eth-Trunk10。使用上文配置时，查询并核对 Eth-Trunk1。</p>
 <p>以下节选来自上述配置的当前版本实测。端口与地址未替换，动态计时和计数以自己的设备为准。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 192.0.2.2
@@ -3411,7 +3424,7 @@ Eth-Trunk10             up     up       0.0%    0.0%   --    bond      1500
 </section>
 <section id="id3">
 <h2>成员变更与撤销<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>先查看两个成员是否均为选中状态。进入 Eth-Trunk10，用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">trunkport</span> <span class="pre">Ethernet1</span></code> 移除第二个成员并提交；再次探测对端聚合地址，核对剩余成员可转发。恢复时在同一视图执行 <code class="docutils literal notranslate"><span class="pre">trunkport</span> <span class="pre">Ethernet1</span></code> 并提交。删除整个聚合前先解除成员，最后在系统视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">interface</span> <span class="pre">Eth-Trunk10</span></code>；成员退出后才能恢复独立接口业务。</p>
+<p>先查看两个成员是否均为选中状态。进入 Eth-Trunk1，用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">trunkport</span> <span class="pre">Ethernet1</span></code> 移除第二个成员并提交；再次探测对端聚合地址，核对剩余成员可转发。恢复时在同一视图执行 <code class="docutils literal notranslate"><span class="pre">trunkport</span> <span class="pre">Ethernet1</span></code> 并提交。删除整个聚合前先解除成员，最后在系统视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">interface</span> <span class="pre">Eth-Trunk1</span></code>；成员退出后才能恢复独立接口业务。</p>
 </section>
 </section>
 

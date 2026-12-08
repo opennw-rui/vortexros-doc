@@ -532,6 +532,12 @@
 
   
   
+  
+  
+<a href="../../../../04-ip-routing/static-routes/cases/bfd-failover/">双栈静态路由的 BFD 主备切换</a>
+
+  
+  
 
     </div>
   </details>
@@ -561,6 +567,12 @@
   
   
 <a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+
+  
+  
+  
+  
+<a href="../../../../04-ip-routing/static-route-groups/cases/vpn-ecmp-partial/">具名 VPN 内的路由组路径诊断</a>
 
   
   
@@ -3287,14 +3299,7 @@
 </table>
 <section id="id1">
 <h2>拓扑和配置<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>R1 发布网关 MAC/IP 和 IMET          R2 查询接收的 EVPN 路由
-Ethernet0 198.18.222.1/30 --------- Ethernet0 198.18.222.2/30
-             iBGP EVPN  AS 65222
-
-R1 Bridge Domain 2222，VNI 12222
-R1 Vbdif2222 网关 198.19.222.1/24
-</pre></div>
-</div>
+<p><img alt="iBGP EVPN 路由类型筛选" src="../../../../../_images/evpn-route-types.svg" /></p>
 <p>R1 配置底层接口、BGP EVPN 和用于产生两类路由的 VNI 网关。</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="c1">#</span>
 <span class="na">enable switch</span>
