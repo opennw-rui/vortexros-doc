@@ -17,7 +17,7 @@ nav_feature: true
 (section-installation-software-upgrade-2)=
 ## 工作原理
 
-签名 TAR 可用于试启动。确认后更新默认镜像，并保留已确认的后备镜像。
+签名升级包（`.tar` 文件）用于试启动目标镜像。确认后更新默认镜像，并保留已确认的后备镜像。
 
 <span id="examples"></span>
 
@@ -27,12 +27,12 @@ nav_feature: true
 (section-installation-software-upgrade-4)=
 ### 操作流程
 
-![设备及签名 TAR → 验签和试启动 → 确认版本和业务](software-upgrade/cases.svg)
+![设备和签名升级包 → 验签和试启动 → 确认版本和业务](software-upgrade/cases.svg)
 
 (case-conditions-installation-software-upgrade)=
 ### 配置条件
 
-准备与设备架构相符的签名 TAR 和独立 Console。保存已生效的配置，把 TAR 上传到 Level 3 管理员的 `~/install/`。下列 `IMAGE.tar` 应替换为实际文件名，可用问号和 Tab 补齐。
+准备与设备架构相符的签名升级包和独立 Console。保存已生效的配置，把升级包上传到 Level 3 管理员的 `~/install/`。下列 `IMAGE.tar` 应替换为实际文件名，可用问号和 Tab 补齐。
 
 用 SCP 上传前，先启用对应账户和服务。导入后按受管文件名选择归档。参见{ref}`系统软件交换目录 <image-exchange-directory>`。
 
@@ -53,7 +53,9 @@ display system-software operation
 display startup
 ```
 
-在准备作业完成、确认下次启动镜像正确后，执行 `reboot`。要在重启前取消，用 `undo startup system-software`。
+选择设备上已导入的升级包时，`package` 后填写 `.tar` 文件名。从 HTTPS 下载时，直接在 `startup system-software` 后填写 URL。
+
+准备作业完成且下次启动镜像正确后，执行 `reboot`。要在重启前取消，用 `undo startup system-software`。
 
 (case-verification-installation-software-upgrade)=
 ### 验证方法

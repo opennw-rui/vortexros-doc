@@ -27,7 +27,7 @@ nav_feature: true
 (case-conditions-installation-03-install-vortexros)=
 ### 1. 准备介质和独立控制台
 
-备份目标盘上的数据，记录目标盘的型号和容量。使用随制品提供的 SHA-256 核对 ISO。Linux 可执行 `sha256sum ISO文件名`，Windows PowerShell 可执行 `Get-FileHash ISO文件名 -Algorithm SHA256`。摘要一致后，将 ISO 以磁盘映像写入 U 盘，或在虚拟机中挂载原 ISO。写 U 盘时确认选中的是安装介质。安装开始前确认能操作设备的串口，或已连接显示器和键盘。
+备份目标盘上的数据，记录目标盘的型号和容量。用下载页提供的 SHA-256 核对 ISO 安装镜像。Linux 可执行 `sha256sum ISO文件名`，Windows PowerShell 可执行 `Get-FileHash ISO文件名 -Algorithm SHA256`。摘要一致后，将 ISO 以磁盘映像写入 U 盘，或在虚拟机中挂载原 ISO。写 U 盘时确认选中的是安装介质。安装开始前确认能操作设备的串口，或已连接显示器和键盘。
 
 下图的 GRUB 菜单来自实机。其余界面图取自示例设备安装串口记录，保留实际终端文字，省略重复重绘。磁盘名、CPU 与网卡编号以本机为准。
 

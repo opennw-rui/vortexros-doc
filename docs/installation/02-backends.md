@@ -42,7 +42,7 @@ Linux、DPDK 和所管理的系统服务可通过设备状态命令查询。
 | 路由和转发 | `display ip routing-table`、`display ipv6 routing-table` |
 | 管理和时钟 | `display users`、`display ntp-service status` |
 
-操作系统、配套服务与受管配置由签名整机镜像统一更新。开发版的具体内核和软件版本以设备和对应制品的记录为准。
+操作系统、配套服务与受管配置由签名整机镜像统一更新。开发版的具体内核和软件版本以设备回显和对应镜像的版本记录为准。
 
 (case-verification-installation-02-backends)=
 ### 验证方法

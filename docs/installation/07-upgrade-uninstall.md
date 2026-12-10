@@ -2,7 +2,7 @@
 
 ## 试启动新镜像
 
-先执行 `save`，把签名 TAR 上传到 Level 3 管理员的 `~/install/`。在用户视图依次执行以下命令，文件名使用已有制品。可用 `?` 与 Tab 查找支持的文件。
+先执行 `save`，把签名升级包（`.tar` 文件）上传到 Level 3 管理员的 `~/install/`。在用户视图依次执行以下命令，将 `IMAGE.tar` 换成实际的文件名。可用 `?` 与 Tab 查找支持的文件。
 
 ```text
 <VortexROS> check system-software install/IMAGE.tar

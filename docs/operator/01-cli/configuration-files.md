@@ -46,7 +46,7 @@ startup saved-configuration maintenance.cfg
 display startup
 ```
 
-回放设备上已有的配置时，在用户视图执行 `load configuration maintenance.cfg`。外部 CFG 先上传到 Level 3 管理员的 `~/config/`，用 `import configuration FILE` 入库，再按文件名加载。进入系统视图，执行 `display configuration candidate` 核对差异，再执行 `commit`。
+需要回放设备上已有的整份 CFG 时，由 Level 3 在用户视图执行 `load configuration maintenance.cfg`。外部 CFG 先上传到 Level 3 管理员的 `~/config/`，用 `import configuration FILE` 入库，再按文件名加载。进入系统视图，执行 `display configuration candidate` 核对差异，再执行 `commit`。
 
 (case-verification-01-cli-configuration-files)=
 ### 验证方法
