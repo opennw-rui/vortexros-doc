@@ -3318,7 +3318,7 @@
 display ipv6 routing-table
 </pre></div>
 </div>
-<p>核对中继接口与目标地址，用接入客户端实际请求租约并检查服务器返回的地址或前缀。</p>
+<p>核对中继接口与目标地址，用接入客户端实际请求租约并检查服务器返回的地址或前缀。原生 VLAN 子接口或 LCP 上联重建后，中继会重新确认接口身份。按服务器地址选路的单播中继还会检查实际出口。改动上联后，复查中继状态并重新申请租约。</p>
 <p><span id="observed"></span></p>
 </section>
 <section id="recorded-result-08-network-services-dhcpv6-relay">

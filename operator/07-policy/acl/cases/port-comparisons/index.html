@@ -3275,7 +3275,7 @@
 <h2>拓扑与条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="客户端经过 R1 到达服务器" src="../../../../../_images/interface-statistics.svg" /></p>
 <p>在隔离测试网络中，客户端经过 R1 到服务器。R1 的两个接口均为三层口。客户端以源端口 30000、30001、30002，分别向服务器的 UDP 端口 40000、40001、40002 发送请求，每个源、目的端口组合发送 3 个，共 27 个。服务器提供 UDP 回应服务，测试端能指定源端口并核对响应。</p>
-<p>本例用宽范围的 UDP 规则验证比较符，不用于直接复制到承载其他 UDP 业务的接口。实际部署应按业务补充源、目的地址范围。</p>
+<p>本例显式匹配对应地址族的全部目的地址，以便单独观察端口比较。实际部署按业务指定源或目的地址范围。</p>
 </section>
 <section id="id2">
 <h2>两端配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -3297,21 +3297,21 @@ ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span
 </pre></div>
 </div>
 <p>R1 的 IPv4 测试阶段配置：</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">acl name PORTS4 advance</span>
-<span class="w"> </span><span class="na">rule 10 name PORT-MATCH deny ip protocol udp destination-port gt 40001</span>
-<span class="c1">#</span>
-<span class="na">interface Ethernet0</span>
-<span class="w"> </span><span class="na">ip address 198.18.220.1 24</span>
-<span class="w"> </span><span class="na">ipv6 enable</span>
-<span class="w"> </span><span class="na">ipv6 address 2001</span><span class="o">:</span><span class="s">db8:220::1 64</span>
-<span class="w"> </span><span class="na">traffic-filter inbound acl PORTS4</span>
-<span class="c1">#</span>
-<span class="na">interface Ethernet1</span>
-<span class="w"> </span><span class="na">ip address 198.18.221.1 24</span>
-<span class="w"> </span><span class="na">ipv6 enable</span>
-<span class="w"> </span><span class="na">ipv6 address 2001</span><span class="o">:</span><span class="s">db8:221::1 64</span>
-<span class="c1">#</span>
-<span class="na">return</span>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>acl name PORTS4 advance
+ rule 10 name PORT-MATCH deny udp destination 0.0.0.0 255.255.255.255 destination-port gt 40001
+#
+interface Ethernet0
+ ip address 198.18.220.1 24
+ ipv6 enable
+ ipv6 address 2001:db8:220::1 64
+ traffic-filter inbound acl PORTS4
+#
+interface Ethernet1
+ ip address 198.18.221.1 24
+ ipv6 enable
+ ipv6 address 2001:db8:221::1 64
+#
+return
 </pre></div>
 </div>
 <p>应用配置后执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>。本例依靠未命中继续处理的接口 ACL 语义：规则拒绝匹配报文，其余报文继续转发，不再追加默认拒绝规则。</p>
@@ -3329,7 +3329,7 @@ Rule                    Packets                Bytes
 </div>
 <p>将同一条规则改为 <code class="docutils literal notranslate"><span class="pre">lt</span> <span class="pre">40001</span></code>，只有 40000 匹配；改为 <code class="docutils literal notranslate"><span class="pre">neq</span> <span class="pre">40001</span></code>，40000 和 40002 都匹配。每次提交后重新发送 27 个请求，匹配条件变化后的统计重新起算。</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">acl name PORTS4 advance</span>
-<span class="w"> </span><span class="na">rule 10 name PORT-MATCH deny ip protocol udp destination-port neq 40001</span>
+<span class="w"> </span><span class="na">rule 10 name PORT-MATCH deny udp destination 0.0.0.0 255.255.255.255 destination-port neq 40001</span>
 <span class="c1">#</span>
 <span class="na">return</span>
 </pre></div>
@@ -3354,7 +3354,7 @@ Rule                    Packets                Bytes
 <span class="na">undo acl name PORTS4</span>
 <span class="c1">#</span>
 <span class="na">acl name PORTS6 advance</span>
-<span class="w"> </span><span class="na">rule 10 name PORT-MATCH deny ipv6 protocol udp source-port neq 30001 destination-port neq 40001</span>
+<span class="w"> </span><span class="na">rule 10 name PORT-MATCH deny udp destination</span><span class="w"> </span><span class="o">:</span><span class="s">: 0 source-port neq 30001 destination-port neq 40001</span>
 <span class="c1">#</span>
 <span class="na">interface Ethernet0</span>
 <span class="w"> </span><span class="na">traffic-filter inbound acl PORTS6</span>
@@ -3362,7 +3362,7 @@ Rule                    Packets                Bytes
 <span class="na">return</span>
 </pre></div>
 </div>
-<p>源端口和目的端口条件取交集。只有源端口不是 30001，且目的端口不是 40001 的四个组合被拒绝，共 12 个请求；其余 15 个请求全部收到响应。</p>
+<p>源端口和目的端口条件取交集。只有源端口不是 30001，且目的端口不是 40001 的四个组合被拒绝，共 12 个请求。其余 15 个请求全部收到响应。当前版本用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">acl</span> <span class="pre">name</span> <span class="pre">PORTS6</span> <span class="pre">statistics</span></code> 查询。以下回显保留采样版本的命令格式。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display acl ipv6 name PORTS6 statistics
 Advanced IPv6 Name ACL PORTS6, 1 rules
 ACL's step is 5
@@ -3382,7 +3382,7 @@ Rule                    Packets                Bytes
 <span class="na">undo acl name PORTS6</span>
 <span class="c1">#</span>
 <span class="na">acl name TCPPORTS4 advance</span>
-<span class="w"> </span><span class="na">rule 10 name CONNECT deny ip protocol tcp source-port neq 30001 destination-port neq 40001</span>
+<span class="w"> </span><span class="na">rule 10 name CONNECT deny tcp destination 0.0.0.0 255.255.255.255 source-port neq 30001 destination-port neq 40001</span>
 <span class="c1">#</span>
 <span class="na">interface Ethernet0</span>
 <span class="w"> </span><span class="na">traffic-filter inbound acl TCPPORTS4</span>
@@ -3401,7 +3401,7 @@ Rule                    Packets                Bytes
 </div>
 <p>将该规则改为只匹配 ACK 或 RST：</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">acl name TCPPORTS4 advance</span>
-<span class="w"> </span><span class="na">rule 10 name CONNECT deny ip protocol tcp source-port neq 30001 destination-port neq 40001 tcp-flag established</span>
+<span class="w"> </span><span class="na">rule 10 name CONNECT deny tcp destination 0.0.0.0 255.255.255.255 source-port neq 30001 destination-port neq 40001 tcp-flag established</span>
 <span class="c1">#</span>
 <span class="na">return</span>
 </pre></div>
@@ -3415,7 +3415,7 @@ Rule                    Packets                Bytes
 10                           36                 2112
 </pre></div>
 </div>
-<p>计数以报文为单位，包含匹配的 ACK、RST 和数据报文。IPv6 使用 <code class="docutils literal notranslate"><span class="pre">acl</span> <span class="pre">name</span> <span class="pre">TCPPORTS6</span> <span class="pre">advance</span></code> 创建 ACL，规则用 <code class="docutils literal notranslate"><span class="pre">deny</span> <span class="pre">ipv6</span> <span class="pre">protocol</span> <span class="pre">tcp</span></code>，沿用相同的端口条件。允许和拒绝的实测结果与 IPv4 一致。保存、加载后结果相同。<code class="docutils literal notranslate"><span class="pre">established</span></code> 匹配 TCP 标志，有状态过滤使用连接跟踪。</p>
+<p>计数以报文为单位，包含匹配的 ACK、RST 和数据报文。IPv6 使用 <code class="docutils literal notranslate"><span class="pre">acl</span> <span class="pre">name</span> <span class="pre">TCPPORTS6</span> <span class="pre">advance</span></code> 创建 ACL，规则用 <code class="docutils literal notranslate"><span class="pre">deny</span> <span class="pre">tcp</span> <span class="pre">destination</span> <span class="pre">::</span> <span class="pre">0</span></code>，沿用相同的端口条件。允许和拒绝的实测结果与 IPv4 一致。保存、加载后结果相同。<code class="docutils literal notranslate"><span class="pre">established</span></code> 匹配 TCP 标志，有状态过滤使用连接跟踪。</p>
 </section>
 <section id="id3">
 <h2>撤销与注意事项<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>

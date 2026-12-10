@@ -3306,6 +3306,7 @@
 </tr>
 </tbody>
 </table>
+<p>Level 2 管理员查询 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">snmp-agent</span> <span class="pre">community</span></code> 和 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">snmp-agent</span> <span class="pre">target-host</span></code> 时，设备会隐藏 v2c 团体名。目标地址、端口、版本和 v3 用户名仍可查询。Running 和 Candidate 的回显对 Level 2 同样隐藏 v2c 团体名及 v3 密码，候选差异只提示凭据发生变化。具备 Level 3 权限的管理员可查看完整回显。</p>
 <p>优先查询 64 位字节计数，并在两次采样之间发送指定方向的业务。修改描述后，比较设备返回的 ifIndex、ifName 和 ifAlias。设备查询已更新而监控图表仍显示旧描述时，检查网管发现规则的刷新周期。</p>
 <p>接口以 <code class="docutils literal notranslate"><span class="pre">ifIndex</span></code> 标识，<code class="docutils literal notranslate"><span class="pre">ifName</span></code> 是接口名，<code class="docutils literal notranslate"><span class="pre">ifAlias</span></code> 是接口描述。修改或撤销 <code class="docutils literal notranslate"><span class="pre">description</span></code> 只更新 <code class="docutils literal notranslate"><span class="pre">ifAlias</span></code>。监控发现使用 <code class="docutils literal notranslate"><span class="pre">ifIndex</span></code> 关联计数，使用 <code class="docutils literal notranslate"><span class="pre">ifName</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ifAlias</span></code> 标注图表。</p>
 <p>固定编号版按产品接口编号保留身份。接口重建后若名称与类型相同，索引仍可复用。改变逻辑槽位或接口编号后，在网管侧重新运行接口发现，核对监控项的 OID 实例。</p>
@@ -3351,6 +3352,11 @@
 </tr>
 </tbody>
 </table>
+</section>
+<section id="vlan-vlanif">
+<span id="snmp-vlan-counters"></span><h3>VLAN 与 Vlanif 计数<a class="headerlink" href="#vlan-vlanif" title="Link to this heading"></a></h3>
+<p>启用<a class="reference internal" href="../../03-interfaces-l2/vlan/#vlan-traffic-statistics"><span class="std std-ref">VLAN 统计</span></a>并取得 VPP 样本后，网管可读到 <code class="docutils literal notranslate"><span class="pre">VLAN&lt;VID&gt;</span></code> 二层接口行，<code class="docutils literal notranslate"><span class="pre">ifType</span></code> 为 <code class="docutils literal notranslate"><span class="pre">l2vlan(135)</span></code>。该行的 <code class="docutils literal notranslate"><span class="pre">ifHCInOctets</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ifHCOutOctets</span></code> 与 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">vlan</span> <span class="pre">VID</span> <span class="pre">statistics</span></code> 使用同一份成员累计字节数。以 VLAN 100 为例，二层行的索引是 <code class="docutils literal notranslate"><span class="pre">10100</span></code>，<code class="docutils literal notranslate"><span class="pre">Vlanif100</span></code> 三层接口的索引是 <code class="docutils literal notranslate"><span class="pre">20100</span></code>。</p>
+<p>端口成员变化及重建后，同一 VLAN 的统计索引保持不变。关闭 VLAN 统计后，下一次有效采样移除二层行。核对业务流量时，按监控目标选择二层 VLAN 或三层 Vlanif 的 OID 实例。</p>
 </section>
 <section id="id3">
 <h3>核对网管接口发现<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
@@ -3410,6 +3416,7 @@ display process udp listen
 <li><a class="reference internal" href="#">SNMP 监控</a><ul>
 <li><a class="reference internal" href="#section-operator-08-network-services-snmp-2">工作原理</a><ul>
 <li><a class="reference internal" href="#id2">认证、授权与采样</a></li>
+<li><a class="reference internal" href="#vlan-vlanif">VLAN 与 Vlanif 计数</a></li>
 <li><a class="reference internal" href="#id3">核对网管接口发现</a></li>
 </ul>
 </li>

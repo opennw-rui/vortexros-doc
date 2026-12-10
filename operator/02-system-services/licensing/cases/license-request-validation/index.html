@@ -3278,7 +3278,15 @@
 </section>
 <section id="id3">
 <h2>操作步骤<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>先查 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">license</span></code>，导出带自定义文件名的申请；导出的 <code class="docutils literal notranslate"><span class="pre">.vreq</span></code> 供签发设备处理，不能当作授权文件导入。</p>
+<p>先查询授权状态，再导出带自定义文件名的申请。把 <code class="docutils literal notranslate"><span class="pre">.vreq</span></code> 交给签发方，并用收到的 <code class="docutils literal notranslate"><span class="pre">.vlic</span></code> 执行<a class="reference internal" href="../../../license/cases/signed-import/"><span class="std std-doc">有效离线授权导入</span></a>。当前版本的文件导入要求 <code class="docutils literal notranslate"><span class="pre">.vlic</span></code> 文件名，会拒绝把 <code class="docutils literal notranslate"><span class="pre">.vreq</span></code> 当作授权文件导入。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display license
+license request export handbook
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h2>旧版实测回显<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>以下回显保留了旧镜像的导出路径和拒绝信息。当前申请默认导出到执行命令的账号主目录。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display license
 License status       : active
@@ -3320,8 +3328,8 @@ Expiry policy        : Existing forwarding and automatic recovery continue; oper
 </pre></div>
 </div>
 </section>
-<section id="id4">
-<h2>注意事项<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<section id="id5">
+<h2>注意事项<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <p>设备拒绝本例的错误申请，已有试用状态保留。将申请交给签发方，取得与设备绑定的授权文件后再按授权导入流程操作。</p>
 </section>
 </section>
@@ -3333,7 +3341,8 @@ Expiry policy        : Existing forwarding and automatic recovery continue; oper
 <li><a class="reference internal" href="#">导出授权申请并识别错误的导入文件</a><ul>
 <li><a class="reference internal" href="#id2">拓扑与配置条件</a></li>
 <li><a class="reference internal" href="#id3">操作步骤</a></li>
-<li><a class="reference internal" href="#id4">注意事项</a></li>
+<li><a class="reference internal" href="#id4">旧版实测回显</a></li>
+<li><a class="reference internal" href="#id5">注意事项</a></li>
 </ul>
 </li>
 </ul>

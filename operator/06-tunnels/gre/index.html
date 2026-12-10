@@ -3371,7 +3371,7 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 <section id="section-operator-06-tunnels-gre-4">
 <span id="id6"></span><h2>注意事项<a class="headerlink" href="#section-operator-06-tunnels-gre-4" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>源地址和目的地址须使用同一底层路由表。底层 VPN 与 Tunnel 接口承载内层业务所用的 VPN 可分别选择。</p></li>
+<li><p>外层源地址归属所选底层表，外层目的地址从该表开始查找。如果路径转入另一张表继续查找，应检查目标表中的最终转发动作。最终没有可用路径时，隧道 PHY 为 Down。底层 VPN 与 Tunnel 内层业务所用的 VPN 可以分别选择。</p></li>
 <li><p>两端的 GRE key 应一致。对称修改或撤销 key 后，用内层双向流量验证。</p></li>
 <li><p>外层 IPv4 MTU 为 1500、使用 GRE key 且无其他额外封装时，内层 MTU 可设为 1472。实际路径 MTU 更小时应相应调小。</p></li>
 <li><p>删除前先移除指向 Tunnel1 的静态路由和协议、策略引用。在系统视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">interface</span> <span class="pre">Tunnel</span> <span class="pre">1</span></code> 并提交，再检查接口及相关直连路由。</p></li>

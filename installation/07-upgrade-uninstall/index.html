@@ -3272,6 +3272,7 @@
 <h1>验签、升级、回退与救援<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
 <h2>试启动新镜像<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>先<a class="reference internal" href="../software-upgrade/#license-authority-change"><span class="std std-ref">核对目标镜像的授权发行方</span></a>。目标镜像更换发行方公钥时，使用全新安装和重新签发流程。</p>
 <p>先执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>，把签名升级包（<code class="docutils literal notranslate"><span class="pre">.tar</span></code> 文件）上传到 Level 3 管理员的 <code class="docutils literal notranslate"><span class="pre">~/install/</span></code>。在用户视图依次执行以下命令，将 <code class="docutils literal notranslate"><span class="pre">IMAGE.tar</span></code> 换成实际的文件名。可用 <code class="docutils literal notranslate"><span class="pre">?</span></code> 与 Tab 查找支持的文件。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; check system-software install/IMAGE.tar
 &lt;VortexROS&gt; import system-software IMAGE.tar

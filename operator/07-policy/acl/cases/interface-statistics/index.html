@@ -3306,30 +3306,30 @@
 </tr>
 </tbody>
 </table>
-<p>本例先挂 IPv4 ACL，撤销后再挂 IPv6 ACL；同一接口同一方向不是同时绑定两份 ACL。需要双栈联合过滤时，按设备支持的实际绑定方式设计。</p>
+<p>本例先挂 IPv4 ACL，撤销后再挂 IPv6 ACL。同一接口方向需要同时过滤 IPv4 和 IPv6 时，把两族规则配置在同一个具名 ACL 中。</p>
 </section>
 <section id="id3">
 <h2>完整配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>R1 的接口及两份 ACL：</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
-<span class="w"> </span><span class="na">ip address 198.18.220.1 255.255.255.0</span>
-<span class="w"> </span><span class="na">ipv6 enable</span>
-<span class="w"> </span><span class="na">ipv6 address 2001</span><span class="o">:</span><span class="s">db8:220::1 64</span>
-<span class="c1">#</span>
-<span class="na">interface Ethernet1</span>
-<span class="w"> </span><span class="na">ip address 198.18.221.1 255.255.255.0</span>
-<span class="w"> </span><span class="na">ipv6 enable</span>
-<span class="w"> </span><span class="na">ipv6 address 2001</span><span class="o">:</span><span class="s">db8:221::1 64</span>
-<span class="c1">#</span>
-<span class="na">acl name R22-IN4 advance</span>
-<span class="w"> </span><span class="na">rule 5 permit ip destination 198.18.221.2 0 protocol icmp icmp-type echo</span>
-<span class="w"> </span><span class="na">rule 10 deny ip destination 198.18.221.3 0 protocol icmp icmp-type echo</span>
-<span class="c1">#</span>
-<span class="na">acl name R22-IN6 advance</span>
-<span class="w"> </span><span class="na">rule 5 permit ipv6 destination 2001</span><span class="o">:</span><span class="s">db8:221::2 protocol icmpv6 icmp6-type echo</span>
-<span class="w"> </span><span class="na">rule 10 deny ipv6 destination 2001</span><span class="o">:</span><span class="s">db8:221::3 protocol icmpv6 icmp6-type echo</span>
-<span class="c1">#</span>
-<span class="na">return</span>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+ ip address 198.18.220.1 255.255.255.0
+ ipv6 enable
+ ipv6 address 2001:db8:220::1 64
+#
+interface Ethernet1
+ ip address 198.18.221.1 255.255.255.0
+ ipv6 enable
+ ipv6 address 2001:db8:221::1 64
+#
+acl name R22-IN4 advance
+ rule 5 permit icmp destination 198.18.221.2 0 icmp-type echo
+ rule 10 deny icmp destination 198.18.221.3 0 icmp-type echo
+#
+acl name R22-IN6 advance
+ rule 5 permit icmpv6 destination 2001:db8:221::2 128 icmp6-type echo
+ rule 10 deny icmpv6 destination 2001:db8:221::3 128 icmp6-type echo
+#
+return
 </pre></div>
 </div>
 <p>客户端 Linux 配置，执行前核对已有地址和默认路由：</p>
@@ -3415,7 +3415,12 @@ ping<span class="w"> </span>-6<span class="w"> </span>-n<span class="w"> </span>
 ping<span class="w"> </span>-6<span class="w"> </span>-n<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span>-i<span class="w"> </span><span class="m">0</span>.1<span class="w"> </span>-W<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2001</span>:db8:221::4
 </pre></div>
 </div>
-<p>实测同样为 5 发 5 收、3 发 0 收、4 发 4 收。实际查询：</p>
+<p>实测同样为 5 发 5 收、3 发 0 收、4 发 4 收。当前版本使用统一的具名 ACL 查询。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display acl name R22-IN6
+display acl name R22-IN6 statistics
+</pre></div>
+</div>
+<p>以下实测回显保留采样版本的 IPv6 查询格式。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display acl ipv6 name R22-IN6
 Advanced IPv6 Name ACL R22-IN6, 2 rules
 ACL's step is 5

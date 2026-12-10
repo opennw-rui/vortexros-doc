@@ -3305,7 +3305,7 @@
 </section>
 <section id="id4">
 <h2>注意事项<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>只为设备有转发路径的地址启用代理 ARP。撤销后清除终端上的对应邻居缓存，再发起新的 ARP 请求检查响应。</p>
+<p>只为设备有转发路径的地址启用代理 ARP。原生 Linux 接口或 LCP TAP 恢复可用后，系统会补回该接口已提交的代理邻居。复验时先确认接口恢复，再用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">arp</span> <span class="pre">proxy</span></code> 核对配置，并在客户端清除相应邻居缓存后发起 ARP。撤销代理后，用同样的方法确认设备已停止应答。</p>
 </section>
 </section>
 

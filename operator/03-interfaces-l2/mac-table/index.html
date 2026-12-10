@@ -3277,6 +3277,7 @@
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-03-interfaces-l2-mac-table-2" title="Link to this heading"></a></h2>
 <p>交换设备根据入帧源 MAC 在该 VLAN 或桥域学习端口。后续用目的 MAC 查表决定出口。老化、迁移和显式删除会改变动态项。静态项由配置维护，查询应同时核对域和学习位置。</p>
 <p>按桥域转发的 MAC 表可显示动态学习与静态条目。可全局调整动态 MAC 老化时间。</p>
+<p>VPP 数据面的全局动态 MAC 学习上限默认是 102,400 条。在 <code class="docutils literal notranslate"><span class="pre">dataplane</span></code> 视图用 <code class="docutils literal notranslate"><span class="pre">mac-address</span> <span class="pre">learn-limit</span> <span class="pre">NUMBER</span></code> 覆盖默认值。提交并保存后，在维护窗口用 <code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">dataplane</span></code> 激活。<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">mac-address</span> <span class="pre">learn-limit</span></code> 恢复默认。全局限额与各桥域的学习上限共同生效。</p>
 <p><span id="examples"></span></p>
 </section>
 <section id="section-operator-03-interfaces-l2-mac-table-3">

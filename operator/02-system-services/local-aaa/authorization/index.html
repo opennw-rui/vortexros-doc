@@ -3271,26 +3271,51 @@
 <h1>权限等级与服务授权<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Level</p></th>
-<th class="head"><p>权限</p></th>
-<th class="head"><p>配置目的</p></th>
+<tr class="row-odd"><th class="head"><p>操作</p></th>
+<th class="head"><p>Level 1 只读运维</p></th>
+<th class="head"><p>Level 2 网络配置管理员</p></th>
+<th class="head"><p>Level 3 系统管理员</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>1</p></td>
-<td><p>只读</p></td>
-<td><p>查看状态，不授予网络配置管理能力。</p></td>
+<tr class="row-even"><td><p>查询设备、接口、路由、已安装软件和授权状态</p></td>
+<td><p>可查获准的只读状态</p></td>
+<td><p>可查获准的只读状态</p></td>
+<td><p>还可查受保护的管理信息</p></td>
 </tr>
-<tr class="row-odd"><td><p>2</p></td>
-<td><p>network-admin</p></td>
-<td><p>管理网络配置，系统管理操作按权限限制。</p></td>
+<tr class="row-odd"><td><p>编辑、提交和保存接口、路由、策略等网络配置</p></td>
+<td><p>拒绝</p></td>
+<td><p>允许</p></td>
+<td><p>允许</p></td>
 </tr>
-<tr class="row-even"><td><p>3</p></td>
-<td><p>system-admin</p></td>
-<td><p>管理系统与网络配置。</p></td>
+<tr class="row-even"><td><p>管理账号、角色、公钥、登录服务、系统时钟和数据面模式</p></td>
+<td><p>拒绝</p></td>
+<td><p>拒绝</p></td>
+<td><p>允许</p></td>
+</tr>
+<tr class="row-odd"><td><p>导入文件、加载整份 CFG、指定下次启动 CFG</p></td>
+<td><p>拒绝</p></td>
+<td><p>拒绝</p></td>
+<td><p>允许</p></td>
+</tr>
+<tr class="row-even"><td><p>导出授权申请、从文件或终端安装授权</p></td>
+<td><p>拒绝</p></td>
+<td><p>拒绝</p></td>
+<td><p>允许，设备到期后仍可操作</p></td>
+</tr>
+<tr class="row-odd"><td><p>校验和管理升级包、切换启动镜像、重置数据面、重启设备</p></td>
+<td><p>拒绝</p></td>
+<td><p>拒绝</p></td>
+<td><p>允许</p></td>
+</tr>
+<tr class="row-even"><td><p>进入 Linux shell</p></td>
+<td><p>拒绝</p></td>
+<td><p>拒绝</p></td>
+<td><p>取决于账号的 <code class="docutils literal notranslate"><span class="pre">shell-access</span></code> 和设备授权状态</p></td>
 </tr>
 </tbody>
 </table>
+<p>SCP 使用登录账号的文件权限。传输授权独立于 CLI 权限，上传后仍需由 Level 3 执行相应导入。</p>
 <p>在 AAA 视图用 <code class="docutils literal notranslate"><span class="pre">local-user</span> <span class="pre">NAME</span> <span class="pre">privilege</span> <span class="pre">level</span> <span class="pre">N</span></code> 设置操作等级，用 <code class="docutils literal notranslate"><span class="pre">local-user</span> <span class="pre">NAME</span> <span class="pre">service-type</span> <span class="pre">terminal</span> <span class="pre">ssh</span></code> 设置允许的接入方式。<code class="docutils literal notranslate"><span class="pre">terminal</span></code> 对应 Console，<code class="docutils literal notranslate"><span class="pre">ssh</span></code> 允许通过 SSH 接入。远程 CLI 或 SCP 还需要配置同名 <code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">user</span></code> 的认证方式与对应服务，并启用该服务。</p>
 <p>SSH 认证、STelnet/VTY、SCP 的配置参见 <a class="reference internal" href="../../../topics/management-access/"><span class="std std-doc">OpenSSH</span></a>。修改权限后重新登录，分别执行应允许和应拒绝的操作。</p>
 </section>

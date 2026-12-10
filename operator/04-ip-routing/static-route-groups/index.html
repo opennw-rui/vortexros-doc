@@ -3293,7 +3293,8 @@
 display ip routing-table group name CDN verbose
 </pre></div>
 </div>
-<p>确认组内的前缀数量、数据来源和刷新状态。具名 VPN 中省略下一跳 VPN 时继承目的 VPN。查看<a class="reference internal" href="cases/vpn-ecmp-partial/"><span class="std std-doc">具名 VPN 内的路由组路径诊断</span></a>，对照路由组反馈和实际安装的路径。检查相关路由是否使用预期的下一跳，随后测试一个新增前缀和一个已撤销前缀。</p>
+<p>确认组内的前缀数量、数据来源和刷新状态。同表下一跳可直接配置。具名 VPN 中的路由若要通过公网表解析下一跳，用 <code class="docutils literal notranslate"><span class="pre">vpn-instance</span> <span class="pre">default</span></code> 显式指定。撤销组绑定时填写原绑定的目的 VPN、下一跳 VPN、下一跳及出接口中已配置的字段，省略 <code class="docutils literal notranslate"><span class="pre">description</span></code>、<code class="docutils literal notranslate"><span class="pre">tag</span></code> 和 <code class="docutils literal notranslate"><span class="pre">preference</span></code>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">pending</span></code> 表示当前列表或绑定还在等待发布确认。<code class="docutils literal notranslate"><span class="pre">Apply</span></code>、<code class="docutils literal notranslate"><span class="pre">Install</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Fail</span></code> 可能显示未知，确认后再按实际安装量判断。<code class="docutils literal notranslate"><span class="pre">partial</span></code> 的定位示例见<a class="reference internal" href="cases/vpn-ecmp-partial/"><span class="std std-doc">具名 VPN 内的路由组路径诊断</span></a>。检查下一跳后，分别探测一个新增前缀和一个已撤销前缀。</p>
 <p><span id="observed"></span></p>
 </section>
 <section id="result-operator-04-ip-routing-static-route-groups">
@@ -3320,7 +3321,8 @@ display ip routing-table group name CDN verbose
 </section>
 <section id="section-operator-04-ip-routing-static-route-groups-4">
 <span id="id7"></span><h2>注意事项<a class="headerlink" href="#section-operator-04-ip-routing-static-route-groups-4" title="Link to this heading"></a></h2>
-<p>刷新文件或 URL 前检查列表内容和大小。与现有普通路由共存时，核对下一跳、优先级和 Tag 是否兼容。</p>
+<p>手工成员和外部成员合并去重后，每组最多 100,000 个前缀。混用地址族会报告首个错误行。刷新遇到超限或同一目的 VPN 的转发归属冲突时，设备拒绝本次变更，保留上次已生效的列表和路由。批量刷新校验失败时，整批保留原结果。</p>
+<p>IPv4 和 IPv6 的刷新各用对应命令。<code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">GROUP</span></code> 刷新单组，<code class="docutils literal notranslate"><span class="pre">all</span></code> 刷新该地址族的全部组，两者择一。</p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-04-ip-routing-static-route-groups">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>

@@ -3290,12 +3290,16 @@
 <p>准备与设备架构相符的签名升级包和独立 Console。保存已生效的配置，把升级包上传到 Level 3 管理员的 <code class="docutils literal notranslate"><span class="pre">~/install/</span></code>。下列 <code class="docutils literal notranslate"><span class="pre">IMAGE.tar</span></code> 应替换为实际文件名，可用问号和 Tab 补齐。</p>
 <p>用 SCP 上传前，先启用对应账户和服务。导入后按受管文件名选择归档。参见<a class="reference internal" href="../../operator/02-system-services/scp/#image-exchange-directory"><span class="std std-ref">系统软件交换目录</span></a>。</p>
 </section>
+<section id="license-authority-change">
+<span id="id6"></span><h3>核对目标镜像的授权发行方<a class="headerlink" href="#license-authority-change" title="Link to this heading"></a></h3>
+<p>目标镜像更换设备授权发行方公钥时，按<a class="reference internal" href="../03-install-vortexros/"><span class="std std-doc">首次安装</span></a>流程从空盘安装。用新系统导出设备申请，再向新发行方取得授权。原发行方下的请求和授权文件不能用于切换后的系统。</p>
+</section>
 <section id="fixed-interface-and-cfg-check">
-<span id="id6"></span><h3>用目标镜像核对启动配置<a class="headerlink" href="#fixed-interface-and-cfg-check" title="Link to this heading"></a></h3>
+<span id="id7"></span><h3>用目标镜像核对启动配置<a class="headerlink" href="#fixed-interface-and-cfg-check" title="Link to this heading"></a></h3>
 <p>通过 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">current-configuration</span></code> 与 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">saved-configuration</span></code> 核对运行和启动配置，并保留完整 CFG。在使用目标签名镜像的虚拟机中，按<a class="reference internal" href="../../operator/01-cli/configuration-files/"><span class="std std-doc">配置文件加载方法</span></a>读取该 CFG，提交后核对管理登录及业务，再安排正式切换。接口编号和子接口编号以<a class="reference internal" href="../../operator/03-interfaces-l2/subinterfaces/"><span class="std std-doc">接口范围</span></a>为准。<code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">system-software</span></code> 用于校验镜像，CFG 读回和业务检查独立进行。</p>
 </section>
 <section id="section-installation-software-upgrade-5">
-<span id="id7"></span><h3>配置步骤<a class="headerlink" href="#section-installation-software-upgrade-5" title="Link to this heading"></a></h3>
+<span id="id8"></span><h3>配置步骤<a class="headerlink" href="#section-installation-software-upgrade-5" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>save
 check system-software install/IMAGE.tar
 import system-software IMAGE.tar
@@ -3308,7 +3312,7 @@ display startup
 <p>准备作业完成且下次启动镜像正确后，执行 <code class="docutils literal notranslate"><span class="pre">reboot</span></code>。要在重启前取消，用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">startup</span> <span class="pre">system-software</span></code>。</p>
 </section>
 <section id="case-verification-installation-software-upgrade">
-<span id="id8"></span><h3>验证方法<a class="headerlink" href="#case-verification-installation-software-upgrade" title="Link to this heading"></a></h3>
+<span id="id9"></span><h3>验证方法<a class="headerlink" href="#case-verification-installation-software-upgrade" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display version
 display startup
 display system-software operation
@@ -3319,7 +3323,7 @@ display health
 <p><span id="observed"></span></p>
 </section>
 <section id="section-installation-software-upgrade-6">
-<span id="id9"></span><h3>正常试启动的实测回显<a class="headerlink" href="#section-installation-software-upgrade-6" title="Link to this heading"></a></h3>
+<span id="id10"></span><h3>正常试启动的实测回显<a class="headerlink" href="#section-installation-software-upgrade-6" title="Link to this heading"></a></h3>
 <p>示例设备导入新软件并确认后，运行、默认和下次启动均指向新软件，升级前的软件留作后备。下方镜像 ID 保留实际查询值，使用时以本机结果为准。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display startup
 LocalDevice:
@@ -3335,7 +3339,7 @@ LocalDevice:
 </section>
 </section>
 <section id="section-installation-software-upgrade-7">
-<span id="id10"></span><h2>注意事项<a class="headerlink" href="#section-installation-software-upgrade-7" title="Link to this heading"></a></h2>
+<span id="id11"></span><h2>注意事项<a class="headerlink" href="#section-installation-software-upgrade-7" title="Link to this heading"></a></h2>
 <p>升级前保存配置和校验签名，并保留独立 Console。重启后核对运行、默认和后备镜像。完成升级后，可用 <code class="docutils literal notranslate"><span class="pre">delete</span> <span class="pre">system-software</span> <span class="pre">package</span> <span class="pre">IMAGE.tar</span></code> 删除导入的归档。已安装镜像和启动选择继续按 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">startup</span></code> 的结果管理。</p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-installation-software-upgrade">配置准备</a></p>
@@ -3353,6 +3357,7 @@ LocalDevice:
 <li><a class="reference internal" href="#section-installation-software-upgrade-3">配置与验证</a><ul>
 <li><a class="reference internal" href="#section-installation-software-upgrade-4">操作流程</a></li>
 <li><a class="reference internal" href="#case-conditions-installation-software-upgrade">配置条件</a></li>
+<li><a class="reference internal" href="#license-authority-change">核对目标镜像的授权发行方</a></li>
 <li><a class="reference internal" href="#fixed-interface-and-cfg-check">用目标镜像核对启动配置</a></li>
 <li><a class="reference internal" href="#section-installation-software-upgrade-5">配置步骤</a></li>
 <li><a class="reference internal" href="#case-verification-installation-software-upgrade">验证方法</a></li>

@@ -3290,7 +3290,7 @@ interface Ethernet1
  ipv6 address 2001:db8:20::1 64
 #
 acl name WEB-IN advance
- rule 10 permit ip protocol udp destination-port eq 5201
+ rule 10 permit udp destination 0.0.0.0 255.255.255.255 destination-port eq 5201
 #
 traffic classifier WEB-CLASS operator and
  if-match acl WEB-IN
@@ -3334,7 +3334,8 @@ display traffic policy user-defined WEB-POLICY
 <p>UDP/5201 的接收速率应受到10 Mbit/s限制；TCP控制连接和其他未匹配端口不受这一条CAR限制。发送时间覆盖起始突发，比较接收端稳定区间。</p>
 <p>服务器执行<code class="docutils literal notranslate"><span class="pre">iperf3</span> <span class="pre">-s</span></code>，客户端执行<code class="docutils literal notranslate"><span class="pre">iperf3</span> <span class="pre">-c</span> <span class="pre">198.51.100.2</span> <span class="pre">-u</span> <span class="pre">-b</span> <span class="pre">50M</span> <span class="pre">-t</span> <span class="pre">15</span></code>。再以低于10 Mbit/s的速率发送，并比较撤销策略后的同一方向。记录接收端速率，不能用发送速率替代。</p>
 <section id="id4">
-<h3>对应配置的当前版本实测结果<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<h3>实测结果<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>以下回显取自旧版验收。本页配置使用当前 ACL 语法，匹配范围仍是 IPv4 UDP 目的端口 5201。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display traffic classifier user-defined WEB-CLASS
 User Defined Classifier Information:
     Classifier: WEB-CLASS
@@ -3412,7 +3413,7 @@ User Defined Traffic Policy Information:
 <li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
 <li><a class="reference internal" href="#id2">完整配置</a></li>
 <li><a class="reference internal" href="#id3">查询与业务验证</a><ul>
-<li><a class="reference internal" href="#id4">对应配置的当前版本实测结果</a></li>
+<li><a class="reference internal" href="#id4">实测结果</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#id5">撤销与复查</a></li>

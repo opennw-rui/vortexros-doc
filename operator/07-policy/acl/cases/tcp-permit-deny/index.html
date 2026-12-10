@@ -3290,7 +3290,7 @@ interface Ethernet1
  ipv6 address 2001:db8:20::1 64
 #
 acl name WEB-IN advance
- rule 10 permit ip protocol tcp destination-port eq 5201
+ rule 10 permit tcp destination 0.0.0.0 255.255.255.255 destination-port eq 5201
  rule 20 deny ip
 #
 interface Ethernet0
@@ -3323,7 +3323,7 @@ timeout<span class="w"> </span><span class="m">3</span><span class="w"> </span>i
 </section>
 <section id="display">
 <h2>Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下节选对应当前版本的本页配置。</p>
+<p>以下节选来自旧版实测。本页配置使用当前语法，显式填写全匹配的 IPv4 目的地址。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display acl name WEB-IN
 acl name WEB-IN advance
  rule 10 permit tcp destination-port eq 5201

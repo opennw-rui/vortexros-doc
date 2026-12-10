@@ -3279,7 +3279,7 @@
 </section>
 <section id="id3">
 <h2>完整配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p><strong>R1</strong>：在系统视图逐层录入后执行<code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>。确认实际业务后再<code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
+<p>先按下文准备并导入前缀文件。然后在 R1 的系统视图录入配置并执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>。确认实际转发后再 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
  ipv6 enable
  ip address 192.0.2.1 255.255.255.0
@@ -3316,12 +3316,16 @@ sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </sp
 sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>replace<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">2001</span>:db8:20::1
 </pre></div>
 </div>
-<p><strong>本地前缀文件</strong>：先用SCP将以下内容保存到R1的<code class="docutils literal notranslate"><span class="pre">/vortexros/route-static-groupd/cdn-v4.txt</span></code>，再提交上面的路由组配置。每行一个前缀，文件需能被设备读取。</p>
+<p>将以下内容保存为 <code class="docutils literal notranslate"><span class="pre">cdn-v4.txt</span></code>。每行写一个 IPv4 CIDR。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>198.18.0.0/24
 198.18.1.1/32
 </pre></div>
 </div>
-<p>修改文件后执行<code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">name</span> <span class="pre">CDN</span></code>才重新读取；直接编辑文件不会自动替换活动路由。URL来源的准备和互斥关系见<a class="reference internal" href="../../"><span class="std std-doc">静态路由组</span></a>。</p>
+<p>用 SCP 将文件上传到 Level 3 管理员的 <code class="docutils literal notranslate"><span class="pre">~/route-groupd/</span></code>。在用户视图导入，再提交引用该文件的路由组配置。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>import route-group ipv4 cdn-v4.txt
+</pre></div>
+</div>
+<p>换版时，上传同名文件并再次导入。需要立即验证新列表时，执行 <code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">name</span> <span class="pre">CDN</span></code>，再核对成员和路由状态。旧版本已部署的系统目录文件可继续读取。同名受管文件导入后，路由组优先使用受管文件。URL 来源的准备见<a class="reference internal" href="../../"><span class="std std-doc">静态路由组</span></a>。</p>
 </section>
 <section id="display">
 <h2>Display实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>

@@ -3297,7 +3297,7 @@ ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span
 </div>
 <p>R1 的 IPv4 测试阶段配置：</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>acl name NAMED4 advance
- rule 10 name PROBE permit ip source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 protocol icmp icmp-type echo
+ rule 10 name PROBE permit icmp source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 icmp-type echo
 #
 interface Ethernet0
  ip address 198.18.220.1 24
@@ -3330,14 +3330,14 @@ Rule                    Packets                Bytes
 </div>
 <p>修改名称，保持其他匹配字段和动作不变：</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">acl name NAMED4 advance</span>
-<span class="w"> </span><span class="na">rule 10 name RENAMED permit ip source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 protocol icmp icmp-type echo</span>
+<span class="w"> </span><span class="na">rule 10 name RENAMED permit icmp source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 icmp-type echo</span>
 <span class="c1">#</span>
 <span class="na">return</span>
 </pre></div>
 </div>
 <p>提交后实测计数仍为 3 包、252 字节。名称变化未重建实际匹配对象。随后按名称修改动作为 deny，编号仍为 10：</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">acl name NAMED4 advance</span>
-<span class="w"> </span><span class="na">rule name RENAMED deny ip source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 protocol icmp icmp-type echo</span>
+<span class="w"> </span><span class="na">rule name RENAMED deny icmp source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 icmp-type echo</span>
 <span class="c1">#</span>
 <span class="na">return</span>
 </pre></div>
@@ -3370,7 +3370,7 @@ ACL's step is 5
 <h2>IPv6 阶段<a class="headerlink" href="#ipv6" title="Link to this heading"></a></h2>
 <p>在相同接口地址和客户端、服务器配置下，创建独立 IPv6 ACL 并绑定。此时已经解除上面的 IPv4 ACL。</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">acl name NAMED6 advance</span>
-<span class="w"> </span><span class="na">rule 10 name PROBE permit ipv6 source 2001</span><span class="o">:</span><span class="s">db8:220::2 64 destination 2001:db8:221::2 128 protocol icmpv6 icmp6-type echo</span>
+<span class="w"> </span><span class="na">rule 10 name PROBE permit icmpv6 source 2001</span><span class="o">:</span><span class="s">db8:220::2 64 destination 2001:db8:221::2 128 icmp6-type echo</span>
 <span class="c1">#</span>
 <span class="na">interface Ethernet0</span>
 <span class="w"> </span><span class="na">traffic-filter inbound acl NAMED6</span>
@@ -3387,7 +3387,7 @@ Rule                    Packets                Bytes
 10                            3                  312
 </pre></div>
 </div>
-<p>重复上面的名称修改、按名称改为 deny、按名称撤销规则及解绑操作。改为 deny 并再次发送 3 个请求后的实际回显：</p>
+<p>重复上面的名称修改、按名称改为 deny、按名称撤销规则及解绑操作。当前版本用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">acl</span> <span class="pre">name</span> <span class="pre">NAMED6</span></code> 查规则，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">acl</span> <span class="pre">name</span> <span class="pre">NAMED6</span> <span class="pre">statistics</span></code> 查计数。上方和下方的 IPv6 回显都保留了采样版本的命令格式。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display acl ipv6 name NAMED6
 Advanced IPv6 Name ACL NAMED6, 1 rules
 ACL's step is 5
