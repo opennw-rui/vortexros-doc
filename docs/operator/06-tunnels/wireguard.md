@@ -38,7 +38,7 @@ PHY up 要求 profile 和密钥就绪且隧道已启用，Protocol up 还需要�
 [查看配置案例](/examples/06-tunnels-wireguard.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
 (case-verification-06-tunnels-wireguard)=
-[更换一个 WireGuard 对端的密钥](wireguard/cases/rotate-peer-key.md)包含两条隧道同时运行时的变更顺序、双栈检查和回退步骤。
+[更换一个 WireGuard 对端的密钥](wireguard/cases/rotate-peer-key.md)说明两条隧道同时运行时如何更换密钥。案例也给出双栈检查和回退步骤。
 
 ### 通用验证
 

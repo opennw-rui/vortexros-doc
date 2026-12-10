@@ -206,7 +206,7 @@ Neighbor ID     Pri  State          Dead Time  Interface
 (section-operator-05-dynamic-routing-ospfv3-5)=
 ### 发布缺省路由
 
-边界路由器可使用 `default-route-advertise` 向本进程发布缺省路由。有本地缺省路由时才发布。使用 `always` 时无需先有本地缺省路由，配置前先确认边界路由器能转发相应流量。`cost` 范围为 0 至 16777214。`type 1` 将自治系统内部路径开销纳入选路，`type 2` 先比较外部开销。当调整发布属性时，重新指定需要保留的选项。
+边界路由器可使用 `default-route-advertise` 向本进程发布缺省路由。有本地缺省路由时才发布。使用 `always` 时无需先有本地缺省路由，配置前先确认边界路由器能转发相应流量。`cost` 范围为 0 至 16777214。`type 1` 将自治系统内部路径开销纳入选路，`type 2` 先比较外部开销。调整发布属性时，重新指定要保留的选项。
 
 下例在进程 1 发布一条 OSPFv3 缺省路由。
 
@@ -412,7 +412,7 @@ Active neighbors: 1
 
 ## 非广播点到多点
 
-当链路无法传送组播时，在已启用 OSPFv3 的三层口上配置非广播点到多点。对端地址使用同链路的 IPv6 链路本地地址，可先执行 `display ipv6 interface Ethernet0` 查询。两端使用一致的 Hello 与 Dead 定时。以下配置为 R1 的对应接口片段。对端配置同一模式和定时，静态邻居指向 R1 的 fe80::5054:ff:fe56:0。
+链路无法传送组播时，在已启用 OSPFv3 的三层口上配置非广播点到多点。对端地址使用同链路的 IPv6 链路本地地址，可先执行 `display ipv6 interface Ethernet0` 查询。两端使用一致的 Hello 与 Dead 定时。以下配置为 R1 的对应接口片段。对端配置同一模式和定时，静态邻居指向 R1 的 fe80::5054:ff:fe56:0。
 
 ```vortexros-config
 interface Ethernet 0
