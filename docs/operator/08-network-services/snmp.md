@@ -34,6 +34,8 @@ SNMP 可用只读轮询查询设备信息，并支持通知。v3 支持 authPriv
 | Trap / Inform | 主动通知事件。Inform 要求接收端确认。在通知接收端核对实际收到的事件。 |
 | 计数与速率 | 设备返回累计计数，网管按时间差计算速率。重启或计数不连续后不能继续按旧差值计算。 |
 
+Level 2 管理员查询 `display snmp-agent community` 和 `display snmp-agent target-host` 时，设备会隐藏 v2c 团体名。目标地址、端口、版本和 v3 用户名仍可查询。Running 和 Candidate 的回显对 Level 2 同样隐藏 v2c 团体名及 v3 密码，候选差异只提示凭据发生变化。具备 Level 3 权限的管理员可查看完整回显。
+
 优先查询 64 位字节计数，并在两次采样之间发送指定方向的业务。修改描述后，比较设备返回的 ifIndex、ifName 和 ifAlias。设备查询已更新而监控图表仍显示旧描述时，检查网管发现规则的刷新周期。
 
 接口以 `ifIndex` 标识，`ifName` 是接口名，`ifAlias` 是接口描述。修改或撤销 `description` 只更新 `ifAlias`。监控发现使用 `ifIndex` 关联计数，使用 `ifName` 和 `ifAlias` 标注图表。
@@ -50,6 +52,13 @@ SNMP 可用只读轮询查询设备信息，并支持通知。v3 支持 authPriv
 | Vbdif | 1–16777215 | 10,000,000 + 接口号 |
 | 显式子接口 | 1–9999 | 1,000,000 + 父口槽位 × 10,000 + 子接口号。Ethernet 槽位取接口号，Eth-Trunk 槽位取 256 + 接口号 |
 | LCP 诊断行 | 由产品接口对应 | 100,000,000 + 产品接口索引 |
+
+(snmp-vlan-counters)=
+### VLAN 与 Vlanif 计数
+
+启用{ref}`VLAN 统计 <vlan-traffic-statistics>`并取得 VPP 样本后，网管可读到 `VLAN<VID>` 二层接口行，`ifType` 为 `l2vlan(135)`。该行的 `ifHCInOctets` 和 `ifHCOutOctets` 与 `display vlan VID statistics` 使用同一份成员累计字节数。以 VLAN 100 为例，二层行的索引是 `10100`，`Vlanif100` 三层接口的索引是 `20100`。
+
+端口成员变化及重建后，同一 VLAN 的统计索引保持不变。关闭 VLAN 统计后，下一次有效采样移除二层行。核对业务流量时，按监控目标选择二层 VLAN 或三层 Vlanif 的 OID 实例。
 
 ### 核对网管接口发现
 

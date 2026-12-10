@@ -21,6 +21,8 @@ nav_feature: true
 
 按桥域转发的 MAC 表可显示动态学习与静态条目。可全局调整动态 MAC 老化时间。
 
+VPP 数据面的全局动态 MAC 学习上限默认是 102,400 条。在 `dataplane` 视图用 `mac-address learn-limit NUMBER` 覆盖默认值。提交并保存后，在维护窗口用 `reset dataplane` 激活。`undo mac-address learn-limit` 恢复默认。全局限额与各桥域的学习上限共同生效。
+
 <span id="examples"></span>
 
 (section-operator-03-interfaces-l2-mac-table-3)=

@@ -17,13 +17,13 @@ R1 的 Ethernet0 面向客户端，Ethernet1 面向服务器；两端终端各�
 | R1 Ethernet1 | 198.18.221.1/24 | 2001:db8:221::1/64 | 同上 |
 | 服务器 Ethernet0 | 198.18.221.2/24、.3/24、.4/24 | 2001:db8:221::2/64、::3/64、::4/64 | 198.18.221.1 / 2001:db8:221::1 |
 
-本例先挂 IPv4 ACL，撤销后再挂 IPv6 ACL；同一接口同一方向不是同时绑定两份 ACL。需要双栈联合过滤时，按设备支持的实际绑定方式设计。
+本例先挂 IPv4 ACL，撤销后再挂 IPv6 ACL。同一接口方向需要同时过滤 IPv4 和 IPv6 时，把两族规则配置在同一个具名 ACL 中。
 
 ## 完整配置
 
 R1 的接口及两份 ACL：
 
-```cfg
+```vortexros-config
 interface Ethernet0
  ip address 198.18.220.1 255.255.255.0
  ipv6 enable
@@ -35,12 +35,12 @@ interface Ethernet1
  ipv6 address 2001:db8:221::1 64
 #
 acl name R22-IN4 advance
- rule 5 permit ip destination 198.18.221.2 0 protocol icmp icmp-type echo
- rule 10 deny ip destination 198.18.221.3 0 protocol icmp icmp-type echo
+ rule 5 permit icmp destination 198.18.221.2 0 icmp-type echo
+ rule 10 deny icmp destination 198.18.221.3 0 icmp-type echo
 #
 acl name R22-IN6 advance
- rule 5 permit ipv6 destination 2001:db8:221::2 protocol icmpv6 icmp6-type echo
- rule 10 deny ipv6 destination 2001:db8:221::3 protocol icmpv6 icmp6-type echo
+ rule 5 permit icmpv6 destination 2001:db8:221::2 128 icmp6-type echo
+ rule 10 deny icmpv6 destination 2001:db8:221::3 128 icmp6-type echo
 #
 return
 ```
@@ -146,7 +146,14 @@ ping -6 -n -c 3 -i 0.1 -W 1 2001:db8:221::3
 ping -6 -n -c 4 -i 0.1 -W 1 2001:db8:221::4
 ```
 
-实测同样为 5 发 5 收、3 发 0 收、4 发 4 收。实际查询：
+实测同样为 5 发 5 收、3 发 0 收、4 发 4 收。当前版本使用统一的具名 ACL 查询。
+
+```vortexros-cli
+display acl name R22-IN6
+display acl name R22-IN6 statistics
+```
+
+以下实测回显保留采样版本的 IPv6 查询格式。
 
 ```text
 <VortexROS> display acl ipv6 name R22-IN6

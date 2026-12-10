@@ -189,6 +189,8 @@ Dataplane interfaces
 
 卸载选项依网卡和活动驱动而异。调整 MTU、端口模式和硬件卸载前先核对对端及当前管理链路。
 
+迁移旧 CFG 时，把 `interface user-defined` 开头的旧物理口配置改为普通 `interface` 配置。先确认相应物理口已可见，再加载配置。端口交还 Linux 后，按实际归属核对 PHY 设置。DPDK 激活失败回退后，用 `display dataplane interfaces` 核对旧端口与驱动是否恢复，并复测业务。
+
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-03-interfaces-l2-physical-interfaces">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>

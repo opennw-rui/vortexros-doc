@@ -34,7 +34,7 @@ R1 的 IPv4 测试阶段配置：
 
 ```vortexros-config
 acl name NAMED4 advance
- rule 10 name PROBE permit ip source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 protocol icmp icmp-type echo
+ rule 10 name PROBE permit icmp source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 icmp-type echo
 #
 interface Ethernet0
  ip address 198.18.220.1 24
@@ -71,7 +71,7 @@ Rule                    Packets                Bytes
 
 ```cfg
 acl name NAMED4 advance
- rule 10 name RENAMED permit ip source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 protocol icmp icmp-type echo
+ rule 10 name RENAMED permit icmp source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 icmp-type echo
 #
 return
 ```
@@ -80,7 +80,7 @@ return
 
 ```cfg
 acl name NAMED4 advance
- rule name RENAMED deny ip source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 protocol icmp icmp-type echo
+ rule name RENAMED deny icmp source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 icmp-type echo
 #
 return
 ```
@@ -120,7 +120,7 @@ return
 
 ```cfg
 acl name NAMED6 advance
- rule 10 name PROBE permit ipv6 source 2001:db8:220::2 64 destination 2001:db8:221::2 128 protocol icmpv6 icmp6-type echo
+ rule 10 name PROBE permit icmpv6 source 2001:db8:220::2 64 destination 2001:db8:221::2 128 icmp6-type echo
 #
 interface Ethernet0
  traffic-filter inbound acl NAMED6
@@ -139,7 +139,7 @@ Rule                    Packets                Bytes
 10                            3                  312
 ```
 
-重复上面的名称修改、按名称改为 deny、按名称撤销规则及解绑操作。改为 deny 并再次发送 3 个请求后的实际回显：
+重复上面的名称修改、按名称改为 deny、按名称撤销规则及解绑操作。当前版本用 `display acl name NAMED6` 查规则，用 `display acl name NAMED6 statistics` 查计数。上方和下方的 IPv6 回显都保留了采样版本的命令格式。
 
 ```text
 <VortexROS> display acl ipv6 name NAMED6

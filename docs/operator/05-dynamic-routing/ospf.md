@@ -518,7 +518,9 @@ undo ospf 1
 commit
 ```
 
-撤销接口激活只影响该接口；删除进程会撤销该进程的全部邻居和路由。
+撤销接口激活只影响该接口。删除进程会撤销该进程的全部邻居和路由。
+
+在用户视图执行 `reset ospf 1 process` 可重置进程 1。该操作仅在整机已提交配置中只有一个 OSPFv2 进程时可用。设备同时配置公网和具名 VPN 的 OSPFv2 进程，或配置多个具名进程时，会拒绝重置。操作前查看 Running 中的进程数量，操作后用 `display ospf peer` 核对邻接恢复。
 
 (ospfv2-adjacency-logs)=
 ## 邻接日志
@@ -531,7 +533,7 @@ commit
 | `log-adjacency-changes` 或 `undo log-adjacency-changes detail` | 记录邻居进入 Full 和状态回退。 |
 | `undo log-adjacency-changes` | 关闭该进程的邻接状态日志。 |
 
-使用 `display ospf peer` 查询当前状态，用 `display logbuffer service ospf` 查看状态变化的时间、接口、邻居 ID 和原因。配置中没有日志设置行时，使用默认详细模式。
+使用 `display ospf peer` 查询当前状态，用 `display logbuffer service ospf` 查看状态变化的时间、接口、邻居 ID 和原因。配置中没有日志设置行时，使用默认详细模式。正常 DBD 交换和 LSA 调度记录可在原始 journal 中查看。邻接状态、回退原因和协议故障仍可从日志中心查看。
 
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-05-dynamic-routing-ospf">配置准备</a></p>

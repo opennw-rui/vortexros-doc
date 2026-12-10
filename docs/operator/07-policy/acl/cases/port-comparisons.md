@@ -6,7 +6,7 @@
 
 在隔离测试网络中，客户端经过 R1 到服务器。R1 的两个接口均为三层口。客户端以源端口 30000、30001、30002，分别向服务器的 UDP 端口 40000、40001、40002 发送请求，每个源、目的端口组合发送 3 个，共 27 个。服务器提供 UDP 回应服务，测试端能指定源端口并核对响应。
 
-本例用宽范围的 UDP 规则验证比较符，不用于直接复制到承载其他 UDP 业务的接口。实际部署应按业务补充源、目的地址范围。
+本例显式匹配对应地址族的全部目的地址，以便单独观察端口比较。实际部署按业务指定源或目的地址范围。
 
 ## 两端配置
 
@@ -34,9 +34,9 @@ ip -6 route add default via 2001:db8:221::1
 
 R1 的 IPv4 测试阶段配置：
 
-```cfg
+```vortexros-config
 acl name PORTS4 advance
- rule 10 name PORT-MATCH deny ip protocol udp destination-port gt 40001
+ rule 10 name PORT-MATCH deny udp destination 0.0.0.0 255.255.255.255 destination-port gt 40001
 #
 interface Ethernet0
  ip address 198.18.220.1 24
@@ -71,7 +71,7 @@ Rule                    Packets                Bytes
 
 ```cfg
 acl name PORTS4 advance
- rule 10 name PORT-MATCH deny ip protocol udp destination-port neq 40001
+ rule 10 name PORT-MATCH deny udp destination 0.0.0.0 255.255.255.255 destination-port neq 40001
 #
 return
 ```
@@ -100,7 +100,7 @@ interface Ethernet0
 undo acl name PORTS4
 #
 acl name PORTS6 advance
- rule 10 name PORT-MATCH deny ipv6 protocol udp source-port neq 30001 destination-port neq 40001
+ rule 10 name PORT-MATCH deny udp destination :: 0 source-port neq 30001 destination-port neq 40001
 #
 interface Ethernet0
  traffic-filter inbound acl PORTS6
@@ -108,7 +108,7 @@ interface Ethernet0
 return
 ```
 
-源端口和目的端口条件取交集。只有源端口不是 30001，且目的端口不是 40001 的四个组合被拒绝，共 12 个请求；其余 15 个请求全部收到响应。
+源端口和目的端口条件取交集。只有源端口不是 30001，且目的端口不是 40001 的四个组合被拒绝，共 12 个请求。其余 15 个请求全部收到响应。当前版本用 `display acl name PORTS6 statistics` 查询。以下回显保留采样版本的命令格式。
 
 ```text
 <VortexROS> display acl ipv6 name PORTS6 statistics
@@ -132,7 +132,7 @@ interface Ethernet0
 undo acl name PORTS6
 #
 acl name TCPPORTS4 advance
- rule 10 name CONNECT deny ip protocol tcp source-port neq 30001 destination-port neq 40001
+ rule 10 name CONNECT deny tcp destination 0.0.0.0 255.255.255.255 source-port neq 30001 destination-port neq 40001
 #
 interface Ethernet0
  traffic-filter inbound acl TCPPORTS4
@@ -155,7 +155,7 @@ Rule                    Packets                Bytes
 
 ```cfg
 acl name TCPPORTS4 advance
- rule 10 name CONNECT deny ip protocol tcp source-port neq 30001 destination-port neq 40001 tcp-flag established
+ rule 10 name CONNECT deny tcp destination 0.0.0.0 255.255.255.255 source-port neq 30001 destination-port neq 40001 tcp-flag established
 #
 return
 ```
@@ -171,7 +171,7 @@ Rule                    Packets                Bytes
 10                           36                 2112
 ```
 
-计数以报文为单位，包含匹配的 ACK、RST 和数据报文。IPv6 使用 `acl name TCPPORTS6 advance` 创建 ACL，规则用 `deny ipv6 protocol tcp`，沿用相同的端口条件。允许和拒绝的实测结果与 IPv4 一致。保存、加载后结果相同。`established` 匹配 TCP 标志，有状态过滤使用连接跟踪。
+计数以报文为单位，包含匹配的 ACK、RST 和数据报文。IPv6 使用 `acl name TCPPORTS6 advance` 创建 ACL，规则用 `deny tcp destination :: 0`，沿用相同的端口条件。允许和拒绝的实测结果与 IPv4 一致。保存、加载后结果相同。`established` 匹配 TCP 标志，有状态过滤使用连接跟踪。
 
 ## 撤销与注意事项
 

@@ -30,7 +30,7 @@ IP-in-IP 用 IP 包封装另一个 IP 包，连接跨底层网络的三层网段
 | `dual-stack-ipv4` | IPv4 和 IPv6 | IPv4 |
 | `dual-stack-ipv6` | IPv4 和 IPv6 | IPv6 |
 
-与 [GRE Tunnel](gre.md) 一样，外层端点不完整时显示 `^down`。PHY up 要求隧道已启用且本端有可用的底层转发路径。Protocol up 还要求内层地址有效。
+与 [GRE Tunnel](gre.md) 一样，外层端点不完整时显示 `^down`。PHY up 要求隧道已启用且底层目的地址存在可用的最终转发路径。路径转入另一张表时，继续在目标表核对。Protocol up 还要求内层地址有效。
 
 <span id="examples"></span>
 

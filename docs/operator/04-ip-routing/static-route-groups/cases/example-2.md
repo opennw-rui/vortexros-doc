@@ -12,7 +12,7 @@ R1的Ethernet0连接终端A，Ethernet1连接终端B或服务器。R1已按[数�
 
 ## 完整配置
 
-**R1**：在系统视图逐层录入后执行`commit`、`return`。确认实际业务后再`save`。
+先按下文准备并导入前缀文件。然后在 R1 的系统视图录入配置并执行 `commit`、`return`。确认实际转发后再 `save`。
 
 ```vortexros-config
 interface Ethernet0
@@ -55,14 +55,20 @@ sudo ip route replace default via 198.51.100.1
 sudo ip -6 route replace default via 2001:db8:20::1
 ```
 
-**本地前缀文件**：先用SCP将以下内容保存到R1的`/vortexros/route-static-groupd/cdn-v4.txt`，再提交上面的路由组配置。每行一个前缀，文件需能被设备读取。
+将以下内容保存为 `cdn-v4.txt`。每行写一个 IPv4 CIDR。
 
 ```text
 198.18.0.0/24
 198.18.1.1/32
 ```
 
-修改文件后执行`reset route-static group name CDN`才重新读取；直接编辑文件不会自动替换活动路由。URL来源的准备和互斥关系见[静态路由组](../../static-route-groups.md)。
+用 SCP 将文件上传到 Level 3 管理员的 `~/route-groupd/`。在用户视图导入，再提交引用该文件的路由组配置。
+
+```vortexros-cli
+import route-group ipv4 cdn-v4.txt
+```
+
+换版时，上传同名文件并再次导入。需要立即验证新列表时，执行 `reset route-static group name CDN`，再核对成员和路由状态。旧版本已部署的系统目录文件可继续读取。同名受管文件导入后，路由组优先使用受管文件。URL 来源的准备见[静态路由组](../../static-route-groups.md)。
 
 ## Display实测结果
 

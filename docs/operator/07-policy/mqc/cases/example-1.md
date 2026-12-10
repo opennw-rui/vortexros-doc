@@ -26,7 +26,7 @@ interface Ethernet1
  ipv6 address 2001:db8:20::1 64
 #
 acl name WEB-IN advance
- rule 10 permit ip protocol udp destination-port eq 5201
+ rule 10 permit udp destination 0.0.0.0 255.255.255.255 destination-port eq 5201
 #
 traffic classifier WEB-CLASS operator and
  if-match acl WEB-IN
@@ -77,7 +77,9 @@ UDP/5201 的接收速率应受到10 Mbit/s限制；TCP控制连接和其他未�
 
 
 
-### 对应配置的当前版本实测结果
+### 实测结果
+
+以下回显取自旧版验收。本页配置使用当前 ACL 语法，匹配范围仍是 IPv4 UDP 目的端口 5201。
 
 ```text
 <VortexROS> display traffic classifier user-defined WEB-CLASS

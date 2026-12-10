@@ -1,6 +1,6 @@
 # VortexROS 用户手册
 
-本手册适用于 VortexROS `v0.1.0-dev` RC2。按业务功能查看原理、完整配置、实际查询结果和撤销方法。
+本手册的配置命令以 VortexROS `v0.1.0-dev` 开发分支为准。实测回显保留采样镜像的格式。使用 RC2 r8 等已签名镜像时，先用 `display version` 和命令的 `?` 核对实际支持的写法。升级前按[目标镜像检查](installation/software-upgrade.md)验证启动配置。
 
 ## 开始使用
 

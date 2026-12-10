@@ -54,7 +54,16 @@ Warning: The destination address and mask of the configured static route mismatc
 (case-conditions-04-ip-routing-static-routes)=
 ### 配置条件
 
-确认下一跳在正确的路由表内可达。使用跨 VPN 下一跳时先创建相应 VPN。
+下一跳默认在目的路由所属的表内解析。公网静态路由直接写下一跳即可。目的路由在 `BLUE`、下一跳在公网表时，在下一跳前加 `vpn-instance default`。先创建涉及的具名 VPN，并确认网关在所选表内可达。
+
+```cfg
+ip route-static 198.51.100.0 24 192.0.2.1
+ip route-static vpn-instance BLUE 198.51.100.0 24 vpn-instance default 192.0.2.1
+```
+
+`default` 是公网表。用户创建名为 `public` 的 VPN 时，用 `vpn-instance public` 引用该实例。IPv6 链路本地下一跳必须同时指定出接口。`description` 放在命令末尾，后续文字全部作为描述。
+
+撤销普通静态路由时，只指定目的表和前缀会删除该前缀的所有普通静态路径。只撤销其中一条时，带上该路径的下一跳、出接口和下一跳 VPN 中实际配置的字段。显式指定与目的表相同的下一跳 VPN 时，还要给出下一跳或出接口。撤销命令只填写路径身份，不带 `tag`、`preference` 或 `description`。
 
 [查看配置案例](/examples/04-ip-routing-static-routes.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 

@@ -67,6 +67,8 @@ display nat-policy statistics
 display nat-policy sessions
 ```
 
+在 `display nat-policy sessions protocol` 后可以按 `tcp`、`udp`、`icmp`、`sctp` 或协议号 `0–255` 过滤。此处匹配会话原始方向的协议。
+
 发起匹配业务后，预期命中规则的计数增加，连接建立时可看到会话的原始与转换后地址、端口。源转换时从目的端确认看到的源值。目的转换时从服务端确认报文到达实际监听地址和端口。另用一条不命中该规则的流量核对边界。
 
 <span id="observed"></span>

@@ -44,21 +44,21 @@ ACL 规则按顺序匹配。绑定至接口方向或给其它策略引用后才�
 
 ### 规则编号、名称和地址写法
 
-规则编号范围为 0～4294967294。未指定编号时按步长 5 自动分配。名称在同一 ACL 内唯一；使用名称修改规则时保留原编号，使用编号修改已有具名规则时保留名称。删除可按编号或名称进行。
+规则编号范围为 0～4294967294。未指定编号时按步长 5 自动分配。名称在同一 ACL 内唯一。使用名称修改规则时保留原编号，使用编号修改已有具名规则时保留名称。删除可按编号或名称进行。
 
 ```vortexros-config
 acl name EDGE advance
- rule 10 name HTTPS permit ip source 192.0.2.0 0.0.0.255 destination 198.51.100.10 0 protocol tcp destination-port eq 443
- rule 20 permit ipv6 source 2001:db8:10:: 64 protocol tcp destination-port eq 443
+ rule 10 name HTTPS permit tcp source 192.0.2.0 0.0.0.255 destination 198.51.100.10 0 destination-port eq 443
+ rule 20 permit tcp source 2001:db8:10:: 64 destination-port eq 443
  rule 30 permit icmpv6 icmp6-type packet-too-big
- rule 40 permit gre source 2001:db8:20::/64
+ rule 40 permit gre source 2001:db8:20:: 64
 #
 return
 ```
 
-IPv4 地址可用地址加掩码长度、CIDR 或连续反掩码。以源地址为例，`source 198.18.220.2 24`、`source 198.18.220.2/24` 和 `source 198.18.220.2 0.0.0.255` 均可使用。用 `display this` 查看时，三种输入统一显示为地址和连续反掩码。`0` 和 `0.0.0.0` 都匹配单个主机。IPv6 地址可用 `2001:db8:10:: 64` 或 `2001:db8:10::/64`。保存和回显统一使用地址加前缀长度。
+IPv4 地址可用地址加连续反掩码，例如 `source 198.18.220.2 0.0.0.255`，也可写成 `source 198.18.220.2 24`。`0` 和 `0.0.0.0` 都匹配单个主机。直接指定协议的规则还可输入 IPv4 CIDR。`permit ip` 和 `deny ip` 的地址参数使用独立掩码或长度。保存和回显使用原 IPv4 地址加反掩码。IPv6 地址可输入 `2001:db8:10:: 64` 或 `2001:db8:10::/64`，保存和回显使用地址加前缀长度。
 
-`permit ip` 和 `permit ipv6` 分别选择 IPv4、IPv6，可跟 `protocol` 和具体协议。直接写 `permit icmp` 或 `permit icmpv6` 时，协议确定地址族。对 GRE、TCP、UDP 等两族均可承载的协议，可以从源或目的地址判断地址族。两边都是 `any` 或省略时，写出地址族，例如 `permit ip protocol gre`。源和目的必须同族。
+`permit ip` 和 `permit ipv6` 分别匹配对应地址族，可按源或目的地址缩小范围。按协议匹配时，在 `permit` 或 `deny` 后直接写协议名或协议号。ICMP 和 ICMPv6 自带地址族。TCP、UDP 和 GRE 等双栈协议需要至少一个能确定地址族的地址条件。只按端口或协议匹配全族时，可用 `destination 0.0.0.0 255.255.255.255` 指定 IPv4，或用 `destination :: 0` 指定 IPv6。源和目的必须同族。
 
 ```cfg
 acl name EDGE advance
@@ -181,13 +181,13 @@ ACL仅创建、未绑定接口时不会过滤接口流量。未命中不记作�
 
 ```text
 acl name BLOCK-TELNET advance
- rule 10 deny ip protocol tcp destination-port eq 23
+ rule 10 deny tcp destination 0.0.0.0 255.255.255.255 destination-port eq 23
 ```
 
 如果需要白名单，在允许规则之后显式配置`deny ip`；IPv6 ACL使用`deny ipv6`。
 上例WEB-IN的`rule 20 deny ip`保证未被允许的IPv4流量仍会丢弃。
 接口白名单应按地址族显式配置末尾拒绝规则。未命中的流量继续执行后续处理。
-已有显式permit/deny规则保持原作用，升级不会自动改写用户规则。
+从 r8 等旧镜像迁移到当前开发分支前，先改写 CFG 中带 `ip protocol` 或 `ipv6 protocol` 的 ACL 规则，再用目标版本校验整份 CFG。设备不会自动改写已有规则。
 
 ```vortexros-cli
 display acl name WEB-IN

@@ -32,7 +32,7 @@ nav_feature: true
 (case-conditions-02-system-services-licensing)=
 ### 配置条件
 
-使用具备权限的管理账户。准备可在本机读写的文件路径，保留现有设备配置。
+使用 Level 3 管理员导出申请或安装授权。准备该账号可写的导出路径，保留现有设备配置。
 
 (section-operator-02-system-services-licensing-5)=
 ### 配置步骤
@@ -51,7 +51,7 @@ import license router01.vlic
 
 只有 Console 可用时，可以在管理终端将签发的 `.vlic` 文件编码成一行标准 Base64。设备端在用户视图执行 `license import terminal`，粘贴该行并按回车，输入期间无回显。按 Ctrl+C 可取消。也可用 `license import terminal base64 DATA` 一次输入，替换 `DATA` 为实际内容。这种写法在输入时可见，历史记录使用占位符。
 
-设备到期后，本地 Level 3 管理员仍可进入受限 CLI 执行导入。签名、设备绑定或有效期验证失败时，设备保留已有授权。导入成功后执行 `display license`，核对 `License status` 和 `Configuration access`。
+设备到期后，Level 3 管理员仍可从用户视图导出申请，并通过文件或终端导入新的授权。签名、设备绑定或有效期验证失败时，设备保留已有授权。导入成功后执行 `display license`，核对 `License status` 和 `Configuration access`。
 
 [通过 Console 续期](licensing/cases/terminal-import.md)给出编码、实际取消与错误授权回显，以及续期核对步骤。
 
@@ -64,7 +64,7 @@ display license
 
 核对设备当前的授权状态与有效期。申请和授权文件名以实际路径为准。
 
-显式指定无后缀的文件名 `manual-request` 时，导出路径以 `manual-request.vreq` 结尾。导出与导入的相对文件名均以登录账号主目录为准；再次执行相同名称的导出会报告文件已存在。完整 Node ID 保留在请求内容中。
+显式指定无后缀的文件名 `manual-request` 时，导出路径以 `manual-request.vreq` 结尾。导出的相对路径以登录账号主目录为准。导入文件时填写 `~/license/` 中的 `.vlic` 文件名。再次用同一名称导出时，设备会报告文件已存在。完整 Node ID 保留在请求内容中。
 
 下面是普通管理员导出的实际回显节选，文件名以本机实际编号为准：
 
@@ -73,7 +73,7 @@ display license
 Info: License request exported to /home/vortexros/vortexros-1cf177718a2c81ea.vreq.
 ```
 
-本例同时通过同一用户的传统 SCP 下载、上传及返回授权导入；内部授权目录的属主和权限保持原样。旧案例中已有的受保护目录路径保留其原始回显，新操作使用上面的用户主目录流程。
+同一账号可经 SCP 下载请求文件，再把签发的授权文件上传到自己的 `~/license/`。旧版实测回显中的系统授权目录用于识别历史记录。
 
 <span id="observed"></span>
 
@@ -105,4 +105,4 @@ Configuration access : enabled
 
 [导出授权申请并识别错误的导入文件](licensing/cases/license-request-validation.md)
 
-[有效离线授权导入](license/cases/signed-import.md)补充请求、签发方交付、受保护目录中转和实际导入状态。
+[有效离线授权导入](license/cases/signed-import.md)展示申请、授权文件上传和导入后的状态。

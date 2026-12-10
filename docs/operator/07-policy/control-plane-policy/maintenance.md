@@ -17,4 +17,6 @@ nav_feature: true
 
 定时恢复使用当前已提交的配置。误配导致管理连接被拒绝时，从独立 Console 修正并重新提交，再按地址族新建连接验证。
 
-`nft list ruleset` 中名称以 `policy_` 开头的空链用于标识受管策略版本，可保留。用 `display control-plane policy` 查看已配置的规则和统计。
+普通 Debian 软件包依赖 `nftables >= 1.1.3`。使用签名镜像时沿用镜像自带的版本。排查 AH 或 Link 策略前，可用 `nft --version` 核对实际版本。
+
+`nft list ruleset` 中名称以 `policy_` 开头的空链用于标识受管策略版本。删除显式 NAT 链的最后一条规则后，已配置的空链仍保留挂接点。用 `display control-plane policy` 查配置和统计，复测 NAT 时发起新连接，已有连接可能仍使用原映射。

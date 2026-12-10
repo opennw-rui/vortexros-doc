@@ -43,7 +43,9 @@ display route-static group name CDN verbose
 display ip routing-table group name CDN verbose
 ```
 
-确认组内的前缀数量、数据来源和刷新状态。具名 VPN 中省略下一跳 VPN 时继承目的 VPN。查看[具名 VPN 内的路由组路径诊断](static-route-groups/cases/vpn-ecmp-partial.md)，对照路由组反馈和实际安装的路径。检查相关路由是否使用预期的下一跳，随后测试一个新增前缀和一个已撤销前缀。
+确认组内的前缀数量、数据来源和刷新状态。同表下一跳可直接配置。具名 VPN 中的路由若要通过公网表解析下一跳，用 `vpn-instance default` 显式指定。撤销组绑定时填写原绑定的目的 VPN、下一跳 VPN、下一跳及出接口中已配置的字段，省略 `description`、`tag` 和 `preference`。
+
+`pending` 表示当前列表或绑定还在等待发布确认。`Apply`、`Install` 和 `Fail` 可能显示未知，确认后再按实际安装量判断。`partial` 的定位示例见[具名 VPN 内的路由组路径诊断](static-route-groups/cases/vpn-ecmp-partial.md)。检查下一跳后，分别探测一个新增前缀和一个已撤销前缀。
 
 <span id="observed"></span>
 
@@ -78,7 +80,9 @@ display ip routing-table group name CDN verbose
 (section-operator-04-ip-routing-static-route-groups-4)=
 ## 注意事项
 
-刷新文件或 URL 前检查列表内容和大小。与现有普通路由共存时，核对下一跳、优先级和 Tag 是否兼容。
+手工成员和外部成员合并去重后，每组最多 100,000 个前缀。混用地址族会报告首个错误行。刷新遇到超限或同一目的 VPN 的转发归属冲突时，设备拒绝本次变更，保留上次已生效的列表和路由。批量刷新校验失败时，整批保留原结果。
+
+IPv4 和 IPv6 的刷新各用对应命令。`name GROUP` 刷新单组，`all` 刷新该地址族的全部组，两者择一。
 
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-04-ip-routing-static-route-groups">配置准备</a></p>

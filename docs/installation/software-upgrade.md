@@ -36,6 +36,11 @@ nav_feature: true
 
 用 SCP 上传前，先启用对应账户和服务。导入后按受管文件名选择归档。参见{ref}`系统软件交换目录 <image-exchange-directory>`。
 
+(license-authority-change)=
+### 核对目标镜像的授权发行方
+
+目标镜像更换设备授权发行方公钥时，按[首次安装](03-install-vortexros.md)流程从空盘安装。用新系统导出设备申请，再向新发行方取得授权。原发行方下的请求和授权文件不能用于切换后的系统。
+
 (fixed-interface-and-cfg-check)=
 ### 用目标镜像核对启动配置
 

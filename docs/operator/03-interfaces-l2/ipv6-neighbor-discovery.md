@@ -63,6 +63,8 @@ display ipv6 neighbors interface Vlanif10
 
 在开发镜像的三节点 IPv6 拓扑上验证静态邻居可通过配置添加和撤销。与动态项区分时，应核对目标 IPv6、链路层地址、接口及条目来源，再从相应接口发包确认。
 
+原生 Linux 接口或 LCP TAP 被管理关闭时，静态 IPv6 邻居配置会保留，内核条目会撤下。接口恢复后，设备重新下发该接口已提交的邻居。复查时核对邻居的 IPv6 地址、MAC 和静态类型，并发包确认连通。
+
 <span id="precautions"></span>
 
 (section-operator-03-interfaces-l2-ipv6-neighbor-discovery-4)=
