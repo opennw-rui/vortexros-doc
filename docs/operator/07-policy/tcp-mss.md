@@ -10,7 +10,7 @@ nav_feature: true
 
 <span id="overview"></span>
 
-当三层路径中存在封装开销时，TCP MSS 调整可限制握手协商的报文段大小。
+三层路径存在封装开销时，可以调整 TCP MSS，限制握手协商的报文段大小。
 
 <span id="principles"></span>
 

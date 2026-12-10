@@ -53,7 +53,7 @@ H 的下限和上限均为 1–4294967295，四种消息范围不能重叠。Pro
 
 ### 对接 1.0 / Legacy
 
-在一个新建的 Profile 上配置双方一致的固定 Header 和 S1/S2。例如，对端 `H1 = 100` 对应本机 `header init 100 100`，不是 `header init 100`。
+新建 Profile，配置固定 Header 和 S1/S2。两端使用相同的值。例如，对端 `H1 = 100` 对应本机 `header init 100 100`，不是 `header init 100`。
 
 ```vortexros-config
 amneziawg profile LEGACY

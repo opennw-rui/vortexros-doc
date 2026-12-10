@@ -38,7 +38,7 @@ prerouting/postrouting 还需要支持 [Linux NAT](linux-nat.md) 的软件。使
 
 ## 规则顺序、限速与统计
 
-链内规则按编号升序执行。使用链视图的 `rule 30 renumber 50` 移动规则；匹配、动作、名称和计数开关一起移动，编号 50 已存在时拒绝覆盖。改号后的计数作为新规则重新开始，其他未改动规则保留原计数。
+链内规则按编号升序执行。在链视图用 `rule 30 renumber 50` 改号。编号 50 已存在时，设备拒绝覆盖。改号成功后，匹配条件、动作、名称和计数开关随规则移到新编号。改号规则重新计数，其他规则保留原计数。
 
 除按 bit rate 限速外，还可使用 `action limit 100 pps burst 200` 按包限速。使用 `statistic enable` 启用统计。Link 的动作支持 permit、drop、limit；IPv4/IPv6 过滤还支持 reject。
 
