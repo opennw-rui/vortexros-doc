@@ -3269,7 +3269,7 @@
   <section id="vortexros">
 <h1>VortexROS 全命令参考<a class="headerlink" href="#vortexros" title="Link to this heading"></a></h1>
 <p>本页列出当前版本实际提供的CLI。每条命令路径只出现一次；同一命令在不同视图中的合法写法会合并展示。配置命令先保存在当前登录会话中，执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code> 成功后生效；显示命令不会改变设备配置。</p>
-<p>本参考包含 <strong>1280</strong> 条规范命令路径。</p>
+<p>本参考包含 <strong>1276</strong> 条规范命令路径。</p>
 <section id="id1">
 <h2>阅读说明<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -3323,13 +3323,27 @@
 </li>
 </ul>
 </section>
+<section id="import-configuration">
+<h3><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">configuration</span></code><a class="headerlink" href="#import-configuration" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：即时运维命令</p></li>
+<li><p>执行效果：立即执行受权限控制的运维动作，不写入配置。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code></p></li>
+<li><p>CLI 帮助：import a CFG from the current user's config inbox</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>import configuration FILE [sha256 HEX]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="load-configuration">
 <h3><code class="docutils literal notranslate"><span class="pre">load</span> <span class="pre">configuration</span></code><a class="headerlink" href="#load-configuration" title="Link to this heading"></a></h3>
 <ul>
 <li><p>类别：Candidate管理命令</p></li>
 <li><p>执行效果：检查配置文件并载入当前会话；执行 commit 前不会改变设备当前配置。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code></p></li>
-<li><p>CLI 帮助：parse CLI-language configuration into candidate</p></li>
+<li><p>CLI 帮助：load a managed configuration into candidate</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>load configuration FILE
 </pre></div>
@@ -3443,7 +3457,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code></p></li>
 <li><p>CLI 帮助：Select the software for the next startup</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>startup system-software { FILE | installed IMAGE-ID | backup } [discard-unsaved-aaa]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>startup system-software { package NAME | HTTPS-URL | installed IMAGE-ID | backup } [discard-unsaved-aaa]
 </pre></div>
 </div>
 </li>
@@ -3489,20 +3503,6 @@
 <li><p>CLI 帮助：Enter the local AAA configuration view</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>aaa
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="active">
-<h3><code class="docutils literal notranslate"><span class="pre">active</span></code><a class="headerlink" href="#active" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">local-user</span></code></p></li>
-<li><p>CLI 帮助：enable SSH login</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>active
 </pre></div>
 </div>
 </li>
@@ -3643,20 +3643,6 @@
 <li><p>CLI 帮助：display the current configuration</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display current-configuration [configuration TYPE [name NAME] | interface [TYPE [N]] | all]
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="display-device">
-<h3><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">device</span></code><a class="headerlink" href="#display-device" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：只读显示命令</p></li>
-<li><p>执行效果：显示平台与 CPU 型号，或查询风扇和电源。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
-<li><p>CLI 帮助：display device hardware</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display device [fan | power]
 </pre></div>
 </div>
 </li>
@@ -3905,10 +3891,24 @@
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">ui-vty</span></code></p></li>
-<li><p>CLI 帮助：Close idle VTY sessions</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">ui-console0</span></code>、<code class="docutils literal notranslate"><span class="pre">ui-vty</span></code></p></li>
+<li><p>CLI 帮助：Close idle sessions on this user interface</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>idle-timeout MINUTES [SECONDS]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="import-license">
+<h3><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">license</span></code><a class="headerlink" href="#import-license" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：即时运维命令</p></li>
+<li><p>执行效果：立即执行受权限控制的运维动作，不写入配置。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code></p></li>
+<li><p>CLI 帮助：verify and install a signed license from your inbox</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>import license FILE [sha256 HEX]
 </pre></div>
 </div>
 </li>
@@ -3948,11 +3948,37 @@
 <li><p>类别：即时运维命令</p></li>
 <li><p>执行效果：立即执行受权限控制的运维动作，不写入配置。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code></p></li>
-<li><p>CLI 帮助：verify and install an offline node license</p></li>
+<li><p>CLI 帮助：verify and install an offline node license from your inbox</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>license import FILE
-license import terminal
-license import terminal base64 DATA
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>license import FILE [sha256 HEX]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="license-import-terminal">
+<h3><code class="docutils literal notranslate"><span class="pre">license</span> <span class="pre">import</span> <span class="pre">terminal</span></code><a class="headerlink" href="#license-import-terminal" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：即时运维命令</p></li>
+<li><p>执行效果：立即执行受权限控制的运维动作，不写入配置。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code></p></li>
+<li><p>CLI 帮助：Import a signed license from the terminal</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>license import terminal
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="license-import-terminal-base64">
+<h3><code class="docutils literal notranslate"><span class="pre">license</span> <span class="pre">import</span> <span class="pre">terminal</span> <span class="pre">base64</span></code><a class="headerlink" href="#license-import-terminal-base64" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：即时运维命令</p></li>
+<li><p>执行效果：立即执行受权限控制的运维动作，不写入配置。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code></p></li>
+<li><p>CLI 帮助：Import a signed license from the terminal</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>license import terminal base64 DATA
 </pre></div>
 </div>
 </li>
@@ -3981,34 +4007,6 @@ license import terminal base64 DATA
 <li><p>CLI 帮助：Create or configure a local user</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>local-user NAME [privilege level &lt;1-3&gt; | password irreversible-cipher [PASSWORD] | service-type { terminal | ssh } | state { active | block } | shell-access enable]
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="password">
-<h3><code class="docutils literal notranslate"><span class="pre">password</span></code><a class="headerlink" href="#password" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">local-user</span></code></p></li>
-<li><p>CLI 帮助：set local password</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>password [PASSWORD]
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="password-change-required">
-<h3><code class="docutils literal notranslate"><span class="pre">password</span> <span class="pre">change-required</span></code><a class="headerlink" href="#password-change-required" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">local-user</span></code></p></li>
-<li><p>CLI 帮助：require a password change on the next login</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>password change-required
 </pre></div>
 </div>
 </li>
@@ -4056,20 +4054,6 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
-<section id="role">
-<h3><code class="docutils literal notranslate"><span class="pre">role</span></code><a class="headerlink" href="#role" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">local-user</span></code></p></li>
-<li><p>CLI 帮助：set local user role</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>role {network-operator|network-admin|system-admin}
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
 <section id="rsa-peer-public-key">
 <h3><code class="docutils literal notranslate"><span class="pre">rsa</span> <span class="pre">peer-public-key</span></code><a class="headerlink" href="#rsa-peer-public-key" title="Link to this heading"></a></h3>
 <ul>
@@ -4112,20 +4096,6 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
-<section id="shell-access-enable">
-<h3><code class="docutils literal notranslate"><span class="pre">shell-access</span> <span class="pre">enable</span></code><a class="headerlink" href="#shell-access-enable" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">local-user</span></code></p></li>
-<li><p>CLI 帮助：allow system-admin to enter Bash</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>shell-access enable
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
 <section id="ssh-server-port">
 <h3><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">server</span> <span class="pre">port</span></code><a class="headerlink" href="#ssh-server-port" title="Link to this heading"></a></h3>
 <ul>
@@ -4149,20 +4119,6 @@ license import terminal base64 DATA
 <li><p>CLI 帮助：Configure an SSH user</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ssh user USER [authentication-type { password | rsa | ed25519 | all | password-rsa } | service-type { stelnet | scp | all } | assign { rsa-key | ed25519-key } KEY]
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="ssh-public-key">
-<h3><code class="docutils literal notranslate"><span class="pre">ssh-public-key</span></code><a class="headerlink" href="#ssh-public-key" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">local-user</span></code></p></li>
-<li><p>CLI 帮助：import a named SSH public key for this user</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ssh-public-key KEY-NAME [encoding-type openssh] { ssh-ed25519 | ssh-rsa } KEY [COMMENT]
 </pre></div>
 </div>
 </li>
@@ -4205,20 +4161,6 @@ license import terminal base64 DATA
 <li><p>CLI 帮助：Control live logs on this terminal</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>terminal monitor
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="undo-active">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">active</span></code><a class="headerlink" href="#undo-active" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">local-user</span></code></p></li>
-<li><p>CLI 帮助：disable SSH login</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo active
 </pre></div>
 </div>
 </li>
@@ -4272,7 +4214,7 @@ license import terminal base64 DATA
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
-<li><p>CLI 帮助：Configure a DNS server in the default routing table</p></li>
+<li><p>CLI 帮助：Remove a configured DNS server</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo dns server IP-ADDRESS
 </pre></div>
@@ -4286,7 +4228,7 @@ license import terminal base64 DATA
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
-<li><p>CLI 帮助：Configure a DNS server in the default routing table</p></li>
+<li><p>CLI 帮助：Remove a configured DNS server</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo dns server ipv6 IPV6-ADDRESS
 </pre></div>
@@ -4341,8 +4283,8 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">ui-vty</span></code></p></li>
-<li><p>CLI 帮助：Restore the default VTY idle policy</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">ui-console0</span></code>、<code class="docutils literal notranslate"><span class="pre">ui-vty</span></code></p></li>
+<li><p>CLI 帮助：Restore the default idle policy</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo idle-timeout
 </pre></div>
@@ -4378,20 +4320,6 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
-<section id="undo-password">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">password</span></code><a class="headerlink" href="#undo-password" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">local-user</span></code></p></li>
-<li><p>CLI 帮助：remove local password</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo password
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
 <section id="undo-rsa-peer-public-key">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">rsa</span> <span class="pre">peer-public-key</span></code><a class="headerlink" href="#undo-rsa-peer-public-key" title="Link to this heading"></a></h3>
 <ul>
@@ -4420,20 +4348,6 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
-<section id="undo-shell-access">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">shell-access</span></code><a class="headerlink" href="#undo-shell-access" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">local-user</span></code></p></li>
-<li><p>CLI 帮助：revoke Bash access</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo shell-access
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
 <section id="undo-ssh-server-port">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ssh</span> <span class="pre">server</span> <span class="pre">port</span></code><a class="headerlink" href="#undo-ssh-server-port" title="Link to this heading"></a></h3>
 <ul>
@@ -4457,20 +4371,6 @@ license import terminal base64 DATA
 <li><p>CLI 帮助：Configure an SSH user</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ssh user USER [authentication-type | service-type | assign { rsa-key | ed25519-key } [KEY]]
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="undo-ssh-public-key">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ssh-public-key</span></code><a class="headerlink" href="#undo-ssh-public-key" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">local-user</span></code></p></li>
-<li><p>CLI 帮助：remove an SSH public key</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ssh-public-key KEY-NAME
 </pre></div>
 </div>
 </li>
@@ -4518,20 +4418,6 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
-<section id="undo-user">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">user</span></code><a class="headerlink" href="#undo-user" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
-<li><p>CLI 帮助：remove local user</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo user NAME
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
 <section id="undo-user-interface-maximum-vty">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">user-interface</span> <span class="pre">maximum-vty</span></code><a class="headerlink" href="#undo-user-interface-maximum-vty" title="Link to this heading"></a></h3>
 <ul>
@@ -4563,8 +4449,8 @@ license import terminal base64 DATA
 <section id="user-interface-console-0">
 <h3><code class="docutils literal notranslate"><span class="pre">user-interface</span> <span class="pre">console</span> <span class="pre">0</span></code><a class="headerlink" href="#user-interface-console-0" title="Link to this heading"></a></h3>
 <ul>
-<li><p>类别：进入配置视图</p></li>
-<li><p>执行效果：进入本地 Console 视图，可配置串口和本地屏幕的会话空闲超时。</p></li>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
 <li><p>CLI 帮助：Configure the local Console</p></li>
 <li><p>合法语法：</p>
@@ -4756,7 +4642,21 @@ license import terminal base64 DATA
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bridge-domain ID
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bridge-domain ID [bvi]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bridge-domain { ID | vlan VID } [bvi]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="bypass-source">
+<h3><code class="docutils literal notranslate"><span class="pre">bypass</span> <span class="pre">source</span></code><a class="headerlink" href="#bypass-source" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：set a separate IPv4 source for EVPN VXLAN</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bypass source IPV4
 </pre></div>
 </div>
 </li>
@@ -4857,13 +4757,10 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">WireGuard</span> <span class="pre">Peer视图</span></code>、<code class="docutils literal notranslate"><span class="pre">amneziawg-peer</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code>、<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
-<li><p>CLI 帮助：Match destination；set the peer endpoint and outer VPN；set the tunnel destination and optional underlay VPN</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">WireGuard</span> <span class="pre">Peer视图</span></code>、<code class="docutils literal notranslate"><span class="pre">amneziawg-peer</span></code>、<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：set the peer endpoint and outer VPN；set the tunnel destination and optional underlay VPN</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destination IP [vpn-instance NAME]
-</pre></div>
-</div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destination [not] &lt;VALUE&gt;
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destination [vpn-instance VPN] [IP port PORT]
@@ -5244,7 +5141,7 @@ license import terminal base64 DATA
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：display aggregate interface state</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display eth-trunk [INTEGER&lt;0-63&gt;]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display eth-trunk [INTEGER&lt;0-9&gt;]
 </pre></div>
 </div>
 </li>
@@ -5412,7 +5309,7 @@ license import terminal base64 DATA
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：display VLAN information</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display vlan [VLAN-ID | summary]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display vlan [VLAN-ID [statistics] | summary]
 </pre></div>
 </div>
 </li>
@@ -5427,6 +5324,20 @@ license import terminal base64 DATA
 <li><p>CLI 帮助：display VLAN summary</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display vlan summary
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="duplex">
+<h3><code class="docutils literal notranslate"><span class="pre">duplex</span></code><a class="headerlink" href="#duplex" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Configure physical link duplex</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>duplex { auto | half | full }
 </pre></div>
 </div>
 </li>
@@ -5482,7 +5393,7 @@ license import terminal base64 DATA
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
 <li><p>CLI 帮助：join an aggregate interface</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>eth-trunk INTEGER&lt;0-63&gt;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>eth-trunk INTEGER&lt;0-9&gt;
 </pre></div>
 </div>
 </li>
@@ -5587,20 +5498,6 @@ license import terminal base64 DATA
 <li><p>CLI 帮助：enter a batch interface view</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface range IF1 to IF2
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="interface-user-defined">
-<h3><code class="docutils literal notranslate"><span class="pre">interface</span> <span class="pre">user-defined</span></code><a class="headerlink" href="#interface-user-defined" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code>（也可从其他配置视图直接调用）</p></li>
-<li><p>CLI 帮助：Preconfigure an interface before it is present</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface user-defined NAME
 </pre></div>
 </div>
 </li>
@@ -6354,6 +6251,20 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
+<section id="negotiation-auto">
+<h3><code class="docutils literal notranslate"><span class="pre">negotiation</span> <span class="pre">auto</span></code><a class="headerlink" href="#negotiation-auto" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Enable link auto-negotiation</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>negotiation auto
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="neighbor-ipv4-limit">
 <h3><code class="docutils literal notranslate"><span class="pre">neighbor</span> <span class="pre">ipv4</span> <span class="pre">limit</span></code><a class="headerlink" href="#neighbor-ipv4-limit" title="Link to this heading"></a></h3>
 <ul>
@@ -6869,7 +6780,7 @@ license import terminal base64 DATA
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
 <li><p>CLI 帮助：set or generate the AmneziaWG private key；set or generate the WireGuard private key</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>privatekey { STRING&lt;44&gt; | auto | cipher CIPHERTEXT }
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>privatekey { STRING&lt;44&gt; | auto }
 </pre></div>
 </div>
 </li>
@@ -7118,16 +7029,13 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">WireGuard</span> <span class="pre">Peer视图</span></code>、<code class="docutils literal notranslate"><span class="pre">amneziawg-peer</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code>、<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
-<li><p>CLI 帮助：Match source；pin the peer outer source address；set AmneziaWG source and underlay VPN；set NVE source VTEP address and optional underlay VPN；set WireGuard source and underlay VPN；set the tunnel source IP address</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">WireGuard</span> <span class="pre">Peer视图</span></code>、<code class="docutils literal notranslate"><span class="pre">amneziawg-peer</span></code>、<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：pin the peer outer source address；set AmneziaWG source and underlay VPN；set NVE source VTEP address and optional underlay VPN；set WireGuard source and underlay VPN；set the tunnel source IP address</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source IP
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source IP [vpn-instance NAME]
-</pre></div>
-</div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source [not] &lt;VALUE&gt;
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source vpn-instance NAME [IP]
@@ -7141,13 +7049,24 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code>、<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
-<li><p>CLI 帮助：Match source-port；set fixed AmneziaWG server listen port；set fixed WireGuard server listen port</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：set fixed AmneziaWG server listen port；set fixed WireGuard server listen port</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source-port PORT
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source-port [not] &lt;VALUE&gt; | port-set NAME
+</li>
+</ul>
+</section>
+<section id="speed">
+<h3><code class="docutils literal notranslate"><span class="pre">speed</span></code><a class="headerlink" href="#speed" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Configure physical link speed</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>speed { auto | INTEGER&lt;1-800000&gt; }
 </pre></div>
 </div>
 </li>
@@ -7158,8 +7077,8 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT策略视图</span></code>、<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code>、<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
-<li><p>CLI 帮助：Configure rule counters；enable counters for this NAT policy；enable counters for this NAT rule；enable detailed interface packet statistics</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT策略视图</span></code>、<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code>、<code class="docutils literal notranslate"><span class="pre">VLAN视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code>、<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Configure rule counters；enable counters for this NAT policy；enable counters for this NAT rule；enable detailed interface packet statistics；enable traffic statistics for this VLAN</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>statistic enable
 </pre></div>
@@ -7383,6 +7302,20 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
+<section id="undo-bypass-source">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">bypass</span> <span class="pre">source</span></code><a class="headerlink" href="#undo-bypass-source" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：clear the EVPN VXLAN source</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo bypass source
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-cpu-isolation-enable">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">cpu</span> <span class="pre">isolation</span> <span class="pre">enable</span></code><a class="headerlink" href="#undo-cpu-isolation-enable" title="Link to this heading"></a></h3>
 <ul>
@@ -7458,13 +7391,10 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">WireGuard</span> <span class="pre">Peer视图</span></code>、<code class="docutils literal notranslate"><span class="pre">amneziawg-peer</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code>、<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
-<li><p>CLI 帮助：Match destination；clear the peer endpoint；clear the tunnel destination IP address</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">WireGuard</span> <span class="pre">Peer视图</span></code>、<code class="docutils literal notranslate"><span class="pre">amneziawg-peer</span></code>、<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：clear the peer endpoint；clear the tunnel destination IP address</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination
-</pre></div>
-</div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination [not] &lt;VALUE&gt;
 </pre></div>
 </div>
 </li>
@@ -7764,6 +7694,20 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
+<section id="undo-duplex">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">duplex</span></code><a class="headerlink" href="#undo-duplex" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Allow all supported duplex modes</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo duplex
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-enable-dhcp-server">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">enable</span> <span class="pre">dhcp</span> <span class="pre">server</span></code><a class="headerlink" href="#undo-enable-dhcp-server" title="Link to this heading"></a></h3>
 <ul>
@@ -7814,7 +7758,7 @@ license import terminal base64 DATA
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
 <li><p>CLI 帮助：leave the aggregate interface</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo eth-trunk [INTEGER&lt;0-63&gt;]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo eth-trunk [INTEGER&lt;0-9&gt;]
 </pre></div>
 </div>
 </li>
@@ -8537,6 +8481,20 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
+<section id="undo-negotiation-auto">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">negotiation</span> <span class="pre">auto</span></code><a class="headerlink" href="#undo-negotiation-auto" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Disable link auto-negotiation</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo negotiation auto
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-neighbor-ipv4-limit">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">neighbor</span> <span class="pre">ipv4</span> <span class="pre">limit</span></code><a class="headerlink" href="#undo-neighbor-ipv4-limit" title="Link to this heading"></a></h3>
 <ul>
@@ -9245,13 +9203,10 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">WireGuard</span> <span class="pre">Peer视图</span></code>、<code class="docutils literal notranslate"><span class="pre">amneziawg-peer</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code>、<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
-<li><p>CLI 帮助：Match source；clear AmneziaWG source；clear NVE source address；clear WireGuard source；clear the tunnel source IP address；use automatic peer source selection</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">WireGuard</span> <span class="pre">Peer视图</span></code>、<code class="docutils literal notranslate"><span class="pre">amneziawg-peer</span></code>、<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：clear AmneziaWG source；clear NVE source address；clear WireGuard source；clear the tunnel source IP address；use automatic peer source selection</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source
-</pre></div>
-</div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source [not] &lt;VALUE&gt;
 </pre></div>
 </div>
 </li>
@@ -9262,13 +9217,24 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code>、<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
-<li><p>CLI 帮助：Match source-port；use a dynamic AmneziaWG client source port；use a dynamic WireGuard client source port</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：use a dynamic AmneziaWG client source port；use a dynamic WireGuard client source port</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source-port
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source-port [not] &lt;VALUE&gt; | port-set NAME
+</li>
+</ul>
+</section>
+<section id="undo-speed">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">speed</span></code><a class="headerlink" href="#undo-speed" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Allow all supported speeds</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo speed
 </pre></div>
 </div>
 </li>
@@ -9279,8 +9245,8 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT策略视图</span></code>、<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code>、<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
-<li><p>CLI 帮助：Configure rule counters；disable counters for this NAT policy；disable counters for this NAT rule；disable detailed interface packet statistics</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT策略视图</span></code>、<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code>、<code class="docutils literal notranslate"><span class="pre">VLAN视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code>、<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Configure rule counters；disable counters for this NAT policy；disable counters for this NAT rule；disable detailed interface packet statistics；disable traffic statistics for this VLAN</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo statistic enable
 </pre></div>
@@ -9482,20 +9448,6 @@ license import terminal base64 DATA
 <li><p>CLI 帮助：unbind a WireGuard profile</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo wireguard-profile
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="user">
-<h3><code class="docutils literal notranslate"><span class="pre">user</span></code><a class="headerlink" href="#user" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code>（也可从其他配置视图直接调用）</p></li>
-<li><p>CLI 帮助：enter local user view</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>user NAME
 </pre></div>
 </div>
 </li>
@@ -9876,7 +9828,7 @@ license import terminal base64 DATA
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：display IPv6 neighbor information</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ipv6 neighbors [interface IF | vpn-instance VRF | static | dynamic]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ipv6 neighbors [IPV6 | interface IF | vpn-instance VRF | static | dynamic]
 </pre></div>
 </div>
 </li>
@@ -9946,7 +9898,7 @@ license import terminal base64 DATA
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：display the IPv6 routing table</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ipv6 routing-table [vpn-instance NAME | all-vpn-instance] [X:X::X:X [INTEGER&lt;0-128&gt; | X:X::X:X] [longer-match]] [protocol PROTO [inactive]] [statistics | route-number | verbose | all-routes] [limit N]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ipv6 routing-table [vpn-instance NAME | all-vpn-instance] [X:X::X:X [INTEGER&lt;0-128&gt;] [longer-match]] [protocol PROTO [inactive]] [statistics | route-number | verbose | all-routes] [limit N]
 </pre></div>
 </div>
 </li>
@@ -9989,6 +9941,34 @@ license import terminal base64 DATA
 <li><p>CLI 帮助：display IPv4 static route groups</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display route-static group [name GROUP] [verbose]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="import-route-group-ipv4">
+<h3><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">route-group</span> <span class="pre">ipv4</span></code><a class="headerlink" href="#import-route-group-ipv4" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：即时运维命令</p></li>
+<li><p>执行效果：立即执行受权限控制的运维动作，不写入配置。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code></p></li>
+<li><p>CLI 帮助：import a CIDR list from the current user's route-groupd inbox</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>import route-group ipv4 FILE [sha256 HEX]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="import-route-group-ipv6">
+<h3><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">route-group</span> <span class="pre">ipv6</span></code><a class="headerlink" href="#import-route-group-ipv6" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：即时运维命令</p></li>
+<li><p>执行效果：立即执行受权限控制的运维动作，不写入配置。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code></p></li>
+<li><p>CLI 帮助：import a CIDR list from the current user's route-groupd inbox</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>import route-group ipv6 FILE [sha256 HEX]
 </pre></div>
 </div>
 </li>
@@ -10058,7 +10038,7 @@ license import terminal base64 DATA
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
 <li><p>CLI 帮助：configure a static IPv4 route</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ip route-static [vpn-instance DEST-VPN] DEST MASK { NULL 0 | NH | TYPE N [NH] | vpn-instance NH-VRF [NH] } [preference PREF | tag TAG] * [description TEXT]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ip route-static [vpn-instance DEST-VPN] DEST MASK { NULL 0 | NH | TYPE N [NH] | vpn-instance NH-VRF [NH] } [preference PREF | tag TAG | track bfd-session NAME] * [description TEXT]
 </pre></div>
 </div>
 </li>
@@ -10170,7 +10150,7 @@ license import terminal base64 DATA
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
 <li><p>CLI 帮助：configure a static IPv6 route</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ipv6 route-static [vpn-instance DEST-VPN] DEST PREFIXLEN { NULL 0 | NH | TYPE N [NH] | vpn-instance NH-VRF [NH] } [preference PREF | tag TAG] * [description TEXT]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ipv6 route-static [vpn-instance DEST-VPN] DEST PREFIXLEN { NULL 0 | NH | TYPE N [NH] | vpn-instance NH-VRF [NH] } [preference PREF | tag TAG | track bfd-session NAME] * [description TEXT]
 </pre></div>
 </div>
 </li>
@@ -10252,7 +10232,7 @@ license import terminal base64 DATA
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">静态路由组视图</span></code></p></li>
-<li><p>CLI 帮助：use a CIDR-list file from /vortexros/route-static-groupd</p></li>
+<li><p>CLI 帮助：use an imported CIDR-list file</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source file FILE
 </pre></div>
@@ -10338,7 +10318,7 @@ license import terminal base64 DATA
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
 <li><p>CLI 帮助：delete a static IPv4 route</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ip route-static [vpn-instance DEST-VPN] DEST MASK [NULL 0 | NH | TYPE N [NH] [vpn-instance NH-VRF] | vpn-instance NH-VRF [NH]]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ip route-static [vpn-instance DEST-VPN] DEST MASK [NULL 0 | NH | TYPE N [NH] [vpn-instance NH-VRF] | vpn-instance NH-VRF [NH]] [track bfd-session]
 </pre></div>
 </div>
 </li>
@@ -10464,7 +10444,7 @@ license import terminal base64 DATA
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
 <li><p>CLI 帮助：delete a static IPv6 route</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ipv6 route-static [vpn-instance DEST-VPN] DEST PREFIXLEN [NULL 0 | NH | TYPE N [NH] [vpn-instance NH-VRF] | vpn-instance NH-VRF [NH]]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ipv6 route-static [vpn-instance DEST-VPN] DEST PREFIXLEN [NULL 0 | NH | TYPE N [NH] [vpn-instance NH-VRF] | vpn-instance NH-VRF [NH]] [track bfd-session]
 </pre></div>
 </div>
 </li>
@@ -12130,7 +12110,7 @@ license import terminal base64 DATA
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code>、<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code></p></li>
-<li><p>CLI 帮助：log IS-IS adjacency changes；log OSPF adjacency changes</p></li>
+<li><p>CLI 帮助：log IS-IS adjacency changes；set OSPF adjacency logging mode</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>log-adjacency-changes
 </pre></div>
@@ -13851,9 +13831,12 @@ license import terminal base64 DATA
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">IS-IS视图</span></code>、<code class="docutils literal notranslate"><span class="pre">OSPF视图</span></code></p></li>
-<li><p>CLI 帮助：stop logging IS-IS adjacency changes；stop logging OSPF adjacency changes</p></li>
+<li><p>CLI 帮助：disable OSPF adjacency logging；stop logging IS-IS adjacency changes</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo log-adjacency-changes
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo log-adjacency-changes [detail]
 </pre></div>
 </div>
 </li>
@@ -14901,7 +14884,7 @@ license import terminal base64 DATA
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">amneziawg-profile</span></code></p></li>
 <li><p>CLI 帮助：enable ChaCha20 message header protection</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>header-protection { KEY | cipher CIPHERTEXT }
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>header-protection KEY
 </pre></div>
 </div>
 </li>
@@ -15061,7 +15044,7 @@ license import terminal base64 DATA
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">WireGuard</span> <span class="pre">Peer视图</span></code>、<code class="docutils literal notranslate"><span class="pre">amneziawg-peer</span></code></p></li>
 <li><p>CLI 帮助：set AmneziaWG peer presharedkey；set WireGuard peer presharedkey</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>presharedkey { KEY | cipher CIPHERTEXT }
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>presharedkey KEY
 </pre></div>
 </div>
 </li>
@@ -15819,20 +15802,6 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
-<section id="counter">
-<h3><code class="docutils literal notranslate"><span class="pre">counter</span></code><a class="headerlink" href="#counter" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Configure rule counters</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>counter
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
 <section id="default-action">
 <h3><code class="docutils literal notranslate"><span class="pre">default-action</span></code><a class="headerlink" href="#default-action" title="Link to this heading"></a></h3>
 <ul>
@@ -15880,10 +15849,27 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code></p></li>
-<li><p>CLI 帮助：match destination address</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
+<li><p>CLI 帮助：Match destination address；match destination address</p></li>
 <li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destination address [not] &lt;VALUE&gt;
+</pre></div>
+</div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destination address { IP MASK | IP/LEN | IP }
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="destination-address-set">
+<h3><code class="docutils literal notranslate"><span class="pre">destination</span> <span class="pre">address-set</span></code><a class="headerlink" href="#destination-address-set" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
+<li><p>CLI 帮助：Match a destination address set</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destination address-set [not] name NAME
 </pre></div>
 </div>
 </li>
@@ -15908,10 +15894,27 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code></p></li>
-<li><p>CLI 帮助：match a transport port or range</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
+<li><p>CLI 帮助：Match destination port；match a transport port or range</p></li>
 <li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destination port [not] &lt;VALUE&gt;
+</pre></div>
+</div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destination port { PORT | LOW-HIGH }
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="destination-port-set">
+<h3><code class="docutils literal notranslate"><span class="pre">destination</span> <span class="pre">port-set</span></code><a class="headerlink" href="#destination-port-set" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
+<li><p>CLI 帮助：Match a destination port set</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destination port-set [not] name NAME
 </pre></div>
 </div>
 </li>
@@ -15945,20 +15948,6 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
-<section id="id9">
-<h3><code class="docutils literal notranslate"><span class="pre">destination-address</span></code><a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match destination-address</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destination-address [not] &lt;VALUE&gt; | address-set NAME
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
 <section id="destination-mac">
 <h3><code class="docutils literal notranslate"><span class="pre">destination-mac</span></code><a class="headerlink" href="#destination-mac" title="Link to this heading"></a></h3>
 <ul>
@@ -15982,48 +15971,6 @@ license import terminal base64 DATA
 <li><p>CLI 帮助：Match destination-mac</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destination-mac-set [not] &lt;VALUE&gt;
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="id10">
-<h3><code class="docutils literal notranslate"><span class="pre">destination-port</span></code><a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match destination-port</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destination-port [not] &lt;VALUE&gt; | port-set NAME
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="destination-port-set">
-<h3><code class="docutils literal notranslate"><span class="pre">destination-port-set</span></code><a class="headerlink" href="#destination-port-set" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match a destination-port set</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destination-port-set [not] NAME
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="destination-set">
-<h3><code class="docutils literal notranslate"><span class="pre">destination-set</span></code><a class="headerlink" href="#destination-set" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match a destination set</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destination-set [not] NAME
 </pre></div>
 </div>
 </li>
@@ -17581,7 +17528,7 @@ license import terminal base64 DATA
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rule ID
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rule [ID] [name NAME] {permit|deny} {ip|ipv6|PROTOCOL} [source ...] [destination ...] [protocol PROTOCOL ...]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rule [ID] [name NAME] {permit|deny} {ip|ipv6|PROTOCOL} [source ...] [destination ...] [source-port ...] [destination-port ...]
 </pre></div>
 </div>
 </li>
@@ -17606,10 +17553,27 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code></p></li>
-<li><p>CLI 帮助：match source address</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
+<li><p>CLI 帮助：Match source address；match source address</p></li>
 <li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source address [not] &lt;VALUE&gt;
+</pre></div>
+</div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source address { IP MASK | IP/LEN | IP }
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="source-address-set">
+<h3><code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">address-set</span></code><a class="headerlink" href="#source-address-set" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
+<li><p>CLI 帮助：Match a source address set</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source address-set [not] name NAME
 </pre></div>
 </div>
 </li>
@@ -17629,15 +17593,32 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
-<section id="id11">
-<h3><code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">port</span></code><a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<section id="id9">
+<h3><code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">port</span></code><a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code></p></li>
-<li><p>CLI 帮助：match a transport port or range</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
+<li><p>CLI 帮助：Match source port；match a transport port or range</p></li>
 <li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source port [not] &lt;VALUE&gt;
+</pre></div>
+</div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source port { PORT | LOW-HIGH }
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="source-port-set">
+<h3><code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">port-set</span></code><a class="headerlink" href="#source-port-set" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
+<li><p>CLI 帮助：Match a source port set</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source port-set [not] name NAME
 </pre></div>
 </div>
 </li>
@@ -17671,20 +17652,6 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
-<section id="id12">
-<h3><code class="docutils literal notranslate"><span class="pre">source-address</span></code><a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match source-address</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source-address [not] &lt;VALUE&gt; | address-set NAME
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
 <section id="source-mac">
 <h3><code class="docutils literal notranslate"><span class="pre">source-mac</span></code><a class="headerlink" href="#source-mac" title="Link to this heading"></a></h3>
 <ul>
@@ -17708,34 +17675,6 @@ license import terminal base64 DATA
 <li><p>CLI 帮助：Match source-mac</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source-mac-set [not] &lt;VALUE&gt;
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="source-port-set">
-<h3><code class="docutils literal notranslate"><span class="pre">source-port-set</span></code><a class="headerlink" href="#source-port-set" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match a source-port set</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source-port-set [not] NAME
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="source-set">
-<h3><code class="docutils literal notranslate"><span class="pre">source-set</span></code><a class="headerlink" href="#source-set" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match a source set</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source-set [not] NAME
 </pre></div>
 </div>
 </li>
@@ -17943,20 +17882,6 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
-<section id="undo-counter">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">counter</span></code><a class="headerlink" href="#undo-counter" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Configure rule counters</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo counter
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
 <section id="undo-default-action">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">default-action</span></code><a class="headerlink" href="#undo-default-action" title="Link to this heading"></a></h3>
 <ul>
@@ -18004,10 +17929,27 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code></p></li>
-<li><p>CLI 帮助：clear destination address match</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
+<li><p>CLI 帮助：Match destination address；clear destination address match</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination address
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination address [not] &lt;VALUE&gt;
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-destination-address-set">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination</span> <span class="pre">address-set</span></code><a class="headerlink" href="#undo-destination-address-set" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
+<li><p>CLI 帮助：Match a destination address set</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination address-set [not] name NAME
 </pre></div>
 </div>
 </li>
@@ -18032,10 +17974,27 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code></p></li>
-<li><p>CLI 帮助：clear the transport port match</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
+<li><p>CLI 帮助：Match destination port；clear the transport port match</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination port
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination port [not] &lt;VALUE&gt;
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-destination-port-set">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination</span> <span class="pre">port-set</span></code><a class="headerlink" href="#undo-destination-port-set" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
+<li><p>CLI 帮助：Match a destination port set</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination port-set [not] name NAME
 </pre></div>
 </div>
 </li>
@@ -18069,20 +18028,6 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
-<section id="id13">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination-address</span></code><a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match destination-address</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination-address [not] &lt;VALUE&gt; | address-set NAME
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
 <section id="undo-destination-mac">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination-mac</span></code><a class="headerlink" href="#undo-destination-mac" title="Link to this heading"></a></h3>
 <ul>
@@ -18106,48 +18051,6 @@ license import terminal base64 DATA
 <li><p>CLI 帮助：Match destination-mac</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination-mac-set [not] &lt;VALUE&gt;
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="id14">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination-port</span></code><a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match destination-port</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination-port [not] &lt;VALUE&gt; | port-set NAME
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="undo-destination-port-set">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination-port-set</span></code><a class="headerlink" href="#undo-destination-port-set" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match a destination-port set</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination-port-set [not] NAME
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="undo-destination-set">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination-set</span></code><a class="headerlink" href="#undo-destination-set" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match a destination set</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination-set [not] NAME
 </pre></div>
 </div>
 </li>
@@ -19526,10 +19429,27 @@ license import terminal base64 DATA
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code></p></li>
-<li><p>CLI 帮助：clear source address match</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
+<li><p>CLI 帮助：Match source address；clear source address match</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source address
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source address [not] &lt;VALUE&gt;
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-source-address-set">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">address-set</span></code><a class="headerlink" href="#undo-source-address-set" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
+<li><p>CLI 帮助：Match a source address set</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source address-set [not] name NAME
 </pre></div>
 </div>
 </li>
@@ -19549,15 +19469,32 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
-<section id="id15">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">port</span></code><a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<section id="id10">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">port</span></code><a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code></p></li>
-<li><p>CLI 帮助：clear the transport port match</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
+<li><p>CLI 帮助：Match source port；clear the transport port match</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source port
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source port [not] &lt;VALUE&gt;
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-source-port-set">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">port-set</span></code><a class="headerlink" href="#undo-source-port-set" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
+<li><p>CLI 帮助：Match a source port set</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source port-set [not] name NAME
 </pre></div>
 </div>
 </li>
@@ -19591,20 +19528,6 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
-<section id="id16">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source-address</span></code><a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match source-address</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source-address [not] &lt;VALUE&gt; | address-set NAME
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
 <section id="undo-source-mac">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source-mac</span></code><a class="headerlink" href="#undo-source-mac" title="Link to this heading"></a></h3>
 <ul>
@@ -19628,34 +19551,6 @@ license import terminal base64 DATA
 <li><p>CLI 帮助：Match source-mac</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source-mac-set [not] &lt;VALUE&gt;
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="undo-source-port-set">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source-port-set</span></code><a class="headerlink" href="#undo-source-port-set" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match a source-port set</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source-port-set [not] NAME
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="undo-source-set">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source-set</span></code><a class="headerlink" href="#undo-source-set" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match a source set</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source-set [not] NAME
 </pre></div>
 </div>
 </li>
@@ -19689,8 +19584,8 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
-<section id="id17">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">traffic</span> <span class="pre">policy</span></code><a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<section id="id11">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">traffic</span> <span class="pre">policy</span></code><a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
@@ -19950,8 +19845,8 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
-<section id="id18">
-<h3><code class="docutils literal notranslate"><span class="pre">dns-server</span></code><a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<section id="id12">
+<h3><code class="docutils literal notranslate"><span class="pre">dns-server</span></code><a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
@@ -20382,8 +20277,8 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
-<section id="id19">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns-server</span></code><a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<section id="id13">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns-server</span></code><a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
@@ -20759,8 +20654,8 @@ license import terminal base64 DATA
 </ul>
 </section>
 </section>
-<section id="id20">
-<h2>诊断、清理与恢复<a class="headerlink" href="#id20" title="Link to this heading"></a></h2>
+<section id="id14">
+<h2>诊断、清理与恢复<a class="headerlink" href="#id14" title="Link to this heading"></a></h2>
 <section id="check-system-software">
 <h3><code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">system-software</span></code><a class="headerlink" href="#check-system-software" title="Link to this heading"></a></h3>
 <ul>
@@ -20845,6 +20740,20 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
+<section id="delete-system-software-package">
+<h3><code class="docutils literal notranslate"><span class="pre">delete</span> <span class="pre">system-software</span> <span class="pre">package</span></code><a class="headerlink" href="#delete-system-software-package" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：即时运维命令</p></li>
+<li><p>执行效果：立即执行受权限控制的运维动作，不写入配置。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code></p></li>
+<li><p>CLI 帮助：Delete an imported software package</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>delete system-software package NAME
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="display-clock">
 <h3><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">clock</span></code><a class="headerlink" href="#display-clock" title="Link to this heading"></a></h3>
 <ul>
@@ -20854,6 +20763,20 @@ license import terminal base64 DATA
 <li><p>CLI 帮助：Display the current system time and time zone</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display clock
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="display-device">
+<h3><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">device</span></code><a class="headerlink" href="#display-device" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：只读显示命令</p></li>
+<li><p>执行效果：显示设备配置或运行状态，不修改配置。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
+<li><p>CLI 帮助：display device hardware</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display device [fan | power]
 </pre></div>
 </div>
 </li>
@@ -21167,6 +21090,20 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
+<section id="import-system-software">
+<h3><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">system-software</span></code><a class="headerlink" href="#import-system-software" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：即时运维命令</p></li>
+<li><p>执行效果：立即执行受权限控制的运维动作，不写入配置。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code></p></li>
+<li><p>CLI 帮助：import software from the current user's install inbox</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>import system-software FILE [sha256 HEX]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="mtr">
 <h3><code class="docutils literal notranslate"><span class="pre">mtr</span></code><a class="headerlink" href="#mtr" title="Link to this heading"></a></h3>
 <ul>
@@ -21299,7 +21236,7 @@ license import terminal base64 DATA
 <li><p>类别：即时运维命令</p></li>
 <li><p>执行效果：立即执行受权限控制的运维动作，不写入配置。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code>、<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
-<li><p>CLI 帮助：reset one ospf process so pending runtime settings take effect</p></li>
+<li><p>CLI 帮助：reset the OSPFv2 process only when one OSPFv2 process is configured</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>reset ospf INTEGER&lt;1-65535&gt; process
 </pre></div>
@@ -21461,20 +21398,6 @@ license import terminal base64 DATA
 </li>
 </ul>
 </section>
-<section id="traceroute">
-<h3><code class="docutils literal notranslate"><span class="pre">traceroute</span></code><a class="headerlink" href="#traceroute" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：即时运维命令</p></li>
-<li><p>执行效果：立即执行受权限控制的运维动作，不写入配置。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
-<li><p>CLI 帮助：alias of tracert</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>traceroute [OPTIONS] HOST
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
 <section id="tracert">
 <h3><code class="docutils literal notranslate"><span class="pre">tracert</span></code><a class="headerlink" href="#tracert" title="Link to this heading"></a></h3>
 <ul>
@@ -21502,6 +21425,7 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#commit"><code class="docutils literal notranslate"><span class="pre">commit</span></code></a></li>
 <li><a class="reference internal" href="#end"><code class="docutils literal notranslate"><span class="pre">end</span></code></a></li>
 <li><a class="reference internal" href="#export-configuration"><code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">configuration</span></code></a></li>
+<li><a class="reference internal" href="#import-configuration"><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">configuration</span></code></a></li>
 <li><a class="reference internal" href="#load-configuration"><code class="docutils literal notranslate"><span class="pre">load</span> <span class="pre">configuration</span></code></a></li>
 <li><a class="reference internal" href="#quit"><code class="docutils literal notranslate"><span class="pre">quit</span></code></a></li>
 <li><a class="reference internal" href="#refresh-configuration-candidate"><code class="docutils literal notranslate"><span class="pre">refresh</span> <span class="pre">configuration</span> <span class="pre">candidate</span></code></a></li>
@@ -21517,7 +21441,6 @@ license import terminal base64 DATA
 </li>
 <li><a class="reference internal" href="#id2">系统、健康与服务</a><ul>
 <li><a class="reference internal" href="#aaa"><code class="docutils literal notranslate"><span class="pre">aaa</span></code></a></li>
-<li><a class="reference internal" href="#active"><code class="docutils literal notranslate"><span class="pre">active</span></code></a></li>
 <li><a class="reference internal" href="#clock-timezone"><code class="docutils literal notranslate"><span class="pre">clock</span> <span class="pre">timezone</span></code></a></li>
 <li><a class="reference internal" href="#display-aaa-authentication"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">aaa</span> <span class="pre">authentication</span></code></a></li>
 <li><a class="reference internal" href="#display-aaa-user"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">aaa</span> <span class="pre">user</span></code></a></li>
@@ -21528,7 +21451,6 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#display-configuration-storage"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">configuration</span> <span class="pre">storage</span></code></a></li>
 <li><a class="reference internal" href="#display-cpu-usage"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">cpu-usage</span></code></a></li>
 <li><a class="reference internal" href="#display-current-configuration"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">current-configuration</span></code></a></li>
-<li><a class="reference internal" href="#display-device"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">device</span></code></a></li>
 <li><a class="reference internal" href="#display-health"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">health</span></code></a></li>
 <li><a class="reference internal" href="#display-history"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">history</span></code></a></li>
 <li><a class="reference internal" href="#display-license"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">license</span></code></a></li>
@@ -21547,28 +21469,25 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#enable-switch"><code class="docutils literal notranslate"><span class="pre">enable</span> <span class="pre">switch</span></code></a></li>
 <li><a class="reference internal" href="#health-check"><code class="docutils literal notranslate"><span class="pre">health</span> <span class="pre">check</span></code></a></li>
 <li><a class="reference internal" href="#idle-timeout"><code class="docutils literal notranslate"><span class="pre">idle-timeout</span></code></a></li>
+<li><a class="reference internal" href="#import-license"><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">license</span></code></a></li>
 <li><a class="reference internal" href="#info-center-enable"><code class="docutils literal notranslate"><span class="pre">info-center</span> <span class="pre">enable</span></code></a></li>
 <li><a class="reference internal" href="#key-code"><code class="docutils literal notranslate"><span class="pre">key-code</span></code></a></li>
 <li><a class="reference internal" href="#license-import"><code class="docutils literal notranslate"><span class="pre">license</span> <span class="pre">import</span></code></a></li>
+<li><a class="reference internal" href="#license-import-terminal"><code class="docutils literal notranslate"><span class="pre">license</span> <span class="pre">import</span> <span class="pre">terminal</span></code></a></li>
+<li><a class="reference internal" href="#license-import-terminal-base64"><code class="docutils literal notranslate"><span class="pre">license</span> <span class="pre">import</span> <span class="pre">terminal</span> <span class="pre">base64</span></code></a></li>
 <li><a class="reference internal" href="#license-request-export"><code class="docutils literal notranslate"><span class="pre">license</span> <span class="pre">request</span> <span class="pre">export</span></code></a></li>
 <li><a class="reference internal" href="#local-user"><code class="docutils literal notranslate"><span class="pre">local-user</span></code></a></li>
-<li><a class="reference internal" href="#password"><code class="docutils literal notranslate"><span class="pre">password</span></code></a></li>
-<li><a class="reference internal" href="#password-change-required"><code class="docutils literal notranslate"><span class="pre">password</span> <span class="pre">change-required</span></code></a></li>
 <li><a class="reference internal" href="#peer-public-key-end"><code class="docutils literal notranslate"><span class="pre">peer-public-key</span> <span class="pre">end</span></code></a></li>
 <li><a class="reference internal" href="#public-key-code-begin"><code class="docutils literal notranslate"><span class="pre">public-key-code</span> <span class="pre">begin</span></code></a></li>
 <li><a class="reference internal" href="#public-key-code-end"><code class="docutils literal notranslate"><span class="pre">public-key-code</span> <span class="pre">end</span></code></a></li>
-<li><a class="reference internal" href="#role"><code class="docutils literal notranslate"><span class="pre">role</span></code></a></li>
 <li><a class="reference internal" href="#rsa-peer-public-key"><code class="docutils literal notranslate"><span class="pre">rsa</span> <span class="pre">peer-public-key</span></code></a></li>
 <li><a class="reference internal" href="#run-bash"><code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">bash</span></code></a></li>
 <li><a class="reference internal" href="#scp-server-enable"><code class="docutils literal notranslate"><span class="pre">scp</span> <span class="pre">server</span> <span class="pre">enable</span></code></a></li>
-<li><a class="reference internal" href="#shell-access-enable"><code class="docutils literal notranslate"><span class="pre">shell-access</span> <span class="pre">enable</span></code></a></li>
 <li><a class="reference internal" href="#ssh-server-port"><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">server</span> <span class="pre">port</span></code></a></li>
 <li><a class="reference internal" href="#ssh-user"><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">user</span></code></a></li>
-<li><a class="reference internal" href="#ssh-public-key"><code class="docutils literal notranslate"><span class="pre">ssh-public-key</span></code></a></li>
 <li><a class="reference internal" href="#stelnet-server-enable"><code class="docutils literal notranslate"><span class="pre">stelnet</span> <span class="pre">server</span> <span class="pre">enable</span></code></a></li>
 <li><a class="reference internal" href="#sysname"><code class="docutils literal notranslate"><span class="pre">sysname</span></code></a></li>
 <li><a class="reference internal" href="#terminal-monitor"><code class="docutils literal notranslate"><span class="pre">terminal</span> <span class="pre">monitor</span></code></a></li>
-<li><a class="reference internal" href="#undo-active"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">active</span></code></a></li>
 <li><a class="reference internal" href="#undo-clock-timezone"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">clock</span> <span class="pre">timezone</span></code></a></li>
 <li><a class="reference internal" href="#undo-dns-domain"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns</span> <span class="pre">domain</span></code></a></li>
 <li><a class="reference internal" href="#undo-dns-resolve"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns</span> <span class="pre">resolve</span></code></a></li>
@@ -21580,17 +21499,13 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#undo-idle-timeout"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">idle-timeout</span></code></a></li>
 <li><a class="reference internal" href="#undo-info-center-enable"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">info-center</span> <span class="pre">enable</span></code></a></li>
 <li><a class="reference internal" href="#undo-local-user"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">local-user</span></code></a></li>
-<li><a class="reference internal" href="#undo-password"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">password</span></code></a></li>
 <li><a class="reference internal" href="#undo-rsa-peer-public-key"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">rsa</span> <span class="pre">peer-public-key</span></code></a></li>
 <li><a class="reference internal" href="#undo-scp-server-enable"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">scp</span> <span class="pre">server</span> <span class="pre">enable</span></code></a></li>
-<li><a class="reference internal" href="#undo-shell-access"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">shell-access</span></code></a></li>
 <li><a class="reference internal" href="#undo-ssh-server-port"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ssh</span> <span class="pre">server</span> <span class="pre">port</span></code></a></li>
 <li><a class="reference internal" href="#undo-ssh-user"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ssh</span> <span class="pre">user</span></code></a></li>
-<li><a class="reference internal" href="#undo-ssh-public-key"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ssh-public-key</span></code></a></li>
 <li><a class="reference internal" href="#undo-stelnet-server-enable"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">stelnet</span> <span class="pre">server</span> <span class="pre">enable</span></code></a></li>
 <li><a class="reference internal" href="#undo-sysname"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">sysname</span></code></a></li>
 <li><a class="reference internal" href="#undo-terminal-monitor"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">terminal</span> <span class="pre">monitor</span></code></a></li>
-<li><a class="reference internal" href="#undo-user"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">user</span></code></a></li>
 <li><a class="reference internal" href="#undo-user-interface-maximum-vty"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">user-interface</span> <span class="pre">maximum-vty</span></code></a></li>
 <li><a class="reference internal" href="#undo-vpp-startup-config"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">vpp</span> <span class="pre">startup-config</span></code></a></li>
 <li><a class="reference internal" href="#user-interface-console-0"><code class="docutils literal notranslate"><span class="pre">user-interface</span> <span class="pre">console</span> <span class="pre">0</span></code></a></li>
@@ -21610,6 +21525,7 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#bfd"><code class="docutils literal notranslate"><span class="pre">bfd</span></code></a></li>
 <li><a class="reference internal" href="#bgp"><code class="docutils literal notranslate"><span class="pre">bgp</span></code></a></li>
 <li><a class="reference internal" href="#bridge-domain"><code class="docutils literal notranslate"><span class="pre">bridge-domain</span></code></a></li>
+<li><a class="reference internal" href="#bypass-source"><code class="docutils literal notranslate"><span class="pre">bypass</span> <span class="pre">source</span></code></a></li>
 <li><a class="reference internal" href="#cpu-isolation-enable"><code class="docutils literal notranslate"><span class="pre">cpu</span> <span class="pre">isolation</span> <span class="pre">enable</span></code></a></li>
 <li><a class="reference internal" href="#cpu-main-core"><code class="docutils literal notranslate"><span class="pre">cpu</span> <span class="pre">main-core</span></code></a></li>
 <li><a class="reference internal" href="#cpu-worker-cores"><code class="docutils literal notranslate"><span class="pre">cpu</span> <span class="pre">worker-cores</span></code></a></li>
@@ -21657,6 +21573,7 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#display-mac-address"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">mac-address</span></code></a></li>
 <li><a class="reference internal" href="#display-vlan"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">vlan</span></code></a></li>
 <li><a class="reference internal" href="#display-vlan-summary"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">vlan</span> <span class="pre">summary</span></code></a></li>
+<li><a class="reference internal" href="#duplex"><code class="docutils literal notranslate"><span class="pre">duplex</span></code></a></li>
 <li><a class="reference internal" href="#enable-dhcp-server"><code class="docutils literal notranslate"><span class="pre">enable</span> <span class="pre">dhcp</span> <span class="pre">server</span></code></a></li>
 <li><a class="reference internal" href="#encapsulation"><code class="docutils literal notranslate"><span class="pre">encapsulation</span></code></a></li>
 <li><a class="reference internal" href="#esi"><code class="docutils literal notranslate"><span class="pre">esi</span></code></a></li>
@@ -21668,7 +21585,6 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#icmp"><code class="docutils literal notranslate"><span class="pre">icmp</span></code></a></li>
 <li><a class="reference internal" href="#interface"><code class="docutils literal notranslate"><span class="pre">interface</span></code></a></li>
 <li><a class="reference internal" href="#interface-range"><code class="docutils literal notranslate"><span class="pre">interface</span> <span class="pre">range</span></code></a></li>
-<li><a class="reference internal" href="#interface-user-defined"><code class="docutils literal notranslate"><span class="pre">interface</span> <span class="pre">user-defined</span></code></a></li>
 <li><a class="reference internal" href="#iommu-enable"><code class="docutils literal notranslate"><span class="pre">iommu</span> <span class="pre">enable</span></code></a></li>
 <li><a class="reference internal" href="#ip-address"><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">address</span></code></a></li>
 <li><a class="reference internal" href="#ip-address-dhcp-alloc"><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">address</span> <span class="pre">dhcp-alloc</span></code></a></li>
@@ -21722,6 +21638,7 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#nat-policy-address-set-name"><code class="docutils literal notranslate"><span class="pre">nat-policy</span> <span class="pre">address-set</span> <span class="pre">name</span></code></a></li>
 <li><a class="reference internal" href="#nat-policy-name"><code class="docutils literal notranslate"><span class="pre">nat-policy</span> <span class="pre">name</span></code></a></li>
 <li><a class="reference internal" href="#nat-policy-port-set-name"><code class="docutils literal notranslate"><span class="pre">nat-policy</span> <span class="pre">port-set</span> <span class="pre">name</span></code></a></li>
+<li><a class="reference internal" href="#negotiation-auto"><code class="docutils literal notranslate"><span class="pre">negotiation</span> <span class="pre">auto</span></code></a></li>
 <li><a class="reference internal" href="#neighbor-ipv4-limit"><code class="docutils literal notranslate"><span class="pre">neighbor</span> <span class="pre">ipv4</span> <span class="pre">limit</span></code></a></li>
 <li><a class="reference internal" href="#neighbor-ipv6-limit"><code class="docutils literal notranslate"><span class="pre">neighbor</span> <span class="pre">ipv6</span> <span class="pre">limit</span></code></a></li>
 <li><a class="reference internal" href="#ospf"><code class="docutils literal notranslate"><span class="pre">ospf</span></code></a></li>
@@ -21778,6 +21695,7 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#shutdown"><code class="docutils literal notranslate"><span class="pre">shutdown</span></code></a></li>
 <li><a class="reference internal" href="#source"><code class="docutils literal notranslate"><span class="pre">source</span></code></a></li>
 <li><a class="reference internal" href="#source-port"><code class="docutils literal notranslate"><span class="pre">source-port</span></code></a></li>
+<li><a class="reference internal" href="#speed"><code class="docutils literal notranslate"><span class="pre">speed</span></code></a></li>
 <li><a class="reference internal" href="#statistic-enable"><code class="docutils literal notranslate"><span class="pre">statistic</span> <span class="pre">enable</span></code></a></li>
 <li><a class="reference internal" href="#tcp-mss"><code class="docutils literal notranslate"><span class="pre">tcp</span> <span class="pre">mss</span></code></a></li>
 <li><a class="reference internal" href="#traffic-behavior"><code class="docutils literal notranslate"><span class="pre">traffic</span> <span class="pre">behavior</span></code></a></li>
@@ -21794,6 +21712,7 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#undo-bandwidth"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">bandwidth</span></code></a></li>
 <li><a class="reference internal" href="#undo-bfd"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">bfd</span></code></a></li>
 <li><a class="reference internal" href="#undo-bridge-domain"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">bridge-domain</span></code></a></li>
+<li><a class="reference internal" href="#undo-bypass-source"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">bypass</span> <span class="pre">source</span></code></a></li>
 <li><a class="reference internal" href="#undo-cpu-isolation-enable"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">cpu</span> <span class="pre">isolation</span> <span class="pre">enable</span></code></a></li>
 <li><a class="reference internal" href="#undo-cpu-main-core"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">cpu</span> <span class="pre">main-core</span></code></a></li>
 <li><a class="reference internal" href="#undo-cpu-worker-cores"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">cpu</span> <span class="pre">worker-cores</span></code></a></li>
@@ -21821,6 +21740,7 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#undo-dhcpv6-relay-destination"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dhcpv6</span> <span class="pre">relay</span> <span class="pre">destination</span></code></a></li>
 <li><a class="reference internal" href="#undo-dhcpv6-relay-interface"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dhcpv6</span> <span class="pre">relay</span> <span class="pre">interface</span></code></a></li>
 <li><a class="reference internal" href="#undo-dhcpv6-server"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dhcpv6</span> <span class="pre">server</span></code></a></li>
+<li><a class="reference internal" href="#undo-duplex"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">duplex</span></code></a></li>
 <li><a class="reference internal" href="#undo-enable-dhcp-server"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">enable</span> <span class="pre">dhcp</span> <span class="pre">server</span></code></a></li>
 <li><a class="reference internal" href="#undo-encapsulation"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">encapsulation</span></code></a></li>
 <li><a class="reference internal" href="#undo-esi"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">esi</span></code></a></li>
@@ -21876,6 +21796,7 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#undo-mode"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">mode</span></code></a></li>
 <li><a class="reference internal" href="#undo-mtu"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">mtu</span></code></a></li>
 <li><a class="reference internal" href="#undo-nat-policy"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">nat-policy</span></code></a></li>
+<li><a class="reference internal" href="#undo-negotiation-auto"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">negotiation</span> <span class="pre">auto</span></code></a></li>
 <li><a class="reference internal" href="#undo-neighbor-ipv4-limit"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">neighbor</span> <span class="pre">ipv4</span> <span class="pre">limit</span></code></a></li>
 <li><a class="reference internal" href="#undo-neighbor-ipv6-limit"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">neighbor</span> <span class="pre">ipv6</span> <span class="pre">limit</span></code></a></li>
 <li><a class="reference internal" href="#undo-ospf-authentication-mode"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospf</span> <span class="pre">authentication-mode</span></code></a></li>
@@ -21928,6 +21849,7 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#undo-shutdown"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">shutdown</span></code></a></li>
 <li><a class="reference internal" href="#undo-source"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span></code></a></li>
 <li><a class="reference internal" href="#undo-source-port"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source-port</span></code></a></li>
+<li><a class="reference internal" href="#undo-speed"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">speed</span></code></a></li>
 <li><a class="reference internal" href="#undo-statistic-enable"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">statistic</span> <span class="pre">enable</span></code></a></li>
 <li><a class="reference internal" href="#undo-tcp-mss"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">tcp</span> <span class="pre">mss</span></code></a></li>
 <li><a class="reference internal" href="#undo-traffic-filter"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">traffic-filter</span></code></a></li>
@@ -21943,7 +21865,6 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#undo-vxlan-anycast-gateway-enable"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">vxlan</span> <span class="pre">anycast-gateway</span> <span class="pre">enable</span></code></a></li>
 <li><a class="reference internal" href="#undo-vxlan-vni"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">vxlan</span> <span class="pre">vni</span></code></a></li>
 <li><a class="reference internal" href="#undo-wireguard-profile"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">wireguard-profile</span></code></a></li>
-<li><a class="reference internal" href="#user"><code class="docutils literal notranslate"><span class="pre">user</span></code></a></li>
 <li><a class="reference internal" href="#vlan"><code class="docutils literal notranslate"><span class="pre">vlan</span></code></a></li>
 <li><a class="reference internal" href="#vlan-batch"><code class="docutils literal notranslate"><span class="pre">vlan</span> <span class="pre">batch</span></code></a></li>
 <li><a class="reference internal" href="#vlan-type-dot1q"><code class="docutils literal notranslate"><span class="pre">vlan-type</span> <span class="pre">dot1q</span></code></a></li>
@@ -21982,6 +21903,8 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#display-ipv6-routing-table-group"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span> <span class="pre">group</span></code></a></li>
 <li><a class="reference internal" href="#display-ipv6-urpf"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">urpf</span></code></a></li>
 <li><a class="reference internal" href="#display-route-static-group"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">route-static</span> <span class="pre">group</span></code></a></li>
+<li><a class="reference internal" href="#import-route-group-ipv4"><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">route-group</span> <span class="pre">ipv4</span></code></a></li>
+<li><a class="reference internal" href="#import-route-group-ipv6"><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">route-group</span> <span class="pre">ipv6</span></code></a></li>
 <li><a class="reference internal" href="#ip-extcommunity-filter-advanced"><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">extcommunity-filter</span> <span class="pre">advanced</span></code></a></li>
 <li><a class="reference internal" href="#ip-extcommunity-filter-basic"><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">extcommunity-filter</span> <span class="pre">basic</span></code></a></li>
 <li><a class="reference internal" href="#ip-large-community-filter-advanced"><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">large-community-filter</span> <span class="pre">advanced</span></code></a></li>
@@ -22403,21 +22326,18 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#control-plane-policy"><code class="docutils literal notranslate"><span class="pre">control-plane</span> <span class="pre">policy</span></code></a></li>
 <li><a class="reference internal" href="#control-plane-port-set"><code class="docutils literal notranslate"><span class="pre">control-plane</span> <span class="pre">port-set</span></code></a></li>
 <li><a class="reference internal" href="#control-plane-protocol-set"><code class="docutils literal notranslate"><span class="pre">control-plane</span> <span class="pre">protocol-set</span></code></a></li>
-<li><a class="reference internal" href="#counter"><code class="docutils literal notranslate"><span class="pre">counter</span></code></a></li>
 <li><a class="reference internal" href="#default-action"><code class="docutils literal notranslate"><span class="pre">default-action</span></code></a></li>
 <li><a class="reference internal" href="#default-action-conntrack-permit"><code class="docutils literal notranslate"><span class="pre">default-action</span> <span class="pre">conntrack</span> <span class="pre">permit</span></code></a></li>
 <li><a class="reference internal" href="#deny"><code class="docutils literal notranslate"><span class="pre">deny</span></code></a></li>
 <li><a class="reference internal" href="#destination-address"><code class="docutils literal notranslate"><span class="pre">destination</span> <span class="pre">address</span></code></a></li>
+<li><a class="reference internal" href="#destination-address-set"><code class="docutils literal notranslate"><span class="pre">destination</span> <span class="pre">address-set</span></code></a></li>
 <li><a class="reference internal" href="#destination-address-set-name"><code class="docutils literal notranslate"><span class="pre">destination</span> <span class="pre">address-set</span> <span class="pre">name</span></code></a></li>
 <li><a class="reference internal" href="#destination-port"><code class="docutils literal notranslate"><span class="pre">destination</span> <span class="pre">port</span></code></a></li>
+<li><a class="reference internal" href="#destination-port-set"><code class="docutils literal notranslate"><span class="pre">destination</span> <span class="pre">port-set</span></code></a></li>
 <li><a class="reference internal" href="#destination-port-set-name"><code class="docutils literal notranslate"><span class="pre">destination</span> <span class="pre">port-set</span> <span class="pre">name</span></code></a></li>
 <li><a class="reference internal" href="#destination-vpn-instance"><code class="docutils literal notranslate"><span class="pre">destination</span> <span class="pre">vpn-instance</span></code></a></li>
-<li><a class="reference internal" href="#id9"><code class="docutils literal notranslate"><span class="pre">destination-address</span></code></a></li>
 <li><a class="reference internal" href="#destination-mac"><code class="docutils literal notranslate"><span class="pre">destination-mac</span></code></a></li>
 <li><a class="reference internal" href="#destination-mac-set"><code class="docutils literal notranslate"><span class="pre">destination-mac-set</span></code></a></li>
-<li><a class="reference internal" href="#id10"><code class="docutils literal notranslate"><span class="pre">destination-port</span></code></a></li>
-<li><a class="reference internal" href="#destination-port-set"><code class="docutils literal notranslate"><span class="pre">destination-port-set</span></code></a></li>
-<li><a class="reference internal" href="#destination-set"><code class="docutils literal notranslate"><span class="pre">destination-set</span></code></a></li>
 <li><a class="reference internal" href="#display-acl"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">acl</span></code></a></li>
 <li><a class="reference internal" href="#display-control-plane-address-set-ip"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">control-plane</span> <span class="pre">address-set</span> <span class="pre">ip</span></code></a></li>
 <li><a class="reference internal" href="#display-control-plane-address-set-ipv6"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">control-plane</span> <span class="pre">address-set</span> <span class="pre">ipv6</span></code></a></li>
@@ -22530,15 +22450,14 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#rule"><code class="docutils literal notranslate"><span class="pre">rule</span></code></a></li>
 <li><a class="reference internal" href="#session-limit"><code class="docutils literal notranslate"><span class="pre">session-limit</span></code></a></li>
 <li><a class="reference internal" href="#source-address"><code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">address</span></code></a></li>
+<li><a class="reference internal" href="#source-address-set"><code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">address-set</span></code></a></li>
 <li><a class="reference internal" href="#source-address-set-name"><code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">address-set</span> <span class="pre">name</span></code></a></li>
-<li><a class="reference internal" href="#id11"><code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">port</span></code></a></li>
+<li><a class="reference internal" href="#id9"><code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">port</span></code></a></li>
+<li><a class="reference internal" href="#source-port-set"><code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">port-set</span></code></a></li>
 <li><a class="reference internal" href="#source-port-set-name"><code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">port-set</span> <span class="pre">name</span></code></a></li>
 <li><a class="reference internal" href="#source-vpn-instance"><code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">vpn-instance</span></code></a></li>
-<li><a class="reference internal" href="#id12"><code class="docutils literal notranslate"><span class="pre">source-address</span></code></a></li>
 <li><a class="reference internal" href="#source-mac"><code class="docutils literal notranslate"><span class="pre">source-mac</span></code></a></li>
 <li><a class="reference internal" href="#source-mac-set"><code class="docutils literal notranslate"><span class="pre">source-mac-set</span></code></a></li>
-<li><a class="reference internal" href="#source-port-set"><code class="docutils literal notranslate"><span class="pre">source-port-set</span></code></a></li>
-<li><a class="reference internal" href="#source-set"><code class="docutils literal notranslate"><span class="pre">source-set</span></code></a></li>
 <li><a class="reference internal" href="#undo-acl-name"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">acl</span> <span class="pre">name</span></code></a></li>
 <li><a class="reference internal" href="#undo-action"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">action</span></code></a></li>
 <li><a class="reference internal" href="#undo-action-snat"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">action</span> <span class="pre">snat</span></code></a></li>
@@ -22553,21 +22472,18 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#undo-control-plane-policy"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">control-plane</span> <span class="pre">policy</span></code></a></li>
 <li><a class="reference internal" href="#undo-control-plane-port-set"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">control-plane</span> <span class="pre">port-set</span></code></a></li>
 <li><a class="reference internal" href="#undo-control-plane-protocol-set"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">control-plane</span> <span class="pre">protocol-set</span></code></a></li>
-<li><a class="reference internal" href="#undo-counter"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">counter</span></code></a></li>
 <li><a class="reference internal" href="#undo-default-action"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">default-action</span></code></a></li>
 <li><a class="reference internal" href="#undo-default-action-conntrack-permit"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">default-action</span> <span class="pre">conntrack</span> <span class="pre">permit</span></code></a></li>
 <li><a class="reference internal" href="#undo-deny"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">deny</span></code></a></li>
 <li><a class="reference internal" href="#undo-destination-address"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination</span> <span class="pre">address</span></code></a></li>
+<li><a class="reference internal" href="#undo-destination-address-set"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination</span> <span class="pre">address-set</span></code></a></li>
 <li><a class="reference internal" href="#undo-destination-address-set-name"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination</span> <span class="pre">address-set</span> <span class="pre">name</span></code></a></li>
 <li><a class="reference internal" href="#undo-destination-port"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination</span> <span class="pre">port</span></code></a></li>
+<li><a class="reference internal" href="#undo-destination-port-set"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination</span> <span class="pre">port-set</span></code></a></li>
 <li><a class="reference internal" href="#undo-destination-port-set-name"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination</span> <span class="pre">port-set</span> <span class="pre">name</span></code></a></li>
 <li><a class="reference internal" href="#undo-destination-vpn-instance"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination</span> <span class="pre">vpn-instance</span></code></a></li>
-<li><a class="reference internal" href="#id13"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination-address</span></code></a></li>
 <li><a class="reference internal" href="#undo-destination-mac"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination-mac</span></code></a></li>
 <li><a class="reference internal" href="#undo-destination-mac-set"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination-mac-set</span></code></a></li>
-<li><a class="reference internal" href="#id14"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination-port</span></code></a></li>
-<li><a class="reference internal" href="#undo-destination-port-set"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination-port-set</span></code></a></li>
-<li><a class="reference internal" href="#undo-destination-set"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination-set</span></code></a></li>
 <li><a class="reference internal" href="#undo-dscp"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dscp</span></code></a></li>
 <li><a class="reference internal" href="#undo-ecn"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ecn</span></code></a></li>
 <li><a class="reference internal" href="#undo-ethertype"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ethertype</span></code></a></li>
@@ -22665,18 +22581,17 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#undo-rule"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">rule</span></code></a></li>
 <li><a class="reference internal" href="#undo-session-limit"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">session-limit</span></code></a></li>
 <li><a class="reference internal" href="#undo-source-address"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">address</span></code></a></li>
+<li><a class="reference internal" href="#undo-source-address-set"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">address-set</span></code></a></li>
 <li><a class="reference internal" href="#undo-source-address-set-name"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">address-set</span> <span class="pre">name</span></code></a></li>
-<li><a class="reference internal" href="#id15"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">port</span></code></a></li>
+<li><a class="reference internal" href="#id10"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">port</span></code></a></li>
+<li><a class="reference internal" href="#undo-source-port-set"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">port-set</span></code></a></li>
 <li><a class="reference internal" href="#undo-source-port-set-name"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">port-set</span> <span class="pre">name</span></code></a></li>
 <li><a class="reference internal" href="#undo-source-vpn-instance"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">vpn-instance</span></code></a></li>
-<li><a class="reference internal" href="#id16"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source-address</span></code></a></li>
 <li><a class="reference internal" href="#undo-source-mac"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source-mac</span></code></a></li>
 <li><a class="reference internal" href="#undo-source-mac-set"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source-mac-set</span></code></a></li>
-<li><a class="reference internal" href="#undo-source-port-set"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source-port-set</span></code></a></li>
-<li><a class="reference internal" href="#undo-source-set"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source-set</span></code></a></li>
 <li><a class="reference internal" href="#undo-traffic-behavior"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">traffic</span> <span class="pre">behavior</span></code></a></li>
 <li><a class="reference internal" href="#undo-traffic-classifier"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">traffic</span> <span class="pre">classifier</span></code></a></li>
-<li><a class="reference internal" href="#id17"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">traffic</span> <span class="pre">policy</span></code></a></li>
+<li><a class="reference internal" href="#id11"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">traffic</span> <span class="pre">policy</span></code></a></li>
 <li><a class="reference internal" href="#undo-vpn-instance"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">vpn-instance</span></code></a></li>
 <li><a class="reference internal" href="#vpn-instance"><code class="docutils literal notranslate"><span class="pre">vpn-instance</span></code></a></li>
 </ul>
@@ -22697,7 +22612,7 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#display-snmp-agent-usm-user"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">snmp-agent</span> <span class="pre">usm-user</span></code></a></li>
 <li><a class="reference internal" href="#dns-domain-name"><code class="docutils literal notranslate"><span class="pre">dns-domain-name</span></code></a></li>
 <li><a class="reference internal" href="#dns-list"><code class="docutils literal notranslate"><span class="pre">dns-list</span></code></a></li>
-<li><a class="reference internal" href="#id18"><code class="docutils literal notranslate"><span class="pre">dns-server</span></code></a></li>
+<li><a class="reference internal" href="#id12"><code class="docutils literal notranslate"><span class="pre">dns-server</span></code></a></li>
 <li><a class="reference internal" href="#domain-name"><code class="docutils literal notranslate"><span class="pre">domain-name</span></code></a></li>
 <li><a class="reference internal" href="#excluded-address"><code class="docutils literal notranslate"><span class="pre">excluded-address</span></code></a></li>
 <li><a class="reference internal" href="#excluded-ip-address"><code class="docutils literal notranslate"><span class="pre">excluded-ip-address</span></code></a></li>
@@ -22727,7 +22642,7 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#undo-address-prefix"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">address</span> <span class="pre">prefix</span></code></a></li>
 <li><a class="reference internal" href="#undo-dns-domain-name"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns-domain-name</span></code></a></li>
 <li><a class="reference internal" href="#undo-dns-list"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns-list</span></code></a></li>
-<li><a class="reference internal" href="#id19"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns-server</span></code></a></li>
+<li><a class="reference internal" href="#id13"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns-server</span></code></a></li>
 <li><a class="reference internal" href="#undo-domain-name"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">domain-name</span></code></a></li>
 <li><a class="reference internal" href="#undo-excluded-address"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">excluded-address</span></code></a></li>
 <li><a class="reference internal" href="#undo-excluded-ip-address"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">excluded-ip-address</span></code></a></li>
@@ -22755,14 +22670,16 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#undo-static-bind-ip-address"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">static-bind</span> <span class="pre">ip-address</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id20">诊断、清理与恢复</a><ul>
+<li><a class="reference internal" href="#id14">诊断、清理与恢复</a><ul>
 <li><a class="reference internal" href="#check-system-software"><code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">system-software</span></code></a></li>
 <li><a class="reference internal" href="#clear-configuration-candidate"><code class="docutils literal notranslate"><span class="pre">clear</span> <span class="pre">configuration</span> <span class="pre">candidate</span></code></a></li>
 <li><a class="reference internal" href="#clear-interface"><code class="docutils literal notranslate"><span class="pre">clear</span> <span class="pre">interface</span></code></a></li>
 <li><a class="reference internal" href="#clear-nat-policy-counters"><code class="docutils literal notranslate"><span class="pre">clear</span> <span class="pre">nat-policy</span> <span class="pre">counters</span></code></a></li>
 <li><a class="reference internal" href="#clear-nat-policy-sessions"><code class="docutils literal notranslate"><span class="pre">clear</span> <span class="pre">nat-policy</span> <span class="pre">sessions</span></code></a></li>
 <li><a class="reference internal" href="#delete-system-software"><code class="docutils literal notranslate"><span class="pre">delete</span> <span class="pre">system-software</span></code></a></li>
+<li><a class="reference internal" href="#delete-system-software-package"><code class="docutils literal notranslate"><span class="pre">delete</span> <span class="pre">system-software</span> <span class="pre">package</span></code></a></li>
 <li><a class="reference internal" href="#display-clock"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">clock</span></code></a></li>
+<li><a class="reference internal" href="#display-device"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">device</span></code></a></li>
 <li><a class="reference internal" href="#display-dns-domain"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dns</span> <span class="pre">domain</span></code></a></li>
 <li><a class="reference internal" href="#display-dns-server"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dns</span> <span class="pre">server</span></code></a></li>
 <li><a class="reference internal" href="#display-icmp-interface"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">icmp</span> <span class="pre">interface</span></code></a></li>
@@ -22785,6 +22702,7 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#display-urpf"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">urpf</span></code></a></li>
 <li><a class="reference internal" href="#display-version"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">version</span></code></a></li>
 <li><a class="reference internal" href="#display-vrrp6"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">vrrp6</span></code></a></li>
+<li><a class="reference internal" href="#import-system-software"><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">system-software</span></code></a></li>
 <li><a class="reference internal" href="#mtr"><code class="docutils literal notranslate"><span class="pre">mtr</span></code></a></li>
 <li><a class="reference internal" href="#ping"><code class="docutils literal notranslate"><span class="pre">ping</span></code></a></li>
 <li><a class="reference internal" href="#poweroff"><code class="docutils literal notranslate"><span class="pre">poweroff</span></code></a></li>
@@ -22806,7 +22724,6 @@ license import terminal base64 DATA
 <li><a class="reference internal" href="#reset-service-ospf"><code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">service</span> <span class="pre">ospf</span></code></a></li>
 <li><a class="reference internal" href="#reset-service-rip"><code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">service</span> <span class="pre">rip</span></code></a></li>
 <li><a class="reference internal" href="#reset-service-vpp"><code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">service</span> <span class="pre">vpp</span></code></a></li>
-<li><a class="reference internal" href="#traceroute"><code class="docutils literal notranslate"><span class="pre">traceroute</span></code></a></li>
 <li><a class="reference internal" href="#tracert"><code class="docutils literal notranslate"><span class="pre">tracert</span></code></a></li>
 </ul>
 </li>

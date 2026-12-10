@@ -3284,7 +3284,7 @@
 <span id="id3"></span><h2>配置与验证<a class="headerlink" href="#section-operator-04-ip-routing-static-route-groups-3" title="Link to this heading"></a></h2>
 <section id="case-conditions-04-ip-routing-static-route-groups">
 <span id="id4"></span><h3>配置条件<a class="headerlink" href="#case-conditions-04-ip-routing-static-route-groups" title="Link to this heading"></a></h3>
-<p>提前准备源文件或 URL、下一跳和 VPN。大批量变更前准备可用的回退配置。</p>
+<p>提前准备源文件或 URL、下一跳和 VPN。使用本地文件时，由 Level 3 上传到自己的 <code class="docutils literal notranslate"><span class="pre">~/route-groupd/</span></code>，执行 <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">route-group</span> <span class="pre">ipv4</span> <span class="pre">FILE</span></code> 或 <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">route-group</span> <span class="pre">ipv6</span> <span class="pre">FILE</span></code>。每份文件只放同一地址族的前缀。在相应路由组用 <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">file</span> <span class="pre">NAME</span></code> 引用它，再提交并核对实际安装的路由。大批量变更前准备可用的回退配置。</p>
 <p><a class="reference internal" href="../../../examples/04-ip-routing-static-route-groups/"><span class="std std-doc">查看配置案例</span></a>：拓扑、完整配置、Display 实测结果与撤销步骤。</p>
 </section>
 <section id="case-verification-04-ip-routing-static-route-groups">

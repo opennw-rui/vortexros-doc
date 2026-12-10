@@ -3275,7 +3275,7 @@
 <p><span id="principles"></span></p>
 <section id="id2">
 <h2>工作原理<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>系统支持从 Live ISO 安装、从签名 TAR 升级，接口可选择 Linux 或 DPDK 模式。</p>
+<p>首次安装使用 ISO 安装镜像。已安装系统使用签名升级包（<code class="docutils literal notranslate"><span class="pre">.tar</span></code> 文件）。接口可选择 Linux 或 DPDK 模式。</p>
 <section id="id3">
 <h3>当前版本的适用范围<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
@@ -3286,7 +3286,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>平台与介质</p></td>
-<td><p>amd64，Live ISO 首次安装、同源签名 TAR 升级。BIOS、UEFI 与 Virtio 的结果按安装案例核对。</p></td>
+<td><p>amd64，使用 ISO 安装镜像首装，使用同次构建的签名升级包升级。BIOS、UEFI 与 Virtio 的结果按安装案例核对。</p></td>
 </tr>
 <tr class="row-odd"><td><p>接口与业务</p></td>
 <td><p>Linux/DPDK、VLAN/Bridge Domain、双栈与 VPN、动态路由、隧道、ACL/MQC/NAT、接入与管理服务，以各功能页列出的命令和条件为准。</p></td>
@@ -3305,7 +3305,7 @@
 </tr>
 </tbody>
 </table>
-<p>公测期间先在隔离环境核对设备和业务。发现问题时，记录镜像 ID 和接口模式，附上完整配置步骤和实际查询结果，并说明受影响的业务。同为 <code class="docutils literal notranslate"><span class="pre">0.1.0-dev</span></code> 的制品也要核对镜像 ID 和 SHA-256。</p>
+<p>公测期间先在隔离环境核对设备和业务。发现问题时，记录镜像 ID 和接口模式，附上完整配置步骤和实际查询结果，并说明受影响的业务。版本号同为 <code class="docutils literal notranslate"><span class="pre">0.1.0-dev</span></code> 时，也要核对镜像 ID 和文件的 SHA-256。</p>
 <p><span id="examples"></span></p>
 </section>
 </section>
@@ -3322,7 +3322,7 @@
 <section id="id7">
 <h3>配置步骤<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
 <p>VortexROS 开发版面向 amd64。测试环境可使用 BIOS 或 UEFI 的虚拟机，给系统盘配置稳定的虚拟磁盘序列号，使用 Virtio 网卡。真机应记录引导方式、网卡 PCI 地址、存储设备型号、目标盘和控制台能力。</p>
-<p>准备同一次构建的 Live ISO 和签名升级 TAR，并核对对应的 SHA-256。首次安装使用 ISO，已安装设备使用 TAR 试启动或升级。同一个产品版本可能有不同的镜像 ID，按制品文件名和校验值核对具体版本。升级前记录当前运行的镜像、默认镜像、下次启动镜像及后备镜像，并保存可恢复的配置。</p>
+<p>准备同次构建的 ISO 安装镜像和签名升级包（<code class="docutils literal notranslate"><span class="pre">.tar</span></code> 文件），并核对各自的 SHA-256。首次安装使用 ISO。已安装设备使用升级包试启动新镜像。同一个产品版本可能有不同的镜像 ID，按文件名和校验值核对具体版本。升级前记录当前运行的镜像、默认镜像、下次启动镜像及后备镜像，并保存可恢复的配置。</p>
 <p>数据面有 Linux 和 DPDK 两种接口归属。新环境可以先按 Linux 模式验证管理和路由，再选择适合的 DPDK 端口和 CPU。依赖 VFIO 的设备需要对应的平台 IOMMU 支持。实际队列数、描述符及卸载能力由设备、驱动和工作模式决定。</p>
 <p><a class="reference internal" href="../01-management-safety/"><span class="std std-doc">控制台</span></a> · <a class="reference internal" href="../03-install-vortexros/"><span class="std std-doc">安装步骤</span></a></p>
 </section>

@@ -3276,19 +3276,19 @@
 <p><span id="principles"></span></p>
 <section id="section-installation-software-upgrade-2">
 <span id="id2"></span><h2>工作原理<a class="headerlink" href="#section-installation-software-upgrade-2" title="Link to this heading"></a></h2>
-<p>签名 TAR 可用于试启动。确认后更新默认镜像，并保留已确认的后备镜像。</p>
+<p>签名升级包（<code class="docutils literal notranslate"><span class="pre">.tar</span></code> 文件）用于试启动目标镜像。确认后更新默认镜像，并保留已确认的后备镜像。</p>
 <p><span id="examples"></span></p>
 </section>
 <section id="section-installation-software-upgrade-3">
 <span id="id3"></span><h2>配置与验证<a class="headerlink" href="#section-installation-software-upgrade-3" title="Link to this heading"></a></h2>
 <section id="section-installation-software-upgrade-4">
 <span id="id4"></span><h3>操作流程<a class="headerlink" href="#section-installation-software-upgrade-4" title="Link to this heading"></a></h3>
-<p><img alt="设备及签名 TAR → 验签和试启动 → 确认版本和业务" src="../../_images/cases8.svg" /></p>
+<p><img alt="设备和签名升级包 → 验签和试启动 → 确认版本和业务" src="../../_images/cases8.svg" /></p>
 </section>
 <section id="case-conditions-installation-software-upgrade">
 <span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-installation-software-upgrade" title="Link to this heading"></a></h3>
-<p>准备与设备架构相符的签名 TAR 和独立 Console。保存已生效的配置，将 TAR 放入当前管理员的家目录。下列 <code class="docutils literal notranslate"><span class="pre">IMAGE.tar</span></code> 应替换为实际文件名，可用问号和 Tab 补齐。</p>
-<p>使用共享交换目录时，为 TAR 指定完整路径，例如 <code class="docutils literal notranslate"><span class="pre">/vortexros/install/IMAGE.tar</span></code>。文件须可由当前 Level 3 管理员读取。用 SCP 上传时，先启用对应账户和服务。参见<a class="reference internal" href="../../operator/02-system-services/scp/#image-exchange-directory"><span class="std std-ref">系统软件交换目录</span></a>。</p>
+<p>准备与设备架构相符的签名升级包和独立 Console。保存已生效的配置，把升级包上传到 Level 3 管理员的 <code class="docutils literal notranslate"><span class="pre">~/install/</span></code>。下列 <code class="docutils literal notranslate"><span class="pre">IMAGE.tar</span></code> 应替换为实际文件名，可用问号和 Tab 补齐。</p>
+<p>用 SCP 上传前，先启用对应账户和服务。导入后按受管文件名选择归档。参见<a class="reference internal" href="../../operator/02-system-services/scp/#image-exchange-directory"><span class="std std-ref">系统软件交换目录</span></a>。</p>
 </section>
 <section id="fixed-interface-and-cfg-check">
 <span id="id6"></span><h3>用目标镜像核对启动配置<a class="headerlink" href="#fixed-interface-and-cfg-check" title="Link to this heading"></a></h3>
@@ -3297,13 +3297,15 @@
 <section id="section-installation-software-upgrade-5">
 <span id="id7"></span><h3>配置步骤<a class="headerlink" href="#section-installation-software-upgrade-5" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>save
-check system-software IMAGE.tar
-startup system-software IMAGE.tar
+check system-software install/IMAGE.tar
+import system-software IMAGE.tar
+startup system-software package IMAGE.tar
 display system-software operation
 display startup
 </pre></div>
 </div>
-<p>在准备作业完成、确认下次启动镜像正确后，执行 <code class="docutils literal notranslate"><span class="pre">reboot</span></code>。要在重启前取消，用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">startup</span> <span class="pre">system-software</span></code>。</p>
+<p>选择设备上已导入的升级包时，<code class="docutils literal notranslate"><span class="pre">package</span></code> 后填写 <code class="docutils literal notranslate"><span class="pre">.tar</span></code> 文件名。从 HTTPS 下载时，直接在 <code class="docutils literal notranslate"><span class="pre">startup</span> <span class="pre">system-software</span></code> 后填写 URL。</p>
+<p>准备作业完成且下次启动镜像正确后，执行 <code class="docutils literal notranslate"><span class="pre">reboot</span></code>。要在重启前取消，用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">startup</span> <span class="pre">system-software</span></code>。</p>
 </section>
 <section id="case-verification-installation-software-upgrade">
 <span id="id8"></span><h3>验证方法<a class="headerlink" href="#case-verification-installation-software-upgrade" title="Link to this heading"></a></h3>
@@ -3334,7 +3336,7 @@ LocalDevice:
 </section>
 <section id="section-installation-software-upgrade-7">
 <span id="id10"></span><h2>注意事项<a class="headerlink" href="#section-installation-software-upgrade-7" title="Link to this heading"></a></h2>
-<p>升级前保存配置和校验签名，并保留独立 Console。重启后核对运行、默认和后备镜像。</p>
+<p>升级前保存配置和校验签名，并保留独立 Console。重启后核对运行、默认和后备镜像。完成升级后，可用 <code class="docutils literal notranslate"><span class="pre">delete</span> <span class="pre">system-software</span> <span class="pre">package</span> <span class="pre">IMAGE.tar</span></code> 删除导入的归档。已安装镜像和启动选择继续按 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">startup</span></code> 的结果管理。</p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-installation-software-upgrade">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
