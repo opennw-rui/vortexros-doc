@@ -32,9 +32,9 @@ nav_feature: true
 (case-conditions-installation-software-upgrade)=
 ### 配置条件
 
-准备与设备架构相符的签名 TAR 和独立 Console。保存已生效的配置，将 TAR 放入当前管理员的家目录。下列 `IMAGE.tar` 应替换为实际文件名，可用问号和 Tab 补齐。
+准备与设备架构相符的签名 TAR 和独立 Console。保存已生效的配置，把 TAR 上传到 Level 3 管理员的 `~/install/`。下列 `IMAGE.tar` 应替换为实际文件名，可用问号和 Tab 补齐。
 
-使用共享交换目录时，为 TAR 指定完整路径，例如 `/vortexros/install/IMAGE.tar`。文件须可由当前 Level 3 管理员读取。用 SCP 上传时，先启用对应账户和服务。参见{ref}`系统软件交换目录 <image-exchange-directory>`。
+用 SCP 上传前，先启用对应账户和服务。导入后按受管文件名选择归档。参见{ref}`系统软件交换目录 <image-exchange-directory>`。
 
 (fixed-interface-and-cfg-check)=
 ### 用目标镜像核对启动配置
@@ -46,8 +46,9 @@ nav_feature: true
 
 ```vortexros-cli
 save
-check system-software IMAGE.tar
-startup system-software IMAGE.tar
+check system-software install/IMAGE.tar
+import system-software IMAGE.tar
+startup system-software package IMAGE.tar
 display system-software operation
 display startup
 ```
@@ -89,7 +90,7 @@ LocalDevice:
 (section-installation-software-upgrade-7)=
 ## 注意事项
 
-升级前保存配置和校验签名，并保留独立 Console。重启后核对运行、默认和后备镜像。
+升级前保存配置和校验签名，并保留独立 Console。重启后核对运行、默认和后备镜像。完成升级后，可用 `delete system-software package IMAGE.tar` 删除导入的归档。已安装镜像和启动选择继续按 `display startup` 的结果管理。
 
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-installation-software-upgrade">配置准备</a></p>

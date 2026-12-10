@@ -50,9 +50,9 @@ cmp test.txt test-returned.txt
 (image-exchange-directory)=
 ### 系统软件交换目录
 
-系统软件的相对路径以当前管理员的家目录为准。共享交换目录 `/vortexros/install` 可按绝对路径访问。启用且已完成密码修改的本地 Level 3 用户可在新登录会话中使用该目录，Level 1 和 Level 2 不获得该目录的写权限。逐文件访问仍遵守文件自身的属主和权限。启动配置与生效授权继续使用各自受保护的目录。
+从 Level 3 管理员的家目录进入各类收件箱。软件包用 `install/`，外部 CFG 用 `config/`，授权文件用 `license/`，路由组文件用 `route-groupd/`。上传后到用户视图执行对应的 `import` 命令。
 
-下列实测节选来自 Level 3 管理员会话。三行权限按命令顺序对应各路径，最后一行表示当前用户有交换目录写权限。
+下列回显记录旧版本共享交换目录的权限，供核对原设备。新版本的升级归档按前述收件箱和导入流程处理。
 
 ```sh
 stat -c "%a %U %G" /vortexros /vortexros/config /vortexros/install

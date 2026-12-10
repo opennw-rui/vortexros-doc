@@ -31,7 +31,7 @@ nav_feature: true
 (case-conditions-04-ip-routing-static-route-groups)=
 ### 配置条件
 
-提前准备源文件或 URL、下一跳和 VPN。大批量变更前准备可用的回退配置。
+提前准备源文件或 URL、下一跳和 VPN。使用本地文件时，由 Level 3 上传到自己的 `~/route-groupd/`，执行 `import route-group ipv4 FILE` 或 `import route-group ipv6 FILE`。每份文件只放同一地址族的前缀。在相应路由组用 `source file NAME` 引用它，再提交并核对实际安装的路由。大批量变更前准备可用的回退配置。
 
 [查看配置案例](/examples/04-ip-routing-static-route-groups.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 

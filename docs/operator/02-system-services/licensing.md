@@ -43,15 +43,15 @@ license request export
 
 命令在当前登录账号的主目录生成 `vortexros-<Node ID 前16位>.vreq` 并打印实际路径，例如 `/home/vortexros/vortexros-9ee54192716a0f25.vreq`。Node ID 是设备的完整授权编号，可以通过 `display license` 核对；文件名中的短编号只便于区分文件，不影响设备绑定和签发。也可以指定 `license request export router01.vreq`，或填写有写入权限的绝对路径。省略文件后缀时会补齐 `.vreq`。重复导出时，使用一个新的文件名可保留之前的请求。
 
-导出文件归执行命令的用户所有，权限为 `0600`，可以使用同一账号通过 SCP 下载。取得该申请对应的 `.vlic` 授权文件后，用同一账号上传到设备主目录并导入，无需手动更改属主。
+导出文件归执行命令的用户所有，权限为 `0600`，可以使用同一账号通过 SCP 下载。取得该申请对应的 `.vlic` 授权文件后，由 Level 3 管理员上传到自己的 `~/license/`，再在用户视图导入。
 
 ```vortexros-cli
-license import router01.vlic
+import license router01.vlic
 ```
 
 只有 Console 可用时，可以在管理终端将签发的 `.vlic` 文件编码成一行标准 Base64。设备端在用户视图执行 `license import terminal`，粘贴该行并按回车，输入期间无回显。按 Ctrl+C 可取消。也可用 `license import terminal base64 DATA` 一次输入，替换 `DATA` 为实际内容。这种写法在输入时可见，历史记录使用占位符。
 
-设备到期后，有授权管理权限的本地 AAA 用户仍可进入受限 CLI 执行导入。签名、设备绑定或有效期验证失败时，设备保留已有授权。导入成功后执行 `display license`，核对 `License status` 和 `Configuration access`。
+设备到期后，本地 Level 3 管理员仍可进入受限 CLI 执行导入。签名、设备绑定或有效期验证失败时，设备保留已有授权。导入成功后执行 `display license`，核对 `License status` 和 `Configuration access`。
 
 [通过 Console 续期](licensing/cases/terminal-import.md)给出编码、实际取消与错误授权回显，以及续期核对步骤。
 
