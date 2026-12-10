@@ -3335,7 +3335,7 @@
 </section>
 <section id="id4">
 <h2>规则顺序、限速与统计<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>链内规则按编号升序执行。使用链视图的 <code class="docutils literal notranslate"><span class="pre">rule</span> <span class="pre">30</span> <span class="pre">renumber</span> <span class="pre">50</span></code> 移动规则；匹配、动作、名称和计数开关一起移动，编号 50 已存在时拒绝覆盖。改号后的计数作为新规则重新开始，其他未改动规则保留原计数。</p>
+<p>链内规则按编号升序执行。在链视图用 <code class="docutils literal notranslate"><span class="pre">rule</span> <span class="pre">30</span> <span class="pre">renumber</span> <span class="pre">50</span></code> 改号。编号 50 已存在时，设备拒绝覆盖。改号成功后，匹配条件、动作、名称和计数开关随规则移到新编号。改号规则重新计数，其他规则保留原计数。</p>
 <p>除按 bit rate 限速外，还可使用 <code class="docutils literal notranslate"><span class="pre">action</span> <span class="pre">limit</span> <span class="pre">100</span> <span class="pre">pps</span> <span class="pre">burst</span> <span class="pre">200</span></code> 按包限速。使用 <code class="docutils literal notranslate"><span class="pre">statistic</span> <span class="pre">enable</span></code> 启用统计。Link 的动作支持 permit、drop、limit；IPv4/IPv6 过滤还支持 reject。</p>
 <p>以下配置在 Link 的 egress 链匹配并放行 ARP 请求。随后附对应规则的实测计数，一帧命中为 42 字节。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>control-plane policy link

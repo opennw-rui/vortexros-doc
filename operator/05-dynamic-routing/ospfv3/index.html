@@ -3470,7 +3470,7 @@ Neighbor ID     Pri  State          Dead Time  Interface
 </section>
 <section id="section-operator-05-dynamic-routing-ospfv3-5">
 <span id="id11"></span><h3>发布缺省路由<a class="headerlink" href="#section-operator-05-dynamic-routing-ospfv3-5" title="Link to this heading"></a></h3>
-<p>边界路由器可使用 <code class="docutils literal notranslate"><span class="pre">default-route-advertise</span></code> 向本进程发布缺省路由。有本地缺省路由时才发布。使用 <code class="docutils literal notranslate"><span class="pre">always</span></code> 时无需先有本地缺省路由，配置前先确认边界路由器能转发相应流量。<code class="docutils literal notranslate"><span class="pre">cost</span></code> 范围为 0 至 16777214。<code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">1</span></code> 将自治系统内部路径开销纳入选路，<code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">2</span></code> 先比较外部开销。当调整发布属性时，重新指定需要保留的选项。</p>
+<p>边界路由器可使用 <code class="docutils literal notranslate"><span class="pre">default-route-advertise</span></code> 向本进程发布缺省路由。有本地缺省路由时才发布。使用 <code class="docutils literal notranslate"><span class="pre">always</span></code> 时无需先有本地缺省路由，配置前先确认边界路由器能转发相应流量。<code class="docutils literal notranslate"><span class="pre">cost</span></code> 范围为 0 至 16777214。<code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">1</span></code> 将自治系统内部路径开销纳入选路，<code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">2</span></code> 先比较外部开销。调整发布属性时，重新指定要保留的选项。</p>
 <p>下例在进程 1 发布一条 OSPFv3 缺省路由。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ospfv3 1
  default-route-advertise always cost 10 type 2
@@ -3638,7 +3638,7 @@ Active neighbors: 1
 </section>
 <section id="id19">
 <h2>非广播点到多点<a class="headerlink" href="#id19" title="Link to this heading"></a></h2>
-<p>当链路无法传送组播时，在已启用 OSPFv3 的三层口上配置非广播点到多点。对端地址使用同链路的 IPv6 链路本地地址，可先执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">interface</span> <span class="pre">Ethernet0</span></code> 查询。两端使用一致的 Hello 与 Dead 定时。以下配置为 R1 的对应接口片段。对端配置同一模式和定时，静态邻居指向 R1 的 fe80::5054:ff:fe56:0。</p>
+<p>链路无法传送组播时，在已启用 OSPFv3 的三层口上配置非广播点到多点。对端地址使用同链路的 IPv6 链路本地地址，可先执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">interface</span> <span class="pre">Ethernet0</span></code> 查询。两端使用一致的 Hello 与 Dead 定时。以下配置为 R1 的对应接口片段。对端配置同一模式和定时，静态邻居指向 R1 的 fe80::5054:ff:fe56:0。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
  ipv6 enable
  ospfv3 1 area 0.0.0.0

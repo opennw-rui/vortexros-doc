@@ -3613,7 +3613,7 @@ bgp 65201
 </section>
 <section id="bgp">
 <h3>通告多个 BGP 路径<a class="headerlink" href="#bgp" title="Link to this heading"></a></h3>
-<p>Add-Path 允许在同一个 BGP 邻居和地址族中通告同一前缀的多条路径。发送端和接收端需要在该地址族协商对应方向。通告多条路径后，本机是否把多条路径同时安装到转发表仍由 BGP 选路和负载分担配置决定。</p>
+<p>BGP 可通过 Add-Path 向同一邻居通告同一前缀的多条路径。发送端和接收端须在对应地址族协商各自的收发方向。通告多条路径后，本机是否把多条路径同时安装到转发表仍由 BGP 选路和负载分担配置决定。</p>
 <p>在对应的 BGP 地址族视图配置 <code class="docutils literal notranslate"><span class="pre">peer</span> <span class="pre">ADDRESS</span> <span class="pre">add-path</span> <span class="pre">send</span> <span class="pre">all</span></code>。也可以用 <code class="docutils literal notranslate"><span class="pre">peer</span> <span class="pre">ADDRESS</span> <span class="pre">add-path</span> <span class="pre">send</span> <span class="pre">COUNT</span></code>，其中 COUNT 是最佳路径之外要通告的额外路径数，范围 1 至 6。对于支持接收上限协商的对端，可在接收端设置 <code class="docutils literal notranslate"><span class="pre">peer</span> <span class="pre">ADDRESS</span> <span class="pre">add-path</span> <span class="pre">receive</span> <span class="pre">limit</span> <span class="pre">COUNT</span></code>，按前缀通告接收上限。上限范围为 1 至 65535，配置在单个邻居上。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display bgp peer ADDRESS verbose
 display bgp ipv6 peer ADDRESS verbose

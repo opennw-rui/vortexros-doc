@@ -3301,7 +3301,7 @@
 <p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bfd</span> <span class="pre">session</span> <span class="pre">NAME</span></code> 查看会话。在目的前缀的双栈路由详情中核对 <code class="docutils literal notranslate"><span class="pre">BFD</span> <span class="pre">Session</span></code>、<code class="docutils literal notranslate"><span class="pre">BFD</span> <span class="pre">Detect</span></code> 和选中路径。撤销跟踪时，用对应的 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">route-static</span></code> 或 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ipv6</span> <span class="pre">route-static</span></code> 指定原路径，并追加 <code class="docutils literal notranslate"><span class="pre">track</span> <span class="pre">bfd-session</span></code>。该操作保留路由本身及优先级、tag 和描述。</p>
 <section id="ipv4">
 <h3>IPv4 目的前缀规范化<a class="headerlink" href="#ipv4" title="Link to this heading"></a></h3>
-<p>当目的地址包含主机位时，设备按所给掩码生成网络前缀，并在交互终端显示提示。提交前核对生成的前缀。使用已经对齐的前缀时直接写入候选配置。</p>
+<p>目的地址包含主机位时，设备按给定掩码生成网络前缀，并在交互终端提示。提交前核对生成的前缀。使用已经对齐的前缀时直接写入候选配置。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[~VortexROS] ip route-static 1.1.1.1 30 10.0.2.2
 Warning: The destination address and mask of the configured static route mismatched, and the static route 1.1.1.0/30 was generated.
 </pre></div>

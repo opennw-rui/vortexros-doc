@@ -3271,11 +3271,11 @@
   <section id="section-operator-04-ip-routing-static-route-groups-1">
 <span id="id1"></span><h1>静态路由组<a class="headerlink" href="#section-operator-04-ip-routing-static-route-groups-1" title="Link to this heading"></a></h1>
 <p><span id="overview"></span></p>
-<p>用一个可维护的前缀清单管理具有相同下一跳和属性的多条静态路由。可录入手工成员，也可从文件或 URL 读取。</p>
+<p>一个前缀清单可以供多条静态路由共用。同组路由使用相同的下一跳和属性。前缀可以手工录入，也可以从文件或 URL 读取。</p>
 <p><span id="principles"></span></p>
 <section id="section-operator-04-ip-routing-static-route-groups-2">
 <span id="id2"></span><h2>工作原理<a class="headerlink" href="#section-operator-04-ip-routing-static-route-groups-2" title="Link to this heading"></a></h2>
-<p>路由组负责把一组前缀导入选定的地址族和路由表。组已配置、前缀已加载、条目已进入转发各是独立检查项。使用命名组时可精确撤销该组，其它来源的前缀按各自配置继续存在。</p>
+<p>路由组负责把一组前缀导入选定的地址族和路由表。先确认路由组已配置，再查前缀是否加载以及路由条目是否进入转发。使用命名组时可精确撤销该组，其它来源的前缀按各自配置继续存在。</p>
 <p>多个 IPv4 或 IPv6 前缀可以共用下一跳和属性。成员可手工维护或从受管列表更新。</p>
 <p>配置 <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">url</span></code> 后，提交会保存 URL 和下载参数。新来源显示 <code class="docutils literal notranslate"><span class="pre">awaiting-reset</span></code>，其外部成员为空，手工成员继续使用。首次下载 IPv4 列表用 <code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">name</span> <span class="pre">GROUP</span></code>，IPv6 用 <code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">ipv6</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">name</span> <span class="pre">GROUP</span></code>。下载成功后，有绑定的组发布新成员，已配置的自动刷新间隔从成功下载开始计算。本地文件仍在提交时读取。</p>
 <p><span id="examples"></span></p>
