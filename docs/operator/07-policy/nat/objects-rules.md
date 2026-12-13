@@ -39,4 +39,15 @@ nat-policy name edge
   action snat pat interface
 ```
 
-撤销匹配后，用新连接验证。已有会话可以继续沿用原映射。某一类条件从多项缩减到一项时，规则计数可能重新累计。
+提交上述规则后，在规则 10 下执行 `undo source address 192.0.2.0/24` 和 `undo destination port 443`。再次提交前，用 `display configuration candidate` 核对差异。
+
+```text
+nat-policy name edge
+ rule 10
+  undo source address 192.0.2.0/24
+  undo destination port 443
+```
+
+用 `display configuration candidate merge` 检查完整规则。源网段应只剩 `198.51.100.0/24`，目的地址保持不变，目的端口应只剩 `8443`。
+
+提交后用新连接验证。已有会话可以继续沿用原映射。某一类条件从多项缩减到一项时，规则计数可能重新累计。

@@ -673,3 +673,7 @@ commit
 ## 邻居地址与 VPN 实例
 
 对等体不能使用同一 VPN 实例内的本机接口地址。遇到冲突时请检查接口主地址、从地址及 LoopBack 地址。公网 `ipv4-family unicast` 只检查默认实例。其他 VPN 实例可以使用相同地址。
+
+## 发布和汇总前缀
+
+在公网或 VPN 实例的单播视图中，`network` 和 `aggregate` 使用当前地址族。IPv4 地址后可输入点分掩码或前缀长度，IPv6 地址后输入前缀长度。撤销时进入原地址族，使用 `undo network` 或 `undo aggregate` 指定同一前缀。
