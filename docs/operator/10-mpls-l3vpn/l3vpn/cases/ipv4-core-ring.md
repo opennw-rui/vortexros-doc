@@ -68,8 +68,6 @@ interface LoopBack1
  ipv6 enable
  ipv6 address 2001:db8:101::1 128
 #
-enable vpn-instance
-#
 ip vpn-instance CUST-A
  ipv4-family
   route-distinguisher 65000:101
@@ -226,8 +224,6 @@ interface LoopBack1
  ipv6 enable
  ipv6 address 2001:db8:104::1 128
 #
-enable vpn-instance
-#
 ip vpn-instance CUST-A
  ipv4-family
   route-distinguisher 65000:104
@@ -293,7 +289,7 @@ sudo ip -6 route replace default via 2001:db8:4::1
 
 ## Display 实测结果
 
-以下节选来自当前版本的上述业务拓扑。原始记录中的物理端口名按图整理为 EthernetX，地址、标签、计数和状态保留实测值；标签编号与邻居运行时间可能随启动顺序变化。
+下面是上述拓扑的查询回显，接口名与图中 EthernetX 对应。标签编号和邻居运行时间随启动顺序变化。
 
 **P1**
 

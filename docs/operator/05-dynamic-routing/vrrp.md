@@ -77,7 +77,7 @@ VRID  State   Interface  Type  Virtual IP      Priority  RunPri  Adv
 (recorded-result-05-dynamic-routing-vrrp)=
 ### 双栈主备切换的实测结果
 
-Vlanif200 的双栈单播验收覆盖初次选举、故障切换和恢复，稳定后的每阶段双栈探测均收到 3/3 回包。撤销单播配置并提交后，线侧再次出现 IPv4 和 IPv6 的组播 VRRP 通告。下面是对照正常回稳的实际抓包节选。
+检查 Vlanif200 的主备选举、切换和恢复时，从客户端探测两个虚拟网关。本例各阶段稳定后，IPv4 和 IPv6 探测均得到 3/3 回包。撤销单播配置并提交后，两族均恢复组播 VRRP 通告，抓包如下。
 
 ```text
 07:46:48.080701 IP 198.51.100.1 > 224.0.0.18: VRRPv3, Advertisement, vrid 10, prio 120, intvl 100cs, length 12

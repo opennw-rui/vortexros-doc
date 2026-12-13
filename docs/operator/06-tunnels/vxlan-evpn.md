@@ -29,7 +29,7 @@ EVPN Type-3 让同一 VNI 的 VTEP 发现彼此。Type-2 通告客户 MAC，携�
 (case-conditions-06-tunnels-vxlan-evpn)=
 ### 配置条件
 
-先配置两端底层接口、BGP EVPN 邻居和 VTEP 源。两个站点的 VNI 与 RT 相同，RD 分别配置。
+先配置两端底层接口、BGP EVPN 邻居和 VTEP 源。两个站点的 VNI 与 RT 相同，RD 分别配置。静态远端可在同一 NVE 并存，完全重合的端点按{ref}`静态 VXLAN <section-operator-06-tunnels-vxlan-static-4>`的优先顺序转发。若 Type-2 路由存在而隧道显示 `static`，按实际选中的隧道及桥域 MAC 项核对。
 
 [查看配置案例](/examples/06-tunnels-vxlan-evpn.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 

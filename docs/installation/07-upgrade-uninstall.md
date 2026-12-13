@@ -2,11 +2,14 @@
 
 ## 试启动新镜像
 
-先执行 `save`，把签名 TAR 放入 `/vortexros/install/`。在用户视图依次执行以下命令，文件名使用已有制品。可用 `?` 与 Tab 查找支持的文件。
+先{ref}`核对目标镜像的授权发行方 <license-authority-change>`。目标镜像更换发行方公钥时，使用全新安装和重新签发流程。
+
+先执行 `save`，把签名升级包（`.tar` 文件）上传到 Level 3 管理员的 `~/install/`。在用户视图依次执行以下命令，将 `IMAGE.tar` 换成实际的文件名。可用 `?` 与 Tab 查找支持的文件。
 
 ```text
-<VortexROS> check system-software IMAGE.tar
-<VortexROS> startup system-software IMAGE.tar
+<VortexROS> check system-software install/IMAGE.tar
+<VortexROS> import system-software IMAGE.tar
+<VortexROS> startup system-software package IMAGE.tar
 <VortexROS> display system-software operation
 <VortexROS> display startup
 ```
@@ -14,6 +17,8 @@
 确认验签通过、准备作业完成且下一启动镜像正确。在维护窗口中执行 `reboot`。系统使用保存的配置试启动，确认成功后更新默认镜像。遇到启动失败时查看 Console，核对镜像事务和默认启动项。等待系统确认完成后，再发起下一次镜像切换。
 
 `undo startup system-software` 撤销尚未执行的启动选择。
+
+清理导入的归档时，用 `delete system-software package IMAGE.tar` 并确认。删掉误导入的归档后可以再导入同名文件。
 
 ## 回退与删除
 

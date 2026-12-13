@@ -47,6 +47,25 @@ cmp test.txt test-returned.txt
 
 文件传输使用该账户的 Linux 文件权限。相对路径从账户家目录解析。执行 `undo scp server enable` 并提交后，新 SCP 请求会被拒绝。STelnet 和 SCP 都关闭时，SSH 停止监听。 [OpenSSH scp 手册](https://man.openbsd.org/scp)
 
+(image-exchange-directory)=
+### 系统软件交换目录
+
+从 Level 3 管理员的家目录进入各类收件箱。软件包用 `install/`，外部 CFG 用 `config/`，授权文件用 `license/`，路由组文件用 `route-groupd/`。上传后到用户视图执行对应的 `import` 命令。
+
+下列回显记录旧版本共享交换目录的权限，供核对原设备。新版本的升级归档按前述收件箱和导入流程处理。
+
+```sh
+stat -c "%a %U %G" /vortexros /vortexros/config /vortexros/install
+test -w /vortexros/install && echo TRANSFER_WRITE_OK
+```
+
+```text
+755 root root
+700 root root
+2770 root vortexros-transfer
+TRANSFER_WRITE_OK
+```
+
 
 ## Display 实测结果
 
@@ -66,3 +85,5 @@ SCP server                : Enable
 `undo scp server enable` 提交后拒绝新的传输。改变服务、端口或用户权限后用新连接验证；已建立会话不能代替新连接测试。不要向无写入权限的系统目录上传文件。STelnet、SCP 都关闭时 SSH 不监听。
 
 [加密备份与 SCP 完整实测案例](/operator/09-operations/backup-support/cases/encrypted-export.md)：含家目录中转、受保护目录权限、实际归档与离线解密。
+
+[分别开放 STelnet 与 SCP](scp/cases/service-access.md)展示服务器开关与用户服务类型的组合及实测结果。

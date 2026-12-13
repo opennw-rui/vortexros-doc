@@ -57,7 +57,18 @@ display current-configuration | include ospf
 display interface brief | include eth
 ```
 
-表格过滤只选择数据行，保留标题、图例、列名、分隔线和表尾；没有分隔线的接口简表也保留列名。`include`、`exclude` 和 `begin` 可以连续使用。没有数据匹配时仍显示原表格式，合计代表筛选前的范围。配置和普通文本仍按行筛选，配置节使用 `section`。不支持的过滤关键字会在该词下方标出错误位置。
+表格过滤保留标题、图例、列名、分隔线和已有表尾。没有数据匹配时仍显示表头，合计代表筛选前的范围。可以连续使用多个过滤条件，后续条件在前一步保留的数据中查找。
+
+IPv6 接口简表把接口状态和全部地址作为一组。IPv4 与 IPv6 FIB 把目的前缀和全部等价路径作为一组。IPv6 路由表的字段块也按记录筛选。
+
+| 操作 | 在分组显示中的效果 |
+| --- | --- |
+| `include` | 保留任一字段命中的完整组 |
+| `exclude` | 排除任一字段命中的完整组 |
+| `begin` | 从第一个命中的完整组开始显示 |
+| `section` | 按字段匹配并输出完整组 |
+
+配置查询使用 `section` 选择配置节。普通文本仍可以按行筛选。不支持的过滤关键字会在该词下方标出错误位置。
 
 (case-verification-01-cli-navigation)=
 ### 验证方法
@@ -73,12 +84,16 @@ display interface brief
 
 输入 `display system-software ?` 时可继续输入 `operation` 查询任务，也可按回车查看已安装软件。查询单一接口的 ICMP 策略时，`Ethernet0` 和 `Ethernet 0` 都可使用。完整接口名后可直接按回车。
 
+### 连续 Tab 的串口实测
+
+在系统视图输入 `user`，第一次按 Tab 切换到 `user-interface`，第二次回到 `user`。输入 `sysna` 时只有一个匹配项，按 Tab 后补齐为 `sysname` 并插入空格，光标可以直接输入设备名称。
+
 <span id="observed"></span>
 
 (closeout-result-operator-01-cli-navigation)=
 ### 操作帮助和显示的实测结果
 
-三节点回归通过用户视图和系统视图中的帮助、配置和显示。已确认未启用的路径会在相应视图列出可用参数，配置提交后再按当前对象查询。实际配置查询和运行结果参见 [提交与保存](configuration.md)。
+在当前命令后输入 `?` 查看可用参数。提交配置后，可通过 `display` 查询对应对象的运行状态。完整操作见 [提交与保存](configuration.md)。
 
 以下是系统软件查询的实测帮助。看到最后一行后可直接按回车查看镜像清单。
 

@@ -50,8 +50,6 @@ display ipv6 routing-table vpn-instance BLUE
 (case-verification-04-ip-routing-ipv6-path-mtu)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display ipv6 pathmtu vpn-instance BLUE
 display ipv6 routing-table vpn-instance BLUE

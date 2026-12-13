@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 206" role="img" aria-labelledby="title">
+<title id="title">双栈静态路由的 BFD 主备切换</title>
+<style>text{font:14px Arial,"Microsoft YaHei",sans-serif;fill:#232323;text-anchor:middle}.name{font-weight:bold;font-size:16px}.line{fill:none;stroke:#232323;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.meta{font-size:13px}</style>
+<rect x="1" y="1" width="918" height="204" rx="12" fill="#fff" stroke="#d8d8d8"/>
+<text x="460" y="35" class="meta">单跳 BFD 监控主下一跳</text>
+<path class="line" d="M193 87 H727"/>
+<text x="243" y="76" class="meta">Ethernet0</text>
+<text x="677" y="76" class="meta">Ethernet0</text>
+<g class="device-icon" data-role="router" transform="translate(162 87)"><ellipse rx="31" ry="21" fill="#fff" stroke="#232323" stroke-width="2"/><path class="line" d="M-13 -6 H13 m-5 -5 5 5 -5 5 M13 6 H-13 m5 -5 -5 5 5 5"/></g>
+<text x="162" y="127" class="name">R1 · 转发端</text>
+<text x="162" y="147" class="meta">192.0.2.1/24</text>
+<text x="162" y="163" class="meta">2001:db8:12::1/64</text>
+<g class="device-icon" data-role="router" transform="translate(758 87)"><ellipse rx="31" ry="21" fill="#fff" stroke="#232323" stroke-width="2"/><path class="line" d="M-13 -6 H13 m-5 -5 5 5 -5 5 M13 6 H-13 m5 -5 -5 5 5 5"/></g>
+<text x="758" y="127" class="name">R2 · 主备下一跳</text>
+<text x="758" y="147" class="meta">主 192.0.2.2 · 2001:db8:12::2</text>
+<text x="758" y="163" class="meta">备 192.0.2.3 · 2001:db8:12::3</text>
+<text x="758" y="179" class="meta">LoopBack202 · 双栈业务地址</text>
+</svg>

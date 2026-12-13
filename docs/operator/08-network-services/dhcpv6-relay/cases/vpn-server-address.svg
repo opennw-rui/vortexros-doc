@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300" role="img" aria-labelledby="title">
+<title id="title">Linux 客户端经 R1 的 QARELAY6 到 DHCPv6 服务器，默认路由表另接同地址终端</title>
+<rect width="940" height="300" rx="12" fill="#fff"/>
+<g fill="#fff" stroke="#232323" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M165 144H404m90 0 222-64M494 144l222 65" fill="none"/>
+  <rect x="102" y="122" width="63" height="41" rx="6"/><path d="M113 155h41m-21 8v9m-12 0h24" fill="none"/>
+  <rect x="404" y="122" width="90" height="44" rx="15"/><path d="M423 144h52m-7-7 7 7-7 7m-37-14-7 7 7 7" fill="none"/>
+  <rect x="716" y="55" width="64" height="47" rx="7"/><path d="M716 71h64m-64 15h64m-52-23h.2m-.2 16h.2m-.2 14h.2" fill="none"/>
+  <rect x="716" y="187" width="64" height="41" rx="6"/><path d="M727 220h42m-21 8v9m-12 0h24" fill="none"/>
+</g>
+<g font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" fill="#232323" text-anchor="middle">
+  <g font-size="16" font-weight="bold">
+    <text x="133" y="201">Linux 客户端</text><text x="450" y="198">R1</text>
+    <text x="748" y="35">DHCPv6 服务器</text><text x="748" y="264">默认表对照终端</text>
+  </g>
+  <g font-size="14">
+    <text x="284" y="117">Ethernet1 · QARELAY6</text>
+    <text x="284" y="169">2001:db8:1810:1::1/64</text>
+    <text x="580" y="81">Ethernet2 · QARELAY6</text>
+    <text x="810" y="122">2001:db8:1810:2::53/64</text>
+    <text x="598" y="231">Ethernet3 · default</text>
+    <text x="748" y="286">2001:db8:1810:2::53/64</text>
+  </g>
+</g>
+</svg>

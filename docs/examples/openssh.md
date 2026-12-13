@@ -6,4 +6,5 @@
 :maxdepth: 1
 
 /operator/02-system-services/ssh/cases/authentication-methods
+/operator/02-system-services/scp/cases/service-access
 ```

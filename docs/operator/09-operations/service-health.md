@@ -48,8 +48,6 @@ display ssh user login-info failed
 (case-verification-09-operations-service-health)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display service
 display service verbose

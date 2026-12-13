@@ -47,4 +47,4 @@ software    gso               yes          yes       online
 
 ## 撤销与注意事项
 
-Supported 与 Active 分别表示能力和运行状态，不能仅由配置存在推断实际开启。不支持的 checksum / TSO 不在本例成功范围。GSO 是软件分段功能，关闭后不能用本例限速流量断言性能不变；本例只验证功能及恢复。
+`Supported` 表示接口能力，`Active` 表示当前运行状态。本例检查 GSO 的启用、关闭与恢复。配置其他卸载项前，先查看接口的 `Supported` 字段。

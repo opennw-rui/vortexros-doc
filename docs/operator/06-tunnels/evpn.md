@@ -13,17 +13,45 @@
 
 配置前先确认 VTEP 间的底层 IP 可达性。接入口和 VNI 的映射参见 [Bridge Domain](../03-interfaces-l2/bridge-domain.md)。
 
+## 邻居与邻居组
+
+在 BGP 视图定义传输邻居和组，在 `l2vpn-family evpn` 下用 `peer ADDRESS enable` 或 `peer GROUP enable` 激活 EVPN。普通单播族中的启用不代替 EVPN 激活。`peer ?` 和 Tab 读取当前 BGP 实例中已有的邻居与组；同一组用于其他地址族时，各族分别启用或撤销。删除仍有成员的组前，先解除成员引用；用 `display bgp evpn peer` 确认实际 EVPN 会话，不能仅以配置命令无报错判断已经建立。
+
+### 限制从 EVPN 邻居接收的路由
+
+在 `l2vpn-family evpn` 下为对端设置 `route-limit`。两台设备建立 EVPN 邻接时，以下配置把来自 198.18.244.2 的上限设为 2，提前告警阈值设为 50%，超限后 1 分钟尝试重连。
+
+先在 BGP 65546 创建对端 198.18.244.2 并配置对端 AS，再在 EVPN 地址族执行以下配置。
+
+```cfg
+bgp 65546
+ #
+ l2vpn-family evpn
+  peer 198.18.244.2 enable
+  peer 198.18.244.2 route-limit 2 50 idle-timeout 1
+ #
+#
+```
+
+实测对端发布两条 Type-3 路由时，`display bgp evpn peer` 显示如下。
+
+```text
+198.18.244.2    4       65556       12       12     0  00:00:20      Established       2
+```
+
+第三条路由使邻居进入 `Idle (PfxCt)`。让对端撤销额外路由后，用相同命令确认邻居定时恢复，再用 `display bgp evpn all routing-table inclusive-route` 核对 Type-3 路由。实测恢复后，VXLAN 对端 198.51.100.182 三次探测均收到回复。用 `undo peer 198.18.244.2 route-limit` 移除当前地址族的限制。
+
 ## 业务对象与工作原理
 
 | 对象 | 作用 | 不应混淆的概念 |
 | --- | --- | --- |
-| Bridge Domain | 隔离本地二层广播域，组织接入口和网关。 | 客户 VLAN 标签是接入封装，不等于所有站点都必须使用相同接入口 VID。 |
+| Bridge Domain | 隔离本地二层广播域，组织接入口和网关。 | 各站点可按本地接入规划使用不同的 VID。 |
 | VNI | 标识 VXLAN 覆盖网络中的业务。 | 不代替底层到 VTEP 的 IP 路由。 |
 | RD | 使不同来源的相同业务前缀在 BGP 中可区分。 | RD 相同与否不是租户导入隔离的主要开关。 |
 | RT | 决定 EVPN 路由允许导出和导入哪些业务实例。 | 两端 BGP Established 不保证 RT 已匹配。 |
-| VTEP | 对客户报文封装或解封装。 | VTEP 可达只证明底层条件，不证明客户 MAC、网关或租户路由就绪。 |
+| VTEP | 对客户报文封装或解封装。 | 核对底层 VTEP 可达性，再查询对应客户 MAC、网关或租户路由。 |
 
-EVPN 使用 BGP 传递业务可达信息。二层业务的 MAC 学习、广播复制和三层租户前缀分别核对，不能只看 BGP 会话。基本机制参见 [RFC 7432](https://www.rfc-editor.org/rfc/rfc7432.html)，VXLAN 覆盖网络的对应关系参见 [RFC 8365](https://www.rfc-editor.org/rfc/rfc8365.html)。
+EVPN 使用 BGP 传递业务可达信息。建立会话后，分别检查二层 MAC 学习、广播复制及三层租户前缀。基本机制见 [RFC 7432](https://www.rfc-editor.org/rfc/rfc7432.html)，VXLAN 对应关系见 [RFC 8365](https://www.rfc-editor.org/rfc/rfc8365.html)。
 
 ## 路由类型与场景选择
 

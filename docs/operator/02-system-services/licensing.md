@@ -32,7 +32,7 @@ nav_feature: true
 (case-conditions-02-system-services-licensing)=
 ### 配置条件
 
-使用具备权限的管理账户。准备可在本机读写的文件路径，保留现有设备配置。
+使用 Level 3 管理员导出申请或安装授权。准备该账号可写的导出路径，保留现有设备配置。
 
 (section-operator-02-system-services-licensing-5)=
 ### 配置步骤
@@ -41,18 +41,22 @@ nav_feature: true
 license request export
 ```
 
-命令会打印 `/vortexros/license/vortexros-<Node ID>.vreq` 的实际路径。Node ID 是设备的授权编号，可以通过 `display license` 核对。也可以指定 `license request export router01.vreq`，或填写有写入权限的绝对路径。省略文件后缀时会补齐 `.vreq`。重复导出时，使用一个新的文件名可保留之前的请求。
+命令在当前登录账号的主目录生成 `vortexros-<Node ID 前16位>.vreq` 并打印实际路径，例如 `/home/vortexros/vortexros-9ee54192716a0f25.vreq`。Node ID 是设备的完整授权编号，可以通过 `display license` 核对；文件名中的短编号只便于区分文件，不影响设备绑定和签发。也可以指定 `license request export router01.vreq`，或填写有写入权限的绝对路径。省略文件后缀时会补齐 `.vreq`。重复导出时，使用一个新的文件名可保留之前的请求。
 
-取得该申请对应的 `.vlic` 授权文件后，将它放入设备并导入。
+导出文件归执行命令的用户所有，权限为 `0600`，可以使用同一账号通过 SCP 下载。取得该申请对应的 `.vlic` 授权文件后，由 Level 3 管理员上传到自己的 `~/license/`，再在用户视图导入。
 
 ```vortexros-cli
-license import router01.vlic
+import license router01.vlic
 ```
+
+只有 Console 可用时，可以在管理终端将签发的 `.vlic` 文件编码成一行标准 Base64。设备端在用户视图执行 `license import terminal`，粘贴该行并按回车，输入期间无回显。按 Ctrl+C 可取消。也可用 `license import terminal base64 DATA` 一次输入，替换 `DATA` 为实际内容。这种写法在输入时可见，历史记录使用占位符。
+
+设备到期后，Level 3 管理员仍可从用户视图导出申请，并通过文件或终端导入新的授权。签名、设备绑定或有效期验证失败时，设备保留已有授权。导入成功后执行 `display license`，核对 `License status` 和 `Configuration access`。
+
+[通过 Console 续期](licensing/cases/terminal-import.md)给出编码、实际取消与错误授权回显，以及续期核对步骤。
 
 (case-verification-02-system-services-licensing)=
 ### 验证方法
-
-对照以下命令和预期结果核对设备状态。
 
 ```vortexros-cli
 display license
@@ -60,7 +64,16 @@ display license
 
 核对设备当前的授权状态与有效期。申请和授权文件名以实际路径为准。
 
-显式指定无后缀的文件名 `manual-request` 时，实测导出路径以 `manual-request.vreq` 结尾。自动导出的文件名包含本机 `display license` 所示的完整 Node ID。再次执行自动导出会报告文件已存在。
+显式指定无后缀的文件名 `manual-request` 时，导出路径以 `manual-request.vreq` 结尾。导出的相对路径以登录账号主目录为准。导入文件时填写 `~/license/` 中的 `.vlic` 文件名。再次用同一名称导出时，设备会报告文件已存在。完整 Node ID 保留在请求内容中。
+
+下面是普通管理员导出的实际回显节选，文件名以本机实际编号为准：
+
+```text
+<VortexROS> license request export
+Info: License request exported to /home/vortexros/vortexros-1cf177718a2c81ea.vreq.
+```
+
+同一账号可经 SCP 下载请求文件，再把签发的授权文件上传到自己的 `~/license/`。旧版实测回显中的系统授权目录用于识别历史记录。
 
 <span id="observed"></span>
 
@@ -83,7 +96,7 @@ Configuration access : enabled
 (section-operator-02-system-services-licensing-6)=
 ## 注意事项
 
-申请文件和授权文件分别交给对应设备。验收时记录授权状态，避免将不同设备的文件混用。
+按设备分别保管申请文件和授权文件。导入后查询当前设备的授权状态。
 
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-02-system-services-licensing">配置准备</a></p>
@@ -92,4 +105,4 @@ Configuration access : enabled
 
 [导出授权申请并识别错误的导入文件](licensing/cases/license-request-validation.md)
 
-[有效离线授权导入](license/cases/signed-import.md)补充请求、签发方交付、受保护目录中转和实际导入状态。
+[有效离线授权导入](license/cases/signed-import.md)展示申请、授权文件上传和导入后的状态。

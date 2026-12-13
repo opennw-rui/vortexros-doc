@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 271" role="img" aria-labelledby="title">
+<title id="title">物理接口接收、分流与业务接口识别</title>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",Arial,sans-serif;fill:#232323}.label{font-size:17px;font-weight:600}.lane-label{font-size:18px;font-weight:700}.tagline{font-size:15px}.icon,.edge{color:#232323;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.edge{stroke-width:2.4}.dash{stroke-dasharray:5 6}.card{fill:#fff;stroke:#232323;stroke-width:1.6}.lane{fill:#f5f5f5}.paper{fill:#fff;stroke:#d3d3d3}</style>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0l7 3.5L0 7z" fill="#232323"/></marker></defs>
+<rect class="paper" x="1" y="1" width="1038" height="269" rx="14"/>
+<g><rect class="card" x="32" y="92" width="135" height="86" rx="12"/><g class="icon" transform="translate(99.5 117)"><rect x="-16" y="-10" width="32" height="20" rx="4"/><path d="M-9-3h6v6h-6zm8 0h6v6h-6zm8 0h6v6h-6zM-11 14h22"/></g><text x="99.5" y="146" class="label" text-anchor="middle">网卡接收</text><text x="99.5" y="166" class="label" text-anchor="middle">RX 队列</text></g>
+<path d="M169 135L200 135" class="edge" marker-end="url(#arrow)"/>
+<g><rect class="card" x="204" y="92" width="155" height="86" rx="12"/><g class="icon" transform="translate(281.5 117)"><path d="M-15 0h10m0 0 8-9h12M-5 0l8 9h12m-4-22 4 4-4 4m0 10 4 4-4 4"/></g><text x="281.5" y="146" class="label" text-anchor="middle">Flow Steering</text><text x="281.5" y="166" class="label" text-anchor="middle">按流分配</text></g>
+<path d="M361 135L394 135" class="edge" marker-end="url(#arrow)"/>
+<g><rect class="card" x="398" y="92" width="160" height="86" rx="12"/><g class="icon" transform="translate(478 117)"><path d="M-16 6h32M-15 6V-7m30 13V-7M-10 6a10 10 0 0 1 20 0M-15-5h30"/></g><text x="478" y="152" class="label" text-anchor="middle">识别聚合成员</text></g>
+<path d="M560 135L595 135" class="edge" marker-end="url(#arrow)"/>
+<g><rect class="card" x="599" y="92" width="171" height="86" rx="12"/><g class="icon" transform="translate(684.5 117)"><path d="m-15-8 15-6 15 7v10L1 12l-16-7z"/><circle cx="-7" cy="0" r="2"/></g><text x="684.5" y="146" class="label" text-anchor="middle">识别以太网</text><text x="684.5" y="166" class="label" text-anchor="middle">与 VLAN 标签</text></g>
+<path d="M772 135H811V68H852" class="edge" marker-end="url(#arrow)"/>
+<path d="M772 135H811V204H852" class="edge" marker-end="url(#arrow)"/>
+<g><rect class="card" x="856" y="25" width="151" height="86" rx="12"/><g class="icon" transform="translate(931.5 50)"><path d="M-16 6h32M-15 6V-7m30 13V-7M-10 6a10 10 0 0 1 20 0M-15-5h30"/></g><text x="931.5" y="85" class="label" text-anchor="middle">二层交换</text></g>
+<g><rect class="card" x="856" y="161" width="151" height="86" rx="12"/><g class="icon" transform="translate(931.5 186)"><rect x="-16" y="-9" width="32" height="18" rx="5"/><path d="M-11-3h9m-3-3 3 3-3 3m16 3H2m3-3L2 3l3 3M-13 13h26"/></g><text x="931.5" y="221" class="label" text-anchor="middle">三层路由</text></g>
+<text x="281" y="205" class="tagline" text-anchor="middle">已启用且有多 worker 时执行分流</text>
+</svg>

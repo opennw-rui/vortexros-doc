@@ -48,8 +48,6 @@ display startup
 (case-verification-installation-software-rollback)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display version
 display startup

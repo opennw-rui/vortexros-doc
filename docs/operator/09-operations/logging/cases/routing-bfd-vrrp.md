@@ -4,7 +4,7 @@
 
 ![路由、BFD 与双栈 VRRP 的状态日志](routing-bfd-vrrp.svg)
 
-R1、R2 的 Ethernet0 直连，同时建立 OSPF、OSPFv3、BFD 与两个地址族的 VRRP；R1 优先级 120、R2 100。两台设备分别有独立 Console。这里只验证状态变化及日志，不把管理关闭当作 BFD 超时测量。
+R1 与 R2 的 Ethernet0 直连，同时建立 OSPF、OSPFv3、BFD 和双栈 VRRP，R1 优先级为 120，R2 为 100。两台设备各用独立控制台。本例通过关闭接口观察协议状态和日志。
 
 ## 完整配置与操作
 

@@ -11,4 +11,5 @@
 /examples/05-dynamic-routing-rip
 /examples/05-dynamic-routing-ripng
 /examples/05-dynamic-routing-bgp
+/examples/routing-policy
 ```

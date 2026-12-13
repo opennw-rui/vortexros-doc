@@ -8,4 +8,7 @@
 /operator/05-dynamic-routing/bgp/cases/example-2
 /operator/05-dynamic-routing/bgp/cases/example-3
 /operator/05-dynamic-routing/bgp/cases/example-4
+/operator/05-dynamic-routing/bgp/cases/received-routes
+/operator/05-dynamic-routing/bgp/cases/static-route-server
+/operator/05-dynamic-routing/bgp/cases/dynamic-neighbors
 ```

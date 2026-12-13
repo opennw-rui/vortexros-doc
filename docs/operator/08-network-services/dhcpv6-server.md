@@ -120,4 +120,4 @@ ping ipv6 2001:db8:252:10::1
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-08-network-services-dhcpv6-server">验证配置</a></p>
 
-[PD 地址池查询](dhcpv6-server/cases/pd-pool-query.md)明确 PD-prefixes 与 Used 的区别，不将未提供的统计 `-` 当作零。
+[PD 地址池查询](dhcpv6-server/cases/pd-pool-query.md)分别说明 `PD-prefixes` 和 `Used`。字段显示 `-` 时，该统计值未提供。

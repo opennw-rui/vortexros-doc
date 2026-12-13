@@ -51,7 +51,7 @@ sudo ip -6 address add 2001:db8:10::22/64 dev Ethernet0
 
 静态表项使用本例终端MAC：A为`5254-0056-0100`，B为`5254-0056-0101`。在实际终端用`ip link show Ethernet0`查询MAC，并同步替换R1的静态配置，不能照抄一个不属于对端的MAC。
 
-静态ARP是该桥域内的固定IPv4与MAC应答映射。它不证明终端在线，也不能用来替代完整的三层下一跳和回程检查。下方对照在终端B临时执行 `sudo ip address del 192.0.2.22/24 dev Ethernet0`，排除终端自己应答ARP；终端A清除该邻居后探测目标，检查实际学习到的MAC。随后撤销静态ARP并重复查询。
+静态 ARP 在该桥域内提供固定的 IPv4 与 MAC 映射。下面的对照先在终端 B 执行 `sudo ip address del 192.0.2.22/24 dev Ethernet0`，让终端 B 暂停对该地址的 ARP 应答。终端 A 清除缓存并探测目标，核对实际学到的 MAC。撤销静态 ARP 后重复查询。
 
 ## Display实测结果
 

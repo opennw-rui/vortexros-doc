@@ -79,7 +79,7 @@ iperf3 -c 198.18.10.1 -p 55201 -t 1 -b 1M --connect-timeout 1500 -J
 
 R1 两个 Hairpin 开关都应开启。内侧 Ethernet1 还要绑定 CLIENT-IN，让请求进入 NAT 处理入口；该空策略保留隐式 No-NAT，之后才查找允许回流的发布映射。回流自动使用内侧接口地址作源 PAT，避免服务器绕过 R1 直接回复客户端。
 
-本例改变过接口地址。在使用回流前，R1 用户视图实际执行了以下刷新，再发送新连接；不把未刷新的失败当作已经成功：
+改变接口地址后，先在 R1 用户视图刷新接口 PAT，再建立新连接。
 
 ```vortexros-cli
 refresh nat-policy interface-pat Ethernet1

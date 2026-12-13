@@ -12,6 +12,8 @@
 05-dynamic-routing/ripng
 05-dynamic-routing/bgp
 05-dynamic-routing/route-policy
+05-dynamic-routing/as-path-filter
+05-dynamic-routing/community-filter
 ```
 
 快速检测链路或下一跳故障，参见[高可用与故障检测](high-availability.md)。

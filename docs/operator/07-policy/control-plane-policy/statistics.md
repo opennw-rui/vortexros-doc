@@ -11,9 +11,9 @@ nav_feature: true
 | --- | --- |
 | `display control-plane policy` | 地址族、链、Active/Inactive、默认动作、规则与统计数量。 |
 | `display control-plane policy ip statistics chain input rule 10` | 目标规则的动作、Statistics、Packets 和 Bytes。 |
-| IPv6 对应查询 | 独立核对 IPv6 规则，不能用 IPv4 结果代替。 |
+| `display control-plane policy ipv6 statistics chain input rule 10` | 查看 IPv6 链中指定规则的计数。 |
 
-限速的详细统计还需区分额度内与超额报文。匹配次数增加不等于服务登录成功，登录仍需现有 SSH 等服务认证。
+查看限速规则的额度内和超额报文计数。验证 SSH 登录时，另从客户端发起认证并检查登录结果。
 
 ## 已有实测结果
 

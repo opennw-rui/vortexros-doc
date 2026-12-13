@@ -26,13 +26,13 @@ NVE 指定本端 VTEP 地址，并为每个 VNI 配置远端 VTEP 列表。发�
 | 对象 | 作用 | 必须一致或独立的参数 |
 | --- | --- | --- |
 | 接入口 | 把客户帧归入本地二层业务 | Access/Trunk、客户 VLAN 与本端业务绑定一致。 |
-| Bridge Domain | 限定 MAC 学习、泛洪与本地转发范围 | 不同业务各自隔离；不把 BD 编号当作客户 VLAN。 |
+| Bridge Domain | 限定 MAC 学习、泛洪与本地转发范围 | 分别配置业务桥域和客户接入 VLAN。 |
 | VNI | 标识跨 IP 网络的 VXLAN 服务 | 同一业务两端 VNI 一致，本地 VLAN 号不必与 VNI 相同。 |
 | VTEP | 封装和解封装 VXLAN 的端点 | 本端 source 存在，远端 VTEP 在底层可达。 |
 | 静态远端列表 | 确定由谁接收该业务的封装流量 | 两端按实际拓扑建立对应关系；不使用 BGP EVPN 自动发现。 |
 | 客户 MAC | 在所属业务内决定已知单播转发 | 分别检查本地接入口与远端 VTEP，再用客户报文验证。 |
 
-底层链路传输外层 IP/UDP/VXLAN，客户以太帧在其中承载。检查外层 Ping 只证明底层可达；完整验收还包括客户同域互通、不同业务隔离、撤销远端后的停止及恢复。
+底层链路传输外层 IP/UDP/VXLAN，隧道内承载客户以太帧。先检查外层地址可达，再从客户侧检查同域互通及跨业务隔离。撤销远端后复查客户流量，恢复配置后再探测。
 
 <span id="examples"></span>
 
@@ -82,6 +82,8 @@ Tunnel ID   Source                                    Destination               
 ## 注意事项
 
 静态对端列表应双向配置。先保证底层可达和 MTU 足够，再检查同 VNI 的桥域成员。删除整个 NVE 前确认没有其他 VNI 依赖它。
+
+同一设备使用一个 NVE。静态和普通 EVPN 动态端点共用 `source`。静态与动态端点的本端地址、对端地址、VNI 和底层 VPN 均相同时，由静态端点转发。EVPN 邻居和已接收的路由可以保留。撤销静态对端后，有效的动态条目可恢复。核对时同时查看 `display vxlan tunnel`、EVPN 路由和业务桥域的 MAC 表。
 
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#principles">功能特性</a></p>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 342" role="img" aria-labelledby="title">
+<title id="title">接口 ACL 按方向与地址族匹配</title>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",Arial,sans-serif;fill:#232323}.label{font-size:17px;font-weight:600}.lane-label{font-size:18px;font-weight:700}.tagline{font-size:15px}.icon,.edge{color:#232323;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.edge{stroke-width:2.4}.dash{stroke-dasharray:5 6}.card{fill:#fff;stroke:#232323;stroke-width:1.6}.lane{fill:#f5f5f5}.paper{fill:#fff;stroke:#d3d3d3}</style>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0l7 3.5L0 7z" fill="#232323"/></marker></defs>
+<rect class="paper" x="1" y="1" width="1038" height="340" rx="14"/>
+<g><rect class="card" x="26" y="130" width="148" height="86" rx="12"/><g class="icon" transform="translate(100 155)"><rect x="-16" y="-10" width="32" height="20" rx="4"/><path d="M-9-3h6v6h-6zm8 0h6v6h-6zm8 0h6v6h-6zM-11 14h22"/></g><text x="100" y="184" class="label" text-anchor="middle">接口方向</text><text x="100" y="204" class="label" text-anchor="middle">与报文地址族</text></g>
+<path d="M176 173L220 173" class="edge" marker-end="url(#arrow)"/>
+<g><rect class="card" x="224" y="130" width="170" height="86" rx="12"/><g class="icon" transform="translate(309 155)"><path d="M-15-10h30L5 1v9l-10 4V1z"/><path d="M-10-5h20"/></g><text x="309" y="184" class="label" text-anchor="middle">按规则编号</text><text x="309" y="204" class="label" text-anchor="middle">从小到大匹配</text></g>
+<path d="M396 173H453V64H525" class="edge" marker-end="url(#arrow)"/>
+<path d="M396 173H525" class="edge" marker-end="url(#arrow)"/>
+<path d="M396 173H453V282H525" class="edge" marker-end="url(#arrow)"/>
+<g><rect class="card" x="529" y="21" width="195" height="86" rx="12"/><g class="icon" transform="translate(626.5 46)"><circle r="13"/><path d="m-6 0 4 4 8-8"/></g><text x="626.5" y="75" class="label" text-anchor="middle">首条命中 permit</text><text x="626.5" y="95" class="label" text-anchor="middle">继续处理</text></g>
+<g><rect class="card" x="529" y="130" width="195" height="86" rx="12"/><g class="icon" transform="translate(626.5 155)"><path d="m-6-12 12 0 6 6v12l-6 6H-6l-6-6V-6z"/><path d="m-4-4 8 8m0-8-8 8"/></g><text x="626.5" y="184" class="label" text-anchor="middle">首条命中 deny</text><text x="626.5" y="204" class="label" text-anchor="middle">丢弃报文</text></g>
+<g><rect class="card" x="529" y="239" width="195" height="86" rx="12"/><g class="icon" transform="translate(626.5 264)"><rect x="-16" y="-9" width="32" height="18" rx="5"/><path d="M-11-3h9m-3-3 3 3-3 3m16 3H2m3-3L2 3l3 3M-13 13h26"/></g><text x="626.5" y="293" class="label" text-anchor="middle">未命中规则</text><text x="626.5" y="313" class="label" text-anchor="middle">继续后续处理</text></g>
+<text x="853" y="315" class="tagline" text-anchor="middle">继续的报文仍受后续策略处理</text>
+</svg>

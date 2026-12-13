@@ -58,7 +58,7 @@ save
 reset dataplane
 ```
 
-遇到`Saved boot settings ... Reboot is required before these settings can be used`时，本次只完成了引导参数暂存，尚不能据此认定端口已接管。在Console执行`reboot`，重新登录后再次执行`reset dataplane`。初次从Linux模式切换到DPDK时尤其要核对这一阶段；只改变配置文件后先重启，并不等于已经通过激活命令写入所需引导参数。
+看到 `Saved boot settings ... Reboot is required before these settings can be used` 时，引导参数已保存，等待重启生效。通过控制台执行 `reboot`，重新登录后再次执行 `reset dataplane`，再用 `display dataplane` 核对活动模式和端口归属。初次从 Linux 切换到 DPDK 时，先执行激活命令写入引导参数，再按提示重启。
 
 只有`display dataplane interfaces topological`中目标端口的`Active`为DPDK、驱动为实际使用的DPDK绑定驱动，并且`display interface brief`与实际收发均正确，才完成接管。`Desired=dpdk`只表示配置目标。
 
@@ -76,6 +76,8 @@ reset dataplane
 接口已被 VPP 接管时，在接口摘要及数据面拓扑中核对 DPDK 类型或活动模式。要回到 Linux，调整目标设备模式、提交、保存，再执行 `reset dataplane`，从独立控制台复查驱动、地址和双向转发。
 
 [接口](../operator/interfaces.md) · [二层交换](../operator/layer2-switching.md)
+
+[调整 DPDK 队列并核对失败回退](05-vpp-startup/cases/queue-reset-recovery.md)提供双栈设备拓扑、三台设备的网络配置及实际回显。
 
 <span id="observed"></span>
 

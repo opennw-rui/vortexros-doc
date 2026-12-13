@@ -4,7 +4,7 @@
 
 ![PC-C、R2 与 PC-S 的实际接口互联](linux-dual-stack-nat.svg)
 
-使用前在设备帮助中确认本例所需命令可用。R2 为 VortexROS，策略作用于 Linux 原生网络；Ethernet101/102 是 Linux 虚拟以太网端口。本例不验证 VPP 转发或物理接管。管理员从独立 Console 配置。
+使用前在设备帮助中确认本例所需命令可用。R2 为 VortexROS，策略作用于 Linux 原生网络；Ethernet11/12 是 Linux 虚拟以太网端口。本例不验证 VPP 转发或物理接管。管理员从独立 Console 配置。
 
 PC-C 和 PC-S 是独立 Linux 终端。下面使用两个 Linux 网络命名空间部署这两个终端，完整建立与图中相同的连接和双栈路由；已有等效接线时按实际接口配置对应地址。使用前确认这些示例接口、命名空间与地址未被其他业务使用。
 
@@ -13,20 +13,20 @@ PC-C 和 PC-S 是独立 Linux 终端。下面使用两个 Linux 网络命名空�
 ```sh
 ip netns add cppnat-client
 ip netns add cppnat-server
-ip link add Ethernet101 type veth peer name cpclient
-ip link add Ethernet102 type veth peer name cpserver
+ip link add Ethernet11 type veth peer name cpclient
+ip link add Ethernet12 type veth peer name cpserver
 ip link set cpclient netns cppnat-client
 ip link set cpserver netns cppnat-server
 ip -n cppnat-client link set cpclient name Ethernet0
 ip -n cppnat-server link set cpserver name Ethernet0
-ip link set Ethernet101 up
-ip link set Ethernet102 up
-ip addr add 198.18.200.1/24 dev Ethernet101
-ip addr add 192.0.2.1/24 dev Ethernet102
-ip addr add 192.0.2.77/24 dev Ethernet102
-ip -6 addr add fd00:100::1/64 dev Ethernet101 nodad
-ip -6 addr add fd00:200::1/64 dev Ethernet102 nodad
-ip -6 addr add fd00:200::77/64 dev Ethernet102 nodad
+ip link set Ethernet11 up
+ip link set Ethernet12 up
+ip addr add 198.18.200.1/24 dev Ethernet11
+ip addr add 192.0.2.1/24 dev Ethernet12
+ip addr add 192.0.2.77/24 dev Ethernet12
+ip -6 addr add fd00:100::1/64 dev Ethernet11 nodad
+ip -6 addr add fd00:200::1/64 dev Ethernet12 nodad
+ip -6 addr add fd00:200::77/64 dev Ethernet12 nodad
 ip addr add 198.51.100.100/32 dev lo
 ip -6 addr add fd00:300::100/128 dev lo nodad
 for ns in cppnat-client cppnat-server; do
@@ -50,7 +50,7 @@ PC-S 的 TCP 服务：
 sudo ip netns exec cppnat-server iperf3 -s -p 19090
 ```
 
-以下策略以 CFG 形式给出，按缩进逐层录入，`#` 是分节符。各阶段修改后执行 `commit`，全部验证后再 `save`。不将局部修改片段作为整机配置文件直接加载。
+先录入下方的初始策略。后续按相应视图追加或撤销配置，每次修改后执行 `commit`，全部验证后执行 `save`。
 
 ## 显式 SNAT 与 masquerade
 
@@ -59,15 +59,15 @@ control-plane policy ip
  chain forward
   rule 90 name KEEP-FILTER
    protocol udp
-   destination-port 19090
+   destination port 19090
    action permit
    statistic enable
   #
  #
  chain postrouting
   rule 10 name OUTBOUND
-   source 198.18.200.0/24
-   interface Ethernet102
+   source address 198.18.200.0 24
+   interface Ethernet12
    action snat 192.0.2.77
    statistic enable
   #
@@ -77,15 +77,15 @@ control-plane policy ipv6
  chain forward
   rule 90 name KEEP-FILTER
    protocol udp
-   destination-port 19090
+   destination port 19090
    action permit
    statistic enable
   #
  #
  chain postrouting
   rule 10 name OUTBOUND
-   source fd00:100::/64
-   interface Ethernet102
+   source address fd00:100:: 64
+   interface Ethernet12
    action snat fd00:200::77
    statistic enable
   #
@@ -181,8 +181,8 @@ control-plane policy ip
   rule 10 name PUBLISH
    protocol udp
    protocol tcp
-   destination 198.51.100.100
-   destination-port 19090
+   destination address 198.51.100.100
+   destination port 19090
    action dnat 192.0.2.2
    statistic enable
   #
@@ -193,8 +193,8 @@ control-plane policy ipv6
   rule 10 name PUBLISH
    protocol udp
    protocol tcp
-   destination fd00:300::100
-   destination-port 19090
+   destination address fd00:300::100
+   destination port 19090
    action dnat fd00:200::2
    statistic enable
   #
@@ -207,7 +207,7 @@ PC-C 改用 198.51.100.100 或 fd00:300::100 访问 TCP/19090。本次两族均�
 
 ## Display 实测结果
 
-以下为上述阶段的设备原始回显。计数是采样时的累计值，包含变更前未清零的数据；端口和流量数量不同会改变数值。
+以下为实测阶段的设备原始回显，保留当时软件版本的命令与字段。配置时使用本页步骤中的当前语法。计数是采样时的累计值，包含变更前未清零的数据；端口和流量数量不同会改变数值。
 
 **指定地址 SNAT**
 
@@ -380,4 +380,4 @@ Services recovery         : ready
 
 NAT 只匹配新连接首包；已有连接、源端口与返回路径要单独核对。规则撤销不会清空其他会话；显式撤销 NAT 链则可能停止已有转换。NAT 不自动放行 forward。完整撤销时删除对应规则，确认不再需要已有映射后再移除空 NAT 链。
 
-结束隔离案例后停止端点服务，删除本例的两个网络命名空间、Ethernet101/102 及 lo 上的示例地址，并恢复原来的 Linux 转发设置。不要在承载其他业务的系统上直接复制清理操作。
+结束隔离案例后停止端点服务，删除本例的两个网络命名空间、Ethernet11/12 及 lo 上的示例地址，并恢复原来的 Linux 转发设置。不要在承载其他业务的系统上直接复制清理操作。

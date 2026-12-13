@@ -25,4 +25,4 @@ action dnat IP [port PORT]
 
 ## 查询与注意事项
 
-使用 `display nat-policy configuration` 核对匹配及转换目标，用 `display nat-policy sessions` 对照原始和转换五元组，并在真实服务端抓包。服务监听、转换后路由和返回路径缺少任何一项，都可能造成命中转换规则但无法完成连接。本页给出原理与验证方法，完整 PAT 案例位于 [NAT 配置案例目录](/examples/07-policy-nat.md)。
+用 `display nat-policy configuration` 核对匹配条件和转换目标。再用 `display nat-policy sessions` 对照转换前后的五元组，并在实际服务端抓包。服务监听、转换后路由和返回路径缺少任何一项，都可能造成命中转换规则但无法完成连接。本页给出原理与验证方法，完整 PAT 案例位于 [NAT 配置案例目录](/examples/07-policy-nat.md)。

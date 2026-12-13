@@ -29,7 +29,7 @@ control-plane policy ip
  chain input
   rule 10 name block-echo
    protocol icmp
-   source-address 192.0.2.2/32
+   source address 192.0.2.2
    action drop
    statistic enable
 #
@@ -37,7 +37,7 @@ control-plane policy ipv6
  chain input
   rule 10 name block-echo6
    protocol icmpv6
-   source-address 2001:db8:10::2/128
+   source address 2001:db8:10::2
    action drop
    statistic enable
 #

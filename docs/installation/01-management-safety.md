@@ -43,8 +43,6 @@ Live GRUB 提供串口和本地显示两个入口，约 10 秒后进入默认选
 (case-verification-installation-01-management-safety)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 从计划保留的 Console 登录后运行 `display users`。SSH 新会话也应可登录，并在 `display ssh user login-info` 出现相应记录。
 
 <span id="observed"></span>

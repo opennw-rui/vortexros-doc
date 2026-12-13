@@ -8,7 +8,16 @@ R1 使用当前版本，由独立 Console 操作。管理员为 Level 3。本例
 
 ## 操作步骤
 
-先查 `display license`，导出带自定义文件名的申请；导出的 `.vreq` 供签发设备处理，不能当作授权文件导入。
+先查询授权状态，再导出带自定义文件名的申请。把 `.vreq` 交给签发方，并用收到的 `.vlic` 执行[有效离线授权导入](../../license/cases/signed-import.md)。当前版本的文件导入要求 `.vlic` 文件名，会拒绝把 `.vreq` 当作授权文件导入。
+
+```vortexros-cli
+display license
+license request export handbook
+```
+
+## 旧版实测回显
+
+以下回显保留了旧镜像的导出路径和拒绝信息。当前申请默认导出到执行命令的账号主目录。
 
 **R1**
 
@@ -60,4 +69,4 @@ Expiry policy        : Existing forwarding and automatic recovery continue; oper
 
 ## 注意事项
 
-导入错误申请后，设备已有试用状态保留。将申请交给签发方，取得与当前设备绑定的有效授权文件后再导入。有效授权的成功回显不在本例中，不能以本次拒绝结果替代有效授权验收。
+设备拒绝本例的错误申请，已有试用状态保留。将申请交给签发方，取得与设备绑定的授权文件后再按授权导入流程操作。

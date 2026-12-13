@@ -17,7 +17,7 @@ nav_title: 两台设备双链路 LACP
 **R1**
 
 ```vortexros-config
-interface Eth-Trunk10
+interface Eth-Trunk1
  mode lacp-static
  trunkport Ethernet0 to Ethernet1
  ip address 192.0.2.1 255.255.255.0
@@ -30,7 +30,7 @@ return
 **R2**
 
 ```vortexros-config
-interface Eth-Trunk10
+interface Eth-Trunk1
  mode lacp-static
  trunkport Ethernet0 to Ethernet1
  ip address 192.0.2.2 255.255.255.0
@@ -41,6 +41,9 @@ return
 ```
 
 ## Display 与业务实测结果
+
+以下原始回显使用固定编号前的 Eth-Trunk10。使用上文配置时，查询并核对 Eth-Trunk1。
+
 
 以下节选来自上述配置的当前版本实测。端口与地址未替换，动态计时和计数以自己的设备为准。
 
@@ -176,4 +179,4 @@ Eth-Trunk10             up     up       0.0%    0.0%   --    bond      1500
 
 ## 成员变更与撤销
 
-先查看两个成员是否均为选中状态。进入 Eth-Trunk10，用 `undo trunkport Ethernet1` 移除第二个成员并提交；再次探测对端聚合地址，核对剩余成员可转发。恢复时在同一视图执行 `trunkport Ethernet1` 并提交。删除整个聚合前先解除成员，最后在系统视图执行 `undo interface Eth-Trunk10`；成员退出后才能恢复独立接口业务。
+先查看两个成员是否均为选中状态。进入 Eth-Trunk1，用 `undo trunkport Ethernet1` 移除第二个成员并提交；再次探测对端聚合地址，核对剩余成员可转发。恢复时在同一视图执行 `trunkport Ethernet1` 并提交。删除整个聚合前先解除成员，最后在系统视图执行 `undo interface Eth-Trunk1`；成员退出后才能恢复独立接口业务。

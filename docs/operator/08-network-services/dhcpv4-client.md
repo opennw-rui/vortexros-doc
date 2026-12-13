@@ -63,12 +63,10 @@ interface Ethernet 1
  undo dhcp client default-route enable
 ```
 
-当无类静态路由选项有效时，设备优先使用其中的路由。关闭默认路由安装只影响租约中的 /0。
+无类静态路由选项有效时，设备优先使用该选项提供的路由。关闭默认路由安装只影响租约中的 /0。
 
 (case-verification-08-network-services-dhcpv4-client)=
 ### 验证方法
-
-对照以下命令和预期结果核对设备状态。
 
 ```vortexros-cli
 display dhcp client

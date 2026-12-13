@@ -30,7 +30,7 @@ IP-in-IP 用 IP 包封装另一个 IP 包，连接跨底层网络的三层网段
 | `dual-stack-ipv4` | IPv4 和 IPv6 | IPv4 |
 | `dual-stack-ipv6` | IPv4 和 IPv6 | IPv6 |
 
-与 [GRE Tunnel](gre.md) 一样，外层端点不完整时显示 `^down`。PHY up 要求隧道已启用且本端有可用的底层转发路径。Protocol up 还要求内层地址有效。
+与 [GRE Tunnel](gre.md) 一样，外层端点不完整时显示 `^down`。PHY up 要求隧道已启用且底层目的地址存在可用的最终转发路径。路径转入另一张表时，继续在目标表核对。Protocol up 还要求内层地址有效。
 
 <span id="examples"></span>
 
@@ -93,9 +93,14 @@ display ip routing-table protocol direct
 <span id="observed"></span>
 
 (recorded-result-06-tunnels-ip-in-ip)=
-### 四种封装组合的实测结果
+### 按封装模式查看配置案例
 
-实包验证了 IPv4 over IPv4、IPv6 over IPv4、IPv4 over IPv6、IPv6 over IPv6。四种组合都能双向转发，重置数据面后恢复。删除单条隧道时，只撤销该隧道及其转发，其他组合保持可用。
+按所需的内外层地址族选择案例，每个案例包含两端配置、查询回显、双向探测结果和撤销步骤。
+
+- [IPv4 业务经 IPv4 底层](ip-in-ip/cases/ipv4-over-ipv4.md)
+- [IPv6 业务经 IPv4 底层](ip-in-ip/cases/ipv6-over-ipv4.md)
+- [IPv4 业务经 IPv6 底层](ip-in-ip/cases/ipv4-over-ipv6.md)
+- [IPv6 业务经 IPv6 底层](ip-in-ip/cases/ipv6-over-ipv6.md)
 
 <span id="precautions"></span>
 

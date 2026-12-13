@@ -1,100 +1,103 @@
 ---
-nav_title: 使用管理域名及搜索后缀
+nav_title: 双栈 DNS 与搜索后缀
 ---
 
 # 使用管理域名及搜索后缀
 
 ## 拓扑与配置条件
 
-![使用管理域名及搜索后缀的设备互联](example-2.svg)
+![R1 的 Ethernet0 直连双栈 DNS 服务器](example-2.svg)
 
-R1的Ethernet0连接终端A，Ethernet1连接终端B或服务器。R1已按[数据面激活步骤](../../../../installation/05-vpp-startup.md)完成接口准备。两端使用Linux，下面的终端网卡名Ethernet0应按实际系统替换。地址、桥域与VPN须与既有业务分开。
+| 设备 | 接口 | IPv4 | IPv6 |
+| --- | --- | --- | --- |
+| R1 | Ethernet0 | 10.0.2.15/24 | 2001:db8:206::1/64 |
+| DNS 服务器 | Linux 网卡 | 10.0.2.2/24 | 2001:db8:206::2/64 |
+
+R1 通过默认路由表访问 DNS 服务器。使用自有服务器时，替换地址、记录和搜索后缀。案例中 `probe.qa-dns.test` 有一条 A 记录和一条 AAAA 记录。
 
 ## 完整配置
 
-**R1**：在系统视图逐层录入后执行`commit`、`return`。确认实际业务后再`save`。
+**DNS 服务器**使用 Linux 与 dnsmasq。下列命令在隔离链路上配置示例地址，并启动只回答本例域名的服务。把 `ens3` 换成接入 R1 的网卡，并确认该网卡的 53 端口可用。
+
+```sh
+sudo ip link set ens3 up
+sudo ip address add 10.0.2.2/24 dev ens3
+sudo ip -6 address add 2001:db8:206::2/64 dev ens3
+sudo dnsmasq --keep-in-foreground --conf-file=/dev/null \
+    --no-hosts --no-resolv --bind-interfaces \
+    --listen-address=10.0.2.2,2001:db8:206::2 \
+    --local=/qa-dns.test/ --local-ttl=90 \
+    --address=/probe.qa-dns.test/192.0.2.106 \
+    --address=/probe.qa-dns.test/2001:db8:106::106
+```
+
+**R1** 在系统视图配置并提交。先确认地址和解析状态，再执行 `save`。
 
 ```vortexros-config
 interface Ethernet0
+ ip address 10.0.2.15 255.255.255.0
  ipv6 enable
- ip address 192.0.2.1 255.255.255.0
- ipv6 address 2001:db8:10::1 64
-#
-interface Ethernet1
- ipv6 enable
- ip address 198.51.100.1 255.255.255.0
- ipv6 address 2001:db8:20::1 64
+ ipv6 address 2001:db8:206::1 64
 #
 dns resolve
-dns server 198.51.100.2
-dns domain example.test
+dns server 10.0.2.2
+dns server ipv6 2001:db8:206::2
+dns domain qa-dns.test
 #
 return
 ```
 
-**终端A（Linux）**：
-
-```sh
-sudo ip link set Ethernet0 up
-sudo ip address add 192.0.2.2/24 dev Ethernet0
-sudo ip -6 address add 2001:db8:10::2/64 dev Ethernet0
-sudo ip route replace default via 192.0.2.1
-sudo ip -6 route replace default via 2001:db8:10::1
-```
-
-**终端B / 服务器（Linux）**：
-
-```sh
-sudo ip link set Ethernet0 up
-sudo ip address add 198.51.100.2/24 dev Ethernet0
-sudo ip -6 address add 2001:db8:20::2/64 dev Ethernet0
-sudo ip route replace default via 198.51.100.1
-sudo ip -6 route replace default via 2001:db8:20::1
-```
-
-**独立DNS服务器**：终端B提前安装SmartDNS。在终端B创建`/tmp/example-dns.conf`：
-
-```text
-bind :53
-server 1.1.1.1
-address /router.example.test/198.51.100.2
-```
-
-执行`sudo smartdns -c /tmp/example-dns.conf -p /tmp/example-dns.pid`后再查询。这里启动的是示例服务器；R1本机只配置解析客户端，不会自动启动默认禁用的SmartDNS。`router.example.test`由本地记录应答；其他名称使用上游1.1.1.1，实际部署应替换为自己的可用上游。
-
-## Display实测结果
-
-以下结果对应上面的配置和端口；运行计数、采样时间及接口状态会随实际设备变化。
+## Display 实测结果
 
 ```text
 <VortexROS> display dns server
 DNS resolution : enabled
 No.   IP address
-1     198.51.100.2
-```
+1     10.0.2.2
+2     2001:db8:206::2
 
-```text
-<VortexROS> display current-configuration | include dns
-dns resolve
-dns server 198.51.100.2
-dns domain example.test
+<VortexROS> display dns domain
+No.   Domain-name
+1     qa-dns.test
 ```
 
 ## 实际业务验证
 
-在R1或对应终端执行的查询与业务结果：
+在 R1 的 Linux Bash 中查询。前两条分别查询 A 和 AAAA 记录。第三条用短主机名验证搜索后缀。
+
+```sh
+dig probe.qa-dns.test A +time=2 +tries=1
+dig +tcp probe.qa-dns.test AAAA +time=2 +tries=1
+dig +search probe A +time=2 +tries=1
+```
+
+对应的 A、AAAA 回答和查询服务器节选如下。短名称查询返回同一条 A 记录。
 
 ```text
-PING router.example.test (198.51.100.2) 56(84) bytes of data.
-64 bytes from VortexROS (198.51.100.2): icmp_seq=1 ttl=64 time=0.621 ms
-64 bytes from VortexROS (198.51.100.2): icmp_seq=2 ttl=64 time=0.998 ms
-64 bytes from VortexROS (198.51.100.2): icmp_seq=3 ttl=64 time=0.948 ms
+probe.qa-dns.test.	90	IN	A	192.0.2.106
+;; SERVER: 10.0.2.2#53(10.0.2.2) (UDP)
 
---- router.example.test ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2003ms
-rtt min/avg/max/mdev = 0.621/0.855/0.998/0.167 ms
+probe.qa-dns.test.	90	IN	AAAA	2001:db8:106::106
+;; SERVER: 10.0.2.2#53(10.0.2.2) (TCP)
+```
+
+查询 AAAA 记录仍可通过 IPv4 服务器。要验证向 IPv6 服务器发出查询，在系统视图临时执行 `undo dns server 10.0.2.2` 并提交，再执行第一条 `dig`。实际结果如下。
+
+```text
+probe.qa-dns.test.	90	IN	A	192.0.2.106
+;; SERVER: 2001:db8:206::2#53(2001:db8:206::2) (UDP)
 ```
 
 ## 撤销与复查
 
-用对应的`undo`命令撤销本例新增的功能配置并提交，重新查询相同对象及业务。删除桥域、VLAN或VPN之前，先解除接口和策略引用；不要删除仍被其他业务使用的对象。
+在系统视图执行 `undo dns resolve` 并提交，停用本机 DNS 解析。下面是恢复了 IPv4 服务器地址后再停用解析的回显。
+
+```text
+<VortexROS> display dns server
+DNS resolution : disabled
+No.   IP address
+1     2001:db8:206::2
+2     10.0.2.2
+```
+
+恢复查询时执行 `dns resolve` 并提交。需要删除本例配置时，执行 `undo dns server 10.0.2.2`、`undo dns server ipv6 2001:db8:206::2` 和 `undo dns domain qa-dns.test`，提交后用两个 `display` 命令复查。

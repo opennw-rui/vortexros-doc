@@ -6,6 +6,7 @@
 :maxdepth: 1
 
 /examples/09-operations-operational-reset
+/installation/05-vpp-startup/cases/queue-reset-recovery
 /operator/09-operations/backup-support/cases/encrypted-export
 /operator/09-operations/network-tools/cases/tracert-mtr
 /operator/09-operations/factory-reset/cases/initial-password

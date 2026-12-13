@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 220" role="img" aria-labelledby="label">
 <title id="label">两个站点通过各自 Ethernet1 接入 VLAN 100 并跨 VXLAN 互通</title>
-<style>text{font:14px Arial,'Microsoft YaHei','PingFang SC',sans-serif;fill:#183148}.name{font-size:17px;font-weight:700}.port{font:13px Consolas,monospace;fill:#15517f}.note{font-size:13px;fill:#415971}.device{fill:#e9f4fd;stroke:#28628e;stroke-width:2}.symbol{fill:none;stroke:#28628e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.wire{fill:none;stroke:#476781;stroke-width:2}.logical{stroke:#30768f;stroke-dasharray:7 5}</style>
-<rect x="1" y="1" width="1048" height="218" rx="12" fill="#fcfdff" stroke="#cedbe7"/>
+<style>text{font:14px Arial,'Microsoft YaHei','PingFang SC',sans-serif;fill:#2d2d2d}.name{font-size:17px;font-weight:700}.port{font:13px Consolas,monospace;fill:#484848}.note{font-size:13px;fill:#565656}.device{fill:#f2f2f2;stroke:#595959;stroke-width:2}.symbol{fill:none;stroke:#595959;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.wire{fill:none;stroke:#626262;stroke-width:2}.logical{stroke:#696969;stroke-dasharray:7 5}</style>
+<rect x="1" y="1" width="1048" height="218" rx="12" fill="#fdfdfd" stroke="#d9d9d9"/>
 <path class="wire" d="M147 106 L363 106"/>
 <text x="255" y="97" text-anchor="middle" class="note">客户接入</text>
 <text x="355" y="125" text-anchor="end" class="port">Ethernet1</text>
@@ -14,18 +14,18 @@
 <text x="695" y="125" text-anchor="start" class="port">Ethernet1</text>
 <path class="wire logical" d="M390 84 V48 H660 V84"/>
 <text x="525" y="39" text-anchor="middle" class="note">静态 VXLAN · VNI 1011</text>
-<g transform="translate(120 106)"><rect class="device" x="-27" y="-19" width="54" height="33" rx="4"/><path class="symbol" d="M0 14v7m-14 0h28M-20 7h40"/></g>
+<g transform="translate(120 106)"><rect class="device" x="-27" y="-19" width="54" height="33" rx="4" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="terminal" aria-hidden="true" transform="translate(-14.03 -16.52) scale(1.4025)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><rect style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" x="3" y="3" width="14" height="11" rx="2"/><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M10 14v3m-4 0h8"/></g></g>
 <text x="120" y="147" text-anchor="middle" class="name">终端 A</text>
 <text x="120" y="167" text-anchor="middle" class="note">203.0.113.11/24</text>
-<g transform="translate(390 106)"><ellipse class="device" cx="0" cy="0" rx="32" ry="21"/><path class="symbol" d="M-17 -8h12m-12 0 4-4m-4 4 4 4M17 -8H5m12 0-4-4m4 4-4 4M-5 9h-12m12 0-4-4m4 4-4 4M5 9h12m-12 0 4-4m-4 4 4 4"/></g>
+<g transform="translate(390 106)"><ellipse class="device" cx="0" cy="0" rx="32" ry="21" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(-17.00 -17.00) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g></g>
 <text x="390" y="147" text-anchor="middle" class="name">R1</text>
 <text x="390" y="167" text-anchor="middle" class="note">VTEP 192.0.2.1</text>
 <text x="390" y="184" text-anchor="middle" class="note">VLAN 100 · BD 11</text>
-<g transform="translate(660 106)"><ellipse class="device" cx="0" cy="0" rx="32" ry="21"/><path class="symbol" d="M-17 -8h12m-12 0 4-4m-4 4 4 4M17 -8H5m12 0-4-4m4 4-4 4M-5 9h-12m12 0-4-4m4 4-4 4M5 9h12m-12 0 4-4m-4 4 4 4"/></g>
+<g transform="translate(660 106)"><ellipse class="device" cx="0" cy="0" rx="32" ry="21" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(-17.00 -17.00) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g></g>
 <text x="660" y="147" text-anchor="middle" class="name">R2</text>
 <text x="660" y="167" text-anchor="middle" class="note">VTEP 192.0.2.2</text>
 <text x="660" y="184" text-anchor="middle" class="note">VLAN 100 · BD 11</text>
-<g transform="translate(930 106)"><rect class="device" x="-27" y="-19" width="54" height="33" rx="4"/><path class="symbol" d="M0 14v7m-14 0h28M-20 7h40"/></g>
+<g transform="translate(930 106)"><rect class="device" x="-27" y="-19" width="54" height="33" rx="4" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="terminal" aria-hidden="true" transform="translate(-14.03 -16.52) scale(1.4025)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><rect style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" x="3" y="3" width="14" height="11" rx="2"/><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M10 14v3m-4 0h8"/></g></g>
 <text x="930" y="147" text-anchor="middle" class="name">终端 B</text>
 <text x="930" y="167" text-anchor="middle" class="note">203.0.113.12/24</text>
 </svg>

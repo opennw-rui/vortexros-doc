@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 160" role="img" aria-labelledby="label">
 <title id="label">测试终端直连 R1 Ethernet0</title>
-<style>text{font:14px Arial,'Microsoft YaHei',sans-serif;fill:#183148}.name{font-size:16px;font-weight:700}.port{font:13px Consolas,monospace;fill:#15517f}.note{font-size:13px;fill:#415971}.device{fill:#e9f4fd;stroke:#28628e;stroke-width:2}.symbol,.wire{fill:none;stroke:#476781;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}</style>
-<rect x="1" y="1" width="838" height="158" rx="12" fill="#fcfdff" stroke="#cedbe7"/>
+<style>text{font:14px Arial,'Microsoft YaHei',sans-serif;fill:#2d2d2d}.name{font-size:16px;font-weight:700}.port{font:13px Consolas,monospace;fill:#484848}.note{font-size:13px;fill:#565656}.device{fill:#f2f2f2;stroke:#595959;stroke-width:2}.symbol,.wire{fill:none;stroke:#626262;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}</style>
+<rect x="1" y="1" width="838" height="158" rx="12" fill="#fdfdfd" stroke="#d9d9d9"/>
 <path class="wire" d="M230 64H610"/>
 <text class="note" x="420" y="54" text-anchor="middle">192.0.2.0/24</text>
 <text class="port" x="605" y="85" text-anchor="end">Ethernet0</text>
 <g transform="translate(200 64)">
-<rect class="device" x="-29" y="-17" width="58" height="34" rx="5"/>
-<path class="symbol" d="M-19 8h38M0 17v6m-11 0h22"/>
+<rect class="device" x="-29" y="-17" width="58" height="34" rx="5" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="terminal" aria-hidden="true" transform="translate(-14.45 -14.45) scale(1.4450)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><rect style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" x="3" y="3" width="14" height="11" rx="2"/><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M10 14v3m-4 0h8"/></g>
+
 </g>
 <text class="name" x="200" y="115" text-anchor="middle">测试终端</text>
 <text class="note" x="200" y="137" text-anchor="middle">192.0.2.2/24</text>
 <g transform="translate(640 64)">
-<rect class="device" x="-29" y="-17" width="58" height="34" rx="5"/>
-<path class="symbol" d="M-19 -6H16l-6-5m6 11H-16l6-5m-6 12h35l-6-5"/>
+<rect class="device" x="-29" y="-17" width="58" height="34" rx="5" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(-14.45 -14.45) scale(1.4450)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g>
+
 </g>
 <text class="name" x="640" y="115" text-anchor="middle">R1</text>
 <text class="note" x="640" y="137" text-anchor="middle">192.0.2.1/24</text>

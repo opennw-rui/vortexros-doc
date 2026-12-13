@@ -17,9 +17,9 @@ interface Ethernet1
 return
 ```
 
-提交后执行 `save handbook-lifecycle.cfg` 并确认。然后将描述临时改为 `TEMPORARY-LINK` 并提交，再执行 `load configuration handbook-lifecycle.cfg`。加载先写候选，核对候选后执行 `commit`。
+提交后返回用户视图，执行 `save handbook-lifecycle.cfg` 并确认。进入系统视图，将描述临时改为 `TEMPORARY-LINK` 并提交。返回用户视图执行 `load configuration handbook-lifecycle.cfg`，随后进入系统视图核对候选并执行 `commit`。
 
-选择启动文件使用 `startup saved-configuration handbook-lifecycle.cfg` 并确认。本例随后实际重启设备，重新登录后核对当前及下次启动文件、接口描述与健康状态。
+返回用户视图，执行 `startup saved-configuration handbook-lifecycle.cfg` 并确认。本例随后实际重启设备，重新登录后核对当前及下次启动文件、接口描述与健康状态。
 
 ### 保存文件后
 

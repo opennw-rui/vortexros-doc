@@ -35,7 +35,7 @@ control-plane policy ip
  chain forward
   rule 10 name SERVICE
    protocol tcp
-   destination-port 19090
+   destination port 19090
    action permit
    statistic enable
   #
@@ -50,7 +50,7 @@ return
 
 ## 优先级、统计与撤销
 
-链首放行优先于所有用户编号规则，所以已经建立的连接会先放行，即使后面配置了对应 drop。它不占用用户规则编号，也不自动增加 counter。需要按条件记录 established/related 命中时，使用编号规则的 `action conntrack permit` 与 `statistic enable`。
+链首放行优先于所有用户编号规则，所以已经建立的连接会先放行，即使后面配置了对应 drop。它不占用用户规则编号，也不自动增加规则计数。需要按条件记录 established/related 命中时，使用编号规则的 `action conntrack permit` 与 `statistic enable`。
 
 规则统计在连接状态和其他条件都满足时才累加。未命中的 NEW 报文不会因为先满足地址或端口条件就计入该条规则。链首已放行的报文不再累计后面的规则计数。
 
@@ -65,6 +65,6 @@ display control-plane policy ipv6 statistics chain forward
 
 ## 注意事项
 
-连接存在不代表应用已经完成认证；原有 SSH、AAA 等服务仍执行自己的认证。修改策略后，用已有连接与新连接分别核对。连接到期、服务端关闭连接或退出地址转换阶段会改变后续行为，不能用已经到期的连接判断状态放行是否有效。
+修改策略后，分别用仍有效的已有连接和新连接核对。连接结束、到期或地址转换变化后，后续报文可能不再属于同一连接。SSH 等服务继续使用各自的认证机制。
 
 [完整配置、拓扑与实测结果](cases/conntrack-established-related.md)

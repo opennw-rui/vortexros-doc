@@ -4,7 +4,7 @@
 
 ![PC-C、R2 与 PC-S 的实际接口互联](conntrack-established-related.svg)
 
-使用前在设备帮助中确认本例所需命令可用。R2 为 VortexROS，策略作用于 Linux 原生网络；Ethernet101/102 是 Linux 虚拟以太网端口。本例不验证 VPP 转发或物理接管。管理员从独立 Console 配置。
+使用前在设备帮助中确认本例所需命令可用。R2 为 VortexROS，策略作用于 Linux 原生网络；Ethernet11/12 是 Linux 虚拟以太网端口。本例不验证 VPP 转发或物理接管。管理员从独立 Console 配置。
 
 PC-C 和 PC-S 是独立 Linux 终端。下面使用两个 Linux 网络命名空间部署这两个终端，完整建立与图中相同的连接和双栈路由；已有等效接线时按实际接口配置对应地址。使用前确认这些示例接口、命名空间与地址未被其他业务使用。
 
@@ -13,20 +13,20 @@ PC-C 和 PC-S 是独立 Linux 终端。下面使用两个 Linux 网络命名空�
 ```sh
 ip netns add cppnat-client
 ip netns add cppnat-server
-ip link add Ethernet101 type veth peer name cpclient
-ip link add Ethernet102 type veth peer name cpserver
+ip link add Ethernet11 type veth peer name cpclient
+ip link add Ethernet12 type veth peer name cpserver
 ip link set cpclient netns cppnat-client
 ip link set cpserver netns cppnat-server
 ip -n cppnat-client link set cpclient name Ethernet0
 ip -n cppnat-server link set cpserver name Ethernet0
-ip link set Ethernet101 up
-ip link set Ethernet102 up
-ip addr add 198.18.200.1/24 dev Ethernet101
-ip addr add 192.0.2.1/24 dev Ethernet102
-ip addr add 192.0.2.77/24 dev Ethernet102
-ip -6 addr add fd00:100::1/64 dev Ethernet101 nodad
-ip -6 addr add fd00:200::1/64 dev Ethernet102 nodad
-ip -6 addr add fd00:200::77/64 dev Ethernet102 nodad
+ip link set Ethernet11 up
+ip link set Ethernet12 up
+ip addr add 198.18.200.1/24 dev Ethernet11
+ip addr add 192.0.2.1/24 dev Ethernet12
+ip addr add 192.0.2.77/24 dev Ethernet12
+ip -6 addr add fd00:100::1/64 dev Ethernet11 nodad
+ip -6 addr add fd00:200::1/64 dev Ethernet12 nodad
+ip -6 addr add fd00:200::77/64 dev Ethernet12 nodad
 ip addr add 198.51.100.100/32 dev lo
 ip -6 addr add fd00:300::100/128 dev lo nodad
 for ns in cppnat-client cppnat-server; do
@@ -50,7 +50,7 @@ PC-S 的 TCP 服务：
 sudo ip netns exec cppnat-server iperf3 -s -p 19090
 ```
 
-以下策略以 CFG 形式给出，按缩进逐层录入，`#` 是分节符。各阶段修改后执行 `commit`，全部验证后再 `save`。不将局部修改片段作为整机配置文件直接加载。
+先录入初始策略。后续各阶段按相应视图追加或撤销规则，每次修改后执行 `commit`，全部验证后执行 `save`。
 
 ## 初始完整策略
 
@@ -62,14 +62,14 @@ control-plane policy ip
   rule 10 name SERVICE
    protocol udp
    protocol tcp
-   destination-port 19090
+   destination port 19090
    action permit
    statistic enable
   #
   rule 20 name SERVICE-RETURN
    protocol udp
    protocol tcp
-   source-port 19090
+   source port 19090
    action permit
   #
   rule 30 name RELATED-ERROR
@@ -79,7 +79,7 @@ control-plane policy ip
   #
   rule 40 name UDP-CLOSED
    protocol udp
-   destination-port 19091
+   destination port 19091
    action permit
   #
   default-action drop
@@ -90,14 +90,14 @@ control-plane policy ipv6
   rule 10 name SERVICE
    protocol udp
    protocol tcp
-   destination-port 19090
+   destination port 19090
    action permit
    statistic enable
   #
   rule 20 name SERVICE-RETURN
    protocol udp
    protocol tcp
-   source-port 19090
+   source port 19090
    action permit
   #
   rule 30 name RELATED-ERROR
@@ -107,7 +107,7 @@ control-plane policy ipv6
   #
   rule 40 name UDP-CLOSED
    protocol udp
-   destination-port 19091
+   destination port 19091
    action permit
   #
   default-action drop
@@ -179,7 +179,7 @@ sudo ip netns exec cppnat-client iperf3 -c fd00:200::2 -p 19090 -t 15 -b 1M -J
 
 ## RELATED 与链首放行
 
-本次向未监听的 UDP/19091 发送数据，服务器返回 ICMP/ICMPv6 端口不可达。rule 30 为 conntrack permit 时客户端实际收到 connection refused；改为 drop 后超时，恢复后再次收到错误反馈。以下查询对应原始采样，不把超时对照写成成功。
+向未监听的 UDP/19091 发送数据时，服务器返回 ICMP 或 ICMPv6 端口不可达。rule 30 设为 `conntrack permit` 时，客户端收到 `connection refused`。改为 `drop` 后客户端超时，恢复放行后再次收到错误反馈。
 
 链首放行阶段另外加入 rule 1 丢弃 UDP 服务回包、rule 2 丢弃 ICMP/ICMPv6，再在链视图启用 `default-action conntrack permit`。状态放行在它们之前执行，TCP/UDP 回程和相关错误均通过；使用 `undo default-action conntrack permit` 后，这两条 drop 生效。
 
@@ -297,4 +297,4 @@ Rule         Name                             Action                            
 
 规则动作与链首开关各有独立用途。链首状态放行会绕过后续 drop、limit 及对应计数；需要对已有流量继续检查时，应使用编号规则并关闭链首放行。完整撤销本例时，分别删除两族策略中的实验规则并恢复原链尾。
 
-结束隔离案例后停止端点服务，删除本例的两个网络命名空间、Ethernet101/102 及 lo 上的示例地址，并恢复原来的 Linux 转发设置。不要在承载其他业务的系统上直接复制清理操作。
+结束隔离案例后停止端点服务，删除本例的两个网络命名空间、Ethernet11/12 及 lo 上的示例地址，并恢复原来的 Linux 转发设置。不要在承载其他业务的系统上直接复制清理操作。

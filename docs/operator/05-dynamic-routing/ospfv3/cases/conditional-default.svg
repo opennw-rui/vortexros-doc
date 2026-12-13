@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 206" role="img" aria-labelledby="title">
+<title id="title">OSPFv3 缺省路由的上联和分支</title>
+<style>text{font:14px Arial,"Microsoft YaHei",sans-serif;fill:#232323;text-anchor:middle}.name{font-weight:bold;font-size:16px}.line{fill:none;stroke:#232323;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.meta{font-size:13px}</style>
+<rect x="1" y="1" width="1118" height="204" rx="12" fill="#fff" stroke="#d8d8d8"/>
+<text x="560" y="35" class="meta">OSPFv3 区域 0</text>
+<path class="line" d="M186 87 H529"/>
+<text x="236" y="76" class="meta">Ethernet0</text>
+<text x="479" y="76" class="meta">Ethernet0</text>
+<path class="line" d="M591 87 H934"/>
+<text x="641" y="76" class="meta">Ethernet1</text>
+<text x="884" y="76" class="meta">Ethernet0</text>
+<g class="device-icon" data-role="router" transform="translate(155 87)"><ellipse rx="31" ry="21" fill="#fff" stroke="#232323" stroke-width="2"/><path class="line" d="M-13 -6 H13 m-5 -5 5 5 -5 5 M13 6 H-13 m5 -5 -5 5 5 5"/></g>
+<text x="155" y="127" class="name">R2 · 上联</text>
+<text x="155" y="147" class="meta">2001:db8:230::2/64</text>
+<text x="155" y="163" class="meta">LoopBack247 · 2001:db8:244:7::2/128</text>
+<g class="device-icon" data-role="router" transform="translate(560 87)"><ellipse rx="31" ry="21" fill="#fff" stroke="#232323" stroke-width="2"/><path class="line" d="M-13 -6 H13 m-5 -5 5 5 -5 5 M13 6 H-13 m5 -5 -5 5 5 5"/></g>
+<text x="560" y="127" class="name">R1 · 缺省发布</text>
+<text x="560" y="147" class="meta">2001:db8:230::1/64</text>
+<text x="560" y="163" class="meta">2001:db8:231::1/64</text>
+<g class="device-icon" data-role="router" transform="translate(965 87)"><ellipse rx="31" ry="21" fill="#fff" stroke="#232323" stroke-width="2"/><path class="line" d="M-13 -6 H13 m-5 -5 5 5 -5 5 M13 6 H-13 m5 -5 -5 5 5 5"/></g>
+<text x="965" y="127" class="name">R3 · 分支</text>
+<text x="965" y="147" class="meta">2001:db8:231::3/64</text>
+</svg>

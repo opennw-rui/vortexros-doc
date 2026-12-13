@@ -25,7 +25,7 @@ nav_feature: true
 | --- | --- |
 | permit | 放行该策略命中的报文，仍需满足系统其他独立限制及服务认证。 |
 | drop | 直接丢弃。 |
-| reject | 拒绝并按协议产生相应反馈；不等于服务已完成认证。 |
+| reject | 拒绝报文，并按协议返回相应的拒绝信息。 |
 | limit | 额度内放行，超额丢弃；速率单位 kbps、mbps、gbps，burst 使用字节。 |
 | conntrack permit | 原规则条件与 established/related 状态同时满足才放行；未命中时继续后续规则。 |
 | statistic enable | 记录匹配包数和字节数；不自动引入连接状态追踪。 |
@@ -38,4 +38,4 @@ Linux 地址转换按独立阶段配置：prerouting 执行 DNAT，forward 处�
 
 提供[连接状态放行](conntrack-permit.md)的软件允许显式启用 established/related 放行；未配置时保持上述逐包策略。该开关不会改变原 permit/drop 链尾，也不会由 NAT 自动开启。
 
-配置生效后由设备定期核对受管规则。删除受管规则后的恢复不改变用户配置；规则重建时计数重新起算。独立的 BGP 保护不并入通用规则中。
+设备定期检查自身 IPv4、IPv6 策略表的链、规则标识、集合结构和计数器。缺失的受管结构可根据已提交配置重建，重建的计数从零开始。规则内容和集合成员通过 CLI 修改。BGP TCP 保护与 Docker 各自管理自己的表。

@@ -8,4 +8,5 @@
 /operator/04-ip-routing/static-route-groups/cases/example-1
 /operator/04-ip-routing/static-route-groups/cases/example-2
 /operator/04-ip-routing/static-route-groups/cases/example-3
+/operator/04-ip-routing/static-route-groups/cases/vpn-ecmp-partial
 ```

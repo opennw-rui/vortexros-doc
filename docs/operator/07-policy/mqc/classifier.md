@@ -18,7 +18,7 @@ nav_feature: true
 | 全部流量 | `if-match any` | 与其他条件互斥。 |
 | ACL | `if-match acl WEB-IN` | 复用已存在的 ACL。 |
 | 地址族 | `if-match protocol ip` / `ipv6` | 区分 IPv4 和 IPv6。 |
-| IP 协议号 | `if-match protocol-number 6` | 例如 TCP6、UDP17；不是端口号。 |
+| IP 协议号 | `if-match protocol-number 6` | 常用值为 TCP 6、UDP 17、ICMPv6 58。 |
 | 地址前缀 | `if-match source-ip 192.0.2.0/24`、`if-match destination-ip 198.51.100.0/24` | 支持 IPv4/IPv6 前缀。 |
 | 端口或范围 | `if-match destination-port 12345 to 12346`、`if-match source-port 12000` | 与 TCP/UDP 协议条件一起使用。 |
 | DSCP | `if-match dscp ef` | 接受名称或0–63的数值。 |
@@ -29,6 +29,10 @@ nav_feature: true
 | 接口 | `if-match inbound-interface Ethernet0`、`if-match outbound-interface Ethernet1` | 入、出接口是独立条件；按实际应用方向核对。 |
 | 条件取反 | `if-match not source-ip 192.0.2.0/24` | 只反转该条件，不反转整个分类器。 |
 
+协议号条件使用可解析的上层协议。带 Hop-by-Hop 头的 MLDv2 报告可以按 ICMPv6 58 匹配。IPv6 扩展头检查限于报文首缓冲区及从 IPv6 头起算的 256 字节。无法在该范围内到达上层头时，协议号条件无法命中。
+
+桥接分片需要协议或端口匹配时，从首片取得这些字段。首片到达前，先到的后续分片在等待队列中保留。设备按原有边界逐片转发。
+
 ## 配置与验证
 
 完整设备互联、ACL、分类器、行为及接口配置见[建立分类、动作与接口绑定](cases/example-1.md)。直接按协议和端口匹配、原位修改条件的步骤见[标记 TCP 流量](cases/example-3.md)。
@@ -38,7 +42,7 @@ display traffic classifier user-defined WEB-CLASS
 display current-configuration configuration traffic classifier WEB-CLASS
 ```
 
-前者核对运算符和各条件，后者核对可保存的配置。仅有分类器对象不证明策略已经绑定或报文命中。
+分别核对分类器的运算符和匹配条件、策略是否应用到接口，以及实际流量是否命中。
 
 ## 注意事项
 

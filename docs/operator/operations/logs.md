@@ -19,7 +19,7 @@ nav_feature: true
 
 可按服务和记录数查询历史。实时监视可按终端控制，也可由设备配置启停。
 
-历史查询默认最新在前。加 `reverse` 可对相同查询范围按旧到新查看，例如 `display logbuffer service control last 30 reverse`。`service`、`last`、`since` 与 `reverse` 可以组合，最近记录数和时间范围不变。实时通知仍按发生顺序显示。
+历史查询默认取本次启动最近的 1024 条，最新在前。需要更多记录时用 `display logbuffer last 4096`，`last N` 允许 1 至 10000。日志不足或过滤后，实际显示的条数可能少于查询上限。加 `reverse` 可对相同查询范围按旧到新查看，例如 `display logbuffer service control last 30 reverse`。`service`、`last`、`since` 与 `reverse` 可以组合，最近记录数和时间范围不变。实时通知仍按发生顺序显示。
 
 接口状态包括显式配置的 Vlanif、Vbdif、LoopBack 和 Tunnel。运行中新接口满足启用条件时显示一次 UP，随后显示关闭、依赖失效及恢复；启动初次读取状态不伪造一次故障恢复。内部派生接口不会作为用户接口通知。
 
@@ -42,6 +42,7 @@ NTP 首次校时可能使系统时间跳变。`WARN vpp CLOCK_SAMPLE_REJECTED` �
 
 ```vortexros-cli
 display logbuffer
+display logbuffer last 4096
 display logbuffer service frr last 30
 display logbuffer last 20 since 15
 display alarm active
@@ -49,19 +50,22 @@ display alarm active
 
 核对事件涉及的接口或邻居、状态及本地时间。跨日期或跨启动周期时，在获准的系统维护环境查看带日期的 journal。
 
-VPP 正常停止时的实测节选。开启 `terminal monitor` 的终端可看到同一条通知。每条记录只显示一次设备时间。
+当前显示格式为 `时间 级别 模块/事件: 正文`。普通审计展示用户、对象和实际结果，不展示 UID/GID/PID 或重复转义的 JSON。配置已接受但尚未激活时保留对应阶段，不能当作已经完成。
+
+[BGP、SSH 审计与终端实时日志](../09-operations/logging/cases/bgp-ssh-audit.md)包含当前格式的实际历史、Console 通知及 SSH 拒绝查询。原始 journal 仍保留详细来源和审计；真实服务错误不会因无法翻译而被丢弃。
+
+在示例设备提交 LoopBack 配置后，`display logbuffer | include CONFIG` 的完成记录如下。可用这条记录核对操作用户及完成状态，再查询实际接口。
 
 ```text
-<VortexROS> display logbuffer service vpp since 2 last 100 | include SIGTERM
-06:39:17.131+00:00 NOTICE vpp SERVICE_MESSAGE -- received SIGTERM from PID 1 UID 0, exiting...
+16:06:17.688+00:00 INFO CONFIG/COMMIT: Configuration commit by user vortexros: completed
 ```
 
 <span id="observed"></span>
 
 (recorded-result-operations-logs)=
-### 安装和启动日志的实测回显
+### 安装和启动日志的历史回显
 
-Live 环境中的安装器是按终端实例启动的，`instance` 用于定位实际终端。下面为示例设备串口 Live 与已安装系统的两次查询。时间戳使用设备配置的时区。
+以下为先前格式的原始实测记录，保留用于定位原安装过程；当前显示格式见上面的案例。Live 环境中的安装器是按终端实例启动的，`instance` 用于定位实际终端。下面为示例设备串口 Live 与已安装系统的两次查询。时间戳使用设备配置的时区。
 
 ```text
 <VortexROS> display logbuffer service installer last 10

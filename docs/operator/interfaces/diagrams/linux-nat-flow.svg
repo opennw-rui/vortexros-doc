@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 354" role="img" aria-labelledby="title">
+<title id="title">Linux NAT 的转换与过滤位置</title>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",Arial,sans-serif;fill:#232323}.label{font-size:17px;font-weight:600}.lane-label{font-size:18px;font-weight:700}.tagline{font-size:15px}.icon,.edge{color:#232323;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.edge{stroke-width:2.4}.dash{stroke-dasharray:5 6}.card{fill:#fff;stroke:#232323;stroke-width:1.6}.lane{fill:#f5f5f5}.paper{fill:#fff;stroke:#d3d3d3}</style>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0l7 3.5L0 7z" fill="#232323"/></marker></defs>
+<rect class="paper" x="1" y="1" width="1038" height="352" rx="14"/>
+<g><rect class="card" x="28" y="129" width="128" height="86" rx="12"/><g class="icon" transform="translate(92 154)"><rect x="-16" y="-10" width="32" height="20" rx="4"/><path d="M-9-3h6v6h-6zm8 0h6v6h-6zm8 0h6v6h-6zM-11 14h22"/></g><text x="92" y="189" class="label" text-anchor="middle">报文进入</text></g>
+<path d="M158 172L186 172" class="edge" marker-end="url(#arrow)"/>
+<g><rect class="card" x="190" y="129" width="157" height="86" rx="12"/><g class="icon" transform="translate(268.5 154)"><path d="M-15-5h28m-5-5 5 5-5 5M15 5h-28m5-5-5 5 5 5"/></g><text x="268.5" y="183" class="label" text-anchor="middle">prerouting</text><text x="268.5" y="203" class="label" text-anchor="middle">目的地址转换</text></g>
+<path d="M349 172L377 172" class="edge" marker-end="url(#arrow)"/>
+<g><rect class="card" x="381" y="129" width="152" height="86" rx="12"/><g class="icon" transform="translate(457 154)"><rect x="-16" y="-9" width="32" height="18" rx="5"/><path d="M-11-3h9m-3-3 3 3-3 3m16 3H2m3-3L2 3l3 3M-13 13h26"/></g><text x="457" y="189" class="label" text-anchor="middle">Linux 查路</text></g>
+<path d="M535 172H572V65H607" class="edge" marker-end="url(#arrow)"/>
+<path d="M535 172H607" class="edge" marker-end="url(#arrow)"/>
+<g><rect class="card" x="611" y="22" width="172" height="86" rx="12"/><g class="icon" transform="translate(697 47)"><rect x="-16" y="-10" width="32" height="19" rx="3"/><path d="m-11-5 6 5-6 5m11 0h9m-15 8h12"/></g><text x="697" y="76" class="label" text-anchor="middle">input 过滤</text><text x="697" y="96" class="label" text-anchor="middle">交给本机</text></g>
+<g><rect class="card" x="611" y="129" width="172" height="86" rx="12"/><g class="icon" transform="translate(697 154)"><path d="M-15-10h30L5 1v9l-10 4V1z"/><path d="M-10-5h20"/></g><text x="697" y="189" class="label" text-anchor="middle">forward 过滤</text></g>
+<path d="M785 172L826 172" class="edge" marker-end="url(#arrow)"/>
+<g><rect class="card" x="830" y="129" width="182" height="86" rx="12"/><g class="icon" transform="translate(921 154)"><path d="M-15-5h28m-5-5 5 5-5 5M15 5h-28m5-5-5 5 5 5"/></g><text x="921" y="183" class="label" text-anchor="middle">postrouting</text><text x="921" y="203" class="label" text-anchor="middle">源地址转换</text></g>
+<g><rect class="card" x="611" y="244" width="172" height="86" rx="12"/><g class="icon" transform="translate(697 269)"><rect x="-16" y="-10" width="32" height="19" rx="3"/><path d="m-11-5 6 5-6 5m11 0h9m-15 8h12"/></g><text x="697" y="298" class="label" text-anchor="middle">本机发起</text><text x="697" y="318" class="label" text-anchor="middle">output 过滤</text></g>
+<path d="M785 287H921V219" class="edge" marker-end="url(#arrow)"/>
+</svg>

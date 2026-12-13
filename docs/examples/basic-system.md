@@ -8,5 +8,6 @@
 /operator/02-system-services/identity/cases/name-timezone
 /operator/01-cli/configuration-files/cases/save-load-next-startup
 /operator/02-system-services/licensing/cases/license-request-validation
+/operator/02-system-services/licensing/cases/terminal-import
 /operator/02-system-services/license/cases/signed-import
 ```

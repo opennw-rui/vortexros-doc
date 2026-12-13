@@ -142,7 +142,7 @@ rtt min/avg/max/mdev = 0.565/0.590/0.604/0.017 ms
 
 ### 两个 worker 的实际处理计数
 
-`display cpu-usage vpp verbose` 同次采样的 gre4-input 累计计数如下，证明两个 worker 均处理了 GRE 解封装；这是处理计数，不是每秒速率或吞吐上限。入口 worker 记录 flow-steering-input，接收分配流量的另一个 worker 记录 flow-steering-resume，不能要求两者节点名称相同。
+下面是同次 `display cpu-usage vpp verbose` 查询中的 `gre4-input` 累计处理计数。两个 worker 均有 GRE 解封装记录，入口 worker 显示 `flow-steering-input`，另一个显示 `flow-steering-resume`。
 
 | Worker | Calls | Vectors |
 | --- | ---: | ---: |
@@ -151,4 +151,4 @@ rtt min/avg/max/mdev = 0.565/0.590/0.604/0.017 ms
 
 ## 撤销与注意事项
 
-软件 Flow Steering 与网卡 RSS 是不同功能；一个硬件队列不代表只有一个软件 worker。active/inner-flow 证明选择了内层流模式，本例没有将低速功能流量计为吞吐上限。撤销 Ethernet0 的 `flow-steering enable` 后，双栈内层探测仍 3/3。恢复测试时再删除 Tunnel1 和对端 gre1。
+网卡 RSS 负责将报文分配给硬件队列，Flow Steering 负责在转发 worker 间分配报文。`active/inner-flow` 表示接口正在按内层流分配。关闭 Ethernet0 的分流后，两族内层探测均为 3/3。清理本例时，再删除 Tunnel1 和对端 gre1。

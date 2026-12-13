@@ -8,16 +8,16 @@ R1 使用独立 Console。设备导出请求后，通过管理终端交给授权
 
 ## 完整配置与操作
 
-先执行 `license request export`，可不指定文件名，也可使用 `license request export r21-handbook`；文件名中的示例前缀可自行选择。将导出的 `.vreq` 交给签发方，不修改文件内容。收到 `.vlic` 后先上传至账户家目录，再由管理员将文件复制到 `/vortexros/license/`；不要扩大受保护目录的写权限。
+在用户视图用 `license request export r21-handbook` 导出申请，将 `.vreq` 原样交给签发方。收到与本机匹配的 `.vlic` 后，用 SCP 上传到 Level 3 管理员自己的 `~/license/`。将示例文件名替换为实际收到的文件名，再执行导入和查询。
 
-```sh
-sudo install -m 0644 ~/r21-handbook.vlic /vortexros/license/r21-handbook.vlic
+```vortexros-cli
+import license r21-handbook.vlic
+display license
 ```
-
-返回 CLI，执行 `license import r21-handbook.vlic`，再查询。下面保留示例设备实际返回的文件名、身份与时间；自己的设备应与自己的申请对应。
 
 ## 实测结果
 
+以下回显来自旧版镜像的有效授权导入。当前版本的文件导入步骤见上文。
 
 ### 操作结果 · R1
 

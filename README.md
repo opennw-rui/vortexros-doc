@@ -1,6 +1,6 @@
 # VortexROS 用户手册
 
-本手册适用于 VortexROS `v0.1.0-dev` 开发版。覆盖离线安装、设备配置、运行检查、签名镜像升级、回退与救援。
+本手册适用于 VortexROS `v0.1.0-dev` RC2。覆盖离线安装、设备配置、运行检查、签名镜像升级、回退与救援。
 
 [在线手册](https://opennw-rui.github.io/vortexros-doc/)
 

@@ -152,7 +152,7 @@ reading from file /tmp/manual-unmarked.pcap, link-type EN10MB (Ethernet), snapsh
     192.0.2.2.37924 > 198.51.100.2.12345: Flags [.], cksum 0xed74 (correct), ack 2367428536, win 126, options [nop,nop,TS val 773498775 ecr 2874272767], length 0
 ```
 
-`tos 0x40` 表示 DSCP 16、ECN 0；撤销后的 `tos 0x0` 表示恢复原始标记。修改分类器时保留接口绑定，再用新的匹配条件发流，不能只看配置是否存在。
+`tos 0x40` 表示 DSCP 16、ECN 0。撤销后出现 `tos 0x0`，原始标记已恢复。修改分类器时保留接口绑定，按新的匹配条件发流并检查 DSCP。
 
 
 ## 撤销与复查

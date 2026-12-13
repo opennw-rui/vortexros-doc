@@ -60,8 +60,6 @@ return
 (case-verification-06-tunnels-evpn-gateway)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display interface Vbdif 65536
 display bgp evpn all routing-table mac-route

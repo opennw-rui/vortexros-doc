@@ -23,17 +23,116 @@ ACL 规则按顺序匹配。绑定至接口方向或给其它策略引用后才�
 
 ### 匹配、引用与默认结果
 
+```{figure} ../interfaces/diagrams/acl-match.svg
+:alt: 接口 ACL 按报文地址族和绑定方向匹配。首条命中决定允许或拒绝，未命中时继续后续处理。
+:figclass: manual-flow-diagram
+
+接口 ACL 按相应地址族的规则顺序匹配。继续转发的报文仍会经过后续策略。
+```
+
 | 情况 | 处理结果 |
 | --- | --- |
 | 只创建 ACL，未应用 | 不改变任何接口的业务转发。 |
 | 接口按方向应用 | 对该方向和对应地址族按规则序号从小到大检查，第一条命中决定 permit/deny。 |
 | 对应地址族没有规则命中 | 跳过该过滤点，继续后续处理；后续策略仍可能丢弃报文。 |
 | 空 ACL 绑定到接口 | 没有规则可命中，继续后续处理。 |
-| IPv4 ACL 与 IPv6 报文 | 不把某一地址族的规则解释为另一地址族的匹配条件。 |
-| ACL 被 MQC 分类器引用 | 用于分类条件，不等于已经把同一 ACL 作为接口过滤器绑定。 |
-| `established` 条件 | 按 TCP 标志进行匹配，不代表建立了有状态防火墙连接追踪。 |
+| 双栈接口 | 同一方向绑定一个具名 ACL。报文只匹配该 ACL 中对应地址族的规则。 |
+| ACL 被 MQC 分类器引用 | 在该分类器中匹配报文。需要接口过滤时，在接口上另行绑定 ACL。 |
+| `established` 条件 | 匹配 TCP 的 ACK 或 RST 标志。有状态过滤使用连接跟踪。 |
 
 匹配 NAT 转换前还是转换后的地址，取决于应用的入/出方向，见 [接口功能特性](../interfaces/features.md)。本机 Linux 服务的控制策略在独立的 Control-Plane Policy 中配置，不以接口业务 ACL 代替。
+
+### 规则编号、名称和地址写法
+
+规则编号范围为 0～4294967294。未指定编号时按步长 5 自动分配。名称在同一 ACL 内唯一。使用名称修改规则时保留原编号，使用编号修改已有具名规则时保留名称。删除可按编号或名称进行。
+
+```vortexros-config
+acl name EDGE advance
+ rule 10 name HTTPS permit tcp source 192.0.2.0 0.0.0.255 destination 198.51.100.10 0 destination-port eq 443
+ rule 20 permit tcp source 2001:db8:10:: 64 destination-port eq 443
+ rule 30 permit icmpv6 icmp6-type packet-too-big
+ rule 40 permit gre source 2001:db8:20:: 64
+#
+return
+```
+
+IPv4 地址可用地址加连续反掩码，例如 `source 198.18.220.2 0.0.0.255`，也可写成 `source 198.18.220.2 24`。`0` 和 `0.0.0.0` 都匹配单个主机。直接指定协议的规则还可输入 IPv4 CIDR。`permit ip` 和 `deny ip` 的地址参数使用独立掩码或长度。保存和回显使用原 IPv4 地址加反掩码。IPv6 地址可输入 `2001:db8:10:: 64` 或 `2001:db8:10::/64`，保存和回显使用地址加前缀长度。
+
+`permit ip` 和 `permit ipv6` 分别匹配对应地址族，可按源或目的地址缩小范围。按协议匹配时，在 `permit` 或 `deny` 后直接写协议名或协议号。ICMP 和 ICMPv6 自带地址族。TCP、UDP 和 GRE 等双栈协议需要至少一个能确定地址族的地址条件。只按端口或协议匹配全族时，可用 `destination 0.0.0.0 255.255.255.255` 指定 IPv4，或用 `destination :: 0` 指定 IPv6。源和目的必须同族。
+
+```cfg
+acl name EDGE advance
+ undo rule name HTTPS
+#
+return
+```
+
+该撤销命令在所属 ACL 视图执行并提交。改变名称不改变报文匹配条件，也不清除已有规则计数。
+
+### 可用匹配条件
+
+| 条件 | 当前范围 |
+| --- | --- |
+| 协议 | IPv4/IPv6、TCP、UDP、ICMP、ICMPv6，以及帮助中列出的协议别名和 1～255 协议号 |
+| 地址 | 源、目的前缀与 IPv4 连续反掩码 |
+| 端口 | TCP/UDP 源、目的端口，支持 eq、range、gt、lt、neq |
+| ICMP | IPv4 使用 `icmp-type`，IPv6 使用 `icmp6-type`。名称匹配指定类型和代码。数字类型可附带代码，IPv6 也接受 `icmp6-type 133 to 136`。 |
+| TCP 标志 | ACK、FIN、PSH、RST、SYN、URG；established 匹配 ACK 或 RST |
+
+当前接口 ACL 不提供 DSCP、ToS、优先级、TTL、报文长度、分片类型、时间范围、地址池或 VPN 实例匹配。SCTP 可按协议号匹配，不能按端口匹配。`zero` 不作为协议号 0 的匹配入口。不要把 MQC 的分类条件当作接口 ACL 已支持的字段。
+
+| 端口写法 | 匹配范围 |
+| --- | --- |
+| `eq 443` | 仅端口 443 |
+| `range 8000 9000` | 8000 至 9000，包含两端 |
+| `gt 1024` | 严格大于 1024，不包含 1024 |
+| `lt 1024` | 严格小于 1024，不包含 1024 |
+| `neq 443` | 除 443 外的端口 |
+
+源端口和目的端口条件同时配置时取交集；一项 `neq` 的两侧均属于同一条逻辑规则，命中统计仍按原规则显示。`gt 65535`、`lt 0` 没有可匹配端口，配置会被拒绝。`neq 0` 和 `neq 65535` 可分别匹配边界之外的其余端口。源、目的端口只适用于 TCP/UDP，不能将这种写法用于 SCTP 或任意 IP 协议条件。
+
+### 规则命中统计
+
+`display acl name NAME` 按规则编号显示两族规则，每条规则后显示 `(N times matched)`。追加 `statistics` 可查看各规则的 Packets 和 Bytes。
+
+| 观察项 | 含义与边界 |
+| --- | --- |
+| 规则计数 | 作为接口 `traffic-filter` 使用时，实际命中该规则的报文数与字节数。显式 permit 和 deny 都统计。 |
+| 未匹配报文 | 继续后续处理，不计入任何一条用户规则。 |
+| 多接口或方向引用同一 ACL | 显示该 ACL 的接口过滤聚合计数。 |
+| 仅供 MQC 引用 | 使用 MQC 的分类、行为与策略统计，不累加到接口 ACL 命中数。 |
+| 规则计数 `not applied` | 当前无法给出接口过滤计数。结合下方的挂载状态判断原因。 |
+| `Interface attachment: no interface attachment` | 未绑定接口过滤，包括仅供 MQC 引用的 ACL。 |
+| `Interface attachment: not installed` | 已配置接口绑定，当前数据面未安装过滤对象。 |
+| `Interface attachment: installed` | 已读回实际挂载。计数为 0 表示本次快照未命中。 |
+| `Interface attachment: readback unavailable`、`readback failed` 或具体原因 | 保留配置规则，请检查数据面状态及接口绑定。 |
+| 计数生命周期 | 修改规则、重建对象或重启数据面会重置相应计数；单独重启控制服务保留数据面已有计数。 |
+
+统计查询只读取状态。查询报错时，先核对表中已显示的规则与挂载状态，再用 `display health` 检查数据面。
+
+### 接口过滤挂载状态实测
+
+该规则仅定义时，统计显示 `not applied`，挂载状态为 `no interface attachment`。在 `Ethernet0` 录入 `traffic-filter inbound acl DOC-CHECK` 并提交后，显示 `installed`。此时未发送匹配探测，读到的计数是 0。
+
+```text
+[~VortexROS] display acl name DOC-CHECK statistics
+Advanced Name ACL DOC-CHECK, 1 rules
+ACL's step is 5
+Interface traffic-filter statistics (all interfaces and directions)
+Rule                    Packets                Bytes
+5                   not applied          not applied
+Interface attachment: no interface attachment
+```
+
+```text
+[~VortexROS] display acl name DOC-CHECK statistics
+Advanced Name ACL DOC-CHECK, 1 rules
+ACL's step is 5
+Interface traffic-filter statistics (all interfaces and directions)
+Rule                    Packets                Bytes
+5                             0                    0
+Interface attachment: installed
+```
 
 <span id="examples"></span>
 
@@ -41,6 +140,10 @@ ACL 规则按顺序匹配。绑定至接口方向或给其它策略引用后才�
 ## 配置与验证
 
 [查看配置案例](/examples/07-policy-acl.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
+
+[具名规则与双栈前缀长度](acl/cases/named-rules.md)展示两端配置、名称修改、实际计数和两轮撤销恢复。
+
+[端口比较与规则统计](acl/cases/port-comparisons.md)包含两端网络配置、gt/lt/neq 的边界、双端口组合及实测计数。
 
 (section-operator-07-policy-acl-4)=
 ### 拓扑
@@ -78,13 +181,13 @@ ACL仅创建、未绑定接口时不会过滤接口流量。未命中不记作�
 
 ```text
 acl name BLOCK-TELNET advance
- rule 10 deny tcp destination-port eq 23
+ rule 10 deny tcp destination 0.0.0.0 255.255.255.255 destination-port eq 23
 ```
 
-如果需要白名单，在允许规则之后显式配置`deny ip`；IPv6 ACL使用`deny ipv6`。
-上例WEB-IN的`rule 20 deny ip`保证未被允许的IPv4流量仍会丢弃。
-从接口ACL未命中默认拒绝的旧版本升级前，检查所有依赖隐式拒绝的白名单并补上相应地址族的末尾拒绝规则。
-已有显式permit/deny规则保持原作用，升级不会自动改写用户规则。
+配置接口白名单时，在允许规则之后为每个受限地址族添加拒绝规则。IPv4 使用 `deny ip`，IPv6 使用 `deny ipv6`。上例 WEB-IN 的 `rule 20 deny ip` 会丢弃其余 IPv4 报文。
+
+如果旧版本的接口白名单依赖未命中时的隐式拒绝，升级前先补齐对应地址族的末尾拒绝规则。否则升级后，未命中的报文会继续进入后续处理。
+从 r8 等旧镜像迁移到当前开发分支前，先改写 CFG 中带 `ip protocol` 或 `ipv6 protocol` 的 ACL 规则，再用目标版本校验整份 CFG。设备不会自动改写已有规则。
 
 ```vortexros-cli
 display acl name WEB-IN
@@ -107,8 +210,6 @@ commit
 (case-verification-07-policy-acl)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display acl name WEB-IN
 display interface Vlanif 100
@@ -121,18 +222,24 @@ display interface Vlanif 100
 (section-operator-07-policy-acl-6)=
 ### 运行查询实测节选
 
-示例设备的 ACL 查询节选。核对规则编号、匹配方向所用的地址和动作，再从业务两侧验证匹配效果。
+以下为[双栈接口过滤与统计案例](acl/cases/interface-statistics.md)的真实查询：显式允许 5 包、显式拒绝 3 包，未匹配 4 包继续转发。
 
 ```text
-<VortexROS> display acl all
-acl name P123-PBR-SOURCE advance
- rule 10 permit ip source 198.18.0.0 0.0.255.255
+<VortexROS> display acl name R22-IN4
+Advanced Name ACL R22-IN4, 2 rules
+ACL's step is 5
+ rule 5 permit icmp destination 198.18.221.2 0 icmp-type 8 0 (5 times matched)
+ rule 10 deny icmp destination 198.18.221.3 0 icmp-type 8 0 (3 times matched)
+```
 
-acl name P123-PERMIT advance
- rule 10 permit ip
-
-acl name VIF-IN-ACL advance
- rule 10 permit ip
+```text
+<VortexROS> display acl name R22-IN4 statistics
+Advanced Name ACL R22-IN4, 2 rules
+ACL's step is 5
+Interface traffic-filter statistics (all interfaces and directions)
+Rule                    Packets                Bytes
+5                             5                  420
+10                            3                  252
 ```
 
 <span id="precautions"></span>
@@ -146,5 +253,3 @@ acl name VIF-IN-ACL advance
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-07-policy-acl">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-07-policy-acl">验证配置</a></p>
-
-本页的增量与撤销片段依赖前文已创建的接口、对象和功能，按所述视图追加并提交；它们不代表空设备的完整配置文件。

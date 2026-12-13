@@ -56,7 +56,7 @@ tar -tf branch-gateway.tar
 
 ## 当前版本支持包导出实测
 
-以下为设备实际导出的脱敏支持包；只验证支持包导出，不把它当作加密备份的解密结果。
+下列回显展示如何确认设备已生成脱敏支持包。
 
 ```text
 $ sudo -n vortexros-image support-bundle handbook-audit-20261129.tar.gz

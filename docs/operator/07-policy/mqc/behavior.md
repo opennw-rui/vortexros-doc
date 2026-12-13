@@ -10,6 +10,13 @@ nav_title: 流行为
 
 ## 工作原理
 
+```{figure} ../../interfaces/diagrams/mqc-actions.svg
+:alt: 启用 CAR 的行为先判色，再按颜色动作继续或丢弃。继续的报文随后重标记并执行转发动作。
+:figclass: manual-flow-diagram
+
+同一报文同时配置行为 DSCP 和颜色 DSCP 时，后执行的颜色 DSCP 生效。
+```
+
 | 动作 | 命令 | 用途 |
 | --- | --- | --- |
 | 允许 | `permit` | 对命中报文执行允许动作。 |

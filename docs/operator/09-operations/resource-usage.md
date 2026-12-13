@@ -23,12 +23,12 @@ CPU 和内存查询用于辨别持续负载、短时峰值与数据面资源使�
 
 | 查询对象 | 解释 | 不应直接推出的结论 |
 | --- | --- | --- |
-| 系统与各 CPU 利用率 | 对比当前值、短期平均及分钟窗口，辨别突发或持续负载。 | 一次高值不能证明持续拥塞；一次低值也不能覆盖业务高峰。 |
+| 系统与各 CPU 利用率 | 对比当前值、短期平均及分钟窗口，辨别突发或持续负载。 | 在业务高峰时连续采样，排查持续负载。 |
 | 服务用量 | 用于定位主要消耗来源。 | 服务采样与整机窗口不同，不能要求各行随时精确相加。 |
 | VPP runtime | 核对工作线程、节点调用和处理成本。 | DPDK 轮询线程繁忙不等同于已经达到转发瓶颈；结合吞吐、队列及丢弃判断。 |
 | 系统内存 | 区分设备总量、已用和可用情况。 | 文件缓存可回收，不能把所有缓存都当作泄漏。 |
 | VPP 与大页 | 核对数据面分配、池容量和实际占用。 | 已预留的大页与应用实际使用的缓冲池不是同一个数值。 |
-| CPU / NUMA 拓扑 | CPU ID 用于绑核，NUMA 信息用于理解内存位置。 | 相同 CPU 编号不代表不同平台有相同插槽或物理核心布局。 |
+| CPU / NUMA 拓扑 | CPU ID 用于绑核，NUMA 信息用于理解内存位置。 | 按当前设备查询到的 CPU 和 NUMA 映射配置绑核。 |
 
 采样期间保持业务条件一致。比较优化前后时保留相同报文大小、方向、队列和 CPU 分配，先确认功能和丢包没有变化，再解释利用率差异。
 
@@ -61,8 +61,6 @@ display memory-usage
 (case-verification-09-operations-resource-usage)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display cpu-usage vpp verbose
 display memory-usage vpp verbose
@@ -71,6 +69,49 @@ display dataplane memory
 ```
 
 比较各核心占用、近期历史与 VPP 工作线程及内存分配。按需要对照接口吞吐和丢包变化。
+
+### 设备、CPU 缓存与温度
+
+| 命令 | 查询结果 |
+| --- | --- |
+| `display device` | 设备平台与 CPU 型号。 |
+| `display device fan` | 平台提供的风扇转速。 |
+| `display device power` | 平台提供的电源类型和状态。 |
+| `display cpu-usage cache` | 各级缓存的类型、容量和共享 CPU。 |
+| `display cpu-usage temperature` | CPU 当前温度，以及 3 分钟和 5 分钟平均温度。相应窗口缺少读数时显示 `Unavailable`。 |
+
+下列为当前版本在同一台 QEMU 虚拟机上取得的实测节选。该平台提供缓存信息，未提供风扇、电源及温度读数。
+
+```text
+<VortexROS> display device
+Device hardware
+  Platform: QEMU Standard PC (Q35 + ICH9, 2009)
+  CPU: Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz
+
+<VortexROS> display cpu-usage cache
+CPU cache
+Level  Type         Size    Shared CPUs
+L1     Data         32K     0
+L1     Instruction  32K     0
+L2     Unified      4096K   0
+L3     Unified      16384K  0-3
+```
+
+```text
+<VortexROS> display device fan
+Fan  Speed
+Unavailable
+
+<VortexROS> display device power
+Power supply  Type  State
+Unavailable
+
+<VortexROS> display cpu-usage temperature
+CPU package temperature
+  Current: Unavailable
+  3-minute average: Unavailable
+  5-minute average: Unavailable
+```
 
 <span id="observed"></span>
 

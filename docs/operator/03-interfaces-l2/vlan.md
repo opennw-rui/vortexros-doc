@@ -115,6 +115,28 @@ VID    Type      Status    MAC-LRN    Description      Ports
 --------------------------------------------------------------------------------------
 ```
 
+(vlan-traffic-statistics)=
+### VLAN 流量统计
+
+VLAN 统计汇总 VPP 转发成员的入向和出向流量，默认关闭。先启用交换功能，再创建 VLAN 并配置成员。在 VLAN 视图开启统计并提交。
+
+```vortexros-config
+enable switch
+#
+vlan 100
+ statistic enable
+#
+return
+```
+
+```vortexros-cli
+display vlan 100 statistics
+```
+
+查询会显示累计包数、字节数和最近采样间隔的速率。成员计数缺失时，查询显示统计暂不可用。成员重建后保留该 VLAN 已累计的值，并用新接口的首个样本建立基线。纯 Linux 转发模式不提供这项统计。
+
+用 `undo statistic enable` 停止统计。已取得有效样本的 VLAN 还会作为单独的二层接口行上报给网管，见{ref}`SNMP 的 VLAN 计数 <snmp-vlan-counters>`。
+
 ### 其他配置案例
 
 [查看配置案例](/examples/03-interfaces-l2-vlan.md)：拓扑、完整配置、Display 实测结果与撤销步骤。

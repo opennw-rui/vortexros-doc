@@ -17,6 +17,8 @@ nav_feature: true
 (section-operator-03-interfaces-l2-physical-interfaces-2)=
 ## 工作原理
 
+在接口编号固定的镜像中，物理口编号为 `Ethernet0` 至 `Ethernet99`。接口编号由逻辑槽位决定。网卡换到映射为不同编号的槽位后，监控以新接口身份采集。子接口范围见[802.1Q 与 QinQ 三层子接口](subinterfaces.md)。
+
 接口简表的 PHY 表示物理链路或管理状态，Proto 表示接口可承载上层协议的状态。先确认管理开关和线侧载波，再检查三层地址或二层成员资格。网卡从 Linux 切换到 VPP 后，用 Type 和数据面拓扑表确认当前归属。
 
 物理接口可在三层地址配置与二层交换之间切换，支持查询链路、错误、MTU 和网卡卸载能力。
@@ -74,8 +76,6 @@ ping -f -s 8972 192.0.2.1
 (case-verification-03-interfaces-l2-physical-interfaces)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display interface brief
 display interface Ethernet 1
@@ -95,7 +95,7 @@ display ipv6 interface brief
 
 `display interface brief`中的`CRC`只显示网卡驱动提供的硬件CRC/FCS坏帧计数；驱动或虚拟接口不支持该计数时显示`--`。它不会把接口down期间的发送尝试、转发丢弃或其他软件错误混入CRC。使用`display interface <接口>`查看CRC/FCS、丢弃、punt以及收发方向的软件错误明细。
 
-如果 IP 简表暂时显示 unavailable 或 unknown，等待接口恢复后重新查看。
+IPv6 简表每个接口先列物理状态、协议状态和 VPN，随后逐行列出 IPv6 地址和前缀长度。接口之间空一行，保留表头。链路本地地址到接口详情中查看。`Unassigned` 表示没有 IPv6 地址，`Unavailable` 表示暂时无法读取地址，接口恢复后可重新查询。通过 `| section` 匹配任何一个 IPv6 地址时，同接口的其他地址也会显示。详见 [IP 地址查询](../04-ip-routing/ip-addresses.md)。
 
 本例预期两端 Ethernet1 均为 `up`，`MTU` 为 `9000`。若执行了卸载配置，检查 R1 对应的活动卸载状态。只看到接口 Up 时，从实际对端再确认收发。
 
@@ -134,12 +134,62 @@ Ethernet0               up     up       0.0%    0.0%   --    DPDK      1500
 Ethernet1               up     up       0.0%    0.0%   --    DPDK      1500
 ```
 
+(physical-link-mode)=
+## 速率、双工和自协商
+
+接口视图下使用 `speed`、`duplex` 和 `negotiation auto` 配置链路模式。先用各命令的 `?` 查看选项，再根据两端网卡与驱动能力选择参数。关闭自协商时，同时指定速率和双工。下面以支持固定 10 Gbit/s 全双工的链路为例，两端设置相同的速率和双工。
+
+```vortexros-config
+interface Ethernet0
+ speed 10000
+ duplex full
+ undo negotiation auto
+#
+return
+```
+
+| 端口归属 | 生效步骤 | 查询 |
+| --- | --- | --- |
+| Linux | 执行 `commit`，检查实际链路状态 | `display interface Ethernet0` |
+| DPDK | 执行 `commit` 和 `save`，在维护窗口执行 `reset dataplane`。重置期间转发会中断 | `display dataplane interfaces` |
+
+执行 `negotiation auto` 恢复自协商。执行 `undo speed` 和 `undo duplex` 撤销固定值，然后按端口归属应用配置。
+
+| DPDK 的 PHY mode | 含义 |
+| --- | --- |
+| `-` | 端口未配置需要确认的链路模式 |
+| `awaiting carrier` | 等待载波，接通链路后重新读回 |
+| `awaiting link settings`、`unconfirmed` | 已尝试应用，尚未读到足以确认的链路属性 |
+| `unknown` | 暂时无法读取该端口的 PHY 状态 |
+| `confirmed` | 实际链路属性与配置一致 |
+| `mismatch` | 实际链路属性与配置不一致 |
+
+### PHY 失配告警
+
+在使用 DPDK 的双 Virtio 口设备上，Ethernet0 配置关闭自协商，接通后设备仍报告开启。Ethernet1 则读回一致。下面是该场景的实际回显。
+
+```text
+<VortexROS> display dataplane interfaces
+Dataplane interfaces
+  PCI            Interface       NUMA     Group    Desired    Active       Driver           RX queues  PHY mode
+  0000:00:10.0   Ethernet0       unknown  3        dpdk       DPDK         vfio-pci         1/1        mismatch
+  0000:00:11.0   Ethernet1       unknown  4        dpdk       DPDK         vfio-pci         1/1        confirmed
+
+<VortexROS> display alarm active
+  Severity  Subsystem    Code                     Resource             Count   Detail
+  warning   interface    DPDK_LINK_MODE_MISMATCH  Ethernet0            1       Negotiated link settings differ from the configured DPDK mode
+```
+
+设备在 `display alarm active` 中列出失配端口。此时 `display health` 可显示 `degraded`，基础恢复状态仍可显示 `ready`。载波断开期间原告警保留。配置与实际状态重新一致，或撤销该链路模式并成功生效后，活动告警清除，可用 `display alarm history` 查询历史。
+
 <span id="precautions"></span>
 
 (section-operator-03-interfaces-l2-physical-interfaces-7)=
 ## 注意事项
 
 卸载选项依网卡和活动驱动而异。调整 MTU、端口模式和硬件卸载前先核对对端及当前管理链路。
+
+迁移旧 CFG 时，把 `interface user-defined` 开头的旧物理口配置改为普通 `interface` 配置。先确认相应物理口已可见，再加载配置。端口交还 Linux 后，按实际归属核对 PHY 设置。DPDK 激活失败回退后，用 `display dataplane interfaces` 核对旧端口与驱动是否恢复，并复测业务。
 
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-03-interfaces-l2-physical-interfaces">配置准备</a></p>
