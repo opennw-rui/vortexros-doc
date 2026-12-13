@@ -184,9 +184,9 @@ acl name BLOCK-TELNET advance
  rule 10 deny tcp destination 0.0.0.0 255.255.255.255 destination-port eq 23
 ```
 
-如果需要白名单，在允许规则之后显式配置`deny ip`；IPv6 ACL使用`deny ipv6`。
-上例WEB-IN的`rule 20 deny ip`保证未被允许的IPv4流量仍会丢弃。
-接口白名单应按地址族显式配置末尾拒绝规则。未命中的流量继续执行后续处理。
+配置接口白名单时，在允许规则之后为每个受限地址族添加拒绝规则。IPv4 使用 `deny ip`，IPv6 使用 `deny ipv6`。上例 WEB-IN 的 `rule 20 deny ip` 会丢弃其余 IPv4 报文。
+
+如果旧版本的接口白名单依赖未命中时的隐式拒绝，升级前先补齐对应地址族的末尾拒绝规则。否则升级后，未命中的报文会继续进入后续处理。
 从 r8 等旧镜像迁移到当前开发分支前，先改写 CFG 中带 `ip protocol` 或 `ipv6 protocol` 的 ACL 规则，再用目标版本校验整份 CFG。设备不会自动改写已有规则。
 
 ```vortexros-cli
