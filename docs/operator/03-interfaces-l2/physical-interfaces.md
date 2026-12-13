@@ -187,6 +187,10 @@ Dataplane interfaces
 (section-operator-03-interfaces-l2-physical-interfaces-7)=
 ## 注意事项
 
+分类计数显示 `-` 表示当前没有可靠数据。物理口存在子接口时，软件发送分类可能不完整，缺少对应硬件计数的类别显示 `-`。数值 `0` 表示计数可用且为零。总包数和分类计数可能来自不同来源，差额不能直接认定为丢包。
+
+各类报文只显示直接计数。系统不会用总数减去其他分类来推算单播。
+
 卸载选项依网卡和活动驱动而异。调整 MTU、端口模式和硬件卸载前先核对对端及当前管理链路。
 
 迁移旧 CFG 时，把 `interface user-defined` 开头的旧物理口配置改为普通 `interface` 配置。先确认相应物理口已可见，再加载配置。端口交还 Linux 后，按实际归属核对 PHY 设置。DPDK 激活失败回退后，用 `display dataplane interfaces` 核对旧端口与驱动是否恢复，并复测业务。

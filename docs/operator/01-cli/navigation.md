@@ -115,3 +115,7 @@ display interface brief
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-01-cli-navigation">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-01-cli-navigation">验证配置</a></p>
+
+## 参数帮助和错误定位
+
+在参数后紧跟 `?` 查看当前值的格式。输入空格后再按 `?` 查看后续选项。出错时按 `^` 标记检查对应参数。

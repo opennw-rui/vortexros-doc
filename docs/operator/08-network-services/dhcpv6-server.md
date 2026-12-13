@@ -113,6 +113,8 @@ ping ipv6 2001:db8:252:10::1
 (section-operator-08-network-services-dhcpv6-server-6)=
 ## 注意事项
 
+接口处于管理关闭状态时，服务器保留子网和租约，暂不在该接口监听。使用 `display dhcp service verbose` 查看 `Waiting for interface`。接口启用后，系统自动恢复监听。请在客户端确认地址分配结果。
+
 首选期不应超过有效期。IPv6 默认网关另用 RA 或静态配置。撤销时先移除接口下的 `dhcpv6 server LAN6` 绑定，再删除已无其他引用的地址池。在客户端撤销自动地址和本例的静态路由，提交后复查客户端地址。
 
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>

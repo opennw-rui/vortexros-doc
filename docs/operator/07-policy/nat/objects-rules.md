@@ -20,3 +20,23 @@ nav_feature: true
 端口条件与端口转换配合 TCP 或 UDP。动作引用的集合、地址池必须存在，删除对象前先解除规则和接口引用。
 
 完整对象配置可参照 [地址池 PAT 案例](cases/outbound-pat.md)。
+
+## 多项匹配和精确撤销
+
+同一规则可以重复配置直接源地址、目的地址和端口。源地址命中任意一项即可，目的地址等其他条件也必须分别满足。`undo source address 192.0.2.0/24` 只撤销指定前缀，`undo source address` 清除全部直接源地址。清空后该条件不再限制流量。静态前缀映射和单一目的主机转换仍受原有条件限制。
+
+例如，以下规则匹配两个源网段中访问指定主机 TCP 443 或 8443 端口的流量。
+
+```text
+nat-policy name edge
+ rule 10
+  protocol tcp
+  source address 192.0.2.0/24
+  source address 198.51.100.0/24
+  destination address 203.0.113.4
+  destination port 443
+  destination port 8443
+  action snat pat interface
+```
+
+撤销匹配后，用新连接验证。已有会话可以继续沿用原映射。某一类条件从多项缩减到一项时，规则计数可能重新累计。

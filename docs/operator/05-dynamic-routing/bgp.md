@@ -669,3 +669,7 @@ commit
 ```
 
 执行 `display bgp ipv6 routing-table extcommunity rt 65253:253 whole-match` 时，同场景只显示 2001:db8:254::1/128。此查询独立于进出方向策略，只影响回显。
+
+## 邻居地址与 VPN 实例
+
+对等体不能使用同一 VPN 实例内的本机接口地址。遇到冲突时请检查接口主地址、从地址及 LoopBack 地址。公网 `ipv4-family unicast` 只检查默认实例。其他 VPN 实例可以使用相同地址。

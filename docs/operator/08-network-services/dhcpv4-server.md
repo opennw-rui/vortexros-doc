@@ -80,6 +80,8 @@ Ethernet2   IPv4            client  -             ALL           running  10.253.
 (section-operator-08-network-services-dhcpv4-server-4)=
 ## 注意事项
 
+接口处于管理关闭状态时，服务器保留子网和租约，暂不在该接口监听。使用 `display dhcp service verbose` 查看 `Waiting for interface`。接口启用后，系统自动恢复监听。请在客户端确认地址分配结果。
+
 排除网关、设备本机地址和保留地址。确保当前子网只有预期的地址分配服务。
 
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
