@@ -115,3 +115,9 @@ display interface brief
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-01-cli-navigation">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-01-cli-navigation">验证配置</a></p>
+
+## 参数帮助和错误定位
+
+在参数后紧跟 `?` 查看当前值的格式。输入空格后再按 `?` 查看后续选项。出错时按 `^` 标记检查对应参数。
+
+地址和前缀长度分开输入时，先检查标记指向哪一项。例如，在 IPv4 单播视图输入 `network 2001:db8:: 64 ?`，标记指向地址。在 WireGuard 或 AmneziaWG 的 peer 视图输入 `allowd-ip 192.0.2.2 64 ?`，标记指向长度。IPv4 前缀长度为 0 至 32，IPv6 为 0 至 128。

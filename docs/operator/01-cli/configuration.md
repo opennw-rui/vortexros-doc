@@ -141,3 +141,7 @@ Reconcile state        : in-sync
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-01-cli-configuration">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-01-cli-configuration">验证配置</a></p>
+
+## 接口配置顺序
+
+接口配置从 `description` 开始，随后按链路、地址和协议排列。请妥善保管包含隧道密钥的回显和备份。

@@ -80,6 +80,10 @@ Ethernet2   IPv4            client  -             ALL           running  10.253.
 (section-operator-08-network-services-dhcpv4-server-4)=
 ## 注意事项
 
+在接口视图执行 `shutdown` 并提交后，服务器保留子网和租约，暂停该接口的监听。同一实例的其他接口继续服务。最后一个监听接口关闭后，实例停止运行，租约文件仍保留。
+
+回到系统视图，执行 `display dhcp service verbose`。在 `Waiting for interface` 下核对等待启用的接口。在接口视图执行 `undo shutdown` 并提交，接口就绪后系统自动恢复监听。重新查询服务状态，并在客户端确认地址分配。
+
 排除网关、设备本机地址和保留地址。确保当前子网只有预期的地址分配服务。
 
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
