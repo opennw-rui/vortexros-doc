@@ -1,12 +1,12 @@
 ---
-nav_title: 普通静态路由与路由组共同提供两条下一跳
+nav_title: 核对普通静态路由与路由组的同前缀选路
 ---
 
-# 普通静态路由与路由组共同提供两条下一跳
+# 核对普通静态路由与路由组的同前缀选路
 
 ## 拓扑与配置条件
 
-![普通静态路由与路由组共同提供两条下一跳的设备互联](example-3.svg)
+![核对普通静态路由与路由组的同前缀选路的设备互联](example-3.svg)
 
 R1 的 GE0/0/1 连接终端 A，GE0/0/2 连接终端 B 或服务器。先按[数据面激活步骤](../../../../installation/05-vpp-startup.md)准备 R1 的端口。将两台 Linux 终端命令中的 `Ethernet0` 换成各自的网卡名。
 
@@ -59,21 +59,32 @@ sudo ip address add 198.18.0.1/32 dev lo
 
 ## Display实测结果
 
-下方是旧版路由组详情。当前 `verbose` 查询分别列出手工、外部和有效成员数，并用 `Prefix`、`Source` 标明每条前缀的来源。
-
 ```vortexros-cli
 display route-static group CDN verbose
 ```
 
 ```text
-Group            AF   Members Bind Config  Apply Install  Fail State
-CDN              IPv4       1    1      1      1       1     0 installed
-  Members: manual 1  external 0  effective 1
-  Running generation: 23  Last sample: 2026-11-29T11:53:49Z
+<VortexROS> display route-static group CDN verbose
+Group         : CDN
+Address family: IPv4
+Description   : -
+State         : applied
+
+Manual members   : 1
+External members : 0
+Effective members: 1
+Bindings         : 1
+Configured       : 1
+Applied          : 1
+Installed        : -
+Failed           : 0
+  Running generation: 8  Last sample: -
   Last transaction: routes 1  batches 1  batch-paths 1  batch-bytes 0  edit-window 0
   ZAPI timing: prepare 0ms  encode 0ms  enqueue 0ms  converge -  total 0ms
   Route operations: add success 1  failed 0  delete success 0  failed 0
-  198.18.0.0/24
+
+Prefix                                      Source
+198.18.0.0/24                               manual
 ```
 
 ```text
@@ -85,20 +96,38 @@ Routing Table : default
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
-   198.18.0.0/24   Static  60   0         RD   192.0.2.2        -               default
+   198.18.0.0/24   Static  60   0         D    198.51.100.2     GE0/0/2         default
+```
+
+本次路由组状态为 `applied`，安装数显示为 `-`。RIB 和 FIB 均只列出普通静态路由的下一跳 `198.51.100.2`。两台终端都配置了目标地址，单凭 Ping 成功无法判断实际出口。
+
+```text
+<VortexROS> display ip fib 198.18.0.0 24
+Destination         : 198.18.0.0/24           VPN-Instance    : default
+Table ID            : 0                       Paths           : 1
+
+Path                : 1/1                     Path Type       : normal
+NextHop             : 198.51.100.2            OutIf           : GE0/0/2
+Path Preference     : 20                      Weight          : 1
+Lookup VPN-Instance : -                       Lookup Table ID : -
+Encap               : -                       VNI             : -
+Out Labels          : -                       Flags           : G
+OutIf MTU           : 1500                    MPLS MTU        : -
+Outer VLAN          : -                       Inner VLAN      : -
 ```
 
 ## 实际业务验证
 
 ```text
+<VortexROS> ping -c 3 198.18.0.1
 PING 198.18.0.1 (198.18.0.1) 56(84) bytes of data.
-64 bytes from 198.18.0.1: icmp_seq=1 ttl=64 time=3.49 ms
-64 bytes from 198.18.0.1: icmp_seq=2 ttl=64 time=1.02 ms
-64 bytes from 198.18.0.1: icmp_seq=3 ttl=64 time=0.878 ms
+64 bytes from 198.18.0.1: icmp_seq=1 ttl=64 time=0.904 ms
+64 bytes from 198.18.0.1: icmp_seq=2 ttl=64 time=0.340 ms
+64 bytes from 198.18.0.1: icmp_seq=3 ttl=64 time=0.348 ms
 
 --- 198.18.0.1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2003ms
-rtt min/avg/max/mdev = 0.878/1.794/3.488/1.199 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2058ms
+rtt min/avg/max/mdev = 0.340/0.530/0.904/0.264 ms
 ```
 
 ## 撤销与复查

@@ -91,22 +91,29 @@ return
 
 ## 验证配置
 
-R1 的两个查询均显示对端达到 Full，以下为实测节选。
-
-以下为旧版 OSPFv3 邻居简表。当前简表在 `Interface` 后列出 `Neighbor ID` 和 `State`，`State Duration` 表示当前状态的持续时间。
+在 R1 执行 `display ospf peer` 和 `display ospfv3 peer`，两族邻居均达到 Full。
 
 ```text
-OSPF Process 1 with Router ID 198.18.9.1
+<VortexROS> display ospf peer
+
+         OSPF Process 1 with Router ID 198.18.9.1
                  Neighbors
 
- Area 0.0.0.0 interface 198.18.9.1(Ethernet0)'s neighbors
+ Area 0.0.0.0 interface 198.18.9.1(GE0/0/1)'s neighbors
  Router ID: 198.18.9.2         Address: 198.18.9.2
    State: Full  Priority: 1
+   Dead timer due in 3.466s
+   Neighbor is up for 11.535s
 
-OSPFv3 Process (1)
+<VortexROS> display ospfv3 peer
+OSPFv3 Process 1 with Router ID 198.18.9.1
+ VPN-Instance : default
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   State Duration  Dead Time       Interface         Neighbor ID      State
 
-Neighbor ID     Pri  State          Dead Time  Interface
-198.18.9.2      1    Full/PointToPoint 00:00:03   Ethernet0
+ 0.0.0.0         1     00:00:11        00:00:03        GE0/0/1           198.18.9.2       Full/PointToPoint
+----------------------------------------------------------------------------------------------------
+ Total Peer(s):     1
 ```
 
 使用 `display ip routing-table 198.19.9.2 32` 和 `display ipv6 routing-table 2001:db8:19::2` 核对两条环回路由均从 GE0/0/1 安装。R1 探测 R2 的两个环回，R2 探测 R1 的两个环回，实测每组 3 发 3 收。

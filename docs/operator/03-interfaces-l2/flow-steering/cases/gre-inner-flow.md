@@ -63,18 +63,20 @@ R1 在 `run bash` 中分别运行 `iperf3 -c 198.19.240.2 -p 5203 -P 8 -R -t 3 -
 
 ### Flow Steering 已启用 · R1
 
-以下为旧版 `display dataplane` 回显。当前端口表在 `RX queues` 后还列出 `PHY mode`。
+以下是同版四端口设备的端口映射示例。前两口对应本例的 PCI 地址和队列数，驱动与 NUMA 信息以实际设备为准。
 
 ```text
 <VortexROS> display dataplane
 Dataplane status
   Active backend  : VPP
-  Managed devices : 2
+  Managed devices : 4
 
 Dataplane interfaces
-  PCI            Interface       NUMA     Group    Desired    Active       Driver           RX queues
-  0000:00:10.0   Ethernet0       unknown  3        dpdk       DPDK         vfio-pci         1/1
-  0000:00:11.0   Ethernet1       unknown  4        dpdk       DPDK         vfio-pci         1/1
+  PCI            Interface       NUMA     Group    Desired    Active       Driver           RX queues  PHY mode
+  0000:00:10.0   GE0/0/1         0(sole)  -        dpdk       DPDK         uio_pci_generic  1/1        -
+  0000:00:11.0   GE0/0/2         0(sole)  -        dpdk       DPDK         uio_pci_generic  1/1        -
+  0000:00:12.0   GE0/0/3         0(sole)  -        dpdk       DPDK         uio_pci_generic  1/1        -
+  0000:00:13.0   GE0/0/4         0(sole)  -        dpdk       DPDK         uio_pci_generic  1/1        -
 ```
 
 ```vortexros-cli

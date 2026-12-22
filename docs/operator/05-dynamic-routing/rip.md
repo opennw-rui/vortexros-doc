@@ -197,6 +197,20 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 
 执行 `undo filter-policy ip-prefix FILTER-OUT export GE0/0/1` 撤销此接口的过滤。
 
+### 对应案例的当前版本回显
+
+以下节选取自 [RIPv2 两端交换 IPv4 前缀](rip/cases/example-2.md) 的实际查询，地址、接口及运行状态均对应链接中的案例。
+
+```text
+<VortexROS> display rip 1 database
+RIP Process 1 Active Database
+Destination/Mask                            Cost  NextHop                                  Interface/Source       Tag  TimeLeft
+10.12.0.0/24                                1     0.0.0.0                                  self                   0    -
+10.255.0.1/32                               2     10.12.0.1                                10.12.0.1              0    02:44
+10.255.0.2/32                               1     0.0.0.0                                  self                   0    -
+Total Entries: 3
+```
+
 <span id="precautions"></span>
 
 (section-operator-05-dynamic-routing-rip-4)=

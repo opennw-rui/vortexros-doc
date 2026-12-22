@@ -61,32 +61,30 @@ sudo ip addr add 192.0.2.22/24 dev Ethernet0.681
 
 ## Display 实测结果
 
-下方的 VLAN 表保留旧版格式。当前 `display vlan` 用 `Statistics` 表示是否启用流量统计，端口和标签方式见 `Ports`。
-
 ```text
 <VortexROS> display vlan 681
-----------------------------------------------------------------------
-U: Up;         D: Down;         TG: Tagged;         UT: Untagged;
-----------------------------------------------------------------------
+--------------------------------------------------------------------------------------------
+U: Up;         D: Down;         TG: Tagged;         UT: Untagged;         ST: VLAN Stacking;
+--------------------------------------------------------------------------------------------
 
-VID    Type      Status    MAC-LRN    Description      Ports
-----------------------------------------------------------------------
-681    common    enable    enable     VLAN 681         UT:Ethernet0(U)
-                                                       TG:Ethernet1(U)
-----------------------------------------------------------------------
+VID    Statistics    Description      Ports
+--------------------------------------------------------------------------------------------
+681    disable       VLAN 681         UT:GE0/0/1(U)
+                                      TG:GE0/0/2(U)
+--------------------------------------------------------------------------------------------
 ```
 
 ```text
 <VortexROS> display vlan 682
-----------------------------------------------------------------------
-U: Up;         D: Down;         TG: Tagged;         UT: Untagged;
-----------------------------------------------------------------------
+--------------------------------------------------------------------------------------------
+U: Up;         D: Down;         TG: Tagged;         UT: Untagged;         ST: VLAN Stacking;
+--------------------------------------------------------------------------------------------
 
-VID    Type      Status    MAC-LRN    Description      Ports
-----------------------------------------------------------------------
-682    common    enable    enable     VLAN 682         UT:Ethernet1(U)
-                                                       TG:Ethernet0(U)
-----------------------------------------------------------------------
+VID    Statistics    Description      Ports
+--------------------------------------------------------------------------------------------
+682    disable       VLAN 682         UT:GE0/0/2(U)
+                                      TG:GE0/0/1(U)
+--------------------------------------------------------------------------------------------
 ```
 
 ```text
@@ -94,12 +92,15 @@ VID    Type      Status    MAC-LRN    Description      Ports
 -------------------------------------------------------------------------------
 MAC Address       VLAN/VSI/BD                    Learned-From        Type
 -------------------------------------------------------------------------------
-5254-0056-0100    681/-/-                        Ethernet0           dynamic
-5254-0056-0101    681/-/-                        Ethernet1           dynamic
-5254-0056-0100    682/-/-                        Ethernet0           dynamic
-5254-0056-0101    682/-/-                        Ethernet1           dynamic
+5254-0056-0100    681/-/-                        GE0/0/1             dynamic
+5254-0056-0101    681/-/-                        GE0/0/2             dynamic
+da44-5bcb-15ad    681/-/-                        GE0/0/1             dynamic
+5254-0056-0100    682/-/-                        GE0/0/1             dynamic
+5254-0056-0101    682/-/-                        GE0/0/2             dynamic
+62fd-93c3-f23e    682/-/-                        GE0/0/2             dynamic
+9651-6679-4a34    682/-/-                        GE0/0/2             dynamic
 -------------------------------------------------------------------------------
-Total items displayed = 4
+Total items displayed = 7
 ```
 
 ## 终端业务实测
@@ -108,27 +109,26 @@ Total items displayed = 4
 
 ```text
 PING 192.0.2.22 (192.0.2.22) 56(84) bytes of data.
-64 bytes from 192.0.2.22: icmp_seq=1 ttl=64 time=1.89 ms
-64 bytes from 192.0.2.22: icmp_seq=2 ttl=64 time=0.834 ms
-64 bytes from 192.0.2.22: icmp_seq=3 ttl=64 time=0.937 ms
+64 bytes from 192.0.2.22: icmp_seq=1 ttl=64 time=0.569 ms
+64 bytes from 192.0.2.22: icmp_seq=2 ttl=64 time=0.310 ms
+64 bytes from 192.0.2.22: icmp_seq=3 ttl=64 time=0.306 ms
 
 --- 192.0.2.22 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2002ms
-rtt min/avg/max/mdev = 0.834/1.219/1.887/0.473 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2050ms
+rtt min/avg/max/mdev = 0.306/0.395/0.569/0.123 ms
 ```
 
 对应业务探测：
 
 ```text
-sudo -n ip netns exec client ping -c 3 -W 1 198.51.100.22 2
 PING 198.51.100.22 (198.51.100.22) 56(84) bytes of data.
-64 bytes from 198.51.100.22: icmp_seq=1 ttl=64 time=6.78 ms
-64 bytes from 198.51.100.22: icmp_seq=2 ttl=64 time=0.776 ms
-64 bytes from 198.51.100.22: icmp_seq=3 ttl=64 time=1.16 ms
+64 bytes from 198.51.100.22: icmp_seq=1 ttl=64 time=0.425 ms
+64 bytes from 198.51.100.22: icmp_seq=2 ttl=64 time=0.294 ms
+64 bytes from 198.51.100.22: icmp_seq=3 ttl=64 time=0.309 ms
 
 --- 198.51.100.22 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2008ms
-rtt min/avg/max/mdev = 0.776/2.904/6.776/2.742 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2038ms
+rtt min/avg/max/mdev = 0.294/0.342/0.425/0.058 ms
 ```
 
 ## 撤销与注意事项

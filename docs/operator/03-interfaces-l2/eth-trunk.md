@@ -49,32 +49,48 @@ display interface brief
 (r4-result-operator-03-interfaces-l2-eth-trunk)=
 ### 成员加入、迁移和退出时的实测回显
 
-成员加入 Eth-Trunk10 后，在该组下缩进显示。迁至 Eth-Trunk11 后只在新组下出现，退出后恢复为独立行。本例中对端未完成 LACP 协商，聚合口显示为 `down`。以下为旧版简表，核对成员时看 `Interface` 列的缩进。
+成员加入 Eth-Trunk10 后，在该组下缩进显示。迁至 Eth-Trunk11 后只在新组下出现，退出后恢复为独立行。本例中对端未完成 LACP 协商，聚合口显示为 `down`。以下为未协商时的简表，核对成员时看 `Interface` 列的缩进。
 
 ```text
 <VortexROS> display interface brief
-Interface               PHY    Proto   InUti  OutUti  CRC    Type          MTU
-Eth-Trunk10             down   down     0.0%    0.0%   --    bond          1500
-  Ethernet4             up     up       0.0%    0.0%   --    AF-Packet     1500
-  Ethernet5             up     up       0.0%    0.0%   --    AF-Packet     1500
+PHY: Physical
+*down: administratively down
+^down: standby down
+(s): spoofing
+InUti, OutUti: 300-second average bandwidth utilization
+MaxSize: L2 maximum frame length or L3 IP MTU, in bytes
+-: unavailable or not applicable
+
+Interface               PHY    Proto   InUti  OutUti  InErrors  OutErrors  MaxSize
+Eth-Trunk10             down   down        -       -         0          0     1500
+  GE0/0/1               up     up      0.00%   0.00%         0          0     1500
+  GE0/0/2               up     up      0.00%   0.00%         0          0     1500
+GE0/0/3                 up     up      0.00%   0.00%         0          0     1500
+GE0/0/4                 up     up      0.00%   0.00%         0          0     1500
 ```
 
 (lab-result-operator-03-interfaces-l2-eth-trunk)=
 ### 双端聚合进入转发状态后的实测回显
 
-历史组网中，两台设备都启用静态 LACP，聚合端口实际 Up，两条成员处于 Selected。实测断开一条成员后仍能转发，恢复链路后两条成员重新入组。以下为首端节选。
+历史组网中两台设备启用静态 LACP，断开一条成员后仍能转发，恢复链路后两条成员重新入组。以下为 [两台设备双链路 LACP](eth-trunk/cases/example-2.md) 的当版实际聚合状态，两条成员均处于 Selected。断链和恢复的记录沿用原历史组网。
 
 ```text
-<P1> display eth-trunk 10
+<VortexROS> display eth-trunk 10
 Eth-Trunk10's state information is:
 Local:
 LAG ID: 10                  WorkingMode: STATIC
-System Priority: 65535      System ID: 02fe-c51c-ad7d
+System Priority: 65535      System ID: 5254-0042-1000
 Operate status: up          Number Of Up Port In Trunk: 2
 --------------------------------------------------------------------------------
 ActorPortName          Status   PortPri PortNo PortKey PortState Weight
-Ethernet4              Selected 255     1      31      00111111  1
-Ethernet5              Selected 255     2      31      00111111  1
+GE0/0/1                Selected 255     1      9       00111111  1
+GE0/0/2                Selected 255     2      9       00111111  1
+
+Partner:
+--------------------------------------------------------------------------------
+ActorPortName          SysPri   SystemID        PortPri PortNo PortKey PortState
+GE0/0/1                65535    5254-0042-1100  255     1      9       00111111
+GE0/0/2                65535    5254-0042-1100  255     2      9       00111111
 ```
 
 <span id="precautions"></span>

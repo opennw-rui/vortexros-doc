@@ -74,17 +74,23 @@ ping -c 3 -W 1 198.51.100.2
 
 ## Display 实测结果
 
-下方的策略概览保留旧版格式。当前 `display control-plane policy` 在 `Default` 后列出 `Conntrack`。`Enabled` 表示链首允许已建立连接及其相关流量，`-` 表示该链不适用。
+`display control-plane policy` 在 `Default` 后列出 `Conntrack`。`Enabled` 表示链首允许已建立连接及其相关流量，`-` 表示该链不适用。
 
 ```text
 <VortexROS> display control-plane policy
-Family   Chain     Status        Default      Rules Statistics
-IPv4     input     Active        Permit           1          1
-IPv4     forward   Inactive      Permit           0          0
-IPv4     output    Inactive      Permit           0          0
-IPv6     input     Active        Permit           1          1
-IPv6     forward   Inactive      Permit           0          0
-IPv6     output    Inactive      Permit           0          0
+Family   Chain        Status        Default         Conntrack     Rules Statistics
+IPv4     input        Active        Permit          Disabled          1          1
+IPv4     forward      Inactive      Permit          Disabled          0          0
+IPv4     output       Inactive      Permit          Disabled          0          0
+IPv4     prerouting   Inactive      No translation  -                 0          0
+IPv4     postrouting  Inactive      No translation  -                 0          0
+IPv6     input        Active        Permit          Disabled          1          1
+IPv6     forward      Inactive      Permit          Disabled          0          0
+IPv6     output       Inactive      Permit          Disabled          0          0
+IPv6     prerouting   Inactive      No translation  -                 0          0
+IPv6     postrouting  Inactive      No translation  -                 0          0
+Link     ingress      Inactive      Permit          -                 0          0
+Link     egress       Inactive      Permit          -                 0          0
 ```
 
 ```text

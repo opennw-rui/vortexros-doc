@@ -311,6 +311,20 @@ bgp 65202
 
 从 BLUE 探测经对端 PE 可达的业务目标，实测双栈各 3/3。只在 IPv4 地址族执行 `undo default-route imported` 后，IPv4 缺省撤销，IPv6 保留并继续转发。
 
+### 对应案例的当前版本回显
+
+以下节选取自 [直连 eBGP 双向发布环回地址](bgp/cases/example-4.md) 的实际查询，地址、接口及运行状态均对应链接中的案例。
+
+```text
+<VortexROS> display bgp peer
+ BGP local router ID : 198.51.100.1
+ Local AS number : 64512
+ Total number of peers : 1                 Peers in established state : 1
+
+  Peer            V          AS  MsgRcvd  MsgSent  OutQ  Up/Down       State       PrefRcv
+  192.0.2.2       4       64513        5        5     0  00:00:17      Established       1
+```
+
 <span id="precautions"></span>
 
 (section-operator-05-dynamic-routing-bgp-5)=

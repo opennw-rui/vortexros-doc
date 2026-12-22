@@ -78,6 +78,8 @@ display ip routing-table group CDN verbose
 (result-operator-04-ip-routing-static-route-groups)=
 ### 刷新、断源和撤销的实测结果
 
+同一前缀还配置普通静态路由时，分别查看路由组发布状态、路由表和 FIB。参见[核对普通静态路由与路由组的同前缀选路](static-route-groups/cases/example-3.md)。
+
 以下是 URL 路由组首次下载前后的旧版回显。当前详情将 `Members` 拆分为三行。示例设置了 5 分钟自动刷新，列表含一个 IPv4 前缀。
 
 ```text
@@ -98,6 +100,37 @@ display ip routing-table group CDN verbose
 
 HTTP 临时不可用时，已安装的路由继续转发。恢复来源后可继续刷新。撤销路由组绑定时，只删除该组下发的路由，普通静态路由保留。
 
+### 对应案例的当前版本回显
+
+以下节选取自 [具名 VPN 内的路由组路径诊断](static-route-groups/cases/vpn-ecmp-partial.md) 的实际查询，地址、接口及运行状态均对应链接中的案例。
+
+```text
+<VortexROS> display route-static group EDGE verbose
+Group         : EDGE
+Address family: IPv4
+Description   : -
+State         : partial
+
+Manual members   : 1
+External members : 0
+Effective members: 1
+Bindings         : 2
+Configured       : 2
+Applied          : 2
+Installed        : -
+Failed           : 1
+  Running generation: 11  Last sample: -
+  Last transaction: routes 1  batches 1  batch-paths 1  batch-bytes 0  edit-window 0
+  ZAPI timing: prepare 0ms  encode 0ms  enqueue 0ms  converge -  total 1ms
+  Route operations: add success 1  failed 0  delete success 0  failed 0
+  Zebra feedback: suppressed 0  unresolved paths 1
+  Failed route: path      vpn-instance BLUE         198.18.7.0/24            preference 60  interface Tunnel4094  interface Tunnel4094 is unavailable in VRF BLUE
+  Last error: one or more route-group paths did not converge
+
+Prefix                                      Source
+198.18.7.0/24                               manual
+```
+
 <span id="precautions"></span>
 
 (section-operator-04-ip-routing-static-route-groups-4)=
@@ -112,4 +145,4 @@ IPv4 和 IPv6 的刷新各用对应命令。指定组名刷新单组，`all` 刷
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id6" class="manual-previous-section" data-section-moved><a href="#case-verification-04-ip-routing-static-route-groups">验证配置</a></p>
 <p data-legacy-id="url" class="manual-previous-section" data-section-moved><a href="cases/example-2/">文件成员与URL成员</a></p>
-<p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a></p>
+<p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="cases/example-3/">核对普通静态路由与路由组的同前缀选路</a></p>

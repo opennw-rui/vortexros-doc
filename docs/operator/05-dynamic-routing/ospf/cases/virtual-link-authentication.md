@@ -90,29 +90,32 @@ return
 
 在 R2 查询 `display ospf 1 peer brief`。实测同时显示两条物理邻接及 Area 0 的 VLINK0 邻接。
 
-以下 OSPF 邻居简表保留旧版格式。当前简表的第三列是 `Last Progress`，邻居标识列为 `Neighbor ID`。
-
 ```text
+<VortexROS> display ospf 1 peer brief
 OSPF Process 1 with Router ID 198.19.215.22
-                  Peer Statistic Information
- ---------------------------------------------------------------------------------------------
- Area Id    Pri   Up Time        Dead Time       Interface         Neighbor id      State
+ VPN-Instance : default
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   Last Progress   Dead Time       Interface         Neighbor ID      State
 
- 0.0.0.0    1     2m07s          3.650s          Ethernet0         198.19.215.11    Full
- 0.0.0.7    1     1m26s          3.587s          Ethernet1         198.19.215.33    Full
- 0.0.0.0    1     1.311s         34.784s         VLINK0            198.19.215.33    Full
- ---------------------------------------------------------------------------------------------
+ 0.0.0.0         1     54.856s         3.725s          GE0/0/1           198.19.215.11    Full
+ 0.0.0.0         1     49.797s         30.200s         VLINK0            198.19.215.33    Full
+ 0.0.0.7         1     54.854s         3.730s          GE0/0/2           198.19.215.33    Full
+----------------------------------------------------------------------------------------------------
  Total Peer(s):     3
 ```
 
 在 R1 用 `display ip routing-table 203.0.113.33 32` 查询 R3 环回。实测 RIB 摘录如下。
 
 ```text
+<VortexROS> display ip routing-table 203.0.113.33 32
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : default
          Destinations : 1         Routes : 1
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
- 203.0.113.33/32   OSPF    10   2         D    198.18.215.2     Ethernet0       default
+ 203.0.113.33/32   OSPF    10   2         D    198.18.215.2     GE0/0/1         default
 ```
 
 在 R1 探测 `203.0.113.33`，在 R3 探测 `203.0.113.11`。实测双向各 3 发 3 收。使用不同密钥时，Area 7 的物理邻接仍为 Full，VLINK0 和 R1 的远端环回路由随虚连接撤销。改回相同密钥后恢复。

@@ -55,22 +55,21 @@ sudo ip addr add 192.0.2.22/24 dev Ethernet0
 
 ## Display 实测结果
 
-下方的 VLAN 表保留旧版格式。当前 `display vlan` 用 `Statistics` 表示是否启用流量统计，端口和标签方式见 `Ports`。
-
 ```text
 <VortexROS> display vlan 100
-------------------------------------------------------------------------------------
-U: Up;         D: Down;         TG: Tagged;         UT: Untagged;
-------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------
+U: Up;         D: Down;         TG: Tagged;         UT: Untagged;         ST: VLAN Stacking;
+--------------------------------------------------------------------------------------------
 
-VID    Type      Status    MAC-LRN    Description      Ports
-------------------------------------------------------------------------------------
-100    common    enable    enable     VLAN 100         UT:Ethernet0(U)  Ethernet1(U)
-------------------------------------------------------------------------------------
+VID    Statistics    Description      Ports
+--------------------------------------------------------------------------------------------
+100    disable       VLAN 100         UT:GE0/0/1(U)  GE0/0/2(U)
+--------------------------------------------------------------------------------------------
 ```
 
 ```text
 <VortexROS> display bridge-domain 11
+
 Forwarding      : on    Unknown unicast flood : off    Learning      : on
 ARP termination : off   ARP unicast forward   : off    MAC aging (s) : 0
 
@@ -93,37 +92,28 @@ VLANIDs  State
 Total number of ports: 0
 ```
 
-以下为旧版接口详情。当前逻辑接口的 `Input` 和 `Output` 分别汇总接收和发送的报文数、字节数。
-
 ```text
 <VortexROS> display interface Vbdif11
 Vbdif11 current state : UP
 Line protocol current state : UP
 Description:
-VLAN Port,The Maximum Transmit Unit is 1500
+VLAN Port, The Maximum Transmit Unit is 1500 bytes
 Internet Address is 192.0.2.1/24
-IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is aac5-c0eb-d42d
-Last physical up time   : 2026-11-29 12:37:56 UTC+00:00
-Last physical down time : -
+Hardware address : 42d7-5af8-e999
+Last physical up time   : 2026-12-22 11:37:58 UTC+00:00
 Physical is BVI
 VPN-Instance Name is default
 Bridge-domain: 11 (bvi)
-Current system time: 2026-11-29 12:38:20+00:00
-Current input rate 0 bits/sec, 0 packets/sec
-Current output rate 0 bits/sec, 0 packets/sec
-Last 300 seconds input rate -- bits/sec, -- packets/sec
-Last 300 seconds output rate -- bits/sec, -- packets/sec
+Current system time: 2026-12-22 11:38:06 UTC+00:00
+Current input rate 672 bits/sec, 1 packets/sec
+Current output rate 1568 bits/sec, 2 packets/sec
 
-Input:  10 packets, 640 bytes
-Output: 16 packets, 1368 bytes
-
-    Input bandwidth utilization  : --
-    Output bandwidth utilization : --
+Input:  22 packets, 1472 bytes
+Output: 16 packets, 1504 bytes
 
 Dataplane statistics:
   Detailed counters     : disabled
   Flow steering         : disabled
-  Dropped packets       : 7
   Punted packets        : 0
   Receive errors        : 0
   Transmit errors       : 0
@@ -135,26 +125,26 @@ Dataplane statistics:
 
 ```text
 PING 192.0.2.22 (192.0.2.22) 56(84) bytes of data.
-64 bytes from 192.0.2.22: icmp_seq=1 ttl=64 time=2.32 ms
-64 bytes from 192.0.2.22: icmp_seq=2 ttl=64 time=1.01 ms
-64 bytes from 192.0.2.22: icmp_seq=3 ttl=64 time=0.903 ms
+64 bytes from 192.0.2.22: icmp_seq=1 ttl=64 time=0.525 ms
+64 bytes from 192.0.2.22: icmp_seq=2 ttl=64 time=0.374 ms
+64 bytes from 192.0.2.22: icmp_seq=3 ttl=64 time=0.510 ms
 
 --- 192.0.2.22 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2003ms
-rtt min/avg/max/mdev = 0.903/1.411/2.316/0.641 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2076ms
+rtt min/avg/max/mdev = 0.374/0.469/0.525/0.067 ms
 ```
 
 对应业务探测：
 
 ```text
 PING 192.0.2.1 (192.0.2.1) 56(84) bytes of data.
-64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=2.43 ms
-64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.773 ms
-64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.827 ms
+64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=0.781 ms
+64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.451 ms
+64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.434 ms
 
 --- 192.0.2.1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2062ms
-rtt min/avg/max/mdev = 0.773/1.341/2.425/0.766 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2038ms
+rtt min/avg/max/mdev = 0.434/0.555/0.781/0.159 ms
 ```
 
 ## 撤销与注意事项

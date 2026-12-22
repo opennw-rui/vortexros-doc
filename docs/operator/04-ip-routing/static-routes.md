@@ -159,7 +159,7 @@ Interface    : -                                        VPN-Instance : BLUE
 (recorded-result-04-ip-routing-static-routes)=
 ### 运行查询实测节选
 
-以下三节点组网的实测结果保留旧版端口名。目的前缀在默认表为 Active，Flags 含 `D`，出接口、下一跳与配置一致。
+以下为 [双栈主机路由与回程](static-routes/cases/example-2.md) 中 R1 的实际 IPv4 静态路由回显。默认表的路由处于 Active，Flags 包含 D，接口和下一跳对应该案例。
 
 ```text
 <VortexROS> display ip routing-table protocol static
@@ -173,7 +173,7 @@ Static routing table status : <Active>
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
-  10.201.23.0/24   Static  60   0         D    10.201.12.2      Ethernet0       default
+ 198.51.100.2/32   Static  60   0         DR   192.0.2.2        GE0/0/1         default
 ```
 
 ### 签名镜像的双栈 FIB 表头

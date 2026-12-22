@@ -69,16 +69,14 @@ Stale timeout     : 1800 seconds
 Entry recycling   : enabled
 ```
 
-以下 IPv6 邻居回显保留旧版格式。当前版本在 `IPv6 Address` 右侧显示 `VPN-Instance`，在 `Link-layer` 右侧显示 `Interface`。
-
 ```text
 <VortexROS> display ipv6 neighbors static
 -------------------------------------------------------------------------------
-IPv6 Address : 2001:db8:10::11
-Link-layer   : 5254-0056-0100                       State     : -
-Interface    : Vlanif100                            Age       : -
-VLAN         : 100                                  CEVLAN    : -
-VPN name     : default                              Is Router : -
+IPv6 Address : 2001:db8:10::11                          VPN-Instance : default
+Link-layer   : 5254-0056-0100                           Interface    : Vlanif100
+Type         : Static                                   State        : -
+Age          : -                                        Is Router    : -
+VLAN         : 100                                      CEVLAN       : -
 Secure FLAG  : -
 -------------------------------------------------------------------------------
 Total: 1        Dynamic: 0      Static: 1
@@ -88,24 +86,25 @@ Total: 1        Dynamic: 0      Static: 1
 
 ```text
 PING 192.0.2.22 (192.0.2.22) 56(84) bytes of data.
-64 bytes from 192.0.2.22: icmp_seq=1 ttl=64 time=6.58 ms
-64 bytes from 192.0.2.22: icmp_seq=2 ttl=64 time=0.782 ms
-64 bytes from 192.0.2.22: icmp_seq=3 ttl=64 time=0.800 ms
+64 bytes from 192.0.2.22: icmp_seq=1 ttl=64 time=0.558 ms
+64 bytes from 192.0.2.22: icmp_seq=2 ttl=64 time=0.361 ms
+64 bytes from 192.0.2.22: icmp_seq=3 ttl=64 time=0.303 ms
 
 --- 192.0.2.22 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2003ms
-rtt min/avg/max/mdev = 0.782/2.721/6.583/2.730 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2042ms
+rtt min/avg/max/mdev = 0.303/0.407/0.558/0.109 ms
 ```
 
 ```text
+<VortexROS> ping ipv6 -c 3 2001:db8:10::11
 PING 2001:db8:10::11 (2001:db8:10::11) 56 data bytes
-64 bytes from 2001:db8:10::11: icmp_seq=1 ttl=64 time=1.76 ms
-64 bytes from 2001:db8:10::11: icmp_seq=2 ttl=64 time=0.796 ms
-64 bytes from 2001:db8:10::11: icmp_seq=3 ttl=64 time=0.708 ms
+64 bytes from 2001:db8:10::11: icmp_seq=1 ttl=64 time=0.559 ms
+64 bytes from 2001:db8:10::11: icmp_seq=2 ttl=64 time=0.519 ms
+64 bytes from 2001:db8:10::11: icmp_seq=3 ttl=64 time=0.513 ms
 
 --- 2001:db8:10::11 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2038ms
-rtt min/avg/max/mdev = 0.708/1.086/1.756/0.474 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2051ms
+rtt min/avg/max/mdev = 0.513/0.530/0.559/0.020 ms
 ```
 
 ## 撤销与复查

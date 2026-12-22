@@ -92,8 +92,6 @@ sudo ip -6 route replace default via 2001:db8:102::1
 
 ## Display 与业务实测结果
 
-以下接口详情保留旧版格式。当前三层接口的 MTU 以字节为单位，见 `The Maximum Transmit Unit`。
-
 **R1**
 
 ```text
@@ -101,29 +99,23 @@ sudo ip -6 route replace default via 2001:db8:102::1
 Tunnel10 current state : UP
 Line protocol current state : UP
 Description:
-Route Port,The Maximum Transmit Unit is 1400
+Route Port, The Maximum Transmit Unit is 1400 bytes
 Internet Address is 10.44.0.1/30
 IPv6 Address is 2001:db8:44::1/64
-IPv6 Address is fe80::3bd6:72ab:8c53:fc69/64 Sub
-IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 0000-0000-0000
-Last physical up time   : 2026-11-29 13:07:22 UTC+00:00
-Last physical down time : -
+IPv6 Address is fe80::39fe:2648:fa58:455f/64 Sub
+Hardware address : 0000-0000-0000
+Last physical up time   : 2026-12-22 11:42:47 UTC+00:00
 Physical is GRE tunnel
 VPN-Instance Name is default
 Tunnel protocol: gre
 Source: 192.0.2.1
 Destination: 192.0.2.2
-Current system time: 2026-11-29 13:07:33+00:00
-Current input rate 17788174 bits/sec, 30918 packets/sec
-Current output rate 712027379 bits/sec, 62508 packets/sec
-Last 300 seconds input rate -- bits/sec, -- packets/sec
-Last 300 seconds output rate -- bits/sec, -- packets/sec
+Current system time: 2026-12-22 11:42:52 UTC+00:00
+Current input rate 0 bits/sec, 0 packets/sec
+Current output rate 0 bits/sec, 0 packets/sec
 
-Input:  134318 packets, 8362843 bytes
-Output: 270517 packets, 385158530 bytes
-
-    Input bandwidth utilization  : --
-    Output bandwidth utilization : --
+Input:  8 packets, 608 bytes
+Output: 8 packets, 800 bytes
 
 Dataplane statistics:
   Detailed counters     : disabled
@@ -140,29 +132,23 @@ Dataplane statistics:
 Tunnel10 current state : UP
 Line protocol current state : UP
 Description:
-Route Port,The Maximum Transmit Unit is 1400
+Route Port, The Maximum Transmit Unit is 1400 bytes
 Internet Address is 10.44.0.2/30
 IPv6 Address is 2001:db8:44::2/64
-IPv6 Address is fe80::efde:4bc6:76d1:c932/64 Sub
-IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 0000-0000-0000
-Last physical up time   : 2026-11-29 13:07:22 UTC+00:00
-Last physical down time : -
+IPv6 Address is fe80::4ce2:a4fc:954e:6ae3/64 Sub
+Hardware address : 0000-0000-0000
+Last physical up time   : 2026-12-22 11:42:47 UTC+00:00
 Physical is GRE tunnel
 VPN-Instance Name is default
 Tunnel protocol: gre
 Source: 192.0.2.2
 Destination: 192.0.2.1
-Current system time: 2026-11-29 13:07:34+00:00
-Current input rate 661204773 bits/sec, 59042 packets/sec
-Current output rate 22362914 bits/sec, 29145 packets/sec
-Last 300 seconds input rate -- bits/sec, -- packets/sec
-Last 300 seconds output rate -- bits/sec, -- packets/sec
+Current system time: 2026-12-22 11:42:52 UTC+00:00
+Current input rate 0 bits/sec, 0 packets/sec
+Current output rate 0 bits/sec, 0 packets/sec
 
-Input:  270512 packets, 378665742 bytes
-Output: 134325 packets, 11587175 bytes
-
-    Input bandwidth utilization  : --
-    Output bandwidth utilization : --
+Input:  6 packets, 456 bytes
+Output: 8 packets, 800 bytes
 
 Dataplane statistics:
   Detailed counters     : disabled

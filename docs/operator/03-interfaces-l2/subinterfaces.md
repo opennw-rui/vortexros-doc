@@ -58,14 +58,50 @@ display ip routing-table protocol direct
 (recorded-result-03-interfaces-l2-subinterfaces)=
 ### 运行查询实测节选
 
-以下是旧版简表中同一父口下的三个子接口。前两个子接口的协议已就绪，第三个的 `PHY` 为 `up`、`Proto` 为 `down`。当前版本在 `MaxSize` 列显示三层子接口的 IP MTU。
+以下是接口简表中同一父口下的三个子接口。前两个子接口的协议已就绪，第三个的 `PHY` 为 `up`、`Proto` 为 `down`。当前版本在 `MaxSize` 列显示三层子接口的 IP MTU。
 
 ```text
 <VortexROS> display interface brief
-Interface               PHY    Proto   InUti  OutUti  CRC    Type          MTU
-Ethernet1.310           up     up       0.0%    0.0%   --    SubInterface  9000
-Ethernet1.320           up     up       0.0%    0.0%   --    SubInterface  1500
-Ethernet1.321           up     down     0.0%    0.0%   --    SubInterface  1500
+PHY: Physical
+*down: administratively down
+^down: standby down
+(s): spoofing
+InUti, OutUti: 300-second average bandwidth utilization
+MaxSize: L2 maximum frame length or L3 IP MTU, in bytes
+-: unavailable or not applicable
+
+Interface               PHY    Proto   InUti  OutUti  InErrors  OutErrors  MaxSize
+GE0/0/1                 up     up      0.00%   0.00%         0          0     1500
+GE0/0/2                 up     up      0.00%   0.00%         0          0     1500
+GE0/0/2.310             up     up          -       -         -          -     1500
+GE0/0/2.320             up     up          -       -         -          -     1500
+GE0/0/2.321             up     down        -       -         -          -     1500
+GE0/0/3                 up     up      0.00%   0.00%         0          0     1500
+GE0/0/4                 up     up      0.00%   0.00%         0          0     1500
+```
+
+### 对应案例的当前版本回显
+
+以下节选取自 [两端的 802.1Q 三层子接口](subinterfaces/cases/example-2.md) 的实际查询，地址、接口及运行状态均对应链接中的案例。
+
+```text
+<VortexROS> display ip interface brief
+*down: administratively down
+^down: standby down
+(s): spoofing
+
+The number of interface that is UP in Physical is 6
+The number of interface that is DOWN in Physical is 0
+The number of interface that is UP in Protocol is 2
+The number of interface that is DOWN in Protocol is 4
+
+Interface               IP Address/Mask     Physical  Protocol  VPN-Instance
+GE0/0/1                 unassigned          up        down      default
+GE0/0/2                 unassigned          up        down      default
+GE0/0/2.100             198.51.100.1/24     up        up        default
+GE0/0/2.200             203.0.113.1/24      up        up        default
+GE0/0/3                 unassigned          up        down      default
+GE0/0/4                 unassigned          up        down      default
 ```
 
 <span id="precautions"></span>

@@ -127,6 +127,18 @@ Destination/Mask                            Cost  NextHop                       
 Total Routes: 2
 ```
 
+### 对应案例的当前版本回显
+
+以下节选取自 [配置 VPN 实例的 RIPng](ripng/cases/example-1.md) 的实际查询，地址、接口及运行状态均对应链接中的案例。
+
+```text
+<VortexROS> display ripng 2 route
+RIPng Process 2 Routing Table
+Destination/Mask                            Cost  NextHop                                  Interface/Source       Tag  TimeLeft
+2001:db8:2::1/128                           2     fe80::5054:ff:fe42:1100                  GE0/0/1                0    02:38
+Total Routes: 1
+```
+
 <span id="precautions"></span>
 
 (section-operator-05-dynamic-routing-ripng-4)=

@@ -341,25 +341,25 @@ Action              : dnat fd00:200::2
 Statistics          : Enabled
 ```
 
-下方的策略概览保留旧版格式。当前 `display control-plane policy` 在 `Default` 后列出 `Conntrack`。`Enabled` 表示链首允许已建立连接及其相关流量，`-` 表示该链不适用。
+`display control-plane policy` 在 `Default` 后列出 `Conntrack`。`Enabled` 表示链首允许已建立连接及其相关流量，`-` 表示该链不适用。
 
-**重启控制服务并重新登录后**
+**按上述规则配置后的链状态**
 
 ```text
 <VortexROS> display control-plane policy
-Family   Chain        Status        Default            Rules Statistics
-IPv4     input        Inactive      Permit                 0          0
-IPv4     forward      Active        Permit                 1          1
-IPv4     output       Inactive      Permit                 0          0
-IPv4     prerouting   Active        No translation         1          1
-IPv4     postrouting  Active        No translation         0          0
-IPv6     input        Inactive      Permit                 0          0
-IPv6     forward      Active        Permit                 1          1
-IPv6     output       Inactive      Permit                 0          0
-IPv6     prerouting   Active        No translation         1          1
-IPv6     postrouting  Active        No translation         0          0
-Link     ingress      Inactive      Permit                 0          0
-Link     egress       Inactive      Permit                 0          0
+Family   Chain        Status        Default         Conntrack     Rules Statistics
+IPv4     input        Inactive      Permit          Disabled          0          0
+IPv4     forward      Active        Permit          Disabled          1          1
+IPv4     output       Inactive      Permit          Disabled          0          0
+IPv4     prerouting   Active        No translation  -                 1          1
+IPv4     postrouting  Active        No translation  -                 0          0
+IPv6     input        Inactive      Permit          Disabled          0          0
+IPv6     forward      Active        Permit          Disabled          1          1
+IPv6     output       Inactive      Permit          Disabled          0          0
+IPv6     prerouting   Active        No translation  -                 1          1
+IPv6     postrouting  Active        No translation  -                 0          0
+Link     ingress      Inactive      Permit          -                 0          0
+Link     egress       Inactive      Permit          -                 0          0
 ```
 
 **重启控制服务并重新登录后**

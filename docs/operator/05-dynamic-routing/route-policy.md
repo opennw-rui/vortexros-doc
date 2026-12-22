@@ -203,6 +203,23 @@ Denied 1
 
 Permitted 和 Denied 分别累计实际命中 permit 和 deny 条目的次数。未匹配任何条目的拒绝没有计数。策略重算或路由刷新可能再次求值，因此同一前缀可以计入多次。未使用的列表显示 0；查看单条规则的次数可用 `display ip ip-prefix NAME verbose`，IPv6 使用 `display ip ipv6-prefix NAME verbose`。 用前缀列表筛选 BGP 路由时，查询本身不增加命中次数。使用 `| include` 或 `| exclude` 筛选列表行时保留标题、描述和统计。
 
+### 对应案例的当前版本回显
+
+以下节选取自 [路由描述与静态路由默认优先级](route-policy/cases/descriptions-and-static-preference.md) 的实际查询，地址、接口及运行状态均对应链接中的案例。
+
+```text
+<VortexROS> display route-policy META
+Route-policy : META
+  permit : 10
+    Description : Changed customer import
+    Match clauses :
+      if-match ip-prefix META4
+    Apply clauses :
+      apply local-preference 140
+  deny : 20
+    Description : Reject the remaining routes
+```
+
 <span id="precautions"></span>
 
 (section-operator-05-dynamic-routing-route-policy-7)=

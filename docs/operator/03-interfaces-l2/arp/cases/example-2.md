@@ -51,7 +51,7 @@ sudo ip -6 address add 2001:db8:10::22/64 dev Ethernet0
 
 本例中，终端 A 和 B 的 MAC 地址分别是 `5254-0056-0100` 和 `5254-0056-0101`。在各自的 Linux 终端执行 `ip link show Ethernet0`，用实际 MAC 地址替换 R1 静态表项中的示例值。
 
-静态 ARP 在该桥域内提供固定的 IPv4 与 MAC 映射。下面的对照先在终端 B 执行 `sudo ip address del 192.0.2.22/24 dev Ethernet0`，让终端 B 暂停对该地址的 ARP 应答。终端 A 清除缓存并探测目标，核对实际学到的 MAC。撤销静态 ARP 后重复查询。
+静态 ARP 在该桥域内提供固定的 IPv4 与 MAC 映射。下面的对照先在终端 B 执行 `sudo ip address del 192.0.2.22/24 dev Ethernet0`，让终端 B 暂停对该地址的 ARP 应答。终端 A 清除缓存并探测目标，核对实际学到的 MAC。在系统视图执行 `undo arp static 192.0.2.22 5254-0056-0101 bridge-domain 100` 并提交，再清除终端 A 的缓存并重复查询。
 
 ## Display实测结果
 
@@ -68,37 +68,28 @@ Total:1         Dynamic:0        Static:1     Interface:0
 Redirect:0
 ```
 
-以下为旧版接口详情。当前逻辑接口的 `Input` 和 `Output` 分别汇总接收和发送的报文数、字节数。
-
 ```text
 <VortexROS> display interface Vbdif100
 Vbdif100 current state : UP
 Line protocol current state : UP
 Description:
-VLAN Port,The Maximum Transmit Unit is 1500
+VLAN Port, The Maximum Transmit Unit is 1500 bytes
 Internet Address is 192.0.2.1/24
-IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is aac5-c0eb-d486
-Last physical up time   : 2026-11-29 12:07:47 UTC+00:00
-Last physical down time : -
+Hardware address : 42d7-5af8-e9f2
+Last physical up time   : 2026-12-22 11:40:09 UTC+00:00
 Physical is BVI
 VPN-Instance Name is default
 Bridge-domain: 100 (bvi)
-Current system time: 2026-11-29 12:08:00+00:00
-Current input rate 0 bits/sec, 0 packets/sec
-Current output rate 0 bits/sec, 0 packets/sec
-Last 300 seconds input rate -- bits/sec, -- packets/sec
-Last 300 seconds output rate -- bits/sec, -- packets/sec
+Current system time: 2026-12-22 11:40:15 UTC+00:00
+Current input rate 1119 bits/sec, 1 packets/sec
+Current output rate 1567 bits/sec, 1 packets/sec
 
-Input:  4 packets, 304 bytes
-Output: 6 packets, 612 bytes
-
-    Input bandwidth utilization  : --
-    Output bandwidth utilization : --
+Input:  30 packets, 2240 bytes
+Output: 16 packets, 1504 bytes
 
 Dataplane statistics:
   Detailed counters     : disabled
   Flow steering         : disabled
-  Dropped packets       : 7
   Punted packets        : 0
   Receive errors        : 0
   Transmit errors       : 0

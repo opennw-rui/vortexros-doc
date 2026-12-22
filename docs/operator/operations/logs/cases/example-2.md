@@ -62,21 +62,21 @@ display logbuffer service control last 1000 reverse
 
 ## 验证方法
 
-以下简表保留旧版格式。恢复后，检查筛选结果中 `Vlanif20` 的 `PHY` 和 `Proto` 是否均为 `up`。
-
 ```text
 <VortexROS> display interface brief | include Vlanif20
 PHY: Physical
 *down: administratively down
 ^down: standby down
 (s): spoofing
-InUti/OutUti: input utility/output utility
+InUti, OutUti: 300-second average bandwidth utilization
+MaxSize: L2 maximum frame length or L3 IP MTU, in bytes
+-: unavailable or not applicable
 
-Interface               PHY    Proto   InUti  OutUti  CRC    Type      MTU
-Vlanif20                up     up       0.0%    0.0%   --    Vlanif    1500
+Interface               PHY    Proto   InUti  OutUti  InErrors  OutErrors  MaxSize
+Vlanif20                up     up          -       -         -          -     1500
 ```
 
-同一次操作的历史日志节选如下。`reverse` 按旧到新展示，便于跟随创建、关闭和恢复的顺序；省略它时最新记录在前。本例设备时区为 UTC。
+以下为相同操作步骤的历史日志节选，采样时间与上方接口简表不同。`reverse` 按旧到新展示，便于跟随创建、关闭和恢复的顺序；省略它时最新记录在前。本例设备时区为 UTC。
 
 ```text
 <VortexROS> display logbuffer service control last 1000 reverse
@@ -88,7 +88,7 @@ Vlanif20                up     up       0.0%    0.0%   --    Vlanif    1500
 09:29:44.405+00:00 INFO control LINK_STATE interface=Vlanif20 kind=vlanif previous=DOWN state=UP reason=state-restored -- Line protocol state changed
 ```
 
-恢复后两个主机之间的双向 IPv4/IPv6 探测均通过。本次实际每组发送 2 包、收到 2 包，丢包率为 0%。保存并重启后，接口和跨两口转发再次恢复。
+历史测试中，恢复后两个主机之间的双向 IPv4/IPv6 探测均通过。本次实际每组发送 2 包、收到 2 包，丢包率为 0%。保存并重启后，接口和跨两口转发再次恢复。
 
 ## 注意事项
 

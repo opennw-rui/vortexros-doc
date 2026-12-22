@@ -75,6 +75,16 @@ Interface   Address-Family  Role    Pool/Servers  VPN-Instance  State    Address
 Ethernet2   IPv4            client  -             ALL           running  10.253.10.105/24  -
 ```
 
+### 对应案例的当前版本回显
+
+以下节选取自 [接口地址池与直连客户端](dhcpv4-server/cases/example-1.md) 的实际查询，地址、接口及运行状态均对应链接中的案例。
+
+```text
+<VortexROS> display dhcp client interface GE0/0/1
+Interface  Address-Family  Role    Pool/Servers  VPN-Instance  State    Address          Delegated-Prefix
+GE0/0/1    IPv4            client  -             default       running  10.252.10.21/24  -
+```
+
 <span id="precautions"></span>
 
 (section-operator-08-network-services-dhcpv4-server-4)=

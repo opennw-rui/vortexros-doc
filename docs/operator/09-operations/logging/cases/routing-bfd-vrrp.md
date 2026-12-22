@@ -69,6 +69,31 @@ return
 
 ### 协议稳定 · R1
 
+OSPFv3 简表在 `Neighbor ID` 后显示 `State`。BFD 检测时间见 `display bfd session all` 的 `Detect(ms)`，控制报文收发数见 `display bfd statistics`。
+
+```text
+<VortexROS> display ospfv3 peer
+OSPFv3 Process 1 with Router ID 192.0.2.1
+ VPN-Instance : default
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   State Duration  Dead Time       Interface         Neighbor ID      State
+
+ 0.0.0.0         1     00:00:13        00:00:37        GE0/0/1           192.0.2.2        Full/PointToPoint
+----------------------------------------------------------------------------------------------------
+ Total Peer(s):     1
+```
+
+```text
+<VortexROS> display bfd session all
+BFD Session Brief Information
+-------------------------------------------------------------------------------------------------------------------------------
+Name     Peer                     Local       Remote      VPN      Interface  Mode        Tx(ms)    Rx(ms)    Detect(ms)  State
+dynamic  192.0.2.2                1116328945  1116328945  default  GE0/0/1    Single-hop  1000      1000      3000        Up
+dynamic  fe80::5054:ff:fe42:1100  4153259302  4153259302  default  GE0/0/1    Single-hop  300       300       900         Up
+-------------------------------------------------------------------------------------------------------------------------------
+Total session(s): 2
+```
+
 ```text
 <VortexROS> display vrrp6
 Ethernet0 | Virtual Router 31
@@ -266,27 +291,6 @@ OSPF Process 1 with Router ID 192.0.2.1
    State: Full  Priority: 1
    Dead timer due in 37.893s
    Neighbor is up for 2.103s
-```
-
-下方的 OSPFv3 和 BFD 表格保留旧版格式。当前 OSPFv3 简表在 `Neighbor ID` 后显示 `State`。BFD 检测时间见 `display bfd session all` 的 `Detect(ms)`，控制报文收发数见 `display bfd statistics`。
-
-```text
-<VortexROS> display ospfv3 peer
-OSPFv3 Process (1)
-
-Neighbor ID     Pri  State          Dead Time  Interface
-192.0.2.2       1    Full/PointToPoint 00:00:37   Ethernet0
-```
-
-```text
-<VortexROS> display bfd session all
-BFD Session Brief Information
-------------------------------------------------------------------------------------------------
-Name     Peer                    Local       Remote      VPN      Interface  Mode        State
-dynamic  192.0.2.2               2267067049  408336872   default  Ethernet0  Single-hop  Up
-dynamic  fe80::5054:ff:fe56:100  276437791   2152795504  default  Ethernet0  Single-hop  Up
-------------------------------------------------------------------------------------------------
-Total session(s): 2
 ```
 
 ```text

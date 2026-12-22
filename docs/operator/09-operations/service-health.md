@@ -66,7 +66,7 @@ display alarm active
 (section-operator-09-operations-service-health-6)=
 ### 控制层与数据面就绪的实测回显
 
-本例正常启动后，配置代次一致，VPP API 已连接，依赖项就绪。
+下方回显已在当前开发版的隔离虚拟机启动后核对。配置代次一致，VPP API 已连接，依赖项就绪。
 
 ```text
 <VortexROS> display health

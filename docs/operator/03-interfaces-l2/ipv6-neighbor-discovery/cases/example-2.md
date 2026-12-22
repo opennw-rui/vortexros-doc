@@ -56,19 +56,31 @@ sudo ip -6 route replace default via 2001:db8:20::1
 
 ## Display实测结果
 
-以下 IPv6 邻居回显保留旧版格式。当前版本在 `IPv6 Address` 右侧显示 `VPN-Instance`，在 `Link-layer` 右侧显示 `Interface`。
-
 ```text
 <VortexROS> display ipv6 neighbors vpn-instance BLUE
 -------------------------------------------------------------------------------
-IPv6 Address : 2001:db8:10::2
-Link-layer   : 5254-0056-0100                       State     : -
-Interface    : Ethernet0                            Age       : 3
-VLAN         : -                                    CEVLAN    : -
-VPN name     : BLUE                                 Is Router : -
+IPv6 Address : 2001:db8:10::2                           VPN-Instance : BLUE
+Link-layer   : 5254-0056-0100                           Interface    : GE0/0/1
+Type         : Dynamic                                  State        : Delay
+Age          : Unknown                                  Is Router    : -
+VLAN         : -                                        CEVLAN       : -
 Secure FLAG  : -
 -------------------------------------------------------------------------------
-Total: 1        Dynamic: 1      Static: 0
+IPv6 Address : fe80::5054:ff:fe56:100                   VPN-Instance : BLUE
+Link-layer   : 5254-0056-0100                           Interface    : GE0/0/1
+Type         : Dynamic                                  State        : Stale
+Age          : Unknown                                  Is Router    : -
+VLAN         : -                                        CEVLAN       : -
+Secure FLAG  : -
+-------------------------------------------------------------------------------
+IPv6 Address : fe80::a05f:37ff:fe6a:505a                VPN-Instance : BLUE
+Link-layer   : da32-f1fa-33d2                           Interface    : GE0/0/1
+Type         : Dynamic                                  State        : Stale
+Age          : Unknown                                  Is Router    : -
+VLAN         : -                                        CEVLAN       : -
+Secure FLAG  : -
+-------------------------------------------------------------------------------
+Total: 3        Dynamic: 3      Static: 0
 ```
 
 ```vortexros-cli
@@ -76,28 +88,44 @@ display ipv6 neighbors interface GE0/0/1
 ```
 
 ```text
+<VortexROS> display ipv6 neighbors interface GE0/0/1
 -------------------------------------------------------------------------------
-IPv6 Address : 2001:db8:10::2
-Link-layer   : 5254-0056-0100                       State     : -
-Interface    : Ethernet0                            Age       : 3
-VLAN         : -                                    CEVLAN    : -
-VPN name     : BLUE                                 Is Router : -
+IPv6 Address : 2001:db8:10::2                           VPN-Instance : BLUE
+Link-layer   : 5254-0056-0100                           Interface    : GE0/0/1
+Type         : Dynamic                                  State        : Delay
+Age          : Unknown                                  Is Router    : -
+VLAN         : -                                        CEVLAN       : -
 Secure FLAG  : -
 -------------------------------------------------------------------------------
-Total: 1        Dynamic: 1      Static: 0
+IPv6 Address : fe80::5054:ff:fe56:100                   VPN-Instance : BLUE
+Link-layer   : 5254-0056-0100                           Interface    : GE0/0/1
+Type         : Dynamic                                  State        : Stale
+Age          : Unknown                                  Is Router    : -
+VLAN         : -                                        CEVLAN       : -
+Secure FLAG  : -
+-------------------------------------------------------------------------------
+IPv6 Address : fe80::a05f:37ff:fe6a:505a                VPN-Instance : BLUE
+Link-layer   : da32-f1fa-33d2                           Interface    : GE0/0/1
+Type         : Dynamic                                  State        : Stale
+Age          : Unknown                                  Is Router    : -
+VLAN         : -                                        CEVLAN       : -
+Secure FLAG  : -
+-------------------------------------------------------------------------------
+Total: 3        Dynamic: 3      Static: 0
 ```
 
 ## 实际业务验证
 
 ```text
+<VortexROS> ping ipv6 vpn-instance BLUE -c 3 2001:db8:10::2
 PING 2001:db8:10::2 (2001:db8:10::2) 56 data bytes
-64 bytes from 2001:db8:10::2: icmp_seq=1 ttl=64 time=2.36 ms
-64 bytes from 2001:db8:10::2: icmp_seq=2 ttl=64 time=0.798 ms
-64 bytes from 2001:db8:10::2: icmp_seq=3 ttl=64 time=0.965 ms
+64 bytes from 2001:db8:10::2: icmp_seq=1 ttl=64 time=2.44 ms
+64 bytes from 2001:db8:10::2: icmp_seq=2 ttl=64 time=0.605 ms
+64 bytes from 2001:db8:10::2: icmp_seq=3 ttl=64 time=0.463 ms
 
 --- 2001:db8:10::2 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2025ms
-rtt min/avg/max/mdev = 0.798/1.375/2.362/0.701 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2057ms
+rtt min/avg/max/mdev = 0.463/1.169/2.441/0.900 ms
 ```
 
 ## 撤销与复查

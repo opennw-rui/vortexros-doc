@@ -67,48 +67,42 @@ sudo ip addr add 203.0.113.22/24 dev Ethernet0.30
 
 ## Display 实测结果
 
-以下接口详情保留旧版格式。当前三层接口的 MTU 以字节为单位，见 `The Maximum Transmit Unit`。
-
 ```vortexros-cli
 display interface GE0/0/1.200
 ```
 
 ```text
-Ethernet0.200 current state : UP
+<VortexROS> display interface GE0/0/1.200
+GE0/0/1.200 current state : UP
 Line protocol current state : UP
 Description:
-Layer 2 Sub-interface, The Maximum Frame Length is 9706
-IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 5254-0056-0000
-Last physical up time   : 2026-11-29 12:39:22 UTC+00:00
-Last physical down time : 2026-11-29 12:39:22 UTC+00:00
+Layer 2 Sub-interface
+L2 Payload MTU : 1500 bytes
+Hardware address : 5254-0042-1000
+Last physical up time   : 2026-12-22 11:38:39 UTC+00:00
 Physical is 802.1Q sub-interface
 VPN-Instance Name is default
-Port BW: -, Duplex: FULL
 Encapsulation is QinQ, Outer VLAN 200, Inner VLAN 20 to 29, TPID 0x8100 (actual)
 VLAN tag rewrite (actual): preserve tags
 Bridge-domain: 20 (member)
-Current system time: 2026-11-29 12:39:51+00:00
-Current input rate 0 bits/sec, 0 packets/sec
-Current output rate 0 bits/sec, 0 packets/sec
-Last 300 seconds input rate -- bits/sec, -- packets/sec
-Last 300 seconds output rate -- bits/sec, -- packets/sec
+Current system time: 2026-12-22 11:39:21 UTC+00:00
+Current input rate 847 bits/sec, 0 packets/sec
+Current output rate 847 bits/sec, 0 packets/sec
 
-Input:  26 packets, 2276 bytes
-Output: 44 packets, 3864 bytes
-
-    Input bandwidth utilization  : --
-    Output bandwidth utilization : --
+Input:  22 packets, 2020 bytes
+Output: 49 packets, 4338 bytes
 
 Dataplane statistics:
   Detailed counters     : disabled
   Flow steering         : disabled
-  Dropped packets       : 0
   Punted packets        : 0
+  Receive errors        : 0
   Transmit errors       : 0
 ```
 
 ```text
 <VortexROS> display bridge-domain 20
+
 Forwarding      : on    Unknown unicast flood : off    Learning      : on
 ARP termination : off   ARP unicast forward   : off    MAC aging (s) : 0
 
@@ -118,10 +112,10 @@ BDID        State       Flood       Description
 20          up          enable      --
 -------------------------------------------------------------------------------
 
-Ports          State  SHG
+Ports        State  SHG
 -------------------------------------------------------------------------------
-Ethernet0.200  up     0
-Ethernet1      up     0
+GE0/0/1.200  up     0
+GE0/0/2      up     0
 -------------------------------------------------------------------------------
 
 VLANIDs  State
@@ -136,10 +130,11 @@ Total number of ports: 2
 -------------------------------------------------------------------------------
 MAC Address       VLAN/VSI/BD                    Learned-From        Type
 -------------------------------------------------------------------------------
-5254-0056-0100    -/-/20                         Ethernet0.200       dynamic
-5254-0056-0101    -/-/20                         Ethernet1           dynamic
+3aa9-d449-b29c    -/-/20                         GE0/0/2             dynamic
+5254-0056-0100    -/-/20                         GE0/0/1.200         dynamic
+5254-0056-0101    -/-/20                         GE0/0/2             dynamic
 -------------------------------------------------------------------------------
-Total items displayed = 2
+Total items displayed = 3
 ```
 
 ## 终端业务实测
@@ -148,27 +143,26 @@ Total items displayed = 2
 
 ```text
 PING 192.0.2.22 (192.0.2.22) 56(84) bytes of data.
-64 bytes from 192.0.2.22: icmp_seq=1 ttl=64 time=6.11 ms
-64 bytes from 192.0.2.22: icmp_seq=2 ttl=64 time=0.881 ms
-64 bytes from 192.0.2.22: icmp_seq=3 ttl=64 time=0.843 ms
+64 bytes from 192.0.2.22: icmp_seq=1 ttl=64 time=0.586 ms
+64 bytes from 192.0.2.22: icmp_seq=2 ttl=64 time=0.363 ms
+64 bytes from 192.0.2.22: icmp_seq=3 ttl=64 time=0.326 ms
 
 --- 192.0.2.22 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2003ms
-rtt min/avg/max/mdev = 0.843/2.612/6.113/2.475 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2035ms
+rtt min/avg/max/mdev = 0.326/0.425/0.586/0.114 ms
 ```
 
 对应业务探测：
 
 ```text
-sudo -n ip netns exec client ping -c 3 -W 1 198.51.100.22 2
 PING 198.51.100.22 (198.51.100.22) 56(84) bytes of data.
-64 bytes from 198.51.100.22: icmp_seq=1 ttl=64 time=1.72 ms
-64 bytes from 198.51.100.22: icmp_seq=2 ttl=64 time=0.905 ms
-64 bytes from 198.51.100.22: icmp_seq=3 ttl=64 time=0.997 ms
+64 bytes from 198.51.100.22: icmp_seq=1 ttl=64 time=0.434 ms
+64 bytes from 198.51.100.22: icmp_seq=2 ttl=64 time=0.354 ms
+64 bytes from 198.51.100.22: icmp_seq=3 ttl=64 time=0.322 ms
 
 --- 198.51.100.22 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2003ms
-rtt min/avg/max/mdev = 0.905/1.208/1.723/0.365 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2038ms
+rtt min/avg/max/mdev = 0.322/0.370/0.434/0.047 ms
 ```
 
 内层30的不匹配对照：
@@ -177,7 +171,7 @@ rtt min/avg/max/mdev = 0.905/1.208/1.723/0.365 ms
 PING 203.0.113.22 (203.0.113.22) 56(84) bytes of data.
 
 --- 203.0.113.22 ping statistics ---
-3 packets transmitted, 0 received, 100% packet loss, time 2057ms
+3 packets transmitted, 0 received, 100% packet loss, time 2048ms
 ```
 
 ## 撤销与注意事项

@@ -12,7 +12,7 @@
 
 ## 实测结果
 
-两段回显保留旧版格式。当前{ref}`卸载查询 <section-operator-03-interfaces-l2-physical-interfaces-6>`将方向写在 `Offload` 列中。查看 `Software GSO` 行，关闭后 `Control` 和 `Active` 应分别为 `disabled` 和 `no`，恢复后应为 `online` 和 `yes`。
+以下为 GE0/0/1 上单独核对 GSO 开关的回显。{ref}`卸载查询 <section-operator-03-interfaces-l2-physical-interfaces-6>`将方向写在 `Offload` 列中。查看 `Software GSO` 行，关闭后 `Control` 和 `Active` 应分别为 `disabled` 和 `no`，恢复后应为 `online` 和 `yes`。
 
 ### GSO 已关闭 · R1
 
@@ -21,16 +21,24 @@ display interface hardware offload GE0/0/1
 ```
 
 ```text
-Interface: Ethernet0
-Direction   Offload           Supported    Active    Control
--------------------------------------------------------------------------------
-receive     vlan-strip        yes          no        driver
-receive     vlan-filter       yes          no        driver
-receive     scatter           yes          yes       online
-transmit    vlan-insert       yes          no        driver
-transmit    multi-segs        yes          yes       online
-software    gso               yes          no        disabled
--------------------------------------------------------------------------------
+<VortexROS> display interface hardware offload GE0/0/1
+Interface: GE0/0/1
+
+--------------------------------------------------------
+Offload                 Supported   Control       Active
+--------------------------------------------------------
+RX VLAN Strip           yes         driver        no
+RX VLAN Filter          yes         driver        no
+RX Scatter              yes         online        yes
+TX VLAN Insert          yes         driver        no
+TX Multi-Segment        yes         online        yes
+Software GSO            yes         disabled      no
+--------------------------------------------------------
+Control:
+  online     : Can be changed while running
+  driver     : Managed by the driver
+  prohibited : Cannot be enabled in VortexROS
+  disabled   : Disabled by configuration
 ```
 
 ### GSO 已恢复 · R1
@@ -40,16 +48,24 @@ display interface hardware offload GE0/0/1
 ```
 
 ```text
-Interface: Ethernet0
-Direction   Offload           Supported    Active    Control
--------------------------------------------------------------------------------
-receive     vlan-strip        yes          no        driver
-receive     vlan-filter       yes          no        driver
-receive     scatter           yes          yes       online
-transmit    vlan-insert       yes          no        driver
-transmit    multi-segs        yes          yes       online
-software    gso               yes          yes       online
--------------------------------------------------------------------------------
+<VortexROS> display interface hardware offload GE0/0/1
+Interface: GE0/0/1
+
+--------------------------------------------------------
+Offload                 Supported   Control       Active
+--------------------------------------------------------
+RX VLAN Strip           yes         driver        no
+RX VLAN Filter          yes         driver        no
+RX Scatter              yes         online        yes
+TX VLAN Insert          yes         driver        no
+TX Multi-Segment        yes         online        yes
+Software GSO            yes         online        yes
+--------------------------------------------------------
+Control:
+  online     : Can be changed while running
+  driver     : Managed by the driver
+  prohibited : Cannot be enabled in VortexROS
+  disabled   : Disabled by configuration
 ```
 
 ## 撤销与注意事项

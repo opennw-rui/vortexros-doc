@@ -267,6 +267,19 @@ Peer information for ISIS(20)
  Total Peer(s): 2
 ```
 
+### 对应案例的当前版本回显
+
+以下节选取自 [在指定 VPN 启用双栈 IS-IS](isis/cases/example-1.md) 的实际查询，地址、接口及运行状态均对应链接中的案例。
+
+```text
+<VortexROS> display isis 10 peer
+                          Peer information for ISIS(10)
+                          ------------------------------
+ System Id        Interface       Circuit Id   State HoldTime Type PRI
+ VortexROS        GE0/0/1         2020.2020.2020 Up    28s      2    -
+ Total Peer(s): 1
+```
+
 <span id="precautions"></span>
 
 (section-operator-05-dynamic-routing-isis-4)=

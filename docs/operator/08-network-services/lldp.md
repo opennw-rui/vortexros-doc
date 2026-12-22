@@ -49,16 +49,17 @@ display lldp neighbor interface GE0/0/1
 (lab-result-operator-08-network-services-lldp)=
 ### 两台设备交换邻居信息的实测回显
 
-三节点测试中，两台设备经两条独立链路发送 LLDP。P1 实测回显节选如下。通过 Local Intf 和 Neighbor Intf 核对每条链路的实际接线。
-
-本页实测节选保留旧版端口名。
+以下为 [启用 LLDP 并识别两条直连链路](lldp/cases/example-1.md) 中一端的实际邻居简表。表中四条链路分别显示本地接口、邻居设备、对端接口及剩余有效时间。
 
 ```text
-<P1> display lldp neighbor brief
+<VortexROS> display lldp neighbor brief
 Local Intf  Neighbor Dev    Neighbor Intf  Exptime (sec)
 -------------------------------------------------------------------------------
-Ethernet4   02fe-7b01-5196  Ethernet4      115
-Ethernet5   02fe-e803-861b  Ethernet5      115
+GE0/0/1     5254-0042-1100  GE0/0/1        114
+GE0/0/2     5254-0042-1101  GE0/0/2        114
+GE0/0/3     5254-0042-1102  GE0/0/3        114
+GE0/0/4     5254-0042-1103  GE0/0/4        114
+-------------------------------------------------------------------------------
 ```
 
 <span id="precautions"></span>
