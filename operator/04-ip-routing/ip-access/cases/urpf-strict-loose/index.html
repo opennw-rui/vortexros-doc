@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,18 +3274,18 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="双栈终端经过 R1、R2" src="../../../../../_images/urpf-strict-loose.svg" /></p>
-<p>两台设备均使用当前版本的 DPDK 三层接口。PC-A、PC-B 是独立 Linux 终端，只通过图中的设备互通。使用独立 Console 管理设备；终端网卡名按实际替换。</p>
+<p>两台设备均使用 DPDK 三层接口。PC-A、PC-B 是独立 Linux 终端，只通过图中的设备互通。使用独立 Console 管理设备；终端网卡名按实际替换。</p>
 </section>
 <section id="id2">
 <h2>完整基础配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>按 CFG 缩进及 <code class="docutils literal notranslate"><span class="pre">#</span></code> 在对应设备逐层录入，在系统视图执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>，验证后再 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.1 24
  ipv6 enable
  ipv6 address 2001:db8:12::1 64
 #
-interface Ethernet 1
+interface GE0/0/2
  ip address 203.0.113.1 24
  ipv6 enable
  ipv6 address 2001:db8:101::1 64
@@ -3297,12 +3297,12 @@ return
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.2 24
  ipv6 enable
  ipv6 address 2001:db8:12::2 64
 #
-interface Ethernet 1
+interface GE0/0/2
  ip address 198.51.100.1 24
  ipv6 enable
  ipv6 address 2001:db8:102::1 64
@@ -3332,7 +3332,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>
 </section>
 <section id="id3">
 <h2>构造合法与反向接口不一致的源<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>先在 PC-A 追加两个专用测试源地址。在 R1 将这些源前缀的返回路径指向 Ethernet0；它们实际从 Ethernet1 进入，因此严格模式应丢弃，宽松模式仅要求路由存在。该组合专门用于对照，不是可用的对称业务回程。</p>
+<p>先在 PC-A 追加两个专用测试源地址。在 R1 将这些源前缀的返回路径指向 GE0/0/1；它们实际从 GE0/0/2 进入，因此严格模式应丢弃，宽松模式仅要求路由存在。该组合专门用于对照，不是可用的对称业务回程。</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">198</span>.18.1.11/32<span class="w"> </span>dev<span class="w"> </span>Ethernet0
 sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:bad::11/128<span class="w"> </span>dev<span class="w"> </span>Ethernet0
 </pre></div>
@@ -3341,7 +3341,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ip route-static 198.18.1.0 24 192.0.2.2</span>
 <span class="na">ipv6 route-static 2001</span><span class="o">:</span><span class="s">db8:bad:: 64 2001:db8:12::2</span>
 <span class="c1">#</span>
-<span class="na">interface Ethernet 1</span>
+<span class="na">interface GE0/0/2</span>
 <span class="w"> </span><span class="na">ip urpf strict</span>
 <span class="w"> </span><span class="na">ipv6 urpf strict</span>
 <span class="c1">#</span>
@@ -3361,6 +3361,7 @@ ping<span class="w"> </span>-6<span class="w"> </span>-I<span class="w"> </span>
 </section>
 <section id="display">
 <h2>Display 与业务实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
+<p>本例的历史回显中，<code class="docutils literal notranslate"><span class="pre">Ethernet1</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/2</span></code>。</p>
 <p>以下是本例的实际查询和探测结果，分别列出邻居解析和后续业务探测。</p>
 <section id="id4">
 <h3>严格模式<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
@@ -3548,7 +3549,7 @@ Interface  AF  Dir  Mode  Table
 </section>
 <section id="id7">
 <h2>撤销与注意事项<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
-<p>在 R1 Ethernet1 撤销 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">urpf</span></code> 与 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ipv6</span> <span class="pre">urpf</span></code>，提交后已采集查询。再撤销两条测试源静态路由和终端附加地址。真实非对称网络不能直接套用 strict；先核对源前缀的返回接口。抓包无请求与 Ping 无回复含义不同。</p>
+<p>在 R1 GE0/0/2 撤销 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">urpf</span></code> 与 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ipv6</span> <span class="pre">urpf</span></code>，提交后已采集查询。再撤销两条测试源静态路由和终端附加地址。真实非对称网络不能直接套用 strict；先核对源前缀的返回接口。抓包无请求与 Ping 无回复含义不同。</p>
 </section>
 </section>
 

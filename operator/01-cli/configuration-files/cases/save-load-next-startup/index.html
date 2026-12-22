@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,12 +3274,12 @@
 <section id="id2">
 <h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p><img alt="Console 管理 R1" src="../../../../../_images/save-load-next-startup.svg" /></p>
-<p>R1 使用当前版本，由独立 Console 操作。管理员为 Level 3。本例只改变 Ethernet1 的描述，不改变管理地址。所选配置文件必须位于 <code class="docutils literal notranslate"><span class="pre">/vortexros/config</span></code>，先核对完整配置，再将其设为下次启动文件。</p>
+<p>R1 使用当前版本，由独立 Console 操作。管理员为 Level 3。本例只改变 GE0/0/2 的描述，不改变管理地址。所选配置文件必须位于 <code class="docutils literal notranslate"><span class="pre">/vortexros/config</span></code>，先核对完整配置，再将其设为下次启动文件。</p>
 </section>
 <section id="id3">
 <h2>配置及操作<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>R1 初始业务配置：</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet1
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/2
  description SAVED-LINK
 #
 return
@@ -3291,22 +3291,22 @@ return
 <h3>保存文件后<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display configuration storage
-Running generation     : 9
+Running generation     : 2
 Saved generation       : 1
-Actual generation      : 9
+Actual generation      : 2
 Reconcile state        : in-sync
 Default config file    : /vortexros/config/config.cfg
 Selected startup CFG   : /vortexros/config/config.cfg
-Startup CFG size       : 627 bytes
-Startup CFG modified   : 2026-11-29 11:33:22
+Startup CFG size       : 1098 bytes
+Startup CFG modified   : 2026-12-21 18:14:55
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display startup
 LocalDevice:
-  Configured startup system software:      0.1.0-dev-amd64-integrated-r20
-  Startup system software:                 0.1.0-dev-amd64-integrated-r20
-  Next startup system software:            0.1.0-dev-amd64-integrated-r20
+  Configured startup system software:      0.1.0-dev.3-qa27s-amd64
+  Startup system software:                 0.1.0-dev.3-qa27s-amd64
+  Next startup system software:            0.1.0-dev.3-qa27s-amd64
   Backup system software:                  NULL
   Startup saved-configuration file:        /vortexros/config/config.cfg
   Next startup saved-configuration file:   /vortexros/config/config.cfg
@@ -3315,9 +3315,10 @@ LocalDevice:
 </section>
 <section id="id5">
 <h3>加载到候选后<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>加载后，候选配置恢复 GE0/0/2 的原描述，等待提交。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display configuration candidate
-interface Ethernet1
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[*VortexROS] display configuration candidate
+interface GE0/0/2
  description SAVED-LINK
 </pre></div>
 </div>
@@ -3333,16 +3334,19 @@ PHY: Physical
 (s): spoofing
 
 Interface                     PHY       Protocol  Description
-Ethernet0                     up        up        --
-Ethernet1                     up        up        SAVED-LINK
+GE0/0/1                       up        up        --
+GE0/0/2                       up        up        SAVED-LINK
+GE0/0/3                       up        up        --
+GE0/0/4                       up        up        --
+GE0/0/4.123                   up        up        --
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display startup
 LocalDevice:
-  Configured startup system software:      0.1.0-dev-amd64-integrated-r20
-  Startup system software:                 0.1.0-dev-amd64-integrated-r20
-  Next startup system software:            0.1.0-dev-amd64-integrated-r20
+  Configured startup system software:      0.1.0-dev.3-qa27s-amd64
+  Startup system software:                 0.1.0-dev.3-qa27s-amd64
+  Next startup system software:            0.1.0-dev.3-qa27s-amd64
   Backup system software:                  NULL
   Startup saved-configuration file:        /vortexros/config/config.cfg
   Next startup saved-configuration file:   /vortexros/config/handbook-lifecycle.cfg
@@ -3354,9 +3358,9 @@ LocalDevice:
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display startup
 LocalDevice:
-  Configured startup system software:      0.1.0-dev-amd64-integrated-r20
-  Startup system software:                 0.1.0-dev-amd64-integrated-r20
-  Next startup system software:            0.1.0-dev-amd64-integrated-r20
+  Configured startup system software:      0.1.0-dev.3-qa27s-amd64
+  Startup system software:                 0.1.0-dev.3-qa27s-amd64
+  Next startup system software:            0.1.0-dev.3-qa27s-amd64
   Backup system software:                  NULL
   Startup saved-configuration file:        /vortexros/config/handbook-lifecycle.cfg
   Next startup saved-configuration file:   /vortexros/config/handbook-lifecycle.cfg
@@ -3370,8 +3374,8 @@ Actual generation      : 1
 Reconcile state        : in-sync
 Default config file    : /vortexros/config/config.cfg
 Selected startup CFG   : /vortexros/config/handbook-lifecycle.cfg
-Startup CFG size       : 891 bytes
-Startup CFG modified   : 2026-11-29 16:32:46
+Startup CFG size       : 1198 bytes
+Startup CFG modified   : 2026-12-22 11:12:07
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
@@ -3383,8 +3387,11 @@ PHY: Physical
 (s): spoofing
 
 Interface                     PHY       Protocol  Description
-Ethernet0                     up        up        --
-Ethernet1                     up        up        SAVED-LINK
+GE0/0/1                       up        up        --
+GE0/0/2                       up        up        SAVED-LINK
+GE0/0/3                       up        up        --
+GE0/0/4                       up        up        --
+GE0/0/4.123                   up        up        --
 </pre></div>
 </div>
 <p><strong>R1</strong></p>

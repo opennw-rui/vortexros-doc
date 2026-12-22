@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,17 +3274,17 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="客户端、R1 与服务器的设备互联" src="../../../../../_images/tcp-permit-deny.svg" /></p>
-<p>客户端通过 R1 Ethernet0 访问 Ethernet1 后面的服务器。R1 已完成数据面激活，使用独立 Console 配置。两端 Linux 终端的网卡名为 Ethernet0；实际系统的名称不同时相应替换。需要吞吐或 TCP 握手验证时，两端提前安装 iperf3，服务器安装 tcpdump。</p>
+<p>客户端通过 R1 GE0/0/1 访问 GE0/0/2 后面的服务器。R1 已完成数据面激活，使用独立 Console 配置。两端 Linux 终端的网卡名为 Ethernet0；实际系统的名称不同时相应替换。需要吞吐或 TCP 握手验证时，两端提前安装 iperf3，服务器安装 tcpdump。</p>
 </section>
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p><strong>R1</strong>，在系统视图录入，最后 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>：</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  ip address 192.0.2.1 255.255.255.0
  ipv6 address 2001:db8:10::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ip address 198.51.100.1 255.255.255.0
  ipv6 address 2001:db8:20::1 64
@@ -3293,7 +3293,7 @@ acl name WEB-IN advance
  rule 10 permit tcp destination 0.0.0.0 255.255.255.255 destination-port eq 5201
  rule 20 deny ip
 #
-interface Ethernet0
+interface GE0/0/1
  traffic-filter inbound acl WEB-IN
 #
 return
@@ -3330,8 +3330,10 @@ acl name WEB-IN advance
  rule 20 deny ip
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface Ethernet0
-Ethernet0 current state : UP
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display interface GE0/0/1
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Ethernet0 current state : UP
 Line protocol current state : UP
 Description:
 Route Port,The Maximum Transmit Unit is 1500
@@ -3381,7 +3383,7 @@ Dataplane statistics:
 </section>
 <section id="id4">
 <h2>撤销与注意事项<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>在 Ethernet0 下执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">traffic-filter</span> <span class="pre">inbound</span></code>，提交后用同样的流量重新验证。删除 ACL 或流量对象之前先解除引用；不要从正在受限制的远程管理链路修改其唯一放行条件。确认实际业务后再保存。</p>
+<p>在 GE0/0/1 下执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">traffic-filter</span> <span class="pre">inbound</span></code>，提交后用同样的流量重新验证。删除 ACL 或流量对象之前先解除引用；不要从正在受限制的远程管理链路修改其唯一放行条件。确认实际业务后再保存。</p>
 </section>
 </section>
 

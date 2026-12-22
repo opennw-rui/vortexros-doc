@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3272,11 +3272,11 @@
   <div class="manual-document-body">
   <section id="acl-bgp">
 <h1>使用 ACL 筛选双栈 BGP 路由<a class="headerlink" href="#acl-bgp" title="Link to this heading"></a></h1>
-<p>R2 从两个环回发布双栈前缀。R3 用 IPv4 编号 ACL 和 IPv6 具名 ACL 筛选接收的前缀。两台设备的 Ethernet1 直接相连，使用隔离的测试网络。</p>
+<p>R2 从两个环回发布双栈前缀。R3 用 IPv4 编号 ACL 和 IPv6 具名 ACL 筛选接收的前缀。两台设备的 GE0/0/2 直接相连，使用隔离的测试网络。</p>
 <p><img alt="用 ACL 筛选双栈 eBGP 路由" src="../../../../../_images/route-acl-match.svg" /></p>
 <section id="r2">
 <h2>配置 R2<a class="headerlink" href="#r2" title="Link to this heading"></a></h2>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet1</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/2</span>
 <span class="w"> </span><span class="na">ip address 198.18.228.1 255.255.255.252</span>
 <span class="w"> </span><span class="na">ipv6 enable</span>
 <span class="w"> </span><span class="na">ipv6 address 2001</span><span class="o">:</span><span class="s">db8:228::1 64</span>
@@ -3312,7 +3312,7 @@
 </section>
 <section id="r3">
 <h2>配置 R3<a class="headerlink" href="#r3" title="Link to this heading"></a></h2>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet1</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/2</span>
 <span class="w"> </span><span class="na">ip address 198.18.228.2 255.255.255.252</span>
 <span class="w"> </span><span class="na">ipv6 enable</span>
 <span class="w"> </span><span class="na">ipv6 address 2001</span><span class="o">:</span><span class="s">db8:228::2 64</span>

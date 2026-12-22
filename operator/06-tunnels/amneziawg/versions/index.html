@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3489,7 +3489,7 @@ display interface Tunnel20
 <p>普通 WireGuard 使用独立的 <code class="docutils literal notranslate"><span class="pre">tunnel-protocol</span> <span class="pre">wireguard</span></code>。需要与普通 WireGuard 对接时，优先按该功能页配置，不要依靠遗留 Profile 中的默认值猜测是否已关闭全部额外机制。</p>
 </section>
 <section id="id7">
-<h2>当前版本参数组合实测<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<h2>参数组合实测<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
 <p>同一对设备分别应用下列代际的参数组合。每组均双向测试隧道地址和远端 LoopBack0，IPv4、IPv6 每次各发送3个请求。它验证本机按这些参数收发，不扩大为所有第三方应用版本的认证清单。</p>
 <table class="docutils align-default">
 <thead>
@@ -3646,7 +3646,7 @@ AmneziaWG Profile : LINK
 </ul>
 </li>
 <li><a class="reference internal" href="#id6">验证与注意事项</a></li>
-<li><a class="reference internal" href="#id7">当前版本参数组合实测</a><ul>
+<li><a class="reference internal" href="#id7">参数组合实测</a><ul>
 <li><a class="reference internal" href="#id8">1.0 参数回显</a></li>
 <li><a class="reference internal" href="#id9">1.5 参数回显</a></li>
 <li><a class="reference internal" href="#id10">2.0 参数回显</a></li>

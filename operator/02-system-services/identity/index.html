@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3282,7 +3282,7 @@
 <span id="id3"></span><h2>配置与验证<a class="headerlink" href="#section-operator-02-system-services-identity-3" title="Link to this heading"></a></h2>
 <section id="section-operator-02-system-services-identity-4">
 <span id="id4"></span><h3>操作流程<a class="headerlink" href="#section-operator-02-system-services-identity-4" title="Link to this heading"></a></h3>
-<p><img alt="系统视图 → 设备名称 → 新的管理会话" src="../../../_images/cases13.svg" /></p>
+<p><img alt="系统视图 → 设备名称 → 新的管理会话" src="../../../_images/cases1.svg" /></p>
 </section>
 <section id="case-conditions-02-system-services-identity">
 <span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-02-system-services-identity" title="Link to this heading"></a></h3>
@@ -3308,16 +3308,20 @@ display version
 <p><span id="observed"></span></p>
 </section>
 <section id="closeout-result-operator-02-system-services-identity">
-<span id="id8"></span><h3>首启时的设备名称回显<a class="headerlink" href="#closeout-result-operator-02-system-services-identity" title="Link to this heading"></a></h3>
-<p>空盘安装后默认设备名称为 VortexROS。用 <code class="docutils literal notranslate"><span class="pre">System</span> <span class="pre">name</span></code> 核对设备名称。另用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">startup</span></code> 核对本次运行的具体系统镜像。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display version
-VortexROS software, Version 0.1.0-dev
+<span id="id8"></span><h3>核对设备名称<a class="headerlink" href="#closeout-result-operator-02-system-services-identity" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">version</span></code> 的 <code class="docutils literal notranslate"><span class="pre">Device</span></code> 部分列出 <code class="docutils literal notranslate"><span class="pre">System</span> <span class="pre">Name</span></code>。按上例改名后，应显示 <code class="docutils literal notranslate"><span class="pre">EDGE-01</span></code>。以下节选来自使用默认名称的虚拟机。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">startup</span></code> 核对本次启动的镜像。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display version verbose
+VortexROS Software
 Copyright (C) 2026 VortexROS Project. All rights reserved.
 
-System
-  System name         : VortexROS
-  Kernel              : Linux 7.3.6 x86_64
-  Architecture        : amd64
+Software
+  Product Version      : 0.1.0-dev
+  Release Channel      : Development
+  FRR Version          : v10.7.1-0.1.0-dev
+  VPP Version          : v26.10-0.1.0-dev
+
+Device
+  System Name          : VortexROS
 </pre></div>
 </div>
 <p><span id="precautions"></span></p>
@@ -3345,7 +3349,7 @@ System
 <li><a class="reference internal" href="#case-conditions-02-system-services-identity">配置条件</a></li>
 <li><a class="reference internal" href="#section-operator-02-system-services-identity-5">配置步骤</a></li>
 <li><a class="reference internal" href="#case-verification-02-system-services-identity">验证方法</a></li>
-<li><a class="reference internal" href="#closeout-result-operator-02-system-services-identity">首启时的设备名称回显</a></li>
+<li><a class="reference internal" href="#closeout-result-operator-02-system-services-identity">核对设备名称</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#section-operator-02-system-services-identity-6">注意事项</a></li>

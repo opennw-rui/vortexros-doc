@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3275,7 +3275,7 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p>两台设备在通过 Ethernet 接口直连的链路上交换 RIPv2 路由。R1 和 R2 分别发布各自的 LoopBack190。两端采用同一密钥 ID 和密钥。配置前请替换示例中的 <code class="docutils literal notranslate"><span class="pre">&lt;RIP-KEY&gt;</span></code>，并在两端使用相同的值。</p>
-<p><img alt="R1 Ethernet2 连接 R2 Ethernet0" src="../../../../../_images/routing-authentication.svg" /></p>
+<p><img alt="R1 GE0/0/3 连接 R2 GE0/0/1" src="../../../../../_images/routing-authentication.svg" /></p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>参数</p></th>
@@ -3285,8 +3285,8 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>接口</p></td>
-<td><p>Ethernet2</p></td>
-<td><p>Ethernet0</p></td>
+<td><p>GE0/0/3</p></td>
+<td><p>GE0/0/1</p></td>
 </tr>
 <tr class="row-odd"><td><p>链路 IPv4 地址</p></td>
 <td><p>198.19.199.1/30</p></td>
@@ -3323,7 +3323,7 @@
 interface LoopBack190
  ip address 198.19.199.11 255.255.255.255
 #
-interface Ethernet2
+interface GE0/0/3
  ip address 198.19.199.1 255.255.255.252
  rip authentication-mode keychain branch-rip
 #
@@ -3344,7 +3344,7 @@ rip 89
 interface LoopBack190
  ip address 198.19.199.44 255.255.255.255
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.19.199.2 255.255.255.252
  rip authentication-mode keychain branch-rip
 #
@@ -3365,6 +3365,7 @@ rip 89
 </pre></div>
 </div>
 <p>执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">rip</span> <span class="pre">89</span> <span class="pre">interface</span></code>，确认链路接口的收发版本都是 2，认证列显示所绑定的链名。</p>
+<p>本例的历史回显中，<code class="docutils literal notranslate"><span class="pre">Ethernet2</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/3</span></code>。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>RIP Process 89, VPN-Instance Public
 Interface                Send  Receive Authentication
 Ethernet2                2     2       Keychain branch-rip
@@ -3389,7 +3390,7 @@ LoopBack190              2     2       -
 interface LoopBack190
  ip address 198.19.199.44 255.255.255.255
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.19.199.2 255.255.255.252
  rip authentication-mode keychain branch-rip
 #

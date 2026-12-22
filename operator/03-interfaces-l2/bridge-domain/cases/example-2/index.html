@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,8 +3274,8 @@
 <h1>桥域与 Vbdif 网关<a class="headerlink" href="#vbdif" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="R1 与 R2 的设备互联" src="../../../../../_images/example-23.svg" /></p>
-<p>Ethernet0 是桥域的二层成员，三层地址配置在同号 Vbdif。桥域不占用普通 VLAN ID；不为桥域配置 STP/MSTP。已完成<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活</span></a>，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。</p>
+<p><img alt="R1 与 R2 的设备互联" src="../../../../../_images/example-227.svg" /></p>
+<p>GE0/0/1 是桥域的二层成员，三层地址配置在同号 Vbdif。桥域不占用普通 VLAN ID；不为桥域配置 STP/MSTP。已完成<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活</span></a>，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。</p>
 </section>
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -3284,7 +3284,7 @@
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>enable switch
 bridge-domain 65536
 #
-interface Ethernet0
+interface GE0/0/1
  bridge-domain 65536
 #
 interface Vbdif65536
@@ -3299,7 +3299,7 @@ return
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>enable switch
 bridge-domain 65536
 #
-interface Ethernet0
+interface GE0/0/1
  bridge-domain 65536
 #
 interface Vbdif65536
@@ -3313,7 +3313,8 @@ return
 </section>
 <section id="display">
 <h2>Display 与业务实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下节选来自上述配置的当前版本实测。端口与地址未替换，动态计时和计数以自己的设备为准。</p>
+<p>以下回显保留旧版格式。两端 Vbdif65536 的 MAC 地址必须不同。</p>
+<p>以下为查询节选。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 192.0.2.2
 PING 192.0.2.2 (192.0.2.2) 56(84) bytes of data.
@@ -3386,6 +3387,7 @@ VLANIDs  State
 Total number of ports: 1
 </pre></div>
 </div>
+<p>逻辑接口的 <code class="docutils literal notranslate"><span class="pre">Input</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Output</span></code> 分别汇总接收和发送的报文数、字节数。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface Vbdif65536
 Vbdif65536 current state : UP

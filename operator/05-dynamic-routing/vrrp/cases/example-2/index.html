@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,9 +3274,9 @@
 <h1>IPv6 VRRP 与链路跟踪切换<a class="headerlink" href="#ipv6-vrrp" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="两台网关的 VLAN100 与独立接入端口" src="../../../../../_images/example-216.svg" /></p>
-<p>R1、R2 用 Ethernet0 的 VLAN100 Tagged 链路互联。各自 Ethernet1 为该 VLAN 的 Access 口，PC 接 R2 Ethernet1。两台网关分别使用 10.100.0.1/.2 和 2001:db8:100::1/::2，VRID 为10。PC 使用真实地址10.100.0.101、2001:db8:100::101，按本例地址族把虚拟地址配置为默认网关。</p>
-<p>R1 优先级120并跟踪自己的 Ethernet1，链路断开时降低30；R2 优先级100。本例显式开启 accept-mode，用于验证 Master 自身对 VIP 的应答。先完成数据面激活与接线。</p>
+<p><img alt="两台网关的 VLAN100 与独立接入端口" src="../../../../../_images/example-215.svg" /></p>
+<p>R1、R2 用 GE0/0/1 的 VLAN100 Tagged 链路互联。各自 GE0/0/2 为该 VLAN 的 Access 口，PC 接 R2 GE0/0/2。两台网关分别使用 10.100.0.1/.2 和 2001:db8:100::1/::2，VRID 为10。PC 使用真实地址10.100.0.101、2001:db8:100::101，按本例地址族把虚拟地址配置为默认网关。</p>
+<p>R1 优先级120并跟踪自己的 GE0/0/2，链路断开时降低30；R2 优先级100。本例显式开启 accept-mode，用于验证 Master 自身对 VIP 的应答。先完成数据面激活与接线。</p>
 </section>
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -3286,12 +3286,12 @@
 #
 vlan 100
 #
-interface Ethernet0
+interface GE0/0/1
  portswitch
  port link-type trunk
  port trunk allow-pass vlan 100
 #
-interface Ethernet1
+interface GE0/0/2
  portswitch
  port link-type access
  port default vlan 100
@@ -3304,7 +3304,7 @@ interface Vlanif100
  vrrp6 vrid 10 virtual-ip 2001:db8:100::fe
  vrrp6 vrid 10 priority 120
  vrrp6 vrid 10 accept-mode enable
- vrrp6 vrid 10 track interface Ethernet1 reduced 30
+ vrrp6 vrid 10 track interface GE0/0/2 reduced 30
 #
 return
 </pre></div>
@@ -3314,12 +3314,12 @@ return
 #
 vlan 100
 #
-interface Ethernet0
+interface GE0/0/1
  portswitch
  port link-type trunk
  port trunk allow-pass vlan 100
 #
-interface Ethernet1
+interface GE0/0/2
  portswitch
  port link-type access
  port default vlan 100
@@ -3344,9 +3344,9 @@ sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </spa
 </section>
 <section id="id3">
 <h2>选举、切换与恢复实测<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>以下输出按初始状态、关闭 R1 Ethernet1、恢复 R1 Ethernet1 的顺序采集于当前版本。关闭及恢复命令只操作 R1 的被跟踪端口，PC 仍接在 R2。</p>
+<p>以下历史回显依次记录初始状态、关闭 R1 的 GE0/0/2 和恢复该口后的主备角色。PC 始终接在 R2。</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">system-view</span>
-<span class="go">interface Ethernet1</span>
+<span class="go">interface GE0/0/2</span>
 <span class="go">shutdown</span>
 <span class="go">commit</span>
 <span class="go">return</span>

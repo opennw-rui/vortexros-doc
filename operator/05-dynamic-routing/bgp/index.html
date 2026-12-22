@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3278,6 +3278,11 @@
 <p>BGP 建立 TCP 会话后，按已协商的地址族交换路由。会话 Established 只表示对等连接就绪，导入导出策略、下一跳可达性和最优路径选择决定哪些前缀会进入转发表。分别核对邻居、已收到的前缀和转发。</p>
 <p>BGP 按地址族建立路由交换，支持邻居组、策略和受支持的 VPN 地址族。</p>
 <p>传输邻居和地址族各有作用。一个 IPv6 传输邻居可以同时承载普通 IPv6 和 VPNv6；撤销普通 IPv6 单播族时，仍供 VPNv6 使用的共同邻居定义与该族路由保留。保存并加载配置后，也不会因为传输地址为 IPv6 就重新创建已经撤销的普通单播族。相应地址族的策略、接收副本与其他属性分别配置，不互相替代。</p>
+<section id="ebgp">
+<h3>eBGP 策略与路由聚合<a class="headerlink" href="#ebgp" title="Link to this heading"></a></h3>
+<p>在 BGP 实例视图执行 <code class="docutils literal notranslate"><span class="pre">ebgp-requires-policy</span></code> 后，eBGP 路由的接收和发布需要相应方向的显式策略。先检查各邻居的导入和导出策略，避免启用时撤销现有路由。<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ebgp-requires-policy</span></code> 恢复默认设置。</p>
+<p>聚合路由使用 <code class="docutils literal notranslate"><span class="pre">as-set</span></code> 前，先在所属实例中配置 <code class="docutils literal notranslate"><span class="pre">allow-as-set</span></code>。该开关影响实例内的全部邻居和地址族。停用时先移除聚合中的 <code class="docutils literal notranslate"><span class="pre">as-set</span></code>，再执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">allow-as-set</span></code>。公网实例在 BGP 视图配置，具名 VPN 在对应 VPN 地址族视图配置。</p>
+</section>
 <section id="id2">
 <h3>团体属性的通告<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
 <p>团体属性由路由策略赋值，邻居的通告开关决定向对端发送哪些类别。开关按地址族配置，可用于邻居或邻居组；成员可以覆盖所属组的设置。</p>
@@ -3411,20 +3416,7 @@ display bgp vpnv4 vpn-instance BLUE routing-table
 display bgp tcp-protection verbose
 </pre></div>
 </div>
-<p>默认TCP保护只接受已经配置的BGP邻居源地址。需要关闭时：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bgp 64512
- undo default tcp-protected
-</pre></div>
-</div>
-<p>精确删除邻居或单项参数：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bgp 64512
- undo peer 10.0.0.2 route-policy RP-IN import
- undo peer 10.0.0.2 description
- undo peer 10.0.0.2
-undo bgp 64512
-commit
-</pre></div>
-</div>
+<p>默认 TCP 保护只允许已配置的邻居源地址接入。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">tcp-protection</span> <span class="pre">verbose</span></code> 检查允许的地址。要查看邻居发来的原始路由，先在对应地址族为该邻居配置 <code class="docutils literal notranslate"><span class="pre">keep-all-routes</span></code>。</p>
 <p><span id="observed"></span></p>
 </section>
 <section id="recorded-result-05-dynamic-routing-bgp">
@@ -3567,12 +3559,25 @@ BGP Local router ID is 192.0.2.196
 </pre></div>
 </div>
 <p>从 BLUE 探测经对端 PE 可达的业务目标，实测双栈各 3/3。只在 IPv4 地址族执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">default-route</span> <span class="pre">imported</span></code> 后，IPv4 缺省撤销，IPv6 保留并继续转发。</p>
+</section>
+<section id="id14">
+<h3>对应案例的当前版本回显<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>以下节选取自 <a class="reference internal" href="cases/example-4/"><span class="std std-doc">直连 eBGP 双向发布环回地址</span></a> 的实际查询，地址、接口及运行状态均对应链接中的案例。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp peer
+ BGP local router ID : 198.51.100.1
+ Local AS number : 64512
+ Total number of peers : 1                 Peers in established state : 1
+
+  Peer            V          AS  MsgRcvd  MsgSent  OutQ  Up/Down       State       PrefRcv
+  192.0.2.2       4       64513        5        5     0  00:00:17      Established       1
+</pre></div>
+</div>
 <p><span id="precautions"></span></p>
 </section>
 <section id="section-operator-05-dynamic-routing-bgp-5">
-<span id="id14"></span><h3>聚合时选择性抑制明细<a class="headerlink" href="#section-operator-05-dynamic-routing-bgp-5" title="Link to this heading"></a></h3>
+<span id="id15"></span><h3>聚合时选择性抑制明细<a class="headerlink" href="#section-operator-05-dynamic-routing-bgp-5" title="Link to this heading"></a></h3>
 <p>在单播地址族的 <code class="docutils literal notranslate"><span class="pre">aggregate</span></code> 命令中，<code class="docutils literal notranslate"><span class="pre">suppress-policy</span></code> 选择不向邻居通告的明细，<code class="docutils literal notranslate"><span class="pre">attribute-policy</span></code> 设置聚合路由的属性。被抑制的明细仍可在本机用于转发。需要抑制所有明细时使用 <code class="docutils literal notranslate"><span class="pre">detail-suppressed</span></code>，两种抑制方式只能选一种。</p>
-<p>实测拓扑中，R1 Ethernet0 与 R2 Ethernet0 建立 EBGP。R1 通告 <code class="docutils literal notranslate"><span class="pre">192.0.2.0/24</span></code> 和两个本地的 /32 前缀。设置以下配置后，R2 只收到聚合与未命中抑制策略的明细。</p>
+<p>实测拓扑中，R1 GE0/0/1 与 R2 GE0/0/1 建立 EBGP。R1 通告 <code class="docutils literal notranslate"><span class="pre">192.0.2.0/24</span></code> 和两个本地的 /32 前缀。设置以下配置后，R2 只收到聚合与未命中抑制策略的明细。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ip ip-prefix COMPONENT4 index 10 permit 192.0.2.1 32
 #
 route-policy COMPONENT4 permit node 10
@@ -3600,8 +3605,8 @@ bgp 65201
 </div>
 <p>重新配置不带策略的 <code class="docutils literal notranslate"><span class="pre">aggregate</span> <span class="pre">192.0.2.0</span> <span class="pre">24</span></code> 会保留聚合并恢复明细通告。使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">aggregate</span> <span class="pre">192.0.2.0</span> <span class="pre">24</span></code> 删除聚合。</p>
 </section>
-<section id="id15">
-<h3>配置和查询四字节 AS<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<section id="id16">
+<h3>配置和查询四字节 AS<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
 <p>输入 BGP 进程或邻居 AS 时，可以使用十进制，也可以把高、低两个 16 位值用点连接。输入 <code class="docutils literal notranslate"><span class="pre">1.20</span></code> 与输入 <code class="docutils literal notranslate"><span class="pre">65556</span></code> 含义相同。设备保存配置、显示邻居和路由时使用十进制。</p>
 <p>使用 AS_Path 正则查询或编写过滤器时，匹配路由回显中的十进制值。两端邻居建立后，以下查询实测匹配到对端发布的一条路由。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp routing-table regular-expression _65556$
@@ -3631,8 +3636,8 @@ display bgp ipv6 routing-table
 <p>数值发送策略也遵循协商得到的上限。配置 <code class="docutils literal notranslate"><span class="pre">send</span> <span class="pre">1</span></code> 后，未协商正数上限时可通告最佳路径和一条备用路径，对端的接收上限为 1 时只通告一条。出口策略拒绝的路径不会占用此上限。此组合已实际验证 IPv4、IPv6 各收一条，撤销接收上限后各恢复两条。</p>
 <p><code class="docutils literal notranslate"><span class="pre">peer</span> <span class="pre">ADDRESS</span> <span class="pre">add-path</span> <span class="pre">send</span> <span class="pre">best-per-as</span></code> 向对应邻居通告每个相邻 AS 中的最佳路径。实测同一个 AS 发布两条路径时，接收端使用 <code class="docutils literal notranslate"><span class="pre">all</span></code> 可见两条，改为 <code class="docutils literal notranslate"><span class="pre">best-per-as</span></code> 后只见一条。该策略启用时，BGP 进程按相邻 AS 先比较 MED。最后一个依赖此行为的策略被撤销后，恢复本机已有的 <code class="docutils literal notranslate"><span class="pre">deterministic-med</span></code> 配置。</p>
 </section>
-<section id="id16">
-<h3>按扩展团体检索 BGP 路径<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<section id="id17">
+<h3>按扩展团体检索 BGP 路径<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">extcommunity</span> <span class="pre">rt</span></code> 直接按 Route Target 筛选路径。<code class="docutils literal notranslate"><span class="pre">extcommunity-filter</span></code> 可引用已有的基本扩展团体过滤器。查询依序使用过滤器规则，首条匹配规则的允许或拒绝决定该路径是否出现。基本规则如包含多个 Route Target，路径需要同时携带这些值。使用 <code class="docutils literal notranslate"><span class="pre">whole-match</span></code> 时，扩展团体属性须与查询值或规则中的完整集合一致。两种查询仅用于查看路由。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display bgp vpnv4 all routing-table extcommunity rt 65000:1
 display bgp vpnv6 vpn-instance BLUE routing-table extcommunity-filter RT-QUERY
@@ -3650,8 +3655,8 @@ display bgp vpnv6 vpn-instance BLUE routing-table extcommunity-filter RT-QUERY w
 </pre></div>
 </div>
 </section>
-<section id="id17">
-<h3>查看 VPN 路径标签<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<section id="id18">
+<h3>查看 VPN 路径标签<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
 <p>使用 VPNv4 或 VPNv6 的 <code class="docutils literal notranslate"><span class="pre">routing-table</span> <span class="pre">label</span></code> 查看 BGP 路径携带的标签栈。<code class="docutils literal notranslate"><span class="pre">all</span></code> 按 Route Distinguisher 列出所有 VPN 路径，<code class="docutils literal notranslate"><span class="pre">vpn-instance</span></code> 限定在指定实例。如果本地路由已为 VPN 通告分配标签，可用 <code class="docutils literal notranslate"><span class="pre">all</span></code> 在通告 PE 上查看。标签栈按报文标签顺序显示，用 <code class="docutils literal notranslate"><span class="pre">/</span></code> 分隔多标签。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display bgp vpnv4 all routing-table label
 display bgp vpnv6 vpn-instance BLUE routing-table label
@@ -3668,8 +3673,8 @@ display bgp vpnv6 vpn-instance BLUE routing-table label
 </pre></div>
 </div>
 </section>
-<section id="id18">
-<h3>查询同一前缀的不同起源 AS<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<section id="id19">
+<h3>查询同一前缀的不同起源 AS<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
 <p>使用 <code class="docutils literal notranslate"><span class="pre">routing-table</span> <span class="pre">different-origin-as</span></code> 检查同一地址和掩码是否有多个起源 AS。AS_PATH 以有序 AS_SEQUENCE 结尾时，设备取该段最右侧的 AS 号。一个前缀有至少两个不同的已知起源时，设备列出该前缀下能判定起源的路径。邻居不同但起源相同的路径不会触发筛选。末段为 AS_SET 或联盟段，以及本地产生且 AS_PATH 为空的路径不参与比较。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display bgp routing-table different-origin-as
 display bgp ipv6 routing-table different-origin-as
@@ -3691,8 +3696,8 @@ display bgp vpnv6 vpn-instance BLUE routing-table different-origin-as
 <p><code class="docutils literal notranslate"><span class="pre">65300</span></code> 和 <code class="docutils literal notranslate"><span class="pre">65400</span></code> 是这两条路径的起源 AS。撤销第二条通告后，实测 <code class="docutils literal notranslate"><span class="pre">Total</span> <span class="pre">Number</span> <span class="pre">of</span> <span class="pre">Routes</span></code> 回到 <code class="docutils literal notranslate"><span class="pre">0</span></code>，剩余路径继续转发。诊断时可同时查询未筛选的前缀详情，确认设备到底收到多少条路径。</p>
 <p>在 VPN 的 <code class="docutils literal notranslate"><span class="pre">all</span></code> 查询中，同一前缀的比较范围限于同一个 RD。实测两条路径属于不同 RD 时，全局查询返回 0 条。两条路径仍导入同一 VPN 实例时，指定实例的查询按该实例路由表显示两条。</p>
 </section>
-<section id="id19">
-<h3>长时优雅重启<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<section id="id20">
+<h3>长时优雅重启<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
 <p>长时优雅重启 LLGR 允许协助端在普通优雅重启时间结束后，继续保留重启端的路由一段时间。被延长保留的路由带有 <code class="docutils literal notranslate"><span class="pre">LLGR_STALE</span></code> 团体。对端恢复会话时按照新的路由更新恢复，超时后清除仍未恢复的路由。</p>
 <p>在 BGP 进程视图执行 <code class="docutils literal notranslate"><span class="pre">graceful-restart</span> <span class="pre">timer</span> <span class="pre">long-lived-stale</span> <span class="pre">SECONDS</span></code>。范围为 1 至 16777215 秒，默认值为 0。普通 GR 需要在对端会话上有效。实测的双端 VortexROS 中，收到的对端值和本地进程值取较小值。有任一值为 0 时没有延长保留。设置或撤销计时不主动重置现有会话。如果现有会话没有协商动态能力，应在维护时让邻居重新建立，再检查有效时间。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display bgp peer 198.18.254.2 graceful-restart
@@ -3718,8 +3723,8 @@ display bgp ipv6 routing-table community 65535:6
 <p>当前版本的 VPNv4 和 VPNv6 邻居不协商 LLGR 保留时间。即使 BGP 邻居已建立，查询中这两个地址族的有效时间仍为 0。</p>
 <p>当前版本的 MPLS VPNv4 和 VPNv6 不会延长路由保留。即使为 BGP 进程配置了非零值，邻居详情中这两个地址族的 <code class="docutils literal notranslate"><span class="pre">Effective</span> <span class="pre">LLGR</span> <span class="pre">stale</span> <span class="pre">time</span></code> 仍为 <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">s</span></code>。</p>
 </section>
-<section id="id20">
-<h3>抑制反复变动的 BGP 路径<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<section id="id21">
+<h3>抑制反复变动的 BGP 路径<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
 <p>抖动抑制默认关闭。IPv4 和 IPv6 公网单播地址族可独立使用 <code class="docutils literal notranslate"><span class="pre">dampening</span></code>。反复撤销的路径累计惩罚分数。惩罚到达抑制门槛的路径暂时不参与选路，并在惩罚降至重用门槛后恢复。CFG 保存参数，实际抖动计数属于运行状态。</p>
 <p>在地址族视图使用 <code class="docutils literal notranslate"><span class="pre">dampening</span></code> 可接受设备默认参数。显式设置的最后一项 <code class="docutils literal notranslate"><span class="pre">max-suppress-time</span></code> 是分钟数。以下格式展示如何配置四个参数，案例中的低门槛用于隔离环境中验证抑制。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bgp 65201
@@ -3753,8 +3758,8 @@ display bgp ipv6 routing-table flap-info
 </pre></div>
 </div>
 </section>
-<section id="id21">
-<h3>本机路由优先级<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
+<section id="id22">
+<h3>本机路由优先级<a class="headerlink" href="#id22" title="Link to this heading"></a></h3>
 <p>在 IPv4 或 IPv6 单播地址族视图中使用 <code class="docutils literal notranslate"><span class="pre">preference</span> <span class="pre">EXTERNAL</span> <span class="pre">INTERNAL</span> <span class="pre">LOCAL</span></code>，依次设置 EBGP、IBGP 和本地产生的 BGP 路由优先级。每个数值范围为 1 至 255，缺省均为 254。优先级越小，本机路由表越优先选用该来源。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bgp 65201
  #
@@ -3767,7 +3772,8 @@ display bgp ipv6 routing-table flap-info
 </pre></div>
 </div>
 <p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span></code> 的 <code class="docutils literal notranslate"><span class="pre">Pre</span></code> 列和 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span> <span class="pre">&lt;目的地址&gt;</span></code> 的 <code class="docutils literal notranslate"><span class="pre">Preference</span></code> 字段验证。执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">preference</span></code> 恢复当前地址族的默认值。BGP 路径之间的优选继续按各项路径属性比较。</p>
-<p>以下为已学习的 IPv4 EBGP 和 IBGP 路由实测节选。两个前缀分别通过 Ethernet0 和 Ethernet1 学到。</p>
+<p>以下为已学习的 IPv4 EBGP 和 IBGP 路由实测节选。两个前缀分别通过 GE0/0/1 和 GE0/0/2 学到。</p>
+<p>本页实测节选保留旧版端口名。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
   192.0.2.242/32   BGP     41   0         D    198.18.242.2     Ethernet0       default
@@ -3777,13 +3783,13 @@ display bgp ipv6 routing-table flap-info
 <p>迁移 BGP 配置时，原生 FRR 可以在指定邻居的入策略中通过 <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">distance</span></code> 设置接收路由的本机管理距离，作用于该邻居和地址族。当前产品的三值 <code class="docutils literal notranslate"><span class="pre">preference</span></code> 按路由来源分类设置管理距离。地址族级 <code class="docutils literal notranslate"><span class="pre">preference</span> <span class="pre">route-policy</span></code> 与 FRR 原生命令属于不同的配置入口。</p>
 </section>
 </section>
-<section id="ebgp">
-<h2>静态 eBGP 路由服务器<a class="headerlink" href="#ebgp" title="Link to this heading"></a></h2>
+<section id="id23">
+<h2>静态 eBGP 路由服务器<a class="headerlink" href="#id23" title="Link to this heading"></a></h2>
 <p>路由服务器让交换网络上的路由器通过少量 BGP 会话互换路由。客户端之间直接转发，业务报文使用原始下一跳。服务器分别在 IPv4、IPv6 单播地址族下为静态 eBGP 邻居配置 <code class="docutils literal notranslate"><span class="pre">peer</span> <span class="pre">PEER</span> <span class="pre">route-server-client</span></code>。对端的 AS_PATH 保留原发布者的 AS。客户端应只对服务器会话配置 <code class="docutils literal notranslate"><span class="pre">peer</span> <span class="pre">PEER</span> <span class="pre">check-first-as</span> <span class="pre">disable</span></code>，允许接收由服务器转发的客户端 AS_PATH。</p>
 <p>静态对等组也可在单播地址族继承路由服务器角色。修改角色时邻接可能短时重建。三机配置、撤销和实测回显见<a class="reference internal" href="cases/static-route-server/"><span class="std std-doc">双栈静态 eBGP 路由服务器案例</span></a>。</p>
 </section>
-<section id="id22">
-<h2>动态邻居<a class="headerlink" href="#id22" title="Link to this heading"></a></h2>
+<section id="id24">
+<h2>动态邻居<a class="headerlink" href="#id24" title="Link to this heading"></a></h2>
 <p>公网 BGP 进程可用 <code class="docutils literal notranslate"><span class="pre">peer</span> <span class="pre">GROUP</span> <span class="pre">listen-net</span> <span class="pre">ADDRESS</span> <span class="pre">MASK-LENGTH</span></code> 接收指定来源网段的连接。监听端按前缀选择已配置的邻居组，发起端配置静态邻居。IPv4 支持点分掩码。不同组的监听前缀不能重叠。外部组使用固定的对端 AS。</p>
 <p><code class="docutils literal notranslate"><span class="pre">bgp</span> <span class="pre">dynamic-session-limit</span> <span class="pre">LIMIT</span></code> 设置 IPv4 和 IPv6 共享的会话上限，取值 1 至 65535，默认 100。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">group</span></code> 查已建立的动态成员和监听前缀，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">tcp-protection</span></code> 检查两个地址族的准入范围。撤销监听网段可能断开该网段的会话。参见<a class="reference internal" href="cases/dynamic-neighbors/"><span class="std std-doc">配置双栈动态 BGP 邻居</span></a>。</p>
 <section id="med-as-path">
@@ -3805,32 +3811,18 @@ display bgp ipv6 routing-table flap-info
 <p>使用各命令对应的 <code class="docutils literal notranslate"><span class="pre">undo</span></code> 撤销，提交后复查最佳路径及业务转发。</p>
 </section>
 </section>
-<section id="id23">
-<h2>注意事项<a class="headerlink" href="#id23" title="Link to this heading"></a></h2>
+<section id="id25">
+<h2>注意事项<a class="headerlink" href="#id25" title="Link to this heading"></a></h2>
 <p>会话已建立只表示 TCP/BGP 正常。还需检查指定地址族的前缀、策略效果和实际路径。共享密钥按设备保存。</p>
 <section id="section-operator-05-dynamic-routing-bgp-6">
-<span id="id24"></span><h3>验证与撤销<a class="headerlink" href="#section-operator-05-dynamic-routing-bgp-6" title="Link to this heading"></a></h3>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display bgp peer
-display bgp routing-table
-display bgp routing-table peer 10.0.0.2 received-routes
-display bgp vpnv4 vpn-instance BLUE routing-table
-display bgp tcp-protection verbose
-</pre></div>
-</div>
-<p>默认TCP保护只接受已经配置的BGP邻居源地址。需要关闭时：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bgp 64512
- undo default tcp-protected
-</pre></div>
-</div>
-<p>精确删除邻居或单项参数：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bgp 64512
- undo peer 10.0.0.2 route-policy RP-IN import
- undo peer 10.0.0.2 description
- undo peer 10.0.0.2
-undo bgp 64512
-commit
-</pre></div>
-</div>
+<span id="id26"></span><h3>验证与撤销<a class="headerlink" href="#section-operator-05-dynamic-routing-bgp-6" title="Link to this heading"></a></h3>
+<p>按<a class="reference internal" href="#section-operator-05-dynamic-routing-bgp-4"><span class="std std-ref">邻居和路由查询步骤</span></a>检查会话和收发的前缀。按需选择以下一项，提交后再核对结果。</p>
+<ul class="simple">
+<li><p>取消入方向策略绑定时，在原配置视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">peer</span> <span class="pre">10.0.0.2</span> <span class="pre">route-policy</span> <span class="pre">RP-IN</span> <span class="pre">import</span></code>。</p></li>
+<li><p>只删除描述时，在 BGP 视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">peer</span> <span class="pre">10.0.0.2</span> <span class="pre">description</span></code>。</p></li>
+<li><p>删除整个邻居时，在 BGP 视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">peer</span> <span class="pre">10.0.0.2</span></code>。该邻居的会话将中断。</p></li>
+</ul>
+<p>在 BGP 视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">default</span> <span class="pre">tcp-protected</span></code> 会关闭监听端口的邻居源地址限制。删除单个邻居无需关闭此保护。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-05-dynamic-routing-bgp">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
@@ -3855,6 +3847,14 @@ commit
 </div>
 <p>执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span> <span class="pre">extcommunity</span> <span class="pre">rt</span> <span class="pre">65253:253</span> <span class="pre">whole-match</span></code> 时，同场景只显示 2001:db8:254::1/128。此查询独立于进出方向策略，只影响回显。</p>
 </section>
+<section id="id27">
+<h2>邻居地址与 VPN 实例<a class="headerlink" href="#id27" title="Link to this heading"></a></h2>
+<p>对等体不能使用同一 VPN 实例内的本机接口地址。遇到冲突时请检查接口主地址、从地址及 LoopBack 地址。公网 <code class="docutils literal notranslate"><span class="pre">ipv4-family</span> <span class="pre">unicast</span></code> 只检查默认实例。其他 VPN 实例可以使用相同地址。</p>
+</section>
+<section id="id28">
+<h2>发布和汇总前缀<a class="headerlink" href="#id28" title="Link to this heading"></a></h2>
+<p>在公网或 VPN 实例的单播视图中，<code class="docutils literal notranslate"><span class="pre">network</span></code> 和 <code class="docutils literal notranslate"><span class="pre">aggregate</span></code> 使用当前地址族。IPv4 地址后可输入点分掩码或前缀长度，IPv6 地址后输入前缀长度。撤销时进入原地址族，使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">network</span></code> 或 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">aggregate</span></code> 指定同一前缀。</p>
+</section>
 </section>
 
 </div>
@@ -3863,6 +3863,7 @@ commit
     <ul>
 <li><a class="reference internal" href="#">BGP 与 MP-BGP</a><ul>
 <li><a class="reference internal" href="#section-operator-05-dynamic-routing-bgp-2">工作原理</a><ul>
+<li><a class="reference internal" href="#ebgp">eBGP 策略与路由聚合</a></li>
 <li><a class="reference internal" href="#id2">团体属性的通告</a></li>
 <li><a class="reference internal" href="#id3">按大团体筛选路由</a></li>
 <li><a class="reference internal" href="#id4">从会话到转发的处理层次</a></li>
@@ -3880,27 +3881,30 @@ commit
 <li><a class="reference internal" href="#id13">查询精确前缀及路径属性</a></li>
 <li><a class="reference internal" href="#as">允许入方向路径包含本地 AS</a></li>
 <li><a class="reference internal" href="#vpn">按地址族引入 VPN 缺省路由</a></li>
+<li><a class="reference internal" href="#id14">对应案例的当前版本回显</a></li>
 <li><a class="reference internal" href="#section-operator-05-dynamic-routing-bgp-5">聚合时选择性抑制明细</a></li>
-<li><a class="reference internal" href="#id15">配置和查询四字节 AS</a></li>
+<li><a class="reference internal" href="#id16">配置和查询四字节 AS</a></li>
 <li><a class="reference internal" href="#bgp">通告多个 BGP 路径</a></li>
-<li><a class="reference internal" href="#id16">按扩展团体检索 BGP 路径</a></li>
-<li><a class="reference internal" href="#id17">查看 VPN 路径标签</a></li>
-<li><a class="reference internal" href="#id18">查询同一前缀的不同起源 AS</a></li>
-<li><a class="reference internal" href="#id19">长时优雅重启</a></li>
-<li><a class="reference internal" href="#id20">抑制反复变动的 BGP 路径</a></li>
-<li><a class="reference internal" href="#id21">本机路由优先级</a></li>
+<li><a class="reference internal" href="#id17">按扩展团体检索 BGP 路径</a></li>
+<li><a class="reference internal" href="#id18">查看 VPN 路径标签</a></li>
+<li><a class="reference internal" href="#id19">查询同一前缀的不同起源 AS</a></li>
+<li><a class="reference internal" href="#id20">长时优雅重启</a></li>
+<li><a class="reference internal" href="#id21">抑制反复变动的 BGP 路径</a></li>
+<li><a class="reference internal" href="#id22">本机路由优先级</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#ebgp">静态 eBGP 路由服务器</a></li>
-<li><a class="reference internal" href="#id22">动态邻居</a><ul>
+<li><a class="reference internal" href="#id23">静态 eBGP 路由服务器</a></li>
+<li><a class="reference internal" href="#id24">动态邻居</a><ul>
 <li><a class="reference internal" href="#med-as-path">MED 与 AS_PATH 选路</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id23">注意事项</a><ul>
+<li><a class="reference internal" href="#id25">注意事项</a><ul>
 <li><a class="reference internal" href="#section-operator-05-dynamic-routing-bgp-6">验证与撤销</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#route-target-bgp">查询带指定 Route Target 的 BGP 路由</a></li>
+<li><a class="reference internal" href="#id27">邻居地址与 VPN 实例</a></li>
+<li><a class="reference internal" href="#id28">发布和汇总前缀</a></li>
 </ul>
 </li>
 </ul>

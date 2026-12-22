@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,19 +3274,19 @@
 <h1>桥域静态 ARP 与超时撤销<a class="headerlink" href="#arp" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="桥域静态 ARP 与超时撤销的设备互联" src="../../../../../_images/example-22.svg" /></p>
-<p>R1的Ethernet0连接终端A，Ethernet1连接终端B或服务器。R1已按<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活步骤</span></a>完成接口准备。两端使用Linux，下面的终端网卡名Ethernet0应按实际系统替换。地址、桥域与VPN须与既有业务分开。</p>
+<p><img alt="桥域静态 ARP 与超时撤销的设备互联" src="../../../../../_images/example-226.svg" /></p>
+<p>R1 的 GE0/0/1 连接终端 A，GE0/0/2 连接终端 B 或服务器。先按<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活步骤</span></a>准备 R1 的端口。将两台 Linux 终端命令中的 <code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code> 换成各自的网卡名。</p>
 </section>
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><strong>R1</strong>：在系统视图逐层录入后执行<code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>。确认实际业务后再<code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
+<p><strong>R1</strong> 在系统视图逐级录入配置，执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>，验证业务后再执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>enable switch
 bridge-domain 100
 #
-interface Ethernet0
+interface GE0/0/1
  bridge-domain 100
 #
-interface Ethernet1
+interface GE0/0/2
  bridge-domain 100
 #
 interface Vbdif100
@@ -3310,12 +3310,11 @@ sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </
 sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:10::22/64<span class="w"> </span>dev<span class="w"> </span>Ethernet0
 </pre></div>
 </div>
-<p>静态表项使用本例终端MAC：A为<code class="docutils literal notranslate"><span class="pre">5254-0056-0100</span></code>，B为<code class="docutils literal notranslate"><span class="pre">5254-0056-0101</span></code>。在实际终端用<code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">link</span> <span class="pre">show</span> <span class="pre">Ethernet0</span></code>查询MAC，并同步替换R1的静态配置，不能照抄一个不属于对端的MAC。</p>
-<p>静态 ARP 在该桥域内提供固定的 IPv4 与 MAC 映射。下面的对照先在终端 B 执行 <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">ip</span> <span class="pre">address</span> <span class="pre">del</span> <span class="pre">192.0.2.22/24</span> <span class="pre">dev</span> <span class="pre">Ethernet0</span></code>，让终端 B 暂停对该地址的 ARP 应答。终端 A 清除缓存并探测目标，核对实际学到的 MAC。撤销静态 ARP 后重复查询。</p>
+<p>本例中，终端 A 和 B 的 MAC 地址分别是 <code class="docutils literal notranslate"><span class="pre">5254-0056-0100</span></code> 和 <code class="docutils literal notranslate"><span class="pre">5254-0056-0101</span></code>。在各自的 Linux 终端执行 <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">link</span> <span class="pre">show</span> <span class="pre">Ethernet0</span></code>，用实际 MAC 地址替换 R1 静态表项中的示例值。</p>
+<p>静态 ARP 在该桥域内提供固定的 IPv4 与 MAC 映射。下面的对照先在终端 B 执行 <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">ip</span> <span class="pre">address</span> <span class="pre">del</span> <span class="pre">192.0.2.22/24</span> <span class="pre">dev</span> <span class="pre">Ethernet0</span></code>，让终端 B 暂停对该地址的 ARP 应答。终端 A 清除缓存并探测目标，核对实际学到的 MAC。在系统视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">arp</span> <span class="pre">static</span> <span class="pre">192.0.2.22</span> <span class="pre">5254-0056-0101</span> <span class="pre">bridge-domain</span> <span class="pre">100</span></code> 并提交，再清除终端 A 的缓存并重复查询。</p>
 </section>
 <section id="display">
 <h2>Display实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下结果对应上面的配置和端口；运行计数、采样时间及接口状态会随实际设备变化。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display arp static
 ARP Entry Types: D - Dynamic, S - Static, I - Interface, RD - Redirect
 AGE: Time since last update VLAN: VLAN or Bridge Domain
@@ -3332,30 +3331,23 @@ Redirect:0
 Vbdif100 current state : UP
 Line protocol current state : UP
 Description:
-VLAN Port,The Maximum Transmit Unit is 1500
+VLAN Port, The Maximum Transmit Unit is 1500 bytes
 Internet Address is 192.0.2.1/24
-IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is aac5-c0eb-d486
-Last physical up time   : 2026-11-29 12:07:47 UTC+00:00
-Last physical down time : -
+Hardware address : 42d7-5af8-e9f2
+Last physical up time   : 2026-12-22 11:40:09 UTC+00:00
 Physical is BVI
 VPN-Instance Name is default
 Bridge-domain: 100 (bvi)
-Current system time: 2026-11-29 12:08:00+00:00
-Current input rate 0 bits/sec, 0 packets/sec
-Current output rate 0 bits/sec, 0 packets/sec
-Last 300 seconds input rate -- bits/sec, -- packets/sec
-Last 300 seconds output rate -- bits/sec, -- packets/sec
+Current system time: 2026-12-22 11:40:15 UTC+00:00
+Current input rate 1119 bits/sec, 1 packets/sec
+Current output rate 1567 bits/sec, 1 packets/sec
 
-Input:  4 packets, 304 bytes
-Output: 6 packets, 612 bytes
-
-    Input bandwidth utilization  : --
-    Output bandwidth utilization : --
+Input:  30 packets, 2240 bytes
+Output: 16 packets, 1504 bytes
 
 Dataplane statistics:
   Detailed counters     : disabled
   Flow steering         : disabled
-  Dropped packets       : 7
   Punted packets        : 0
   Receive errors        : 0
   Transmit errors       : 0
@@ -3375,18 +3367,16 @@ Redirect:0
 </section>
 <section id="id3">
 <h2>实际业务验证<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>在R1或对应终端执行的查询与业务结果：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>192.0.2.22 dev Ethernet0 lladdr 52:54:00:56:01:01 REACHABLE
 </pre></div>
 </div>
-<p>在R1或对应终端执行的查询与业务结果：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>192.0.2.22 dev Ethernet0 FAILED
 </pre></div>
 </div>
 </section>
 <section id="id4">
 <h2>撤销与复查<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>用对应的<code class="docutils literal notranslate"><span class="pre">undo</span></code>命令撤销本例新增的功能配置并提交，重新查询相同对象及业务。删除桥域、VLAN或VPN之前，先解除接口和策略引用；不要删除仍被其他业务使用的对象。</p>
+<p>按配置的相反顺序，用 <code class="docutils literal notranslate"><span class="pre">undo</span></code> 撤销本例新增的配置并提交。</p>
 </section>
 </section>
 

@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3286,32 +3286,32 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>P1</p></td>
-<td><p>Ethernet0：10.201.12.1/24→P2</p></td>
+<td><p>GE0/0/1：10.201.12.1/24→P2</p></td>
 <td><p>10.255.0.1/32</p></td>
-<td><p>Ethernet7加入Eth-Trunk1；Ethernet6保留单归接入口</p></td>
+<td><p>GE0/0/8加入Eth-Trunk1；GE0/0/7保留单归接入口</p></td>
 </tr>
 <tr class="row-odd"><td><p>P2</p></td>
-<td><p>Ethernet0：10.201.12.2/24；Ethernet1：10.201.23.2/24；Ethernet8：10.201.24.2/24</p></td>
+<td><p>GE0/0/1：10.201.12.2/24；GE0/0/2：10.201.23.2/24；GE0/0/9：10.201.24.2/24</p></td>
 <td><p>10.255.0.2/32</p></td>
-<td><p>Ethernet7加入Eth-Trunk1</p></td>
+<td><p>GE0/0/8加入Eth-Trunk1</p></td>
 </tr>
 <tr class="row-even"><td><p>P3</p></td>
-<td><p>Ethernet0：10.201.23.3/24→P2</p></td>
+<td><p>GE0/0/1：10.201.23.3/24→P2</p></td>
 <td><p>10.255.0.3/32</p></td>
-<td><p>Ethernet3连接H3</p></td>
+<td><p>GE0/0/4连接H3</p></td>
 </tr>
 <tr class="row-odd"><td><p>P4 RR</p></td>
-<td><p>Ethernet0：10.201.24.4/24→P2</p></td>
+<td><p>GE0/0/1：10.201.24.4/24→P2</p></td>
 <td><p>10.255.0.4/32</p></td>
 <td><p>无客户接入</p></td>
 </tr>
 <tr class="row-even"><td><p>CE</p></td>
-<td><p>Ethernet0→P1 Ethernet7；Ethernet1→P2 Ethernet7</p></td>
+<td><p>Ethernet0→P1 GE0/0/8；Ethernet1→P2 GE0/0/8</p></td>
 <td><p>Eth-Trunk1：192.0.2.12/24</p></td>
 <td><p>MAC0200-0000-1212</p></td>
 </tr>
 <tr class="row-odd"><td><p>H3</p></td>
-<td><p>Ethernet0→P3 Ethernet3</p></td>
+<td><p>Ethernet0→P3 GE0/0/4</p></td>
 <td><p>192.0.2.3/24</p></td>
 <td><p>单归终端</p></td>
 </tr>
@@ -3356,27 +3356,27 @@ interface Eth-Trunk1
  port trunk pvid vlan 101
  port trunk allow-pass vlan 101
 #
-interface Ethernet4
+interface GE0/0/5
 #
-interface Ethernet5
+interface GE0/0/6
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.201.12.1 255.255.255.0
 #
-interface Ethernet6
+interface GE0/0/7
  portswitch
  port link-type trunk
  port trunk pvid vlan 101
  port trunk allow-pass vlan 101 to 102
 #
-interface Ethernet7
+interface GE0/0/8
  eth-trunk 1
 #
-interface Ethernet1
+interface GE0/0/2
 #
-interface Ethernet2
+interface GE0/0/3
 #
-interface Ethernet3
+interface GE0/0/4
 #
 interface LoopBack0
  ip address 10.255.0.1 255.255.255.255
@@ -3431,27 +3431,27 @@ interface Eth-Trunk1
  port trunk pvid vlan 101
  port trunk allow-pass vlan 101
 #
-interface Ethernet4
+interface GE0/0/5
 #
-interface Ethernet5
+interface GE0/0/6
 #
-interface Ethernet6
+interface GE0/0/7
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.201.12.2 255.255.255.0
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 10.201.23.2 255.255.255.0
 #
-interface Ethernet8
+interface GE0/0/9
  ip address 10.201.24.2 255.255.255.0
 #
-interface Ethernet7
+interface GE0/0/8
  eth-trunk 1
 #
-interface Ethernet2
+interface GE0/0/3
 #
-interface Ethernet3
+interface GE0/0/4
 #
 interface LoopBack0
  ip address 10.255.0.2 255.255.255.255
@@ -3503,18 +3503,18 @@ bridge-domain 102
   vpn-target 65000:5020 export-extcommunity
   vpn-target 65000:5020 import-extcommunity
 #
-interface Ethernet2
+interface GE0/0/3
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.201.23.3 255.255.255.0
 #
-interface Ethernet3
+interface GE0/0/4
  portswitch
  port link-type trunk
  port trunk pvid vlan 101
  port trunk allow-pass vlan 101 to 102
 #
-interface Ethernet1
+interface GE0/0/2
 #
 interface LoopBack0
  ip address 10.255.0.3 255.255.255.255
@@ -3610,7 +3610,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </spa
 sudo<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">198</span>.18.2.3/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0.102
 </pre></div>
 </div>
-<p><strong>H1（Linux）</strong>：保留P1 Ethernet6上的单归终端及另一个普通VLAN。本例的多归属业务探测使用VLAN101。</p>
+<p><strong>H1（Linux）</strong>：保留P1 GE0/0/7上的单归终端及另一个普通VLAN。本例的多归属业务探测使用VLAN101。</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
 sudo<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.1/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0
 sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>link<span class="w"> </span>Ethernet0<span class="w"> </span>name<span class="w"> </span>Ethernet0.102<span class="w"> </span><span class="nb">type</span><span class="w"> </span>vlan<span class="w"> </span>id<span class="w"> </span><span class="m">102</span>
@@ -3622,7 +3622,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </spa
 </section>
 <section id="display">
 <h2>初始 Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下采集于当前版本的上述拓扑。只整理物理端口显示名；ESI、DF角色、MAC和下一跳保留原值。</p>
+<p>以下为本例的历史回显，物理端口名已按拓扑图整理。</p>
 <p><strong>P1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp evpn peer
  BGP local router ID : 10.255.0.1
@@ -3721,7 +3721,7 @@ Total items displayed = 6
 <section id="id3">
 <h2>成员故障与恢复<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>先在P1关闭接入成员，再在CE上关闭连接P1的对应口。后者用于明确只保留CE到P2的可用物理路径。</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet7
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/8
  shutdown
 #
 return
@@ -3796,7 +3796,7 @@ PING 192.0.2.3 (192.0.2.3) 56(84) bytes of data.
 rtt min/avg/max/mdev = 13.428/17.055/18.978/2.566 ms
 </pre></div>
 </div>
-<p>恢复时在 P1 Ethernet7 下执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">shutdown</span></code> 并提交，在 CE 上执行 <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">ip</span> <span class="pre">link</span> <span class="pre">set</span> <span class="pre">Ethernet0</span> <span class="pre">up</span></code>。重新查询 Type-1、Type-4 和 ES 状态，并从 CE 发流确认恢复。本例在 P2 成员链路故障和两台 PE 分别重启 VPP 后，也按这三项确认了恢复。</p>
+<p>恢复时在 P1 GE0/0/8 下执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">shutdown</span></code> 并提交，在 CE 上执行 <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">ip</span> <span class="pre">link</span> <span class="pre">set</span> <span class="pre">Ethernet0</span> <span class="pre">up</span></code>。重新查询 Type-1、Type-4 和 ES 状态，并从 CE 发流确认恢复。本例在 P2 成员链路故障和两台 PE 分别重启 VPP 后，也按这三项确认了恢复。</p>
 </section>
 </section>
 <section id="id5">

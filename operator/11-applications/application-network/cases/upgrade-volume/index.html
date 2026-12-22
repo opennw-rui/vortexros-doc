@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3275,11 +3275,11 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="原生 Docker 命名卷跨系统升级与回退" src="../../../../../_images/upgrade-volume.svg" /></p>
-<p>通过独立 Console 操作 R1。业务对端与 R1 Ethernet0 直连，升级前后用双栈探测核对网络；容器本身使用 --network none，卷的持久化不依赖 NAT 或 DNS。R1 Ethernet0 为 198.19.70.1/24、2001:db8:70::1/64；对端为 .2 / ::2。</p>
+<p>通过独立 Console 操作 R1。业务对端与 R1 GE0/0/1 直连，升级前后用双栈探测核对网络；容器本身使用 --network none，卷的持久化不依赖 NAT 或 DNS。R1 GE0/0/1 为 198.19.70.1/24、2001:db8:70::1/64；对端为 .2 / ::2。</p>
 </section>
 <section id="id2">
 <h2>完整配置与操作<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 198.19.70.1 24
  ipv6 enable
  ipv6 address 2001:db8:70::1 64

@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,12 +3274,12 @@
 <h1>双栈路由详情与统计<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
 <h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><img alt="R1 与 R2 通过 Ethernet0 建立双栈、双级别邻接" src="../../../../../_images/route-detail-statistics.svg" /></p>
-<p>两台设备的 Ethernet0 直连，使用同一区域、不同 System ID。两端发布 IPv4 环回到 Level-2，发布 IPv6 环回到 Level-1。链路成本为 10，环回引入成本分别为 37 和 49。</p>
+<p><img alt="R1 与 R2 通过 GE0/0/1 建立双栈、双级别邻接" src="../../../../../_images/route-detail-statistics.svg" /></p>
+<p>两台设备的 GE0/0/1 直连，使用同一区域、不同 System ID。两端发布 IPv4 环回到 Level-2，发布 IPv6 环回到 Level-1。链路成本为 10，环回引入成本分别为 37 和 49。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>设备</p></th>
-<th class="head"><p>Ethernet0</p></th>
+<th class="head"><p>GE0/0/1</p></th>
 <th class="head"><p>环回接口</p></th>
 <th class="head"><p>IPv4 环回</p></th>
 <th class="head"><p>IPv6 环回</p></th>
@@ -3311,7 +3311,7 @@
  import-route direct cost 37 level-2
  ipv6 import-route direct cost 49 level-1
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.246.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:246::1 64
@@ -3333,7 +3333,7 @@ return
  import-route direct cost 37 level-2
  ipv6 import-route direct cost 49 level-1
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.246.2 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:246::2 64
@@ -3362,51 +3362,62 @@ ping ipv6 -c 3 2001:db8:246:1::1
 </div>
 <section id="id5">
 <h3>实测回显<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
-<p>R2 的 IPv4 目标只出现在 Level-2，IPv6 目标在 Level-1 使用链路本地下一跳。两条路径均通过 Ethernet0。</p>
+<p>R2 的 IPv4 目标只出现在 Level-2，IPv6 目标在 Level-1 使用链路本地下一跳。两条路径均通过 GE0/0/1。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display isis 1 route ipv4 192.0.2.246 255.255.255.255 level-2 verbose
-Route information for ISIS(1)
+                         Route information for ISIS(1)
                          -------------------------------
                          ISIS(IPv4) Level-2 Forwarding Table
 
  Destination : 192.0.2.246/32
  Cost        : 47
  NextHop     : 198.18.246.1
- Interface   : Ethernet0
+ Interface   : GE0/0/1
  MPLS labels : -
  Total Prefixes: 1
  Next-hop Paths: 1
 
 &lt;VortexROS&gt; display isis 1 route ipv6 2001:db8:246:1::1 128 level-1 verbose
-Route information for ISIS(1)
+                         Route information for ISIS(1)
                          -------------------------------
                          ISIS(IPv6) Level-1 Forwarding Table
 
  Destination : 2001:db8:246:1::1/128
  Cost        : 59
- NextHop     : fe80::5054:ff:fe56:0
- Interface   : Ethernet0
+ NextHop     : fe80::5054:ff:fe42:1000
+ Interface   : GE0/0/1
  MPLS labels : -
  Total Prefixes: 1
  Next-hop Paths: 1
 
 &lt;VortexROS&gt; display isis 1 route ipv6 level-1 statistics
-Route information for ISIS(1)
+                         Route information for ISIS(1)
                          -------------------------------
                          ISIS(IPv6) Level-1 Forwarding Table
  Total Prefixes: 3
  Next-hop Paths: 1
 </pre></div>
 </div>
-<p>两个目的的探测均收到 3 个应答。以下是 R2 的报文统计节选，Level-1 和 Level-2 均有收发记录。</p>
+<p>原案例中，两个目的的探测各收到 3 个应答。以下是当前版本 R2 的报文统计。分别核对 Level-1 和 Level-2 的收发记录。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display isis 1 statistics
 IS-IS(1) Protocol Statistics
  VPN-Instance: Public
 
  Area NET: 49.0246.0000.0000.0242.00
  Packet Type            Sent     Received
- Level-1 IIH              34           33
- Level-2 IIH              34           34
- P2P IIH                   0            0
+ Level-1 IIH              23           22
+ Level-2 IIH              23           22
+ P2P IIH                   0            2
+ Level-1 LSP               3            2
+ Level-2 LSP               4            2
+ Level-1 CSNP              5            0
+ Level-2 CSNP              5            0
+ Level-1 PSNP              0            1
+ Level-2 PSNP              0            1
+ LSP retransmissions: 0
+
+ Level      LSP regenerated   LSP purged      SPF status
+ Level-1                  2            0      no pending
+ Level-2                  2            0      no pending
 </pre></div>
 </div>
 </section>

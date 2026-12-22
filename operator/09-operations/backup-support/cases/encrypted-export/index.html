@@ -23,7 +23,7 @@
     <link rel="index" title="索引" href="../../../../../genindex/" />
     <link rel="search" title="搜索" href="../../../../../search/" />
     <link rel="next" title="直连网络的 Tracert 与 MTR" href="../../../network-tools/cases/tracert-mtr/" />
-    <link rel="prev" title="调整 DPDK 队列并核对失败回退" href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/" /> 
+    <link rel="prev" title="调整 DPDK 描述符并检查双向转发" href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,12 +3274,12 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="管理终端与 EDGE-01" src="../../../../../_images/encrypted-export.svg" /></p>
-<p>管理终端为 Linux，Ethernet0 使用 192.0.2.2/24；EDGE-01 的 Ethernet0 为 192.0.2.1/24。使用当前版本、已有的 Level 3 管理员 vortexros 和独立 Console。备份读取已经选定并保存的启动配置，先按需执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">startup</span></code> 核对文件。</p>
+<p>管理终端为 Linux，Ethernet0 使用 192.0.2.2/24；EDGE-01 的 GE0/0/1 为 192.0.2.1/24。使用当前版本、已有的 Level 3 管理员 vortexros 和独立 Console。备份读取已经选定并保存的启动配置，先按需执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">startup</span></code> 核对文件。</p>
 </section>
 <section id="id2">
 <h2>完整服务配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>本例只需要 SCP，不要求开启 STelnet。沿用安装时设置的管理员密码，不在手册中放真实凭据。</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 192.0.2.1 255.255.255.0</span>
 <span class="c1">#</span>
 <span class="na">aaa</span>
@@ -3392,7 +3392,7 @@ license/device.identity
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/" class="btn btn-neutral float-left" title="调整 DPDK 队列并核对失败回退" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/" class="btn btn-neutral float-left" title="调整 DPDK 描述符并检查双向转发" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
         <a href="../../../network-tools/cases/tracert-mtr/" class="btn btn-neutral float-right" title="直连网络的 Tracert 与 MTR" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

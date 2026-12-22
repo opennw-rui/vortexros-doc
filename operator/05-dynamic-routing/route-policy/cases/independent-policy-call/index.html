@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3272,7 +3272,7 @@
   <div class="manual-document-body">
   <section id="bgp">
 <h1>使用独立策略筛选 BGP 入方向路由<a class="headerlink" href="#bgp" title="Link to this heading"></a></h1>
-<p>R2 通告两个环回前缀。R3 的入策略统一设置 MED，再调用另一份策略决定接收哪个前缀并设置本地优先级。两台设备的 Ethernet1 直接相连。示例地址用于隔离的测试网络。</p>
+<p>R2 通告两个环回前缀。R3 的入策略统一设置 MED，再调用另一份策略决定接收哪个前缀并设置本地优先级。两台设备的 GE0/0/2 直接相连。示例地址用于隔离的测试网络。</p>
 <p><img alt="调用子策略的 eBGP 入向过滤" src="../../../../../_images/independent-policy-call.svg" /></p>
 <table class="docutils align-default">
 <thead>
@@ -3294,7 +3294,7 @@
 </table>
 <section id="r2">
 <h2>配置 R2<a class="headerlink" href="#r2" title="Link to this heading"></a></h2>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet1</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/2</span>
 <span class="w"> </span><span class="na">ip address 198.18.227.1 255.255.255.252</span>
 <span class="c1">#</span>
 <span class="na">interface LoopBack227</span>
@@ -3318,7 +3318,7 @@
 </section>
 <section id="r3">
 <h2>配置 R3<a class="headerlink" href="#r3" title="Link to this heading"></a></h2>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet1</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/2</span>
 <span class="w"> </span><span class="na">ip address 198.18.227.2 255.255.255.252</span>
 <span class="c1">#</span>
 <span class="na">ip ip-prefix QA-A14-BLOCK index 10 permit 198.19.227.11 32</span>

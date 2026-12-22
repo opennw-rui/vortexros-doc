@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3288,15 +3288,15 @@
 <tbody>
 <tr class="row-even"><td><p>R1</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">192.0.2.240/32</span></code></p></td>
-<td><p>Ethernet0 <code class="docutils literal notranslate"><span class="pre">198.18.240.1/30</span></code>，Ethernet1 <code class="docutils literal notranslate"><span class="pre">198.18.240.5/30</span></code></p></td>
+<td><p>GE0/0/1 <code class="docutils literal notranslate"><span class="pre">198.18.240.1/30</span></code>，GE0/0/2 <code class="docutils literal notranslate"><span class="pre">198.18.240.5/30</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>R2</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">192.0.2.241/32</span></code></p></td>
-<td><p>Ethernet0 <code class="docutils literal notranslate"><span class="pre">198.18.240.2/30</span></code></p></td>
+<td><p>GE0/0/1 <code class="docutils literal notranslate"><span class="pre">198.18.240.2/30</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>R3</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">192.0.2.242/32</span></code></p></td>
-<td><p>Ethernet0 <code class="docutils literal notranslate"><span class="pre">198.18.240.6/30</span></code></p></td>
+<td><p>GE0/0/1 <code class="docutils literal notranslate"><span class="pre">198.18.240.6/30</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -3316,14 +3316,14 @@ interface LoopBack240
  ip address 192.0.2.240 255.255.255.255
  ospf enable 1 area 0.0.0.0
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.240.1 255.255.255.252
  mpls
  mpls te
  ospf enable 1 area 0.0.0.0
  ospf network-type p2p
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.240.5 255.255.255.252
  mpls
  mpls te
@@ -3346,7 +3346,7 @@ interface LoopBack240
  ip address 192.0.2.241 255.255.255.255
  ospf enable 1 area 0.0.0.0
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.240.2 255.255.255.252
  mpls
  mpls te
@@ -3369,7 +3369,7 @@ interface LoopBack240
  ip address 192.0.2.242 255.255.255.255
  ospf enable 1 area 0.0.0.0
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.240.6 255.255.255.252
  mpls
  mpls te

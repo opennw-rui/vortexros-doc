@@ -566,7 +566,7 @@
   
   
   
-<a href="../../operator/04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../operator/04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3282,13 +3282,14 @@
 <span id="id3"></span><h2>配置与验证<a class="headerlink" href="#section-installation-06-first-start-3" title="Link to this heading"></a></h2>
 <section id="section-installation-06-first-start-4">
 <span id="id4"></span><h3>拓扑<a class="headerlink" href="#section-installation-06-first-start-4" title="Link to this heading"></a></h3>
-<p><img alt="本地 Console → 已安装设备的管理接口 → 远端网关和终端" src="../../_images/cases5.svg" /></p>
+<p><img alt="本地 Console → 已安装设备的管理接口 → 远端网关和终端" src="../../_images/cases12.svg" /></p>
 </section>
 <section id="case-conditions-installation-06-first-start">
 <span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-installation-06-first-start" title="Link to this heading"></a></h3>
 <p>从系统盘启动后，在 Console 用安装时设置的 <code class="docutils literal notranslate"><span class="pre">vortexros</span></code> 账户和密码登录。先核对启动镜像、保存配置和已加载接口。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display version
 &lt;VortexROS&gt; display startup
+&lt;VortexROS&gt; display dataplane interface mapping
 &lt;VortexROS&gt; display interface brief
 &lt;VortexROS&gt; display ip interface brief
 &lt;VortexROS&gt; display current-configuration
@@ -3297,8 +3298,8 @@
 </section>
 <section id="section-installation-06-first-start-5">
 <span id="id6"></span><h3>配置步骤<a class="headerlink" href="#section-installation-06-first-start-5" title="Link to this heading"></a></h3>
-<p>示例使用 Ethernet0 连接管理网络，网关为 192.0.2.1。请替换为实际接口、地址和网关。从 Console 进入系统视图并录入下列配置，最后提交。</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<p>先从映射表中找到管理网线连接的端口。如果安装时跳过了网卡分配，先用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interfaces</span> <span class="pre">topological</span></code> 查找网卡，再按<a class="reference internal" href="../05-vpp-startup/"><span class="std std-doc">配置和激活数据面</span></a>完成端口分配。本例使用 GE0/0/1 连接管理网络，网关为 192.0.2.1。请替换为实际接口、地址和网关。从 Console 进入系统视图并录入下列配置，最后提交。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
 #
 ip route-static 0.0.0.0 0.0.0.0 192.0.2.1
@@ -3314,7 +3315,7 @@ display ip routing-table protocol static
 ping 192.0.2.1
 </pre></div>
 </div>
-<p>核对 Ethernet0 的地址和状态，再确认路由表中有默认路由且网关能应答。需要远程管理时，按 <a class="reference internal" href="../../operator/02-system-services/stelnet/"><span class="std std-doc">STelnet 与 VTY</span></a> 配置并实际登录验证。通过后执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。首次恢复出厂或以空配置启动时，按 Console 提示更改初始口令。</p>
+<p>核对 GE0/0/1 的地址和状态，再确认路由表中有默认路由且网关能应答。需要远程管理时，按 <a class="reference internal" href="../../operator/02-system-services/stelnet/"><span class="std std-doc">STelnet 与 VTY</span></a> 配置并实际登录验证。通过后执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。首次恢复出厂或以空配置启动时，按 Console 提示更改初始口令。</p>
 <p><a class="reference internal" href="../../operator/01-cli/"><span class="std std-doc">配置与保存</span></a> · <a class="reference internal" href="../../operator/02-system-services/"><span class="std std-doc">AAA、SSH 与 VTY</span></a></p>
 <p><span id="observed"></span></p>
 </section>

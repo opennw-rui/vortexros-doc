@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,8 +3274,8 @@
 <h1>按区域、发布者和类型查询 OSPFv3 LSDB<a class="headerlink" href="#ospfv3-lsdb" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="两台路由器通过 Ethernet0 建立点对点邻接" src="../../../../../_images/lsdb-selectors.svg" /></p>
-<p>两台设备的 Ethernet0 使用三层模式，在 Area 0 建立点对点邻接。两端各有一个参加 OSPFv3 的环回接口。默认 VPN 使用进程 1。Router ID 是协议的 32 位标识，与 IPv6 地址分别配置。</p>
+<p><img alt="两台路由器通过 GE0/0/1 建立点对点邻接" src="../../../../../_images/lsdb-selectors.svg" /></p>
+<p>两台设备的 GE0/0/1 使用三层模式，在 Area 0 建立点对点邻接。两端各有一个参加 OSPFv3 的环回接口。默认 VPN 使用进程 1。Router ID 是协议的 32 位标识，与 IPv6 地址分别配置。</p>
 </section>
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -3284,7 +3284,7 @@
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ospfv3 1</span>
 <span class="w"> </span><span class="na">router-id 73.0.0.1</span>
 <span class="c1">#</span>
-<span class="na">interface Ethernet0</span>
+<span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ipv6 enable</span>
 <span class="w"> </span><span class="na">ipv6 address 2001</span><span class="o">:</span><span class="s">db8:220::1 64</span>
 <span class="w"> </span><span class="na">ospfv3 1 area 0</span>
@@ -3302,7 +3302,7 @@
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ospfv3 1</span>
 <span class="w"> </span><span class="na">router-id 73.0.0.2</span>
 <span class="c1">#</span>
-<span class="na">interface Ethernet0</span>
+<span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ipv6 enable</span>
 <span class="w"> </span><span class="na">ipv6 address 2001</span><span class="o">:</span><span class="s">db8:220::fe 64</span>
 <span class="w"> </span><span class="na">ospfv3 1 area 0</span>
@@ -3361,7 +3361,7 @@ rtt min/avg/max/mdev = 0.840/1.059/1.426/0.260 ms
 </section>
 <section id="id4">
 <h2>撤销与注意事项<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>LSDB 查询只读，无需执行 undo。撤销本例协议时，在 Ethernet0 和 LoopBack248 下执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospfv3</span> <span class="pre">1</span> <span class="pre">area</span> <span class="pre">0</span></code>，提交后复查邻居和远端前缀；若进程没有其他业务，再在系统视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospfv3</span> <span class="pre">1</span></code>。保留被其他业务引用的接口和地址。</p>
+<p>LSDB 查询只读，无需执行 undo。撤销本例协议时，在 GE0/0/1 和 LoopBack248 下执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospfv3</span> <span class="pre">1</span> <span class="pre">area</span> <span class="pre">0</span></code>，提交后复查邻居和远端前缀；若进程没有其他业务，再在系统视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospfv3</span> <span class="pre">1</span></code>。保留被其他业务引用的接口和地址。</p>
 <p><code class="docutils literal notranslate"><span class="pre">external</span></code> 选择 AS 作用域的外部 LSA，不与 area 组合。<code class="docutils literal notranslate"><span class="pre">nssa</span></code> 选择区域作用域的 Type-7；两者用途不同。Link State ID 是 IPv4 格式的标识，不能填 IPv6 目的地址。实测两轮查询均区分命中、排除和空结果，帮助与 Tab 也按相同作用域选择后续参数。</p>
 </section>
 </section>

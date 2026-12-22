@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,28 +3274,28 @@
 <p><span id="principles"></span></p>
 <section id="section-operator-06-tunnels-wireguard-2">
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-06-tunnels-wireguard-2" title="Link to this heading"></a></h2>
-<p>公钥标识对端，Allowed IPs 约束哪些内层地址允许与该对端关联。外层端点和底层路由负责送达加密 UDP。最近握手、有效内层地址和实际转发需要分别确认。</p>
+<p>公钥标识对端，Allowed IPs 约束哪些内层地址允许与该对端关联。外层端点和底层路由负责送达加密 UDP。</p>
 <p>隧道用本机私钥标识自己，按对端公钥分别建立会话。目的地址属于多个允许前缀时，使用最长的匹配前缀选择 peer。显式配置外层源地址时，该地址须属于指定的底层路由表。</p>
-<p>PHY up 要求 profile 和密钥就绪且隧道已启用，Protocol up 还需要有效的内层地址。检查单个 peer 是否已经握手时，查看其握手时间及收发计数。</p>
+<p>隧道已启用且 WireGuard Profile 和密钥就绪时，<code class="docutils literal notranslate"><span class="pre">PHY</span></code> 可显示 <code class="docutils literal notranslate"><span class="pre">up</span></code>。协议状态还取决于内层地址。<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">wireguard</span> <span class="pre">peer</span></code> 显示对端配置，未提供最近握手时间或每个对端的收发计数。</p>
 <p><span id="examples"></span></p>
 </section>
 <section id="section-operator-06-tunnels-wireguard-3">
 <span id="id2"></span><h2>配置与验证<a class="headerlink" href="#section-operator-06-tunnels-wireguard-3" title="Link to this heading"></a></h2>
 <section id="case-conditions-06-tunnels-wireguard">
 <span id="id3"></span><h3>配置条件<a class="headerlink" href="#case-conditions-06-tunnels-wireguard" title="Link to this heading"></a></h3>
-<p>交换公钥，规划内层地址、外层路由及监听 UDP 端口。准备每端独立生成的私钥。</p>
-<p>交换两端公钥，规划底层 VPN、业务前缀及 UDP 端口。配置备份可能含有密钥，按凭据保护。</p>
+<p>两端分别生成私钥，只交换公钥。提前规划内层地址、业务前缀、底层 VPN、外层路由及 UDP 端口。配置备份可能含有密钥，按凭据保护。</p>
 <p><a class="reference internal" href="../../../examples/06-tunnels-wireguard/"><span class="std std-doc">查看配置案例</span></a>：拓扑、完整配置、Display 实测结果与撤销步骤。</p>
 <p id="case-verification-06-tunnels-wireguard"><a class="reference internal" href="cases/rotate-peer-key/"><span class="std std-doc">更换一个 WireGuard 对端的密钥</span></a>说明两条隧道同时运行时如何更换密钥。案例也给出双栈检查和回退步骤。</p>
 </section>
 <section id="id4">
 <h3>通用验证<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display wireguard interface
+display wireguard peer
 display interface Tunnel 10
 display ip routing-table
 </pre></div>
 </div>
-<p>确认对端握手、收发计数和业务路径。分别验证隧道地址与远端业务网段。</p>
+<p>先用 <code class="docutils literal notranslate"><span class="pre">Profile</span></code> 核对隧道绑定的配置，再按 <code class="docutils literal notranslate"><span class="pre">Peer</span></code> 核对 <code class="docutils literal notranslate"><span class="pre">Destination</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Allowed-IP</span></code>。分别探测隧道地址和远端业务网段，对照探测前后 Tunnel10 的 <code class="docutils literal notranslate"><span class="pre">Input</span></code>、<code class="docutils literal notranslate"><span class="pre">Output</span></code> 计数。</p>
 <p><span id="observed"></span></p>
 </section>
 <section id="mtu">
@@ -3306,7 +3306,7 @@ display ip routing-table
 </section>
 <section id="section-operator-06-tunnels-wireguard-4">
 <span id="id5"></span><h2>注意事项<a class="headerlink" href="#section-operator-06-tunnels-wireguard-4" title="Link to this heading"></a></h2>
-<p>仅交换公钥。若响应侧没有固定的 peer 目的地址，应配置固定监听端口。自动源的路径变化后复查握手时间。</p>
+<p>响应侧没有固定的对端目的地址时，应配置固定监听端口。自动选源的路径变化后，重新检查底层路由和双向连通性。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#principles">功能特性</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>

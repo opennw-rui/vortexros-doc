@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3273,13 +3273,13 @@
 <h1>分别开放 STelnet 与 SCP<a class="headerlink" href="#stelnet-scp" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="管理终端经 R1 的 Ethernet0 连接 SSH 端口 22" src="../../../../../_images/service-access.svg" /></p>
-<p>R1 的 Ethernet0 提供三层管理接入。示例用 <code class="docutils literal notranslate"><span class="pre">192.0.2.1/24</span></code>，管理终端用 <code class="docutils literal notranslate"><span class="pre">192.0.2.2/24</span></code>。通过独立 Console 执行配置，留出关闭两个远程服务时的管理入口。R1 上的 <code class="docutils literal notranslate"><span class="pre">qatransfer</span></code> 为本例的文件传输账户。</p>
+<p><img alt="管理终端经 R1 的 GE0/0/1 连接 SSH 端口 22" src="../../../../../_images/service-access.svg" /></p>
+<p>R1 的 GE0/0/1 提供三层管理接入。示例用 <code class="docutils literal notranslate"><span class="pre">192.0.2.1/24</span></code>，管理终端用 <code class="docutils literal notranslate"><span class="pre">192.0.2.2/24</span></code>。通过独立 Console 执行配置，留出关闭两个远程服务时的管理入口。R1 上的 <code class="docutils literal notranslate"><span class="pre">qatransfer</span></code> 为本例的文件传输账户。</p>
 </section>
 <section id="id2">
 <h2>配置设备和终端<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>从 Console 进入系统视图，配置管理接口。若该口已有管理地址，保留原地址并用其完成验证。</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
 return

@@ -23,7 +23,7 @@
     <link rel="index" title="索引" href="../../../../../genindex/" />
     <link rel="search" title="搜索" href="../../../../../search/" />
     <link rel="next" title="两个 VPN 使用重叠地址并保持隔离" href="../../../vpn-instance/cases/overlapping-addresses/" />
-    <link rel="prev" title="普通静态路由与路由组共同提供两条下一跳" href="../example-3/" /> 
+    <link rel="prev" title="核对普通静态路由与路由组的同前缀选路" href="../example-3/" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -566,7 +566,7 @@
   
   
   
-<a href="../example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3281,10 +3281,10 @@
  ipv4-family
 #
 interface LoopBack10
- ip binding vpn-instance BLUE
+ ip bind vpn BLUE
  ip address 198.18.10.1 255.255.255.255
 #
-route-static group name EDGE
+route-static group EDGE
  route 198.18.7.0/24
 #
 ip route-static group vpn-instance BLUE EDGE LoopBack10
@@ -3296,19 +3296,33 @@ return
 </section>
 <section id="id2">
 <h2>查看路径与安装结果<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>两条模板路径均已应用。设备报告一条未解析路径，路由组显示为 partial。查看 Failed route 字段确认未解析的 VPN 和接口，再在目标 VPN 中查看实际安装的路径。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display route-static group name EDGE verbose
-Group            AF   Members Bind Config  Apply Install  Fail State
-EDGE             IPv4       1    2      2      2       -     1 partial
-  Members: manual 1  external 0  effective 1
-  Running generation: 2  Last sample: -
+<p>两条绑定均已应用，只有一条路径可用。路由组状态为 <code class="docutils literal notranslate"><span class="pre">partial</span></code>，<code class="docutils literal notranslate"><span class="pre">Installed</span></code> 显示为 <code class="docutils literal notranslate"><span class="pre">-</span></code>。查看 <code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">route</span></code> 字段确认未解析的 VPN 和接口，再在目标 VPN 中查看实际安装的路径。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display route-static group EDGE verbose
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Group         : EDGE
+Address family: IPv4
+Description   : -
+State         : partial
+
+Manual members   : 1
+External members : 0
+Effective members: 1
+Bindings         : 2
+Configured       : 2
+Applied          : 2
+Installed        : -
+Failed           : 1
+  Running generation: 11  Last sample: -
   Last transaction: routes 1  batches 1  batch-paths 1  batch-bytes 0  edit-window 0
   ZAPI timing: prepare 0ms  encode 0ms  enqueue 0ms  converge -  total 1ms
   Route operations: add success 1  failed 0  delete success 0  failed 0
   Zebra feedback: suppressed 0  unresolved paths 1
   Failed route: path      vpn-instance BLUE         198.18.7.0/24            preference 60  interface Tunnel4094  interface Tunnel4094 is unavailable in VRF BLUE
   Last error: one or more route-group paths did not converge
-  198.18.7.0/24
+
+Prefix                                      Source
+198.18.7.0/24                               manual
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table vpn-instance BLUE 198.18.7.0 24
@@ -3325,7 +3339,7 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 </section>
 <section id="id3">
 <h2>撤销未解析路径<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>在系统视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">vpn-instance</span> <span class="pre">BLUE</span> <span class="pre">EDGE</span> <span class="pre">Tunnel4094</span></code> 并提交。重新查询路由组，<code class="docutils literal notranslate"><span class="pre">Bind</span></code>、<code class="docutils literal notranslate"><span class="pre">Install</span></code> 各为 1，状态为 <code class="docutils literal notranslate"><span class="pre">installed</span></code>。<code class="docutils literal notranslate"><span class="pre">BLUE</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">LoopBack10</span></code> 路径保留。删除整组时，先撤销剩余绑定，再执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">name</span> <span class="pre">EDGE</span></code>。</p>
+<p>在系统视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">vpn-instance</span> <span class="pre">BLUE</span> <span class="pre">EDGE</span> <span class="pre">Tunnel4094</span></code> 并提交。重新查询路由组，<code class="docutils literal notranslate"><span class="pre">Bindings</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Installed</span></code> 均为 1，状态为 <code class="docutils literal notranslate"><span class="pre">installed</span></code>。<code class="docutils literal notranslate"><span class="pre">BLUE</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">LoopBack10</span></code> 路径保留。删除整组时，先撤销剩余绑定，再执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">EDGE</span></code>。</p>
 </section>
 </section>
 
@@ -3348,7 +3362,7 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
-        <a href="../example-3/" class="btn btn-neutral float-left" title="普通静态路由与路由组共同提供两条下一跳" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="../example-3/" class="btn btn-neutral float-left" title="核对普通静态路由与路由组的同前缀选路" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
         <a href="../../../vpn-instance/cases/overlapping-addresses/" class="btn btn-neutral float-right" title="两个 VPN 使用重叠地址并保持隔离" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

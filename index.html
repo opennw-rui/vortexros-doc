@@ -565,7 +565,7 @@
   
   
   
-<a href="operator/04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="operator/04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1982,7 +1982,7 @@
   
   
   
-<a href="installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3268,7 +3268,8 @@
   <div class="manual-document-body">
   <section id="vortexros">
 <h1>VortexROS 用户手册<a class="headerlink" href="#vortexros" title="Link to this heading"></a></h1>
-<p>本手册的配置命令以 VortexROS <code class="docutils literal notranslate"><span class="pre">v0.1.0-dev</span></code> 开发分支为准。实测回显保留采样镜像的格式。使用 RC2 r8 等已签名镜像时，先用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">version</span></code> 和命令的 <code class="docutils literal notranslate"><span class="pre">?</span></code> 核对实际支持的写法。升级前按<a class="reference internal" href="installation/software-upgrade/"><span class="std std-doc">目标镜像检查</span></a>验证启动配置。</p>
+<p>本手册适用于 VortexROS <code class="docutils literal notranslate"><span class="pre">v0.1.0-dev</span></code>。首次安装使用 ISO，已安装的设备使用签名升级包。升级前请<a class="reference internal" href="installation/software-upgrade/"><span class="std std-doc">核对启动配置</span></a>。</p>
+<p>示例用 <code class="docutils literal notranslate"><span class="pre">GE0/0/1</span></code>、<code class="docutils literal notranslate"><span class="pre">GE0/0/2</span></code> 表示设备的前两个端口。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interface</span> <span class="pre">mapping</span></code> 核对本机接口名，按接线替换。早期回显中的 <code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code>、<code class="docutils literal notranslate"><span class="pre">Ethernet1</span></code> 依次对应示例中的这两个端口。Linux 终端命令使用终端自身的网卡名。</p>
 <section id="id1">
 <h2>开始使用<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <ul class="simple">

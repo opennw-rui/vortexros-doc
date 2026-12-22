@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3269,29 +3269,31 @@
 
   <section id="id1">
 <h1>查询、统计与故障定位<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>以下以静态会话 <code class="docutils literal notranslate"><span class="pre">TO-R2</span></code> 为例。查询其他会话时换成相应名称。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display bfd configuration
 display bfd session all
+display bfd session TO-R2
 display bfd statistics
 </pre></div>
 </div>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>字段</p></th>
-<th class="head"><p>核对用途</p></th>
+<tr class="row-odd"><th class="head"><p>查询</p></th>
+<th class="head"><p>查看内容</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Name、Peer、VPN、Interface</p></td>
-<td><p>确定查询对应的是哪一个配置对象和路径。</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bfd</span> <span class="pre">configuration</span></code></p></td>
+<td><p>已提交的 BFD 配置</p></td>
 </tr>
-<tr class="row-odd"><td><p>Local、Remote</p></td>
-<td><p>对照实际判别符，不用会话名称猜测。</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bfd</span> <span class="pre">session</span> <span class="pre">all</span></code></p></td>
+<td><p>按 <code class="docutils literal notranslate"><span class="pre">Peer</span></code>、<code class="docutils literal notranslate"><span class="pre">VPN</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Interface</span></code> 找到会话，核对 <code class="docutils literal notranslate"><span class="pre">Mode</span></code> 和 <code class="docutils literal notranslate"><span class="pre">State</span></code>。<code class="docutils literal notranslate"><span class="pre">Local</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Remote</span></code> 是本端和远端判别符。<code class="docutils literal notranslate"><span class="pre">Tx(ms)</span></code>、<code class="docutils literal notranslate"><span class="pre">Rx(ms)</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Detect(ms)</span></code> 分别表示发送间隔、接收间隔和检测超时</p></td>
 </tr>
-<tr class="row-even"><td><p>Mode、State</p></td>
-<td><p>区分单跳/多跳和当前协商阶段。</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bfd</span> <span class="pre">session</span> <span class="pre">TO-R2</span></code></p></td>
+<td><p>查看名为 TO-R2 的静态会话。对比 <code class="docutils literal notranslate"><span class="pre">Configured</span> <span class="pre">Tx/Rx/Multiplier</span></code> 与 <code class="docutils literal notranslate"><span class="pre">Effective</span> <span class="pre">Tx/Rx/Multiplier</span></code>，检查实际检测超时和两端诊断信息</p></td>
 </tr>
-<tr class="row-odd"><td><p>Rx/Tx、Multiplier、Detect</p></td>
-<td><p>核对实际协商计时。</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bfd</span> <span class="pre">statistics</span></code></p></td>
+<td><p>查看控制报文发送数 <code class="docutils literal notranslate"><span class="pre">Control</span> <span class="pre">Tx</span></code> 和接收数 <code class="docutils literal notranslate"><span class="pre">Control</span> <span class="pre">Rx</span></code>。<code class="docutils literal notranslate"><span class="pre">Source</span></code> 是本端源地址</p></td>
 </tr>
 </tbody>
 </table>

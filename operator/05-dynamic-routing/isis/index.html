@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3351,7 +3351,8 @@ display ip routing-table
 </pre></div>
 </div>
 <p>在对端执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">isis</span> <span class="pre">1</span> <span class="pre">route</span> <span class="pre">ipv4</span> <span class="pre">level-2</span></code> 和 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">isis</span> <span class="pre">1</span> <span class="pre">route</span> <span class="pre">ipv6</span> <span class="pre">level-1</span></code>。分别确认 <code class="docutils literal notranslate"><span class="pre">0.0.0.0/0</span></code> 和 <code class="docutils literal notranslate"><span class="pre">::/0</span></code> 出现在指定级别。用地址族对应的 <code class="docutils literal notranslate"><span class="pre">ping</span></code> 检查缺省路径上的实际可达性。两种地址族配置独立，使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">default-route-advertise</span></code> 或 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ipv6</span> <span class="pre">default-route-advertise</span></code> 分别撤销。</p>
-<p>双节点实测中，两台设备通过 Ethernet0 相连，链路地址为 <code class="docutils literal notranslate"><span class="pre">198.18.244.1/24</span></code>、<code class="docutils literal notranslate"><span class="pre">198.18.244.2/24</span></code> 和 <code class="docutils literal notranslate"><span class="pre">2001:db8:244::1/64</span></code>、<code class="docutils literal notranslate"><span class="pre">2001:db8:244::2/64</span></code>。发布设备具有 IPv4 缺省路由，接收设备学到两个地址族的缺省路由。对发布设备上未在 IS-IS 发布的两个 LoopBack 地址分别发起探测，均收到 3 个应答。</p>
+<p>双节点实测中，两台设备通过 GE0/0/1 相连，链路地址为 <code class="docutils literal notranslate"><span class="pre">198.18.244.1/24</span></code>、<code class="docutils literal notranslate"><span class="pre">198.18.244.2/24</span></code> 和 <code class="docutils literal notranslate"><span class="pre">2001:db8:244::1/64</span></code>、<code class="docutils literal notranslate"><span class="pre">2001:db8:244::2/64</span></code>。发布设备具有 IPv4 缺省路由，接收设备学到两个地址族的缺省路由。对发布设备上未在 IS-IS 发布的两个 LoopBack 地址分别发起探测，均收到 3 个应答。</p>
+<p>本页实测节选保留旧版端口名。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display isis 1 route ipv4 level-2
 Route information for ISIS(1)
                          -------------------------------
@@ -3376,16 +3377,18 @@ Route information for ISIS(1)
 <h3>设置 Hello 发送间隔<a class="headerlink" href="#hello" title="Link to this heading"></a></h3>
 <p>在已启用 IS-IS 的三层接口下，<code class="docutils literal notranslate"><span class="pre">isis</span> <span class="pre">timer</span> <span class="pre">hello</span> <span class="pre">SECONDS</span></code> 为当前接口设置 1 至 600 秒的 Hello 发送间隔。广播接口可以为 Level-1、Level-2 分别设置，点对点接口使用无级别写法。点对点链路只发送一种 Hello 报文。切换到点对点前，先统一或撤销接口上不同的分级配置。</p>
 <p>下面的配置片段用在启用两个级别的广播接口上。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  isis timer hello 4 level-1
  isis timer hello 7 level-2
 #
 </pre></div>
 </div>
-<p>提交后用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">isis</span> <span class="pre">interface</span> <span class="pre">Ethernet0</span> <span class="pre">verbose</span></code> 检查两个级别的 <code class="docutils literal notranslate"><span class="pre">Hello</span> <span class="pre">interval</span></code>，再用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">isis</span> <span class="pre">peer</span> <span class="pre">interface</span> <span class="pre">Ethernet0</span></code> 确认邻接仍为 Up。调小发送间隔会增加控制报文数量。设备用各级别配置值安排发送，成为 DIS 时沿用原间隔。</p>
+<p>提交后用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">isis</span> <span class="pre">interface</span> <span class="pre">GE0/0/1</span> <span class="pre">verbose</span></code> 检查两个级别的 <code class="docutils literal notranslate"><span class="pre">Hello</span> <span class="pre">interval</span></code>，再用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">isis</span> <span class="pre">peer</span> <span class="pre">interface</span> <span class="pre">GE0/0/1</span></code> 确认邻接仍为 Up。调小发送间隔会增加控制报文数量。设备用各级别配置值安排发送，成为 DIS 时沿用原间隔。</p>
 <p>双栈广播链路上，设备的实际查询结果如下。两个级别的邻接均处于活动状态。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display isis interface Ethernet0 verbose 1
-Interface information for ISIS(1)
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display isis interface GE0/0/1 verbose 1
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Interface information for ISIS(1)
                        -----------------------------------
  Interface       Id      IPV4.State IPV6.State   MTU  Type  DIS
  Ethernet0       0x4     Up         Up         1497 lan   No
@@ -3409,12 +3412,14 @@ Interface information for ISIS(1)
 </section>
 <section id="id7">
 <h3>按接口查看邻接与计时<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
-<p>使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">isis</span> <span class="pre">peer</span> <span class="pre">interface</span> <span class="pre">Ethernet0</span> <span class="pre">verbose</span></code> 查看指定接口的邻接。邻接明细包括正在运行的地址族、链路类型和最近一次邻接变化。广播链路上的对端设备如果在同一个区域内同时运行 Level-1 和 Level-2，简表和明细都会为这两个级别各显示一行。检查邻接时应同时核对接口、级别与状态。</p>
-<p>使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">isis</span> <span class="pre">interface</span> <span class="pre">Ethernet0</span> <span class="pre">verbose</span></code> 查看同一个接口的运行状态。明细按级别列出接口成本、活动邻接数量和接口实际使用的 Hello、CSNP、PSNP 定时器。通过明细核对成本时，应查看该接口和目标路由使用的同一级别。</p>
-<p>设备存在多个 IS-IS 进程时，可以在查询末尾加上进程编号或 <code class="docutils literal notranslate"><span class="pre">vpn-instance</span> <span class="pre">NAME</span></code>。例如 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">isis</span> <span class="pre">peer</span> <span class="pre">interface</span> <span class="pre">Ethernet0</span> <span class="pre">verbose</span> <span class="pre">1</span></code>。现有的 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">isis</span> <span class="pre">1</span> <span class="pre">peer</span></code> 仍可用来查看进程内全部邻接。</p>
-<p>在一条双栈广播链路上，两台设备的 Ethernet0 分别建立了 Level-1 和 Level-2 邻接。以下查询节选显示同一系统 ID 的两个级别，<code class="docutils literal notranslate"><span class="pre">Type</span></code> 列区分级别，<code class="docutils literal notranslate"><span class="pre">Total</span> <span class="pre">Peer(s)</span></code> 统计邻接条目。收到对端通告的动态主机名后，<code class="docutils literal notranslate"><span class="pre">System</span> <span class="pre">Id</span></code> 列也可能显示主机名。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display isis peer interface Ethernet 0 verbose 1
-Peer information for ISIS(1)
+<p>使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">isis</span> <span class="pre">peer</span> <span class="pre">interface</span> <span class="pre">GE0/0/1</span> <span class="pre">verbose</span></code> 查看指定接口的邻接。邻接明细包括正在运行的地址族、链路类型和最近一次邻接变化。广播链路上的对端设备如果在同一个区域内同时运行 Level-1 和 Level-2，简表和明细都会为这两个级别各显示一行。检查邻接时应同时核对接口、级别与状态。</p>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">isis</span> <span class="pre">interface</span> <span class="pre">GE0/0/1</span> <span class="pre">verbose</span></code> 查看同一个接口的运行状态。明细按级别列出接口成本、活动邻接数量和接口实际使用的 Hello、CSNP、PSNP 定时器。通过明细核对成本时，应查看该接口和目标路由使用的同一级别。</p>
+<p>设备存在多个 IS-IS 进程时，可以在查询末尾加上进程编号或 <code class="docutils literal notranslate"><span class="pre">vpn-instance</span> <span class="pre">NAME</span></code>。例如 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">isis</span> <span class="pre">peer</span> <span class="pre">interface</span> <span class="pre">GE0/0/1</span> <span class="pre">verbose</span> <span class="pre">1</span></code>。现有的 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">isis</span> <span class="pre">1</span> <span class="pre">peer</span></code> 仍可用来查看进程内全部邻接。</p>
+<p>在一条双栈广播链路上，两台设备的 GE0/0/1 分别建立了 Level-1 和 Level-2 邻接。以下查询节选显示同一系统 ID 的两个级别，<code class="docutils literal notranslate"><span class="pre">Type</span></code> 列区分级别，<code class="docutils literal notranslate"><span class="pre">Total</span> <span class="pre">Peer(s)</span></code> 统计邻接条目。收到对端通告的动态主机名后，<code class="docutils literal notranslate"><span class="pre">System</span> <span class="pre">Id</span></code> 列也可能显示主机名。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display isis peer interface GE0/0/1 verbose 1
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Peer information for ISIS(1)
                           ------------------------------
  System Id        Interface       Circuit Id   State HoldTime Type PRI
  0000.0000.0242   Ethernet0       0000.0000.0000 Up    28s      1    64
@@ -3433,8 +3438,10 @@ Peer information for ISIS(1)
 </pre></div>
 </div>
 <p>对同一接口执行详细查询时，<code class="docutils literal notranslate"><span class="pre">Active</span> <span class="pre">peers</span></code> 按级别计数，两个级别各有一个邻接。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display isis interface Ethernet 0 verbose 1
-Interface information for ISIS(1)
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display isis interface GE0/0/1 verbose 1
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Interface information for ISIS(1)
                        -----------------------------------
  Interface       Id      IPV4.State IPV6.State   MTU  Type  DIS
  Ethernet0       0x4     Up         Up         1497 lan   No
@@ -3502,7 +3509,6 @@ Total LSP(s): 1
 </pre></div>
 </div>
 <p><span id="observed"></span></p>
-<p>实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。</p>
 </section>
 <section id="recorded-result-05-dynamic-routing-isis">
 <span id="id10"></span><h3>运行查询实测节选<a class="headerlink" href="#recorded-result-05-dynamic-routing-isis" title="Link to this heading"></a></h3>
@@ -3516,21 +3522,35 @@ Peer information for ISIS(20)
  Total Peer(s): 2
 </pre></div>
 </div>
+</section>
+<section id="id11">
+<h3>对应案例的当前版本回显<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>以下节选取自 <a class="reference internal" href="cases/example-1/"><span class="std std-doc">在指定 VPN 启用双栈 IS-IS</span></a> 的实际查询，地址、接口及运行状态均对应链接中的案例。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display isis 10 peer
+                          Peer information for ISIS(10)
+                          ------------------------------
+ System Id        Interface       Circuit Id   State HoldTime Type PRI
+ VortexROS        GE0/0/1         2020.2020.2020 Up    28s      2    -
+ Total Peer(s): 1
+</pre></div>
+</div>
 <p><span id="precautions"></span></p>
 </section>
 <section id="dis">
 <span id="section-operator-05-dynamic-routing-isis-4"></span><h3>调整广播接口的 DIS 优先级<a class="headerlink" href="#dis" title="Link to this heading"></a></h3>
 <p>同一广播链路的 Level-1 与 Level-2 分别选举 DIS。优先级越高越优先，缺省为 64。省略级别时设置两级。在本例中，对端两级优先级均为 70。本端的 Level-1 优先级为 95，Level-2 为 10，因此本端担任 Level-1 DIS，对端担任 Level-2 DIS。</p>
-<p>先配置带 NET 的 IS-IS 进程，并在 Ethernet0 下用 <code class="docutils literal notranslate"><span class="pre">isis</span> <span class="pre">enable</span> <span class="pre">1</span></code> 启用该进程，再应用以下接口增量。</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<p>先配置带 NET 的 IS-IS 进程，并在 GE0/0/1 下用 <code class="docutils literal notranslate"><span class="pre">isis</span> <span class="pre">enable</span> <span class="pre">1</span></code> 启用该进程，再应用以下接口增量。</p>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">isis priority 95 level-1</span>
 <span class="w"> </span><span class="na">isis priority 10 level-2</span>
 <span class="c1">#</span>
 </pre></div>
 </div>
 <p>查询两级运行值。以下是选举收敛后的实测节选。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display isis 1 interface Ethernet0 verbose
-   L1:
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display isis 1 interface GE0/0/1 verbose
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>   L1:
      Cost            : 10
      Active peers    : 1
      DIS priority    : 95
@@ -3548,16 +3568,18 @@ Peer information for ISIS(20)
 <section id="csnp">
 <h3>配置广播接口的 CSNP 间隔<a class="headerlink" href="#csnp" title="Link to this heading"></a></h3>
 <p>广播链路由 DIS 定期发送完整序列号报文，让邻居核对链路状态数据库。如果接口同时运行 Level-1 和 Level-2，可以分级配置 CSNP 间隔。合法范围为 1 至 600 秒，默认 10 秒。这是设定的调度间隔，实际发送时间受协议抖动影响。</p>
-<p>先配置带 NET 的 IS-IS 进程，并在 Ethernet0 下用 <code class="docutils literal notranslate"><span class="pre">isis</span> <span class="pre">enable</span> <span class="pre">1</span></code> 启用该进程，再应用以下接口增量。</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<p>先配置带 NET 的 IS-IS 进程，并在 GE0/0/1 下用 <code class="docutils literal notranslate"><span class="pre">isis</span> <span class="pre">enable</span> <span class="pre">1</span></code> 启用该进程，再应用以下接口增量。</p>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">isis timer csnp 2 level-1</span>
 <span class="w"> </span><span class="na">isis timer csnp 5 level-2</span>
 <span class="c1">#</span>
 </pre></div>
 </div>
 <p>以下是本端担任两级 DIS 时的实测节选。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display isis 1 interface Ethernet0 verbose
-   L1:
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display isis 1 interface GE0/0/1 verbose
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>   L1:
      CSNP interval   : 2 s
    L2:
      CSNP interval   : 5 s
@@ -3568,15 +3590,17 @@ Peer information for ISIS(20)
 <section id="psnp-lsp">
 <h3>调整 PSNP 调度与 LSP 生存期<a class="headerlink" href="#psnp-lsp" title="Link to this heading"></a></h3>
 <p>PSNP 用于确认接收或请求缺失的链路状态通告。<code class="docutils literal notranslate"><span class="pre">isis</span> <span class="pre">timer</span> <span class="pre">psnp</span></code> 的默认值为 2 秒，范围为 1 至 120 秒。点到点接口的两级使用同一个间隔。示例将 PSNP 调度改为 4 秒，并将 CSNP 调度改为 5 秒。</p>
-<p>先配置带 NET 的 IS-IS 进程，并在 Ethernet0 下用 <code class="docutils literal notranslate"><span class="pre">isis</span> <span class="pre">enable</span> <span class="pre">1</span></code> 启用该进程，再应用以下接口增量。</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<p>先配置带 NET 的 IS-IS 进程，并在 GE0/0/1 下用 <code class="docutils literal notranslate"><span class="pre">isis</span> <span class="pre">enable</span> <span class="pre">1</span></code> 启用该进程，再应用以下接口增量。</p>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">isis timer csnp 5</span>
 <span class="w"> </span><span class="na">isis timer psnp 4</span>
 <span class="c1">#</span>
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display isis 1 interface Ethernet0 verbose
-   L1:
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display isis 1 interface GE0/0/1 verbose
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>   L1:
      Cost            : 10
      Active peers    : 1
      Hello interval  : 3 s
@@ -3614,8 +3638,8 @@ Peer information for ISIS(20)
 </table>
 <p>生成间隔须小于刷新间隔，生存期至少比刷新间隔长 300 秒。一次提交相互依赖的值。在两节点示例中，生成间隔为 1 秒、刷新间隔为 6 秒、生存期为 350 秒，对端 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">isis</span> <span class="pre">1</span> <span class="pre">lsdb</span></code> 显示对应 LSP 的 Holdtime 为 333 和 336。使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">timer</span></code> 加对应定时器恢复默认值。</p>
 </section>
-<section id="id11">
-<h3>启动期间通告过载标志<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<section id="id12">
+<h3>启动期间通告过载标志<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
 <p>使用 <code class="docutils literal notranslate"><span class="pre">set-overload</span> <span class="pre">on-startup</span></code> 让设备在 IS-IS 启动后的收敛期向邻居通告过载标志。邻居可据此避开该设备的过境路径。时间范围为 5 至 86400 秒，省略时为 600 秒。以下配置使用 45 秒。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>isis 1
  set-overload on-startup 45
@@ -3632,8 +3656,8 @@ Total LSP(s): 1
 </div>
 <p>在相同进程执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">set-overload</span> <span class="pre">on-startup</span></code> 并提交，移除启动定时。</p>
 </section>
-<section id="id12">
-<h3>接口、区域和域认证<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<section id="id13">
+<h3>接口、区域和域认证<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
 <p>接口认证校验 Hello 并控制邻接建立。区域认证保护 Level-1 的链路状态交换，域认证保护 Level-2 的链路状态交换。检查区域或域密钥时要同时确认对应级别的前缀及实际转发，邻居可以在密钥错配时继续显示 <code class="docutils literal notranslate"><span class="pre">Up</span></code>。参见<a class="reference internal" href="cases/routing-authentication/"><span class="std std-doc">链路与区域认证配置案例</span></a>。</p>
 </section>
 <section id="sr-mpls">
@@ -3642,8 +3666,8 @@ Total LSP(s): 1
 <p>SR-MPLS 在 IS-IS 中为前缀通告段标识。沿路径的设备安装对应的入标签动作。启用 Linux MPLS 数据面和宽开销后，配置进程的标签块以及环回前缀的 SID。完成后用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">mpls</span> <span class="pre">forwarding-table</span></code> 核对标签及动作。两端完整配置、设备拓扑和实测回显见<a class="reference internal" href="cases/traffic-engineering-segment-routing/"><span class="std std-doc">流量工程与 SR-MPLS 配置案例</span></a>。</p>
 </section>
 </section>
-<section id="id13">
-<h2>注意事项<a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
+<section id="id14">
+<h2>注意事项<a class="headerlink" href="#id14" title="Link to this heading"></a></h2>
 <p>为每台设备分配唯一的 NET。对端级别、网络类型和认证应兼容；加入接口的 VPN 应与进程一致。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-05-dynamic-routing-isis">配置准备</a></p>
@@ -3672,15 +3696,16 @@ Total LSP(s): 1
 <li><a class="reference internal" href="#id8">查看指定前缀、路由详情和统计</a></li>
 <li><a class="reference internal" href="#id9">按级别查询路由和链路状态</a></li>
 <li><a class="reference internal" href="#recorded-result-05-dynamic-routing-isis">运行查询实测节选</a></li>
+<li><a class="reference internal" href="#id11">对应案例的当前版本回显</a></li>
 <li><a class="reference internal" href="#dis">调整广播接口的 DIS 优先级</a></li>
 <li><a class="reference internal" href="#csnp">配置广播接口的 CSNP 间隔</a></li>
 <li><a class="reference internal" href="#psnp-lsp">调整 PSNP 调度与 LSP 生存期</a></li>
-<li><a class="reference internal" href="#id11">启动期间通告过载标志</a></li>
-<li><a class="reference internal" href="#id12">接口、区域和域认证</a></li>
+<li><a class="reference internal" href="#id12">启动期间通告过载标志</a></li>
+<li><a class="reference internal" href="#id13">接口、区域和域认证</a></li>
 <li><a class="reference internal" href="#sr-mpls">流量工程与 SR-MPLS</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id13">注意事项</a></li>
+<li><a class="reference internal" href="#id14">注意事项</a></li>
 </ul>
 </li>
 </ul>

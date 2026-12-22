@@ -566,7 +566,7 @@
   
   
   
-<a href="../../operator/04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../operator/04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3275,24 +3275,32 @@
 <p><span id="principles"></span></p>
 <section id="section-installation-05-vpp-startup-2">
 <span id="id2"></span><h2>工作原理<a class="headerlink" href="#section-installation-05-vpp-startup-2" title="Link to this heading"></a></h2>
-<p>可按 PCI 设备选择 DPDK 模式，并配置队列、CPU 和大页。保存后通过 reset dataplane 激活。</p>
+<p>每个受管物理口可以选择 <code class="docutils literal notranslate"><span class="pre">kernel</span></code> 或 <code class="docutils literal notranslate"><span class="pre">dpdk</span></code>。在同一台设备上，Linux 和 VPP 可以分别管理不同的端口。修改驱动模式、队列、描述符或启动资源后，先提交并保存，再重启设备。重启前，端口仍按当前启动时的配置工作。</p>
 <p><span id="examples"></span></p>
 </section>
 <section id="section-installation-05-vpp-startup-3">
 <span id="id3"></span><h2>配置与验证<a class="headerlink" href="#section-installation-05-vpp-startup-3" title="Link to this heading"></a></h2>
 <section id="section-installation-05-vpp-startup-4">
 <span id="id4"></span><h3>操作流程<a class="headerlink" href="#section-installation-05-vpp-startup-4" title="Link to this heading"></a></h3>
-<p><img alt="设备 PCI 网口 → 配置并激活数据面 → 接口拓扑与转发" src="../../_images/cases4.svg" /></p>
+<p><img alt="设备 PCI 网口 → 配置并激活数据面 → 接口拓扑与转发" src="../../_images/cases11.svg" /></p>
 </section>
 <section id="case-conditions-installation-05-vpp-startup">
 <span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-installation-05-vpp-startup" title="Link to this heading"></a></h3>
-<p>在系统视图进入 <code class="docutils literal notranslate"><span class="pre">dataplane</span></code>，根据实际 PCI 设备设置所需模式。用 <code class="docutils literal notranslate"><span class="pre">device</span> <span class="pre">?</span></code> 查找可选设备或参数，已有受管设备可通过 <code class="docutils literal notranslate"><span class="pre">device</span> <span class="pre">name</span> <span class="pre">Ethernet3</span></code> 进入对应视图。先核对网卡驱动、IOMMU 分组、CPU 与内存，再设置队列、描述符或大页。</p>
+<p>从独立控制台核对 PCI 地址、当前驱动、IOMMU 分组和管理链路。将管理口切换为 DPDK 会中断远程登录。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dataplane interfaces topological
+display dataplane interface mapping
+display dataplane cpu topological
+display dataplane memory
+display dataplane iommu
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">interfaces</span> <span class="pre">topological</span></code> 还列出未纳管的 Linux PCI 网卡。<code class="docutils literal notranslate"><span class="pre">interface</span> <span class="pre">mapping</span></code> 显示当前接口对应关系。<code class="docutils literal notranslate"><span class="pre">Backend</span></code> 为 <code class="docutils literal notranslate"><span class="pre">Kernel</span></code> 或 <code class="docutils literal notranslate"><span class="pre">VPP</span></code> 时分别表示 Linux 或 VPP。显示 <code class="docutils literal notranslate"><span class="pre">-</span></code> 时，尚未读到对应的活动接口。配置 CPU 时使用 <code class="docutils literal notranslate"><span class="pre">CPU</span></code> 列的编号，同一插槽、同一物理核心的逻辑 CPU 共享核心资源。按网卡所在 NUMA 节点核对 CPU 与大页。节点未知时，不要将其当作节点 0。</p>
 </section>
 <section id="section-installation-05-vpp-startup-5">
 <span id="id6"></span><h3>配置步骤<a class="headerlink" href="#section-installation-05-vpp-startup-5" title="Link to this heading"></a></h3>
 <p>使用下列示例为所选端口配置 DPDK，并替换为设备上实际支持的 PCI 地址和接口编号。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>dataplane
- device 0000:03:00.0 name Ethernet 0
+ device 0000:03:00.0 name GE0/0/1
   mode dpdk
   queues rx 2 tx 2
   descriptors rx 1024 tx 1024
@@ -3300,37 +3308,36 @@
 return
 </pre></div>
 </div>
-<p>录入后依次执行<code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>、<code class="docutils literal notranslate"><span class="pre">save</span></code>并确认保存，再执行<code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">dataplane</span></code>。该操作可能短时中断相关链路及业务。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>commit
+<p>上面是配置文件片段。在终端逐级进入视图，用 <code class="docutils literal notranslate"><span class="pre">quit</span></code> 返回系统视图后执行以下命令。保存时按提示确认，安排好维护窗口再重启。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>commit check
+commit
 return
 save
-reset dataplane
+reboot
 </pre></div>
 </div>
-<p>看到 <code class="docutils literal notranslate"><span class="pre">Saved</span> <span class="pre">boot</span> <span class="pre">settings</span> <span class="pre">...</span> <span class="pre">Reboot</span> <span class="pre">is</span> <span class="pre">required</span> <span class="pre">before</span> <span class="pre">these</span> <span class="pre">settings</span> <span class="pre">can</span> <span class="pre">be</span> <span class="pre">used</span></code> 时，引导参数已保存，等待重启生效。通过控制台执行 <code class="docutils literal notranslate"><span class="pre">reboot</span></code>，重新登录后再次执行 <code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">dataplane</span></code>，再用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span></code> 核对活动模式和端口归属。初次从 Linux 切换到 DPDK 时，先执行激活命令写入引导参数，再按提示重启。</p>
-<p>只有<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interfaces</span> <span class="pre">topological</span></code>中目标端口的<code class="docutils literal notranslate"><span class="pre">Active</span></code>为DPDK、驱动为实际使用的DPDK绑定驱动，并且<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span> <span class="pre">brief</span></code>与实际收发均正确，才完成接管。<code class="docutils literal notranslate"><span class="pre">Desired=dpdk</span></code>只表示配置目标。</p>
+<p>修改已配置端口时，在 <code class="docutils literal notranslate"><span class="pre">dataplane</span></code> 视图执行 <code class="docutils literal notranslate"><span class="pre">device</span> <span class="pre">name</span> <span class="pre">GE0/0/1</span></code> 即可进入设备视图。要让该口改由 Linux 驱动，在设备视图执行 <code class="docutils literal notranslate"><span class="pre">mode</span> <span class="pre">kernel</span></code>，再提交、保存并重启。</p>
 </section>
 <section id="case-verification-installation-05-vpp-startup">
 <span id="id7"></span><h3>验证方法<a class="headerlink" href="#case-verification-installation-05-vpp-startup" title="Link to this heading"></a></h3>
-<p>对照以下命令和预期结果核对设备状态。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dataplane interfaces topological
-&lt;VortexROS&gt; display interface brief
-&lt;VortexROS&gt; display interface hardware offload Ethernet0
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dataplane interfaces topological
+display dataplane interface mapping
+display interface brief
+display interface hardware offload GE0/0/1
 </pre></div>
 </div>
-<p>接口已被 VPP 接管时，在接口摘要及数据面拓扑中核对 DPDK 类型或活动模式。要回到 Linux，调整目标设备模式、提交、保存，再执行 <code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">dataplane</span></code>，从独立控制台复查驱动、地址和双向转发。</p>
+<p>核对目标 PCI 设备的 <code class="docutils literal notranslate"><span class="pre">Desired</span></code>、<code class="docutils literal notranslate"><span class="pre">Active</span></code>、<code class="docutils literal notranslate"><span class="pre">Driver</span></code> 和队列数。<code class="docutils literal notranslate"><span class="pre">Desired</span></code> 仅表示配置目标。改回 Linux 后，检查实际网卡名、管理地址和回程路由。用对端双向发包确认业务恢复。</p>
 <p><a class="reference internal" href="../../operator/interfaces/"><span class="std std-doc">接口</span></a> · <a class="reference internal" href="../../operator/layer2-switching/"><span class="std std-doc">二层交换</span></a></p>
-<p><a class="reference internal" href="cases/queue-reset-recovery/"><span class="std std-doc">调整 DPDK 队列并核对失败回退</span></a>提供双栈设备拓扑、三台设备的网络配置及实际回显。</p>
+<p><a class="reference internal" href="cases/queue-reset-recovery/"><span class="std std-doc">调整 DPDK 描述符并检查双向转发</span></a>提供双栈设备拓扑、三台设备的网络配置及实际回显。</p>
 <p><span id="observed"></span></p>
 </section>
 <section id="section-installation-05-vpp-startup-6">
 <span id="id8"></span><h3>接口已接管的实测回显<a class="headerlink" href="#section-installation-05-vpp-startup-6" title="Link to this heading"></a></h3>
-<p>两块 Virtio 口在空盘启动后绑定 <code class="docutils literal notranslate"><span class="pre">vfio-pci</span></code>。<code class="docutils literal notranslate"><span class="pre">Desired</span></code> 表示配置目标，<code class="docutils literal notranslate"><span class="pre">Active</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Driver</span></code> 用于确认当前运行结果。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dataplane interfaces topological
-Dataplane interfaces
-  PCI            Interface       NUMA     Group    Desired    Active       Driver           RX queues
-  0000:00:08.0   Ethernet0       unknown  3        dpdk       DPDK         vfio-pci         1/1
-  0000:00:09.0   Ethernet1       unknown  4        dpdk       DPDK         vfio-pci         1/1
+<p>以下节选来自 QEMU 虚拟机的 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interface</span> <span class="pre">mapping</span></code>。PCI 地址 <code class="docutils literal notranslate"><span class="pre">0000:00:10.0</span></code> 对应的端口由 VPP 管理，Linux 侧的接口名为 <code class="docutils literal notranslate"><span class="pre">eth1</span></code>。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>------------------------------------------------------------------------------
+NOS Interface      VPP Interface     Linux Interface   PCI Address     Backend
+------------------------------------------------------------------------------
+2.5GE0/0/1         2.5GE0/0/1        eth1              0000:00:10.0    VPP
 </pre></div>
 </div>
 <p><span id="precautions"></span></p>
@@ -3338,7 +3345,7 @@ Dataplane interfaces
 </section>
 <section id="section-installation-05-vpp-startup-7">
 <span id="id9"></span><h2>注意事项<a class="headerlink" href="#section-installation-05-vpp-startup-7" title="Link to this heading"></a></h2>
-<p>激活可能中断转发和远程登录。核对物理拓扑、队列和 IOMMU，需要时安排重启。</p>
+<p>如果重启后端口归属不符合预期，先从控制台检查 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">health</span></code> 和 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">vpp</span> <span class="pre">interface-ownership</span> <span class="pre">verbose</span></code>，再核对保存的 PCI 地址、驱动模式和队列设置。</p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-installation-05-vpp-startup">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>

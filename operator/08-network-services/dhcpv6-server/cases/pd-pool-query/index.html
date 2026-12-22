@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3275,7 +3275,7 @@
 <section id="id2">
 <h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p><img alt="委派前缀池与客户端租约查询" src="../../../../../_images/pd-pool-query.svg" /></p>
-<p>服务端 R1 Ethernet0 2001:db8:20::1/64，客户端 R2 Ethernet0 2001:db8:20::2/64；客户端仅请求 IA_PD，并在 LoopBack123 派生地址。</p>
+<p>服务端 R1 GE0/0/1 2001:db8:20::1/64，客户端 R2 GE0/0/1 2001:db8:20::2/64；客户端仅请求 IA_PD，并在 LoopBack123 派生地址。</p>
 </section>
 <section id="id3">
 <h2>完整配置与操作<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -3285,7 +3285,7 @@
 dhcpv6 pool PD
  prefix-delegation 2001:db8:100::/56 64 life-time 120 60
 #
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:20::1 64
  dhcpv6 server PD
@@ -3294,7 +3294,7 @@ return
 </pre></div>
 </div>
 <p><strong>R2</strong>：</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:20::2 64
  dhcpv6 client pd CPE-PREFIX

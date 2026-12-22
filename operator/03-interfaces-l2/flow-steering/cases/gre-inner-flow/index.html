@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,7 +3274,7 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="GRE 内层多流的软件 Flow Steering" src="../../../../../_images/gre-inner-flow.svg" /></p>
-<p>R1 Ethernet0 198.18.240.1/30，Linux 对端 Ethernet0 198.18.240.2/30，建立 GRE。内层 R1 Tunnel1 198.19.240.1/30、2001:db8:241::1/64，对端 gre1 为 .2 / ::2。R1 有 main CPU 1、worker 2-3，两端物理接口各一个 RX/TX 队列。CPU 编号只是此设备示例，不能直接复制到核心数不同的机器。</p>
+<p>R1 GE0/0/1 198.18.240.1/30，Linux 对端 Ethernet0 198.18.240.2/30，建立 GRE。内层 R1 Tunnel1 198.19.240.1/30、2001:db8:241::1/64，对端 gre1 为 .2 / ::2。R1 有 main CPU 1、worker 2-3，两端物理接口各一个 RX/TX 队列。CPU 编号只是此设备示例，不能直接复制到核心数不同的机器。</p>
 </section>
 <section id="id2">
 <h2>完整配置与操作<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -3285,15 +3285,15 @@
  memory hugepages size 2M count 128
  iommu enable
 #
- device 0000:00:10.0 name Ethernet 0
+ device 0000:00:10.0 name GE0/0/1
   mode dpdk
   queues rx 1 tx 1
  #
- device 0000:00:11.0 name Ethernet 1
+ device 0000:00:11.0 name GE0/0/2
   mode dpdk
   queues rx 1 tx 1
  #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.240.1 30
  ipv6 enable
  ipv6 address 2001:db8:240::1 64
@@ -3310,7 +3310,7 @@ interface Tunnel1
 return
 </pre></div>
 </div>
-<p>数据面 CPU 和队列变更按激活提示保存并执行 <code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">dataplane</span></code>，需要重启时按提示处理，之后再配置隧道业务。</p>
+<p>数据面 CPU 和队列变更提交并保存后，在维护窗口重启设备，之后再配置隧道业务。</p>
 <p><strong>Linux 对端</strong>：</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
 sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">198</span>.18.240.2/30<span class="w"> </span>dev<span class="w"> </span>Ethernet0
@@ -3328,19 +3328,24 @@ iperf3<span class="w"> </span>-s<span class="w"> </span>-D<span class="w"> </spa
 <h2>实测结果<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <section id="flow-steering-r1">
 <h3>Flow Steering 已启用 · R1<a class="headerlink" href="#flow-steering-r1" title="Link to this heading"></a></h3>
+<p>以下是同版四端口设备的端口映射示例。前两口对应本例的 PCI 地址和队列数，驱动与 NUMA 信息以实际设备为准。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dataplane
 Dataplane status
   Active backend  : VPP
-  Managed devices : 2
+  Managed devices : 4
 
 Dataplane interfaces
-  PCI            Interface       NUMA     Group    Desired    Active       Driver           RX queues
-  0000:00:10.0   Ethernet0       unknown  3        dpdk       DPDK         vfio-pci         1/1
-  0000:00:11.0   Ethernet1       unknown  4        dpdk       DPDK         vfio-pci         1/1
+  PCI            Interface       NUMA     Group    Desired    Active       Driver           RX queues  PHY mode
+  0000:00:10.0   GE0/0/1         0(sole)  -        dpdk       DPDK         uio_pci_generic  1/1        -
+  0000:00:11.0   GE0/0/2         0(sole)  -        dpdk       DPDK         uio_pci_generic  1/1        -
+  0000:00:12.0   GE0/0/3         0(sole)  -        dpdk       DPDK         uio_pci_generic  1/1        -
+  0000:00:13.0   GE0/0/4         0(sole)  -        dpdk       DPDK         uio_pci_generic  1/1        -
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display flow-steering interface Ethernet0
-Interface         Configured    Runtime                 Protocols
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display flow-steering interface GE0/0/1
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Interface         Configured    Runtime                 Protocols
 ------------------------------------------------------------------------------------------
 Ethernet0         enabled       active/inner-flow       PPPoE MPLS L2TP GRE VXLAN IP-in-IP
 ------------------------------------------------------------------------------------------
@@ -3371,8 +3376,10 @@ rtt min/avg/max/mdev = 0.536/0.563/0.580/0.019 ms
 </section>
 <section id="id4">
 <h3>Flow Steering 已撤销 · R1<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display flow-steering interface Ethernet0
-Interface         Configured    Runtime                 Protocols
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display flow-steering interface GE0/0/1
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Interface         Configured    Runtime                 Protocols
 ------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------
 </pre></div>
@@ -3425,7 +3432,7 @@ rtt min/avg/max/mdev = 0.565/0.590/0.604/0.017 ms
 </section>
 <section id="id5">
 <h2>撤销与注意事项<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>网卡 RSS 负责将报文分配给硬件队列，Flow Steering 负责在转发 worker 间分配报文。<code class="docutils literal notranslate"><span class="pre">active/inner-flow</span></code> 表示接口正在按内层流分配。关闭 Ethernet0 的分流后，两族内层探测均为 3/3。清理本例时，再删除 Tunnel1 和对端 gre1。</p>
+<p>网卡 RSS 负责将报文分配给硬件队列，Flow Steering 负责在转发 worker 间分配报文。<code class="docutils literal notranslate"><span class="pre">active/inner-flow</span></code> 表示接口正在按内层流分配。关闭 GE0/0/1 的分流后，两族内层探测均为 3/3。清理本例时，再删除 Tunnel1 和对端 gre1。</p>
 </section>
 </section>
 

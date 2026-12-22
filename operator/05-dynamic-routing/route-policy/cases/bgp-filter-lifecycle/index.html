@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3275,7 +3275,7 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="R1 与 R2 的双栈 BGP 互联" src="../../../../../_images/bgp-filter-lifecycle.svg" /></p>
-<p>两端 Ethernet0 已完成三层数据面配置。R1 使用 AS 65022，R2 使用 AS 65023；IPv4 和 IPv6 使用各自的传输邻居。R2 发布两个 /32 和两个 /128，第一组携带 <code class="docutils literal notranslate"><span class="pre">65023:10</span></code>，第二组携带 <code class="docutils literal notranslate"><span class="pre">65023:20</span></code>，因此可区分命中与被排除的路由。</p>
+<p>两端 GE0/0/1 已完成三层数据面配置。R1 使用 AS 65022，R2 使用 AS 65023；IPv4 和 IPv6 使用各自的传输邻居。R2 发布两个 /32 和两个 /128，第一组携带 <code class="docutils literal notranslate"><span class="pre">65023:10</span></code>，第二组携带 <code class="docutils literal notranslate"><span class="pre">65023:20</span></code>，因此可区分命中与被排除的路由。</p>
 </section>
 <section id="id2">
 <h2>完整业务配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -3294,7 +3294,7 @@ route-policy IMPORT permit node 10
  if-match community-filter CUST
  apply local-preference 200
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::1 64
@@ -3322,7 +3322,7 @@ bgp 65022
 route-policy MARK20 permit node 10
  apply community 65023:20
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.254 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::fe 64
@@ -3435,7 +3435,7 @@ route-policy IMPORT permit node 10
  if-match community-filter CUST
  apply local-preference 200
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::1 64
@@ -3476,7 +3476,7 @@ route-policy IMPORT permit node 10
  if-match community-filter CUST
  apply local-preference 200
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::1 64

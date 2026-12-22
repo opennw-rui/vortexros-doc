@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3283,11 +3283,11 @@
 <span id="id2"></span><h2>配置与验证<a class="headerlink" href="#section-operator-06-tunnels-evpn-type5-3" title="Link to this heading"></a></h2>
 <section id="section-operator-06-tunnels-evpn-type5-4">
 <span id="id3"></span><h3>拓扑<a class="headerlink" href="#section-operator-06-tunnels-evpn-type5-4" title="Link to this heading"></a></h3>
-<p><img alt="PE1、PE2 的设备互联" src="../../../_images/cases29.svg" /></p>
+<p><img alt="PE1、PE2 的设备互联" src="../../../_images/cases30.svg" /></p>
 </section>
 <section id="case-conditions-06-tunnels-evpn-type5">
 <span id="id4"></span><h3>配置条件<a class="headerlink" href="#case-conditions-06-tunnels-evpn-type5" title="Link to this heading"></a></h3>
-<p>PE1 与 PE2 的 Ethernet0 以 192.0.2.0/24 相连，均使用租户 BLUE 和 L3VNI 50000。两端 RT 相同、RD 各自唯一。</p>
+<p>PE1 与 PE2 的 GE0/0/1 以 192.0.2.0/24 相连，均使用租户 BLUE 和 L3VNI 50000。两端 RT 相同、RD 各自唯一。</p>
 <p>同一 PE 为一个 L3VNI 通告两个地址族时，IPv4 和 IPv6 的 RD 及导入、导出 RT 使用相同值。</p>
 </section>
 <section id="section-operator-06-tunnels-evpn-type5-5">
@@ -3295,7 +3295,7 @@
 <p>两端分别录入并提交。该案例使用环回前缀模拟各站点业务。</p>
 <p><strong>PE1</strong></p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>enable switch
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
 evpn-overlay enable
@@ -3311,7 +3311,7 @@ ip vpn-instance BLUE
   vpn-target 65000:50000 both
 #
 interface LoopBack 100
- ip binding vpn-instance BLUE
+ ip bind vpn BLUE
  ip address 198.51.100.1 255.255.255.255
  ipv6 enable
  ipv6 address 2001:db8:1::1 128
@@ -3338,7 +3338,7 @@ return
 </div>
 <p><strong>PE2</strong></p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>enable switch
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
 #
 evpn-overlay enable
@@ -3354,7 +3354,7 @@ ip vpn-instance BLUE
   vpn-target 65000:50000 both
 #
 interface LoopBack 100
- ip binding vpn-instance BLUE
+ ip bind vpn BLUE
  ip address 198.51.100.2 255.255.255.255
  ipv6 enable
  ipv6 address 2001:db8:2::1 128
@@ -3393,7 +3393,7 @@ display ipv6 routing-table vpn-instance BLUE
 </section>
 </section>
 <section id="id7">
-<h2>对应配置的当前版本实测结果<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<h2>对应配置的实测结果<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
 <p>以下结果对应本页地址和端口。动态计数、时间和隧道编号以实际设备为准。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -vpn-instance BLUE -c 3 198.51.100.2
@@ -3612,7 +3612,7 @@ Total: 1
 </section>
 <section id="id10">
 <h2>邻居长时间优雅重启<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
-<p>对端共同启用 GR 和 LLGR 后，使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">peer</span> <span class="pre">PEER</span> <span class="pre">graceful-restart</span></code> 检查 EVPN 的实际协商值。以下为两端已建立邻居时的实测节选。</p>
+<p>对端共同启用 GR 和 LLGR 后，使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">peer</span> <span class="pre">198.18.252.2</span> <span class="pre">graceful-restart</span></code> 检查 EVPN 的实际协商值。以下为两端已建立邻居时的实测节选。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp peer 198.18.252.2 graceful-restart
 State: Established
 EVPN             90 s
@@ -3635,7 +3635,7 @@ EVPN             90 s
 <li><a class="reference internal" href="#case-verification-06-tunnels-evpn-type5">验证方法</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id7">对应配置的当前版本实测结果</a><ul>
+<li><a class="reference internal" href="#id7">对应配置的实测结果</a><ul>
 <li><a class="reference internal" href="#section-operator-06-tunnels-evpn-type5-6">两个租户的双栈转发实测结果</a></li>
 </ul>
 </li>

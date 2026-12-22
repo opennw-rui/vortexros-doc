@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3302,7 +3302,7 @@
 <p><a class="reference internal" href="../../../examples/07-policy-interface-qos/"><span class="std std-doc">查看配置案例</span></a>：拓扑、完整配置、Display 实测结果与撤销步骤。</p>
 <section id="section-operator-07-policy-interface-qos-4">
 <span id="id4"></span><h3>拓扑<a class="headerlink" href="#section-operator-07-policy-interface-qos-4" title="Link to this heading"></a></h3>
-<p><img alt="发送端、R1、接收端 的设备互联" src="../../../_images/cases31.svg" /></p>
+<p><img alt="发送端、R1、接收端 的设备互联" src="../../../_images/cases25.svg" /></p>
 </section>
 <section id="case-conditions-07-policy-interface-qos">
 <span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-07-policy-interface-qos" title="Link to this heading"></a></h3>
@@ -3311,15 +3311,15 @@
 <section id="section-operator-07-policy-interface-qos-5">
 <span id="id6"></span><h3>配置步骤<a class="headerlink" href="#section-operator-07-policy-interface-qos-5" title="Link to this heading"></a></h3>
 <p>同一接口方向已经绑定 MQC 时，录入接口限速会提示存在策略叠加。只需限制某项业务时，在 MQC 分类后使用 CAR。需要同时限制整口及个别业务时，分别设置接口限速和相应分类的 CAR。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface Ethernet 1
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface GE0/0/2
  qos lr outbound cir 1000000 pir 1000000 cbs 187500000 pbs 312500000 green pass yellow pass red discard
 </pre></div>
 </div>
-<p>上述配置对 Ethernet1 出向限速。对应的入向命令为 <code class="docutils literal notranslate"><span class="pre">qos</span> <span class="pre">lr</span> <span class="pre">inbound</span></code>，在相同位置录入速率和颜色参数。在已进入目标接口视图时可用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">this</span></code> 核对方向。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display interface Ethernet 1
+<p>上述配置对 GE0/0/2 出向限速。对应的入向命令为 <code class="docutils literal notranslate"><span class="pre">qos</span> <span class="pre">lr</span> <span class="pre">inbound</span></code>，在相同位置录入速率和颜色参数。在已进入目标接口视图时可用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">this</span></code> 核对方向。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display interface GE0/0/2
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface Ethernet 1
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface GE0/0/2
  undo qos lr outbound
 commit
 </pre></div>
@@ -3328,7 +3328,7 @@ commit
 <section id="case-verification-07-policy-interface-qos">
 <span id="id7"></span><h3>验证方法<a class="headerlink" href="#case-verification-07-policy-interface-qos" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display current-configuration | include qos lr
-display interface Ethernet 1
+display interface GE0/0/2
 </pre></div>
 </div>
 <p>从对端发送低于和高于限速的流量，核对接口方向、测得吞吐和丢包计数。</p>

@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,18 +3274,18 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="双栈终端经过 R1、R2" src="../../../../../_images/icmp-local-reply.svg" /></p>
-<p>两台设备均使用当前版本的 DPDK 三层接口。PC-A、PC-B 是独立 Linux 终端，只通过图中的设备互通。使用独立 Console 管理设备；终端网卡名按实际替换。</p>
+<p>两台设备均使用 DPDK 三层接口。PC-A、PC-B 是独立 Linux 终端，只通过图中的设备互通。使用独立 Console 管理设备；终端网卡名按实际替换。</p>
 </section>
 <section id="id2">
 <h2>完整基础配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>按 CFG 缩进及 <code class="docutils literal notranslate"><span class="pre">#</span></code> 在对应设备逐层录入，在系统视图执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>，验证后再 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.1 24
  ipv6 enable
  ipv6 address 2001:db8:12::1 64
 #
-interface Ethernet 1
+interface GE0/0/2
  ip address 203.0.113.1 24
  ipv6 enable
  ipv6 address 2001:db8:101::1 64
@@ -3297,12 +3297,12 @@ return
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.2 24
  ipv6 enable
  ipv6 address 2001:db8:12::2 64
 #
-interface Ethernet 1
+interface GE0/0/2
  ip address 198.51.100.1 24
  ipv6 enable
  ipv6 address 2001:db8:102::1 64
@@ -3332,15 +3332,15 @@ sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>
 </section>
 <section id="id3">
 <h2>禁止本机应答并恢复<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>正向命令表示允许该类型发送；<code class="docutils literal notranslate"><span class="pre">undo</span></code> 表示禁止。R1 向 PC-A 发应答的实际出接口是 Ethernet1。</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 1
+<p>正向命令表示允许该类型发送；<code class="docutils literal notranslate"><span class="pre">undo</span></code> 表示禁止。R1 向 PC-A 发应答的实际出接口是 GE0/0/2。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/2
  undo icmp name echo-reply
 #
 return
 </pre></div>
 </div>
 <p>提交后从 PC-A Ping <code class="docutils literal notranslate"><span class="pre">203.0.113.1</span></code>，再 Ping 远端 <code class="docutils literal notranslate"><span class="pre">198.51.100.11</span></code> 作过境对照。恢复本机应答使用：</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 1
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/2
  icmp name echo-reply
 #
 return
@@ -3369,8 +3369,10 @@ rtt min/avg/max/mdev = 0.380/0.419/0.486/0.047 ms
 <section id="id5">
 <h3>禁止本机应答<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
 <p><strong>R1</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display icmp interface Ethernet 1
-Interface: Ethernet1
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display icmp interface GE0/0/2
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Interface: Ethernet1
 IPv4 ICMP send policy: egress, locally generated only
 Scope: locally generated IPv4 ICMP, including MPLS return paths, and Linux local output.
 Rule                               Configured   VPP          Linux
@@ -3401,8 +3403,10 @@ rtt min/avg/max/mdev = 0.480/0.631/0.913/0.199 ms
 <section id="id6">
 <h3>恢复应答<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
 <p><strong>R1</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display icmp interface Ethernet 1
-Interface: Ethernet1
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display icmp interface GE0/0/2
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Interface: Ethernet1
 IPv4 ICMP send policy: egress, locally generated only
 Scope: locally generated IPv4 ICMP, including MPLS return paths, and Linux local output.
 No ICMP send suppression configured or installed.

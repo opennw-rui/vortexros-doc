@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,16 +3274,16 @@
 <section id="id2">
 <h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p><img alt="PC-A 经 R1 访问发布地址或 R2" src="../../../../../_images/hairpin-published-service.svg" /></p>
-<p>R1、R2 使用当前版本和 DPDK 三层接口。PC-A 是独立 Linux 终端，Ethernet0 接 R1 Ethernet1；R1、R2 的 Ethernet0 直连。配置从独立 Console 录入。PC-A 同时运行客户端和 TCP/5201 服务端，本例请求先到 R1，再经同一个内侧端口返回 PC-A，不在 PC-A 本地直接访问服务。</p>
+<p>R1、R2 使用当前版本和 DPDK 三层接口。PC-A 是独立 Linux 终端，Ethernet0 接 R1 GE0/0/2；R1、R2 的 GE0/0/1 直连。配置从独立 Console 录入。PC-A 同时运行客户端和 TCP/5201 服务端，本例请求先到 R1，再经同一个内侧端口返回 PC-A，不在 PC-A 本地直接访问服务。</p>
 </section>
 <section id="id3">
 <h2>完整配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>设备配置按 CFG 缩进逐层录入，<code class="docutils literal notranslate"><span class="pre">#</span></code> 是分节符。配置后在系统视图执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>，验证后再 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 198.18.10.1 24
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.20.1 24
 #
 nat-policy hairpin enable
@@ -3298,17 +3298,17 @@ nat-policy name PUBLISH
 #
 nat-policy name CLIENT-IN
 #
-interface Ethernet0
+interface GE0/0/1
  nat-policy PUBLISH inbound
 #
-interface Ethernet1
+interface GE0/0/2
  nat-policy CLIENT-IN inbound
 #
 return
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 198.18.10.2 24
 #
 ip route-static 198.18.20.0 24 198.18.10.1
@@ -3333,16 +3333,16 @@ sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </sp
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>iperf3<span class="w"> </span>-c<span class="w"> </span><span class="m">198</span>.18.10.1<span class="w"> </span>-p<span class="w"> </span><span class="m">55201</span><span class="w"> </span>-t<span class="w"> </span><span class="m">1</span><span class="w"> </span>-b<span class="w"> </span>1M<span class="w"> </span>--connect-timeout<span class="w"> </span><span class="m">1500</span><span class="w"> </span>-J
 </pre></div>
 </div>
-<p>R1 两个 Hairpin 开关都应开启。内侧 Ethernet1 还要绑定 CLIENT-IN，让请求进入 NAT 处理入口；该空策略保留隐式 No-NAT，之后才查找允许回流的发布映射。回流自动使用内侧接口地址作源 PAT，避免服务器绕过 R1 直接回复客户端。</p>
+<p>R1 两个 Hairpin 开关都应开启。内侧 GE0/0/2 还要绑定 CLIENT-IN，让请求进入 NAT 处理入口；该空策略保留隐式 No-NAT，之后才查找允许回流的发布映射。回流自动使用内侧接口地址作源 PAT，避免服务器绕过 R1 直接回复客户端。</p>
 <p>改变接口地址后，先在 R1 用户视图刷新接口 PAT，再建立新连接。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>refresh nat-policy interface-pat Ethernet1
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>refresh nat-policy interface-pat GE0/0/2
 </pre></div>
 </div>
 <p>两种关闭对照分别进行：先在系统视图 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">nat-policy</span> <span class="pre">hairpin</span> <span class="pre">enable</span></code> 并提交；恢复全局后，在 PUBLISH 视图 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">hairpin</span> <span class="pre">enable</span></code> 并提交。每次都发起新连接。最后重新执行策略内 <code class="docutils literal notranslate"><span class="pre">hairpin</span> <span class="pre">enable</span></code> 并提交。</p>
 </section>
 <section id="display">
 <h2>Display 与实际业务结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下来自上述配置在当前版本的真实记录。iperf3 JSON 仅摘取原始 <code class="docutils literal notranslate"><span class="pre">end.sum_received</span></code> 或 <code class="docutils literal notranslate"><span class="pre">error</span></code> 字段，未把格式重排当作设备原生表格。其余查询和 Ping 保留实际值。</p>
+<p>以下为本例的历史记录。iperf3 结果只列出 JSON 中的 <code class="docutils literal notranslate"><span class="pre">end.sum_received</span></code> 或 <code class="docutils literal notranslate"><span class="pre">error</span></code>。</p>
 <section id="id5">
 <h3>全局与策略均开启<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
 <p><strong>PC-A</strong></p>

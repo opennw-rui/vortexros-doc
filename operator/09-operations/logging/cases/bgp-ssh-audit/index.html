@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,12 +3274,12 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="R1 与 R2 的 BGP 和 SSH 连接" src="../../../../../_images/bgp-ssh-audit.svg" /></p>
-<p>两端 Ethernet0 已激活，使用独立 Console 管理 R1。账号 vortexros 使用安装时设置的口令；本例配置保留该凭据，不创建无口令账号。日志时间使用设备配置的时区，本例为 UTC。</p>
+<p>两端 GE0/0/1 已激活，使用独立 Console 管理 R1。账号 vortexros 使用安装时设置的口令；本例配置保留该凭据，不创建无口令账号。日志时间使用设备配置的时区，本例为 UTC。</p>
 </section>
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p><strong>R1</strong>：</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 198.18.220.1 255.255.255.0</span>
 <span class="w"> </span><span class="na">ipv6 enable</span>
 <span class="w"> </span><span class="na">ipv6 address 2001</span><span class="o">:</span><span class="s">db8:220::1 64</span>
@@ -3308,7 +3308,7 @@
 </pre></div>
 </div>
 <p><strong>R2</strong>：</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 198.18.220.254 255.255.255.0</span>
 <span class="w"> </span><span class="na">ipv6 enable</span>
 <span class="w"> </span><span class="na">ipv6 address 2001</span><span class="o">:</span><span class="s">db8:220::fe 64</span>

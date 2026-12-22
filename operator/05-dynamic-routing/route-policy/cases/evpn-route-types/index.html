@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3310,7 +3310,7 @@
 <span class="w"> </span><span class="na">l2 binding vlan 2222</span>
 <span class="w"> </span><span class="na">vxlan vni 12222</span>
 <span class="c1">#</span>
-<span class="na">interface Ethernet0</span>
+<span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 198.18.222.1 255.255.255.252</span>
 <span class="c1">#</span>
 <span class="na">interface Vbdif2222</span>
@@ -3335,7 +3335,7 @@
 </div>
 <p>R2 配置 EVPN 邻居。用两条路由表查询分别确认已收到一条 MAC/IP 路由和一条 Inclusive 路由。</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="c1">#</span>
-<span class="na">interface Ethernet0</span>
+<span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 198.18.222.2 255.255.255.252</span>
 <span class="c1">#</span>
 <span class="na">bgp 65222</span>

@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3275,13 +3275,13 @@
 <section id="id2">
 <h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p><img alt="双栈 BGP 设备互联" src="../../../../../_images/received-routes.svg" /></p>
-<p>R1 与 R2 已完成接口激活，Ethernet0 直接相连。两端分别使用 AS 65022、65023，R2 发布两个 LoopBack 的双栈主机路由。先核对现有 BGP AS，避免与已有进程冲突；管理账号沿用安装时设置的凭据。</p>
+<p>R1 与 R2 已完成接口激活，GE0/0/1 直接相连。两端分别使用 AS 65022、65023，R2 发布两个 LoopBack 的双栈主机路由。先核对现有 BGP AS，避免与已有进程冲突；管理账号沿用安装时设置的凭据。</p>
 <p><code class="docutils literal notranslate"><span class="pre">received-routes</span></code> 查看邻居原始接收记录，必须在对应地址族配置 <code class="docutils literal notranslate"><span class="pre">keep-all-routes</span></code>。保留记录会额外占用内存；普通 BGP 路由表与原始接收记录不是同一个查询范围。</p>
 </section>
 <section id="id3">
 <h2>完整配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p><strong>R1</strong>：</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 198.18.220.1 255.255.255.0</span>
 <span class="w"> </span><span class="na">ipv6 enable</span>
 <span class="w"> </span><span class="na">ipv6 address 2001</span><span class="o">:</span><span class="s">db8:220::1 64</span>
@@ -3303,7 +3303,7 @@
 </pre></div>
 </div>
 <p><strong>R2</strong>：</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 198.18.220.254 255.255.255.0</span>
 <span class="w"> </span><span class="na">ipv6 enable</span>
 <span class="w"> </span><span class="na">ipv6 address 2001</span><span class="o">:</span><span class="s">db8:220::fe 64</span>

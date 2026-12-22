@@ -566,7 +566,7 @@
   
   
   
-<a href="cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3275,9 +3275,56 @@
 <p><span id="principles"></span></p>
 <section id="section-operator-04-ip-routing-static-route-groups-2">
 <span id="id2"></span><h2>工作原理<a class="headerlink" href="#section-operator-04-ip-routing-static-route-groups-2" title="Link to this heading"></a></h2>
-<p>路由组负责把一组前缀导入选定的地址族和路由表。先确认路由组已配置，再查前缀是否加载以及路由条目是否进入转发。使用命名组时可精确撤销该组，其它来源的前缀按各自配置继续存在。</p>
-<p>多个 IPv4 或 IPv6 前缀可以共用下一跳和属性。成员可手工维护或从受管列表更新。</p>
-<p>配置 <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">url</span></code> 后，提交会保存 URL 和下载参数。新来源显示 <code class="docutils literal notranslate"><span class="pre">awaiting-reset</span></code>，其外部成员为空，手工成员继续使用。首次下载 IPv4 列表用 <code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">name</span> <span class="pre">GROUP</span></code>，IPv6 用 <code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">ipv6</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">name</span> <span class="pre">GROUP</span></code>。下载成功后，有绑定的组发布新成员，已配置的自动刷新间隔从成功下载开始计算。本地文件仍在提交时读取。</p>
+<p>在系统视图创建路由组，在组内用 <code class="docutils literal notranslate"><span class="pre">route</span></code> 添加前缀，或指定外部列表。退出组视图后，再把组绑定到下一跳。只定义组和成员不会生成转发路径。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>操作</p></th>
+<th class="head"><p>IPv4</p></th>
+<th class="head"><p>IPv6</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>定义组</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">CDN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">ipv6</span> <span class="pre">CDN6</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>绑定下一跳</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">CDN</span> <span class="pre">192.0.2.2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ipv6</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">CDN6</span> <span class="pre">2001:db8:1::2</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>查看成员</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">CDN</span> <span class="pre">verbose</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">ipv6</span> <span class="pre">CDN6</span> <span class="pre">verbose</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>查看绑定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span> <span class="pre">group</span> <span class="pre">CDN</span> <span class="pre">verbose</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span> <span class="pre">group</span> <span class="pre">CDN6</span> <span class="pre">verbose</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>刷新列表</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">CDN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">ipv6</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">CDN6</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>撤销绑定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">CDN</span> <span class="pre">192.0.2.2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ipv6</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">CDN6</span> <span class="pre">2001:db8:1::2</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>删除组</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">CDN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">ipv6</span> <span class="pre">CDN6</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>以下 IPv6 示例使用手工前缀。先确认网关 <code class="docutils literal notranslate"><span class="pre">2001:db8:1::2</span></code> 在目标路由表中可达。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>route-static group ipv6 CDN6
+ route 2001:db8:200:: 48
+#
+ipv6 route-static group CDN6 2001:db8:1::2
+#
+return
+</pre></div>
+</div>
+<p>提交后，用表中的查询命令分别核对组成员和下一跳绑定。删除组前先撤销各条绑定。</p>
+<p>配置 <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">url</span></code> 后，提交会保存 URL 和下载参数。新来源显示 <code class="docutils literal notranslate"><span class="pre">awaiting-reset</span></code>，其外部成员为空，手工成员继续使用。首次下载时，执行对应地址族的刷新命令。下载成功后，有绑定的组发布新成员，已配置的自动刷新间隔从成功下载开始计算。本地文件仍在提交时读取。</p>
 <p><span id="examples"></span></p>
 </section>
 <section id="section-operator-04-ip-routing-static-route-groups-3">
@@ -3289,46 +3336,77 @@
 </section>
 <section id="case-verification-04-ip-routing-static-route-groups">
 <span id="id5"></span><h3>通用验证<a class="headerlink" href="#case-verification-04-ip-routing-static-route-groups" title="Link to this heading"></a></h3>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display route-static group name CDN verbose
-display ip routing-table group name CDN verbose
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display route-static group CDN verbose
+display ip routing-table group CDN verbose
 </pre></div>
 </div>
-<p>确认组内的前缀数量、数据来源和刷新状态。同表下一跳可直接配置。具名 VPN 中的路由若要通过公网表解析下一跳，用 <code class="docutils literal notranslate"><span class="pre">vpn-instance</span> <span class="pre">default</span></code> 显式指定。撤销组绑定时填写原绑定的目的 VPN、下一跳 VPN、下一跳及出接口中已配置的字段，省略 <code class="docutils literal notranslate"><span class="pre">description</span></code>、<code class="docutils literal notranslate"><span class="pre">tag</span></code> 和 <code class="docutils literal notranslate"><span class="pre">preference</span></code>。</p>
-<p><code class="docutils literal notranslate"><span class="pre">pending</span></code> 表示当前列表或绑定还在等待发布确认。<code class="docutils literal notranslate"><span class="pre">Apply</span></code>、<code class="docutils literal notranslate"><span class="pre">Install</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Fail</span></code> 可能显示未知，确认后再按实际安装量判断。<code class="docutils literal notranslate"><span class="pre">partial</span></code> 的定位示例见<a class="reference internal" href="cases/vpn-ecmp-partial/"><span class="std std-doc">具名 VPN 内的路由组路径诊断</span></a>。检查下一跳后，分别探测一个新增前缀和一个已撤销前缀。</p>
+<p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">CDN</span></code> 查看汇总。<code class="docutils literal notranslate"><span class="pre">Members</span></code> 是有效成员数，<code class="docutils literal notranslate"><span class="pre">Bind</span></code> 是绑定数。<code class="docutils literal notranslate"><span class="pre">Config</span></code>、<code class="docutils literal notranslate"><span class="pre">Apply</span></code>、<code class="docutils literal notranslate"><span class="pre">Install</span></code>、<code class="docutils literal notranslate"><span class="pre">Fail</span></code> 分别表示配置、应用、安装和失败的数量。</p>
+<p>加 <code class="docutils literal notranslate"><span class="pre">verbose</span></code> 后，<code class="docutils literal notranslate"><span class="pre">Manual</span> <span class="pre">members</span></code>、<code class="docutils literal notranslate"><span class="pre">External</span> <span class="pre">members</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Effective</span> <span class="pre">members</span></code> 分别列出手工、外部和有效成员数。逐条前缀及来源见 <code class="docutils literal notranslate"><span class="pre">Prefix</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Source</span></code>。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span> <span class="pre">group</span> <span class="pre">CDN</span> <span class="pre">verbose</span></code> 核对绑定的 VPN、下一跳、出接口、优先级和标签。检查单条路由是否安装时，再查询相应 VPN 的路由表。</p>
+<p>同表下一跳可直接配置。具名 VPN 中的路由若要通过公网表解析下一跳，用 <code class="docutils literal notranslate"><span class="pre">vpn-instance</span> <span class="pre">default</span></code> 显式指定。撤销组绑定时填写原绑定的目的 VPN、下一跳 VPN、下一跳及出接口中已配置的字段，省略 <code class="docutils literal notranslate"><span class="pre">description</span></code>、<code class="docutils literal notranslate"><span class="pre">tag</span></code> 和 <code class="docutils literal notranslate"><span class="pre">preference</span></code>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">pending</span></code> 表示列表或绑定正在等待发布确认。<code class="docutils literal notranslate"><span class="pre">Apply</span></code>、<code class="docutils literal notranslate"><span class="pre">Install</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Fail</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">-</span></code> 表示尚未取得对应计数。<code class="docutils literal notranslate"><span class="pre">partial</span></code> 的定位示例见<a class="reference internal" href="cases/vpn-ecmp-partial/"><span class="std std-doc">具名 VPN 内的路由组路径诊断</span></a>。检查下一跳后，分别探测一个新增前缀和一个已撤销前缀。</p>
 <p><span id="observed"></span></p>
 </section>
 <section id="result-operator-04-ip-routing-static-route-groups">
 <span id="recorded-result-04-ip-routing-static-route-groups"></span><span id="id6"></span><h3>刷新、断源和撤销的实测结果<a class="headerlink" href="#result-operator-04-ip-routing-static-route-groups" title="Link to this heading"></a></h3>
-<p>以下是 URL 路由组首次下载前后的实测节选。示例设置了 5 分钟自动刷新，列表含一个 IPv4 前缀。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display route-static group name PR45QA verbose
-  Members: manual 0  external 0  effective 0
+<p>同一前缀还配置普通静态路由时，分别查看路由组发布状态、路由表和 FIB。参见<a class="reference internal" href="cases/example-3/"><span class="std std-doc">核对普通静态路由与路由组的同前缀选路</span></a>。</p>
+<p>以下是 URL 路由组首次下载前后的旧版回显。当前详情将 <code class="docutils literal notranslate"><span class="pre">Members</span></code> 拆分为三行。示例设置了 5 分钟自动刷新，列表含一个 IPv4 前缀。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>  Members: manual 0  external 0  effective 0
   Source URL: http://127.0.0.1:18087/routes.txt
   Source VPN: default  Resolve address: -  Download: awaiting-reset
   Last refresh: -  Next refresh: -  Auto-refresh: yes (5 minutes)
 </pre></div>
 </div>
-<p>执行 <code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">name</span> <span class="pre">PR45QA</span></code> 后查询同一组：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display route-static group name PR45QA verbose
-  Members: manual 0  external 1  effective 1
+<p>执行 <code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">PR45QA</span></code> 后查询同一组：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>  Members: manual 0  external 1  effective 1
   Source URL: http://127.0.0.1:18087/routes.txt
   Source VPN: default  Resolve address: -  Download: complete
   Last refresh: 2026-12-06T18:40:14Z  Next refresh: 2026-12-06T18:45:14Z  Auto-refresh: yes (5 minutes)
 </pre></div>
 </div>
-<p>本地文件与 HTTP 来源均通过导入和刷新验证。HTTP 临时不可用时，已安装的路由继续转发。恢复来源后可继续刷新。撤销路由组绑定时，只删除该组下发的路由，普通静态路由保留。</p>
+<p>HTTP 临时不可用时，已安装的路由继续转发。恢复来源后可继续刷新。撤销路由组绑定时，只删除该组下发的路由，普通静态路由保留。</p>
+</section>
+<section id="id7">
+<h3>对应案例的当前版本回显<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>以下节选取自 <a class="reference internal" href="cases/vpn-ecmp-partial/"><span class="std std-doc">具名 VPN 内的路由组路径诊断</span></a> 的实际查询，地址、接口及运行状态均对应链接中的案例。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display route-static group EDGE verbose
+Group         : EDGE
+Address family: IPv4
+Description   : -
+State         : partial
+
+Manual members   : 1
+External members : 0
+Effective members: 1
+Bindings         : 2
+Configured       : 2
+Applied          : 2
+Installed        : -
+Failed           : 1
+  Running generation: 11  Last sample: -
+  Last transaction: routes 1  batches 1  batch-paths 1  batch-bytes 0  edit-window 0
+  ZAPI timing: prepare 0ms  encode 0ms  enqueue 0ms  converge -  total 1ms
+  Route operations: add success 1  failed 0  delete success 0  failed 0
+  Zebra feedback: suppressed 0  unresolved paths 1
+  Failed route: path      vpn-instance BLUE         198.18.7.0/24            preference 60  interface Tunnel4094  interface Tunnel4094 is unavailable in VRF BLUE
+  Last error: one or more route-group paths did not converge
+
+Prefix                                      Source
+198.18.7.0/24                               manual
+</pre></div>
+</div>
 <p><span id="precautions"></span></p>
 </section>
 </section>
 <section id="section-operator-04-ip-routing-static-route-groups-4">
-<span id="id7"></span><h2>注意事项<a class="headerlink" href="#section-operator-04-ip-routing-static-route-groups-4" title="Link to this heading"></a></h2>
+<span id="id8"></span><h2>注意事项<a class="headerlink" href="#section-operator-04-ip-routing-static-route-groups-4" title="Link to this heading"></a></h2>
 <p>手工成员和外部成员合并去重后，每组最多 100,000 个前缀。混用地址族会报告首个错误行。刷新遇到超限或同一目的 VPN 的转发归属冲突时，设备拒绝本次变更，保留上次已生效的列表和路由。批量刷新校验失败时，整批保留原结果。</p>
-<p>IPv4 和 IPv6 的刷新各用对应命令。<code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">GROUP</span></code> 刷新单组，<code class="docutils literal notranslate"><span class="pre">all</span></code> 刷新该地址族的全部组，两者择一。</p>
+<p>IPv4 和 IPv6 的刷新各用对应命令。指定组名刷新单组，<code class="docutils literal notranslate"><span class="pre">all</span></code> 刷新该地址族的全部组，两者择一。</p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-04-ip-routing-static-route-groups">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id6" class="manual-previous-section" data-section-moved><a href="#case-verification-04-ip-routing-static-route-groups">验证配置</a></p>
 <p data-legacy-id="url" class="manual-previous-section" data-section-moved><a href="cases/example-2/">文件成员与URL成员</a></p>
-<p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a></p>
+<p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="cases/example-3/">核对普通静态路由与路由组的同前缀选路</a></p>
 </section>
 </section>
 
@@ -3342,6 +3420,7 @@ display ip routing-table group name CDN verbose
 <li><a class="reference internal" href="#case-conditions-04-ip-routing-static-route-groups">配置条件</a></li>
 <li><a class="reference internal" href="#case-verification-04-ip-routing-static-route-groups">通用验证</a></li>
 <li><a class="reference internal" href="#result-operator-04-ip-routing-static-route-groups">刷新、断源和撤销的实测结果</a></li>
+<li><a class="reference internal" href="#id7">对应案例的当前版本回显</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#section-operator-04-ip-routing-static-route-groups-4">注意事项</a></li>

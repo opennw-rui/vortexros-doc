@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,8 +3274,8 @@
 <h1>路由描述与静态路由默认优先级<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
 <h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><img alt="两台设备通过 Ethernet0 互联" src="../../../../../_images/descriptions-and-static-preference.svg" /></p>
-<p>R1 与 R2 的 Ethernet0 使用三层模式，已完成数据面配置。两端互联地址分别为 <code class="docutils literal notranslate"><span class="pre">198.18.220.1/24</span></code>、<code class="docutils literal notranslate"><span class="pre">198.18.220.254/24</span></code> 和 <code class="docutils literal notranslate"><span class="pre">2001:db8:220::1/64</span></code>、<code class="docutils literal notranslate"><span class="pre">2001:db8:220::fe/64</span></code>。R2 提供三个 IPv4、三个 IPv6 LoopBack 地址作为探测目标。</p>
+<p><img alt="两台设备通过 GE0/0/1 互联" src="../../../../../_images/descriptions-and-static-preference.svg" /></p>
+<p>R1 与 R2 的 GE0/0/1 使用三层模式，已完成数据面配置。两端互联地址分别为 <code class="docutils literal notranslate"><span class="pre">198.18.220.1/24</span></code>、<code class="docutils literal notranslate"><span class="pre">198.18.220.254/24</span></code> 和 <code class="docutils literal notranslate"><span class="pre">2001:db8:220::1/64</span></code>、<code class="docutils literal notranslate"><span class="pre">2001:db8:220::fe/64</span></code>。R2 提供三个 IPv4、三个 IPv6 LoopBack 地址作为探测目标。</p>
 <p>本案例验证列表与节点的独立描述，以及缺省优先级、单条路由显式优先级的关系。描述不参与选路；创建策略本身不会影响流量，只有在协议入口引用后才生效。</p>
 </section>
 <section id="id3">
@@ -3296,7 +3296,7 @@ route-policy META permit node 10
 route-policy META deny node 20
  description Reject the remaining routes
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::1 64
@@ -3312,7 +3312,7 @@ ipv6 route-static 2001:db8:240::3 128 2001:db8:220::fe preference 60
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 198.18.220.254 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::fe 64
@@ -3366,7 +3366,7 @@ interface LoopBack243
 </section>
 <section id="display">
 <h2>Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下来自两台设备同一次验证，保留实际字段与回显。</p>
+<p>在 R1 上核对策略描述和两条静态路由的优先级。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display route-policy META
 Route-policy : META
   permit : 10
@@ -3381,10 +3381,10 @@ Route-policy : META
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip ip-prefix META4
 Prefix-list META4
-Permitted 1
+Description Changed IPv4 prefix description
+Permitted 0
 Denied 0
-Description: Changed IPv4 prefix description
-        index: 10               permit  203.0.113.0/24
+        index: 10            permit  203.0.113.0/24
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table 203.0.113.242
@@ -3395,18 +3395,18 @@ Routing Table : default
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop           Interface       VPN-Instance
 
-203.0.113.242/32   Static  120  0         DR   198.18.220.254    Ethernet0       default
+203.0.113.242/32   Static  120  0         D    198.18.220.254    GE0/0/1         default
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ipv6 routing-table 2001:db8:240::2
 Routing Table : default
          Destinations : 1         Routes : 1
 
-Destination  : 2001:db8:240::2                         PrefixLength : 128
-NextHop      : 2001:db8:220::fe                        Preference   : 130
-Cost         : 0                                       Protocol     : Static
-RelayNextHop : 2001:db8:220::fe                        Flags        : DR
-Interface    : Ethernet0                               VPN-Instance : default
+Destination  : 2001:db8:240::2                          PrefixLength : 128
+NextHop      : 2001:db8:220::fe                         Preference   : 130
+Cost         : 0                                        Protocol     : Static
+RelayNextHop : 2001:db8:220::fe                         Flags        : D
+Interface    : GE0/0/1                                  VPN-Instance : default
 </pre></div>
 </div>
 </section>

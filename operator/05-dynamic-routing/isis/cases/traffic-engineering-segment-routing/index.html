@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3289,13 +3289,13 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>R1</p></td>
-<td><p>Ethernet2</p></td>
+<td><p>GE0/0/3</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">198.19.188.1/30</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">198.19.188.11/32</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">16101</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>R2</p></td>
-<td><p>Ethernet0</p></td>
+<td><p>GE0/0/1</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">198.19.188.2/30</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">198.19.188.44/32</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">16104</span></code></p></td>
@@ -3322,7 +3322,7 @@ interface LoopBack188
  isis enable 88
  isis prefix-sid index 101 no-php
 #
-interface Ethernet2
+interface GE0/0/3
  ip address 198.19.188.1 255.255.255.252
  isis enable 88
  isis circuit-type p2p
@@ -3349,7 +3349,7 @@ interface LoopBack188
  isis enable 88
  isis prefix-sid index 104 no-php
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.19.188.2 255.255.255.252
  isis enable 88
  isis circuit-type p2p

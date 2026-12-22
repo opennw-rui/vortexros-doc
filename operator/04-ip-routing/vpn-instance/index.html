@@ -566,7 +566,7 @@
   
   
   
-<a href="../static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3275,15 +3275,16 @@
 <p><span id="principles"></span></p>
 <section id="section-operator-04-ip-routing-vpn-instance-2">
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-04-ip-routing-vpn-instance-2" title="Link to this heading"></a></h2>
-<p>VPN 实例为业务分开三层接口和路由表。相同地址可在隔离的实例中分别使用。绑定接口、分配地址和检查下一跳应按正确的顺序在相同实例中完成。</p>
-<p>VPN 实例为各租户提供独立路由表，可使用重叠地址规划。RD 和 RT 用于相应 VPN 路由交换。</p>
+<p>接口绑定到 VPN 后，直连路由进入该 VPN 的路由表。不同 VPN 可以使用重叠的地址。RD 和 RT 用于交换 VPN 路由。只在本机隔离三层业务时，先规划地址族和接口归属。</p>
+<p>在接口视图执行 <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">bind</span> <span class="pre">vpn</span> <span class="pre">BLUE</span></code>。首次绑定、切换 VPN 或解除绑定会清除该接口候选配置中的 IPv4 和 IPv6 地址、RA 设置、静态 IPv6 邻居，以及相关 DHCP 服务端和中继配置。与目标 VPN 不一致的 OSPF、OSPFv3 接口配置也会移除。DHCP 客户端配置保留，使用前缀委派时须复查上下游接口的 VPN。</p>
+<p>先绑定，再配置地址。修改管理口前准备独立控制台，并在同次提交中补齐地址和回程路由。父口与三层子接口分别绑定。</p>
 <p><span id="examples"></span></p>
 </section>
 <section id="section-operator-04-ip-routing-vpn-instance-3">
 <span id="id2"></span><h2>配置与验证<a class="headerlink" href="#section-operator-04-ip-routing-vpn-instance-3" title="Link to this heading"></a></h2>
 <section id="section-operator-04-ip-routing-vpn-instance-4">
 <span id="id3"></span><h3>拓扑<a class="headerlink" href="#section-operator-04-ip-routing-vpn-instance-4" title="Link to this heading"></a></h3>
-<p><img alt="R1、R2 的设备互联" src="../../../_images/cases26.svg" /></p>
+<p><img alt="R1、R2 的设备互联" src="../../../_images/cases34.svg" /></p>
 </section>
 <section id="case-conditions-04-ip-routing-vpn-instance">
 <span id="id4"></span><h3>配置条件<a class="headerlink" href="#case-conditions-04-ip-routing-vpn-instance" title="Link to this heading"></a></h3>
@@ -3297,14 +3298,14 @@
   vpn-target 65000:100 both
  ipv6-family
 #
-interface Ethernet 1
- ip binding vpn-instance BLUE
+interface GE0/0/2
+ ip bind vpn BLUE
  ip address 192.0.2.2 255.255.255.0
 #
 return
 </pre></div>
 </div>
-<p>录入并提交。仍有接口、路由或动态协议引用时，应先解除引用，再删除 VPN 实例。</p>
+<p>提交后检查接口和路由表。解除绑定时，在原接口视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">bind</span> <span class="pre">vpn</span> <span class="pre">BLUE</span></code>，名称须与当前绑定一致。重新配置所需地址后提交。删除 VPN 前解除接口、路由和协议引用。</p>
 </section>
 <section id="case-verification-04-ip-routing-vpn-instance">
 <span id="id6"></span><h3>验证方法<a class="headerlink" href="#case-verification-04-ip-routing-vpn-instance" title="Link to this heading"></a></h3>
@@ -3313,7 +3314,7 @@ display ip vpn-instance interface
 display ip routing-table vpn-instance BLUE
 </pre></div>
 </div>
-<p>确认 Ethernet1 属于 BLUE，并检查该路由表中的直连路径。从对应 VPN 发起连通性测试。</p>
+<p>确认 GE0/0/2 属于 BLUE，并检查该路由表中的直连路径。从对应 VPN 发起连通性测试。</p>
 <p><span id="observed"></span></p>
 </section>
 <section id="section-operator-04-ip-routing-vpn-instance-6">

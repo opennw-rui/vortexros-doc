@@ -566,7 +566,7 @@
   
   
   
-<a href="../static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3280,9 +3280,9 @@
 <h2>配置与验证<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <section id="ping">
 <h3>验证三层接口对 Ping 的本机应答<a class="headerlink" href="#ping" title="Link to this heading"></a></h3>
-<p><img alt="测试终端通过 Ethernet0 连接 R1" src="../../../_images/echo.svg" /></p>
-<p>R1 的 Ethernet0 为 <code class="docutils literal notranslate"><span class="pre">192.0.2.1/24</span></code>，对端测试终端为 <code class="docutils literal notranslate"><span class="pre">192.0.2.2/24</span></code>。先确认对端能够 Ping 到 R1，并从独立管理连接配置该端口。</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<p><img alt="测试终端通过 GE0/0/1 连接 R1" src="../../../_images/echo.svg" /></p>
+<p>R1 的 GE0/0/1 为 <code class="docutils literal notranslate"><span class="pre">192.0.2.1/24</span></code>，对端测试终端为 <code class="docutils literal notranslate"><span class="pre">192.0.2.2/24</span></code>。先确认对端能够 Ping 到 R1，并从独立管理连接配置该端口。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
  undo icmp name echo-reply
 #
@@ -3291,11 +3291,11 @@ return
 </div>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>commit
 return
-display icmp interface Ethernet 0
+display icmp interface GE0/0/1
 </pre></div>
 </div>
-<p>预期规则列表有 <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">echo-reply</span></code>，<code class="docutils literal notranslate"><span class="pre">Configured</span></code> 显示 <code class="docutils literal notranslate"><span class="pre">deny</span></code>，实际负责本机发包的后端显示安装状态。有些设备的 VPP 不运行，按当前数据面核对相应列。对端再 Ping <code class="docutils literal notranslate"><span class="pre">192.0.2.1</span></code>，本机 Echo Reply 应停止。要确认普通业务正常，可另用已知可达的远端目的地址做经过 R1 的转发对照。</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<p>预期规则列表有 <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">echo-reply</span></code>，<code class="docutils literal notranslate"><span class="pre">Configured</span></code> 显示 <code class="docutils literal notranslate"><span class="pre">deny</span></code>，实际发送报文的一侧显示安装状态。有些设备的 VPP 不运行，按当前数据面核对相应列。对端再 Ping <code class="docutils literal notranslate"><span class="pre">192.0.2.1</span></code>，本机 Echo Reply 应停止。要确认普通业务正常，可另用已知可达的远端目的地址做经过 R1 的转发对照。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  icmp name echo-reply
 #
 return
@@ -3303,16 +3303,16 @@ return
 </div>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>commit
 return
-display icmp interface Ethernet 0
+display icmp interface GE0/0/1
 </pre></div>
 </div>
-<p>撤销后复测 Ping。开发版的非对称回程实测还验证了另一种场景。仅在入接口禁用 TTL 超时反馈时仍收到 ICMP 11/0。改成实际出接口禁用后，反馈停止，同路径的普通 UDP 继续转发。</p>
+<p>撤销后复测 Ping。在非对称回程场景中，仅在入接口禁用 TTL 超时反馈时仍收到 ICMP 11/0。改成实际出接口禁用后，反馈停止，同路径的普通 UDP 继续转发。</p>
 </section>
 </section>
 <section id="id3">
 <h2>注意事项<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>限制 <code class="docutils literal notranslate"><span class="pre">fragmentneed-dfset</span></code>（Type 3、Code 4）可能影响 IPv4 路径 MTU 探测。远程设备修改前保留独立管理通道。两端验证后再保存。</p>
-<p><a class="reference internal" href="../ip-access/cases/icmp-local-reply/"><span class="std std-doc">完整配置与当前版本实测案例</span></a>。</p>
+<p><a class="reference internal" href="../ip-access/cases/icmp-local-reply/"><span class="std std-doc">完整配置与实测案例</span></a>。</p>
 </section>
 </section>
 

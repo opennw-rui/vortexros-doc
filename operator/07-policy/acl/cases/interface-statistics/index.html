@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,7 +3274,7 @@
 <section id="id2">
 <h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p><img alt="客户端经过 R1 访问服务器" src="../../../../../_images/interface-statistics.svg" /></p>
-<p>R1 的 Ethernet0 面向客户端，Ethernet1 面向服务器；两端终端各使用 Ethernet0。终端的其他网卡名称按实际环境替换。客户端默认网关为 R1，服务器配置三个本机目标地址。使用独立管理入口，先验证未挂过滤时双栈可达，再开始计数。</p>
+<p>R1 的 GE0/0/1 面向客户端，GE0/0/2 面向服务器；两台 Linux 终端的网卡在例中均记为 <code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code>。客户端默认网关为 R1，服务器配置三个本机目标地址。使用独立管理入口，先验证未挂过滤时双栈可达，再开始计数。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>设备/接口</p></th>
@@ -3289,12 +3289,12 @@
 <td><p>2001:db8:220::2/64</p></td>
 <td><p>198.18.220.1 / 2001:db8:220::1</p></td>
 </tr>
-<tr class="row-odd"><td><p>R1 Ethernet0</p></td>
+<tr class="row-odd"><td><p>R1 GE0/0/1</p></td>
 <td><p>198.18.220.1/24</p></td>
 <td><p>2001:db8:220::1/64</p></td>
 <td><p>按实际管理网络配置</p></td>
 </tr>
-<tr class="row-even"><td><p>R1 Ethernet1</p></td>
+<tr class="row-even"><td><p>R1 GE0/0/2</p></td>
 <td><p>198.18.221.1/24</p></td>
 <td><p>2001:db8:221::1/64</p></td>
 <td><p>同上</p></td>
@@ -3311,12 +3311,12 @@
 <section id="id3">
 <h2>完整配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>R1 的接口及两份 ACL：</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 198.18.220.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.221.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:221::1 64
@@ -3353,7 +3353,7 @@ ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span
 </pre></div>
 </div>
 <p>先在 R1 挂 IPv4 ACL，然后执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>：</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">traffic-filter inbound acl R22-IN4</span>
 <span class="c1">#</span>
 <span class="na">return</span>
@@ -3391,7 +3391,7 @@ Rule                    Packets                Bytes
 <section id="ipv6">
 <h2>IPv6 实测结果<a class="headerlink" href="#ipv6" title="Link to this heading"></a></h2>
 <p>先撤销入方向过滤并提交，再挂 IPv6 ACL 并提交；两步分别执行，避免把配置片段误解成同时挂两份。</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">undo traffic-filter inbound</span>
 <span class="c1">#</span>
 <span class="na">return</span>
@@ -3400,7 +3400,7 @@ Rule                    Packets                Bytes
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>commit
 </pre></div>
 </div>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">traffic-filter inbound acl R22-IN6</span>
 <span class="c1">#</span>
 <span class="na">return</span>
@@ -3421,15 +3421,19 @@ display acl name R22-IN6 statistics
 </pre></div>
 </div>
 <p>以下实测回显保留采样版本的 IPv6 查询格式。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display acl ipv6 name R22-IN6
-Advanced IPv6 Name ACL R22-IN6, 2 rules
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display acl name R22-IN6
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Advanced IPv6 Name ACL R22-IN6, 2 rules
 ACL's step is 5
  rule 5 permit icmpv6 destination 2001:db8:221::2 icmp6-type 128 0 (5 times matched)
  rule 10 deny icmpv6 destination 2001:db8:221::3 icmp6-type 128 0 (3 times matched)
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display acl ipv6 name R22-IN6 statistics
-Advanced IPv6 Name ACL R22-IN6, 2 rules
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display acl name R22-IN6 statistics
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Advanced IPv6 Name ACL R22-IN6, 2 rules
 ACL's step is 5
 Interface traffic-filter statistics (all interfaces and directions)
 Rule                    Packets                Bytes
@@ -3442,12 +3446,12 @@ Rule                    Packets                Bytes
 <h2>计数范围、重启与撤销<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>这里统计接口 <code class="docutils literal notranslate"><span class="pre">traffic-filter</span></code> 的匹配，跨该 ACL 的接口和方向汇总。MQC 使用同名 ACL 分类时，仍查看 MQC 自己的计数，不混入上述统计。</p></li>
-<li><p>一条逻辑规则在后端展开时，显示仍按用户规则编号汇总；没有绑定到接口时显示未应用，读取失败报告错误，不用 0 代替未知。</p></li>
+<li><p>一条逻辑规则匹配多个报文条件时，显示仍按用户规则编号汇总；没有绑定到接口时显示未应用，读取失败报告错误，不用 0 代替未知。</p></li>
 <li><p>单独重启控制层会保留正在运行的 VPP 计数。重启 VPP 或替换规则后，按新实例重新计数。检查端到端投递时，在目标端核对实际收包。</p></li>
 <li><p>首次解析邻居可能丢失探测包，计数验证应先确认邻居就绪，再统计实际发送和接收数量。</p></li>
 </ul>
 <p>撤销过滤并提交后，再删除不被其他功能引用的 ACL：</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">undo traffic-filter inbound</span>
 <span class="c1">#</span>
 <span class="na">undo acl name R22-IN4</span>

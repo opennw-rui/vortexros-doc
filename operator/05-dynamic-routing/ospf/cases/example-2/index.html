@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,14 +3274,14 @@
 <h1>使用接口命令激活 OSPF<a class="headerlink" href="#ospf" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="R1 与 R2 的设备互联" src="../../../../../_images/example-212.svg" /></p>
-<p>Ethernet0 为点到点 OSPF 链路，LoopBack0 发布各自的业务地址。同一进程使用接口激活方式，不再配置 network。已完成<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活</span></a>，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。</p>
+<p><img alt="R1 与 R2 的设备互联" src="../../../../../_images/example-218.svg" /></p>
+<p>GE0/0/1 为点到点 OSPF 链路，LoopBack0 发布各自的业务地址。同一进程使用接口激活方式，不再配置 network。已完成<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活</span></a>，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。</p>
 </section>
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>分别在系统视图录入以下配置，执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>，验证后再 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:12::1 64
@@ -3291,7 +3291,7 @@ interface LoopBack0
 #
 ospf 1 router-id 198.51.100.1
 #
-interface Ethernet0
+interface GE0/0/1
  ospf enable 1 area 0.0.0.0
  ospf network-type p2p
  ospf cost 10
@@ -3303,7 +3303,7 @@ return
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:12::2 64
@@ -3313,7 +3313,7 @@ interface LoopBack0
 #
 ospf 1 router-id 198.51.100.2
 #
-interface Ethernet0
+interface GE0/0/1
  ospf enable 1 area 0.0.0.0
  ospf network-type p2p
  ospf cost 10
@@ -3327,101 +3327,104 @@ return
 </section>
 <section id="display">
 <h2>Display 与业务实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下节选来自上述配置的当前版本实测。端口与地址未替换，动态计时和计数以自己的设备为准。</p>
+<p>以下为查询节选。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 198.51.100.2
 PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.
-64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=0.997 ms
-64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.722 ms
-64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.676 ms
+64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=1.62 ms
+64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.913 ms
+64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.825 ms
 
 --- 198.51.100.2 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2049ms
-rtt min/avg/max/mdev = 0.676/0.798/0.997/0.141 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 0.825/1.117/1.615/0.353 ms
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 198.51.100.1
 PING 198.51.100.1 (198.51.100.1) 56(84) bytes of data.
-64 bytes from 198.51.100.1: icmp_seq=1 ttl=64 time=2.23 ms
-64 bytes from 198.51.100.1: icmp_seq=2 ttl=64 time=0.615 ms
-64 bytes from 198.51.100.1: icmp_seq=3 ttl=64 time=0.701 ms
+64 bytes from 198.51.100.1: icmp_seq=1 ttl=64 time=0.483 ms
+64 bytes from 198.51.100.1: icmp_seq=2 ttl=64 time=0.638 ms
+64 bytes from 198.51.100.1: icmp_seq=3 ttl=64 time=0.650 ms
 
 --- 198.51.100.1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2019ms
-rtt min/avg/max/mdev = 0.615/1.181/2.227/0.740 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2069ms
+rtt min/avg/max/mdev = 0.483/0.590/0.650/0.076 ms
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospf 1 interface
-OSPF Process 1 with Router ID 198.51.100.1
 
- Interface: 192.0.2.1 (Ethernet0)
-   Area: 0.0.0.0         Cost: 10       State: Point-To-Point
-   Type: POINTOPOINT     Priority: 1     MTU: 1500
-   Timers: Hello 10s, Dead 40s, Retransmit 5s
-   Neighbor Count: 1, Adjacent Neighbor Count: 1
+         OSPF Process 1 with Router ID 198.51.100.1
 
  Interface: 198.51.100.1 (LoopBack0)
-   Area: 0.0.0.0         Cost: 10       State: Loopback
+   Area: 0.0.0.0         Cost: 0        State: Loopback
    Type: LOOPBACK        Priority: 0     MTU: 1500
    Timers: Hello 10s, Dead 40s, Retransmit 5s
    Neighbor Count: 0, Adjacent Neighbor Count: 0
-</pre></div>
-</div>
-<p><strong>R1</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospf 1 peer brief
-OSPF Process 1 with Router ID 198.51.100.1
-                  Peer Statistic Information
- ---------------------------------------------------------------------------------------------
- Area Id    Pri   Up Time        Dead Time       Interface         Neighbor id      State
 
- 0.0.0.0    1     12.193s        37.844s         Ethernet0         198.51.100.2     Full
- ---------------------------------------------------------------------------------------------
- Total Peer(s):     1
-</pre></div>
-</div>
-<p><strong>R1</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table protocol ospf
-Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
------------------------------------------------------------------------------------------------
-Routing Table : default
-         Destinations : 1        Routes : 1        Configured Routes : 1
-
-OSPF routing table status : &lt;Active&gt;
-         Destinations : 1        Routes : 1
-
-Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
-
- 198.51.100.2/32   OSPF    10   20        D    192.0.2.2        Ethernet0       default
-</pre></div>
-</div>
-<p><strong>R2</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospf 1 interface
-OSPF Process 1 with Router ID 198.51.100.2
-
- Interface: 192.0.2.2 (Ethernet0)
+ Interface: 192.0.2.1 (GE0/0/1)
    Area: 0.0.0.0         Cost: 10       State: Point-To-Point
    Type: POINTOPOINT     Priority: 1     MTU: 1500
    Timers: Hello 10s, Dead 40s, Retransmit 5s
    Neighbor Count: 1, Adjacent Neighbor Count: 1
+</pre></div>
+</div>
+<p>简表的第三列是 <code class="docutils literal notranslate"><span class="pre">Last</span> <span class="pre">Progress</span></code>，邻居标识列为 <code class="docutils literal notranslate"><span class="pre">Neighbor</span> <span class="pre">ID</span></code>。</p>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospf 1 peer brief
+OSPF Process 1 with Router ID 198.51.100.1
+ VPN-Instance : default
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   Last Progress   Dead Time       Interface         Neighbor ID      State
+
+ 0.0.0.0         1     21.102s         39.040s         GE0/0/1           198.51.100.2     Full
+----------------------------------------------------------------------------------------------------
+ Total Peer(s):     1
+</pre></div>
+</div>
+<p><strong>R1</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table protocol ospf
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : default
+         Destinations : 1        Routes : 1        Configured Routes : 1
+
+OSPF routing table status : &lt;Active&gt;
+         Destinations : 1        Routes : 1
+
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+ 198.51.100.2/32   OSPF    10   10        D    192.0.2.2        GE0/0/1         default
+</pre></div>
+</div>
+<p><strong>R2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospf 1 interface
+
+         OSPF Process 1 with Router ID 198.51.100.2
 
  Interface: 198.51.100.2 (LoopBack0)
-   Area: 0.0.0.0         Cost: 10       State: Loopback
+   Area: 0.0.0.0         Cost: 0        State: Loopback
    Type: LOOPBACK        Priority: 0     MTU: 1500
    Timers: Hello 10s, Dead 40s, Retransmit 5s
    Neighbor Count: 0, Adjacent Neighbor Count: 0
+
+ Interface: 192.0.2.2 (GE0/0/1)
+   Area: 0.0.0.0         Cost: 10       State: Point-To-Point
+   Type: POINTOPOINT     Priority: 1     MTU: 1500
+   Timers: Hello 10s, Dead 40s, Retransmit 5s
+   Neighbor Count: 1, Adjacent Neighbor Count: 1
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospf 1 peer brief
 OSPF Process 1 with Router ID 198.51.100.2
-                  Peer Statistic Information
- ---------------------------------------------------------------------------------------------
- Area Id    Pri   Up Time        Dead Time       Interface         Neighbor id      State
+ VPN-Instance : default
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   Last Progress   Dead Time       Interface         Neighbor ID      State
 
- 0.0.0.0    1     14.469s        35.529s         Ethernet0         198.51.100.1     Full
- ---------------------------------------------------------------------------------------------
+ 0.0.0.0         1     21.230s         38.766s         GE0/0/1           198.51.100.1     Full
+----------------------------------------------------------------------------------------------------
  Total Peer(s):     1
 </pre></div>
 </div>
@@ -3437,7 +3440,7 @@ OSPF routing table status : &lt;Active&gt;
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
- 198.51.100.1/32   OSPF    10   20        D    192.0.2.1        Ethernet0       default
+ 198.51.100.1/32   OSPF    10   10        D    192.0.2.1        GE0/0/1         default
 </pre></div>
 </div>
 </section>

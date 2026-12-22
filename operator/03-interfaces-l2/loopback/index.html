@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3298,7 +3298,7 @@ display ipv6 routing-table protocol direct
 </pre></div>
 </div>
 <p>预期在 IPv4 表中看到 <code class="docutils literal notranslate"><span class="pre">198.51.100.1/32</span></code>、在 IPv6 表中看到 <code class="docutils literal notranslate"><span class="pre">2001:db8:100::1/128</span></code>，两条路由均关联 LoopBack0。若对端已经安装路由，从对端分别对两个地址发起探测。两端的接线、完整路由配置和查询方法见<a class="reference internal" href="../../04-ip-routing/static-routes/cases/example-2/"><span class="std std-doc">双栈静态路由案例</span></a>。</p>
-<p>在已验证的 VPN 场景中，<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span> <span class="pre">vpn-instance</span> <span class="pre">ALL</span></code> 显示过以下表项。该场景使用 LoopBack200，与上面使用的地址不同。</p>
+<p>在名为 <code class="docutils literal notranslate"><span class="pre">ALL</span></code> 的 VPN 中执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span> <span class="pre">vpn-instance</span> <span class="pre">ALL</span></code>，查询节选如下。该场景使用 LoopBack200，与上面使用的地址不同。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
  172.31.255.1/32   Direct  0    0         D    -                LoopBack200     ALL
 </pre></div>

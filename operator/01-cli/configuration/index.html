@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3275,7 +3275,8 @@
 <p><span id="principles"></span></p>
 <section id="section-operator-01-cli-configuration-2">
 <span id="id2"></span><h2>工作原理<a class="headerlink" href="#section-operator-01-cli-configuration-2" title="Link to this heading"></a></h2>
-<p>每个登录会话持有自己的候选修改。commit 应用候选配置，save 将当前运行配置写入启动文件。</p>
+<p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">configuration</span> <span class="pre">candidate</span></code> 查看本会话尚未提交的修改。<code class="docutils literal notranslate"><span class="pre">commit</span> <span class="pre">check</span></code> 会合并当前运行配置与候选修改，检查冲突和配置是否有效。它保留待提交内容，不下载远程列表，也不检查链路和协议是否就绪。</p>
+<p>检查通过后执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>。提交被拒绝时，按错误提示修改候选配置后再提交。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">current-configuration</span></code> 核对生效的设置，检查实际业务，再执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
 <p><span id="examples"></span></p>
 </section>
 <section id="section-operator-01-cli-configuration-3">
@@ -3283,11 +3284,11 @@
 <section id="cfg">
 <h3>阅读 CFG 格式的配置案例<a class="headerlink" href="#cfg" title="Link to this heading"></a></h3>
 <p>手册的配置片段使用与 CFG 一致的缩进和 <code class="docutils literal notranslate"><span class="pre">#</span></code> 分节。缩进表示所属视图，<code class="docutils literal notranslate"><span class="pre">#</span></code> 分开配置段，末尾 <code class="docutils literal notranslate"><span class="pre">return</span></code> 表示配置结束。片段不混入 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">save</span></code> 或查询输出，这些操作单独列出。</p>
-<p><code class="docutils literal notranslate"><span class="pre">#</span></code> 不是交互终端里的 <code class="docutils literal notranslate"><span class="pre">quit</span></code>。在终端逐条配置时，仍需按视图进入、返回；按文件导入时使用配置载入流程。涉及中间提交、交互口令或故障切换步骤的地方保留必要的交互命令，避免改变操作先后。</p>
+<p>在终端逐条输入时，跳过 <code class="docutils literal notranslate"><span class="pre">#</span></code>，用 <code class="docutils literal notranslate"><span class="pre">quit</span></code> 逐级退出视图。到片段末尾，先执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>，提交成功后再执行 <code class="docutils literal notranslate"><span class="pre">return</span></code> 回到用户视图。需要中途提交或交互输入口令时，按案例步骤操作。</p>
 </section>
 <section id="section-operator-01-cli-configuration-4">
 <span id="id4"></span><h3>操作流程<a class="headerlink" href="#section-operator-01-cli-configuration-4" title="Link to this heading"></a></h3>
-<p><img alt="终端会话 → 候选配置 → 运行配置 → 启动文件" src="../../../_images/cases10.svg" /></p>
+<p><img alt="终端会话 → 候选配置 → 运行配置 → 启动文件" src="../../../_images/cases17.svg" /></p>
 </section>
 <section id="case-conditions-01-cli-configuration">
 <span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-01-cli-configuration" title="Link to this heading"></a></h3>
@@ -3298,43 +3299,35 @@
 <p>每个登录会话都有独立的待提交配置。另一个会话提交配置后，本会话中互不相关的修改仍可继续提交；如果两个会话修改同一参数、同时删除和修改同一对象，设备会拒绝提交并指出冲突位置。</p>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>步骤</p></th>
-<th class="head"><p>输入命令</p></th>
-<th class="head"><p>待提交配置变化</p></th>
-<th class="head"><p>commit后效果</p></th>
-<th class="head"><p>验证命令</p></th>
+<tr class="row-odd"><th class="head"><p>操作</p></th>
+<th class="head"><p>命令</p></th>
+<th class="head"><p>检查结果</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>1</p></td>
+<tr class="row-even"><td><p>进入系统视图并修改配置</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">system-view</span></code></p></td>
-<td><p>进入系统视图并取得当前配置副本</p></td>
-<td><p>无</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">configuration</span> <span class="pre">candidate</span></code></p></td>
+<td><p>有未提交修改时提示符出现 <code class="docutils literal notranslate"><span class="pre">*</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>2</p></td>
-<td><p>输入任意配置</p></td>
-<td><p>只改当前会话，提示符出现 <code class="docutils literal notranslate"><span class="pre">*</span></code></p></td>
-<td><p>无</p></td>
+<tr class="row-odd"><td><p>查看修改</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">configuration</span> <span class="pre">candidate</span></code></p></td>
+<td><p>确认接口、地址和引用的对象</p></td>
 </tr>
-<tr class="row-even"><td><p>3</p></td>
+<tr class="row-even"><td><p>预检查</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">commit</span> <span class="pre">check</span></code></p></td>
+<td><p>处理冲突或配置错误</p></td>
+</tr>
+<tr class="row-odd"><td><p>提交</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">commit</span></code></p></td>
-<td><p>检查并提交本会话修改</p></td>
-<td><p>查看提交是否被接受，以及运行状态是否已与配置一致</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">current-configuration</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">health</span></code></p></td>
+<td><p>查看 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">current-configuration</span></code> 和 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">health</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>4</p></td>
+<tr class="row-even"><td><p>保存</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">save</span></code></p></td>
-<td><p>不改 待提交配置</p></td>
-<td><p>原子写入启动配置</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">configuration</span> <span class="pre">storage</span></code></p></td>
+<td><p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">saved-configuration</span></code> 核对下次启动的配置</p></td>
 </tr>
-<tr class="row-even"><td><p>5</p></td>
+<tr class="row-odd"><td><p>在配置视图放弃本会话未提交的修改</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">clear</span> <span class="pre">configuration</span> <span class="pre">candidate</span></code></p></td>
-<td><p>丢弃本会话未提交修改</p></td>
-<td><p>不影响 运行配置</p></td>
-<td><p>再次显示 待提交配置</p></td>
+<td><p>当前运行配置不变</p></td>
 </tr>
 </tbody>
 </table>
@@ -3421,6 +3414,10 @@ Reconcile state        : in-sync
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-01-cli-configuration">验证配置</a></p>
 </section>
+<section id="id10">
+<h2>接口配置顺序<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<p>接口配置从 <code class="docutils literal notranslate"><span class="pre">description</span></code> 开始，随后按链路、地址和协议排列。请妥善保管包含隧道密钥的回显和备份。</p>
+</section>
 </section>
 
 </div>
@@ -3439,6 +3436,7 @@ Reconcile state        : in-sync
 </ul>
 </li>
 <li><a class="reference internal" href="#section-operator-01-cli-configuration-6">注意事项</a></li>
+<li><a class="reference internal" href="#id10">接口配置顺序</a></li>
 </ul>
 </li>
 </ul>

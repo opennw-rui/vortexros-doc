@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,13 +3274,13 @@
 <h1>双链路接口前缀过滤<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
 <h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><img alt="R1 与 R2 分别通过 Ethernet0、Ethernet1 互联" src="../../../../../_images/interface-prefix-filter.svg" /></p>
+<p><img alt="R1 与 R2 分别通过 GE0/0/1、GE0/0/2 互联" src="../../../../../_images/interface-prefix-filter.svg" /></p>
 <p>两条链路均启用 IPv6 并加入 RIPng 进程 1。R1 通告两个环回地址，过滤目标为 <code class="docutils literal notranslate"><span class="pre">2001:db8:248:100::1/128</span></code>，另一个环回地址用于确认其他路由仍可通告。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>设备</p></th>
-<th class="head"><p>Ethernet0</p></th>
-<th class="head"><p>Ethernet1</p></th>
+<th class="head"><p>GE0/0/1</p></th>
+<th class="head"><p>GE0/0/2</p></th>
 <th class="head"><p>业务环回</p></th>
 </tr>
 </thead>
@@ -3302,11 +3302,11 @@
 <h2>配置 RIPng<a class="headerlink" href="#ripng" title="Link to this heading"></a></h2>
 <p>在两台设备的系统视图分别录入对应配置并提交。示例缩短了更新和超时计时器，便于观察路径收敛。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:248::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ipv6 address 2001:db8:248:1::1 64
 #
@@ -3329,11 +3329,11 @@ return
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:248::2 64
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ipv6 address 2001:db8:248:1::2 64
 #
@@ -3359,42 +3359,42 @@ return
 <h2>限制 R1 的通告接口<a class="headerlink" href="#r1" title="Link to this heading"></a></h2>
 <p>提交上文 R1 的完整配置后，在 R1 的 RIPng 视图添加出方向策略并提交。以下增量复用 R1 上的 <code class="docutils literal notranslate"><span class="pre">RI08-DENY</span></code> 前缀列表。</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ripng 1</span>
-<span class="w"> </span><span class="na">filter-policy ipv6-prefix RI08-DENY export Ethernet0</span>
+<span class="w"> </span><span class="na">filter-policy ipv6-prefix RI08-DENY export GE0/0/1</span>
 <span class="c1">#</span>
 <span class="na">return</span>
 </pre></div>
 </div>
-<p>在 R2 等待旧路径老化，验证目标经 Ethernet1 学习且可以转发。</p>
+<p>在 R2 等待旧路径老化，验证目标经 GE0/0/2 学习且可以转发。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display ripng 1 route 2001:db8:248:100::1/128
 ping ipv6 -c 3 2001:db8:248:100::1
 </pre></div>
 </div>
-<p>R2 实测只保留从 Ethernet1 学到的路径，探测收到 3 个应答。</p>
+<p>R2 实测只保留从 GE0/0/2 学到的路径，探测收到 3 个应答。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ripng 1 route 2001:db8:248:100::1/128
 RIPng Process 1 Routing Table
 Destination/Mask                            Cost  NextHop                                  Interface/Source       Tag  TimeLeft
-2001:db8:248:100::1/128                     2     fe80::5054:ff:fe56:1                     Ethernet1              0    00:19
+2001:db8:248:100::1/128                     2     fe80::5054:ff:fe42:1001                  GE0/0/2                0    00:19
 Total Routes: 1
 </pre></div>
 </div>
 <p>以下为同次探测的统计节选。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>--- 2001:db8:248:100::1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2004ms
-rtt min/avg/max/mdev = 0.990/1.103/1.197/0.085 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2042ms
+rtt min/avg/max/mdev = 0.657/0.873/1.291/0.295 ms
 </pre></div>
 </div>
 </section>
 <section id="r2">
 <h2>限制 R2 的接收接口<a class="headerlink" href="#r2" title="Link to this heading"></a></h2>
-<p>在 R1 的 RIPng 视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter-policy</span> <span class="pre">ipv6-prefix</span> <span class="pre">RI08-DENY</span> <span class="pre">export</span> <span class="pre">Ethernet0</span></code> 并提交。等待两条链路重新通告，再在已提交完整配置的 R2 上添加入方向策略并提交。以下增量复用 R2 上的 <code class="docutils literal notranslate"><span class="pre">RI08-DENY</span></code> 前缀列表。</p>
+<p>在 R1 的 RIPng 视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter-policy</span> <span class="pre">ipv6-prefix</span> <span class="pre">RI08-DENY</span> <span class="pre">export</span> <span class="pre">GE0/0/1</span></code> 并提交。等待两条链路重新通告，再在已提交完整配置的 R2 上添加入方向策略并提交。以下增量复用 R2 上的 <code class="docutils literal notranslate"><span class="pre">RI08-DENY</span></code> 前缀列表。</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ripng 1</span>
-<span class="w"> </span><span class="na">filter-policy ipv6-prefix RI08-DENY import Ethernet0</span>
+<span class="w"> </span><span class="na">filter-policy ipv6-prefix RI08-DENY import GE0/0/1</span>
 <span class="c1">#</span>
 <span class="na">return</span>
 </pre></div>
 </div>
-<p>验证目标仍从 Ethernet1 学习。临时关闭 R2 的 Ethernet1 后，重复查询目标，待旧路径超时后应查不到该前缀。从 R2 探测 <code class="docutils literal notranslate"><span class="pre">2001:db8:248:100::2</span></code>，确认 Ethernet0 仍接收其他路由并正常转发。</p>
-<p>R2 关闭 Ethernet1 后的实测回显如下。目标从路由表消失，另一个前缀仍从 Ethernet0 学到，探测收到 3 个应答。</p>
+<p>验证目标仍从 GE0/0/2 学习。临时关闭 R2 的 GE0/0/2 后，重复查询目标，待旧路径超时后应查不到该前缀。从 R2 探测 <code class="docutils literal notranslate"><span class="pre">2001:db8:248:100::2</span></code>，确认 GE0/0/1 仍接收其他路由并正常转发。</p>
+<p>R2 关闭 GE0/0/2 后的实测回显如下。目标从路由表消失，另一个前缀仍从 GE0/0/1 学到，探测收到 3 个应答。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ipv6 routing-table 2001:db8:248:100::1
 Routing Table : default
          Destinations : 0         Routes : 0
@@ -3403,19 +3403,19 @@ Routing Table : default
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ripng 1 route 2001:db8:248:100::2/128
 RIPng Process 1 Routing Table
 Destination/Mask                            Cost  NextHop                                  Interface/Source       Tag  TimeLeft
-2001:db8:248:100::2/128                     2     fe80::5054:ff:fe56:0                     Ethernet0              0    00:18
+2001:db8:248:100::2/128                     2     fe80::5054:ff:fe42:1000                  GE0/0/1                0    00:18
 Total Routes: 1
 </pre></div>
 </div>
 </section>
 <section id="id3">
 <h2>撤销与恢复<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>在 R2 的 RIPng 视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter-policy</span> <span class="pre">ipv6-prefix</span> <span class="pre">RI08-DENY</span> <span class="pre">import</span> <span class="pre">Ethernet0</span></code> 并提交。待更新到达后，目标应从 Ethernet0 重新学到。用上述路由查询和探测确认恢复，最后恢复 R2 的 Ethernet1。</p>
-<p>撤销后的 R2 实测回显显示新下一跳和 Ethernet0 出接口。</p>
+<p>在 R2 的 RIPng 视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter-policy</span> <span class="pre">ipv6-prefix</span> <span class="pre">RI08-DENY</span> <span class="pre">import</span> <span class="pre">GE0/0/1</span></code> 并提交。待更新到达后，目标应从 GE0/0/1 重新学到。用上述路由查询和探测确认恢复，最后恢复 R2 的 GE0/0/2。</p>
+<p>撤销后的 R2 实测回显显示新下一跳和 GE0/0/1 出接口。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ripng 1 route 2001:db8:248:100::1/128
 RIPng Process 1 Routing Table
 Destination/Mask                            Cost  NextHop                                  Interface/Source       Tag  TimeLeft
-2001:db8:248:100::1/128                     2     fe80::5054:ff:fe56:0                     Ethernet0              0    00:19
+2001:db8:248:100::1/128                     2     fe80::5054:ff:fe42:1000                  GE0/0/1                0    00:16
 Total Routes: 1
 </pre></div>
 </div>

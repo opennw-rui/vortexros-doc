@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3273,7 +3273,7 @@
 <h1>用接口变更核对日志与告警<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
 <h2>网络拓扑<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><img alt="测试主机经 Ethernet0、Vlanif20 和 Ethernet1 转发" src="../../../../../_images/example-231.svg" /></p>
+<p><img alt="测试主机经 GE0/0/1、Vlanif20 和 GE0/0/2 转发" src="../../../../../_images/example-225.svg" /></p>
 </section>
 <section id="id3">
 <h2>配置条件<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -3286,11 +3286,11 @@
 #
 vlan 20
 #
-interface Ethernet0
+interface GE0/0/1
  portswitch
  port default vlan 20
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.82.1 24
  ipv6 enable
  ipv6 address 2001:db8:82::1 64
@@ -3324,19 +3324,20 @@ terminal monitor
 </section>
 <section id="id5">
 <h2>验证方法<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>下列为本案例的实际节选。恢复后，筛选仍保留图例和列名，数据区只剩 Vlanif20。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface brief | include Vlanif20
 PHY: Physical
 *down: administratively down
 ^down: standby down
 (s): spoofing
-InUti/OutUti: input utility/output utility
+InUti, OutUti: 300-second average bandwidth utilization
+MaxSize: L2 maximum frame length or L3 IP MTU, in bytes
+-: unavailable or not applicable
 
-Interface               PHY    Proto   InUti  OutUti  CRC    Type      MTU
-Vlanif20                up     up       0.0%    0.0%   --    Vlanif    1500
+Interface               PHY    Proto   InUti  OutUti  InErrors  OutErrors  MaxSize
+Vlanif20                up     up          -       -         -          -     1500
 </pre></div>
 </div>
-<p>同一次操作的历史日志节选如下。<code class="docutils literal notranslate"><span class="pre">reverse</span></code> 按旧到新展示，便于跟随创建、关闭和恢复的顺序；省略它时最新记录在前。本例设备时区为 UTC。</p>
+<p>以下为相同操作步骤的历史日志节选，采样时间与上方接口简表不同。<code class="docutils literal notranslate"><span class="pre">reverse</span></code> 按旧到新展示，便于跟随创建、关闭和恢复的顺序；省略它时最新记录在前。本例设备时区为 UTC。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display logbuffer service control last 1000 reverse
 09:29:39.739+00:00 INFO control IF_STATE interface=Vlanif20 kind=vlanif previous=DOWN state=UP reason=state-restored -- Interface state changed
 09:29:39.739+00:00 INFO control LINK_STATE interface=Vlanif20 kind=vlanif previous=DOWN state=UP reason=state-restored -- Line protocol state changed
@@ -3346,7 +3347,7 @@ Vlanif20                up     up       0.0%    0.0%   --    Vlanif    1500
 09:29:44.405+00:00 INFO control LINK_STATE interface=Vlanif20 kind=vlanif previous=DOWN state=UP reason=state-restored -- Line protocol state changed
 </pre></div>
 </div>
-<p>恢复后两个主机之间的双向 IPv4/IPv6 探测均通过。本次实际每组发送 2 包、收到 2 包，丢包率为 0%。保存并重启后，接口和跨两口转发再次恢复。</p>
+<p>历史测试中，恢复后两个主机之间的双向 IPv4/IPv6 探测均通过。本次实际每组发送 2 包、收到 2 包，丢包率为 0%。保存并重启后，接口和跨两口转发再次恢复。</p>
 </section>
 <section id="id6">
 <h2>注意事项<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>

@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3287,7 +3287,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>R1</p></td>
-<td><p>Ethernet0</p></td>
+<td><p>GE0/0/1</p></td>
 <td><p>default</p></td>
 <td><p>192.0.2.2/24</p></td>
 <td><p>2001:db8:641::2/64</p></td>
@@ -3299,19 +3299,19 @@
 <td><p>2001:db8:643::2/128</p></td>
 </tr>
 <tr class="row-even"><td><p>R2</p></td>
-<td><p>Ethernet0</p></td>
+<td><p>GE0/0/1</p></td>
 <td><p>QALEFT</p></td>
 <td><p>192.0.2.1/24</p></td>
 <td><p>2001:db8:641::1/64</p></td>
 </tr>
 <tr class="row-odd"><td><p>R2</p></td>
-<td><p>Ethernet1</p></td>
+<td><p>GE0/0/2</p></td>
 <td><p>QARIGHT</p></td>
 <td><p>198.51.100.1/24</p></td>
 <td><p>2001:db8:642::1/64</p></td>
 </tr>
 <tr class="row-even"><td><p>R3</p></td>
-<td><p>Ethernet0</p></td>
+<td><p>GE0/0/1</p></td>
 <td><p>default</p></td>
 <td><p>198.51.100.2/24</p></td>
 <td><p>2001:db8:642::2/64</p></td>
@@ -3329,7 +3329,7 @@
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>分别在三台设备的系统视图录入对应配置并提交。复查业务后执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:641::2 64
@@ -3354,14 +3354,14 @@ ip vpn-instance QARIGHT
  ipv4-family
  ipv6-family
 #
-interface Ethernet0
- ip binding vpn-instance QALEFT
+interface GE0/0/1
+ ip bind vpn QALEFT
  ip address 192.0.2.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:641::1 64
 #
-interface Ethernet1
- ip binding vpn-instance QARIGHT
+interface GE0/0/2
+ ip bind vpn QARIGHT
  ip address 198.51.100.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:642::1 64
@@ -3375,7 +3375,7 @@ return
 </pre></div>
 </div>
 <p><strong>R3</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 198.51.100.2 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:642::2 64
@@ -3394,6 +3394,7 @@ return
 </section>
 <section id="display">
 <h2>Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
+<p>本例的历史回显中，<code class="docutils literal notranslate"><span class="pre">Ethernet1</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/2</span></code>。</p>
 <p>在 R2 查询。表头的 <code class="docutils literal notranslate"><span class="pre">QALEFT</span></code> 是目的路由所在的表，静态路由行的 <code class="docutils literal notranslate"><span class="pre">QARIGHT</span></code> 是解析下一跳的 VPN。标志 <code class="docutils literal notranslate"><span class="pre">T</span></code> 表示指定了下一跳 VPN。以下只保留目标静态表项。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table vpn-instance QALEFT
 Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
@@ -3417,7 +3418,7 @@ RelayNextHop : 2001:db8:642::2                          Flags        : DRT
 Interface    : Ethernet1                                VPN-Instance : QARIGHT
 </pre></div>
 </div>
-<p>反向查 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span> <span class="pre">vpn-instance</span> <span class="pre">QARIGHT</span></code> 和 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span> <span class="pre">vpn-instance</span> <span class="pre">QARIGHT</span></code>。到 R1 的 IPv4、IPv6 主机路由经 Ethernet0，下一跳 VPN 为 QALEFT。</p>
+<p>反向查 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span> <span class="pre">vpn-instance</span> <span class="pre">QARIGHT</span></code> 和 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span> <span class="pre">vpn-instance</span> <span class="pre">QARIGHT</span></code>。到 R1 的 IPv4、IPv6 主机路由经 GE0/0/1，下一跳 VPN 为 QALEFT。</p>
 </section>
 <section id="id3">
 <h2>实际业务与撤销<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>

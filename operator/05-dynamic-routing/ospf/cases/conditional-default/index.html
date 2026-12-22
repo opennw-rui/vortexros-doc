@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3282,11 +3282,11 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>R1 Ethernet1</p></td>
+<tr class="row-even"><td><p>R1 GE0/0/2</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">198.18.226.1/24</span></code></p></td>
 <td><p>OSPF 邻接</p></td>
 </tr>
-<tr class="row-odd"><td><p>R2 Ethernet1</p></td>
+<tr class="row-odd"><td><p>R2 GE0/0/2</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">198.18.226.2/24</span></code></p></td>
 <td><p>OSPF 邻接</p></td>
 </tr>
@@ -3318,7 +3318,7 @@ ospf 1 router-id 244.0.226.1
  import-route direct route-policy OF4REDIST
  default-route-advertise route-policy OF4CANDIDATE
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.226.1 255.255.255.0
  ospf enable 1 area 0
  ospf network-type p2p
@@ -3338,7 +3338,7 @@ ip route-static 0.0.0.0 0 NULL 0
 <p>R2 配置同一区域的点到点邻接。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ospf 1 router-id 244.0.226.2
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.226.2 255.255.255.0
  ospf enable 1 area 0
  ospf network-type p2p
@@ -3366,6 +3366,7 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 </pre></div>
 </div>
 <p>在 R2 查询缺省。实测开销为 106，<code class="docutils literal notranslate"><span class="pre">D</span></code> 表示路由已下发到转发面。</p>
+<p>本例的历史回显中，<code class="docutils literal notranslate"><span class="pre">Ethernet1</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/2</span></code>。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table 0.0.0.0 0
 Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
 -----------------------------------------------------------------------------------------------

@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3277,7 +3277,8 @@
 <section id="section-operator-08-network-services-dhcpv4-relay-2">
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-08-network-services-dhcpv4-relay-2" title="Link to this heading"></a></h2>
 <p>中继把客户端本地链路上的请求送到另一网段的服务器。客户端侧用三层接口接入；接入口为二层时应把中继配置在相应 Vlanif。检查中继出口和服务器返回路径之后，再在客户端确认租约。</p>
-<p>把客户端广播请求转交指定 DHCPv4 服务器，服务端按接入网段选地址。</p>
+<p>同一台设备可以在不同三层接口上分别提供 DHCPv4 服务器和中继服务。两者可以位于同一 VPN，也可以位于不同 VPN。同一接口只选择一种 DHCPv4 角色。</p>
+<p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dhcp</span> <span class="pre">service</span> <span class="pre">verbose</span></code> 核对两个实例的运行状态。再让两侧客户端分别申请地址。直连客户端应从本机地址池取址，中继侧客户端应从上游服务器为该接入网段配置的地址池取址。</p>
 <section id="id2">
 <h3>请求与返回路径<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
@@ -3297,12 +3298,15 @@
 <td><p>不能给所有接入网段使用服务器自身上联网段的池。</p></td>
 </tr>
 <tr class="row-even"><td><p>服务器到客户端</p></td>
-<td><p>回复先回到中继，再由中继交付客户端。</p></td>
+<td><p>经中继的请求由服务器回复到中继，再交付客户端。</p></td>
 <td><p>服务器有到中继地址的路由；VPN 选择和回程必须一致。</p></td>
 </tr>
 </tbody>
 </table>
-<p>IPv4 DHCP 服务器使用 <code class="docutils literal notranslate"><span class="pre">giaddr</span></code> 识别客户端链路。核对服务器路径后，在客户端确认收到 ACK 并安装有效租约。不同 VPN 存在重叠地址时，分别检查各实例的地址池和回程路径。</p>
+<p>IPv4 DHCP 服务器使用 <code class="docutils literal notranslate"><span class="pre">giaddr</span></code> 识别客户端链路。核对服务器路径后，在客户端确认收到 ACK 并安装有效租约。不同 VPN 存在重叠地址时，分别检查各实例的地址池和回程路径。即使接口地址相同，回复也应从发起请求的 VPN 下行接口发出。</p>
+<p>首次取址和广播重绑定通过中继。客户端向远端服务器单播续租时，设备按路由转发，服务器还需有返回客户端地址的路由。排查重复应答时，可对照客户端和服务器两侧同一事务的请求与 ACK。</p>
+<p>静态路由服务异常时，先检查服务器地址在对应 VPN 中是否可达。上游服务器与设备直连时，中继仍可通过直连路由转发请求。服务器依赖的路由缺失时，先恢复路由，再核对中继状态和实际取址结果。</p>
+<p>替换 IPv4 中继服务器时，在同一次提交中添加新地址并撤销旧地址。提交后立即使用新的服务器列表，中继进程继续运行。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dhcp</span> <span class="pre">service</span> <span class="pre">verbose</span></code> 检查状态，再让客户端重新取址，确认实际应答来自预期的服务器。中继进程重启后，系统会重新下发运行配置。</p>
 <p><span id="examples"></span></p>
 </section>
 </section>
@@ -3315,6 +3319,7 @@
 </section>
 <section id="case-verification-08-network-services-dhcpv4-relay">
 <span id="id5"></span><h3>通用验证<a class="headerlink" href="#case-verification-08-network-services-dhcpv4-relay" title="Link to this heading"></a></h3>
+<p>本页实测节选保留旧版端口名。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcp relay
 display ip interface brief
 </pre></div>
@@ -3325,8 +3330,10 @@ display ip interface brief
 <section id="recorded-result-08-network-services-dhcpv4-relay">
 <span id="id6"></span><h3>中继运行状态的实测回显<a class="headerlink" href="#recorded-result-08-network-services-dhcpv4-relay" title="Link to this heading"></a></h3>
 <p>在另一套双栈拓扑中，中继目标是服务器 198.18.82.2。行中的 <code class="docutils literal notranslate"><span class="pre">running</span></code> 表示中继正在运行。客户端能否取得地址仍用实际租约验证。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dhcp relay interface Ethernet0
-Interface  Address-Family  Role   Pool/Servers  VPN-Instance  State    Address  Delegated-Prefix
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcp relay interface GE0/0/1
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Interface  Address-Family  Role   Pool/Servers  VPN-Instance  State    Address  Delegated-Prefix
 Ethernet0  IPv4            relay  198.18.82.2   default       running  -        -
 </pre></div>
 </div>

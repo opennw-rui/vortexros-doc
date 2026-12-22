@@ -566,7 +566,7 @@
   
   
   
-<a href="../../operator/04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../operator/04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3276,14 +3276,14 @@
 <p><span id="principles"></span></p>
 <section id="section-installation-software-upgrade-2">
 <span id="id2"></span><h2>工作原理<a class="headerlink" href="#section-installation-software-upgrade-2" title="Link to this heading"></a></h2>
-<p>签名升级包（<code class="docutils literal notranslate"><span class="pre">.tar</span></code> 文件）用于试启动目标镜像。确认后更新默认镜像，并保留已确认的后备镜像。</p>
+<p>系统先校验签名并准备目标镜像。重启后，系统根据启动和基础服务的恢复情况自动确认新镜像。确认完成后仍要核对协议邻接、接口归属和业务转发。</p>
 <p><span id="examples"></span></p>
 </section>
 <section id="section-installation-software-upgrade-3">
 <span id="id3"></span><h2>配置与验证<a class="headerlink" href="#section-installation-software-upgrade-3" title="Link to this heading"></a></h2>
 <section id="section-installation-software-upgrade-4">
 <span id="id4"></span><h3>操作流程<a class="headerlink" href="#section-installation-software-upgrade-4" title="Link to this heading"></a></h3>
-<p><img alt="设备和签名升级包 → 验签和试启动 → 确认版本和业务" src="../../_images/cases8.svg" /></p>
+<p><img alt="设备和签名升级包 → 验签和试启动 → 确认版本和业务" src="../../_images/cases15.svg" /></p>
 </section>
 <section id="case-conditions-installation-software-upgrade">
 <span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-installation-software-upgrade" title="Link to this heading"></a></h3>
@@ -3296,7 +3296,7 @@
 </section>
 <section id="fixed-interface-and-cfg-check">
 <span id="id7"></span><h3>用目标镜像核对启动配置<a class="headerlink" href="#fixed-interface-and-cfg-check" title="Link to this heading"></a></h3>
-<p>通过 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">current-configuration</span></code> 与 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">saved-configuration</span></code> 核对运行和启动配置，并保留完整 CFG。在使用目标签名镜像的虚拟机中，按<a class="reference internal" href="../../operator/01-cli/configuration-files/"><span class="std std-doc">配置文件加载方法</span></a>读取该 CFG，提交后核对管理登录及业务，再安排正式切换。接口编号和子接口编号以<a class="reference internal" href="../../operator/03-interfaces-l2/subinterfaces/"><span class="std std-doc">接口范围</span></a>为准。<code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">system-software</span></code> 用于校验镜像，CFG 读回和业务检查独立进行。</p>
+<p>通过 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">current-configuration</span></code> 与 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">saved-configuration</span></code> 核对运行和启动配置，并保留完整 CFG。在使用目标签名镜像的虚拟机中，按<a class="reference internal" href="../../operator/01-cli/configuration-files/"><span class="std std-doc">配置文件加载方法</span></a>读取该 CFG，提交后核对管理登录及业务，再安排正式切换。在目标设备上用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interface</span> <span class="pre">mapping</span></code> 核对接线与<a class="reference internal" href="../../operator/03-interfaces-l2/physical-interfaces/"><span class="std std-doc">接口名称</span></a>。逐项检查物理口、子接口、VPN 绑定、策略引用和管理回程。<code class="docutils literal notranslate"><span class="pre">check</span> <span class="pre">system-software</span> <span class="pre">install/IMAGE.tar</span></code> 只校验升级包。还需单独检查 CFG 和业务。</p>
 </section>
 <section id="section-installation-software-upgrade-5">
 <span id="id8"></span><h3>配置步骤<a class="headerlink" href="#section-installation-software-upgrade-5" title="Link to this heading"></a></h3>
@@ -3308,7 +3308,7 @@ display system-software operation
 display startup
 </pre></div>
 </div>
-<p>选择设备上已导入的升级包时，<code class="docutils literal notranslate"><span class="pre">package</span></code> 后填写 <code class="docutils literal notranslate"><span class="pre">.tar</span></code> 文件名。从 HTTPS 下载时，直接在 <code class="docutils literal notranslate"><span class="pre">startup</span> <span class="pre">system-software</span></code> 后填写 URL。</p>
+<p>选择设备上已导入的升级包时，<code class="docutils literal notranslate"><span class="pre">package</span></code> 后填写 <code class="docutils literal notranslate"><span class="pre">.tar</span></code> 文件名。从 HTTPS 下载时，使用 <code class="docutils literal notranslate"><span class="pre">startup</span> <span class="pre">system-software</span> <span class="pre">https://example.com/IMAGE.tar</span></code>，将示例地址换成升级包的下载地址。</p>
 <p>准备作业完成且下次启动镜像正确后，执行 <code class="docutils literal notranslate"><span class="pre">reboot</span></code>。要在重启前取消，用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">startup</span> <span class="pre">system-software</span></code>。</p>
 </section>
 <section id="case-verification-installation-software-upgrade">

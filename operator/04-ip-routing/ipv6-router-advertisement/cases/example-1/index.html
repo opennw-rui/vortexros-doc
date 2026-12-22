@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,14 +3274,14 @@
 <h1>接收 RA 并取得 SLAAC 地址<a class="headerlink" href="#ra-slaac" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="R1 与 R2 的设备互联" src="../../../../../_images/example-17.svg" /></p>
-<p>R1 在 Ethernet0 通告 2001:db8:12::/64 和默认路由；R2 从同一链路接收通告。SLAAC 地址的接口标识部分由实际接口生成。已完成<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活</span></a>，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。</p>
+<p><img alt="R1 与 R2 的设备互联" src="../../../../../_images/example-117.svg" /></p>
+<p>R1 在 GE0/0/1 通告 2001:db8:12::/64 和默认路由；R2 从同一链路接收通告。SLAAC 地址的接口标识部分由实际接口生成。已完成<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活</span></a>，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。</p>
 </section>
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>分别在系统视图录入以下配置，执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>，验证后再 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:12::1 64
  undo ipv6 nd ra halt
@@ -3290,7 +3290,7 @@ return
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  ipv6 address auto global default
 #
@@ -3300,17 +3300,17 @@ return
 </section>
 <section id="display">
 <h2>Display 与业务实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下节选来自上述配置的当前版本实测。端口与地址未替换，动态计时和计数以自己的设备为准。</p>
+<p>以下为查询节选。</p>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 -c 3 2001:db8:12::1
 PING 2001:db8:12::1 (2001:db8:12::1) 56 data bytes
-64 bytes from 2001:db8:12::1: icmp_seq=1 ttl=64 time=1.70 ms
-64 bytes from 2001:db8:12::1: icmp_seq=2 ttl=64 time=0.931 ms
-64 bytes from 2001:db8:12::1: icmp_seq=3 ttl=64 time=0.939 ms
+64 bytes from 2001:db8:12::1: icmp_seq=1 ttl=64 time=1.37 ms
+64 bytes from 2001:db8:12::1: icmp_seq=2 ttl=64 time=0.908 ms
+64 bytes from 2001:db8:12::1: icmp_seq=3 ttl=64 time=0.753 ms
 
 --- 2001:db8:12::1 ping statistics ---
 3 packets transmitted, 3 received, 0% packet loss, time 2003ms
-rtt min/avg/max/mdev = 0.931/1.188/1.696/0.358 ms
+rtt min/avg/max/mdev = 0.753/1.010/1.369/0.261 ms
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
@@ -3319,14 +3319,23 @@ rtt min/avg/max/mdev = 0.931/1.188/1.696/0.358 ms
 ^down: standby down
 (s): spoofing
 
-The number of interface that is UP in Physical is 2
+The number of interface that is UP in Physical is 4
 The number of interface that is DOWN in Physical is 0
 The number of interface that is UP in Protocol is 1
-The number of interface that is DOWN in Protocol is 1
+The number of interface that is DOWN in Protocol is 3
 
-Interface               IPv6 Address/Mask     Physical  Protocol  VPN-Instance
-Ethernet0               2001:db8:12::1/64     up        up        default
-Ethernet1               unassigned            up        down      default
+Interface                Physical  Protocol  VPN-Instance
+GE0/0/1                  up        up        default
+[IPv6 Address] 2001:db8:12::1/64
+
+GE0/0/2                  up        down      default
+[IPv6 Address] Unassigned
+
+GE0/0/3                  up        down      default
+[IPv6 Address] Unassigned
+
+GE0/0/4                  up        down      default
+[IPv6 Address] Unassigned
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
@@ -3334,23 +3343,23 @@ Ethernet1               unassigned            up        down      default
 Routing Table : default
          Destinations : 3         Routes : 3
 
-Destination  : 2001:db8:2::1                           PrefixLength : 128
-NextHop      : 2001:db8:12::2                          Preference   : 60
-Cost         : 0                                       Protocol     : Static
-RelayNextHop : 2001:db8:12::2                          Flags        : DR
-Interface    : Ethernet0                               VPN-Instance : default
+Destination  : 2001:db8:12::                            PrefixLength : 64
+NextHop      : -                                        Preference   : 0
+Cost         : 0                                        Protocol     : Direct
+RelayNextHop : -                                        Flags        : D
+Interface    : GE0/0/1                                  VPN-Instance : default
 
-Destination  : 2001:db8:12::                           PrefixLength : 64
-NextHop      : -                                       Preference   : 0
-Cost         : 0                                       Protocol     : Direct
-RelayNextHop : -                                       Flags        : D
-Interface    : Ethernet0                               VPN-Instance : default
+Destination  : 2001:db8:12::1                           PrefixLength : 128
+NextHop      : -                                        Preference   : 0
+Cost         : 0                                        Protocol     : Direct
+RelayNextHop : -                                        Flags        : D
+Interface    : GE0/0/1                                  VPN-Instance : default
 
-Destination  : 2001:db8:12::1                          PrefixLength : 128
-NextHop      : -                                       Preference   : 0
-Cost         : 0                                       Protocol     : Direct
-RelayNextHop : -                                       Flags        : D
-Interface    : Ethernet0                               VPN-Instance : default
+Destination  : fe80::                                   PrefixLength : 64
+NextHop      : -                                        Preference   : 0
+Cost         : 0                                        Protocol     : Direct
+RelayNextHop : -                                        Flags        : D
+Interface    : GE0/0/1                                  VPN-Instance : default
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
@@ -3359,14 +3368,23 @@ Interface    : Ethernet0                               VPN-Instance : default
 ^down: standby down
 (s): spoofing
 
-The number of interface that is UP in Physical is 2
+The number of interface that is UP in Physical is 4
 The number of interface that is DOWN in Physical is 0
 The number of interface that is UP in Protocol is 1
-The number of interface that is DOWN in Protocol is 1
+The number of interface that is DOWN in Protocol is 3
 
-Interface               IPv6 Address/Mask                     Physical  Protocol  VPN-Instance
-Ethernet0               2001:db8:12:0:5054:ff:fe56:100/64     up        up        default
-Ethernet1               unassigned                            up        down      default
+Interface                Physical  Protocol  VPN-Instance
+GE0/0/1                  up        up        default
+[IPv6 Address] 2001:db8:12:0:5054:ff:fe42:1100/64
+
+GE0/0/2                  up        down      default
+[IPv6 Address] Unassigned
+
+GE0/0/3                  up        down      default
+[IPv6 Address] Unassigned
+
+GE0/0/4                  up        down      default
+[IPv6 Address] Unassigned
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
@@ -3374,29 +3392,29 @@ Ethernet1               unassigned                            up        down    
 Routing Table : default
          Destinations : 4         Routes : 4
 
-Destination  : ::                                      PrefixLength : 0
-NextHop      : fe80::5054:ff:fe56:0                    Preference   : 0
-Cost         : 1024                                    Protocol     : Kernel
-RelayNextHop : fe80::5054:ff:fe56:0                    Flags        : D
-Interface    : Ethernet0                               VPN-Instance : default
+Destination  : ::                                       PrefixLength : 0
+NextHop      : fe80::5054:ff:fe42:1000                  Preference   : 0
+Cost         : 1024                                     Protocol     : Kernel
+RelayNextHop : fe80::5054:ff:fe42:1000                  Flags        : D
+Interface    : GE0/0/1                                  VPN-Instance : default
 
-Destination  : 2001:db8:1::1                           PrefixLength : 128
-NextHop      : 2001:db8:12::1                          Preference   : 60
-Cost         : 0                                       Protocol     : Static
-RelayNextHop : 2001:db8:12::1                          Flags        : DR
-Interface    : Ethernet0                               VPN-Instance : default
+Destination  : 2001:db8:12::                            PrefixLength : 64
+NextHop      : -                                        Preference   : 0
+Cost         : 0                                        Protocol     : Direct
+RelayNextHop : -                                        Flags        : D
+Interface    : GE0/0/1                                  VPN-Instance : default
 
-Destination  : 2001:db8:12::                           PrefixLength : 64
-NextHop      : -                                       Preference   : 0
-Cost         : 0                                       Protocol     : Direct
-RelayNextHop : -                                       Flags        : D
-Interface    : Ethernet0                               VPN-Instance : default
+Destination  : 2001:db8:12:0:5054:ff:fe42:1100          PrefixLength : 128
+NextHop      : -                                        Preference   : 0
+Cost         : 0                                        Protocol     : Direct
+RelayNextHop : -                                        Flags        : D
+Interface    : GE0/0/1                                  VPN-Instance : default
 
-Destination  : 2001:db8:12:0:5054:ff:fe56:100          PrefixLength : 128
-NextHop      : -                                       Preference   : 0
-Cost         : 0                                       Protocol     : Direct
-RelayNextHop : -                                       Flags        : D
-Interface    : Ethernet0                               VPN-Instance : default
+Destination  : fe80::                                   PrefixLength : 64
+NextHop      : -                                        Preference   : 0
+Cost         : 0                                        Protocol     : Direct
+RelayNextHop : -                                        Flags        : D
+Interface    : GE0/0/1                                  VPN-Instance : default
 </pre></div>
 </div>
 </section>

@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3275,8 +3275,8 @@
 <h1>PD-only 前缀委派与下游地址<a class="headerlink" href="#pd-only" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="本例的设备与接口连接" src="../../../../../_images/example-223.svg" /></p>
-<p>R1 Ethernet0 与 R2 Ethernet0 直连，地址为2001:db8:20::1/64和::2/64。R1 从2001:db8:100::/56分配/64，R2 使用命名前缀 CPE-PREFIX 派生到 Ethernet1，PC 接这个下游接口。本例只申请 IA_PD，不申请 IA_NA。</p>
+<p><img alt="本例的设备与接口连接" src="../../../../../_images/example-210.svg" /></p>
+<p>R1 GE0/0/1 与 R2 GE0/0/1 直连，地址为2001:db8:20::1/64和::2/64。R1 从2001:db8:100::/56分配/64，R2 使用命名前缀 CPE-PREFIX 派生到 GE0/0/2，PC 接这个下游接口。本例只申请 IA_PD，不申请 IA_NA。</p>
 </section>
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -3287,7 +3287,7 @@
 dhcpv6 pool PD
  prefix-delegation 2001:db8:100::/56 64 life-time 3600 1800
 #
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:20::1 64
  dhcpv6 server PD
@@ -3296,12 +3296,12 @@ return
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:20::2 64
  dhcpv6 client pd CPE-PREFIX
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ipv6 address dhcpv6-prefix CPE-PREFIX ::1/64
 #
@@ -3321,11 +3321,10 @@ sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>
 </section>
 <section id="display">
 <h2>Display 与业务实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下来自上述配置的当前版本实际输出。</p>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dhcpv6 client prefix
 Prefix-Name  Interface  Delegated-Prefix     VPN-Instance  State
-CPE-PREFIX   Ethernet0  2001:db8:100:1::/64  default       running
+CPE-PREFIX   GE0/0/1    2001:db8:100:1::/64  default       running
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
@@ -3334,25 +3333,35 @@ CPE-PREFIX   Ethernet0  2001:db8:100:1::/64  default       running
 ^down: standby down
 (s): spoofing
 
-The number of interface that is UP in Physical is 2
+The number of interface that is UP in Physical is 4
 The number of interface that is DOWN in Physical is 0
 The number of interface that is UP in Protocol is 2
-The number of interface that is DOWN in Protocol is 0
+The number of interface that is DOWN in Protocol is 2
 
-Interface               IPv6 Address/Mask        Physical  Protocol  VPN-Instance
-Ethernet0               2001:db8:20::2/64        up        up        default
-Ethernet1               2001:db8:100:1::1/64     up        up        default
+Interface                Physical  Protocol  VPN-Instance
+GE0/0/1                  up        up        default
+[IPv6 Address] 2001:db8:20::2/64
+
+GE0/0/2                  up        up        default
+[IPv6 Address] 2001:db8:100:1::1/64
+
+GE0/0/3                  up        down      default
+[IPv6 Address] Unassigned
+
+GE0/0/4                  up        down      default
+[IPv6 Address] Unassigned
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ipv6 interface Ethernet1
-Ethernet1 current state : UP
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display ipv6 interface GE0/0/2
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>GE0/0/2 current state : UP
 IPv6 protocol current state : UP
   IPv6 configured      : enabled
   VPN instance         : default
   IPv6 addresses (actual):
     2001:db8:100:1::1/64
-    fe80::5054:ff:fe56:101/64
   SLAAC configured     : disabled
   RA default learning  : disabled
   Temporary addresses  : disabled
@@ -3361,6 +3370,7 @@ IPv6 protocol current state : UP
   RA router lifetime   : 1800 seconds
 </pre></div>
 </div>
+<p>以下为原案例下游 PC 的历史探测记录。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ping -6 -c 3 -W 2 2001:db8:100:1::1
 PING 2001:db8:100:1::1 (2001:db8:100:1::1) 56 data bytes
 64 bytes from 2001:db8:100:1::1: icmp_seq=1 ttl=64 time=0.726 ms

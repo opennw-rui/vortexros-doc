@@ -566,7 +566,7 @@
   
   
   
-<a href="../static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3282,7 +3282,7 @@
 <span id="id2"></span><h2>配置与验证<a class="headerlink" href="#section-operator-04-ip-routing-urpf-3" title="Link to this heading"></a></h2>
 <section id="section-operator-04-ip-routing-urpf-4">
 <span id="id3"></span><h3>拓扑<a class="headerlink" href="#section-operator-04-ip-routing-urpf-4" title="Link to this heading"></a></h3>
-<p><img alt="源终端、R1、目的终端 的设备互联" src="../../../_images/cases25.svg" /></p>
+<p><img alt="源终端、R1、目的终端 的设备互联" src="../../../_images/cases33.svg" /></p>
 </section>
 <section id="case-conditions-04-ip-routing-urpf">
 <span id="id4"></span><h3>配置条件<a class="headerlink" href="#case-conditions-04-ip-routing-urpf" title="Link to this heading"></a></h3>
@@ -3303,7 +3303,7 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">loose</span></code>：源地址只需在路由表中可达；</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">disable</span></code>或对应的<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">urpf</span></code>、<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ipv6</span> <span class="pre">urpf</span></code>：关闭该地址族检查。</p></li>
 </ul>
-<p>IPv4和IPv6 uRPF是两个独立配置对象，修改或撤销其中一个不会覆盖另一个。使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">urpf</span></code> 查看全部地址族，使用<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">urpf</span></code>只查看IPv6接口模式；通过<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span> <span class="pre">...</span> <span class="pre">verbose</span></code>或<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span> <span class="pre">...</span> <span class="pre">verbose</span></code>检查作为判断依据的路由。</p>
+<p>IPv4 和 IPv6 的 uRPF 模式可分别配置和撤销。<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">urpf</span></code> 显示两个地址族，<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">urpf</span></code> 只显示 IPv6。按报文的源地址查反向路由，例如 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span> <span class="pre">192.0.2.1</span> <span class="pre">verbose</span></code> 或 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span> <span class="pre">2001:db8::1</span> <span class="pre">verbose</span></code>。</p>
 </section>
 <section id="case-verification-04-ip-routing-urpf">
 <span id="id6"></span><h3>验证方法<a class="headerlink" href="#case-verification-04-ip-routing-urpf" title="Link to this heading"></a></h3>
@@ -3328,7 +3328,7 @@ display ip routing-table
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-04-ip-routing-urpf">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-04-ip-routing-urpf">验证配置</a></p>
-<p><a class="reference internal" href="../ip-access/cases/urpf-strict-loose/"><span class="std std-doc">完整配置与当前版本实测案例</span></a>。</p>
+<p><a class="reference internal" href="../ip-access/cases/urpf-strict-loose/"><span class="std std-doc">完整配置与实测案例</span></a>。</p>
 </section>
 </section>
 

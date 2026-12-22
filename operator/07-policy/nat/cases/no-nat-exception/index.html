@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3280,10 +3280,10 @@
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p><strong>R1</strong>：按 CFG 缩进及 <code class="docutils literal notranslate"><span class="pre">#</span></code> 录入配置，在系统视图执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>，验证后再 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.51.100.1 255.255.255.0
 #
 nat-policy name INTERNET
@@ -3297,7 +3297,7 @@ nat-policy name INTERNET
   protocol tcp
   action snat pat interface
 #
-interface Ethernet1
+interface GE0/0/2
  nat-policy INTERNET outbound
 #
 return
@@ -3321,7 +3321,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </
 </section>
 <section id="display">
 <h2>Display 与业务实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下为上述配置在当前版本上的实际采样。动态端口、计数和剩余时间会变化；静态 NAT 和 No-NAT 不要求活动转换会话。</p>
+<p>以下是本例的历史回显。静态 NAT 和 No-NAT 不要求存在活动转换会话。</p>
 <p><strong>PC-B 报文节选</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>reading from file /tmp/audit-no-nat.pcap, link-type EN10MB (Ethernet), snapshot length 128
 15:29:21.071891 IP 192.0.2.2.38682 &gt; 198.51.100.2.5201: Flags [S], seq 342599206, win 64240, options [mss 1460,sackOK,TS val 807542462 ecr 0,nop,wscale 9], length 0

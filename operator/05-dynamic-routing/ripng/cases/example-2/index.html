@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,18 +3274,18 @@
 <h1>RIPng 两端交换 IPv6 环回<a class="headerlink" href="#ripng-ipv6" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="R1、R2 的设备互联" src="../../../../../_images/example-215.svg" /></p>
+<p><img alt="R1、R2 的设备互联" src="../../../../../_images/example-214.svg" /></p>
 </section>
 <section id="id2">
 <h2>配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>准备已配置 IPv6 的链路。如果使用 BLUE，先创建并配置相应的 IPv6 VPN 实例。</p>
-<p>R1 与 R2 的 Ethernet0 接入 2001:db8:12::/64。各自通告 LoopBack0 的 /128。</p>
+<p>R1 与 R2 的 GE0/0/1 接入 2001:db8:12::/64。各自通告 LoopBack0 的 /128。</p>
 </section>
 <section id="id3">
 <h2>配置步骤<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>两台设备分别在系统视图录入各自的配置片段，退出功能视图后提交。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:12::1 64
 #
@@ -3301,7 +3301,7 @@ return
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:12::2 64
 #
@@ -3328,44 +3328,44 @@ display ipv6 routing-table protocol ripng
 </section>
 <section id="id5">
 <h2>对应配置的实测结果<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>以下节选对应上面两台设备的配置，使用 VortexROS 0.1.0-dev（当前版本）。地址与端口未作替换；时间、计数和动态学习结果会随实际环境变化。</p>
+<p>以下为两台设备的查询节选。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 -c 3 2001:db8:2::1
 PING 2001:db8:2::1 (2001:db8:2::1) 56 data bytes
-64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=2.92 ms
-64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.964 ms
-64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=0.614 ms
+64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=0.540 ms
+64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.824 ms
+64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=1.70 ms
 
 --- 2001:db8:2::1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2002ms
-rtt min/avg/max/mdev = 0.614/1.499/2.919/1.014 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2026ms
+rtt min/avg/max/mdev = 0.540/1.022/1.702/0.494 ms
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 -c 3 2001:db8:1::1
 PING 2001:db8:1::1 (2001:db8:1::1) 56 data bytes
-64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=3.35 ms
-64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.744 ms
-64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=0.622 ms
+64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=0.921 ms
+64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.920 ms
+64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=1.05 ms
 
 --- 2001:db8:1::1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2056ms
-rtt min/avg/max/mdev = 0.622/1.571/3.349/1.257 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 0.920/0.963/1.049/0.060 ms
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ripng 2 interface
 RIPng Process 2, VPN-Instance Public
 Interface                Send  Receive Authentication
-Ethernet0                1     1       -
 LoopBack0                1     1       -
+GE0/0/1                  1     1       -
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ripng 2 route
 RIPng Process 2 Routing Table
 Destination/Mask                            Cost  NextHop                                  Interface/Source       Tag  TimeLeft
-2001:db8:2::1/128                           2     fe80::5054:ff:fe56:100                   Ethernet0              0    02:41
+2001:db8:2::1/128                           2     fe80::5054:ff:fe42:1100                  GE0/0/1                0    02:50
 Total Routes: 1
 </pre></div>
 </div>
@@ -3382,15 +3382,15 @@ Ripng routing table status : &lt;Active&gt;
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ripng 2 interface
 RIPng Process 2, VPN-Instance Public
 Interface                Send  Receive Authentication
-Ethernet0                1     1       -
 LoopBack0                1     1       -
+GE0/0/1                  1     1       -
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ripng 2 route
 RIPng Process 2 Routing Table
 Destination/Mask                            Cost  NextHop                                  Interface/Source       Tag  TimeLeft
-2001:db8:1::1/128                           2     fe80::5054:ff:fe56:0                     Ethernet0              0    02:58
+2001:db8:1::1/128                           2     fe80::5054:ff:fe42:1000                  GE0/0/1                0    02:49
 Total Routes: 1
 </pre></div>
 </div>

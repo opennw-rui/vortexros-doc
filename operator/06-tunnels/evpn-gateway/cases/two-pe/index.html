@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3275,14 +3275,14 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="两端接入终端通过两台 VTEP 互联，R1 提供桥域网关" src="../../../../../_images/two-pe.svg" /></p>
-<p>R1、R2 的 Ethernet0 直连并承载底层，Ethernet1 各接一台 Linux 终端。终端 A 使用 203.0.113.11/24、2001:db8:43::11/64，终端 B 使用 .12 和 ::12。两端使用相同的 BD 65536、VNI 65010 和 RT，R1 在 Vbdif65536 上提供 .254 与 ::fe 网关。预先完成数据面激活。</p>
+<p>R1、R2 的 GE0/0/1 直连并承载底层，GE0/0/2 各接一台 Linux 终端。终端 A 使用 203.0.113.11/24、2001:db8:43::11/64，终端 B 使用 .12 和 ::12。两端使用相同的 BD 65536、VNI 65010 和 RT，R1 在 Vbdif65536 上提供 .254 与 ::fe 网关。预先完成数据面激活。</p>
 </section>
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>分别在系统视图录入，再执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>enable switch
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
 evpn-overlay enable
@@ -3300,7 +3300,7 @@ bridge-domain 65536
   vpn-target 65000:65010 import-extcommunity
   vpn-target 65000:65010 export-extcommunity
 #
-interface Ethernet 1
+interface GE0/0/2
  bridge-domain 65536
 #
 interface Nve 1
@@ -3318,7 +3318,7 @@ return
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>enable switch
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
 #
 evpn-overlay enable
@@ -3336,7 +3336,7 @@ bridge-domain 65536
   vpn-target 65000:65010 import-extcommunity
   vpn-target 65000:65010 export-extcommunity
 #
-interface Ethernet 1
+interface GE0/0/2
  bridge-domain 65536
 #
 interface Nve 1
@@ -3364,7 +3364,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>
 </div>
 </section>
 <section id="id3">
-<h2>对应配置的当前版本实测结果<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<h2>对应配置的实测结果<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>以下结果对应本页地址和端口。动态计数、时间和隧道编号以实际设备为准。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp evpn peer
@@ -3429,6 +3429,7 @@ Tunnel ID   Source                                    Destination               
  Total: 1    Static: 0    L2 dynamic: 1    L3 dynamic: 0    Unmanaged: 0
 </pre></div>
 </div>
+<p>本例的历史回显中，<code class="docutils literal notranslate"><span class="pre">Ethernet1</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/2</span></code>。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bridge-domain 65536
 Forwarding      : on    Unknown unicast flood : off    Learning      : on
@@ -3651,7 +3652,7 @@ rtt min/avg/max/mdev = 0.647/0.791/0.959/0.128 ms
 <li><a class="reference internal" href="#">双 VTEP 的桥域网关</a><ul>
 <li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
 <li><a class="reference internal" href="#id2">完整配置</a></li>
-<li><a class="reference internal" href="#id3">对应配置的当前版本实测结果</a></li>
+<li><a class="reference internal" href="#id3">对应配置的实测结果</a></li>
 <li><a class="reference internal" href="#id4">撤销与注意事项</a></li>
 </ul>
 </li>

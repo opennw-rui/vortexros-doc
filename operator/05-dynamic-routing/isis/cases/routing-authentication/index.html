@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3276,7 +3276,7 @@
 <p>在 IS-IS 进程和三层接口中分别配置 <code class="docutils literal notranslate"><span class="pre">simple</span></code> 或 <code class="docutils literal notranslate"><span class="pre">md5</span></code>。<code class="docutils literal notranslate"><span class="pre">plain</span></code> 用于输入密钥，配置保存为设备密文。简单认证会在协议报文中发送明文。下面在同一条链路启用 Hello 和 Level-2 认证，两端分别替换 <code class="docutils literal notranslate"><span class="pre">HELLO-KEY</span></code>、<code class="docutils literal notranslate"><span class="pre">DOMAIN-KEY</span></code>，每一用途的两端密钥必须一致。</p>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="R1 Ethernet2 连接 R2 Ethernet0" src="../../../../../_images/routing-authentication.svg" /></p>
+<p><img alt="R1 GE0/0/3 连接 R2 GE0/0/1" src="../../../../../_images/routing-authentication.svg" /></p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>设备</p></th>
@@ -3287,12 +3287,12 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>R1</p></td>
-<td><p>Ethernet2</p></td>
+<td><p>GE0/0/3</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">198.19.199.1/30</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">198.19.199.11/32</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>R2</p></td>
-<td><p>Ethernet0</p></td>
+<td><p>GE0/0/1</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">198.19.199.2/30</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">198.19.199.44/32</span></code></p></td>
 </tr>
@@ -3312,7 +3312,7 @@ interface LoopBack190
  ip address 198.19.199.11 255.255.255.255
  isis enable 89
 #
-interface Ethernet2
+interface GE0/0/3
  ip address 198.19.199.1 255.255.255.252
  isis enable 89
  isis circuit-type p2p
@@ -3332,7 +3332,7 @@ interface LoopBack190
  ip address 198.19.199.44 255.255.255.255
  isis enable 89
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.19.199.2 255.255.255.252
  isis enable 89
  isis circuit-type p2p
@@ -3346,6 +3346,7 @@ return
 <section id="id3">
 <h2>验证配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>R1 使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">isis</span> <span class="pre">89</span> <span class="pre">peer</span></code> 确认邻接，再执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span> <span class="pre">198.19.199.44</span></code>。实测表项如下。</p>
+<p>本例的历史回显中，<code class="docutils literal notranslate"><span class="pre">Ethernet2</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/3</span></code>。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
  198.19.199.44/32   ISIS    15   20        D    198.19.199.2     Ethernet2       default

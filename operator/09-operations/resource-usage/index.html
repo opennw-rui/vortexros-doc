@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3281,8 +3281,8 @@
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>查询对象</p></th>
-<th class="head"><p>解释</p></th>
-<th class="head"><p>不应直接推出的结论</p></th>
+<th class="head"><p>用途</p></th>
+<th class="head"><p>核对方法</p></th>
 </tr>
 </thead>
 <tbody>
@@ -3320,7 +3320,7 @@
 <span id="id3"></span><h2>配置与验证<a class="headerlink" href="#section-operator-09-operations-resource-usage-3" title="Link to this heading"></a></h2>
 <section id="section-operator-09-operations-resource-usage-4">
 <span id="id4"></span><h3>操作流程<a class="headerlink" href="#section-operator-09-operations-resource-usage-4" title="Link to this heading"></a></h3>
-<p><img alt="业务时间窗 → 设备运行统计 → 对照负载" src="../../../_images/cases36.svg" /></p>
+<p><img alt="业务时间窗 → 设备运行统计 → 对照负载" src="../../../_images/cases22.svg" /></p>
 </section>
 <section id="case-conditions-09-operations-resource-usage">
 <span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-09-operations-resource-usage" title="Link to this heading"></a></h3>
@@ -3371,7 +3371,7 @@ display dataplane memory
 </tr>
 </tbody>
 </table>
-<p>下列为当前版本在同一台 QEMU 虚拟机上取得的实测节选。该平台提供缓存信息，未提供风扇、电源及温度读数。</p>
+<p>以下回显来自同一台 QEMU 虚拟机。该平台提供缓存信息，未提供风扇、电源及温度读数。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display device
 Device hardware
   Platform: QEMU Standard PC (Q35 + ICH9, 2009)
@@ -3384,6 +3384,15 @@ L1     Data         32K     0
 L1     Instruction  32K     0
 L2     Unified      4096K   0
 L3     Unified      16384K  0-3
+L1     Data         32K     1
+L1     Instruction  32K     1
+L2     Unified      4096K   1
+L1     Data         32K     2
+L1     Instruction  32K     2
+L2     Unified      4096K   2
+L1     Data         32K     3
+L1     Instruction  32K     3
+L2     Unified      4096K   3
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display device fan
@@ -3405,20 +3414,34 @@ CPU package temperature
 </section>
 <section id="r4-result-operator-09-operations-resource-usage">
 <span id="id9"></span><h3>CPU 和内存的实测回显<a class="headerlink" href="#r4-result-operator-09-operations-resource-usage" title="Link to this heading"></a></h3>
-<p>示例设备虚拟机在启动后不久查询。当前和五秒利用率已有读数，一分钟、五分钟的采样窗口尚未填满。内存量和比例以当前设备为准。</p>
+<p>示例设备在启动后不久查询。当前和五秒利用率已有读数，一分钟、五分钟的采样窗口尚未填满。内存量和比例以实际设备为准。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display cpu-usage
-CPU utilization statistics at 2026-11-26 20:57:44.857
-System CPU use rate is : 8%
-CPU utilization for five seconds: 11%   one minute: --   five minutes: --
-Max CPU Usage : 26%
-Max CPU Usage Stat. Time : 2026-11-26 20:57:38.857
+CPU utilization statistics at 2026-12-22 11:10:07.599
+System CPU use rate is : 52%
+CPU utilization for five seconds: 36%   one minute: --   five minutes: --
+Max CPU Usage : 52%
+Max CPU Usage Stat. Time : 2026-12-22 11:10:07.599
+---------------------------
+ServiceName      UseRate
+---------------------------
+SYSTEM               52%
+---------------------------
+CPU Usage Details
+---------------------------------------------------------------------
+CPU        Current  FiveSec   OneMin  FiveMin     Max  MaxTime
+---------------------------------------------------------------------
+cpu0           20%       9%       --       --     20%  2026-12-22 11:10:07
+cpu1          100%      96%       --       --    100%  2026-12-22 11:10:04
+cpu2           73%      27%       --       --     73%  2026-12-22 11:10:07
+cpu3           14%      10%       --       --     14%  2026-12-22 11:10:02
+---------------------------------------------------------------------
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display memory-usage
-Memory utilization statistics at 2026-11-26 20:57:45.466
-System Total Memory Is: 5428592 kbytes
-Total Memory Used Is: 2099168 kbytes
-Memory Using Percentage Is: 39%
+Memory utilization statistics at 2026-12-22 11:10:08.094
+System Total Memory Is: 5020264 kbytes
+Total Memory Used Is: 435608 kbytes
+Memory Using Percentage Is: 9%
 </pre></div>
 </div>
 <p><span id="precautions"></span></p>
@@ -3433,30 +3456,8 @@ Memory Using Percentage Is: 39%
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-09-operations-resource-usage">验证配置</a></p>
 </section>
 <section id="id11">
-<h2>当前版本资源查询实测<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
-<p>以下来自同一台已安装的当前版本虚拟机。数值反映该次采样，不是吞吐基准。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display cpu-usage
-CPU utilization statistics at 2026-11-29 15:38:24.053
-System CPU use rate is : 30%
-CPU utilization for five seconds: 30%   one minute: 27%   five minutes: 26%
-Max CPU Usage : 59%
-Max CPU Usage Stat. Time : 2026-11-29 15:28:38.053
----------------------------
-ServiceName      UseRate
----------------------------
-SYSTEM               30%
----------------------------
-CPU Usage Details
----------------------------------------------------------------------
-CPU        Current  FiveSec   OneMin  FiveMin     Max  MaxTime
----------------------------------------------------------------------
-cpu0            8%       7%       2%       1%     68%  2026-11-29 15:28:38
-cpu1            2%       4%       4%       4%    100%  2026-11-29 15:23:13
-cpu2          100%     100%     100%     100%    100%  2026-11-29 15:23:15
-cpu3            6%       7%       2%       1%     88%  2026-11-29 15:25:34
----------------------------------------------------------------------
-</pre></div>
-</div>
+<h2>资源查询实测<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<p>以下是同一虚拟机、同一采样阶段的 CPU 历史图、VPP 运行资源及 CPU/NUMA 查询。VPP 内存节选省略进程虚拟地址，保留实际容量和使用量。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display cpu-usage history
 100%|
  95%|
@@ -3473,11 +3474,11 @@ cpu3            6%       7%       2%       1%     88%  2026-11-29 15:25:34
  40%|
  35%|
  30%|
- 25%|                                             HHHHHHHHHHHHHHH
- 20%|                                             HHHHHHHHHHHHHHH
- 15%|                                             HHHHHHHHHHHHHHH
- 10%|                                             HHHHHHHHHHHHHHH
-  5%|                                             HHHHHHHHHHHHHHH
+ 25%|
+ 20%|
+ 15%|
+ 10%|
+  5%|
      ---------+---------+---------+---------+---------+---------+&gt;
               10        20        30        40        50        60
         System CPU usage for the last 60 minutes (per minute)
@@ -3486,158 +3487,78 @@ cpu3            6%       7%       2%       1%     88%  2026-11-29 15:25:34
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display cpu-usage vpp verbose
 CPU Usage Stat. Cycle: 0.5 (Second)
 -------------------------------------------------------------------------------
-CPU     Thread                   Usage
--------------------------------------------------------------------------------
-1       dpdk-intr                  0.0%
-1       vpp_main                  12.0%
-2       vpp_wk_0                 100.0%
--------------------------------------------------------------------------------
-VPP Thread Average Usage : 37.3%
-Host Average CPU Usage   : 26.3%
+Thread CPU samples are not available (VPP process not found).
+Host Average CPU Usage   : 26.6%
 
 Control-plane process usage
 -------------------------------------------------------------------------------
 CPU     Process                  Usage
 -------------------------------------------------------------------------------
--       vortexrosd                 1.3%
+-       vortexrosd                 1.9%
 -------------------------------------------------------------------------------
 
 Worker  Vector-rate
 -------------------------------------------------------------------------------
-0       1
+0       0
 -------------------------------------------------------------------------------
-Workers           : 1
-Vector rate       : 0
-Input rate        : 0
-Forwarding load   : idle
 
-Thread 0 vpp_main (lcore 1)
-Time 919.1, 10.000000 sec internal node vector rate 0.00 loops/sec 659989.98
-  vector rates in 0.0000e0, out 8.7540e-3, drop 0.0000e0, punt 0.0000e0
----more---                       Name                 State         Calls          Vectors        Suspends      Packet-Clocks   Vectors/Call
-Ethernet0-output                 active                  6               6               0          3.94e6            1.00
-Ethernet0-tx                     active                  6               6               0          9.60e4            1.00
-Ethernet1-output                 active                  2               2               0          3.72e3            1.00
-Ethernet1-tx                     active                  2               2               0          9.96e4            1.00
-acl-plugin-fa-cleaner-process "event wait"               0               0               7          1.56e5            0.00
-acl-plugin-fa-worker-cleaner-pinterrupt wa               6               0               0          1.61e5            0.00
-admin-up-down-process         "event wait"               0               0               1          1.30e5            0.00
-api-rx-from-ring                "running"                0               0            4031          3.03e5            0.00
-awg-timer-manager              "any wait"                0               0           90644          3.16e3            0.00
-bfd-process                   "event wait"               0               0               1          9.81e4            0.00
-bond-process                  "event wait"               0               0               1          4.34e5            0.00
-deleted-548                   "not started               1               0               0          1.62e5            0.00
-dpdk-process                   "any wait"                0               0            1356          4.26e5            0.00
-fib-walk                       "any wait"                0               0             457          1.34e4            0.00
-flow-report-process            "any wait"                0               0               1          9.91e4            0.00
-gso-ip6                          active                  4               4               0          5.04e3            1.00
-interface-output                 active                  4               4               0          2.41e4            1.00
-ip-neighbor-event             "event wait"               0               0               1          9.61e4            0.00
-ip4-full-reassembly-expire-wal "any wait"                0               0           18243          5.45e3            0.00
-ip4-neighbor-age-process       "any wait"                0               0               2          6.04e4            0.00
-ip4-sv-reassembly-expire-walk  "any wait"                0               0              92          1.03e4            0.00
-ip6-dad-process                "any wait"                0               0               1          4.68e5            0.00
-ip6-full-reassembly-expire-wal "any wait"                0               0           18243          9.73e3            0.00
-ip6-mld-process                "any wait"                0               0             913          6.18e3            0.00
-ip6-neighbor-age-process       "any wait"                0               0               2          4.92e4            0.00
-ip6-ra-process                 "any wait"                0               0             913          6.37e3            0.00
-ip6-rewrite-mcast                active                  6               6               0          4.81e6            1.00
-ip6-rs-process                 "any wait"                0               0               1          9.80e4            0.00
-ip6-sv-reassembly-expire-walk  "any wait"                0               0              92          1.46e4            0.00
----more---          l2-arp-term-publisher         "event wait"               0               0               1          9.59e4            0.00
-l2fib-mac-age-scanner-process "event wait"               0               0               1          1.05e5            0.00
-lcp-vrrp-reconcile             "any wait"                0               0           36461          3.38e4            0.00
-linux-cp-l2-events            "event wait"               0               0               1          1.21e5            0.00
-linux-cp-native-mdb-process   "event wait"               0               0               1          1.15e5            0.00
-linux-cp-netlink-process       "any wait"                0               0             132          2.37e6            0.00
-lldp-process                  "event wait"               0               0               1          1.47e7            0.00
-memif-process                 "event wait"               0               0               1          1.20e5            0.00
-nat-policy-dynamic-refresh-pro "any wait"                0               0             913          6.83e3            0.00
-nat-policy-expire-process      "any wait"                0               0             183          2.32e4            0.00
-rd-cp-process                  "any wait"                0               0               1          1.15e5            0.00
-startup-config-process        "not started               1               0               1          1.43e5            0.00
-statseg-collector-process      "suspended"               0               0              92          4.40e6            0.00
-unix-cli-new-session          "event wait"               0               0               7          1.04e4            0.00
-unix-cli-process-0            "not started               2               0               4          3.84e5            0.00
-vpe-link-state-process        "event wait"               0               0              18          6.45e4            0.00
-wg-timer-manager               "any wait"                0               0           90644          3.17e3            0.00
----------------
-Thread 1 vpp_wk_0 (lcore 2)
-Time 919.1, 10.000000 sec internal node vector rate 0.00 loops/sec 5210477.31
-  vector rates in 4.9058e2, out 4.9049e2, drop 3.7042e-2, punt 0.0000e0
+Time 6.5, 10.000000 sec internal node vector rate 1.01 loops/sec 3503251.75
+  vector rates in 4.7988e0, out 5.2632e0, drop 0.0000e0, punt 0.0000e0
              Name                 State         Calls          Vectors        Suspends      Packet-Clocks   Vectors/Call
-Ethernet0-output                 active              10877           38200               0          2.55e2            3.51
-Ethernet0-tx                     active              10877           38143               0          1.55e4            3.51
-Ethernet1-output                 active             213230          412671               0          2.21e2            1.94
-Ethernet1-tx                     active             213230          412671               0          4.87e3            1.94
-acl-plugin-fa-worker-cleaner-pinterrupt wa               6               0               0          5.62e4            0.00
-arp-input                        active                  6               6               0          2.41e4            1.00
-arp-reply                        active                  6               6               0          3.83e4            1.00
-dpdk-input                       polling        4525514084          450843               0          1.78e6            0.00
----more---          drop                             active                 34              34               0          2.03e4            1.00
-error-drop                       active                 34              34               0          6.52e3            1.00
-ethernet-input                   active             224139          450903               0          4.94e2            2.01
-gso-ip4                          active             223585          450807               0          1.87e2            2.02
-gso-ip6                          active                 23              23               0          1.05e4            1.00
-icmp6-router-solicitation        active                  2               2               0          8.35e4            1.00
-interface-output                 active             223616          450838               0          1.42e2            2.02
-ip4-drop                         active                  4               4               0          2.63e4            1.00
-ip4-glean                        active                  4               4               0          2.65e4            1.00
-ip4-input                        active             222639          450811               0          2.64e2            2.02
-ip4-lookup                       active             194918          393761               0          2.23e2            2.02
-ip4-rewrite                      active             223585          450807               0          2.82e2            2.02
-ip4-sv-reassembly-feature        active             104366          215719               0          2.63e2            2.07
-ip6-dvr-dpo                      active                  2               2               0          9.71e3            1.00
-ip6-dvr-reinject                 active                  2               2               0          7.95e3            1.00
-ip6-icmp-input                   active                  2               2               0          1.00e4            1.00
-ip6-input                        active                 83              86               0          1.29e4            1.04
-ip6-mfib-forward-lookup          active                  2               2               0          7.97e4            1.00
-ip6-mfib-forward-rpf             active                  2               2               0          4.33e4            1.00
-ip6-not-enabled                  active                 24              24               0          7.04e3            1.00
-ip6-punt                         active                  2               2               0          1.16e5            1.00
-ip6-punt-redirect                active                  2               2               0          3.58e3            1.00
-ip6-receive                      active                  2               2               0          1.67e5            1.00
-ip6-replicate                    active                  2               2               0          4.65e4            1.00
-linux-cp-arp-phy                 active                  6               6               0          1.05e5            1.00
-linux-cp-punt-l3                 active                  2               2               0          6.67e4            1.00
-linux-cp-ra-phy                  active                 26              26               0          1.65e4            1.00
-linux-cp-xc-ip6                  active                 57              60               0          5.92e3            1.05
-lookup-ip4-dst                   active              28671           57050               0          2.77e2            1.99
-mqc-input-ip4                    active              28671           57050               0          8.62e2            1.99
----more---          nat-policy-ip4-in                active              75695          158669               0          5.22e2            2.10
-nat-policy-ip4-out               active             187106          366420               0          7.09e2            1.96
-tap-input                        polling        4525106182              60               0          6.69e9            0.00
-tap4096-output                   active                  4               4               0          2.37e3            1.00
-tap4096-tx                       active                  4               4               0          3.45e5            1.00
-tap4097-output                   active                  4               4               0          7.24e3            1.00
-tap4097-tx                       active                  4               4               0          9.85e4            1.00
+GE0/0/1-output                   active                  4               4               0          1.28e3            1.00
+GE0/0/1-tx                       active                  4               4               0          9.17e3            1.00
+GE0/0/2-output                   active                 10              10               0          1.92e3            1.00
+GE0/0/2-tx                       active                 10              10               0          1.18e4            1.00
+GE0/0/3-output                   active                  8               8               0          1.44e3            1.00
+GE0/0/3-tx                       active                  8               8               0          1.49e4            1.00
+GE0/0/4-output                   active                 12              12               0          2.53e3            1.00
+GE0/0/4-tx                       active                 12              12               0          1.19e4            1.00
+acl-plugin-fa-cleaner-process "event wait"               0               0               1          1.57e4            0.00
+admin-up-down-process         "event wait"               0               0               1          1.61e4            0.00
+api-rx-from-ring                "running"                0               0             253          8.86e5            0.00
+awg-timer-manager             "event wait"               0               0               1          1.43e4            0.00
+bfd-process                   "event wait"               0               0               1          7.68e3            0.00
+bond-process                  "event wait"               0               0               1          6.86e3            0.00
+deleted-552                   "not started               1               0               0          2.56e4            0.00
+dpdk-input                       polling          20778801               0               0          1.72e2            0.00
+dpdk-process                   "any wait"                0               0               9          2.91e6            0.00
+ethernet-input                   active                 31              31               0          6.42e3            1.00
+fib-walk                       "any wait"                0               0               3          9.94e3            0.00
+flow-report-process            "any wait"                0               0               1          7.67e3            0.00
+gso-ip6                          active                  9              10               0          6.15e3            1.11
+interface-output                 active                  9              10               0          1.31e3            1.11
+ip-neighbor-event             "event wait"               0               0               1          1.64e4            0.00
+ip4-full-reassembly-expire-wal "any wait"                0               0             107          2.59e3            0.00
+ip4-neighbor-age-process       "any wait"                0               0               2          6.22e3            0.00
+ip4-sv-reassembly-expire-walk  "any wait"                0               0               1          7.51e3            0.00
+ip6-dad-process                "any wait"                0               0               1          7.48e3            0.00
+ip6-full-reassembly-expire-wal "any wait"                0               0             107          2.51e3            0.00
+ip6-input                        active                 31              31               0          2.44e3            1.00
+ip6-mld-process                "any wait"                0               0               6          1.21e4            0.00
+ip6-neighbor-age-process       "any wait"                0               0               2          4.88e3            0.00
+ip6-ra-process                 "any wait"                0               0               6          4.84e3            0.00
+ip6-rewrite-mcast                active                  3               3               0          1.04e4            1.00
+ip6-rs-process                 "any wait"                0               0               1          7.04e3            0.00
+ip6-sv-reassembly-expire-walk  "any wait"                0               0               1          8.56e3            0.00
+l2-arp-term-publisher         "event wait"               0               0               1          7.04e3            0.00
+l2fib-mac-age-scanner-process "event wait"               0               0               1          6.97e3            0.00
+lcp-vrrp-reconcile             "any wait"                0               0             214          1.78e4            0.00
+linux-cp-l2-events            "event wait"               0               0               1          7.20e3            0.00
+linux-cp-native-mdb-process   "event wait"               0               0               1          1.94e4            0.00
+linux-cp-netlink-process       "any wait"                0               0              42          6.10e5            0.00
+linux-cp-xc-ip6                  active                 31              31               0          2.86e3            1.00
+lldp-process                  "event wait"               0               0               1          1.47e5            0.00
+memif-process                 "event wait"               0               0               1          1.77e4            0.00
+nat-policy-dynamic-refresh-pro "any wait"                0               0               6          5.09e3            0.00
+nat-policy-expire-process      "any wait"                0               0               2          4.61e4            0.00
+rd-cp-process                  "any wait"                0               0               1          1.16e4            0.00
+startup-config-process        "not started               1               0               1          1.21e4            0.00
+statseg-collector-process      "suspended"               0               0               1          3.28e6            0.00
+tap-input                        polling          20578925              31               0          7.64e7            0.00
+vpe-link-state-process        "event wait"               0               0              11          1.15e4            0.00
+wg-timer-manager              "event wait"               0               0               1          5.96e4            0.00
 
    Count                  Node                              Reason               Severity
-    366420         nat-policy-ip4-out                     processed                error
-    118553         nat-policy-ip4-out                    session hit               error
-     55814         nat-policy-ip4-out                   static-nat hit             error
-         4         nat-policy-ip4-out                  session created             error
-     55328         nat-policy-ip4-out                      rule hit                error
-    247867         nat-policy-ip4-out             shared parse metadata fill       error
-    158669         nat-policy-ip4-in                      processed                error
-    149859         nat-policy-ip4-in                     session hit               error
-      4600         nat-policy-ip4-in                    static-nat hit             error
-         4         nat-policy-ip4-in                   session created             error
-         4         nat-policy-ip4-in                       rule hit                error
-      8810         nat-policy-ip4-in              shared parse metadata fill       error
-     57050           mqc-input-ip4                      MQC processed              error
-     57050           mqc-input-ip4                    MQC class matched            error
-        24             dpdk-input                          no error                error
-         6             arp-reply             ARP request IP4 source address lear   info
-         4             ip4-glean                      ARP requests sent            info
-        57            Ethernet0-tx            Tx packet drops (dpdk tx failure)    error
-</pre></div>
-</div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display memory-usage
-Memory utilization statistics at 2026-11-29 15:38:28.701
-System Total Memory Is: 3226988 kbytes
-Total Memory Used Is: 561604 kbytes
-Memory Using Percentage Is: 17%
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display memory-usage vpp verbose
@@ -3645,40 +3566,35 @@ Memory usage
 -------------------------------------------------------------------------------
 Heap                 Total          Used           Free           Used%
 -------------------------------------------------------------------------------
-main-0               1.00 GB        105.91 MB      918.09 MB      10.3%
-stat-0               128.00 MB      852.14 KB      127.16 MB      0.7%
-Total                1.12 GB        106.74 MB      1.02 GB        9.3%
+main-0               1.00 GB        95.63 MB       928.37 MB      9.3%
+stat-0               128.00 MB      800.83 KB      127.21 MB      0.6%
+Total                1.12 GB        96.41 MB       1.03 GB        8.4%
 -------------------------------------------------------------------------------
-Process RSS        : 143.35 MB
-Process VSZ        : 81.30 GB
 
 Buffer pools
 -------------------------------------------------------------------------------
 Pool                 Available      Used           Cached
 -------------------------------------------------------------------------------
-default-numa-0       31541          2046           12
+default-numa-0       31519          2051           29
 -------------------------------------------------------------------------------
 API segment
-base 0x13004b000, size 16m, locked, name 'svm data'
-  page stats: page-size 4K, total 4096, populated 102, not-populated 3994
-    numa 0: 102 pages, 408k bytes
+  page stats: page-size 4K, total 4096, populated 67, not-populated 4029
+    numa 0: 67 pages, 268k bytes
   total: 16.00M, used: 1.50M, free: 14.50M, trimmable: 14.50M
     free chunks 4 free fastbin blks 0
     max total allocated 16.00M
 Stats segment
-base 0x7f29e4508000, size 128.00m, locked, name 'stat segment'
   page stats: page-size 4K, total 32767, populated 315, not-populated 32452
     numa 0: 315 pages, 1.23m bytes
-  total: 128.00M, used: 852.14K, free: 127.16M, trimmable: 127.15M
-    free chunks 70 free fastbin blks 0
----more---              max total allocated 128.00M
-  base 0x7f29eff7f000, size 1g, locked, unmap-on-destroy, name 'main heap'
-    page stats: page-size 4K, total 262144, populated 24074, not-populated 238070
-      numa 0: 24074 pages, 94.04m bytes
-    total: 1.00G, used: 106.03M, free: 917.97M, trimmable: 917.47M
+  total: 128.00M, used: 803.92K, free: 127.21M, trimmable: 127.15M
+    free chunks 65 free fastbin blks 0
+    max total allocated 128.00M
+    page stats: page-size 4K, total 262144, populated 21439, not-populated 240705
+      numa 0: 21439 pages, 83.75m bytes
+    total: 1.00G, used: 96.22M, free: 927.78M, trimmable: 927.76M
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;EDGE-01&gt; display dataplane cpu topological
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dataplane cpu topological
 CPU NODE SOCKET CORE ONLINE
   0    0      0    0    yes
   1    0      0    1    yes
@@ -3687,18 +3603,18 @@ CPU NODE SOCKET CORE ONLINE
 Use CPU IDs for configuration. Same known SOCKET/CORE = SMT siblings.
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;EDGE-01&gt; display dataplane memory
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dataplane memory
 NUMA memory (KiB)
   Node              Total           Free
-  0               3226992        2157288
+  0               5020264        4138380
 
 Hugepages by NUMA node
   Node     Page size      Configured        Total         Free
-  0        2048kB                128          128           87
+  0        2048kB                  -           48            7
 
 Global hugepage pools
   Page size             Total       Free   Reserved
-  2048kB                  128         87          0
+  2048kB                   48          7          0
 </pre></div>
 </div>
 </section>
@@ -3723,7 +3639,7 @@ Global hugepage pools
 </ul>
 </li>
 <li><a class="reference internal" href="#section-operator-09-operations-resource-usage-6">注意事项</a></li>
-<li><a class="reference internal" href="#id11">当前版本资源查询实测</a></li>
+<li><a class="reference internal" href="#id11">资源查询实测</a></li>
 </ul>
 </li>
 </ul>

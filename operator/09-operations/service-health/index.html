@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3275,6 +3275,7 @@
 <p><span id="principles"></span></p>
 <section id="section-operator-09-operations-service-health-2">
 <span id="id2"></span><h2>工作原理<a class="headerlink" href="#section-operator-09-operations-service-health-2" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">health</span></code> 分别显示基础、路由和服务恢复状态。基础服务就绪后，协议仍可能在建立邻接。通过 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">service</span></code> 找到异常服务，再结合日志和对应的业务查询判断影响。</p>
 <p>服务状态判断进程是否运行和就绪。监听端口确定本机在哪个地址、协议及端口接收请求。告警和登录日志用于核对服务报错或认证失败。以 SSH 为例，监听地址正确后再从远端发起新会话，区分路径问题和凭据问题。</p>
 <p><span id="examples"></span></p>
 </section>
@@ -3282,7 +3283,7 @@
 <span id="id3"></span><h2>配置与验证<a class="headerlink" href="#section-operator-09-operations-service-health-3" title="Link to this heading"></a></h2>
 <section id="section-operator-09-operations-service-health-4">
 <span id="id4"></span><h3>拓扑<a class="headerlink" href="#section-operator-09-operations-service-health-4" title="Link to this heading"></a></h3>
-<p><img alt="管理终端、R1 的设备互联" src="../../../_images/cases37.svg" /></p>
+<p><img alt="管理终端、R1 的设备互联" src="../../../_images/cases23.svg" /></p>
 </section>
 <section id="case-conditions-09-operations-service-health">
 <span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-09-operations-service-health" title="Link to this heading"></a></h3>
@@ -3312,7 +3313,7 @@ display alarm active
 </section>
 <section id="section-operator-09-operations-service-health-6">
 <span id="id8"></span><h3>控制层与数据面就绪的实测回显<a class="headerlink" href="#section-operator-09-operations-service-health-6" title="Link to this heading"></a></h3>
-<p>本例正常启动后，配置代次一致，VPP API 已连接，依赖项就绪。</p>
+<p>下方回显已在当前开发版的隔离虚拟机启动后核对。配置代次一致，VPP API 已连接，依赖项就绪。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display health
 Health state              : ready
 Running/Actual generation : 1/1
@@ -3338,8 +3339,8 @@ Services recovery         : ready
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-09-operations-service-health">验证配置</a></p>
 </section>
 <section id="id10">
-<h2>当前版本监听端口实测<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
-<p>以下来自同一台已安装的当前版本虚拟机。数值反映该次采样，不是吞吐基准。</p>
+<h2>监听端口实测<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<p>以下为同一台虚拟机的历史回显。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display process listen
 Proto  State   Recv-Q  Send-Q  Local Address   Peer Address  Process
 tcp    LISTEN  0       3       127.0.0.1:2608  0.0.0.0:*     isisd(349)
@@ -3394,7 +3395,7 @@ Proto  State  Recv-Q  Send-Q  Local Address  Peer Address  Process
 </ul>
 </li>
 <li><a class="reference internal" href="#section-operator-09-operations-service-health-7">注意事项</a></li>
-<li><a class="reference internal" href="#id10">当前版本监听端口实测</a></li>
+<li><a class="reference internal" href="#id10">监听端口实测</a></li>
 </ul>
 </li>
 </ul>

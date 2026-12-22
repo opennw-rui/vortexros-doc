@@ -22,7 +22,7 @@
     <script src="../../../../../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../../../../../genindex/" />
     <link rel="search" title="搜索" href="../../../../../search/" />
-    <link rel="next" title="调整 DPDK 队列并核对失败回退" href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/" />
+    <link rel="next" title="调整 DPDK 描述符并检查双向转发" href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/" />
     <link rel="prev" title="恢复 BGP 并核对邻居和业务" href="../example-1/" /> 
 </head>
 
@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,14 +3274,14 @@
 <h1>恢复 VPP 并核对转发<a class="headerlink" href="#vpp" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="R1与R2直连并发布业务环回" src="../../../../../_images/example-226.svg" /></p>
-<p>先使用独立 Console 管理，确保重启服务不会失去唯一的操作入口。两端由Ethernet0直连，BGP发布各自的业务LoopBack0。恢复命令会中断对应服务，维护前确认当前配置已保存。</p>
+<p><img alt="R1与R2直连并发布业务环回" src="../../../../../_images/example-23.svg" /></p>
+<p>先使用独立 Console 管理，确保重启服务不会失去唯一的操作入口。两端由GE0/0/1直连，BGP发布各自的业务LoopBack0。恢复命令会中断对应服务，维护前确认当前配置已保存。</p>
 </section>
 <section id="id2">
-<h2>完整基线配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<h2>初始配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>分别在系统视图录入以下配置并提交。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
 interface LoopBack 0
@@ -3298,7 +3298,7 @@ return
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
 #
 interface LoopBack 0
@@ -3317,7 +3317,7 @@ return
 </section>
 <section id="id3">
 <h2>操作与实测结果<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>以下是在当前版本中采集的实际结果。先确认初始邻居和业务正常，再执行最小范围的服务恢复操作。</p>
+<p>先确认初始邻居和业务正常，再执行最小范围的服务恢复操作。</p>
 <section id="id4">
 <h3>操作前<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp peer
@@ -3409,7 +3409,7 @@ rtt min/avg/max/mdev = 0.564/0.680/0.776/0.087 ms
     <ul>
 <li><a class="reference internal" href="#">恢复 VPP 并核对转发</a><ul>
 <li><a class="reference internal" href="#id1">拓扑与配置条件</a></li>
-<li><a class="reference internal" href="#id2">完整基线配置</a></li>
+<li><a class="reference internal" href="#id2">初始配置</a></li>
 <li><a class="reference internal" href="#id3">操作与实测结果</a><ul>
 <li><a class="reference internal" href="#id4">操作前</a></li>
 <li><a class="reference internal" href="#id5">操作后</a></li>
@@ -3428,7 +3428,7 @@ rtt min/avg/max/mdev = 0.564/0.680/0.776/0.087 ms
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
         <a href="../example-1/" class="btn btn-neutral float-left" title="恢复 BGP 并核对邻居和业务" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
-        <a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/" class="btn btn-neutral float-right" title="调整 DPDK 队列并核对失败回退" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/" class="btn btn-neutral float-right" title="调整 DPDK 描述符并检查双向转发" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

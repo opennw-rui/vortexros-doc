@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3275,11 +3275,11 @@
 <h1>在 VPN 实例内分配固定 IPv4 租约<a class="headerlink" href="#vpn-ipv4" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="P2 和 P3 通过 Ethernet2 直连，在 ALL 中分配租约" src="../../../../../_images/vpn-static-lease.svg" /></p>
+<p><img alt="P2 和 P3 通过 GE0/0/3 直连，在 ALL 中分配租约" src="../../../../../_images/vpn-static-lease.svg" /></p>
 </section>
 <section id="id2">
 <h2>配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>在 P2 和 P3 上准备同名 IPv4 VPN 实例 <code class="docutils literal notranslate"><span class="pre">ALL</span></code>。使用两台设备的三层 Ethernet2 直连。P2 提供 <code class="docutils literal notranslate"><span class="pre">10.253.10.0/24</span></code> 的地址，并将 <code class="docutils literal notranslate"><span class="pre">10.253.10.105</span></code> 保留给 P3。通过 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span> <span class="pre">Ethernet2</span></code> 核对 P3 实际 MAC，再将配置中的示例 MAC 替换为该值。</p>
+<p>在 P2 和 P3 上准备同名 IPv4 VPN 实例 <code class="docutils literal notranslate"><span class="pre">ALL</span></code>。使用两台设备的三层 GE0/0/3 直连。P2 提供 <code class="docutils literal notranslate"><span class="pre">10.253.10.0/24</span></code> 的地址，并将 <code class="docutils literal notranslate"><span class="pre">10.253.10.105</span></code> 保留给 P3。通过 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span> <span class="pre">GE0/0/3</span></code> 核对 P3 实际 MAC，再将配置中的示例 MAC 替换为该值。</p>
 </section>
 <section id="id3">
 <h2>配置步骤<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -3290,8 +3290,8 @@ ip vpn-instance ALL
  ipv4-family
   route-distinguisher 65000:2
 #
-interface Ethernet 2
- ip binding vpn-instance ALL
+interface GE0/0/3
+ ip bind vpn ALL
  ip address 10.253.10.1 255.255.255.0
  dhcp select interface
  dhcp server ip-range 10.253.10.100 10.253.10.110
@@ -3308,8 +3308,8 @@ return
  ipv4-family
   route-distinguisher 65000:3
 #
-interface Ethernet 2
- ip binding vpn-instance ALL
+interface GE0/0/3
+ ip bind vpn ALL
  ip address dhcp-alloc
  undo dhcp client default-route enable
  undo dhcp client classless-route enable
@@ -3322,14 +3322,15 @@ return
 <section id="id4">
 <h2>验证与撤销<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <p>在 P2 查询地址池和服务，在 P3 查询租约信息。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display ip pool interface Ethernet2
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display ip pool interface GE0/0/3
 display dhcp service verbose
-display dhcp client interface Ethernet2
+display dhcp client interface GE0/0/3
 </pre></div>
 </div>
-<p>P3 取得固定租约。以下为实测回显节选，端口名按拓扑整理。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Interface  Address-Family  Role    Pool/Servers  VPN-Instance  State    Address           Delegated-Prefix
-Ethernet2  IPv4            client  -             ALL           running  10.253.10.105/24  -
+<p>按 P3 的实际 MAC 地址配置绑定后，P3 在 VPN 实例 <code class="docutils literal notranslate"><span class="pre">ALL</span></code> 中取得固定租约。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dhcp client interface GE0/0/3
+Interface  Address-Family  Role    Pool/Servers  VPN-Instance  State    Address           Delegated-Prefix
+GE0/0/3    IPv4            client  -             ALL           running  10.253.10.105/24  -
 </pre></div>
 </div>
 <p>从 P3 在 <code class="docutils literal notranslate"><span class="pre">ALL</span></code> 内测试 <code class="docutils literal notranslate"><span class="pre">10.253.10.1</span></code>。撤销时先停用 P3 的 <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">address</span> <span class="pre">dhcp-alloc</span></code>，再移除 P2 的固定绑定和服务器配置。复查 P3 无活动租约。</p>

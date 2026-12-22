@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,25 +3274,25 @@
 <h1>两个 VTEP 的静态二层互通<a class="headerlink" href="#vtep" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="两个站点通过各自 Ethernet1 接入 VLAN 100 并跨 VXLAN 互通" src="../../../../../_images/two-vteps.svg" /></p>
+<p><img alt="两个站点通过各自 GE0/0/2 接入 VLAN 100 并跨 VXLAN 互通" src="../../../../../_images/two-vteps.svg" /></p>
 </section>
 <section id="id2">
 <h2>配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>两端 VTEP 的底层地址彼此可达，启用相应的桥域和数据面。选择相同 VNI，并规划每端本地接入口。</p>
-<p>R1 和 R2 各用 Ethernet0 作为底层，地址分别为 192.0.2.1/24 和 192.0.2.2/24。终端 A、B 分别接 R1、R2 的 Ethernet1，地址分别为 203.0.113.11/24 和 203.0.113.12/24。两台设备都使用 VLAN 100、BD 11 和 VNI 1011。</p>
+<p>R1 和 R2 各用 GE0/0/1 作为底层，地址分别为 192.0.2.1/24 和 192.0.2.2/24。终端 A、B 分别接 R1、R2 的 GE0/0/2，地址分别为 203.0.113.11/24 和 203.0.113.12/24。两台设备都使用 VLAN 100、BD 11 和 VNI 1011。</p>
 </section>
 <section id="id3">
 <h2>配置步骤<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>两台设备分别在系统视图录入各自的配置片段，退出功能视图后提交。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
 enable switch
 #
 vlan 100
 #
-interface Ethernet 1
+interface GE0/0/2
  portswitch
  port link-type access
  port default vlan 100
@@ -3309,14 +3309,14 @@ return
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
 #
 enable switch
 #
 vlan 100
 #
-interface Ethernet 1
+interface GE0/0/2
  portswitch
  port link-type access
  port default vlan 100
@@ -3335,7 +3335,7 @@ return
 </section>
 <section id="id4">
 <h2>终端完整配置<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>终端 A、B 分别接入两端 Ethernet1，不使用默认网关即可验证同网段二层延伸。以下命令在各自 Linux 终端执行；替换真实网卡名。</p>
+<p>终端 A、B 分别接入两端 GE0/0/2，不使用默认网关即可验证同网段二层延伸。以下命令在各自 Linux 终端执行；替换真实网卡名。</p>
 <p><strong>终端 A</strong></p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
 sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">203</span>.0.113.11/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0
@@ -3351,6 +3351,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>
 </section>
 <section id="id5">
 <h2>验证方法<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>本例的历史回显中，<code class="docutils literal notranslate"><span class="pre">Ethernet1</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/2</span></code>。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display vxlan tunnel
 display bridge-domain 11
 display mac-address
@@ -3360,11 +3361,10 @@ display mac-address
 </section>
 <section id="id6">
 <h2>对应配置的实测结果<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
-<p>以下是上述配置在当前版本上重新采集的稳定状态。CLI 节选只去除命令回显和提示符，动态计数、计时和会话编号以实际设备为准。</p>
 <section id="id7">
 <h3>配置后<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
-<p><strong>PC1</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 -W 1 203.0.113.12
+<p><strong>终端 A</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ping -c 3 -W 1 203.0.113.12
 PING 203.0.113.12 (203.0.113.12) 56(84) bytes of data.
 64 bytes from 203.0.113.12: icmp_seq=1 ttl=64 time=0.481 ms
 64 bytes from 203.0.113.12: icmp_seq=2 ttl=64 time=0.583 ms
@@ -3375,8 +3375,8 @@ PING 203.0.113.12 (203.0.113.12) 56(84) bytes of data.
 rtt min/avg/max/mdev = 0.481/0.560/0.617/0.057 ms
 </pre></div>
 </div>
-<p><strong>PC2</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 -W 1 203.0.113.11
+<p><strong>终端 B</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ping -c 3 -W 1 203.0.113.11
 PING 203.0.113.11 (203.0.113.11) 56(84) bytes of data.
 64 bytes from 203.0.113.11: icmp_seq=1 ttl=64 time=0.353 ms
 64 bytes from 203.0.113.11: icmp_seq=2 ttl=64 time=0.600 ms
@@ -3477,8 +3477,8 @@ MAC Address       VLAN/VSI/BD                    Learned-From        Type
 Total items displayed = 2
 </pre></div>
 </div>
-<p><strong>PC1</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -6 -c 3 -W 1 2001:db8:43::12
+<p><strong>终端 A</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ping -6 -c 3 -W 1 2001:db8:43::12
 PING 2001:db8:43::12 (2001:db8:43::12) 56 data bytes
 64 bytes from 2001:db8:43::12: icmp_seq=1 ttl=64 time=0.531 ms
 64 bytes from 2001:db8:43::12: icmp_seq=2 ttl=64 time=0.549 ms
@@ -3501,8 +3501,8 @@ Tunnel ID   Source                                    Destination               
  Total: 0    Static: 0    L2 dynamic: 0    L3 dynamic: 0    Unmanaged: 0
 </pre></div>
 </div>
-<p><strong>PC1</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 -W 1 203.0.113.12
+<p><strong>终端 A</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ping -c 3 -W 1 203.0.113.12
 PING 203.0.113.12 (203.0.113.12) 56(84) bytes of data.
 
 --- 203.0.113.12 ping statistics ---
@@ -3512,8 +3512,8 @@ PING 203.0.113.12 (203.0.113.12) 56(84) bytes of data.
 </section>
 <section id="id8">
 <h3>恢复静态 VNI 后<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
-<p><strong>PC1</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 -W 1 203.0.113.12
+<p><strong>终端 A</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ping -c 3 -W 1 203.0.113.12
 PING 203.0.113.12 (203.0.113.12) 56(84) bytes of data.
 64 bytes from 203.0.113.12: icmp_seq=1 ttl=64 time=0.599 ms
 64 bytes from 203.0.113.12: icmp_seq=2 ttl=64 time=0.533 ms
@@ -3524,8 +3524,8 @@ PING 203.0.113.12 (203.0.113.12) 56(84) bytes of data.
 rtt min/avg/max/mdev = 0.533/0.576/0.599/0.030 ms
 </pre></div>
 </div>
-<p><strong>PC2</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 -W 1 203.0.113.11
+<p><strong>终端 B</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ping -c 3 -W 1 203.0.113.11
 PING 203.0.113.11 (203.0.113.11) 56(84) bytes of data.
 64 bytes from 203.0.113.11: icmp_seq=1 ttl=64 time=0.371 ms
 64 bytes from 203.0.113.11: icmp_seq=2 ttl=64 time=0.640 ms
@@ -3576,74 +3576,6 @@ MAC Address       VLAN/VSI/BD                    Learned-From        Type
 0200-0002-0012    -/-/11                         Ethernet1           dynamic
 -------------------------------------------------------------------------------
 Total items displayed = 2
-</pre></div>
-</div>
-<p><strong>终端 A</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ping -c 3 -W 1 203.0.113.12
-PING 203.0.113.12 (203.0.113.12) 56(84) bytes of data.
-64 bytes from 203.0.113.12: icmp_seq=1 ttl=64 time=0.481 ms
-64 bytes from 203.0.113.12: icmp_seq=2 ttl=64 time=0.583 ms
-64 bytes from 203.0.113.12: icmp_seq=3 ttl=64 time=0.617 ms
-
---- 203.0.113.12 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2043ms
-rtt min/avg/max/mdev = 0.481/0.560/0.617/0.057 ms
-</pre></div>
-</div>
-<p><strong>终端 B</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ping -c 3 -W 1 203.0.113.11
-PING 203.0.113.11 (203.0.113.11) 56(84) bytes of data.
-64 bytes from 203.0.113.11: icmp_seq=1 ttl=64 time=0.353 ms
-64 bytes from 203.0.113.11: icmp_seq=2 ttl=64 time=0.600 ms
-64 bytes from 203.0.113.11: icmp_seq=3 ttl=64 time=0.566 ms
-
---- 203.0.113.11 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2041ms
-rtt min/avg/max/mdev = 0.353/0.506/0.600/0.109 ms
-</pre></div>
-</div>
-<p><strong>终端 A</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ping -6 -c 3 -W 1 2001:db8:43::12
-PING 2001:db8:43::12 (2001:db8:43::12) 56 data bytes
-64 bytes from 2001:db8:43::12: icmp_seq=1 ttl=64 time=0.531 ms
-64 bytes from 2001:db8:43::12: icmp_seq=2 ttl=64 time=0.549 ms
-64 bytes from 2001:db8:43::12: icmp_seq=3 ttl=64 time=0.596 ms
-
---- 2001:db8:43::12 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2041ms
-rtt min/avg/max/mdev = 0.531/0.558/0.596/0.027 ms
-</pre></div>
-</div>
-<p><strong>终端 A</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ping -c 3 -W 1 203.0.113.12
-PING 203.0.113.12 (203.0.113.12) 56(84) bytes of data.
-
---- 203.0.113.12 ping statistics ---
-3 packets transmitted, 0 received, 100% packet loss, time 2073ms
-</pre></div>
-</div>
-<p><strong>终端 A</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ping -c 3 -W 1 203.0.113.12
-PING 203.0.113.12 (203.0.113.12) 56(84) bytes of data.
-64 bytes from 203.0.113.12: icmp_seq=1 ttl=64 time=0.599 ms
-64 bytes from 203.0.113.12: icmp_seq=2 ttl=64 time=0.533 ms
-64 bytes from 203.0.113.12: icmp_seq=3 ttl=64 time=0.598 ms
-
---- 203.0.113.12 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2043ms
-rtt min/avg/max/mdev = 0.533/0.576/0.599/0.030 ms
-</pre></div>
-</div>
-<p><strong>终端 B</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ ping -c 3 -W 1 203.0.113.11
-PING 203.0.113.11 (203.0.113.11) 56(84) bytes of data.
-64 bytes from 203.0.113.11: icmp_seq=1 ttl=64 time=0.371 ms
-64 bytes from 203.0.113.11: icmp_seq=2 ttl=64 time=0.640 ms
-64 bytes from 203.0.113.11: icmp_seq=3 ttl=64 time=0.633 ms
-
---- 203.0.113.11 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2041ms
-rtt min/avg/max/mdev = 0.371/0.548/0.640/0.125 ms
 </pre></div>
 </div>
 </section>

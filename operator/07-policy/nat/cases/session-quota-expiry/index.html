@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,16 +3274,16 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="PC-A 经 R1 访问发布地址或 R2" src="../../../../../_images/session-quota-expiry.svg" /></p>
-<p>R1、R2 使用当前版本和 DPDK 三层接口。PC-A 是独立 Linux 终端，Ethernet0 接 R1 Ethernet1；R1、R2 的 Ethernet0 直连。配置从独立 Console 录入。R2 是 ICMP 目的端。三条并发流用不同 Echo ID，避免把同一会话重复发包误当作三个会话。</p>
+<p>R1、R2 使用当前版本和 DPDK 三层接口。PC-A 是独立 Linux 终端，Ethernet0 接 R1 GE0/0/2；R1、R2 的 GE0/0/1 直连。配置从独立 Console 录入。R2 是 ICMP 目的端。三条并发流用不同 Echo ID，避免把同一会话重复发包误当作三个会话。</p>
 </section>
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>设备配置按 CFG 缩进逐层录入，<code class="docutils literal notranslate"><span class="pre">#</span></code> 是分节符。配置后在系统视图执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>，验证后再 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 198.18.10.1 24
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.20.1 24
 #
 nat-policy timeout icmp 5
@@ -3295,14 +3295,14 @@ nat-policy name QUOTA
   source address 198.18.20.0/24
   action snat pat interface
 #
-interface Ethernet0
+interface GE0/0/1
  nat-policy QUOTA outbound
 #
 return
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 198.18.10.2 24
 #
 ip route-static 198.18.20.0 24 198.18.10.1
@@ -3330,7 +3330,7 @@ ping<span class="w"> </span>-e<span class="w"> </span><span class="m">31003</spa
 </section>
 <section id="display">
 <h2>Display 与实际业务结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下来自上述配置在当前版本的真实记录。iperf3 JSON 仅摘取原始 <code class="docutils literal notranslate"><span class="pre">end.sum_received</span></code> 或 <code class="docutils literal notranslate"><span class="pre">error</span></code> 字段，未把格式重排当作设备原生表格。其余查询和 Ping 保留实际值。</p>
+<p>以下为本例的历史记录。iperf3 结果只列出 JSON 中的 <code class="docutils literal notranslate"><span class="pre">end.sum_received</span></code> 或 <code class="docutils literal notranslate"><span class="pre">error</span></code>。</p>
 <section id="id4">
 <h3>配额为 2<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <p><strong>R1</strong></p>
@@ -3498,7 +3498,7 @@ rtt min/avg/max/mdev = 0.444/0.503/0.565/0.047 ms
 </section>
 <section id="id7">
 <h2>撤销与注意事项<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
-<p>先撤销 Ethernet0 的 QUOTA 绑定并提交，再删除策略；<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">nat-policy</span> <span class="pre">timeout</span> <span class="pre">icmp</span></code> 恢复全局默认超时。全局 timeout 会影响其他相关业务，不能在共享生产设备上直接套用本例的短超时。三流是否恰好有哪两条先成功取决于到达次序。</p>
+<p>先撤销 GE0/0/1 的 QUOTA 绑定并提交，再删除策略；<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">nat-policy</span> <span class="pre">timeout</span> <span class="pre">icmp</span></code> 恢复全局默认超时。全局 timeout 会影响其他相关业务，不能在共享生产设备上直接套用本例的短超时。三流是否恰好有哪两条先成功取决于到达次序。</p>
 </section>
 </section>
 

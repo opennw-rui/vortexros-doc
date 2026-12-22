@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,7 +3274,7 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="路由、BFD 与双栈 VRRP 的状态日志" src="../../../../../_images/routing-bfd-vrrp.svg" /></p>
-<p>R1 与 R2 的 Ethernet0 直连，同时建立 OSPF、OSPFv3、BFD 和双栈 VRRP，R1 优先级为 120，R2 为 100。两台设备各用独立控制台。本例通过关闭接口观察协议状态和日志。</p>
+<p>R1 与 R2 的 GE0/0/1 直连，同时建立 OSPF、OSPFv3、BFD 和双栈 VRRP，R1 优先级为 120，R2 为 100。两台设备各用独立控制台。本例通过关闭接口观察协议状态和日志。</p>
 </section>
 <section id="id2">
 <h2>完整配置与操作<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -3286,7 +3286,7 @@ ospf 1 router-id 192.0.2.1
 ospfv3 1 router-id 192.0.2.1
  area 0.0.0.0
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.1 24
  ipv6 enable
  ipv6 address 2001:db8:10::1 64
@@ -3314,7 +3314,7 @@ ospf 1 router-id 192.0.2.2
 ospfv3 1 router-id 192.0.2.2
  area 0.0.0.0
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.2 24
  ipv6 enable
  ipv6 address 2001:db8:10::2 64
@@ -3332,12 +3332,34 @@ interface Ethernet0
 return
 </pre></div>
 </div>
-<p>分别提交。稳定后，在 R1 Ethernet0 执行 <code class="docutils literal notranslate"><span class="pre">shutdown</span></code> 并提交，查询 R2 接管；随后 R1 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">shutdown</span></code> 并提交，查询邻接与主设备恢复。</p>
+<p>分别提交。稳定后，在 R1 GE0/0/1 执行 <code class="docutils literal notranslate"><span class="pre">shutdown</span></code> 并提交，查询 R2 接管；随后 R1 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">shutdown</span></code> 并提交，查询邻接与主设备恢复。</p>
 </section>
 <section id="id3">
 <h2>实测结果<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <section id="r1">
 <h3>协议稳定 · R1<a class="headerlink" href="#r1" title="Link to this heading"></a></h3>
+<p>OSPFv3 简表在 <code class="docutils literal notranslate"><span class="pre">Neighbor</span> <span class="pre">ID</span></code> 后显示 <code class="docutils literal notranslate"><span class="pre">State</span></code>。BFD 检测时间见 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bfd</span> <span class="pre">session</span> <span class="pre">all</span></code> 的 <code class="docutils literal notranslate"><span class="pre">Detect(ms)</span></code>，控制报文收发数见 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bfd</span> <span class="pre">statistics</span></code>。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospfv3 peer
+OSPFv3 Process 1 with Router ID 192.0.2.1
+ VPN-Instance : default
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   State Duration  Dead Time       Interface         Neighbor ID      State
+
+ 0.0.0.0         1     00:00:13        00:00:37        GE0/0/1           192.0.2.2        Full/PointToPoint
+----------------------------------------------------------------------------------------------------
+ Total Peer(s):     1
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd session all
+BFD Session Brief Information
+-------------------------------------------------------------------------------------------------------------------------------
+Name     Peer                     Local       Remote      VPN      Interface  Mode        Tx(ms)    Rx(ms)    Detect(ms)  State
+dynamic  192.0.2.2                1116328945  1116328945  default  GE0/0/1    Single-hop  1000      1000      3000        Up
+dynamic  fe80::5054:ff:fe42:1100  4153259302  4153259302  default  GE0/0/1    Single-hop  300       300       900         Up
+-------------------------------------------------------------------------------------------------------------------------------
+Total session(s): 2
+</pre></div>
+</div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display vrrp6
 Ethernet0 | Virtual Router 31
     State          : Master
@@ -3525,23 +3547,6 @@ OSPF Process 1 with Router ID 192.0.2.1
    State: Full  Priority: 1
    Dead timer due in 37.893s
    Neighbor is up for 2.103s
-</pre></div>
-</div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospfv3 peer
-OSPFv3 Process (1)
-
-Neighbor ID     Pri  State          Dead Time  Interface
-192.0.2.2       1    Full/PointToPoint 00:00:37   Ethernet0
-</pre></div>
-</div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd session all
-BFD Session Brief Information
-------------------------------------------------------------------------------------------------
-Name     Peer                    Local       Remote      VPN      Interface  Mode        State
-dynamic  192.0.2.2               2267067049  408336872   default  Ethernet0  Single-hop  Up
-dynamic  fe80::5054:ff:fe56:100  276437791   2152795504  default  Ethernet0  Single-hop  Up
-------------------------------------------------------------------------------------------------
-Total session(s): 2
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display vrrp

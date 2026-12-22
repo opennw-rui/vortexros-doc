@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3284,15 +3284,15 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>R1</p></td>
-<td><p>Ethernet0 <code class="docutils literal notranslate"><span class="pre">198.18.215.1/24</span></code>，Area 0</p></td>
+<td><p>GE0/0/1 <code class="docutils literal notranslate"><span class="pre">198.18.215.1/24</span></code>，Area 0</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">203.0.113.11/32</span></code>，Area 0</p></td>
 </tr>
 <tr class="row-odd"><td><p>R2</p></td>
-<td><p>Ethernet0 <code class="docutils literal notranslate"><span class="pre">198.18.215.2/24</span></code>，Area 0。Ethernet1 <code class="docutils literal notranslate"><span class="pre">198.18.216.2/24</span></code>，Area 7</p></td>
+<td><p>GE0/0/1 <code class="docutils literal notranslate"><span class="pre">198.18.215.2/24</span></code>，Area 0。GE0/0/2 <code class="docutils literal notranslate"><span class="pre">198.18.216.2/24</span></code>，Area 7</p></td>
 <td><p>无</p></td>
 </tr>
 <tr class="row-even"><td><p>R3</p></td>
-<td><p>Ethernet0 <code class="docutils literal notranslate"><span class="pre">198.18.216.3/24</span></code>，Area 7</p></td>
+<td><p>GE0/0/1 <code class="docutils literal notranslate"><span class="pre">198.18.216.3/24</span></code>，Area 7</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">203.0.113.33/32</span></code>，Area 8</p></td>
 </tr>
 </tbody>
@@ -3305,7 +3305,7 @@
 <p><strong>R1</strong></p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ospf 1 router-id 198.19.215.11
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.215.1 255.255.255.0
  ospf enable 1 area 0.0.0.0
  ospf network-type p2p
@@ -3324,14 +3324,14 @@ return
  area 0.0.0.7
   vlink-peer 198.19.215.33 authentication-mode md5 15 plain &lt;VLINK-KEY&gt;
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.215.2 255.255.255.0
  ospf enable 1 area 0.0.0.0
  ospf network-type p2p
  ospf timer hello 1
  ospf timer dead 4
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.216.2 255.255.255.0
  ospf enable 1 area 0.0.0.7
  ospf network-type p2p
@@ -3346,7 +3346,7 @@ return
  area 0.0.0.7
   vlink-peer 198.19.215.22 authentication-mode md5 15 plain &lt;VLINK-KEY&gt;
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.216.3 255.255.255.0
  ospf enable 1 area 0.0.0.7
  ospf network-type p2p
@@ -3365,24 +3365,29 @@ return
 <section id="id3">
 <h2>验证配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>在 R2 查询 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">peer</span> <span class="pre">brief</span></code>。实测同时显示两条物理邻接及 Area 0 的 VLINK0 邻接。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>OSPF Process 1 with Router ID 198.19.215.22
-                  Peer Statistic Information
- ---------------------------------------------------------------------------------------------
- Area Id    Pri   Up Time        Dead Time       Interface         Neighbor id      State
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospf 1 peer brief
+OSPF Process 1 with Router ID 198.19.215.22
+ VPN-Instance : default
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   Last Progress   Dead Time       Interface         Neighbor ID      State
 
- 0.0.0.0    1     2m07s          3.650s          Ethernet0         198.19.215.11    Full
- 0.0.0.7    1     1m26s          3.587s          Ethernet1         198.19.215.33    Full
- 0.0.0.0    1     1.311s         34.784s         VLINK0            198.19.215.33    Full
- ---------------------------------------------------------------------------------------------
+ 0.0.0.0         1     54.856s         3.725s          GE0/0/1           198.19.215.11    Full
+ 0.0.0.0         1     49.797s         30.200s         VLINK0            198.19.215.33    Full
+ 0.0.0.7         1     54.854s         3.730s          GE0/0/2           198.19.215.33    Full
+----------------------------------------------------------------------------------------------------
  Total Peer(s):     3
 </pre></div>
 </div>
 <p>在 R1 用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span> <span class="pre">203.0.113.33</span> <span class="pre">32</span></code> 查询 R3 环回。实测 RIB 摘录如下。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>         Destinations : 1         Routes : 1
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table 203.0.113.33 32
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : default
+         Destinations : 1         Routes : 1
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
- 203.0.113.33/32   OSPF    10   2         D    198.18.215.2     Ethernet0       default
+ 203.0.113.33/32   OSPF    10   2         D    198.18.215.2     GE0/0/1         default
 </pre></div>
 </div>
 <p>在 R1 探测 <code class="docutils literal notranslate"><span class="pre">203.0.113.33</span></code>，在 R3 探测 <code class="docutils literal notranslate"><span class="pre">203.0.113.11</span></code>。实测双向各 3 发 3 收。使用不同密钥时，Area 7 的物理邻接仍为 Full，VLINK0 和 R1 的远端环回路由随虚连接撤销。改回相同密钥后恢复。</p>

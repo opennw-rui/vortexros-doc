@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3335,13 +3335,12 @@ display bfd session all
 display bfd statistics
 </pre></div>
 </div>
-<p>先确认会话 Up。受控断开链路后，检查会话 Down 和引用该会话的协议是否切换，恢复链路后复查。</p>
+<p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bfd</span> <span class="pre">session</span> <span class="pre">all</span></code> 核对会话状态和收发间隔，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bfd</span> <span class="pre">statistics</span></code> 比较控制报文收发计数。会话处于 <code class="docutils literal notranslate"><span class="pre">Up</span></code> 时，按维护计划断开链路，检查会话是否转为 <code class="docutils literal notranslate"><span class="pre">Down</span></code>、引用该会话的协议是否切换。恢复链路后复查。</p>
 <p><span id="observed"></span></p>
-<p>实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。</p>
 </section>
 <section id="recorded-result-05-dynamic-routing-bfd">
 <span id="id6"></span><h3>动态 BFD 检测故障的实测结果<a class="headerlink" href="#recorded-result-05-dynamic-routing-bfd" title="Link to this heading"></a></h3>
-<p>在 OSPFv3 主路径使用动态单跳 BFD。会话建立后，超时的原因显示 <code class="docutils literal notranslate"><span class="pre">control-expired</span></code>。此时业务走备路径，恢复主链路后会话重新进入 up。实际协议事件节选如下。</p>
+<p>在 OSPFv3 主路径使用动态单跳 BFD。会话建立后，超时的原因显示 <code class="docutils literal notranslate"><span class="pre">control-expired</span></code>。此时业务走备路径，恢复主链路后会话重新进入 up。以下为历史协议事件节选。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>2026/11/26 06:15:33 BFD: [NQM5A-CJBHQ] Session-Change: [mhop:no peer:fe80::ff:fe02:1202 local:fe80::ff:fe01:1201 vrf:default ifname:Ethernet0] init -&gt; up
 2026/11/26 06:15:53 BFD: [NQM5A-CJBHQ] Session-Change: [mhop:no peer:fe80::ff:fe02:1202 local:fe80::ff:fe01:1201 vrf:default ifname:Ethernet0] down -&gt; up
 2026/11/26 06:15:45 BFD: [STTY2-28ZPH] Session-Change: [mhop:no peer:fe80::ff:fe02:1202 local:fe80::ff:fe01:1201 vrf:default ifname:Ethernet0] up -&gt; down reason:control-expired
@@ -3350,30 +3349,49 @@ display bfd statistics
 </section>
 <section id="section-operator-05-dynamic-routing-bfd-4">
 <span id="id7"></span><h3>会话建立后的实际回显<a class="headerlink" href="#section-operator-05-dynamic-routing-bfd-4" title="Link to this heading"></a></h3>
-<p>三节点中 R1 的 IPv6 动态会话进入 Up。对照 Peer、Interface 和 State，可确认故障前接受探测的链路。</p>
+<p>以下为<a class="reference internal" href="cases/example-4/"><span class="std std-doc">OSPFv3 联动 BFD</span></a>案例中 R1 的会话简表。主链路上的动态会话处于 <code class="docutils literal notranslate"><span class="pre">Up</span></code> 状态，检测时间为 900 毫秒。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd session all
 BFD Session Brief Information
--------------------------------------------------------------------------------------------
-Name     Peer                Local      Remote     VPN      Interface   Mode        State
-dynamic  fe80::ff:fe02:1202  259268339  148741797  default  Ethernet0   Single-hop  Up
--------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------------------------------
+Name     Peer                     Local       Remote      VPN      Interface  Mode        Tx(ms)    Rx(ms)    Detect(ms)  State
+dynamic  fe80::5054:ff:fe42:1100  1671859282  3918224391  default  GE0/0/1    Single-hop  300       300       900         Up
+-------------------------------------------------------------------------------------------------------------------------------
 Total session(s): 1
 </pre></div>
 </div>
 </section>
 <section id="vrrp">
 <h3>三节点链路与 VRRP 对照<a class="headerlink" href="#vrrp" title="Link to this heading"></a></h3>
-<p>在同一组 P1–P2–P3 接线上，P2 的 IPv4 邻居是 <code class="docutils literal notranslate"><span class="pre">10.201.12.1</span></code> 和 <code class="docutils literal notranslate"><span class="pre">10.201.23.3</span></code>。两条链路分别建立 BFD；同组另配置 VLAN 200 的双栈 VRRP。改变链路或成员状态时，分别检查路由邻居与虚拟网关角色。以下为 P2 会话的实测字段节选。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>10.201.12.1      Up          3000        1000    1000    3
-10.201.23.3      Up          1200        400     400     3
+<p>在同一组 P1–P2–P3 接线上，P2 的 IPv4 邻居是 <code class="docutils literal notranslate"><span class="pre">10.201.12.1</span></code> 和 <code class="docutils literal notranslate"><span class="pre">10.201.23.3</span></code>。两条链路分别建立 BFD；同组另配置 VLAN 200 的双栈 VRRP。改变链路或成员状态时，分别检查路由邻居与虚拟网关角色。下方单独在三节点路由链路上核对两条 BFD 会话。检测时间请看会话简表的 <code class="docutils literal notranslate"><span class="pre">Detect(ms)</span></code> 列。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd session all
+BFD Session Brief Information
+-------------------------------------------------------------------------------------------------------------------
+Name     Peer         Local       Remote      VPN      Interface  Mode        Tx(ms)    Rx(ms)    Detect(ms)  State
+dynamic  10.201.12.1  705818423   2937965758  default  GE0/0/1    Single-hop  1000      1000      3000        Up
+dynamic  10.201.23.3  3492062402  2937965758  default  GE0/0/2    Single-hop  400       400       1200        Up
+-------------------------------------------------------------------------------------------------------------------
+Total session(s): 2
 </pre></div>
 </div>
 <p>实测的 Vlanif200 网关在故障和恢复后重新完成主备选举。网关状态与业务转发的检查见 <a class="reference internal" href="../vrrp/"><span class="std std-doc">VRRP</span></a>。</p>
+</section>
+<section id="id8">
+<h3>对应案例的当前版本回显<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>以下节选取自 <a class="reference internal" href="cases/example-3/"><span class="std std-doc">直连双端独立 BFD 会话</span></a> 的实际查询，地址、接口及运行状态均对应链接中的案例。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd session all
+BFD Session Brief Information
+-----------------------------------------------------------------------------------------------------------------
+Name     Peer       Local       Remote      VPN      Interface  Mode        Tx(ms)    Rx(ms)    Detect(ms)  State
+TO-R2    192.0.2.2  1958002747  3020518279  default  GE0/0/1    Single-hop  300       300       900         Up
+-----------------------------------------------------------------------------------------------------------------
+Total session(s): 1
+</pre></div>
+</div>
 <p><span id="precautions"></span></p>
 </section>
 </section>
 <section id="section-operator-05-dynamic-routing-bfd-5">
-<span id="id8"></span><h2>注意事项<a class="headerlink" href="#section-operator-05-dynamic-routing-bfd-5" title="Link to this heading"></a></h2>
+<span id="id9"></span><h2>注意事项<a class="headerlink" href="#section-operator-05-dynamic-routing-bfd-5" title="Link to this heading"></a></h2>
 <p>启用接口级 BFD 前先启用全局 BFD。过短的检测间隔可能放大抖动，故障测试应核对邻居和路径恢复。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-05-dynamic-routing-bfd">配置准备</a></p>
@@ -3401,6 +3419,7 @@ Total session(s): 1
 <li><a class="reference internal" href="#recorded-result-05-dynamic-routing-bfd">动态 BFD 检测故障的实测结果</a></li>
 <li><a class="reference internal" href="#section-operator-05-dynamic-routing-bfd-4">会话建立后的实际回显</a></li>
 <li><a class="reference internal" href="#vrrp">三节点链路与 VRRP 对照</a></li>
+<li><a class="reference internal" href="#id8">对应案例的当前版本回显</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#section-operator-05-dynamic-routing-bfd-5">注意事项</a></li>

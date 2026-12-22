@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,11 +3274,11 @@
 <h1>OSPF 具名密钥链与轮换<a class="headerlink" href="#ospf" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="R1 和 R2 的 Ethernet0 直连，运行 Area 0 的 IPv4 和 IPv6 OSPF" src="../../../../../_images/dual-stack-authentication.svg" /></p>
+<p><img alt="R1 和 R2 的 GE0/0/1 直连，运行 Area 0 的 IPv4 和 IPv6 OSPF" src="../../../../../_images/dual-stack-authentication.svg" /></p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>设备</p></th>
-<th class="head"><p>Ethernet0</p></th>
+<th class="head"><p>GE0/0/1</p></th>
 <th class="head"><p>LoopBack9</p></th>
 </tr>
 </thead>
@@ -3293,7 +3293,7 @@
 </tr>
 </tbody>
 </table>
-<p>两端时钟要正确。绝对时间窗以 UTC 输入。算法、Key ID、密钥和收发窗口必须兼容。本例的同一条链用于 OSPFv2 的 Ethernet0 接口和 OSPFv3 的 Area 0，在两台设备上使用相同密钥。</p>
+<p>两端时钟要正确。绝对时间窗以 UTC 输入。算法、Key ID、密钥和收发窗口必须兼容。本例的同一条链用于 OSPFv2 的 GE0/0/1 接口和 OSPFv3 的 Area 0，在两台设备上使用相同密钥。</p>
 </section>
 <section id="id2">
 <h2>配置两端<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -3313,7 +3313,7 @@ ospfv3 1 router-id 198.18.9.1
  area 0.0.0.0
   authentication-mode keychain of09-lab
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.9.1 255.255.255.252
  ipv6 enable
  ipv6 address 2001:db8:9::1 64
@@ -3352,7 +3352,7 @@ ospfv3 1 router-id 198.18.9.2
  area 0.0.0.0
   authentication-mode keychain of09-lab
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.9.2 255.255.255.252
  ipv6 enable
  ipv6 address 2001:db8:9::2 64
@@ -3381,16 +3381,25 @@ return
 <section id="id3">
 <h2>验证配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>在 R1 执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">keychain</span> <span class="pre">of09-lab</span></code> 查看当前配置的算法和 Key ID。以下为实测节选。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Keychain of09-lab
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display keychain of09-lab
+Keychain of09-lab
   Mode: Absolute
+  Time zone: UTC
   Key ID: 19    Algorithm: hmac-sha-256
+    Send time: 2025-01-01T00:00:00 to infinite
+    Receive time: 2025-01-01T00:00:00 to 2034-12-31T23:59:59
 </pre></div>
 </div>
 <p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">peer</span></code> 和 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospfv3</span> <span class="pre">peer</span></code> 验证两族邻居均为 Full。下面是 OSPFv3 的实际回显。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>OSPFv3 Process (1)
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospfv3 peer
+OSPFv3 Process 1 with Router ID 198.18.9.1
+ VPN-Instance : default
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   State Duration  Dead Time       Interface         Neighbor ID      State
 
-Neighbor ID     Pri  State          Dead Time  Interface
-198.18.9.2      1    Full/PointToPoint 00:00:03   Ethernet0
+ 0.0.0.0         1     00:00:54        00:00:03        GE0/0/1           198.18.9.2       Full/PointToPoint
+----------------------------------------------------------------------------------------------------
+ Total Peer(s):     1
 </pre></div>
 </div>
 <p>在 R1 分别探测 <code class="docutils literal notranslate"><span class="pre">198.19.9.2</span></code> 与 <code class="docutils literal notranslate"><span class="pre">2001:db8:19::2</span></code>，实测每组 3 发 3 收。两端验证成功后执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>

@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,16 +3274,16 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="真实 Packet Too Big 与路径 MTU 学习" src="../../../../../_images/packet-too-big.svg" /></p>
-<p>Linux 客户端 Ethernet0：2001:db8:12::2/64，接 R1 Ethernet0：2001:db8:12::1/64。R1 Ethernet1：2001:db8:20::1/64、MTU 1280，接服务器 Ethernet0：2001:db8:20::2/64、MTU 1280。两个网段通过 R1 路由，不能让客户端直接拥有目的地址。</p>
+<p>客户端的 GE0/0/1：2001:db8:12::2/64，接 R1 GE0/0/1：2001:db8:12::1/64。R1 GE0/0/2：2001:db8:20::1/64、MTU 1280，接服务器 Ethernet0：2001:db8:20::2/64、MTU 1280。两个网段通过 R1 路由，不能让客户端直接拥有目的地址。</p>
 </section>
 <section id="id2">
 <h2>完整配置与操作<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p><strong>R1</strong>：</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:12::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  mtu 1280
  ipv6 enable
  ipv6 address 2001:db8:20::1 64
@@ -3291,8 +3291,8 @@ interface Ethernet1
 return
 </pre></div>
 </div>
-<p><strong>Linux 客户端（使用 VortexROS Linux 接口配置）</strong>：</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<p><strong>客户端（VortexROS，Linux 模式）</strong>：</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:12::2 64
 #

@@ -1,13 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 185" role="img" aria-labelledby="label">
-<title id="label">R1、DHCPv4 服务器 的设备互联</title>
+<title id="label">R1、R2、目的主机 的设备互联</title>
 <style>text{font:14px Arial,'Microsoft YaHei','PingFang SC',sans-serif;fill:#2d2d2d}.name{font-size:17px;font-weight:700}.port{font:13px Consolas,monospace;fill:#484848}.note{font-size:13px;fill:#565656}.device{fill:#f2f2f2;stroke:#595959;stroke-width:2}.symbol{fill:none;stroke:#595959;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.wire{fill:none;stroke:#626262;stroke-width:2}.logical{stroke:#696969;stroke-dasharray:7 5}</style>
 <rect x="1" y="1" width="838" height="183" rx="12" fill="#fdfdfd" stroke="#d9d9d9"/>
-<path class="wire" d="M147 76 L693 76"/>
-<text x="420" y="67" text-anchor="middle" class="note">DHCPv4 直连网络</text>
-<text x="155" y="95" text-anchor="start" class="port">Ethernet1</text>
+<path class="wire" d="M147 76 L393 76"/>
+<text x="270" y="67" text-anchor="middle" class="note">IPv6</text>
+<text x="155" y="95" text-anchor="start" class="port">GE0/0/1</text>
+<text x="385" y="95" text-anchor="end" class="port">GE0/0/1</text>
+<path class="wire" d="M447 76 L693 76"/>
+<text x="570" y="67" text-anchor="middle" class="note">受限 MTU</text>
+<text x="455" y="95" text-anchor="start" class="port">GE0/0/2</text>
 <g transform="translate(120 76)"><ellipse class="device" cx="0" cy="0" rx="32" ry="21" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(-17.00 -17.00) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g></g>
 <text x="120" y="117" text-anchor="middle" class="name">R1</text>
-<text x="120" y="137" text-anchor="middle" class="note">DHCPv4 客户端</text>
-<g transform="translate(720 76)"><rect class="device" x="-20" y="-23" width="40" height="46" rx="5" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="server" aria-hidden="true" transform="translate(-12.80 -12.80) scale(1.2800)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><rect style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" x="3" y="3" width="14" height="6" rx="1.6"/><rect style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" x="3" y="11" width="14" height="6" rx="1.6"/><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M6 6h.4m3 0h4M6 14h.4m3 0h4"/></g></g>
-<text x="720" y="117" text-anchor="middle" class="name">DHCPv4 服务器</text>
+<text x="120" y="137" text-anchor="middle" class="note">探测发起端</text>
+<g transform="translate(420 76)"><ellipse class="device" cx="0" cy="0" rx="32" ry="21" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(-17.00 -17.00) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g></g>
+<text x="420" y="117" text-anchor="middle" class="name">R2</text>
+<text x="420" y="137" text-anchor="middle" class="note">路径瓶颈</text>
+<g transform="translate(720 76)"><rect class="device" x="-27" y="-19" width="54" height="33" rx="4" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="terminal" aria-hidden="true" transform="translate(-14.03 -16.52) scale(1.4025)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><rect style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" x="3" y="3" width="14" height="11" rx="2"/><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M10 14v3m-4 0h8"/></g></g>
+<text x="720" y="117" text-anchor="middle" class="name">目的主机</text>
 </svg>

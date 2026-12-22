@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3357,21 +3357,23 @@ display ospfv3 routing
 display ipv6 routing-table
 </pre></div>
 </div>
-<p>确认邻接建立、远端 IPv6 前缀可见并在相应实例中从端点完成测试。</p>
+<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospfv3</span> <span class="pre">peer</span></code> 先显示进程、Router ID 和 VPN，再列出 <code class="docutils literal notranslate"><span class="pre">Area</span> <span class="pre">Id</span></code>、<code class="docutils literal notranslate"><span class="pre">Pri</span></code>、<code class="docutils literal notranslate"><span class="pre">State</span> <span class="pre">Duration</span></code>、<code class="docutils literal notranslate"><span class="pre">Dead</span> <span class="pre">Time</span></code>、<code class="docutils literal notranslate"><span class="pre">Interface</span></code>、<code class="docutils literal notranslate"><span class="pre">Neighbor</span> <span class="pre">ID</span></code> 和 <code class="docutils literal notranslate"><span class="pre">State</span></code>。<code class="docutils literal notranslate"><span class="pre">State</span> <span class="pre">Duration</span></code> 是邻居保持当前状态的时间。确认邻接建立后，核对远端 IPv6 前缀并在所属 VPN 中测试连通性。</p>
 </section>
 <section id="id7">
 <h3>定向查询邻居与接口<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospfv3</span> <span class="pre">1</span> <span class="pre">peer</span> <span class="pre">Ethernet</span> <span class="pre">0</span></code> 按接口筛选邻居。<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospfv3</span> <span class="pre">1</span> <span class="pre">peer</span> <span class="pre">248.0.0.2</span></code> 按邻居 Router ID 筛选。以下是两台路由器通过 Ethernet0 建立点到点邻接后的实测节选。</p>
+<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospfv3</span> <span class="pre">1</span> <span class="pre">peer</span> <span class="pre">GE0/0/1</span></code> 按接口筛选邻居。<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospfv3</span> <span class="pre">1</span> <span class="pre">peer</span> <span class="pre">248.0.0.2</span></code> 按邻居 Router ID 筛选。以下旧版简表记录了两台路由器建立点到点邻接后的状态。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>OSPFv3 Process (1)
 
 Neighbor ID     Pri  State          Dead Time  Interface
 248.0.0.2       1    Full/PointToPoint 00:00:36   Ethernet0
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospfv3</span> <span class="pre">1</span> <span class="pre">interface</span> <span class="pre">area</span> <span class="pre">0</span> <span class="pre">Ethernet</span> <span class="pre">0</span></code> 同时匹配区域和接口，无交集时显示空表。仅指定 <code class="docutils literal notranslate"><span class="pre">area</span></code> 可列出区域内所有参与接口。</p>
-<p>在 <code class="docutils literal notranslate"><span class="pre">peer</span></code> 查询最后加 <code class="docutils literal notranslate"><span class="pre">verbose</span></code> 查看邻居详情。可以先指定接口或 Router ID。以下是通过 Ethernet0 建立邻接后的实测节选。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospfv3 1 peer Ethernet0 verbose
-OSPFv3 Process 1
+<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospfv3</span> <span class="pre">1</span> <span class="pre">interface</span> <span class="pre">area</span> <span class="pre">0</span> <span class="pre">GE0/0/1</span></code> 同时匹配区域和接口，无交集时显示空表。仅指定 <code class="docutils literal notranslate"><span class="pre">area</span></code> 可列出区域内所有参与接口。</p>
+<p>在 <code class="docutils literal notranslate"><span class="pre">peer</span></code> 查询最后加 <code class="docutils literal notranslate"><span class="pre">verbose</span></code> 查看邻居详情。可以先指定接口或 Router ID。以下是通过 GE0/0/1 建立邻接后的实测节选。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display ospfv3 1 peer GE0/0/1 verbose
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>OSPFv3 Process 1
 
  Area 0.0.0.0 interface Ethernet0's neighbors
  Router ID: 244.0.0.2  Address: fe80::5054:ff:fe56:100
@@ -3419,7 +3421,6 @@ OSPFv3 Process 1
 </table>
 <p>查询不存在的区域、发布者或标识返回零条，不会改查全部对象。完整两端配置和实测节选见<a class="reference internal" href="cases/lsdb-selectors/"><span class="std std-doc">按区域、发布者和类型查询 LSDB</span></a>。</p>
 <p><span id="observed"></span></p>
-<p>实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。</p>
 <section id="recorded-result-05-dynamic-routing-ospfv3">
 <span id="id8"></span><h4>查看一条链路状态通告的详情<a class="headerlink" href="#recorded-result-05-dynamic-routing-ospfv3" title="Link to this heading"></a></h4>
 <p>在现有区域、发布者和类型筛选之后追加 <code class="docutils literal notranslate"><span class="pre">verbose</span></code>。可按 Router-LSA 核对对端链路及度量，按 Intra-Prefix 查区域内前缀，按 External 查外部前缀、开销和存在的路由标签。以下是同一区域两台路由器形成邻接后，查询对端 Router-LSA 的实测节选。</p>
@@ -3457,7 +3458,7 @@ Total LSAs: 1
 </section>
 <section id="section-operator-05-dynamic-routing-ospfv3-4">
 <span id="id10"></span><h3>运行查询实测节选<a class="headerlink" href="#section-operator-05-dynamic-routing-ospfv3-4" title="Link to this heading"></a></h3>
-<p>三节点 IPv6 OSPF 的实际邻接回显节选。对端 Router ID、接口和状态须与拓扑相符。</p>
+<p>以下是三节点组网的旧版邻居简表。核对对端 Router ID、接口和邻接状态。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospfv3 1 peer brief
 OSPFv3 Process (1)
 
@@ -3638,8 +3639,8 @@ Active neighbors: 1
 </section>
 <section id="id19">
 <h2>非广播点到多点<a class="headerlink" href="#id19" title="Link to this heading"></a></h2>
-<p>链路无法传送组播时，在已启用 OSPFv3 的三层口上配置非广播点到多点。对端地址使用同链路的 IPv6 链路本地地址，可先执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">interface</span> <span class="pre">Ethernet0</span></code> 查询。两端使用一致的 Hello 与 Dead 定时。以下配置为 R1 的对应接口片段。对端配置同一模式和定时，静态邻居指向 R1 的 fe80::5054:ff:fe56:0。</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<p>链路无法传送组播时，在已启用 OSPFv3 的三层口上配置非广播点到多点。对端地址使用同链路的 IPv6 链路本地地址，可先执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">interface</span> <span class="pre">GE0/0/1</span></code> 查询。两端使用一致的 Hello 与 Dead 定时。以下配置为 R1 的对应接口片段。对端配置同一模式和定时，静态邻居指向 R1 的 fe80::5054:ff:fe56:0。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  ospfv3 1 area 0.0.0.0
  ospfv3 network-type p2mp non-broadcast
@@ -3650,7 +3651,7 @@ Active neighbors: 1
 return
 </pre></div>
 </div>
-<p>同一链路两端实测邻接如下。</p>
+<p>以下为同一链路上点到多点邻接的旧版回显。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospfv3 1 peer
 OSPFv3 Process (1)
 
@@ -3658,12 +3659,12 @@ Neighbor ID     Pri  State          Dead Time  Interface
 244.0.215.2     1    Full/PtMultipoint 00:00:06   Ethernet0
 </pre></div>
 </div>
-<p>使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ping</span> <span class="pre">ipv6</span></code> 核对对端路由与连通性。用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospfv3</span> <span class="pre">peer</span> <span class="pre">ADDRESS</span></code> 撤销单个静态邻居。已有邻接可以继续发送单播 Hello，链路重建后无静态邻居时无法从两端启动新邻接。恢复组播时使用 <code class="docutils literal notranslate"><span class="pre">ospfv3</span> <span class="pre">network-type</span> <span class="pre">p2mp</span></code>。</p>
+<p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span></code> 查看学到的路由。若对端发布了环回地址 <code class="docutils literal notranslate"><span class="pre">2001:db8::2/128</span></code>，可用 <code class="docutils literal notranslate"><span class="pre">ping</span> <span class="pre">ipv6</span> <span class="pre">2001:db8::2</span></code> 测试连通性。用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospfv3</span> <span class="pre">peer</span> <span class="pre">ADDRESS</span></code> 撤销单个静态邻居。已有邻接可以继续发送单播 Hello，链路重建后无静态邻居时无法从两端启动新邻接。恢复组播时使用 <code class="docutils literal notranslate"><span class="pre">ospfv3</span> <span class="pre">network-type</span> <span class="pre">p2mp</span></code>。</p>
 <section id="id20">
 <h3>本端计划重启<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
 <p>在本端 OSPFv3 进程视图配置 <code class="docutils literal notranslate"><span class="pre">graceful-restart</span> <span class="pre">[grace-period</span> <span class="pre">SECONDS]</span></code>。省略定时使用 120 秒。配置后提交，并在对端开启重启协助。该配置声明具备重启能力。实际维护按运维流程发送准备通告和重启协议。执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">graceful-restart</span></code> 只撤销本端重启能力，邻居协助设置可以独立保留。</p>
 <p>两节点使用 52 秒等待时间，在对端看到活动协助邻居后实际重新启动 OSPFv3 进程。对端路径持续可达，实测 24 个探测全部返回。维护时在对侧观察 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospfv3</span> <span class="pre">1</span> <span class="pre">graceful-restart</span> <span class="pre">helper</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospfv3</span> <span class="pre">1</span> <span class="pre">peer</span></code> 和业务路由。</p>
-<p>允许非计划协助时，实际进程异常退出并恢复期间也有 24 个连续探测全部返回。命名 VPN 的进程同样可以配置重启和协助。下列实测回显摘自 VPN BLUE 的邻居和业务探测。查询路由可用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span> <span class="pre">vpn-instance</span> <span class="pre">BLUE</span> <span class="pre">2001:db8:217:2::2</span> <span class="pre">128</span></code>，协助状态查询适用于默认实例。</p>
+<p>允许非计划协助时，实际进程异常退出并恢复期间也有 24 个连续探测全部返回。命名 VPN 的进程同样可以配置重启和协助。下方保留 VPN BLUE 的旧版邻居简表和业务探测结果。查询路由可用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span> <span class="pre">vpn-instance</span> <span class="pre">BLUE</span> <span class="pre">2001:db8:217:2::2</span> <span class="pre">128</span></code>，协助状态查询适用于默认实例。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospfv3 2 peer
 OSPFv3 Process (2)
 

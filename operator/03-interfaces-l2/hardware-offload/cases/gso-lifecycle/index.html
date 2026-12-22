@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,43 +3274,64 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="查询实际卸载能力并关闭、恢复 GSO" src="../../../../../_images/gso-lifecycle.svg" /></p>
-<p>使用上一 GRE 案例的相同两端和双栈地址。当前设备通告 scatter、multi-segs 和软件 GSO，没有通告 TX checksum / TSO；没有列出的能力不能假定支持。</p>
+<p>使用上一 GRE 案例的相同两端和双栈地址。本例设备通告 scatter、multi-segs 和软件 GSO，没有通告 TX checksum / TSO；没有列出的能力不能假定支持。</p>
 </section>
 <section id="id2">
 <h2>完整配置与操作<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>完整两端配置见<a class="reference internal" href="../../../flow-steering/cases/gre-inner-flow/"><span class="std std-doc">GRE 内层多流</span></a>。先查询能力，再在 R1 Ethernet0 视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">hardware</span> <span class="pre">offload</span> <span class="pre">gso</span></code>、提交并探测；之后执行 <code class="docutils literal notranslate"><span class="pre">hardware</span> <span class="pre">offload</span> <span class="pre">gso</span></code>、提交并再次探测。两种状态各使用四条 TCP 流验证 IPv4/IPv6 GRE，实际均收到数据。</p>
+<p>完整两端配置见<a class="reference internal" href="../../../flow-steering/cases/gre-inner-flow/"><span class="std std-doc">GRE 内层多流</span></a>。先查询能力，再在 R1 GE0/0/1 视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">hardware</span> <span class="pre">offload</span> <span class="pre">gso</span></code>、提交并探测；之后执行 <code class="docutils literal notranslate"><span class="pre">hardware</span> <span class="pre">offload</span> <span class="pre">gso</span></code>、提交并再次探测。两种状态各使用四条 TCP 流验证 IPv4/IPv6 GRE，实际均收到数据。</p>
 </section>
 <section id="id3">
 <h2>实测结果<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>以下为 GE0/0/1 上单独核对 GSO 开关的回显。<a class="reference internal" href="../../../physical-interfaces/#section-operator-03-interfaces-l2-physical-interfaces-6"><span class="std std-ref">卸载查询</span></a>将方向写在 <code class="docutils literal notranslate"><span class="pre">Offload</span></code> 列中。查看 <code class="docutils literal notranslate"><span class="pre">Software</span> <span class="pre">GSO</span></code> 行，关闭后 <code class="docutils literal notranslate"><span class="pre">Control</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Active</span></code> 应分别为 <code class="docutils literal notranslate"><span class="pre">disabled</span></code> 和 <code class="docutils literal notranslate"><span class="pre">no</span></code>，恢复后应为 <code class="docutils literal notranslate"><span class="pre">online</span></code> 和 <code class="docutils literal notranslate"><span class="pre">yes</span></code>。</p>
 <section id="gso-r1">
 <h3>GSO 已关闭 · R1<a class="headerlink" href="#gso-r1" title="Link to this heading"></a></h3>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface hardware offload Ethernet0
-Interface: Ethernet0
-Direction   Offload           Supported    Active    Control
--------------------------------------------------------------------------------
-receive     vlan-strip        yes          no        driver
-receive     vlan-filter       yes          no        driver
-receive     scatter           yes          yes       online
-transmit    vlan-insert       yes          no        driver
-transmit    multi-segs        yes          yes       online
-software    gso               yes          no        disabled
--------------------------------------------------------------------------------
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display interface hardware offload GE0/0/1
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface hardware offload GE0/0/1
+Interface: GE0/0/1
+
+--------------------------------------------------------
+Offload                 Supported   Control       Active
+--------------------------------------------------------
+RX VLAN Strip           yes         driver        no
+RX VLAN Filter          yes         driver        no
+RX Scatter              yes         online        yes
+TX VLAN Insert          yes         driver        no
+TX Multi-Segment        yes         online        yes
+Software GSO            yes         disabled      no
+--------------------------------------------------------
+Control:
+  online     : Can be changed while running
+  driver     : Managed by the driver
+  prohibited : Cannot be enabled in VortexROS
+  disabled   : Disabled by configuration
 </pre></div>
 </div>
 </section>
 <section id="id4">
 <h3>GSO 已恢复 · R1<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface hardware offload Ethernet0
-Interface: Ethernet0
-Direction   Offload           Supported    Active    Control
--------------------------------------------------------------------------------
-receive     vlan-strip        yes          no        driver
-receive     vlan-filter       yes          no        driver
-receive     scatter           yes          yes       online
-transmit    vlan-insert       yes          no        driver
-transmit    multi-segs        yes          yes       online
-software    gso               yes          yes       online
--------------------------------------------------------------------------------
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display interface hardware offload GE0/0/1
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface hardware offload GE0/0/1
+Interface: GE0/0/1
+
+--------------------------------------------------------
+Offload                 Supported   Control       Active
+--------------------------------------------------------
+RX VLAN Strip           yes         driver        no
+RX VLAN Filter          yes         driver        no
+RX Scatter              yes         online        yes
+TX VLAN Insert          yes         driver        no
+TX Multi-Segment        yes         online        yes
+Software GSO            yes         online        yes
+--------------------------------------------------------
+Control:
+  online     : Can be changed while running
+  driver     : Managed by the driver
+  prohibited : Cannot be enabled in VortexROS
+  disabled   : Disabled by configuration
 </pre></div>
 </div>
 </section>

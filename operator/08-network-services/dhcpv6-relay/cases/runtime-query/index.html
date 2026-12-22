@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3276,22 +3276,22 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="双栈 DHCP 中继的运行状态查询" src="../../../../../_images/runtime-query.svg" /></p>
-<p>中继设备的 Ethernet0 为服务器侧，Ethernet1 为客户端侧。地址规划沿用三节点租约案例。IPv4 上联为 <code class="docutils literal notranslate"><span class="pre">10.252.12.0/24</span></code>，下联为 <code class="docutils literal notranslate"><span class="pre">10.252.23.0/24</span></code>。IPv6 上联为 <code class="docutils literal notranslate"><span class="pre">2001:db8:252:12::/64</span></code>，下联为 <code class="docutils literal notranslate"><span class="pre">2001:db8:252:23::/64</span></code>。用中继查询核对转发状态，并在客户端查看获得的租约。</p>
+<p>中继设备的 GE0/0/1 为服务器侧，GE0/0/2 为客户端侧。地址规划沿用三节点租约案例。IPv4 上联为 <code class="docutils literal notranslate"><span class="pre">10.252.12.0/24</span></code>，下联为 <code class="docutils literal notranslate"><span class="pre">10.252.23.0/24</span></code>。IPv6 上联为 <code class="docutils literal notranslate"><span class="pre">2001:db8:252:12::/64</span></code>，下联为 <code class="docutils literal notranslate"><span class="pre">2001:db8:252:23::/64</span></code>。用中继查询核对转发状态，并在客户端查看获得的租约。</p>
 </section>
 <section id="id2">
 <h2>完整配置与操作<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 10.252.12.2 24
  ipv6 enable
  ipv6 address 2001:db8:252:12::2 64
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 10.252.23.1 24
  ipv6 enable
  ipv6 address 2001:db8:252:23::1 64
  dhcp select relay
  dhcp relay server-ip 10.252.12.1
- dhcpv6 relay interface Ethernet0
+ dhcpv6 relay interface GE0/0/1
 #
 return
 </pre></div>
@@ -3302,13 +3302,18 @@ return
 <h2>实测结果<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <section id="r2">
 <h3>操作结果 · R2<a class="headerlink" href="#r2" title="Link to this heading"></a></h3>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dhcp relay interface Ethernet1
-Interface  Address-Family  Role   Pool/Servers  VPN-Instance  State    Address  Delegated-Prefix
+<p>本例的历史回显中，<code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/1</span></code>，<code class="docutils literal notranslate"><span class="pre">Ethernet1</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/2</span></code>。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcp relay interface GE0/0/2
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Interface  Address-Family  Role   Pool/Servers  VPN-Instance  State    Address  Delegated-Prefix
 Ethernet1  IPv4            relay  10.252.12.1   default       running  -        -
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dhcpv6 relay interface Ethernet1
-Interface  Address-Family  Role   Pool/Servers         VPN-Instance  State    Address  Delegated-Prefix
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcpv6 relay interface GE0/0/2
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Interface  Address-Family  Role   Pool/Servers         VPN-Instance  State    Address  Delegated-Prefix
 Ethernet1  IPv6            relay  interface Ethernet0  default       running  -        -
 </pre></div>
 </div>

@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 245" role="img" aria-labelledby="title">
 <title id="title">在 R2 上指定跨 VPN 的下一跳</title>
 <style>
-text {font: 14px Arial, 'Microsoft YaHei', sans-serif; fill: #203b52; text-anchor: middle}
+text {font: 14px Arial, 'Microsoft YaHei', sans-serif; fill: #232323; text-anchor: middle}
 .label {font-weight: 700; font-size: 16px}
 .port {font: 13px Consolas, monospace}
-.wire {stroke: #476781; stroke-width: 2}
+.wire {stroke: #626262; stroke-width: 2}
 .body {fill: #fff; stroke: #232323; stroke-width: 2}
 .icon {fill: none; stroke: #232323; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round}
 </style>
-<rect width="1030" height="245" fill="#fcfdff"/>
+<rect x="1" y="1" width="1028" height="243" rx="12" fill="#fdfdfd" stroke="#d9d9d9"/>
 <path d="M183 81H477" class="wire"/>
 <text x="330" y="48" class="">QALEFT</text>
-<text x="330" y="71" class="port">Ethernet0 ↔ Ethernet0</text>
+<text x="330" y="71" class="port">GE0/0/1 ↔ GE0/0/1</text>
 <path d="M553 81H847" class="wire"/>
 <text x="700" y="48" class="">QARIGHT</text>
-<text x="700" y="71" class="port">Ethernet1 ↔ Ethernet0</text>
+<text x="700" y="71" class="port">GE0/0/2 ↔ GE0/0/1</text>
 <ellipse cx="145" cy="81" rx="38" ry="25" class="body"/>
 <g class="icon" aria-hidden="true" transform="translate(129 65) scale(1.6)"><path d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g>
 <text x="145" y="134" class="label">R1</text>

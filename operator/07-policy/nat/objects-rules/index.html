@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3300,6 +3300,37 @@
 <p>端口条件与端口转换配合 TCP 或 UDP。动作引用的集合、地址池必须存在，删除对象前先解除规则和接口引用。</p>
 <p>完整对象配置可参照 <a class="reference internal" href="../cases/outbound-pat/"><span class="std std-doc">地址池 PAT 案例</span></a>。</p>
 </section>
+<section id="id3">
+<h2>多项匹配和精确撤销<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>同一规则可以配置多个源地址、目的地址和端口。每类条件命中一项即可，各类条件须同时满足。重复输入相同的值不会新增一项。静态前缀映射和单一目的主机转换仍受原有条件限制。</p>
+<p><strong>替换地址时要撤销旧值。</strong> 输入不同地址会追加匹配，旧地址仍可命中规则。自动化脚本应在同一次提交中撤销旧地址、添加新地址，并检查合并候选。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">address</span> <span class="pre">192.0.2.0/24</span></code> 只撤销指定前缀。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">address</span></code> 或 <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">address</span> <span class="pre">any</span></code> 清除所有直接源地址。没有引用命名集合时，源地址不再限制流量。<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">address</span> <span class="pre">any</span></code> 无效。目的地址使用相同规则。</p></li>
+<li><p>同一方向的端口范围包含两端，不能重叠。配置 <code class="docutils literal notranslate"><span class="pre">destination</span> <span class="pre">port</span> <span class="pre">100-200</span></code> 后可追加 <code class="docutils literal notranslate"><span class="pre">destination</span> <span class="pre">port</span> <span class="pre">201-250</span></code>。输入 <code class="docutils literal notranslate"><span class="pre">destination</span> <span class="pre">port</span> <span class="pre">150-250</span></code> 会被拒绝。撤销时指定完整范围，例如 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination</span> <span class="pre">port</span> <span class="pre">100-200</span></code>。</p></li>
+</ul>
+<p>例如，以下规则匹配两个源网段中访问指定主机 TCP 443 或 8443 端口的流量。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>nat-policy name edge
+ rule 10
+  protocol tcp
+  source address 192.0.2.0/24
+  source address 198.51.100.0/24
+  destination address 203.0.113.4
+  destination port 443
+  destination port 8443
+  action snat pat interface
+</pre></div>
+</div>
+<p>提交上述规则后，在规则 10 下执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">address</span> <span class="pre">192.0.2.0/24</span></code> 和 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">destination</span> <span class="pre">port</span> <span class="pre">443</span></code>。再次提交前，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">configuration</span> <span class="pre">candidate</span></code> 核对差异。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>nat-policy name edge
+ rule 10
+  undo source address 192.0.2.0/24
+  undo destination port 443
+</pre></div>
+</div>
+<p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">configuration</span> <span class="pre">candidate</span> <span class="pre">merge</span></code> 检查完整规则。源网段应只剩 <code class="docutils literal notranslate"><span class="pre">198.51.100.0/24</span></code>，目的地址保持不变，目的端口应只剩 <code class="docutils literal notranslate"><span class="pre">8443</span></code>。</p>
+<p>提交后用新连接验证。已有会话可以继续沿用原映射。某一类条件从多项缩减到一项时，规则计数可能重新累计。</p>
+</section>
 </section>
 
 </div>
@@ -3308,6 +3339,7 @@
     <ul>
 <li><a class="reference internal" href="#">地址池、匹配对象与策略规则</a><ul>
 <li><a class="reference internal" href="#id2">对象关系</a></li>
+<li><a class="reference internal" href="#id3">多项匹配和精确撤销</a></li>
 </ul>
 </li>
 </ul>

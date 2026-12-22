@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3283,19 +3283,19 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>R1 到上联</p></td>
-<td><p>R1 Ethernet0</p></td>
+<td><p>R1 GE0/0/1</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">2001:db8:230::1/64</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>R2 到 R1</p></td>
-<td><p>R2 Ethernet0</p></td>
+<td><p>R2 GE0/0/1</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">2001:db8:230::2/64</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>R1 到分支</p></td>
-<td><p>R1 Ethernet1</p></td>
+<td><p>R1 GE0/0/2</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">2001:db8:231::1/64</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>R3 到 R1</p></td>
-<td><p>R3 Ethernet0</p></td>
+<td><p>R3 GE0/0/1</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">2001:db8:231::3/64</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>上联探测目的</p></td>
@@ -3317,7 +3317,7 @@ route-policy OF6SOURCE permit node 10
 ospfv3 1 router-id 244.7.0.1
  default-route-advertise route-policy OF6SOURCE type 2
 #
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:230::1 64
  ospfv3 1 area 0
@@ -3325,7 +3325,7 @@ interface Ethernet0
  ospfv3 timer hello 2
  ospfv3 timer dead 8
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ipv6 address 2001:db8:231::1 64
  ospfv3 1 area 0
@@ -3340,7 +3340,7 @@ ipv6 route-static :: 0 2001:db8:230::2
 <p>R2 配置链路和探测地址。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ospfv3 1 router-id 244.7.0.2
 #
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:230::2 64
  ospfv3 1 area 0
@@ -3357,7 +3357,7 @@ interface LoopBack247
 <p>R3 只配置 OSPFv3 链路。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ospfv3 1 router-id 244.7.0.3
 #
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:231::3 64
  ospfv3 1 area 0
@@ -3371,6 +3371,7 @@ interface Ethernet0
 <section id="id2">
 <h2>验证发布与撤销<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>在 R1 使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospfv3</span> <span class="pre">peer</span></code> 确认两侧邻接为 Full。在 R3 查询缺省路由，实测开销为 106，<code class="docutils literal notranslate"><span class="pre">D</span></code> 表示已下发到转发面。</p>
+<p>本例的历史回显中，<code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/1</span></code>。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ipv6 routing-table :: 0
 Routing Table : default
          Destinations : 1         Routes : 1

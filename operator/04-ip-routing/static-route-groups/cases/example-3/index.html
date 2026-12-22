@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>普通静态路由与路由组共同提供两条下一跳 &mdash; VortexROS 用户手册</title>
+  <title>核对普通静态路由与路由组的同前缀选路 &mdash; VortexROS 用户手册</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/manual.css?v=4725dee4" />
@@ -566,7 +566,7 @@
   
   
   
-<a href="#" aria-current="page">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="#" aria-current="page">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3258,7 +3258,7 @@
           <li class="breadcrumb-item"><a href="../../../../../examples/">配置案例</a></li>
           <li class="breadcrumb-item"><a href="../../../../../examples/static-routing/">静态路由</a></li>
           <li class="breadcrumb-item"><a href="../../../../../examples/04-ip-routing-static-route-groups/">静态路由组</a></li>
-      <li class="breadcrumb-item active">普通静态路由与路由组共同提供两条下一跳</li>
+      <li class="breadcrumb-item active">核对普通静态路由与路由组的同前缀选路</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -3271,26 +3271,26 @@
 <div class="manual-document">
   <div class="manual-document-body">
   <section id="id1">
-<h1>普通静态路由与路由组共同提供两条下一跳<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<h1>核对普通静态路由与路由组的同前缀选路<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
 <h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><img alt="普通静态路由与路由组共同提供两条下一跳的设备互联" src="../../../../../_images/example-31.svg" /></p>
-<p>R1的Ethernet0连接终端A，Ethernet1连接终端B或服务器。R1已按<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活步骤</span></a>完成接口准备。两端使用Linux，下面的终端网卡名Ethernet0应按实际系统替换。地址、桥域与VPN须与既有业务分开。</p>
+<p><img alt="核对普通静态路由与路由组的同前缀选路的设备互联" src="../../../../../_images/example-34.svg" /></p>
+<p>R1 的 GE0/0/1 连接终端 A，GE0/0/2 连接终端 B 或服务器。先按<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活步骤</span></a>准备 R1 的端口。将两台 Linux 终端命令中的 <code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code> 换成各自的网卡名。</p>
 </section>
 <section id="id3">
 <h2>完整配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p><strong>R1</strong>：在系统视图逐层录入后执行<code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>。确认实际业务后再<code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<p><strong>R1</strong> 在系统视图逐级录入配置，执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>，验证业务后再执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  ip address 192.0.2.1 255.255.255.0
  ipv6 address 2001:db8:10::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ip address 198.51.100.1 255.255.255.0
  ipv6 address 2001:db8:20::1 64
 #
-route-static group name CDN
+route-static group CDN
  route 198.18.0.0/24
 #
 ip route-static group CDN 192.0.2.2
@@ -3321,16 +3321,30 @@ sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </
 </section>
 <section id="display">
 <h2>Display实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下结果对应上面的配置和端口；运行计数、采样时间及接口状态会随实际设备变化。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display route-static group name CDN verbose
-Group            AF   Members Bind Config  Apply Install  Fail State
-CDN              IPv4       1    1      1      1       1     0 installed
-  Members: manual 1  external 0  effective 1
-  Running generation: 23  Last sample: 2026-11-29T11:53:49Z
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display route-static group CDN verbose
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display route-static group CDN verbose
+Group         : CDN
+Address family: IPv4
+Description   : -
+State         : applied
+
+Manual members   : 1
+External members : 0
+Effective members: 1
+Bindings         : 1
+Configured       : 1
+Applied          : 1
+Installed        : -
+Failed           : 0
+  Running generation: 8  Last sample: -
   Last transaction: routes 1  batches 1  batch-paths 1  batch-bytes 0  edit-window 0
   ZAPI timing: prepare 0ms  encode 0ms  enqueue 0ms  converge -  total 0ms
   Route operations: add success 1  failed 0  delete success 0  failed 0
-  198.18.0.0/24
+
+Prefix                                      Source
+198.18.0.0/24                               manual
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table 198.18.0.0 24
@@ -3341,27 +3355,42 @@ Routing Table : default
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
-   198.18.0.0/24   Static  60   0         RD   192.0.2.2        -               default
+   198.18.0.0/24   Static  60   0         D    198.51.100.2     GE0/0/2         default
+</pre></div>
+</div>
+<p>本次路由组状态为 <code class="docutils literal notranslate"><span class="pre">applied</span></code>，安装数显示为 <code class="docutils literal notranslate"><span class="pre">-</span></code>。RIB 和 FIB 均只列出普通静态路由的下一跳 <code class="docutils literal notranslate"><span class="pre">198.51.100.2</span></code>。两台终端都配置了目标地址，单凭 Ping 成功无法判断实际出口。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip fib 198.18.0.0 24
+Destination         : 198.18.0.0/24           VPN-Instance    : default
+Table ID            : 0                       Paths           : 1
+
+Path                : 1/1                     Path Type       : normal
+NextHop             : 198.51.100.2            OutIf           : GE0/0/2
+Path Preference     : 20                      Weight          : 1
+Lookup VPN-Instance : -                       Lookup Table ID : -
+Encap               : -                       VNI             : -
+Out Labels          : -                       Flags           : G
+OutIf MTU           : 1500                    MPLS MTU        : -
+Outer VLAN          : -                       Inner VLAN      : -
 </pre></div>
 </div>
 </section>
 <section id="id4">
 <h2>实际业务验证<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>在R1或对应终端执行的查询与业务结果：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>PING 198.18.0.1 (198.18.0.1) 56(84) bytes of data.
-64 bytes from 198.18.0.1: icmp_seq=1 ttl=64 time=3.49 ms
-64 bytes from 198.18.0.1: icmp_seq=2 ttl=64 time=1.02 ms
-64 bytes from 198.18.0.1: icmp_seq=3 ttl=64 time=0.878 ms
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 198.18.0.1
+PING 198.18.0.1 (198.18.0.1) 56(84) bytes of data.
+64 bytes from 198.18.0.1: icmp_seq=1 ttl=64 time=0.904 ms
+64 bytes from 198.18.0.1: icmp_seq=2 ttl=64 time=0.340 ms
+64 bytes from 198.18.0.1: icmp_seq=3 ttl=64 time=0.348 ms
 
 --- 198.18.0.1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2003ms
-rtt min/avg/max/mdev = 0.878/1.794/3.488/1.199 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2058ms
+rtt min/avg/max/mdev = 0.340/0.530/0.904/0.264 ms
 </pre></div>
 </div>
 </section>
 <section id="id5">
 <h2>撤销与复查<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>用对应的<code class="docutils literal notranslate"><span class="pre">undo</span></code>命令撤销本例新增的功能配置并提交，重新查询相同对象及业务。删除桥域、VLAN或VPN之前，先解除接口和策略引用；不要删除仍被其他业务使用的对象。</p>
+<p>在系统视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">CDN</span> <span class="pre">192.0.2.2</span></code>，再用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">CDN</span></code> 删除组并提交。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span> <span class="pre">198.18.0.0</span> <span class="pre">24</span></code> 确认经 198.51.100.2 的普通静态路由仍在。</p>
 </section>
 </section>
 
@@ -3369,7 +3398,7 @@ rtt min/avg/max/mdev = 0.878/1.794/3.488/1.199 ms
   <nav class="manual-page-toc" aria-labelledby="manual-page-toc-heading">
     <p id="manual-page-toc-heading">本页目录</p>
     <ul>
-<li><a class="reference internal" href="#">普通静态路由与路由组共同提供两条下一跳</a><ul>
+<li><a class="reference internal" href="#">核对普通静态路由与路由组的同前缀选路</a><ul>
 <li><a class="reference internal" href="#id2">拓扑与配置条件</a></li>
 <li><a class="reference internal" href="#id3">完整配置</a></li>
 <li><a class="reference internal" href="#display">Display实测结果</a></li>

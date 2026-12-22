@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,11 +3274,11 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="在不同 VPN 使用相同时间源地址的设备互联" src="../../../../../_images/example-21.svg" /></p>
-<p>R1的Ethernet0连接终端A，Ethernet1连接终端B或服务器。R1已按<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活步骤</span></a>完成接口准备。两端使用Linux，下面的终端网卡名Ethernet0应按实际系统替换。地址、桥域与VPN须与既有业务分开。</p>
+<p>R1 的 GE0/0/1 连接终端 A，GE0/0/2 连接终端 B 或服务器。先按<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活步骤</span></a>准备 R1 的端口。将两台 Linux 终端命令中的 <code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code> 换成各自的网卡名。</p>
 </section>
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><strong>R1</strong>：在系统视图逐层录入后执行<code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>。确认实际业务后再<code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
+<p><strong>R1</strong> 在系统视图逐级录入配置，执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>，验证业务后再执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ip vpn-instance BLUE
  ipv4-family
  ipv6-family
@@ -3287,14 +3287,14 @@ ip vpn-instance RED
  ipv4-family
  ipv6-family
 #
-interface Ethernet0
- ip binding vpn-instance BLUE
+interface GE0/0/1
+ ip bind vpn BLUE
  ipv6 enable
  ip address 192.0.2.1 255.255.255.0
  ipv6 address 2001:db8:10::1 64
 #
-interface Ethernet1
- ip binding vpn-instance RED
+interface GE0/0/2
+ ip bind vpn RED
  ipv6 enable
  ip address 192.0.2.1 255.255.255.0
  ipv6 address 2001:db8:10::1 64
@@ -3335,7 +3335,6 @@ cmdport 0
 </section>
 <section id="display">
 <h2>Display实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下结果对应上面的配置和端口；运行计数、采样时间及接口状态会随实际设备变化。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ntp-service status
 Clock status: synchronized
 Clock stratum: 9
@@ -3354,7 +3353,7 @@ Clock source  VPN-Instance  State  Stratum  Poll  Reach
 </section>
 <section id="id3">
 <h2>撤销与复查<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>用对应的<code class="docutils literal notranslate"><span class="pre">undo</span></code>命令撤销本例新增的功能配置并提交，重新查询相同对象及业务。删除桥域、VLAN或VPN之前，先解除接口和策略引用；不要删除仍被其他业务使用的对象。</p>
+<p>按配置的相反顺序，用 <code class="docutils literal notranslate"><span class="pre">undo</span></code> 撤销本例新增的配置并提交。</p>
 </section>
 </section>
 

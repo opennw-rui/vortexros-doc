@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3273,23 +3273,23 @@
 <h1>直连双端独立 BFD 会话<a class="headerlink" href="#bfd" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="R1、R2 的设备互联" src="../../../../../_images/example-32.svg" /></p>
+<p><img alt="R1、R2 的设备互联" src="../../../../../_images/example-35.svg" /></p>
 </section>
 <section id="id2">
 <h2>配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>确保两端已经具有可用的三层路径。按链路条件确定计时及检测次数。</p>
-<p>两个 Ethernet0 位于 192.0.2.0/24。两端本地地址和对端地址互换，检测间隔 300 ms、倍数 3。</p>
+<p>两个 GE0/0/1 位于 192.0.2.0/24。两端本地地址和对端地址互换，检测间隔 300 ms、倍数 3。</p>
 </section>
 <section id="id3">
 <h2>配置步骤<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>两台设备分别在系统视图录入各自的配置片段，退出功能视图后提交。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
 bfd
 #
-bfd TO-R2 bind peer-ip 192.0.2.2 source-ip 192.0.2.1 interface Ethernet 0
+bfd TO-R2 bind peer-ip 192.0.2.2 source-ip 192.0.2.1 interface GE0/0/1
  min-tx-interval 300
  min-rx-interval 300
  log-session-changes
@@ -3298,12 +3298,12 @@ return
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
 #
 bfd
 #
-bfd TO-R1 bind peer-ip 192.0.2.1 source-ip 192.0.2.2 interface Ethernet 0
+bfd TO-R1 bind peer-ip 192.0.2.1 source-ip 192.0.2.2 interface GE0/0/1
  min-tx-interval 300
  min-rx-interval 300
  log-session-changes
@@ -3322,69 +3322,70 @@ display bfd statistics
 </section>
 <section id="id5">
 <h2>对应配置的实测结果<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>以下节选对应上面两台设备的配置，使用 VortexROS 0.1.0-dev（当前版本）。地址与端口未作替换；时间、计数和动态学习结果会随实际环境变化。</p>
+<p>以下为两台设备的查询节选。</p>
+<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bfd</span> <span class="pre">session</span> <span class="pre">all</span></code> 列出收发间隔和检测时间，<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bfd</span> <span class="pre">statistics</span></code> 列出控制报文收发数。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd session all
 BFD Session Brief Information
------------------------------------------------------------------------------------
-Name     Peer       Local       Remote      VPN      Interface  Mode        State
-TO-R2    192.0.2.2  3588868387  3588868387  default  Ethernet0  Single-hop  Up
------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------
+Name     Peer       Local       Remote      VPN      Interface  Mode        Tx(ms)    Rx(ms)    Detect(ms)  State
+TO-R2    192.0.2.2  1958002747  3020518279  default  GE0/0/1    Single-hop  300       300       900         Up
+-----------------------------------------------------------------------------------------------------------------
 Total session(s): 1
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd statistics
 BFD Session Statistic Information
---------------------------------------------------------------------------------
-Peer             State       Detect(ms)  Rx(ms)  Tx(ms)  Multiplier
-192.0.2.2        Up          900         300     300     3
---------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------
+Name     Peer       Local       Source     VPN      Interface  Mode        Control Tx  Control Rx
+TO-R2    192.0.2.2  1958002747  192.0.2.1  default  GE0/0/1    Single-hop          39          39
+-------------------------------------------------------------------------------------------------
 Total session(s): 1
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd session all
 BFD Session Brief Information
------------------------------------------------------------------------------------
-Name     Peer       Local       Remote      VPN      Interface  Mode        State
-TO-R1    192.0.2.1  3588868387  3588868387  default  Ethernet0  Single-hop  Up
------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------
+Name     Peer       Local       Remote      VPN      Interface  Mode        Tx(ms)    Rx(ms)    Detect(ms)  State
+TO-R1    192.0.2.1  3020518279  1958002747  default  GE0/0/1    Single-hop  300       300       900         Up
+-----------------------------------------------------------------------------------------------------------------
 Total session(s): 1
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd statistics
 BFD Session Statistic Information
---------------------------------------------------------------------------------
-Peer             State       Detect(ms)  Rx(ms)  Tx(ms)  Multiplier
-192.0.2.1        Up          900         300     300     3
---------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------
+Name     Peer       Local       Source     VPN      Interface  Mode        Control Tx  Control Rx
+TO-R1    192.0.2.1  3020518279  192.0.2.2  default  GE0/0/1    Single-hop          39          39
+-------------------------------------------------------------------------------------------------
 Total session(s): 1
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 192.0.2.2
 PING 192.0.2.2 (192.0.2.2) 56(84) bytes of data.
-64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=0.712 ms
-64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=0.546 ms
-64 bytes from 192.0.2.2: icmp_seq=3 ttl=64 time=0.601 ms
+64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=0.573 ms
+64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=0.605 ms
+64 bytes from 192.0.2.2: icmp_seq=3 ttl=64 time=0.790 ms
 
 --- 192.0.2.2 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2087ms
-rtt min/avg/max/mdev = 0.546/0.619/0.712/0.069 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2043ms
+rtt min/avg/max/mdev = 0.573/0.656/0.790/0.095 ms
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 192.0.2.1
 PING 192.0.2.1 (192.0.2.1) 56(84) bytes of data.
-64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=0.356 ms
-64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.386 ms
-64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.416 ms
+64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=0.752 ms
+64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.578 ms
+64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.678 ms
 
 --- 192.0.2.1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2071ms
-rtt min/avg/max/mdev = 0.356/0.386/0.416/0.024 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2083ms
+rtt min/avg/max/mdev = 0.578/0.669/0.752/0.071 ms
 </pre></div>
 </div>
 </section>

@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3273,17 +3273,17 @@
 <h1>双端 GRE 的 IPv4/IPv6 MSS 调整<a class="headerlink" href="#gre-ipv4-ipv6-mss" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="本例的设备与接口连接" src="../../../../../_images/example-221.svg" /></p>
-<p>PC-A — Ethernet1 R1 Ethernet0 — Ethernet0 R2 Ethernet1 — PC-B。两台路由器的物理底层为192.0.2.0/24；Tunnel10 承载10.44.0.0/30和2001:db8:44::/64。PC-A为10.10.1.2、2001:db8:101::2，PC-B为10.10.2.2、2001:db8:102::2。两端分别配置去远端网段的路由。</p>
+<p><img alt="本例的设备与接口连接" src="../../../../../_images/example-28.svg" /></p>
+<p>PC-A — GE0/0/2 R1 GE0/0/1 — GE0/0/1 R2 GE0/0/2 — PC-B。两台路由器的物理底层为192.0.2.0/24；Tunnel10 承载10.44.0.0/30和2001:db8:44::/64。PC-A为10.10.1.2、2001:db8:101::2，PC-B为10.10.2.2、2001:db8:102::2。两端分别配置去远端网段的路由。</p>
 </section>
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>先完成数据面激活，分别在系统视图录入以下配置，再执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>。验证后 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.1 24
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 10.10.1.1 24
  ipv6 enable
  ipv6 address 2001:db8:101::1 64
@@ -3305,10 +3305,10 @@ return
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.2 24
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 10.10.2.1 24
  ipv6 enable
  ipv6 address 2001:db8:102::1 64
@@ -3349,35 +3349,28 @@ sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>
 </section>
 <section id="display">
 <h2>Display 与业务实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下来自上述配置的当前版本实际输出。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface Tunnel10
 Tunnel10 current state : UP
 Line protocol current state : UP
 Description:
-Route Port,The Maximum Transmit Unit is 1400
+Route Port, The Maximum Transmit Unit is 1400 bytes
 Internet Address is 10.44.0.1/30
 IPv6 Address is 2001:db8:44::1/64
-IPv6 Address is fe80::3bd6:72ab:8c53:fc69/64 Sub
-IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 0000-0000-0000
-Last physical up time   : 2026-11-29 13:07:22 UTC+00:00
-Last physical down time : -
+IPv6 Address is fe80::39fe:2648:fa58:455f/64 Sub
+Hardware address : 0000-0000-0000
+Last physical up time   : 2026-12-22 11:42:47 UTC+00:00
 Physical is GRE tunnel
 VPN-Instance Name is default
 Tunnel protocol: gre
 Source: 192.0.2.1
 Destination: 192.0.2.2
-Current system time: 2026-11-29 13:07:33+00:00
-Current input rate 17788174 bits/sec, 30918 packets/sec
-Current output rate 712027379 bits/sec, 62508 packets/sec
-Last 300 seconds input rate -- bits/sec, -- packets/sec
-Last 300 seconds output rate -- bits/sec, -- packets/sec
+Current system time: 2026-12-22 11:42:52 UTC+00:00
+Current input rate 0 bits/sec, 0 packets/sec
+Current output rate 0 bits/sec, 0 packets/sec
 
-Input:  134318 packets, 8362843 bytes
-Output: 270517 packets, 385158530 bytes
-
-    Input bandwidth utilization  : --
-    Output bandwidth utilization : --
+Input:  8 packets, 608 bytes
+Output: 8 packets, 800 bytes
 
 Dataplane statistics:
   Detailed counters     : disabled
@@ -3392,29 +3385,23 @@ Dataplane statistics:
 Tunnel10 current state : UP
 Line protocol current state : UP
 Description:
-Route Port,The Maximum Transmit Unit is 1400
+Route Port, The Maximum Transmit Unit is 1400 bytes
 Internet Address is 10.44.0.2/30
 IPv6 Address is 2001:db8:44::2/64
-IPv6 Address is fe80::efde:4bc6:76d1:c932/64 Sub
-IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 0000-0000-0000
-Last physical up time   : 2026-11-29 13:07:22 UTC+00:00
-Last physical down time : -
+IPv6 Address is fe80::4ce2:a4fc:954e:6ae3/64 Sub
+Hardware address : 0000-0000-0000
+Last physical up time   : 2026-12-22 11:42:47 UTC+00:00
 Physical is GRE tunnel
 VPN-Instance Name is default
 Tunnel protocol: gre
 Source: 192.0.2.2
 Destination: 192.0.2.1
-Current system time: 2026-11-29 13:07:34+00:00
-Current input rate 661204773 bits/sec, 59042 packets/sec
-Current output rate 22362914 bits/sec, 29145 packets/sec
-Last 300 seconds input rate -- bits/sec, -- packets/sec
-Last 300 seconds output rate -- bits/sec, -- packets/sec
+Current system time: 2026-12-22 11:42:52 UTC+00:00
+Current input rate 0 bits/sec, 0 packets/sec
+Current output rate 0 bits/sec, 0 packets/sec
 
-Input:  270512 packets, 378665742 bytes
-Output: 134325 packets, 11587175 bytes
-
-    Input bandwidth utilization  : --
-    Output bandwidth utilization : --
+Input:  6 packets, 456 bytes
+Output: 8 packets, 800 bytes
 
 Dataplane statistics:
   Detailed counters     : disabled

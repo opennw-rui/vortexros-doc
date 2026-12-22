@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3291,14 +3291,14 @@
 ospf 2 router-id 198.51.100.1 vpn-instance BLUE
  area 0.0.0.200
 #
-interface Ethernet 0
- ip binding vpn-instance BLUE
+interface GE0/0/1
+ ip bind vpn BLUE
  ip address 192.0.2.1 255.255.255.0
  ospf enable 2 area 0.0.0.200
  ospf network-type p2p
 #
 interface LoopBack 0
- ip binding vpn-instance BLUE
+ ip bind vpn BLUE
  ip address 198.51.100.1 255.255.255.255
  ospf enable 2 area 0.0.0.200
 #
@@ -3312,14 +3312,14 @@ return
 ospf 2 router-id 198.51.100.2 vpn-instance BLUE
  area 0.0.0.200
 #
-interface Ethernet 0
- ip binding vpn-instance BLUE
+interface GE0/0/1
+ ip bind vpn BLUE
  ip address 192.0.2.2 255.255.255.0
  ospf enable 2 area 0.0.0.200
  ospf network-type p2p
 #
 interface LoopBack 0
- ip binding vpn-instance BLUE
+ ip bind vpn BLUE
  ip address 198.51.100.2 255.255.255.255
  ospf enable 2 area 0.0.0.200
 #
@@ -3337,18 +3337,18 @@ display ip routing-table vpn-instance BLUE protocol ospf
 </section>
 <section id="id5">
 <h2>对应配置的实测结果<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>以下是上述配置在当前版本上重新采集的稳定状态。CLI 节选只去除命令回显和提示符，动态计数、计时和会话编号以实际设备为准。</p>
 <section id="id6">
 <h3>配置后<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>简表的第三列是 <code class="docutils literal notranslate"><span class="pre">Last</span> <span class="pre">Progress</span></code>，邻居标识列为 <code class="docutils literal notranslate"><span class="pre">Neighbor</span> <span class="pre">ID</span></code>。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospf 2 peer brief
 OSPF Process 2 with Router ID 198.51.100.1
-                  Peer Statistic Information
- ---------------------------------------------------------------------------------------------
- Area Id    Pri   Up Time        Dead Time       Interface         Neighbor id      State
+ VPN-Instance : BLUE
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   Last Progress   Dead Time       Interface         Neighbor ID      State
 
- 0.0.0.200  1     2.126s         34.823s         Ethernet0         198.51.100.2     Full
- ---------------------------------------------------------------------------------------------
+ 0.0.0.200       1     7.748s          32.245s         GE0/0/1           198.51.100.2     Full
+----------------------------------------------------------------------------------------------------
  Total Peer(s):     1
 </pre></div>
 </div>
@@ -3361,7 +3361,7 @@ Routing Table : BLUE
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
- 198.51.100.2/32   OSPF    10   20        D    192.0.2.2        Ethernet0       BLUE
+ 198.51.100.2/32   OSPF    10   1         D    192.0.2.2        GE0/0/1         BLUE
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
@@ -3376,30 +3376,30 @@ OSPF routing table status : &lt;Active&gt;
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
- 198.51.100.2/32   OSPF    10   20        D    192.0.2.2        Ethernet0       BLUE
+ 198.51.100.2/32   OSPF    10   1         D    192.0.2.2        GE0/0/1         BLUE
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -vpn-instance BLUE -c 3 198.51.100.2
 PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.
-64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=0.836 ms
-64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.752 ms
-64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.899 ms
+64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=0.937 ms
+64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.639 ms
+64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.916 ms
 
 --- 198.51.100.2 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2032ms
-rtt min/avg/max/mdev = 0.752/0.829/0.899/0.060 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2026ms
+rtt min/avg/max/mdev = 0.639/0.830/0.937/0.135 ms
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospf 2 peer brief
 OSPF Process 2 with Router ID 198.51.100.2
-                  Peer Statistic Information
- ---------------------------------------------------------------------------------------------
- Area Id    Pri   Up Time        Dead Time       Interface         Neighbor id      State
+ VPN-Instance : BLUE
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   Last Progress   Dead Time       Interface         Neighbor ID      State
 
- 0.0.0.200  1     10.109s        39.888s         Ethernet0         198.51.100.1     Full
- ---------------------------------------------------------------------------------------------
+ 0.0.0.200       1     7.712s          32.498s         GE0/0/1           198.51.100.1     Full
+----------------------------------------------------------------------------------------------------
  Total Peer(s):     1
 </pre></div>
 </div>
@@ -3412,7 +3412,7 @@ Routing Table : BLUE
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
- 198.51.100.1/32   OSPF    10   20        D    192.0.2.1        Ethernet0       BLUE
+ 198.51.100.1/32   OSPF    10   1         D    192.0.2.1        GE0/0/1         BLUE
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
@@ -3427,19 +3427,19 @@ OSPF routing table status : &lt;Active&gt;
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
- 198.51.100.1/32   OSPF    10   20        D    192.0.2.1        Ethernet0       BLUE
+ 198.51.100.1/32   OSPF    10   1         D    192.0.2.1        GE0/0/1         BLUE
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -vpn-instance BLUE -c 3 198.51.100.1
 PING 198.51.100.1 (198.51.100.1) 56(84) bytes of data.
-64 bytes from 198.51.100.1: icmp_seq=1 ttl=64 time=0.769 ms
-64 bytes from 198.51.100.1: icmp_seq=2 ttl=64 time=0.660 ms
-64 bytes from 198.51.100.1: icmp_seq=3 ttl=64 time=0.675 ms
+64 bytes from 198.51.100.1: icmp_seq=1 ttl=64 time=2.49 ms
+64 bytes from 198.51.100.1: icmp_seq=2 ttl=64 time=0.792 ms
+64 bytes from 198.51.100.1: icmp_seq=3 ttl=64 time=0.943 ms
 
 --- 198.51.100.1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2027ms
-rtt min/avg/max/mdev = 0.660/0.701/0.769/0.048 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2061ms
+rtt min/avg/max/mdev = 0.792/1.409/2.492/0.768 ms
 </pre></div>
 </div>
 </section>

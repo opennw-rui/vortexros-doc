@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3276,12 +3276,12 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="DHCPv6 服务端与前缀委派客户端" src="../../../../../_images/pd-renew-withdraw.svg" /></p>
-<p>本例使用一个可控 DHCPv6 服务端和一台 VortexROS 客户端，Ethernet0 直连。管理使用独立 Console。服务端委派 <code class="docutils literal notranslate"><span class="pre">2001:db8:120:100::/56</span></code>，客户端不请求 IA_NA；LoopBack123 从该前缀派生地址。正常 Reply 的有效期为 120 秒，首选期为 90 秒，T1 为 30 秒，T2 为 60 秒。撤销时，服务端在 Renew 的 Reply 中将该前缀的两种寿命均置为零。</p>
+<p>本例使用一个可控 DHCPv6 服务端和一台 VortexROS 客户端，GE0/0/1 直连。管理使用独立 Console。服务端委派 <code class="docutils literal notranslate"><span class="pre">2001:db8:120:100::/56</span></code>，客户端不请求 IA_NA；LoopBack123 从该前缀派生地址。正常 Reply 的有效期为 120 秒，首选期为 90 秒，T1 为 30 秒，T2 为 60 秒。撤销时，服务端在 Renew 的 Reply 中将该前缀的两种寿命均置为零。</p>
 <p>本例通过有效期为零的回复撤销前缀。关闭服务器或断开链路时，应按已有租约的剩余有效期复查。</p>
 </section>
 <section id="id2">
 <h2>客户端完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  dhcpv6 client pd R15-PD
 #
@@ -3327,6 +3327,7 @@ Prefix-Name  Interface  Delegated-Prefix       VPN-Instance  State
 R15-PD       Ethernet0  2001:db8:120:100::/56  default       running
 </pre></div>
 </div>
+<p>以下接口详情保留旧版格式。当前三层接口的 MTU 以字节为单位，见 <code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">Maximum</span> <span class="pre">Transmit</span> <span class="pre">Unit</span></code>。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface LoopBack123
 LoopBack123 current state : UP
 Line protocol current state : UP

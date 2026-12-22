@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,7 +3274,7 @@
 <h1>创建内部双栈网络<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
 <h2>拓扑<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><img alt="两个容器接入同一台 VortexROS 的内部双栈网桥" src="../../../../../_images/example-123.svg" /></p>
+<p><img alt="两个容器接入同一台 VortexROS 的内部双栈网桥" src="../../../../../_images/example-14.svg" /></p>
 </section>
 <section id="id3">
 <h2>配置条件<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -3306,8 +3306,8 @@ sudo<span class="w"> </span>docker<span class="w"> </span>network<span class="w"
 </div>
 </section>
 <section id="id6">
-<h2>当前版本实测回显<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
-<p>以下是本案例在当前版本上的实际输出。Docker 使用原生命令查询，不提供 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">application</span></code> 命令。</p>
+<h2>实测回显<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>在 Linux 终端用 Docker 命令检查容器及网络。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ docker network inspect --format '{{.Internal}} {{.EnableIPv6}}' example-net
 true true
 </pre></div>
@@ -3345,7 +3345,7 @@ round-trip min/avg/max = 0.089/0.108/0.127 ms
 <li><a class="reference internal" href="#id3">配置条件</a></li>
 <li><a class="reference internal" href="#id4">配置步骤</a></li>
 <li><a class="reference internal" href="#id5">验证方法与实测结果</a></li>
-<li><a class="reference internal" href="#id6">当前版本实测回显</a></li>
+<li><a class="reference internal" href="#id6">实测回显</a></li>
 </ul>
 </li>
 </ul>

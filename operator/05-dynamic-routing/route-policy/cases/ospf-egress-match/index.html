@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3272,13 +3272,13 @@
   <div class="manual-document-body">
   <section id="ospf">
 <h1>按出接口引入 OSPF 路由<a class="headerlink" href="#ospf" title="Link to this heading"></a></h1>
-<p>R2 的两个环回各有一条 IPv4 直连路由。R2 的 OSPF 重分发策略只发布指定环回的直连路由。R1 为接收端。两台设备的 Ethernet0 直接相连，建立骨干区邻接。</p>
+<p>R2 的两个环回各有一条 IPv4 直连路由。R2 的 OSPF 重分发策略只发布指定环回的直连路由。R1 为接收端。两台设备的 GE0/0/1 直接相连，建立骨干区邻接。</p>
 <p><img alt="按出接口引入 OSPF 路由" src="../../../../../_images/ospf-egress-match.svg" /></p>
 <section id="r1">
 <h2>配置 R1<a class="headerlink" href="#r1" title="Link to this heading"></a></h2>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ospf 1 router-id 198.18.229.1</span>
 <span class="c1">#</span>
-<span class="na">interface Ethernet0</span>
+<span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 198.18.229.1 255.255.255.252</span>
 <span class="w"> </span><span class="na">ospf enable 1 area 0.0.0.0</span>
 <span class="w"> </span><span class="na">ospf network-type p2p</span>
@@ -3301,7 +3301,7 @@
 <span class="na">ospf 1 router-id 198.18.229.2</span>
 <span class="w"> </span><span class="na">import-route direct route-policy QA-A09-EGRESS</span>
 <span class="c1">#</span>
-<span class="na">interface Ethernet0</span>
+<span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 198.18.229.2 255.255.255.252</span>
 <span class="w"> </span><span class="na">ospf enable 1 area 0.0.0.0</span>
 <span class="w"> </span><span class="na">ospf network-type p2p</span>
@@ -3309,11 +3309,12 @@
 <span class="na">return</span>
 </pre></div>
 </div>
-<p>提交两台设备上的配置。R2 的环回接口作为直连路由来源，只有设备间 Ethernet0 启用 OSPF。</p>
+<p>提交两台设备上的配置。R2 的环回接口作为直连路由来源，只有设备间 GE0/0/1 启用 OSPF。</p>
 </section>
 <section id="id1">
 <h2>验证<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p>R1 运行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span></code>，实测只从 OSPF 收到 LoopBack233 的前缀。标志 D 表示已安装到转发表。三个 ICMP 探测均收到应答。</p>
+<p>R1 运行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span></code>，实测只从 OSPF 收到 LoopBack233 的前缀。<code class="docutils literal notranslate"><span class="pre">D</span></code> 表示 Zebra 报告该路由已安装。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">fib</span></code> 核对 VPP 的实际路径。三个 ICMP 探测均收到应答。</p>
+<p>本例的历史回显中，<code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/1</span></code>。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table
 Routing Table : default
          Destinations : 3         Routes : 3

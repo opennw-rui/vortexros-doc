@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3324,7 +3324,7 @@
 </section>
 <section id="id4">
 <h3>同一条隧道承载双栈业务<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
-<p>使用 <a class="reference internal" href="cases/ipv4-over-ipv4/"><span class="std std-doc">IPv4 底层案例的设备互联和外层地址</span></a>。两端 Ethernet0 互联，外层地址分别为 <code class="docutils literal notranslate"><span class="pre">192.0.2.1</span></code> 和 <code class="docutils literal notranslate"><span class="pre">192.0.2.2</span></code>。以下配置放在已有底层连通性的设备上。</p>
+<p>使用 <a class="reference internal" href="cases/ipv4-over-ipv4/"><span class="std std-doc">IPv4 底层案例的设备互联和外层地址</span></a>。两端 GE0/0/1 互联，外层地址分别为 <code class="docutils literal notranslate"><span class="pre">192.0.2.1</span></code> 和 <code class="docutils literal notranslate"><span class="pre">192.0.2.2</span></code>。以下配置放在已有底层连通性的设备上。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Tunnel 2
  tunnel-protocol dual-stack-ipv4

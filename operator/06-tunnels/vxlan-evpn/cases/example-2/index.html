@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,19 +3274,19 @@
 <h1>两个 VTEP 的BD 与动态学习<a class="headerlink" href="#vtep-bd" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="终端 A 和终端 B 经两台 VTEP 及 VNI 65010 二层互联" src="../../../../../_images/example-218.svg" /></p>
+<p><img alt="终端 A 和终端 B 经两台 VTEP 及 VNI 65010 二层互联" src="../../../../../_images/example-212.svg" /></p>
 </section>
 <section id="id2">
 <h2>配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>先配置两端底层接口、BGP EVPN 邻居和 VTEP 源。两个站点的 VNI 与 RT 相同，RD 分别配置。</p>
-<p>R1、R2 通过各自的 Ethernet0 直连，地址分别为 192.0.2.1/24 和 192.0.2.2/24。终端 A 接 R1 的 Ethernet1，地址为 203.0.113.11/24，示例 MAC 为 <code class="docutils literal notranslate"><span class="pre">0200-0001-0011</span></code>。终端 B 接 R2 的 Ethernet1，地址为 203.0.113.12/24，示例 MAC 为 <code class="docutils literal notranslate"><span class="pre">0200-0002-0012</span></code>。两端同用BD 65536 和 VNI 65010，并选不同 RD。</p>
+<p>R1、R2 通过各自的 GE0/0/1 直连，地址分别为 192.0.2.1/24 和 192.0.2.2/24。终端 A 接 R1 的 GE0/0/2，地址为 203.0.113.11/24，示例 MAC 为 <code class="docutils literal notranslate"><span class="pre">0200-0001-0011</span></code>。终端 B 接 R2 的 GE0/0/2，地址为 203.0.113.12/24，示例 MAC 为 <code class="docutils literal notranslate"><span class="pre">0200-0002-0012</span></code>。两端同用BD 65536 和 VNI 65010，并选不同 RD。</p>
 </section>
 <section id="id3">
 <h2>配置步骤<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>两台设备分别在系统视图录入各自的配置片段，退出功能视图后提交。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>enable switch
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
 evpn-overlay enable
@@ -3304,7 +3304,7 @@ bridge-domain 65536
   vpn-target 65000:65010 import-extcommunity
   vpn-target 65000:65010 export-extcommunity
 #
-interface Ethernet 1
+interface GE0/0/2
  bridge-domain 65536
 #
 interface Nve 1
@@ -3316,7 +3316,7 @@ return
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>enable switch
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
 #
 evpn-overlay enable
@@ -3334,7 +3334,7 @@ bridge-domain 65536
   vpn-target 65000:65010 import-extcommunity
   vpn-target 65000:65010 export-extcommunity
 #
-interface Ethernet 1
+interface GE0/0/2
  bridge-domain 65536
 #
 interface Nve 1
@@ -3348,6 +3348,7 @@ return
 <section id="id4">
 <h2>验证方法<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <p>对照<a class="reference internal" href="../../#recorded-result-06-tunnels-vxlan-evpn"><span class="std std-ref">本功能页的实测结果</span></a>可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。</p>
+<p>本例的历史回显中，<code class="docutils literal notranslate"><span class="pre">Ethernet1</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/2</span></code>。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display bgp evpn all routing-table inclusive-route
 display bgp evpn all routing-table mac-route
 display vxlan tunnel
@@ -3356,12 +3357,12 @@ display mac-address bridge-domain 65536
 </pre></div>
 </div>
 <p>先检查 Type-3 路由和对端 VTEP。终端 A 向终端 B 发起 ping 并收到响应后，用 Type-2 路由和 MAC 表核对两端的学习结果。</p>
-<p>在 R2 上，终端 B 的 MAC 对应本地 <code class="docutils literal notranslate"><span class="pre">Ethernet1</span></code>，终端 A 的 MAC 对应远端 VTEP <code class="docutils literal notranslate"><span class="pre">192.0.2.1</span></code>。本例只做同网段二层互联，可在终端查看对端的 ARP 表项，并在 VTEP 上用 MAC 表验证转发路径。</p>
+<p>在 R2 上，终端 B 的 MAC 对应本地 <code class="docutils literal notranslate"><span class="pre">GE0/0/2</span></code>，终端 A 的 MAC 对应远端 VTEP <code class="docutils literal notranslate"><span class="pre">192.0.2.1</span></code>。本例只做同网段二层互联，可在终端查看对端的 ARP 表项，并在 VTEP 上用 MAC 表验证转发路径。</p>
 <p>撤销 R2 的 NVE 下 VNI 65010 动态对等项，确认远端路径撤销且本地接入配置仍在。重新添加后，确认远端 MAC 和终端互通恢复。</p>
 </section>
 <section id="id5">
 <h2>终端完整配置<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>终端 A 接 R1 Ethernet1，终端 B 接 R2 Ethernet1；Linux 网卡名按实际系统替换。</p>
+<p>终端 A 接 R1 GE0/0/2，终端 B 接 R2 GE0/0/2；Linux 网卡名按实际系统替换。</p>
 <p><strong>终端 A</strong>：</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>address<span class="w"> </span><span class="m">02</span>:00:00:01:00:11
 sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
@@ -3379,7 +3380,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>
 <p>示例 MAC 仅用于核对表项，实际网络应使用终端自己的唯一单播 MAC。本例为同网段二层延伸，不需要配置默认网关。</p>
 </section>
 <section id="id6">
-<h2>对应配置的当前版本实测结果<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<h2>对应配置的实测结果<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
 <p>以下结果对应本页地址和端口。动态计数、时间和隧道编号以实际设备为准。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bgp evpn peer
@@ -3643,7 +3644,7 @@ rtt min/avg/max/mdev = 0.571/0.625/0.687/0.047 ms
 <li><a class="reference internal" href="#id3">配置步骤</a></li>
 <li><a class="reference internal" href="#id4">验证方法</a></li>
 <li><a class="reference internal" href="#id5">终端完整配置</a></li>
-<li><a class="reference internal" href="#id6">对应配置的当前版本实测结果</a></li>
+<li><a class="reference internal" href="#id6">对应配置的实测结果</a></li>
 </ul>
 </li>
 </ul>

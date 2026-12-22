@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3284,7 +3284,7 @@
 <p>完整分类、CAR、策略和两端配置见<a class="reference internal" href="../cases/example-1/"><span class="std std-doc">建立分类、动作与接口绑定</span></a>。修改已有行为时在系统视图进入同一对象，修改后提交，接口不必先解绑。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display traffic behavior user-defined WEB-BEHAVIOR
 display traffic policy user-defined WEB-POLICY
-display interface Ethernet0
+display interface GE0/0/1
 </pre></div>
 </div>
 <p>先确认单位与颜色动作，再比较同一方向、相同发送速率下的接收结果。必须同时保留未匹配业务对照，避免把物理链路瓶颈当成 CAR 效果。</p>

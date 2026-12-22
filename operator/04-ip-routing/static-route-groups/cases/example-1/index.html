@@ -566,7 +566,7 @@
   
   
   
-<a href="../example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,23 +3274,23 @@
 <h1>创建手工路由组<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
 <h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><img alt="创建手工路由组的设备互联" src="../../../../../_images/example-18.svg" /></p>
-<p>R1的Ethernet0连接终端A，Ethernet1连接终端B或服务器。R1已按<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活步骤</span></a>完成接口准备。两端使用Linux，下面的终端网卡名Ethernet0应按实际系统替换。地址、桥域与VPN须与既有业务分开。</p>
+<p><img alt="创建手工路由组的设备互联" src="../../../../../_images/example-118.svg" /></p>
+<p>R1 的 GE0/0/1 连接终端 A，GE0/0/2 连接终端 B 或服务器。先按<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活步骤</span></a>准备 R1 的端口。将两台 Linux 终端命令中的 <code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code> 换成各自的网卡名。</p>
 </section>
 <section id="id3">
 <h2>完整配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p><strong>R1</strong>：在系统视图逐层录入后执行<code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>。确认实际业务后再<code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<p><strong>R1</strong> 在系统视图逐级录入配置，执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>，验证业务后再执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  ip address 192.0.2.1 255.255.255.0
  ipv6 address 2001:db8:10::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ip address 198.51.100.1 255.255.255.0
  ipv6 address 2001:db8:20::1 64
 #
-route-static group name CDN
+route-static group CDN
  description CDN-PREFIXES
  route 198.18.0.0/24
  route 198.18.1.1
@@ -3321,9 +3321,11 @@ sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>
 </section>
 <section id="display">
 <h2>Display实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下结果对应上面的配置和端口；运行计数、采样时间及接口状态会随实际设备变化。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display route-static group name CDN verbose
-Group            AF   Members Bind Config  Apply Install  Fail State
+<p>下方是旧版路由组详情。当前 <code class="docutils literal notranslate"><span class="pre">verbose</span></code> 查询分别列出手工、外部和有效成员数，并用 <code class="docutils literal notranslate"><span class="pre">Prefix</span></code>、<code class="docutils literal notranslate"><span class="pre">Source</span></code> 标明每条前缀的来源。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display route-static group CDN verbose
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Group            AF   Members Bind Config  Apply Install  Fail State
 CDN              IPv4       2    1      2      2       2     0 installed
   Description: CDN-PREFIXES
   Members: manual 2  external 0  effective 2
@@ -3335,15 +3337,16 @@ CDN              IPv4       2    1      2      2       2     0 installed
   198.18.1.1/32
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table group name CDN verbose
-Group            VPN-Instance NextHop                Interface      Pref    Tag
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display ip routing-table group CDN verbose
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Group            VPN-Instance NextHop                Interface      Pref    Tag
 CDN              default      192.0.2.2              -                60    100
 </pre></div>
 </div>
 </section>
 <section id="id4">
 <h2>实际业务验证<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>在R1或对应终端执行的查询与业务结果：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>PING 198.18.1.1 (198.18.1.1) 56(84) bytes of data.
 64 bytes from 198.18.1.1: icmp_seq=1 ttl=64 time=2.95 ms
 64 bytes from 198.18.1.1: icmp_seq=2 ttl=64 time=0.732 ms
@@ -3357,7 +3360,7 @@ rtt min/avg/max/mdev = 0.732/1.485/2.950/1.036 ms
 </section>
 <section id="id5">
 <h2>撤销与复查<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>用对应的<code class="docutils literal notranslate"><span class="pre">undo</span></code>命令撤销本例新增的功能配置并提交，重新查询相同对象及业务。删除桥域、VLAN或VPN之前，先解除接口和策略引用；不要删除仍被其他业务使用的对象。</p>
+<p>在系统视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">CDN</span> <span class="pre">192.0.2.2</span></code>，再用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">CDN</span></code> 删除组并提交。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">route-static</span> <span class="pre">group</span></code> 核对剩余路由组。</p>
 </section>
 </section>
 

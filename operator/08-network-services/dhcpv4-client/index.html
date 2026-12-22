@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3284,7 +3284,7 @@
 <span id="id2"></span><h2>配置与验证<a class="headerlink" href="#section-operator-08-network-services-dhcpv4-client-3" title="Link to this heading"></a></h2>
 <section id="section-operator-08-network-services-dhcpv4-client-4">
 <span id="id3"></span><h3>拓扑<a class="headerlink" href="#section-operator-08-network-services-dhcpv4-client-4" title="Link to this heading"></a></h3>
-<p><img alt="R1、DHCPv4 服务器 的设备互联" src="../../../_images/cases32.svg" /></p>
+<p><img alt="R1、DHCPv4 服务器 的设备互联" src="../../../_images/cases26.svg" /></p>
 </section>
 <section id="case-conditions-08-network-services-dhcpv4-client">
 <span id="id4"></span><h3>配置条件<a class="headerlink" href="#case-conditions-08-network-services-dhcpv4-client" title="Link to this heading"></a></h3>
@@ -3292,20 +3292,20 @@
 </section>
 <section id="section-operator-08-network-services-dhcpv4-client-5">
 <span id="id5"></span><h3>配置步骤<a class="headerlink" href="#section-operator-08-network-services-dhcpv4-client-5" title="Link to this heading"></a></h3>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface Ethernet 1
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface GE0/0/2
  ip address dhcp-alloc
 commit
 display dhcp client
 </pre></div>
 </div>
 <p>客户端只接收和维护IPv4地址、默认路由、classless route及租约生命周期。撤销：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface Ethernet 1
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface GE0/0/2
  undo ip address dhcp-alloc
 commit
 </pre></div>
 </div>
 <p>默认会安装DHCP学习到的默认路由，默认优先级为60。可以调整优先级，或显式禁止默认路由：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface Ethernet 1
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface GE0/0/2
  dhcp client default-route preference 80
  # 如不需要上游默认路由：
  undo dhcp client default-route enable
@@ -3325,10 +3325,11 @@ display ip routing-table
 </section>
 <section id="section-operator-08-network-services-dhcpv4-client-6">
 <span id="id7"></span><h3>已获得租约的实测回显<a class="headerlink" href="#section-operator-08-network-services-dhcpv4-client-6" title="Link to this heading"></a></h3>
-<p>测试客户端的 Ethernet1 取得地址后，查询在同一行显示 <code class="docutils literal notranslate"><span class="pre">running</span></code> 和实际租约地址。请核对地址确实落在服务端地址池内。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dhcp client interface Ethernet1
-
-Ethernet1  IPv4            client  -             default       running  198.18.82.59/24  -
+<p>测试客户端的 GE0/0/2 取得地址后，查询在同一行显示 <code class="docutils literal notranslate"><span class="pre">running</span></code> 和实际租约地址。请核对地址确实落在服务端地址池内。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcp client interface GE0/0/2
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Ethernet1  IPv4            client  -             default       running  198.18.82.59/24  -
 </pre></div>
 </div>
 <p><span id="precautions"></span></p>

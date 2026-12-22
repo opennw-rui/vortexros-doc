@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,7 +3274,7 @@
 <section id="id2">
 <h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p><img alt="Linux 管理终端直连 EDGE-01" src="../../../../../_images/levels-and-state.svg" /></p>
-<p>设备使用当前版本，以独立 Console 配置；Linux 终端与设备 Ethernet0 直连，地址分别为 192.0.2.2/24 和 192.0.2.1/24。沿用安装时建立的 Level 3 管理员 vortexros 及其口令，未修改 SSH 端口，使用默认 TCP/22。设备名称为 EDGE-01。</p>
+<p>设备使用当前版本，以独立 Console 配置；Linux 终端与设备 GE0/0/1 直连，地址分别为 192.0.2.2/24 和 192.0.2.1/24。沿用安装时建立的 Level 3 管理员 vortexros 及其口令，未修改 SSH 端口，使用默认 TCP/22。设备名称为 EDGE-01。</p>
 <p>Linux 终端设置地址：</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
 sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.0.2.2/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0
@@ -3284,7 +3284,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>address<span class="w"> </
 <section id="id3">
 <h2>管理员与设备基础配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>管理员 vortexros 已具有 Level 3 权限。设备接口和 STelnet 按下列配置启用；本例只使用本地认证。</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 192.0.2.1 255.255.255.0</span>
 <span class="c1">#</span>
 <span class="na">aaa</span>

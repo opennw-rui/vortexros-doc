@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3276,7 +3276,9 @@
 <section id="section-operator-05-dynamic-routing-ospf-2">
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-05-dynamic-routing-ospf-2" title="Link to this heading"></a></h2>
 <p>OSPF 路由器通过 Hello 发现同链路邻居，再在区域内同步链路状态。邻接完成后使用 SPF 选路。多接入网络中部分邻居可停留在 2-Way，判断时结合网络类型与 DR 角色。</p>
-<p>支持通过 area 的 network 或接口命令激活。不同区域类型和接口开销用于控制拓扑与路由发布。</p>
+<p>支持通过 area 的 network 或接口命令激活。</p>
+<p>在区域视图下，<code class="docutils literal notranslate"><span class="pre">network</span> <span class="pre">192.0.2.2</span> <span class="pre">0.0.0.0</span></code> 只匹配该地址。点分反掩码必须对应连续前缀。输入 <code class="docutils literal notranslate"><span class="pre">0.0.0.0.</span></code> 后按空格和 <code class="docutils literal notranslate"><span class="pre">?</span></code>，系统标出错误参数。</p>
+<p>不同区域类型和接口开销用于控制拓扑与路由发布。</p>
 <section id="id2">
 <h3>邻接、区域与路由的关系<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
@@ -3404,7 +3406,7 @@ display ip routing-table protocol ospf
 <section id="id7">
 <h3>按区域查询链路状态数据库<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">lsdb</span> <span class="pre">area</span> <span class="pre">42</span></code> 只查看进程 1 在区域 <code class="docutils literal notranslate"><span class="pre">0.0.0.42</span></code> 的数据库。区域号可以写成十进制或点分形式。在区域号后可再指定 LSA 类型、Link State ID、发起 Router ID 和年龄条件。无匹配时会显示 <code class="docutils literal notranslate"><span class="pre">Total</span> <span class="pre">LSAs:</span> <span class="pre">0</span></code>。</p>
-<p>以下用两条点到点链路连接 R1 与 R2。两端的 <code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code> 属于区域 <code class="docutils literal notranslate"><span class="pre">0.0.0.0</span></code>，<code class="docutils literal notranslate"><span class="pre">Ethernet1</span></code> 属于区域 <code class="docutils literal notranslate"><span class="pre">0.0.0.42</span></code>。两条链路邻接为 Full 后，在 R1 查询 R2 在区域 <code class="docutils literal notranslate"><span class="pre">0.0.0.42</span></code> 发布的 Router LSA。</p>
+<p>以下用两条点到点链路连接 R1 与 R2。两端的 <code class="docutils literal notranslate"><span class="pre">GE0/0/1</span></code> 属于区域 <code class="docutils literal notranslate"><span class="pre">0.0.0.0</span></code>，<code class="docutils literal notranslate"><span class="pre">GE0/0/2</span></code> 属于区域 <code class="docutils literal notranslate"><span class="pre">0.0.0.42</span></code>。两条链路邻接为 Full 后，在 R1 查询 R2 在区域 <code class="docutils literal notranslate"><span class="pre">0.0.0.42</span></code> 发布的 Router LSA。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display ospf 1 lsdb area 0.0.0.42 router 244.0.0.2 originate-router 244.0.0.2
 </pre></div>
 </div>
@@ -3431,27 +3433,13 @@ display ospf 1 lsdb
 display ospf 1 routing
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">peer</span> <span class="pre">brief</span></code>按以下顺序显示，Interface位于Neighbor id左侧：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Area Id    Pri  Up Time   Dead Time  Interface   Neighbor id  State
-0.0.0.0      1  00:12:31  00:00:38   Vlanif12    10.0.0.2     Full
-</pre></div>
-</div>
-<p>修改与删除示例：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface Vlanif 12
- undo ospf dr-priority
- undo ospf network-type
- undo ospf enable 1
-undo ospf 1
-commit
-</pre></div>
-</div>
-<p>撤销接口激活只影响该接口；删除进程会撤销该进程的全部邻居和路由。</p>
+<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">peer</span> <span class="pre">brief</span></code> 先显示进程、Router ID 和 VPN，再按 <code class="docutils literal notranslate"><span class="pre">Area</span> <span class="pre">Id</span></code>、<code class="docutils literal notranslate"><span class="pre">Pri</span></code>、<code class="docutils literal notranslate"><span class="pre">Last</span> <span class="pre">Progress</span></code>、<code class="docutils literal notranslate"><span class="pre">Dead</span> <span class="pre">Time</span></code>、<code class="docutils literal notranslate"><span class="pre">Interface</span></code>、<code class="docutils literal notranslate"><span class="pre">Neighbor</span> <span class="pre">ID</span></code>、<code class="docutils literal notranslate"><span class="pre">State</span></code> 的顺序列出邻居。用接口名和邻居 Router ID 找到同一条邻接，再检查状态和失效倒计时。</p>
+<p>只取消 Vlanif12 上对进程 1 的显式激活时，在该接口视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospf</span> <span class="pre">enable</span> <span class="pre">1</span></code> 并提交。要恢复默认的 DR 优先级或网络类型，分别执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospf</span> <span class="pre">dr-priority</span></code> 或 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospf</span> <span class="pre">network-type</span></code>。</p>
 <p><span id="observed"></span></p>
-<p>实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。</p>
 </section>
 <section id="recorded-result-05-dynamic-routing-ospf">
 <span id="id9"></span><h3>运行查询实测节选<a class="headerlink" href="#recorded-result-05-dynamic-routing-ospf" title="Link to this heading"></a></h3>
-<p>三节点 IPv4 OSPF 实测。P2 在区域 0 中与 1.1.1.1 和 3.3.3.3 都到达 Full。</p>
+<p>以下邻居简表为旧版格式。P2 在区域 0 中与 1.1.1.1 和 3.3.3.3 都到达 Full。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospf 1 peer brief
 OSPF Process 1 with Router ID 2.2.2.2
                   Peer Statistic Information
@@ -3487,7 +3475,7 @@ OSPF Process 1 with Router ID 2.2.2.2
 <section id="nbma">
 <h3>NBMA 静态邻居<a class="headerlink" href="#nbma" title="Link to this heading"></a></h3>
 <p>在 NBMA 网络上，使用对端接口的 IPv4 地址配置静态邻居。接口的 DR 优先级决定本端的选举资格。<code class="docutils literal notranslate"><span class="pre">peer</span></code> 的 <code class="docutils literal notranslate"><span class="pre">dr-priority</span></code> 记录该邻居的初始优先级，收到 Hello 后可在 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">peer</span></code> 检查对端实际通告的优先级。</p>
-<p>下例连接 R1 Ethernet0 与 R2 Ethernet0。两个接口处于同一 IPv4 子网、同一 OSPF 区域，Hello 与 Dead 间隔一致。</p>
+<p>下例连接 R1 GE0/0/1 与 R2 GE0/0/1。两个接口处于同一 IPv4 子网、同一 OSPF 区域，Hello 与 Dead 间隔一致。</p>
 <p>R1</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ospf 1
  peer 198.18.227.2 dr-priority 20
@@ -3502,11 +3490,15 @@ OSPF Process 1 with Router ID 2.2.2.2
 </div>
 <p>在 R2 查询邻接。实测回显节选如下。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospf 1 peer
-OSPF Process 1 with Router ID 227.0.0.2
+
+         OSPF Process 1 with Router ID 227.0.0.2
                  Neighbors
- Area 0 interface 198.18.227.2(Ethernet0)'s neighbors
+
+ Area 0.0.0.0 interface 198.18.227.2(GE0/0/1)'s neighbors
  Router ID: 227.0.0.1          Address: 198.18.227.1
    State: Full  Priority: 50
+   Dead timer due in 3.124s
+   Neighbor is up for 18.848s
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">peer</span></code> 撤销该邻居的静态配置。已有邻接可能继续由 Hello 维持，可用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">peer</span></code> 观察实际状态。完整拓扑和双栈验证见 <a class="reference internal" href="cases/nbma-static-neighbors/"><span class="std std-doc">NBMA 静态邻居案例</span></a>。</p>
@@ -3744,7 +3736,7 @@ Forwarding Address : 0.0.0.0
 return
 </pre></div>
 </div>
-<p>R1 与 R3 的物理邻接仍在 Area 7。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">peer</span> <span class="pre">brief</span></code> 检查运行中的虚连接，再用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span></code> 验证远端区域的实际前缀。两端需要为虚连接设置独立 MD5 认证时，参见<a class="reference internal" href="cases/virtual-link-authentication/"><span class="std std-doc">OSPF 虚连接 MD5 认证</span></a>。此次三节点实测的邻接行如下。</p>
+<p>下方的旧版简表中，R1 与 R3 的物理邻接仍在 Area 7。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">peer</span> <span class="pre">brief</span></code> 检查运行中的虚连接，再用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span></code> 验证远端区域的实际前缀。两端需要为虚连接设置独立 MD5 认证时，参见<a class="reference internal" href="cases/virtual-link-authentication/"><span class="std std-doc">OSPF 虚连接 MD5 认证</span></a>。此次三节点实测的邻接行如下。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span> Area Id    Pri   Up Time        Dead Time       Interface         Neighbor id      State
  0.0.0.0    1     0.585s         35.537s         VLINK0            192.0.2.193      Full
 </pre></div>
@@ -3757,29 +3749,7 @@ return
 <p>同一进程不要混用两种接口激活方式。邻居未到 Full 时，先核对两端 Area、计时、网络类型和 MTU。</p>
 <section id="section-operator-05-dynamic-routing-ospf-6">
 <span id="id22"></span><h3>验证与撤销<a class="headerlink" href="#section-operator-05-dynamic-routing-ospf-6" title="Link to this heading"></a></h3>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display ospf 1 brief
-display ospf 1 peer brief
-display ospf 1 peer 10.0.0.2
-display ospf 1 interface
-display ospf 1 lsdb
-display ospf 1 routing
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">peer</span> <span class="pre">brief</span></code>按以下顺序显示，Interface位于Neighbor id左侧：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Area Id    Pri  Up Time   Dead Time  Interface   Neighbor id  State
-0.0.0.0      1  00:12:31  00:00:38   Vlanif12    10.0.0.2     Full
-</pre></div>
-</div>
-<p>修改与删除示例：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>interface Vlanif 12
- undo ospf dr-priority
- undo ospf network-type
- undo ospf enable 1
-undo ospf 1
-commit
-</pre></div>
-</div>
-<p>撤销接口激活只影响该接口。删除进程会撤销该进程的全部邻居和路由。</p>
+<p>按<a class="reference internal" href="#section-operator-05-dynamic-routing-ospf-4"><span class="std std-ref">进程和接口查询步骤</span></a>检查邻接和路由。要删除整个进程，在系统视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospf</span> <span class="pre">1</span></code> 并提交。该进程的全部邻接和路由都会撤销。</p>
 <p>在用户视图执行 <code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">ospf</span> <span class="pre">1</span> <span class="pre">process</span></code> 可重置进程 1。该操作仅在整机已提交配置中只有一个 OSPFv2 进程时可用。设备同时配置公网和具名 VPN 的 OSPFv2 进程，或配置多个具名进程时，会拒绝重置。操作前查看 Running 中的进程数量，操作后用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">peer</span></code> 核对邻接恢复。</p>
 </section>
 </section>
@@ -3804,7 +3774,7 @@ commit
 </tr>
 </tbody>
 </table>
-<p>使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">peer</span></code> 查询当前状态，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">logbuffer</span> <span class="pre">service</span> <span class="pre">ospf</span></code> 查看状态变化的时间、接口、邻居 ID 和原因。配置中没有日志设置行时，使用默认详细模式。正常 DBD 交换和 LSA 调度记录可在原始 journal 中查看。邻接状态、回退原因和协议故障仍可从日志中心查看。</p>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ospf</span> <span class="pre">peer</span></code> 查询当前状态，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">logbuffer</span> <span class="pre">service</span> <span class="pre">frr</span> <span class="pre">|</span> <span class="pre">include</span> <span class="pre">OSPF</span></code> 查看状态变化的时间、接口、邻居 ID 和原因。配置中没有日志设置行时，使用默认详细模式。正常 DBD 交换和 LSA 调度记录可在原始 journal 中查看。邻接状态、回退原因和协议故障仍可从日志中心查看。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-05-dynamic-routing-ospf">配置准备</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
@@ -3837,7 +3807,7 @@ commit
 </tr>
 </tbody>
 </table>
-<p>例如，R1 的 Ethernet0 接入 Area 0，Ethernet1 接入 Area 7。Area 0 的设备发布两个环回 192.0.2.211/32 和 192.0.2.212/32。要让 Area 7 保留 192.0.2.212/32，可在 R1 配置：</p>
+<p>例如，R1 的 GE0/0/1 接入 Area 0，GE0/0/2 接入 Area 7。Area 0 的设备发布两个环回 192.0.2.211/32 和 192.0.2.212/32。要让 Area 7 保留 192.0.2.212/32，可在 R1 配置：</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ip ip-prefix OF11-IN4 index 5 deny 192.0.2.211 32
 ip ip-prefix OF11-IN4 index 10 permit 0.0.0.0 0 less-equal 32
 #

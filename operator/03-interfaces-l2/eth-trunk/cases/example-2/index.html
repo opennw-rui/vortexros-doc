@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,16 +3274,16 @@
 <h1>两台设备双链路 LACP<a class="headerlink" href="#lacp" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="R1 与 R2 的设备互联" src="../../../../../_images/example-24.svg" /></p>
-<p>两端 Ethernet0 对接 Ethernet0，Ethernet1 对接 Ethernet1。成员上不配置独立地址，两个口加入同一聚合。已完成<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活</span></a>，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。</p>
+<p><img alt="R1 与 R2 的设备互联" src="../../../../../_images/example-228.svg" /></p>
+<p>两端 GE0/0/1 对接 GE0/0/1，GE0/0/2 对接 GE0/0/2。成员上不配置独立地址，两个口加入同一聚合。已完成<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活</span></a>，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。</p>
 </section>
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>分别在系统视图录入以下配置，执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>，验证后再 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Eth-Trunk1
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Eth-Trunk10
  mode lacp-static
- trunkport Ethernet0 to Ethernet1
+ trunkport GE0/0/1 to GE0/0/2
  ip address 192.0.2.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:12::1 64
@@ -3292,9 +3292,9 @@ return
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Eth-Trunk1
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Eth-Trunk10
  mode lacp-static
- trunkport Ethernet0 to Ethernet1
+ trunkport GE0/0/1 to GE0/0/2
  ip address 192.0.2.2 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:12::2 64
@@ -3305,54 +3305,53 @@ return
 </section>
 <section id="display">
 <h2>Display 与业务实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下原始回显使用固定编号前的 Eth-Trunk10。使用上文配置时，查询并核对 Eth-Trunk1。</p>
-<p>以下节选来自上述配置的当前版本实测。端口与地址未替换，动态计时和计数以自己的设备为准。</p>
+<p>检查 <code class="docutils literal notranslate"><span class="pre">Eth-Trunk10</span></code> 下的两个成员，再用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">eth-trunk</span> <span class="pre">10</span></code> 确认它们均为 <code class="docutils literal notranslate"><span class="pre">Selected</span></code>。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 192.0.2.2
 PING 192.0.2.2 (192.0.2.2) 56(84) bytes of data.
-64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=1.93 ms
-64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=0.728 ms
-64 bytes from 192.0.2.2: icmp_seq=3 ttl=64 time=0.644 ms
+64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=0.793 ms
+64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=0.836 ms
+64 bytes from 192.0.2.2: icmp_seq=3 ttl=64 time=0.992 ms
 
 --- 192.0.2.2 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2014ms
-rtt min/avg/max/mdev = 0.644/1.100/1.930/0.587 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2029ms
+rtt min/avg/max/mdev = 0.793/0.873/0.992/0.085 ms
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 -c 3 2001:db8:12::2
 PING 2001:db8:12::2 (2001:db8:12::2) 56 data bytes
-64 bytes from 2001:db8:12::2: icmp_seq=1 ttl=64 time=1.64 ms
-64 bytes from 2001:db8:12::2: icmp_seq=2 ttl=64 time=0.639 ms
-64 bytes from 2001:db8:12::2: icmp_seq=3 ttl=64 time=0.568 ms
+64 bytes from 2001:db8:12::2: icmp_seq=1 ttl=64 time=0.721 ms
+64 bytes from 2001:db8:12::2: icmp_seq=2 ttl=64 time=0.659 ms
+64 bytes from 2001:db8:12::2: icmp_seq=3 ttl=64 time=9.33 ms
 
 --- 2001:db8:12::2 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2054ms
-rtt min/avg/max/mdev = 0.568/0.949/1.642/0.490 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2070ms
+rtt min/avg/max/mdev = 0.659/3.568/9.326/4.071 ms
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 192.0.2.1
 PING 192.0.2.1 (192.0.2.1) 56(84) bytes of data.
-64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=0.669 ms
-64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.623 ms
-64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.646 ms
+64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=1.29 ms
+64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.929 ms
+64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.828 ms
 
 --- 192.0.2.1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2057ms
-rtt min/avg/max/mdev = 0.623/0.646/0.669/0.018 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 0.828/1.015/1.290/0.198 ms
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 -c 3 2001:db8:12::1
 PING 2001:db8:12::1 (2001:db8:12::1) 56 data bytes
-64 bytes from 2001:db8:12::1: icmp_seq=1 ttl=64 time=0.623 ms
-64 bytes from 2001:db8:12::1: icmp_seq=2 ttl=64 time=0.648 ms
-64 bytes from 2001:db8:12::1: icmp_seq=3 ttl=64 time=0.719 ms
+64 bytes from 2001:db8:12::1: icmp_seq=1 ttl=64 time=1.10 ms
+64 bytes from 2001:db8:12::1: icmp_seq=2 ttl=64 time=0.880 ms
+64 bytes from 2001:db8:12::1: icmp_seq=3 ttl=64 time=0.962 ms
 
 --- 2001:db8:12::1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2043ms
-rtt min/avg/max/mdev = 0.623/0.663/0.719/0.040 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 0.880/0.979/1.095/0.088 ms
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
@@ -3360,18 +3359,18 @@ rtt min/avg/max/mdev = 0.623/0.663/0.719/0.040 ms
 Eth-Trunk10's state information is:
 Local:
 LAG ID: 10                  WorkingMode: STATIC
-System Priority: 65535      System ID: 5254-0056-0000
+System Priority: 65535      System ID: 5254-0042-1000
 Operate status: up          Number Of Up Port In Trunk: 2
 --------------------------------------------------------------------------------
 ActorPortName          Status   PortPri PortNo PortKey PortState Weight
-Ethernet0              Selected 255     1      7       00111111  1
-Ethernet1              Selected 255     2      7       00111111  1
+GE0/0/1                Selected 255     1      9       00111111  1
+GE0/0/2                Selected 255     2      9       00111111  1
 
 Partner:
 --------------------------------------------------------------------------------
 ActorPortName          SysPri   SystemID        PortPri PortNo PortKey PortState
-Ethernet0              65535    5254-0056-0100  255     1      7       00111111
-Ethernet1              65535    5254-0056-0100  255     2      7       00111111
+GE0/0/1                65535    5254-0042-1100  255     1      9       00111111
+GE0/0/2                65535    5254-0042-1100  255     2      9       00111111
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
@@ -3380,12 +3379,16 @@ PHY: Physical
 *down: administratively down
 ^down: standby down
 (s): spoofing
-InUti/OutUti: input utility/output utility
+InUti, OutUti: 300-second average bandwidth utilization
+MaxSize: L2 maximum frame length or L3 IP MTU, in bytes
+-: unavailable or not applicable
 
-Interface               PHY    Proto   InUti  OutUti  CRC    Type      MTU
-Eth-Trunk10             up     up       0.0%    0.0%   --    bond      1500
-  Ethernet0             up     up       0.0%    0.0%   --    DPDK      1500
-  Ethernet1             up     up       0.0%    0.0%   --    DPDK      1500
+Interface               PHY    Proto   InUti  OutUti  InErrors  OutErrors  MaxSize
+Eth-Trunk10             up     up          -       -         0          0     1500
+  GE0/0/1               up     up          -       -         0          0     1500
+  GE0/0/2               up     up          -       -         0          0     1500
+GE0/0/3                 up     up          -       -         0          0     1500
+GE0/0/4                 up     up          -       -         0          0     1500
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
@@ -3393,18 +3396,18 @@ Eth-Trunk10             up     up       0.0%    0.0%   --    bond      1500
 Eth-Trunk10's state information is:
 Local:
 LAG ID: 10                  WorkingMode: STATIC
-System Priority: 65535      System ID: 5254-0056-0100
+System Priority: 65535      System ID: 5254-0042-1100
 Operate status: up          Number Of Up Port In Trunk: 2
 --------------------------------------------------------------------------------
 ActorPortName          Status   PortPri PortNo PortKey PortState Weight
-Ethernet0              Selected 255     1      7       00111111  1
-Ethernet1              Selected 255     2      7       00111111  1
+GE0/0/1                Selected 255     1      9       00111111  1
+GE0/0/2                Selected 255     2      9       00111111  1
 
 Partner:
 --------------------------------------------------------------------------------
 ActorPortName          SysPri   SystemID        PortPri PortNo PortKey PortState
-Ethernet0              65535    5254-0056-0000  255     1      7       00111111
-Ethernet1              65535    5254-0056-0000  255     2      7       00111111
+GE0/0/1                65535    5254-0042-1000  255     1      9       00111111
+GE0/0/2                65535    5254-0042-1000  255     2      9       00111111
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
@@ -3413,18 +3416,22 @@ PHY: Physical
 *down: administratively down
 ^down: standby down
 (s): spoofing
-InUti/OutUti: input utility/output utility
+InUti, OutUti: 300-second average bandwidth utilization
+MaxSize: L2 maximum frame length or L3 IP MTU, in bytes
+-: unavailable or not applicable
 
-Interface               PHY    Proto   InUti  OutUti  CRC    Type      MTU
-Eth-Trunk10             up     up       0.0%    0.0%   --    bond      1500
-  Ethernet0             up     up       0.0%    0.0%   --    DPDK      1500
-  Ethernet1             up     up       0.0%    0.0%   --    DPDK      1500
+Interface               PHY    Proto   InUti  OutUti  InErrors  OutErrors  MaxSize
+Eth-Trunk10             up     up          -       -         0          0     1500
+  GE0/0/1               up     up          -       -         0          0     1500
+  GE0/0/2               up     up          -       -         0          0     1500
+GE0/0/3                 up     up          -       -         0          0     1500
+GE0/0/4                 up     up          -       -         0          0     1500
 </pre></div>
 </div>
 </section>
 <section id="id3">
 <h2>成员变更与撤销<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>先查看两个成员是否均为选中状态。进入 Eth-Trunk1，用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">trunkport</span> <span class="pre">Ethernet1</span></code> 移除第二个成员并提交；再次探测对端聚合地址，核对剩余成员可转发。恢复时在同一视图执行 <code class="docutils literal notranslate"><span class="pre">trunkport</span> <span class="pre">Ethernet1</span></code> 并提交。删除整个聚合前先解除成员，最后在系统视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">interface</span> <span class="pre">Eth-Trunk1</span></code>；成员退出后才能恢复独立接口业务。</p>
+<p>先查看两个成员是否均为选中状态。进入 Eth-Trunk10，用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">trunkport</span> <span class="pre">GE0/0/2</span></code> 移除第二个成员并提交；再次探测对端聚合地址，核对剩余成员可转发。恢复时在同一视图执行 <code class="docutils literal notranslate"><span class="pre">trunkport</span> <span class="pre">GE0/0/2</span></code> 并提交。删除整个聚合前先解除成员，最后在系统视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">interface</span> <span class="pre">Eth-Trunk10</span></code>；成员退出后才能恢复独立接口业务。</p>
 </section>
 </section>
 

@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3304,13 +3304,13 @@
 </section>
 <section id="id3">
 <h2>配置与验证<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  flow-steering enable
 #
 return
 </pre></div>
 </div>
-<p>提交后用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">flow-steering</span> <span class="pre">interface</span> <span class="pre">Ethernet0</span></code> 查看运行模式，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span></code> 核对 worker 和队列。发送多条业务流，再查看各 worker 的报文处理计数。</p>
+<p>提交后用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">flow-steering</span> <span class="pre">interface</span> <span class="pre">GE0/0/1</span></code> 查看运行模式，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span></code> 核对 worker 和队列。发送多条业务流，再查看各 worker 的报文处理计数。</p>
 <p>完整两端配置、GRE 内层 IPv4/IPv6 多流、实际查询与撤销见<a class="reference internal" href="cases/gre-inner-flow/"><span class="std std-doc">配置案例</span></a>。</p>
 </section>
 <section id="id4">

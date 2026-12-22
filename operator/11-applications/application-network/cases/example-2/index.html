@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,7 +3274,7 @@
 <h1>用 Compose 发布容器端口<a class="headerlink" href="#compose" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="本机客户端通过回环发布端口访问同设备上的容器" src="../../../../../_images/example-230.svg" /></p>
+<p><img alt="本机客户端通过回环发布端口访问同设备上的容器" src="../../../../../_images/example-224.svg" /></p>
 </section>
 <section id="id2">
 <h2>配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -3310,8 +3310,8 @@ curl<span class="w"> </span>-fsS<span class="w"> </span>http://127.0.0.1:8080/
 <p>第一条命令应显示 <code class="docutils literal notranslate"><span class="pre">127.0.0.1:8080</span></code>，HTTP 正文应为 <code class="docutils literal notranslate"><span class="pre">ready</span></code>。执行 <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">down</span></code> 后，从本机再次访问该地址应无法建立连接。</p>
 </section>
 <section id="id5">
-<h2>当前版本实测回显<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>以下是本案例在当前版本上的实际输出。Docker 使用原生命令查询，不提供 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">application</span></code> 命令。</p>
+<h2>实测回显<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>在 Linux 终端用 Docker 命令检查容器及网络。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ docker compose port web 8080
 127.0.0.1:8080
 </pre></div>
@@ -3338,7 +3338,7 @@ curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Could not connect
 <li><a class="reference internal" href="#id2">配置条件</a></li>
 <li><a class="reference internal" href="#id3">配置步骤</a></li>
 <li><a class="reference internal" href="#id4">验证方法与实测结果</a></li>
-<li><a class="reference internal" href="#id5">当前版本实测回显</a></li>
+<li><a class="reference internal" href="#id5">实测回显</a></li>
 </ul>
 </li>
 </ul>

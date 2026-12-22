@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3281,7 +3281,7 @@
 <h2>配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>在 R1 配置两个来源网段及相同的远端 AS 65220。本例允许最多两个动态会话，分别承载来自 R2 的 IPv4、IPv6 TCP 连接。</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="c1">#</span>
-<span class="na">interface Ethernet1</span>
+<span class="na">interface GE0/0/2</span>
 <span class="w"> </span><span class="na">ip address 198.18.219.1 255.255.255.0</span>
 <span class="w"> </span><span class="na">ipv6 enable</span>
 <span class="w"> </span><span class="na">ipv6 address 2001</span><span class="o">:</span><span class="s">db8:219::1 64</span>
@@ -3316,7 +3316,7 @@
 </div>
 <p>在 R2 配置两条发起连接和需要向 R1 发布的地址。</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="c1">#</span>
-<span class="na">interface Ethernet1</span>
+<span class="na">interface GE0/0/2</span>
 <span class="w"> </span><span class="na">ip address 198.18.219.2 255.255.255.0</span>
 <span class="w"> </span><span class="na">ipv6 enable</span>
 <span class="w"> </span><span class="na">ipv6 address 2001</span><span class="o">:</span><span class="s">db8:219::2 64</span>

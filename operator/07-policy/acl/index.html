@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3437,7 +3437,7 @@ return
 </section>
 <section id="id6">
 <h3>接口过滤挂载状态实测<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
-<p>该规则仅定义时，统计显示 <code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">applied</span></code>，挂载状态为 <code class="docutils literal notranslate"><span class="pre">no</span> <span class="pre">interface</span> <span class="pre">attachment</span></code>。在 <code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code> 录入 <code class="docutils literal notranslate"><span class="pre">traffic-filter</span> <span class="pre">inbound</span> <span class="pre">acl</span> <span class="pre">DOC-CHECK</span></code> 并提交后，显示 <code class="docutils literal notranslate"><span class="pre">installed</span></code>。此时未发送匹配探测，读到的计数是 0。</p>
+<p>该规则仅定义时，统计显示 <code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">applied</span></code>，挂载状态为 <code class="docutils literal notranslate"><span class="pre">no</span> <span class="pre">interface</span> <span class="pre">attachment</span></code>。在 <code class="docutils literal notranslate"><span class="pre">GE0/0/1</span></code> 录入 <code class="docutils literal notranslate"><span class="pre">traffic-filter</span> <span class="pre">inbound</span> <span class="pre">acl</span> <span class="pre">DOC-CHECK</span></code> 并提交后，显示 <code class="docutils literal notranslate"><span class="pre">installed</span></code>。此时未发送匹配探测，读到的计数是 0。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[~VortexROS] display acl name DOC-CHECK statistics
 Advanced Name ACL DOC-CHECK, 1 rules
 ACL's step is 5
@@ -3466,7 +3466,7 @@ Interface attachment: installed
 <p><a class="reference internal" href="cases/port-comparisons/"><span class="std std-doc">端口比较与规则统计</span></a>包含两端网络配置、gt/lt/neq 的边界、双端口组合及实测计数。</p>
 <section id="section-operator-07-policy-acl-4">
 <span id="id8"></span><h3>拓扑<a class="headerlink" href="#section-operator-07-policy-acl-4" title="Link to this heading"></a></h3>
-<p><img alt="源终端、R1、目的终端 的设备互联" src="../../../_images/cases30.svg" /></p>
+<p><img alt="源终端、R1、目的终端 的设备互联" src="../../../_images/cases27.svg" /></p>
 </section>
 <section id="case-conditions-07-policy-acl">
 <span id="id9"></span><h3>配置条件<a class="headerlink" href="#case-conditions-07-policy-acl" title="Link to this heading"></a></h3>
@@ -3493,10 +3493,9 @@ ACL仅创建、未绑定接口时不会过滤接口流量。未命中不记作�
  rule 10 deny tcp destination 0.0.0.0 255.255.255.255 destination-port eq 23
 </pre></div>
 </div>
-<p>如果需要白名单，在允许规则之后显式配置<code class="docutils literal notranslate"><span class="pre">deny</span> <span class="pre">ip</span></code>；IPv6 ACL使用<code class="docutils literal notranslate"><span class="pre">deny</span> <span class="pre">ipv6</span></code>。
-上例WEB-IN的<code class="docutils literal notranslate"><span class="pre">rule</span> <span class="pre">20</span> <span class="pre">deny</span> <span class="pre">ip</span></code>保证未被允许的IPv4流量仍会丢弃。
-接口白名单应按地址族显式配置末尾拒绝规则。未命中的流量继续执行后续处理。
-从 r8 等旧镜像迁移到当前开发分支前，先改写 CFG 中带 <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">protocol</span></code> 或 <code class="docutils literal notranslate"><span class="pre">ipv6</span> <span class="pre">protocol</span></code> 的 ACL 规则，再用目标版本校验整份 CFG。设备不会自动改写已有规则。</p>
+<p>配置接口白名单时，在允许规则之后为每个受限地址族添加拒绝规则。IPv4 使用 <code class="docutils literal notranslate"><span class="pre">deny</span> <span class="pre">ip</span></code>，IPv6 使用 <code class="docutils literal notranslate"><span class="pre">deny</span> <span class="pre">ipv6</span></code>。上例 WEB-IN 的 <code class="docutils literal notranslate"><span class="pre">rule</span> <span class="pre">20</span> <span class="pre">deny</span> <span class="pre">ip</span></code> 会丢弃其余 IPv4 报文。</p>
+<p>如果旧版本的接口白名单依赖未命中时的隐式拒绝，升级前先补齐对应地址族的末尾拒绝规则。否则升级后，未命中的报文会继续进入后续处理。
+升级前检查 CFG 中的 ACL 规则，按上表的协议写法调整后，在目标版本上校验配置。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display acl name WEB-IN
 display interface Vlanif 100
 </pre></div>

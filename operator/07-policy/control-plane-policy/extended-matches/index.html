@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3331,7 +3331,7 @@
 </tr>
 </tbody>
 </table>
-<p>prerouting/postrouting 还需要支持 <a class="reference internal" href="../linux-nat/"><span class="std std-doc">Linux NAT</span></a> 的软件。使用 NOS 物理接口名时按设备的 Linux 端映射匹配。Linux 原生部署所用的设备名以当前 Linux 接口为准。VPN 匹配本机 Linux VRF 及其成员；forward 使用入接口所属 VPN。</p>
+<p>prerouting/postrouting 还需要支持 <a class="reference internal" href="../linux-nat/"><span class="std std-doc">Linux NAT</span></a> 的软件。默认按受管接口的当前映射匹配。直接填写 Linux 网卡名时须加 <code class="docutils literal notranslate"><span class="pre">linux</span></code>，见<a class="reference internal" href="../configuration/"><span class="std std-doc">接口与接口集</span></a>。VPN 匹配本机 Linux VRF 及其成员；forward 使用入接口所属 VPN。</p>
 </section>
 <section id="id4">
 <h2>规则顺序、限速与统计<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
@@ -3362,7 +3362,7 @@ Matched                               1               42
 </section>
 <section id="id5">
 <h2>注意事项<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>Link 可绑定到受管的 Linux 以太网及对应的 LCP TAP。TUN 和回环接口不承载以太网帧。没有可绑定接口时显示 <code class="docutils literal notranslate"><span class="pre">Unbound</span></code>。排查策略时结合 ingress 规则计数和接收端结果，AF_PACKET 抓包可能先于 ingress 策略收到副本。撤销 Link 规则与链尾丢弃后解除挂接。</p>
+<p>Link 默认只选择受管 Linux 以太网口和对应的 LCP TAP。未纳管的物理网卡不会因出现在拓扑清单中而自动加入。TUN 和回环接口不承载以太网帧。没有可绑定接口时显示 <code class="docutils literal notranslate"><span class="pre">Unbound</span></code>。排查策略时结合 ingress 规则计数和接收端结果，AF_PACKET 抓包可能先于 ingress 策略收到副本。撤销 Link 规则与链尾丢弃后解除挂接。</p>
 </section>
 </section>
 

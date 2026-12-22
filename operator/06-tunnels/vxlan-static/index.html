@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3276,7 +3276,7 @@
 <section id="section-operator-06-tunnels-vxlan-static-2">
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-06-tunnels-vxlan-static-2" title="Link to this heading"></a></h2>
 <p>静态 VXLAN 依赖显式 VTEP 对端列表和一致的 VNI。报文在入端桥域进入隧道，到达对端后按相同 VNI 映射至对应桥域。检查 NVE 源、VNI 与对端可达性，再验证远端 MAC 学习和实际帧。</p>
-<p>NVE 指定本端 VTEP 地址，并为每个 VNI 配置远端 VTEP 列表。发送广播、未知单播或组播时，本端向该 VNI 中的静态对端复制报文。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">vxlan</span> <span class="pre">tunnel</span></code> 查看实际隧道，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">vxlan</span> <span class="pre">statistics</span></code> 查看对应 VNI 和对端的收发量。</p>
+<p>NVE 指定本端 VTEP 地址，并为每个 VNI 配置远端 VTEP 列表。发送广播、未知单播或组播时，本端向该 VNI 中的静态对端复制报文。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">vxlan</span> <span class="pre">tunnel</span></code> 核对隧道。要统计指定隧道的收发量，填写本端和对端的 VTEP 地址。例如，<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">vxlan</span> <span class="pre">statistics</span> <span class="pre">source</span> <span class="pre">192.0.2.1</span> <span class="pre">peer</span> <span class="pre">192.0.2.2</span> <span class="pre">vni</span> <span class="pre">1011</span></code> 只查询 VNI 1011。</p>
 <section id="id2">
 <h3>本地接入与远端延伸<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
@@ -3321,8 +3321,7 @@
 <span id="id3"></span><h2>配置与验证<a class="headerlink" href="#section-operator-06-tunnels-vxlan-static-3" title="Link to this heading"></a></h2>
 <section id="case-conditions-06-tunnels-vxlan-static">
 <span id="id4"></span><h3>配置条件<a class="headerlink" href="#case-conditions-06-tunnels-vxlan-static" title="Link to this heading"></a></h3>
-<p>两端 VTEP 的底层地址彼此可达，启用相应的桥域和数据面。选择相同 VNI，并规划每端本地接入口。</p>
-<p>为两台设备规划可达的 VTEP 地址，预建相同的 VNI 与本地桥域。</p>
+<p>先确认两端的 VTEP 地址彼此可达，再在两端配置相同的 VNI，分别关联本地桥域和接入口。</p>
 <p><a class="reference internal" href="../../../examples/06-tunnels-vxlan-static/"><span class="std std-doc">查看配置案例</span></a>：拓扑、完整配置、Display 实测结果与撤销步骤。</p>
 </section>
 <section id="case-verification-06-tunnels-vxlan-static">

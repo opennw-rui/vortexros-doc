@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3277,7 +3277,7 @@
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-03-interfaces-l2-mac-table-2" title="Link to this heading"></a></h2>
 <p>交换设备根据入帧源 MAC 在该 VLAN 或桥域学习端口。后续用目的 MAC 查表决定出口。老化、迁移和显式删除会改变动态项。静态项由配置维护，查询应同时核对域和学习位置。</p>
 <p>按桥域转发的 MAC 表可显示动态学习与静态条目。可全局调整动态 MAC 老化时间。</p>
-<p>VPP 数据面的全局动态 MAC 学习上限默认是 102,400 条。在 <code class="docutils literal notranslate"><span class="pre">dataplane</span></code> 视图用 <code class="docutils literal notranslate"><span class="pre">mac-address</span> <span class="pre">learn-limit</span> <span class="pre">NUMBER</span></code> 覆盖默认值。提交并保存后，在维护窗口用 <code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">dataplane</span></code> 激活。<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">mac-address</span> <span class="pre">learn-limit</span></code> 恢复默认。全局限额与各桥域的学习上限共同生效。</p>
+<p>VPP 数据面的全局动态 MAC 学习上限默认是 102,400 条。在 <code class="docutils literal notranslate"><span class="pre">dataplane</span></code> 视图用 <code class="docutils literal notranslate"><span class="pre">mac-address</span> <span class="pre">learn-limit</span> <span class="pre">NUMBER</span></code> 覆盖默认值。提交并保存后，在维护窗口重启设备使配置生效。<code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">mac-address</span> <span class="pre">learn-limit</span></code> 恢复默认。全局限额与各桥域的学习上限共同生效。</p>
 <p><span id="examples"></span></p>
 </section>
 <section id="section-operator-03-interfaces-l2-mac-table-3">
@@ -3295,11 +3295,11 @@ display current-configuration | include aging-time
 </div>
 <p>检查动态表项的 VLAN、MAC 和出接口。停止指定终端的流量后，可观察表项何时从列表中移除。</p>
 <p><span id="observed"></span></p>
-<p>实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。</p>
 </section>
 <section id="recorded-result-03-interfaces-l2-mac-table">
 <span id="id5"></span><h3>精确查询的实测回显<a class="headerlink" href="#recorded-result-03-interfaces-l2-mac-table" title="Link to this heading"></a></h3>
 <p>测试设备在 VLAN 200 配置静态 MAC 后执行精确查询。命中时只有一项，查询未配置的地址时总数为 0。</p>
+<p>本页实测节选保留旧版端口名。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display mac-address 0200-0011-0402
 -------------------------------------------------------------------------------
 MAC Address       VLAN/VSI/BD                    Learned-From        Type

@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,20 +3274,26 @@
 <h1>双标签 QinQ 三层终结<a class="headerlink" href="#qinq" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="终端 A、R1 和终端 B 的设备互联" src="../../../../../_images/example-16.svg" /></p>
-<p>终端 A 接 R1 Ethernet0，终端 B 接 R1 Ethernet1。R1 已完成数据面激活；两端使用支持 802.1Q 的 Linux 网卡，下文均记为 Ethernet0。对照标签层次创建终端子接口，不要把 R1 的业务子接口号当作线上标签的唯一依据。</p>
-<p>终端 A 发送外层200、内层20的双标签流量；R1在Ethernet0.200终结两层标签后路由至Ethernet1上的服务器。</p>
+<p><img alt="终端 A、R1 和终端 B 的设备互联" src="../../../../../_images/example-123.svg" /></p>
+<p>终端 A 接 R1 GE0/0/1，终端 B 接 R1 GE0/0/2。R1 已完成数据面激活；两端使用支持 802.1Q 的 Linux 网卡，下文均记为 <code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code>。对照标签层次创建终端子接口，不要把 R1 的业务子接口号当作线上标签的唯一依据。</p>
+<p>终端 A 发送外层200、内层20的双标签流量；R1在GE0/0/1.200终结两层标签后路由至GE0/0/2上的服务器。</p>
 </section>
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>下列配置以 PCI 设备 <code class="docutils literal notranslate"><span class="pre">0000:03:00.0</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/1</span></code> 为例。按本机映射替换 PCI 地址和接口名。端口已在 DPDK 模式下工作时，沿用原有的 <code class="docutils literal notranslate"><span class="pre">dataplane</span></code> 配置。首次切换模式请先<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">保存并重启设备</span></a>。</p>
 <p><strong>R1</strong>，系统视图录入，最后执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>：</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0.200
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>dataplane
+ device 0000:03:00.0 name GE0/0/1
+  mode dpdk
+ #
+#
+interface GE0/0/1.200
  vlan-type dot1q 200 inner 20
  ip address 192.0.2.1 24
  ipv6 enable
  ipv6 address 2001:db8:10::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.51.100.1 24
  ipv6 enable
  ipv6 address 2001:db8:20::1 64
@@ -3318,9 +3324,11 @@ sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>
 </section>
 <section id="display">
 <h2>Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下为上述配置在当前版本上的实际回显，端口与地址保持一致。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface Ethernet0.200
-Ethernet0.200 current state : UP
+<p>以下接口详情保留旧版格式。当前三层接口的 MTU 以字节为单位，见 <code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">Maximum</span> <span class="pre">Transmit</span> <span class="pre">Unit</span></code>。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display interface GE0/0/1.200
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Ethernet0.200 current state : UP
 Line protocol current state : UP
 Description:
 Route Port,The Maximum Transmit Unit is 1500

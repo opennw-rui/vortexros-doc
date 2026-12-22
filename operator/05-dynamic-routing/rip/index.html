@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3368,8 +3368,8 @@ display ip routing-table
 </section>
 <section id="recorded-result-05-dynamic-routing-rip">
 <span id="id8"></span><h3>查询邻居与指定目的路由<a class="headerlink" href="#recorded-result-05-dynamic-routing-rip" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">rip</span> <span class="pre">1</span> <span class="pre">neighbor</span></code> 显示向本机发送 RIP 更新的来源。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">rip</span> <span class="pre">1</span> <span class="pre">neighbor</span> <span class="pre">verbose</span></code> 加看该来源的错误包数、错误路由数和优先级。需要核对某个目的时，可用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">rip</span> <span class="pre">1</span> <span class="pre">route</span> <span class="pre">PREFIX</span></code> 查询学习到的精确前缀。IPv4 也接受地址与单独的位数或点分掩码。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">rip</span> <span class="pre">1</span> <span class="pre">database</span> <span class="pre">PREFIX</span></code> 可在协议数据库中查找同一前缀。</p>
-<p>两台设备通过 Ethernet0 直连。接收设备从 <code class="docutils literal notranslate"><span class="pre">198.18.243.1</span></code> 学到对端引入的 LoopBack 路由，使用以下实际回显核对来源和前缀。</p>
+<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">rip</span> <span class="pre">1</span> <span class="pre">neighbor</span></code> 显示向本机发送 RIP 更新的来源。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">rip</span> <span class="pre">1</span> <span class="pre">neighbor</span> <span class="pre">verbose</span></code> 加看该来源的错误包数、错误路由数和优先级。需要核对某个目的时，可用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">rip</span> <span class="pre">1</span> <span class="pre">route</span> <span class="pre">192.0.2.244/32</span></code> 查询学习到的精确前缀。IPv4 也接受地址与单独的位数或点分掩码。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">rip</span> <span class="pre">1</span> <span class="pre">database</span> <span class="pre">192.0.2.244/32</span></code> 可在协议数据库中查找同一前缀。</p>
+<p>两台设备通过 GE0/0/1 直连。接收设备从 <code class="docutils literal notranslate"><span class="pre">198.18.243.1</span></code> 学到对端引入的 LoopBack 路由，使用以下实际回显核对来源和前缀。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display rip 1 neighbor verbose
 RIP Process 1, VPN-Instance Public
 Neighbor                                BadPackets BadRoutes Distance Last Update
@@ -3386,7 +3386,8 @@ Total Routes: 1
 </section>
 <section id="id9">
 <h3>按接口查询运行状态<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">rip</span> <span class="pre">1</span> <span class="pre">interface</span> <span class="pre">Ethernet</span> <span class="pre">0</span></code> 和 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ripng</span> <span class="pre">1</span> <span class="pre">interface</span> <span class="pre">Ethernet</span> <span class="pre">0</span></code> 分别查询活动的 RIPv4 与 RIPng 接口。省略接口名查看该进程的全部活动接口。</p>
+<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">rip</span> <span class="pre">1</span> <span class="pre">interface</span> <span class="pre">GE0/0/1</span></code> 和 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ripng</span> <span class="pre">1</span> <span class="pre">interface</span> <span class="pre">GE0/0/1</span></code> 分别查询活动的 RIPv4 与 RIPng 接口。省略接口名查看该进程的全部活动接口。</p>
+<p>本页实测节选保留旧版端口名。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>RIP Process 1, VPN-Instance Public
 Interface                Send  Receive Authentication
 Ethernet0                2     2       -
@@ -3411,7 +3412,7 @@ Total Routes: 5
 <section id="id11">
 <h3>按前缀过滤路由更新<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
 <p>RIP 和 RIPng 可分别过滤收到或发送的路由。先创建对应地址族的前缀列表。使用 <code class="docutils literal notranslate"><span class="pre">import</span></code> 限制邻居更新进入本地路由表，使用 <code class="docutils literal notranslate"><span class="pre">export</span></code> 限制本机对外发送的更新。未命中允许条目的路由会被过滤。在同一进程和方向重新指定列表时，替换原有列表。</p>
-<p>两台路由器通过 <code class="docutils literal notranslate"><span class="pre">R1</span> <span class="pre">Ethernet0</span> <span class="pre">──</span> <span class="pre">Ethernet0</span> <span class="pre">R2</span></code> 直连。R1 已经向 R2 发布测试用 IPv4 和 IPv6 环回前缀。以下配置使 R1 只发送指定 IPv4 前缀，R2 只接收指定 IPv6 前缀。</p>
+<p>两台路由器通过 <code class="docutils literal notranslate"><span class="pre">R1</span> <span class="pre">GE0/0/1</span> <span class="pre">──</span> <span class="pre">GE0/0/1</span> <span class="pre">R2</span></code> 直连。R1 已经向 R2 发布测试用 IPv4 和 IPv6 环回前缀。以下配置使 R1 只发送指定 IPv4 前缀，R2 只接收指定 IPv6 前缀。</p>
 <p>R1</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ip ip-prefix SEND4A index 10 permit 192.0.2.201 32</span>
 <span class="c1">#</span>
@@ -3442,15 +3443,15 @@ Total Routes: 1
 </pre></div>
 </div>
 <p>在对应进程执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter-policy</span> <span class="pre">ip-prefix</span> <span class="pre">SEND4A</span> <span class="pre">export</span></code> 或 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter-policy</span> <span class="pre">ipv6-prefix</span> <span class="pre">RECEIVE6A</span> <span class="pre">import</span></code> 恢复原有收发。更换列表后，已学习且不再允许的路由可能保留到超时和清理计时器结束。用查询及业务探测核对收敛。</p>
-<p>RIPv4 可在 <code class="docutils literal notranslate"><span class="pre">import</span></code> 或 <code class="docutils literal notranslate"><span class="pre">export</span></code> 后指定三层接口名。以下配置在 R1 的 Ethernet0 上拒绝向 R2 通告指定前缀，Ethernet1 继续向 R3 通告。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>R2 Ethernet0 ── Ethernet0 R1 Ethernet1 ── Ethernet0 R3
+<p>RIPv4 可在 <code class="docutils literal notranslate"><span class="pre">import</span></code> 或 <code class="docutils literal notranslate"><span class="pre">export</span></code> 后指定三层接口名。以下配置在 R1 的 GE0/0/1 上拒绝向 R2 通告指定前缀，GE0/0/2 继续向 R3 通告。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>R2 GE0/0/1 ── GE0/0/1 R1 GE0/0/2 ── GE0/0/1 R3
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ip ip-prefix FILTER-OUT index 10 deny 192.0.2.244 32
 ip ip-prefix FILTER-OUT index 20 permit 0.0.0.0 0 less-equal 32
 #
 rip 1
- filter-policy ip-prefix FILTER-OUT export Ethernet0
+ filter-policy ip-prefix FILTER-OUT export GE0/0/1
 #
 </pre></div>
 </div>
@@ -3460,13 +3461,26 @@ rip 1
   192.0.2.244/32   RIP     100  2         D    198.18.243.1     Ethernet0       default
 </pre></div>
 </div>
-<p>执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter-policy</span> <span class="pre">ip-prefix</span> <span class="pre">FILTER-OUT</span> <span class="pre">export</span> <span class="pre">Ethernet0</span></code> 撤销此接口的过滤。</p>
+<p>执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter-policy</span> <span class="pre">ip-prefix</span> <span class="pre">FILTER-OUT</span> <span class="pre">export</span> <span class="pre">GE0/0/1</span></code> 撤销此接口的过滤。</p>
+</section>
+<section id="id12">
+<h3>对应案例的当前版本回显<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>以下节选取自 <a class="reference internal" href="cases/example-2/"><span class="std std-doc">RIPv2 两端交换 IPv4 前缀</span></a> 的实际查询，地址、接口及运行状态均对应链接中的案例。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display rip 1 database
+RIP Process 1 Active Database
+Destination/Mask                            Cost  NextHop                                  Interface/Source       Tag  TimeLeft
+10.12.0.0/24                                1     0.0.0.0                                  self                   0    -
+10.255.0.1/32                               2     10.12.0.1                                10.12.0.1              0    02:44
+10.255.0.2/32                               1     0.0.0.0                                  self                   0    -
+Total Entries: 3
+</pre></div>
+</div>
 <p><span id="precautions"></span></p>
 </section>
 <section id="section-operator-05-dynamic-routing-rip-4">
-<span id="id12"></span><h3>独立控制接口收发<a class="headerlink" href="#section-operator-05-dynamic-routing-rip-4" title="Link to this heading"></a></h3>
+<span id="id13"></span><h3>独立控制接口收发<a class="headerlink" href="#section-operator-05-dynamic-routing-rip-4" title="Link to this heading"></a></h3>
 <p>三层接口默认可以接收和发送 RIP 更新。使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">rip</span> <span class="pre">input</span></code> 停止接收，使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">rip</span> <span class="pre">output</span></code> 停止发送。关闭接收后，已学习的路由按 RIP 定时器老化。以下配置保留接收，仅停止发送。</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  undo rip output
 #
 </pre></div>
@@ -3479,8 +3493,8 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 </pre></div>
 </div>
 </section>
-<section id="id13">
-<h3>调整学习路由的优先级与路径数<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<section id="id14">
+<h3>调整学习路由的优先级与路径数<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
 <p>在 RIP 进程视图配置 <code class="docutils literal notranslate"><span class="pre">preference</span> <span class="pre">81</span></code> 时，学习的 RIPv4 路由在系统路由表中的优先级为 81。执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">preference</span></code> 恢复 100。用 <code class="docutils literal notranslate"><span class="pre">maximum</span> <span class="pre">load-balancing</span></code> 控制本进程可以安装的等价路径数，各地址族独立。</p>
 <p>双链路实测使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span> <span class="pre">203.0.113.75</span> <span class="pre">32</span></code> 查看同一目的地。路径上限为 2 时有以下两条下一跳。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span> 203.0.113.75/32   RIP     81   2         D    198.18.252.2     Ethernet0       default
@@ -3488,17 +3502,17 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 </pre></div>
 </div>
 </section>
-<section id="id14">
-<h3>发布缺省路由<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<section id="id15">
+<h3>发布缺省路由<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
 <p>在 RIP 进程视图使用 <code class="docutils literal notranslate"><span class="pre">default-route</span> <span class="pre">originate</span></code> 显式发布缺省。要按本机静态缺省路由的存在情况发布，使用 <code class="docutils literal notranslate"><span class="pre">import-route</span> <span class="pre">static</span> <span class="pre">route-policy</span> <span class="pre">NAME</span></code>，并用前缀列表精确允许 <code class="docutils literal notranslate"><span class="pre">0.0.0.0/0</span></code>。在接收端用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span> <span class="pre">0.0.0.0</span> <span class="pre">0</span></code> 核对安装和撤销，再探测经过对应路由的目的。</p>
 </section>
-<section id="id15">
-<h3>验证更新报文的来源<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<section id="id16">
+<h3>验证更新报文的来源<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
 <p>在 RIPv2 三层接口可配置简单认证或 Keyed-MD5。两端须使用相同的密钥和 Key ID。密钥错配后，旧路由要等到超时才会撤销。需要集中管理多个接口的 MD5 密钥时，可使用具名密钥链。配置和实测回显见<a class="reference internal" href="cases/interface-authentication/"><span class="std std-doc">RIPv2 接口认证</span></a>和<a class="reference internal" href="cases/named-keychain/"><span class="std std-doc">RIPv2 具名密钥链</span></a>。</p>
 </section>
 </section>
-<section id="id16">
-<h2>注意事项<a class="headerlink" href="#id16" title="Link to this heading"></a></h2>
+<section id="id17">
+<h2>注意事项<a class="headerlink" href="#id17" title="Link to this heading"></a></h2>
 <p>network 使用主类网络地址，匹配的接口会参与路由交换。核对真实通告范围，并控制无须建立邻居的接口。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-05-dynamic-routing-rip">配置准备</a></p>
@@ -3526,13 +3540,14 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 <li><a class="reference internal" href="#id9">按接口查询运行状态</a></li>
 <li><a class="reference internal" href="#id10">运行查询实测节选</a></li>
 <li><a class="reference internal" href="#id11">按前缀过滤路由更新</a></li>
+<li><a class="reference internal" href="#id12">对应案例的当前版本回显</a></li>
 <li><a class="reference internal" href="#section-operator-05-dynamic-routing-rip-4">独立控制接口收发</a></li>
-<li><a class="reference internal" href="#id13">调整学习路由的优先级与路径数</a></li>
-<li><a class="reference internal" href="#id14">发布缺省路由</a></li>
-<li><a class="reference internal" href="#id15">验证更新报文的来源</a></li>
+<li><a class="reference internal" href="#id14">调整学习路由的优先级与路径数</a></li>
+<li><a class="reference internal" href="#id15">发布缺省路由</a></li>
+<li><a class="reference internal" href="#id16">验证更新报文的来源</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id16">注意事项</a></li>
+<li><a class="reference internal" href="#id17">注意事项</a></li>
 </ul>
 </li>
 </ul>

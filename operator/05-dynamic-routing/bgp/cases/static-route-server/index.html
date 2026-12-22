@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3272,13 +3272,13 @@
   <div class="manual-document-body">
   <section id="ebgp">
 <h1>双栈静态 eBGP 路由服务器<a class="headerlink" href="#ebgp" title="Link to this heading"></a></h1>
-<p>R2 与 R3 各与 R1 建立双栈 eBGP。R1 转发路由通告，两台客户端在同一二层网络直接转发业务。建立会话前，确认三台设备的 Ethernet0 位于同一个广播域。R2 和 R3 分别通告自己的环回前缀。</p>
+<p>R2 与 R3 各与 R1 建立双栈 eBGP。R1 转发路由通告，两台客户端在同一二层网络直接转发业务。建立会话前，确认三台设备的 GE0/0/1 位于同一个广播域。R2 和 R3 分别通告自己的环回前缀。</p>
 <p><img alt="同一交换网络上的双栈 eBGP 路由服务器" src="../../../../../_images/static-route-server.svg" /></p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>设备</p></th>
-<th class="head"><p>Ethernet0 IPv4</p></th>
-<th class="head"><p>Ethernet0 IPv6</p></th>
+<th class="head"><p>GE0/0/1 IPv4</p></th>
+<th class="head"><p>GE0/0/1 IPv6</p></th>
 <th class="head"><p>通告的环回前缀</p></th>
 </tr>
 </thead>
@@ -3302,7 +3302,7 @@
 </table>
 <section id="r1">
 <h2>配置 R1<a class="headerlink" href="#r1" title="Link to this heading"></a></h2>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 198.18.215.1 255.255.255.0</span>
 <span class="w"> </span><span class="na">ipv6 enable</span>
 <span class="w"> </span><span class="na">ipv6 address 2001</span><span class="o">:</span><span class="s">db8:215::1 64</span>
@@ -3333,7 +3333,7 @@
 </section>
 <section id="r2">
 <h2>配置 R2<a class="headerlink" href="#r2" title="Link to this heading"></a></h2>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 198.18.215.2 255.255.255.0</span>
 <span class="w"> </span><span class="na">ipv6 enable</span>
 <span class="w"> </span><span class="na">ipv6 address 2001</span><span class="o">:</span><span class="s">db8:215::2 64</span>
@@ -3365,7 +3365,7 @@
 </section>
 <section id="r3">
 <h2>配置 R3<a class="headerlink" href="#r3" title="Link to this heading"></a></h2>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 198.18.215.3 255.255.255.0</span>
 <span class="w"> </span><span class="na">ipv6 enable</span>
 <span class="w"> </span><span class="na">ipv6 address 2001</span><span class="o">:</span><span class="s">db8:215::3 64</span>

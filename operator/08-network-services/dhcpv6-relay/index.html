@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3277,7 +3277,7 @@
 <section id="section-operator-08-network-services-dhcpv6-relay-2">
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-08-network-services-dhcpv6-relay-2" title="Link to this heading"></a></h2>
 <p>中继把客户端本地链路上的请求送到另一网段的服务器。客户端侧用三层接口接入；接入口为二层时应把中继配置在相应 Vlanif。检查中继出口和服务器返回路径之后，再在客户端确认租约。</p>
-<p>支持按指定目的地址或上联接口把 IPv6 客户租约交换转发到服务端。</p>
+<p>可以指定服务器地址，也可以指定同一 VPN 内的上联接口。增删目的地址或更换上联时，中继进程继续运行。提交后用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dhcp</span> <span class="pre">service</span> <span class="pre">verbose</span></code> 核对状态，再让客户端申请地址或前缀。中继进程重启后，系统会重新下发运行配置。</p>
 <section id="relay-forward-relay-reply">
 <h3>Relay-forward 与 Relay-reply<a class="headerlink" href="#relay-forward-relay-reply" title="Link to this heading"></a></h3>
 <p>中继将客户端报文封装为 Relay-forward，服务端通过 Relay-reply 回复。服务端根据中继提供的客户端链路地址选择业务池，按回复中的对端地址交付。上联路径由服务器地址和所属 VPN 决定。</p>
@@ -3314,6 +3314,7 @@
 </section>
 <section id="case-verification-08-network-services-dhcpv6-relay">
 <span id="id4"></span><h3>通用验证<a class="headerlink" href="#case-verification-08-network-services-dhcpv6-relay" title="Link to this heading"></a></h3>
+<p>本页实测节选保留旧版端口名。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcpv6 relay
 display ipv6 routing-table
 </pre></div>
@@ -3323,9 +3324,11 @@ display ipv6 routing-table
 </section>
 <section id="recorded-result-08-network-services-dhcpv6-relay">
 <span id="id5"></span><h3>中继运行状态的实测回显<a class="headerlink" href="#recorded-result-08-network-services-dhcpv6-relay" title="Link to this heading"></a></h3>
-<p>在另一套双栈拓扑中，指定的中继上联为 Ethernet1。行中的 <code class="docutils literal notranslate"><span class="pre">running</span></code> 表示中继正在运行。客户端能否取得地址仍用实际租约验证。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dhcpv6 relay interface Ethernet0
-Interface  Address-Family  Role   Pool/Servers         VPN-Instance  State    Address  Delegated-Prefix
+<p>在另一套双栈拓扑中，指定的中继上联为 GE0/0/2。行中的 <code class="docutils literal notranslate"><span class="pre">running</span></code> 表示中继正在运行。客户端能否取得地址仍用实际租约验证。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcpv6 relay interface GE0/0/1
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Interface  Address-Family  Role   Pool/Servers         VPN-Instance  State    Address  Delegated-Prefix
 Ethernet0  IPv6            relay  interface Ethernet1  default       running  -        -
 </pre></div>
 </div>

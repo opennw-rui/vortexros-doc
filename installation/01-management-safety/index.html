@@ -566,7 +566,7 @@
   
   
   
-<a href="../../operator/04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../operator/04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3271,7 +3271,7 @@
   <section id="id1">
 <h1>管理通道与控制台<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <p><span id="overview"></span></p>
-<p>Live GRUB 提供串口和本地显示两个入口，约 10 秒后进入默认选项。本地显示使用已接入的显示器和键盘。选串口时，终端速率默认 115200，常用设置为 8N1。</p>
+<p>从安装到首次登录，请使用同一条可用的控制台连接。</p>
 <p><span id="principles"></span></p>
 <section id="id2">
 <h2>工作原理<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -3282,7 +3282,7 @@
 <h2>配置与验证<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <section id="id4">
 <h3>拓扑<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
-<p><img alt="本地 Console → 待管理设备 → 独立 SSH 终端" src="../../_images/cases1.svg" /></p>
+<p><img alt="本地 Console → 待管理设备 → 独立 SSH 终端" src="../../_images/cases8.svg" /></p>
 </section>
 <section id="case-conditions-installation-01-management-safety">
 <span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-installation-01-management-safety" title="Link to this heading"></a></h3>
@@ -3291,7 +3291,7 @@
 <section id="id6">
 <h3>配置步骤<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
 <p>Live GRUB 提供串口和本地显示两个入口，约 10 秒后进入默认选项。本地显示使用已接入的显示器和键盘。选串口时，终端速率默认 115200，常用设置为 8N1。</p>
-<p>安装器显示检测到的控制台，并让用户选择是否在已安装系统中启用串口。首次冷启动应从实际选定的控制台登录。升级、数据面重置、管理链路迁移和恢复出厂期间保留一条独立控制台。</p>
+<p>安装器显示检测到的控制台，并让用户选择是否在已安装系统中启用串口。首次冷启动应从实际选定的控制台登录。升级、切换网卡驱动、管理链路迁移和恢复出厂期间保留一条独立控制台。</p>
 <p>在另一个会话验证新管理路径能够登录，再撤销旧路径。使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">users</span></code> 确认 Console 与 SSH 会话，使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ssh</span> <span class="pre">user</span> <span class="pre">login-info</span></code> 查看认证结果。</p>
 <p><a class="reference internal" href="../06-first-start/"><span class="std std-doc">首次启动</span></a> · <a class="reference internal" href="../../operator/02-system-services/"><span class="std std-doc">系统与访问管理</span></a></p>
 </section>

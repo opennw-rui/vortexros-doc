@@ -566,7 +566,7 @@
   
   
   
-<a href="../../operator/04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../operator/04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3271,7 +3271,7 @@
   <section id="id1">
 <h1>部署规划<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <p><span id="overview"></span></p>
-<p>VortexROS 开发版面向 amd64。测试环境可使用 BIOS 或 UEFI 的虚拟机，给系统盘配置稳定的虚拟磁盘序列号，使用 Virtio 网卡。真机应记录引导方式、网卡 PCI 地址、存储设备型号、目标盘和控制台能力。</p>
+<p>准备一台 amd64 设备、可用的控制台和独立的安装目标盘。虚拟机可用 BIOS 或 UEFI 引导，系统盘应有稳定的虚拟磁盘序列号。</p>
 <p><span id="principles"></span></p>
 <section id="id2">
 <h2>工作原理<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -3291,21 +3291,18 @@
 <tr class="row-odd"><td><p>接口与业务</p></td>
 <td><p>Linux/DPDK、VLAN/Bridge Domain、双栈与 VPN、动态路由、隧道、ACL/MQC/NAT、接入与管理服务，以各功能页列出的命令和条件为准。</p></td>
 </tr>
-<tr class="row-even"><td><p>路由能力</p></td>
-<td><p>提供已列明的协议、前缀和策略工具；不表示已经具备参考设备的全部高级命令。尚未提供的扩展团体过滤、额外认证或地址族选项不能由同名协议推定支持。</p></td>
+<tr class="row-even"><td><p>网卡与容量</p></td>
+<td><p>核对网卡、驱动、固件和队列能力。在计划的包长和业务组合下测量吞吐量及延迟。</p></td>
 </tr>
-<tr class="row-odd"><td><p>硬件与容量</p></td>
-<td><p>当前没有覆盖全部机型、NIC/固件、物理接管和卸载组合的兼容清单。未取得相应物理环境结果的线速、时延及容量不作承诺。</p></td>
-</tr>
-<tr class="row-even"><td><p>管理文件传输</p></td>
+<tr class="row-odd"><td><p>管理文件传输</p></td>
 <td><p>受管 SCP 使用原生 SCP 协议，OpenSSH 客户端使用 <code class="docutils literal notranslate"><span class="pre">scp</span> <span class="pre">-O</span></code>；不能将其当成 SFTP 服务。</p></td>
 </tr>
-<tr class="row-odd"><td><p>监控</p></td>
+<tr class="row-even"><td><p>监控</p></td>
 <td><p>只提供有可信来源的计数；例如当前 SNMP 不提供出向 <code class="docutils literal notranslate"><span class="pre">ifOutDiscards</span></code>，无数据不能解释成零丢弃。</p></td>
 </tr>
 </tbody>
 </table>
-<p>公测期间先在隔离环境核对设备和业务。发现问题时，记录镜像 ID 和接口模式，附上完整配置步骤和实际查询结果，并说明受影响的业务。版本号同为 <code class="docutils literal notranslate"><span class="pre">0.1.0-dev</span></code> 时，也要核对镜像 ID 和文件的 SHA-256。</p>
+<p>即使版本号相同，安装前仍需核对镜像 ID 和文件的 SHA-256。</p>
 <p><span id="examples"></span></p>
 </section>
 </section>
@@ -3313,7 +3310,7 @@
 <h2>配置与验证<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <section id="id5">
 <h3>操作流程<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
-<p><img alt="设备硬件和引导方式 → 安装或升级镜像 → 部署检查与维护计划" src="../../_images/cases.svg" /></p>
+<p><img alt="设备硬件和引导方式 → 安装或升级镜像 → 部署检查与维护计划" src="../../_images/cases7.svg" /></p>
 </section>
 <section id="case-conditions-installation-00-planning">
 <span id="id6"></span><h3>配置条件<a class="headerlink" href="#case-conditions-installation-00-planning" title="Link to this heading"></a></h3>
@@ -3328,13 +3325,12 @@
 </section>
 <section id="case-verification-installation-00-planning">
 <span id="id8"></span><h3>验证方法<a class="headerlink" href="#case-verification-installation-00-planning" title="Link to this heading"></a></h3>
-<p>对照以下命令和预期结果核对设备状态。</p>
 <p>安装前核对 ISO 或 TAR 的校验值。启动后执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">version</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">startup</span></code>，确认设备使用计划中的镜像与启动方式。</p>
 <p><span id="observed"></span></p>
 </section>
 <section id="closeout-result-installation-00-planning">
 <span id="id9"></span><h3>已验证的安装组合<a class="headerlink" href="#closeout-result-installation-00-planning" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">0.1.0-dev-amd64-routing-r14</span></code> 已在 BIOS 和 UEFI 虚拟机从虚拟光驱空盘安装，移除光盘后从系统盘启动并登入 CLI。早期开发镜像另有 UEFI 虚拟 U 盘、本地显示和 SATA 目标盘的实测，以及真机 UEFI、实体 U 盘、NVMe 和串口的离线安装记录。选型时按本机控制台和磁盘类型准备。</p>
+<p>早期镜像曾在 BIOS 和 UEFI 虚拟机从虚拟光驱空盘安装，移除光盘后从系统盘启动并登入 CLI。早期开发镜像另有 UEFI 虚拟 U 盘、本地显示和 SATA 目标盘的实测，以及真机 UEFI、实体 U 盘、NVMe 和串口的离线安装记录。选型时按本机控制台和磁盘类型准备。</p>
 <p><span id="precautions"></span></p>
 </section>
 </section>

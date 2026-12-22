@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,8 +3274,8 @@
 <h1>VPN 路由的 RT 与大团体组合筛选<a class="headerlink" href="#vpn-rt" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="R1 与 R2 通过 Ethernet0 建立 MP-BGP" src="../../../../../_images/vpn-route-filters.svg" /></p>
-<p>R1 的 AS 为 65022、Ethernet0 为 198.18.220.1/24；R2 的 AS 为 65023、Ethernet0 为 198.18.220.254/24。两端 BLUE 的 RT 都为 65000:1，RD 分别为 65000:22 和 65000:23。R2 发布两条 VPNv4 路由，分别携带不同的大团体。</p>
+<p><img alt="R1 与 R2 通过 GE0/0/1 建立 MP-BGP" src="../../../../../_images/vpn-route-filters.svg" /></p>
+<p>R1 的 AS 为 65022、GE0/0/1 为 198.18.220.1/24；R2 的 AS 为 65023、GE0/0/1 为 198.18.220.254/24。两端 BLUE 的 RT 都为 65000:1，RD 分别为 65000:22 和 65000:23。R2 发布两条 VPNv4 路由，分别携带不同的大团体。</p>
 <p>本例展示如何筛选路由、修改策略和撤销。跨骨干转发时，按组网配置对应的 MPLS 或隧道，再从业务端点验证。</p>
 </section>
 <section id="id2">
@@ -3297,15 +3297,15 @@ ip vpn-instance BLUE
   vpn-target 65000:1 import-extcommunity
  #
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.254 24
 #
 interface LoopBack240
- ip binding vpn-instance BLUE
+ ip bind vpn BLUE
  ip address 198.51.101.11 32
 #
 interface LoopBack239
- ip binding vpn-instance BLUE
+ ip bind vpn BLUE
  ip address 198.51.101.12 32
 #
 bgp 65023
@@ -3340,7 +3340,7 @@ ip vpn-instance BLUE
   vpn-target 65000:1 import-extcommunity
  #
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.1 24
 #
 bgp 65022

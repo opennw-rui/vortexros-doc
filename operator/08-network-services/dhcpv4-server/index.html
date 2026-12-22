@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3326,7 +3326,6 @@ display ip pool used
 </div>
 <p>核对服务 Ready 和地址池配置，让终端重新请求租约，检查分配地址、网关与有效期。DHCP 中的 DNS 选项用于客户端。</p>
 <p><span id="observed"></span></p>
-<p>实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。</p>
 </section>
 <section id="vpn">
 <span id="result-operator-08-network-services-dhcpv4-server"></span><span id="recorded-result-08-network-services-dhcpv4-server"></span><h3>直连、中继和独立 VPN 的实测结果<a class="headerlink" href="#vpn" title="Link to this heading"></a></h3>
@@ -3335,15 +3334,27 @@ display ip pool used
 <section id="lab-result-operator-08-network-services-dhcpv4-server">
 <span id="id6"></span><h3>客户端侧实际拿到的 VPN 租约<a class="headerlink" href="#lab-result-operator-08-network-services-dhcpv4-server" title="Link to this heading"></a></h3>
 <p>服务端在 VPN 实例 ALL 中分配 IPv4 租约。隔离客户端读到的实际地址为 10.253.10.105/24。结合服务端的地址池和客户端显示，可核对同一个租约与 VPN。</p>
+<p>本页实测节选保留旧版端口名。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Interface   Address-Family  Role    Pool/Servers  VPN-Instance  State    Address           Delegated-Prefix
 Ethernet2   IPv4            client  -             ALL           running  10.253.10.105/24  -
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h3>对应案例的当前版本回显<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>以下节选取自 <a class="reference internal" href="cases/example-1/"><span class="std std-doc">接口地址池与直连客户端</span></a> 的实际查询，地址、接口及运行状态均对应链接中的案例。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dhcp client interface GE0/0/1
+Interface  Address-Family  Role    Pool/Servers  VPN-Instance  State    Address          Delegated-Prefix
+GE0/0/1    IPv4            client  -             default       running  10.252.10.21/24  -
 </pre></div>
 </div>
 <p><span id="precautions"></span></p>
 </section>
 </section>
 <section id="section-operator-08-network-services-dhcpv4-server-4">
-<span id="id7"></span><h2>注意事项<a class="headerlink" href="#section-operator-08-network-services-dhcpv4-server-4" title="Link to this heading"></a></h2>
+<span id="id8"></span><h2>注意事项<a class="headerlink" href="#section-operator-08-network-services-dhcpv4-server-4" title="Link to this heading"></a></h2>
+<p>在接口视图执行 <code class="docutils literal notranslate"><span class="pre">shutdown</span></code> 并提交后，服务器保留子网和租约，暂停该接口的监听。同一实例的其他接口继续服务。最后一个监听接口关闭后，实例停止运行，租约文件仍保留。</p>
+<p>回到系统视图，执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dhcp</span> <span class="pre">service</span> <span class="pre">verbose</span></code>。在 <code class="docutils literal notranslate"><span class="pre">Waiting</span> <span class="pre">for</span> <span class="pre">interface</span></code> 下核对等待启用的接口。在接口视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">shutdown</span></code> 并提交，接口就绪后系统自动恢复监听。重新查询服务状态，并在客户端确认地址分配。</p>
 <p>排除网关、设备本机地址和保留地址。确保当前子网只有预期的地址分配服务。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-08-network-services-dhcpv4-server">配置准备</a></p>
@@ -3367,6 +3378,7 @@ Ethernet2   IPv4            client  -             ALL           running  10.253.
 <li><a class="reference internal" href="#case-verification-08-network-services-dhcpv4-server">通用验证</a></li>
 <li><a class="reference internal" href="#vpn">直连、中继和独立 VPN 的实测结果</a></li>
 <li><a class="reference internal" href="#lab-result-operator-08-network-services-dhcpv4-server">客户端侧实际拿到的 VPN 租约</a></li>
+<li><a class="reference internal" href="#id7">对应案例的当前版本回显</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#section-operator-08-network-services-dhcpv4-server-4">注意事项</a></li>

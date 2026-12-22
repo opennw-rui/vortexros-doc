@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3299,13 +3299,13 @@ ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>acl name NAMED4 advance
  rule 10 name PROBE permit icmp source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 icmp-type echo
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.1 24
  ipv6 enable
  ipv6 address 2001:db8:220::1 64
  traffic-filter inbound acl NAMED4
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.221.1 24
  ipv6 enable
  ipv6 address 2001:db8:221::1 64
@@ -3357,7 +3357,7 @@ ACL's step is 5
 </pre></div>
 </div>
 <p>提交后空 ACL 未命中，IPv4 的 3 个探测全部返回。解除接口引用后可删除 ACL：</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">undo traffic-filter inbound</span>
 <span class="c1">#</span>
 <span class="na">undo acl name NAMED4</span>
@@ -3372,15 +3372,17 @@ ACL's step is 5
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">acl name NAMED6 advance</span>
 <span class="w"> </span><span class="na">rule 10 name PROBE permit icmpv6 source 2001</span><span class="o">:</span><span class="s">db8:220::2 64 destination 2001:db8:221::2 128 icmp6-type echo</span>
 <span class="c1">#</span>
-<span class="na">interface Ethernet0</span>
+<span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">traffic-filter inbound acl NAMED6</span>
 <span class="c1">#</span>
 <span class="na">return</span>
 </pre></div>
 </div>
 <p>发送 3 个 IPv6 请求后，实际统计如下：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display acl ipv6 name NAMED6 statistics
-Advanced IPv6 Name ACL NAMED6, 1 rules
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display acl name NAMED6 statistics
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Advanced IPv6 Name ACL NAMED6, 1 rules
 ACL's step is 5
 Interface traffic-filter statistics (all interfaces and directions)
 Rule                    Packets                Bytes
@@ -3388,8 +3390,10 @@ Rule                    Packets                Bytes
 </pre></div>
 </div>
 <p>重复上面的名称修改、按名称改为 deny、按名称撤销规则及解绑操作。当前版本用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">acl</span> <span class="pre">name</span> <span class="pre">NAMED6</span></code> 查规则，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">acl</span> <span class="pre">name</span> <span class="pre">NAMED6</span> <span class="pre">statistics</span></code> 查计数。上方和下方的 IPv6 回显都保留了采样版本的命令格式。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display acl ipv6 name NAMED6
-Advanced IPv6 Name ACL NAMED6, 1 rules
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display acl name NAMED6
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Advanced IPv6 Name ACL NAMED6, 1 rules
 ACL's step is 5
  rule 10 name RENAMED deny icmpv6 source 2001:db8:220::2/64 destination 2001:db8:221::2/128 icmp6-type 128 0 (3 times matched)
 </pre></div>

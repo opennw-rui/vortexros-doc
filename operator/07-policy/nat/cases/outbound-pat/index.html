@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,17 +3274,17 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="内部客户端、R1和外部服务器" src="../../../../../_images/outbound-pat.svg" /></p>
-<p>PC-A Ethernet0使用192.0.2.2/24，经R1 Ethernet0的192.0.2.1访问服务器PC-B。R1 Ethernet1为198.51.100.1/24，PC-B为198.51.100.2/24。TCP服务使用5201端口，策略只匹配该协议和端口。本例为IPv4 NAT。</p>
+<p>PC-A Ethernet0使用192.0.2.2/24，经R1 GE0/0/1的192.0.2.1访问服务器PC-B。R1 GE0/0/2为198.51.100.1/24，PC-B为198.51.100.2/24。TCP服务使用5201端口，策略只匹配该协议和端口。本例为IPv4 NAT。</p>
 </section>
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>R1完成数据面激活，在系统视图录入后 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>。</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  ip address 192.0.2.1 255.255.255.0
  ipv6 address 2001:db8:10::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ip address 198.51.100.1 255.255.255.0
  ipv6 address 2001:db8:20::1 64
@@ -3305,7 +3305,7 @@ nat-policy name INTERNET
   protocol tcp
   action snat pat address-pool PUBLIC
 #
-interface Ethernet1
+interface GE0/0/2
  nat-policy INTERNET outbound
 #
 return
@@ -3328,7 +3328,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </sp
 </section>
 <section id="display">
 <h2>Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下来自上述配置的当前版本，动态端口、计数和会话剩余时间以实际设备为准。</p>
+<p>以下是本例的历史回显。动态端口、计数和会话剩余时间随连接变化。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display nat-policy sessions protocol tcp destination-port 5201 name INTERNET
 NAT policy sessions
 Total: 2  TCP:2  UDP:0  ICMP:0  SCTP:0  Other:0
@@ -3384,7 +3384,7 @@ PUBLIC  203.0.113.10/32  20000-65535
 </section>
 <section id="id3">
 <h2>撤销和统计<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>在 R1 Ethernet1 下执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">nat-policy</span> <span class="pre">INTERNET</span> <span class="pre">outbound</span></code> 并提交，重新建立连接。撤销后新连接沿原始路由到达，服务端接收 <code class="docutils literal notranslate"><span class="pre">1902772224</span></code> 字节。删除策略和地址对象前先解除接口引用。</p>
+<p>在 R1 GE0/0/2 下执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">nat-policy</span> <span class="pre">INTERNET</span> <span class="pre">outbound</span></code> 并提交，重新建立连接。撤销后新连接沿原始路由到达，服务端接收 <code class="docutils literal notranslate"><span class="pre">1902772224</span></code> 字节。删除策略和地址对象前先解除接口引用。</p>
 <p>统计默认关闭，本例显式执行 <code class="docutils literal notranslate"><span class="pre">statistic</span> <span class="pre">enable</span></code>。需要重新观察命中时，可执行 <code class="docutils literal notranslate"><span class="pre">clear</span> <span class="pre">nat-policy</span> <span class="pre">counters</span></code>，确认后重建业务，再执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">nat-policy</span> <span class="pre">statistics</span> <span class="pre">name</span> <span class="pre">INTERNET</span></code>。已有连接按会话状态处理，规则热改后的验证应另建新连接。</p>
 </section>
 </section>

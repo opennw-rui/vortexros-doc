@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,16 +3274,16 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="客户端通过 R1 访问 Echo 服务器" src="../../../../../_images/udp-tcp-idle-timeouts.svg" /></p>
-<p>客户端 Ethernet0 为 192.0.2.2/24，默认网关 192.0.2.1；R1 Ethernet0 为内侧，Ethernet1 为 198.51.100.1/24；服务器 Ethernet0 为 198.51.100.2/24，默认网关 198.51.100.1。R1 使用已激活的 DPDK 三层接口。先确认邻居已解析和基础路径可用，再观察短超时。UDP Echo 使用 19090，TCP Echo 使用 19092。</p>
+<p>客户端 Ethernet0 为 192.0.2.2/24，默认网关 192.0.2.1；R1 GE0/0/1 为内侧，GE0/0/2 为 198.51.100.1/24；服务器 Ethernet0 为 198.51.100.2/24，默认网关 198.51.100.1。R1 使用已激活的 DPDK 三层接口。先确认邻居已解析和基础路径可用，再观察短超时。UDP Echo 使用 19090，TCP Echo 使用 19092。</p>
 <p>本例使用短超时，必须在隔离环境进行，不能照抄到生产设备。超时作用于每一条会话；持续传输的数据连接不能为另一条空闲控制连接续期。</p>
 </section>
 <section id="id2">
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p><strong>R1</strong>：</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.1 24
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.51.100.1 24
 #
 nat-policy timeout udp 6
@@ -3296,7 +3296,7 @@ nat-policy name IDLE
   source address 192.0.2.0/24
   action snat pat interface
 #
-interface Ethernet1
+interface GE0/0/2
  nat-policy IDLE outbound
 #
 return
@@ -3332,7 +3332,7 @@ go<span class="w"> </span>build<span class="w"> </span>-o<span class="w"> </span
 </section>
 <section id="display">
 <h2>Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>UDP 实际 2 发 2 收，其应答包含服务器看到的转换后源地址。以下先显示活动会话，再显示超过空闲时间后的清理。TCP 以同一连接持续读写；超过 8 秒仍存在，关闭后按短关闭超时回收。</p>
+<p>以下为历史回显。<code class="docutils literal notranslate"><span class="pre">Ethernet1</span></code> 对应 R1 的 <code class="docutils literal notranslate"><span class="pre">GE0/0/2</span></code>。UDP 实际 2 发 2 收，其应答包含服务器看到的转换后源地址。以下先显示活动会话，再显示超过空闲时间后的清理。TCP 以同一连接持续读写；超过 8 秒仍存在，关闭后按短关闭超时回收。</p>
 <section id="udp">
 <h3>UDP 活动时<a class="headerlink" href="#udp" title="Link to this heading"></a></h3>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display nat-policy sessions name IDLE

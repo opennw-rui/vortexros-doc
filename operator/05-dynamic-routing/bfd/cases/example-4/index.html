@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3273,12 +3273,12 @@
 <h1>OSPFv3 联动 BFD<a class="headerlink" href="#ospfv3-bfd" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="R1、R2 的设备互联" src="../../../../../_images/example-4.svg" /></p>
+<p><img alt="R1、R2 的设备互联" src="../../../../../_images/example-41.svg" /></p>
 </section>
 <section id="id2">
 <h2>配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>确保两端已经具有可用的三层路径。按链路条件确定计时及检测次数。</p>
-<p>R1、R2 的 Ethernet0 直连作为主链路，使用 2001:db8:12::/64、OSPFv3 cost 10 和动态 BFD；Ethernet1 直连作为备用链路，使用 2001:db8:13::/64、cost 100。两条链路均为 p2p，先确认两组邻接均 Full，再测试主链路关闭、备用转发、主链路恢复与 BFD 撤销。</p>
+<p>R1、R2 的 GE0/0/1 直连作为主链路，使用 2001:db8:12::/64、OSPFv3 cost 10 和动态 BFD；GE0/0/2 直连作为备用链路，使用 2001:db8:13::/64、cost 100。两条链路均为 p2p，先确认两组邻接均 Full，再测试主链路关闭、备用转发、主链路恢复与 BFD 撤销。</p>
 </section>
 <section id="id3">
 <h2>配置步骤<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -3289,7 +3289,7 @@
 ospfv3 1 router-id 198.51.100.1
  area 0.0.0.0
 #
-interface Ethernet 0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:12::1 64
  ospfv3 1 area 0.0.0.0
@@ -3303,7 +3303,7 @@ interface LoopBack 0
  ipv6 address 2001:db8:1::1 128
  ospfv3 1 area 0.0.0.0
 #
-interface Ethernet 1
+interface GE0/0/2
  ipv6 enable
  ipv6 address 2001:db8:13::1 64
  ospfv3 1 area 0.0.0.0
@@ -3319,7 +3319,7 @@ return
 ospfv3 1 router-id 198.51.100.2
  area 0.0.0.0
 #
-interface Ethernet 0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:12::2 64
  ospfv3 1 area 0.0.0.0
@@ -3333,7 +3333,7 @@ interface LoopBack 0
  ipv6 address 2001:db8:2::1 128
  ospfv3 1 area 0.0.0.0
 #
-interface Ethernet 1
+interface GE0/0/2
  ipv6 enable
  ipv6 address 2001:db8:13::2 64
  ospfv3 1 area 0.0.0.0
@@ -3355,16 +3355,20 @@ display ipv6 routing-table
 </section>
 <section id="id5">
 <h2>对应配置的实测结果<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>以下是上述配置在当前版本上重新采集的稳定状态。CLI 节选只去除命令回显和提示符，动态计数、计时和会话编号以实际设备为准。</p>
 <section id="id6">
 <h3>配置后<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>OSPFv3 简表在 <code class="docutils literal notranslate"><span class="pre">Neighbor</span> <span class="pre">ID</span></code> 后显示 <code class="docutils literal notranslate"><span class="pre">State</span></code>。BFD 检测时间见 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bfd</span> <span class="pre">session</span> <span class="pre">all</span></code> 的 <code class="docutils literal notranslate"><span class="pre">Detect(ms)</span></code>，控制报文收发数见 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bfd</span> <span class="pre">statistics</span></code>。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospfv3 1 peer brief
-OSPFv3 Process (1)
+OSPFv3 Process 1 with Router ID 198.51.100.1
+ VPN-Instance : default
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   State Duration  Dead Time       Interface         Neighbor ID      State
 
-Neighbor ID     Pri  State          Dead Time  Interface
-198.51.100.2    1    Full/PointToPoint 00:00:38   Ethernet0
-198.51.100.2    1    Full/PointToPoint 00:00:38   Ethernet1
+ 0.0.0.0         1     00:00:42        00:00:37        GE0/0/1           198.51.100.2     Full/PointToPoint
+ 0.0.0.0         1     00:00:37        00:00:37        GE0/0/2           198.51.100.2     Full/PointToPoint
+----------------------------------------------------------------------------------------------------
+ Total Peer(s):     2
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
@@ -3372,23 +3376,23 @@ Neighbor ID     Pri  State          Dead Time  Interface
 Routing Table : default
          Destinations : 1         Routes : 1
 
-Destination  : 2001:db8:2::1                           PrefixLength : 128
-NextHop      : fe80::5054:ff:fe56:100                  Preference   : 10
-Cost         : 20                                      Protocol     : OSPF
-RelayNextHop : fe80::5054:ff:fe56:100                  Flags        : D
-Interface    : Ethernet0                               VPN-Instance : default
+Destination  : 2001:db8:2::1                            PrefixLength : 128
+NextHop      : fe80::5054:ff:fe42:1100                  Preference   : 10
+Cost         : 10                                       Protocol     : OSPF
+RelayNextHop : fe80::5054:ff:fe42:1100                  Flags        : D
+Interface    : GE0/0/1                                  VPN-Instance : default
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 -c 3 2001:db8:2::1
 PING 2001:db8:2::1 (2001:db8:2::1) 56 data bytes
-64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=0.546 ms
-64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.517 ms
-64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=0.417 ms
+64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=0.408 ms
+64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.547 ms
+64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=0.528 ms
 
 --- 2001:db8:2::1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2065ms
-rtt min/avg/max/mdev = 0.417/0.493/0.546/0.055 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2047ms
+rtt min/avg/max/mdev = 0.408/0.494/0.547/0.061 ms
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
@@ -3396,25 +3400,29 @@ rtt min/avg/max/mdev = 0.417/0.493/0.546/0.055 ms
 OSPFv3 Process (1) Routing Table
 Destination/Prefix                          Type         NextHop                                  Interface
 2001:db8:1::1/128                           IA           ::                                       LoopBack0
-2001:db8:2::1/128                           IA           fe80::5054:ff:fe56:100                   Ethernet0
-2001:db8:12::/64                            IA           ::                                       Ethernet0
-2001:db8:12::/64                            IA           fe80::5054:ff:fe56:100                   Ethernet0
+2001:db8:2::1/128                           IA           fe80::5054:ff:fe42:1100                  GE0/0/1
+2001:db8:12::/64                            IA           ::                                       GE0/0/1
+2001:db8:12::/64                            IA           fe80::5054:ff:fe42:1100                  GE0/0/1
 2001:db8:12::1/128                          IA           -                                        -
-2001:db8:12::2/128                          IA           fe80::5054:ff:fe56:100                   Ethernet0
-2001:db8:13::/64                            IA           ::                                       Ethernet1
-2001:db8:13::/64                            IA           fe80::5054:ff:fe56:100                   Ethernet0
+2001:db8:12::2/128                          IA           fe80::5054:ff:fe42:1100                  GE0/0/1
+2001:db8:13::/64                            IA           ::                                       GE0/0/2
+2001:db8:13::/64                            IA           fe80::5054:ff:fe42:1100                  GE0/0/1
 2001:db8:13::1/128                          IA           -                                        -
-2001:db8:13::2/128                          IA           fe80::5054:ff:fe56:100                   Ethernet0
+2001:db8:13::2/128                          IA           fe80::5054:ff:fe42:1100                  GE0/0/1
 Total Routes: 10
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospfv3 1 peer brief
-OSPFv3 Process (1)
+OSPFv3 Process 1 with Router ID 198.51.100.2
+ VPN-Instance : default
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   State Duration  Dead Time       Interface         Neighbor ID      State
 
-Neighbor ID     Pri  State          Dead Time  Interface
-198.51.100.1    1    Full/PointToPoint 00:00:36   Ethernet0
-198.51.100.1    1    Full/PointToPoint 00:00:39   Ethernet1
+ 0.0.0.0         1     00:00:42        00:00:37        GE0/0/1           198.51.100.1     Full/PointToPoint
+ 0.0.0.0         1     00:00:37        00:00:38        GE0/0/2           198.51.100.1     Full/PointToPoint
+----------------------------------------------------------------------------------------------------
+ Total Peer(s):     2
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
@@ -3422,38 +3430,38 @@ Neighbor ID     Pri  State          Dead Time  Interface
 Routing Table : default
          Destinations : 1         Routes : 1
 
-Destination  : 2001:db8:1::1                           PrefixLength : 128
-NextHop      : fe80::5054:ff:fe56:0                    Preference   : 10
-Cost         : 20                                      Protocol     : OSPF
-RelayNextHop : fe80::5054:ff:fe56:0                    Flags        : D
-Interface    : Ethernet0                               VPN-Instance : default
+Destination  : 2001:db8:1::1                            PrefixLength : 128
+NextHop      : fe80::5054:ff:fe42:1000                  Preference   : 10
+Cost         : 10                                       Protocol     : OSPF
+RelayNextHop : fe80::5054:ff:fe42:1000                  Flags        : D
+Interface    : GE0/0/1                                  VPN-Instance : default
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 -c 3 2001:db8:1::1
 PING 2001:db8:1::1 (2001:db8:1::1) 56 data bytes
-64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=0.612 ms
-64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.431 ms
-64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=0.575 ms
+64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=0.581 ms
+64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.605 ms
+64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=0.544 ms
 
 --- 2001:db8:1::1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2054ms
-rtt min/avg/max/mdev = 0.431/0.539/0.612/0.078 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2055ms
+rtt min/avg/max/mdev = 0.544/0.576/0.605/0.025 ms
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospfv3 1 routing
 OSPFv3 Process (1) Routing Table
 Destination/Prefix                          Type         NextHop                                  Interface
-2001:db8:1::1/128                           IA           fe80::5054:ff:fe56:0                     Ethernet0
+2001:db8:1::1/128                           IA           fe80::5054:ff:fe42:1000                  GE0/0/1
 2001:db8:2::1/128                           IA           ::                                       LoopBack0
-2001:db8:12::/64                            IA           ::                                       Ethernet0
-2001:db8:12::/64                            IA           fe80::5054:ff:fe56:0                     Ethernet0
-2001:db8:12::1/128                          IA           fe80::5054:ff:fe56:0                     Ethernet0
+2001:db8:12::/64                            IA           ::                                       GE0/0/1
+2001:db8:12::/64                            IA           fe80::5054:ff:fe42:1000                  GE0/0/1
+2001:db8:12::1/128                          IA           fe80::5054:ff:fe42:1000                  GE0/0/1
 2001:db8:12::2/128                          IA           -                                        -
-2001:db8:13::/64                            IA           ::                                       Ethernet1
-2001:db8:13::/64                            IA           fe80::5054:ff:fe56:0                     Ethernet0
-2001:db8:13::1/128                          IA           fe80::5054:ff:fe56:0                     Ethernet0
+2001:db8:13::/64                            IA           ::                                       GE0/0/2
+2001:db8:13::/64                            IA           fe80::5054:ff:fe42:1000                  GE0/0/1
+2001:db8:13::1/128                          IA           fe80::5054:ff:fe42:1000                  GE0/0/1
 2001:db8:13::2/128                          IA           -                                        -
 Total Routes: 10
 </pre></div>
@@ -3461,40 +3469,40 @@ Total Routes: 10
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd session all
 BFD Session Brief Information
------------------------------------------------------------------------------------------------
-Name     Peer                    Local      Remote      VPN      Interface  Mode        State
-dynamic  fe80::5054:ff:fe56:100  276400393  2677397004  default  Ethernet0  Single-hop  Up
------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------------------------------
+Name     Peer                     Local       Remote      VPN      Interface  Mode        Tx(ms)    Rx(ms)    Detect(ms)  State
+dynamic  fe80::5054:ff:fe42:1100  1671859282  3918224391  default  GE0/0/1    Single-hop  300       300       900         Up
+-------------------------------------------------------------------------------------------------------------------------------
 Total session(s): 1
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd statistics
 BFD Session Statistic Information
---------------------------------------------------------------------------------
-Peer             State       Detect(ms)  Rx(ms)  Tx(ms)  Multiplier
-fe80::5054:ff:fe56:100 Up          900         300     300     3
---------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------
+Name     Peer                     Local       Source                   VPN      Interface  Mode        Control Tx  Control Rx
+dynamic  fe80::5054:ff:fe42:1100  1671859282  fe80::5054:ff:fe42:1000  default  GE0/0/1    Single-hop         170         169
+-----------------------------------------------------------------------------------------------------------------------------
 Total session(s): 1
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd session all
 BFD Session Brief Information
----------------------------------------------------------------------------------------------
-Name     Peer                  Local       Remote     VPN      Interface  Mode        State
-dynamic  fe80::5054:ff:fe56:0  2677397004  276400393  default  Ethernet0  Single-hop  Up
----------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------------------------------
+Name     Peer                     Local       Remote      VPN      Interface  Mode        Tx(ms)    Rx(ms)    Detect(ms)  State
+dynamic  fe80::5054:ff:fe42:1000  3918224391  1671859282  default  GE0/0/1    Single-hop  300       300       900         Up
+-------------------------------------------------------------------------------------------------------------------------------
 Total session(s): 1
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd statistics
 BFD Session Statistic Information
---------------------------------------------------------------------------------
-Peer             State       Detect(ms)  Rx(ms)  Tx(ms)  Multiplier
-fe80::5054:ff:fe56:0 Up          900         300     300     3
---------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------
+Name     Peer                     Local       Source                   VPN      Interface  Mode        Control Tx  Control Rx
+dynamic  fe80::5054:ff:fe42:1000  3918224391  fe80::5054:ff:fe42:1100  default  GE0/0/1    Single-hop         169         170
+-----------------------------------------------------------------------------------------------------------------------------
 Total session(s): 1
 </pre></div>
 </div>
@@ -3506,69 +3514,77 @@ Total session(s): 1
 Routing Table : default
          Destinations : 1         Routes : 1
 
-Destination  : 2001:db8:2::1                           PrefixLength : 128
-NextHop      : fe80::5054:ff:fe56:101                  Preference   : 10
-Cost         : 110                                     Protocol     : OSPF
-RelayNextHop : fe80::5054:ff:fe56:101                  Flags        : D
-Interface    : Ethernet1                               VPN-Instance : default
+Destination  : 2001:db8:2::1                            PrefixLength : 128
+NextHop      : fe80::5054:ff:fe42:1101                  Preference   : 10
+Cost         : 100                                      Protocol     : OSPF
+RelayNextHop : fe80::5054:ff:fe42:1101                  Flags        : D
+Interface    : GE0/0/2                                  VPN-Instance : default
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd session all
 BFD Session Brief Information
----------------------------------------------------------------------
-Name     Peer  Local  Remote  VPN      Interface  Mode        State
----------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------
+Name     Peer  Local  Remote  VPN      Interface  Mode        Tx(ms)    Rx(ms)    Detect(ms)  State
+---------------------------------------------------------------------------------------------------
 Total session(s): 0
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospfv3 1 peer brief
-OSPFv3 Process (1)
+OSPFv3 Process 1 with Router ID 198.51.100.1
+ VPN-Instance : default
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   State Duration  Dead Time       Interface         Neighbor ID      State
 
-Neighbor ID     Pri  State          Dead Time  Interface
-198.51.100.2    1    Full/PointToPoint 00:00:39   Ethernet1
+ 0.0.0.0         1     00:00:54        00:00:30        GE0/0/2           198.51.100.2     Full/PointToPoint
+----------------------------------------------------------------------------------------------------
+ Total Peer(s):     1
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd session all
 BFD Session Brief Information
----------------------------------------------------------------------
-Name     Peer  Local  Remote  VPN      Interface  Mode        State
----------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------
+Name     Peer  Local  Remote  VPN      Interface  Mode        Tx(ms)    Rx(ms)    Detect(ms)  State
+---------------------------------------------------------------------------------------------------
 Total session(s): 0
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospfv3 1 peer brief
-OSPFv3 Process (1)
+OSPFv3 Process 1 with Router ID 198.51.100.2
+ VPN-Instance : default
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   State Duration  Dead Time       Interface         Neighbor ID      State
 
-Neighbor ID     Pri  State          Dead Time  Interface
-198.51.100.1    1    Full/PointToPoint 00:00:33   Ethernet1
+ 0.0.0.0         1     00:00:54        00:00:31        GE0/0/2           198.51.100.1     Full/PointToPoint
+----------------------------------------------------------------------------------------------------
+ Total Peer(s):     1
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 -c 3 2001:db8:2::1
 PING 2001:db8:2::1 (2001:db8:2::1) 56 data bytes
-64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=0.659 ms
-64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.632 ms
-64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=0.600 ms
+64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=0.769 ms
+64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.639 ms
+64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=0.826 ms
 
 --- 2001:db8:2::1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2050ms
-rtt min/avg/max/mdev = 0.600/0.630/0.659/0.024 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2038ms
+rtt min/avg/max/mdev = 0.639/0.744/0.826/0.078 ms
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 -c 3 2001:db8:1::1
 PING 2001:db8:1::1 (2001:db8:1::1) 56 data bytes
-64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=0.623 ms
-64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.590 ms
-64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=0.657 ms
+64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=10.7 ms
+64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.840 ms
+64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=0.823 ms
 
 --- 2001:db8:1::1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2057ms
-rtt min/avg/max/mdev = 0.590/0.623/0.657/0.027 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2007ms
+rtt min/avg/max/mdev = 0.823/4.117/10.688/4.646 ms
 </pre></div>
 </div>
 </section>
@@ -3579,55 +3595,55 @@ rtt min/avg/max/mdev = 0.590/0.623/0.657/0.027 ms
 Routing Table : default
          Destinations : 1         Routes : 1
 
-Destination  : 2001:db8:2::1                           PrefixLength : 128
-NextHop      : fe80::5054:ff:fe56:100                  Preference   : 10
-Cost         : 20                                      Protocol     : OSPF
-RelayNextHop : fe80::5054:ff:fe56:100                  Flags        : D
-Interface    : Ethernet0                               VPN-Instance : default
+Destination  : 2001:db8:2::1                            PrefixLength : 128
+NextHop      : fe80::5054:ff:fe42:1100                  Preference   : 10
+Cost         : 10                                       Protocol     : OSPF
+RelayNextHop : fe80::5054:ff:fe42:1100                  Flags        : D
+Interface    : GE0/0/1                                  VPN-Instance : default
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd session all
 BFD Session Brief Information
-----------------------------------------------------------------------------------------------
-Name     Peer                    Local       Remote    VPN      Interface  Mode        State
-dynamic  fe80::5054:ff:fe56:100  2157656508  58462901  default  Ethernet0  Single-hop  Up
-----------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------
+Name     Peer                     Local       Remote     VPN      Interface  Mode        Tx(ms)    Rx(ms)    Detect(ms)  State
+dynamic  fe80::5054:ff:fe42:1100  3527396924  636379076  default  GE0/0/1    Single-hop  300       300       900         Up
+------------------------------------------------------------------------------------------------------------------------------
 Total session(s): 1
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 -c 3 2001:db8:2::1
 PING 2001:db8:2::1 (2001:db8:2::1) 56 data bytes
-64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=0.571 ms
-64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.473 ms
-64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=0.437 ms
+64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=0.614 ms
+64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.456 ms
+64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=0.460 ms
 
 --- 2001:db8:2::1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2083ms
-rtt min/avg/max/mdev = 0.437/0.493/0.571/0.056 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2085ms
+rtt min/avg/max/mdev = 0.456/0.510/0.614/0.073 ms
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd session all
 BFD Session Brief Information
---------------------------------------------------------------------------------------------
-Name     Peer                  Local     Remote      VPN      Interface  Mode        State
-dynamic  fe80::5054:ff:fe56:0  58462901  2157656508  default  Ethernet0  Single-hop  Up
---------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------
+Name     Peer                     Local      Remote      VPN      Interface  Mode        Tx(ms)    Rx(ms)    Detect(ms)  State
+dynamic  fe80::5054:ff:fe42:1000  636379076  3527396924  default  GE0/0/1    Single-hop  300       300       900         Up
+------------------------------------------------------------------------------------------------------------------------------
 Total session(s): 1
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 -c 3 2001:db8:1::1
 PING 2001:db8:1::1 (2001:db8:1::1) 56 data bytes
-64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=0.629 ms
-64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.438 ms
-64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=0.772 ms
+64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=0.539 ms
+64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.390 ms
+64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=0.625 ms
 
 --- 2001:db8:1::1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2048ms
-rtt min/avg/max/mdev = 0.438/0.613/0.772/0.136 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2043ms
+rtt min/avg/max/mdev = 0.390/0.518/0.625/0.097 ms
 </pre></div>
 </div>
 </section>
@@ -3636,44 +3652,52 @@ rtt min/avg/max/mdev = 0.438/0.613/0.772/0.136 ms
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd session all
 BFD Session Brief Information
----------------------------------------------------------------------
-Name     Peer  Local  Remote  VPN      Interface  Mode        State
----------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------
+Name     Peer  Local  Remote  VPN      Interface  Mode        Tx(ms)    Rx(ms)    Detect(ms)  State
+---------------------------------------------------------------------------------------------------
 Total session(s): 0
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospfv3 1 peer brief
-OSPFv3 Process (1)
+OSPFv3 Process 1 with Router ID 198.51.100.1
+ VPN-Instance : default
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   State Duration  Dead Time       Interface         Neighbor ID      State
 
-Neighbor ID     Pri  State          Dead Time  Interface
-198.51.100.2    1    Full/PointToPoint 00:00:30   Ethernet0
-198.51.100.2    1    Full/PointToPoint 00:00:39   Ethernet1
+ 0.0.0.0         1     00:00:00        00:00:39        GE0/0/1           198.51.100.2     Init/PointToPoint
+ 0.0.0.0         1     00:01:55        00:00:39        GE0/0/2           198.51.100.2     Full/PointToPoint
+----------------------------------------------------------------------------------------------------
+ Total Peer(s):     2
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bfd session all
 BFD Session Brief Information
----------------------------------------------------------------------
-Name     Peer  Local  Remote  VPN      Interface  Mode        State
----------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------
+Name     Peer  Local  Remote  VPN      Interface  Mode        Tx(ms)    Rx(ms)    Detect(ms)  State
+---------------------------------------------------------------------------------------------------
 Total session(s): 0
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospfv3 1 peer brief
-OSPFv3 Process (1)
+OSPFv3 Process 1 with Router ID 198.51.100.2
+ VPN-Instance : default
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   State Duration  Dead Time       Interface         Neighbor ID      State
 
-Neighbor ID     Pri  State          Dead Time  Interface
-198.51.100.1    1    Full/PointToPoint 00:00:34   Ethernet1
+ 0.0.0.0         1     00:01:55        00:00:39        GE0/0/2           198.51.100.1     Full/PointToPoint
+----------------------------------------------------------------------------------------------------
+ Total Peer(s):     1
 </pre></div>
 </div>
 </section>
 </section>
 <section id="id9">
 <h2>切换、恢复与撤销步骤<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
-<p>在 R1 Ethernet0 视图执行 <code class="docutils literal notranslate"><span class="pre">shutdown</span></code> 并提交；远端环回路由应转由 Ethernet1 承载。恢复主口用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">shutdown</span></code> 并提交，再核对 BFD Up、主路由回到 Ethernet0 和双向业务。</p>
-<p>在两端 Ethernet0 视图分别执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospfv3</span> <span class="pre">bfd</span> <span class="pre">enable</span></code> 并提交。先完成两端恢复检查，再撤销 BFD；不要先停一端会话，再要求另一端仍保持 Up。撤销 BFD 后 OSPFv3 邻接和业务可独立维持。这里的管理关闭验证路径切换，不作为纯 BFD 超时耗时的基准。</p>
+<p>在 R1 GE0/0/1 视图执行 <code class="docutils literal notranslate"><span class="pre">shutdown</span></code> 并提交；远端环回路由应转由 GE0/0/2 承载。恢复主口用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">shutdown</span></code> 并提交，再核对 BFD Up、主路由回到 GE0/0/1 和双向业务。</p>
+<p>在两端 GE0/0/1 视图分别执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ospfv3</span> <span class="pre">bfd</span> <span class="pre">enable</span></code> 并提交。先完成两端恢复检查，再撤销 BFD；不要先停一端会话，再要求另一端仍保持 Up。撤销 BFD 后 OSPFv3 邻接和业务可独立维持。这里的管理关闭验证路径切换，不作为纯 BFD 超时耗时的基准。</p>
 </section>
 </section>
 

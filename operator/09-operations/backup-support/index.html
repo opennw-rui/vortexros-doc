@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3303,7 +3303,7 @@ sudo<span class="w"> </span>ls<span class="w"> </span>-l<span class="w"> </span>
 sudo<span class="w"> </span>tar<span class="w"> </span>-tzf<span class="w"> </span>/vortexros/install/support-01.tar.gz
 </pre></div>
 </div>
-<p>预期文件权限为 <code class="docutils literal notranslate"><span class="pre">0600</span></code>。开发版实测归档只有 <code class="docutils literal notranslate"><span class="pre">system.json</span></code> 和 <code class="docutils literal notranslate"><span class="pre">journal-timeline.txt</span></code> 两项。同名文件已经存在时，另选文件名。提交给协助排查的人前，可以查看两项内容，确认需要的时间段和镜像信息齐全。</p>
+<p>预期文件权限为 <code class="docutils literal notranslate"><span class="pre">0600</span></code>。本例导出的归档包含 <code class="docutils literal notranslate"><span class="pre">system.json</span></code> 和 <code class="docutils literal notranslate"><span class="pre">journal-timeline.txt</span></code> 两项。同名文件已经存在时，另选文件名。提交给协助排查的人前，可以查看两项内容，确认需要的时间段和镜像信息齐全。</p>
 </section>
 <section id="encrypted-device-backup">
 <span id="id5"></span><h3>导出并离线验证加密设备备份<a class="headerlink" href="#encrypted-device-backup" title="Link to this heading"></a></h3>
@@ -3327,7 +3327,7 @@ tar<span class="w"> </span>-tf<span class="w"> </span>branch-gateway.tar
 <p>系统软件回退、导入设备配置和恢复备份是不同的操作。配置导入见<a class="reference internal" href="../../01-cli/configuration-files/"><span class="std std-doc">配置备份、导入与启动文件</span></a>，系统不可用时见<a class="reference internal" href="../../../installation/system-recovery/"><span class="std std-doc">通过控制台进入救援</span></a>。备份中的授权仍按实际设备身份校验。</p>
 </section>
 <section id="id7">
-<h2>当前版本支持包导出实测<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<h2>支持包导出实测<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
 <p>下列回显展示如何确认设备已生成脱敏支持包。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ sudo -n vortexros-image support-bundle handbook-audit-20261129.tar.gz
 Support bundle saved to /vortexros/install/handbook-audit-20261129.tar.gz.
@@ -3358,7 +3358,7 @@ journal-timeline.txt
 </ul>
 </li>
 <li><a class="reference internal" href="#id6">注意事项</a></li>
-<li><a class="reference internal" href="#id7">当前版本支持包导出实测</a></li>
+<li><a class="reference internal" href="#id7">支持包导出实测</a></li>
 </ul>
 </li>
 </ul>

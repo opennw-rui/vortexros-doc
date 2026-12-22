@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3304,11 +3304,12 @@ display mpls forwarding-table
 </section>
 <section id="query-result-10-mpls-l3vpn-ldp">
 <span id="id6"></span><h3>命令回显实测节选<a class="headerlink" href="#query-result-10-mpls-l3vpn-ldp" title="Link to this heading"></a></h3>
-<p>四节点线性网络中间设备 P2 的 LDP 查询。两端均进入 OPERATIONAL。邻居建立后可沿同一核心校验标签绑定。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;P2&gt; display mpls ldp peer
-AF   ID              State       Remote Address  Uptime
-ipv4 1.1.1.1         OPERATIONAL 1.1.1.1         00:00:08
-ipv4 3.3.3.3         OPERATIONAL 3.3.3.3         00:01:15
+<p>以下节选来自另一组三节点网络。R2 的两个 IPv4 邻居均为 <code class="docutils literal notranslate"><span class="pre">OPERATIONAL</span></code>。按 <code class="docutils literal notranslate"><span class="pre">Peer</span> <span class="pre">ID</span></code> 确认邻居，再核对 <code class="docutils literal notranslate"><span class="pre">Transport</span> <span class="pre">Address</span></code>。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;R2&gt; display mpls ldp peer
+Peer ID          Address-Family  Transport Address                State         Uptime
+10.255.0.1       ipv4            10.255.0.1                       OPERATIONAL   00:00:19
+10.255.0.3       ipv4            10.255.0.3                       OPERATIONAL   00:00:15
+Total: 2
 </pre></div>
 </div>
 <p><span id="precautions"></span></p>

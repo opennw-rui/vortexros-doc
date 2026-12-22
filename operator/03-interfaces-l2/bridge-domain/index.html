@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3275,7 +3275,7 @@
 <p><span id="principles"></span></p>
 <section id="section-operator-03-interfaces-l2-bridge-domain-2">
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-03-interfaces-l2-bridge-domain-2" title="Link to this heading"></a></h2>
-<p>桥域按业务隔离 MAC 学习、查表和泛洪范围。接入口或子接口负责把报文归入桥域，VXLAN 用 VNI 标识跨设备的同一服务。相同客户 VID 或 MAC 出现在不同桥域时分别学习和转发。普通交换 VLAN 按自己的 VID 处理。</p>
+<p>桥域中的本地接入口由 VPP 转发。Linux 模式的物理口及其三层 VLAN 子接口不能加入同一桥域。桥域按业务隔离 MAC 学习、查表和泛洪范围。接入口或子接口负责把报文归入桥域，VXLAN 用 VNI 标识跨设备的同一服务。相同客户 VID 或 MAC 出现在不同桥域时分别学习和转发。普通交换 VLAN 按自己的 VID 处理。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>需求</p></th>

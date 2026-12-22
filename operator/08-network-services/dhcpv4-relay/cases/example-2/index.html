@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3275,8 +3275,8 @@
 <h1>全局地址池、三节点中继与回程<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
 <h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><img alt="R1 Ethernet0 — Ethernet0 R2 Ethernet1 — Ethernet0 R3" src="../../../../../_images/example-222.svg" /></p>
-<p>R1 Ethernet0 — Ethernet0 R2 Ethernet1 — Ethernet0 R3。所有接口均为三层口。R1 提供地址池，R3 作为客户端，R2 在客户端链路接收请求并向服务端中继。先完成<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">接口准备和激活</span></a>，再按服务端、中继、客户端顺序提交。只有 R1 需要启用全局 DHCP 服务器；不要在二层接入口配置 DHCP 客户端或中继。</p>
+<p><img alt="R1 GE0/0/1 — GE0/0/1 R2 GE0/0/2 — GE0/0/1 R3" src="../../../../../_images/example-29.svg" /></p>
+<p>R1 GE0/0/1 — GE0/0/1 R2 GE0/0/2 — GE0/0/1 R3。所有接口均为三层口。R1 提供地址池，R3 作为客户端，R2 在客户端链路接收请求并向服务端中继。先完成<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">接口准备和激活</span></a>，再按服务端、中继、客户端顺序提交。只有 R1 需要启用全局 DHCP 服务器；不要在二层接入口配置 DHCP 客户端或中继。</p>
 </section>
 <section id="id3">
 <h2>完整配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -3288,7 +3288,7 @@ ip pool P123-RELAY4
  gateway-list 10.252.23.1
  excluded-ip-address 10.252.23.1 10.252.23.20
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.252.23.254 255.255.255.0
  ip address 10.252.12.1 255.255.255.0 sub
  dhcp select global
@@ -3299,10 +3299,10 @@ return
 </pre></div>
 </div>
 <p><strong>R2</strong>，在系统视图录入，最后执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>：</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 10.252.12.2 255.255.255.0
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 10.252.23.1 255.255.255.0
  dhcp select relay
  dhcp relay server-ip 10.252.12.1
@@ -3311,7 +3311,7 @@ return
 </pre></div>
 </div>
 <p><strong>R3</strong>，在系统视图录入，最后执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>：</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address dhcp-alloc
  undo dhcp client default-route enable
  undo dhcp client classless-route enable
@@ -3322,14 +3322,18 @@ return
 </section>
 <section id="display">
 <h2>Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>下面是本例的租约回显。接口名按拓扑标为 EthernetX。核对地址、租约类型、VPN 和状态。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;R3&gt; display dhcp client interface Ethernet0
-Interface   Address-Family  Role    Pool/Servers  VPN-Instance  State    Address          Delegated-Prefix
+<p>本例的历史回显中，<code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/1</span></code>。</p>
+<p>下面是本例的租约回显。核对地址、租约类型、VPN 和状态。</p>
+<p>在 R3 上查询。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcp client interface GE0/0/1
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Interface   Address-Family  Role    Pool/Servers  VPN-Instance  State    Address          Delegated-Prefix
 Ethernet0  IPv4            client  -             default       running  10.252.23.21/24  -
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">running</span></code> 及实际地址说明客户端已取得租约；还需检查服务器和链路。该组实测包含客户端到网关的 ICMP 探测、续租和撤销后的地址清理。按下面的命令在自己的部署复查：</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcp client interface Ethernet0
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcp client interface GE0/0/1
 ping -n -c 3 -t 1000 10.252.23.1
 </pre></div>
 </div>

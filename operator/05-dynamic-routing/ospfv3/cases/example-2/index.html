@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,12 +3274,12 @@
 <h1>双节点 OSPFv3 发布 IPv6 环回<a class="headerlink" href="#ospfv3-ipv6" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="R1、R2 的设备互联" src="../../../../../_images/example-213.svg" /></p>
+<p><img alt="R1、R2 的设备互联" src="../../../../../_images/example-219.svg" /></p>
 </section>
 <section id="id2">
 <h2>配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>准备 IPv6 上联、非重复的 Router ID 和两端相同的区域。</p>
-<p>R1 和 R2 以 Ethernet0 直连，分别使用 2001:db8:12::1/64 和 ::2/64。两端在同一区域发布不同的 IPv6 环回。</p>
+<p>R1 和 R2 以 GE0/0/1 直连，分别使用 2001:db8:12::1/64 和 ::2/64。两端在同一区域发布不同的 IPv6 环回。</p>
 </section>
 <section id="id3">
 <h2>配置步骤<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -3288,7 +3288,7 @@
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ospfv3 1 router-id 198.51.100.1
  area 0.0.0.0
 #
-interface Ethernet 0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:12::1 64
  ospfv3 1 area 0.0.0.0
@@ -3305,7 +3305,7 @@ return
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ospfv3 1 router-id 198.51.100.2
  area 0.0.0.0
 #
-interface Ethernet 0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:12::2 64
  ospfv3 1 area 0.0.0.0
@@ -3330,15 +3330,19 @@ display ipv6 routing-table
 </section>
 <section id="id5">
 <h2>对应配置的实测结果<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>以下是上述配置在当前版本上重新采集的稳定状态。CLI 节选只去除命令回显和提示符，动态计数、计时和会话编号以实际设备为准。</p>
 <section id="id6">
 <h3>配置后<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>简表在 <code class="docutils literal notranslate"><span class="pre">Interface</span></code> 后列出 <code class="docutils literal notranslate"><span class="pre">Neighbor</span> <span class="pre">ID</span></code> 和 <code class="docutils literal notranslate"><span class="pre">State</span></code>，<code class="docutils literal notranslate"><span class="pre">State</span> <span class="pre">Duration</span></code> 表示当前状态的持续时间。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospfv3 1 peer brief
-OSPFv3 Process (1)
+OSPFv3 Process 1 with Router ID 198.51.100.1
+ VPN-Instance : default
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   State Duration  Dead Time       Interface         Neighbor ID      State
 
-Neighbor ID     Pri  State          Dead Time  Interface
-198.51.100.2    1    Full/DR        00:00:37   Ethernet0
+ 0.0.0.0         1     00:00:08        00:00:31        GE0/0/1           198.51.100.2     Full/DR
+----------------------------------------------------------------------------------------------------
+ Total Peer(s):     1
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
@@ -3346,23 +3350,23 @@ Neighbor ID     Pri  State          Dead Time  Interface
 Routing Table : default
          Destinations : 1         Routes : 1
 
-Destination  : 2001:db8:2::1                           PrefixLength : 128
-NextHop      : fe80::5054:ff:fe56:100                  Preference   : 10
-Cost         : 20                                      Protocol     : OSPF
-RelayNextHop : fe80::5054:ff:fe56:100                  Flags        : D
-Interface    : Ethernet0                               VPN-Instance : default
+Destination  : 2001:db8:2::1                            PrefixLength : 128
+NextHop      : fe80::5054:ff:fe42:1100                  Preference   : 10
+Cost         : 1                                        Protocol     : OSPF
+RelayNextHop : fe80::5054:ff:fe42:1100                  Flags        : D
+Interface    : GE0/0/1                                  VPN-Instance : default
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 -c 3 2001:db8:2::1
 PING 2001:db8:2::1 (2001:db8:2::1) 56 data bytes
-64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=1.20 ms
-64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.682 ms
-64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=0.838 ms
+64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=1.02 ms
+64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.811 ms
+64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=0.833 ms
 
 --- 2001:db8:2::1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2020ms
-rtt min/avg/max/mdev = 0.682/0.906/1.199/0.216 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2051ms
+rtt min/avg/max/mdev = 0.811/0.886/1.015/0.091 ms
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
@@ -3370,17 +3374,21 @@ rtt min/avg/max/mdev = 0.682/0.906/1.199/0.216 ms
 OSPFv3 Process (1) Routing Table
 Destination/Prefix                          Type         NextHop                                  Interface
 2001:db8:1::1/128                           IA           ::                                       LoopBack0
-2001:db8:2::1/128                           IA           fe80::5054:ff:fe56:100                   Ethernet0
-2001:db8:12::/64                            IA           ::                                       Ethernet0
+2001:db8:2::1/128                           IA           fe80::5054:ff:fe42:1100                  GE0/0/1
+2001:db8:12::/64                            IA           ::                                       GE0/0/1
 Total Routes: 3
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospfv3 1 peer brief
-OSPFv3 Process (1)
+OSPFv3 Process 1 with Router ID 198.51.100.2
+ VPN-Instance : default
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   State Duration  Dead Time       Interface         Neighbor ID      State
 
-Neighbor ID     Pri  State          Dead Time  Interface
-198.51.100.1    1    Full/BDR       00:00:35   Ethernet0
+ 0.0.0.0         1     00:00:08        00:00:31        GE0/0/1           198.51.100.1     Full/DROther
+----------------------------------------------------------------------------------------------------
+ Total Peer(s):     1
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
@@ -3388,32 +3396,32 @@ Neighbor ID     Pri  State          Dead Time  Interface
 Routing Table : default
          Destinations : 1         Routes : 1
 
-Destination  : 2001:db8:1::1                           PrefixLength : 128
-NextHop      : fe80::5054:ff:fe56:0                    Preference   : 10
-Cost         : 20                                      Protocol     : OSPF
-RelayNextHop : fe80::5054:ff:fe56:0                    Flags        : D
-Interface    : Ethernet0                               VPN-Instance : default
+Destination  : 2001:db8:1::1                            PrefixLength : 128
+NextHop      : fe80::5054:ff:fe42:1000                  Preference   : 10
+Cost         : 1                                        Protocol     : OSPF
+RelayNextHop : fe80::5054:ff:fe42:1000                  Flags        : D
+Interface    : GE0/0/1                                  VPN-Instance : default
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping ipv6 -c 3 2001:db8:1::1
 PING 2001:db8:1::1 (2001:db8:1::1) 56 data bytes
-64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=1.14 ms
-64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.724 ms
-64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=0.713 ms
+64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=1.16 ms
+64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.526 ms
+64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=0.721 ms
 
 --- 2001:db8:1::1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2009ms
-rtt min/avg/max/mdev = 0.713/0.858/1.137/0.197 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2014ms
+rtt min/avg/max/mdev = 0.526/0.803/1.164/0.266 ms
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ospfv3 1 routing
 OSPFv3 Process (1) Routing Table
 Destination/Prefix                          Type         NextHop                                  Interface
-2001:db8:1::1/128                           IA           fe80::5054:ff:fe56:0                     Ethernet0
+2001:db8:1::1/128                           IA           fe80::5054:ff:fe42:1000                  GE0/0/1
 2001:db8:2::1/128                           IA           ::                                       LoopBack0
-2001:db8:12::/64                            IA           ::                                       Ethernet0
+2001:db8:12::/64                            IA           ::                                       GE0/0/1
 Total Routes: 3
 </pre></div>
 </div>

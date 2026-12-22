@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3283,11 +3283,11 @@
 <span id="id2"></span><h2>配置与验证<a class="headerlink" href="#section-operator-08-network-services-dhcpv6-server-3" title="Link to this heading"></a></h2>
 <section id="section-operator-08-network-services-dhcpv6-server-4">
 <span id="id3"></span><h3>拓扑<a class="headerlink" href="#section-operator-08-network-services-dhcpv6-server-4" title="Link to this heading"></a></h3>
-<p><img alt="R1 和 R2 通过 Ethernet0 直连，由 R1 分配 IPv6 地址" src="../../../_images/direct.svg" /></p>
+<p><img alt="R1 和 R2 通过 GE0/0/1 直连，由 R1 分配 IPv6 地址" src="../../../_images/direct.svg" /></p>
 </section>
 <section id="case-conditions-08-network-services-dhcpv6-server">
 <span id="id4"></span><h3>配置条件<a class="headerlink" href="#case-conditions-08-network-services-dhcpv6-server" title="Link to this heading"></a></h3>
-<p>R1 和 R2 的 Ethernet0 均为三层口。R1 使用 <code class="docutils literal notranslate"><span class="pre">2001:db8:252:10::1/120</span></code>，R2 从 R1 获得 IA_NA 地址。本例使用静态链路路由验证连通性。实际网络也可通过 <a class="reference internal" href="../../04-ip-routing/ipv6-router-advertisement/"><span class="std std-doc">RA</span></a> 提供链路信息和默认路由。</p>
+<p>R1 和 R2 的 GE0/0/1 均为三层口。R1 使用 <code class="docutils literal notranslate"><span class="pre">2001:db8:252:10::1/120</span></code>，R2 从 R1 获得 IA_NA 地址。本例使用静态链路路由验证连通性。实际网络也可通过 <a class="reference internal" href="../../04-ip-routing/ipv6-router-advertisement/"><span class="std std-doc">RA</span></a> 提供链路信息和默认路由。</p>
 </section>
 <section id="section-operator-08-network-services-dhcpv6-server-5">
 <span id="id5"></span><h3>配置步骤<a class="headerlink" href="#section-operator-08-network-services-dhcpv6-server-5" title="Link to this heading"></a></h3>
@@ -3298,7 +3298,7 @@ dhcpv6 pool LAN6
  address prefix 2001:db8:252:10::/120 life-time 3600 1800
  excluded-address 2001:db8:252:10::1
 #
-interface Ethernet 0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:252:10::1 120
  dhcpv6 server LAN6
@@ -3311,11 +3311,11 @@ return
 </pre></div>
 </div>
 <p>在 R2 申请租约。DHCPv6 分配的是单个地址，本例加一条到该链路前缀的直连静态路由。</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet 0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  ipv6 address auto dhcp
 #
-ipv6 route-static 2001:db8:252:10:: 120 Ethernet 0
+ipv6 route-static 2001:db8:252:10:: 120 GE0/0/1
 #
 return
 </pre></div>
@@ -3334,7 +3334,7 @@ display ipv6 pool name LAN6 all
 </pre></div>
 </div>
 <p>在 R2 核对客户端地址和业务可达性。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcpv6 client interface Ethernet 0
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcpv6 client interface GE0/0/1
 display ipv6 interface brief
 ping ipv6 2001:db8:252:10::1
 </pre></div>
@@ -3354,6 +3354,8 @@ ping ipv6 2001:db8:252:10::1
 </section>
 <section id="section-operator-08-network-services-dhcpv6-server-6">
 <span id="id9"></span><h2>注意事项<a class="headerlink" href="#section-operator-08-network-services-dhcpv6-server-6" title="Link to this heading"></a></h2>
+<p>在接口视图执行 <code class="docutils literal notranslate"><span class="pre">shutdown</span></code> 并提交后，服务器保留子网和租约，暂停该接口的监听。同一实例的其他接口继续服务。最后一个监听接口关闭后，实例停止运行，租约文件仍保留。</p>
+<p>回到系统视图，执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dhcp</span> <span class="pre">service</span> <span class="pre">verbose</span></code>。在 <code class="docutils literal notranslate"><span class="pre">Waiting</span> <span class="pre">for</span> <span class="pre">interface</span></code> 下核对等待启用的接口。在接口视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">shutdown</span></code> 并提交，接口就绪后系统自动恢复监听。重新查询服务状态，并在客户端确认地址分配。</p>
 <p>首选期不应超过有效期。IPv6 默认网关另用 RA 或静态配置。撤销时先移除接口下的 <code class="docutils literal notranslate"><span class="pre">dhcpv6</span> <span class="pre">server</span> <span class="pre">LAN6</span></code> 绑定，再删除已无其他引用的地址池。在客户端撤销自动地址和本例的静态路由，提交后复查客户端地址。</p>
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-08-network-services-dhcpv6-server">配置准备</a></p>

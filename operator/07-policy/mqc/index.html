@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3282,7 +3282,7 @@
 <span id="id2"></span><h2>配置与验证<a class="headerlink" href="#section-operator-07-policy-mqc-3" title="Link to this heading"></a></h2>
 <section id="case-conditions-07-policy-mqc">
 <span id="id3"></span><h3>配置条件<a class="headerlink" href="#case-conditions-07-policy-mqc" title="Link to this heading"></a></h3>
-<p>根据业务选择分类条件、动作和应用位置。只有跨 VPN 案例需要 BLUE；普通分类、CAR 和重标记不需要额外创建 VPN。完整案例均给出两端地址、接口配置与验证结果。</p>
+<p>在 VPP 转发的业务接口上，按方向选择分类条件和动作。只有跨 VPN 案例需要 BLUE；普通分类、CAR 和重标记不需要额外创建 VPN。完整案例均给出两端地址、接口配置与验证结果。</p>
 <p><a class="reference internal" href="../../../examples/07-policy-mqc/"><span class="std std-doc">查看配置案例</span></a>：拓扑、完整配置、Display 实测结果与撤销步骤。</p>
 <div class="toctree-wrapper compound">
 <ul>
@@ -3299,15 +3299,16 @@
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display traffic classifier user-defined WEB-CLASS
 display traffic behavior user-defined WEB-BEHAVIOR
 display traffic policy user-defined WEB-POLICY
+display traffic-policy applied-record
 </pre></div>
 </div>
-<p>检查分类条件、动作及绑定。让命中和未命中的业务分别通过设备，检查出口和限速效果。</p>
+<p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">traffic-policy</span> <span class="pre">applied-record</span></code> 核对策略实际挂载的接口、方向和命中计数。分别发送匹配和不匹配的流量，检查出口、报文标记或限速效果。重建子接口或重启设备后，按接口名称重新核对挂载。撤销策略后，确认相应方向的记录已消失。</p>
 <p><span id="observed"></span></p>
-<p>实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。</p>
 </section>
 <section id="recorded-result-07-policy-mqc">
 <span id="id5"></span><h3>运行查询实测节选<a class="headerlink" href="#recorded-result-07-policy-mqc" title="Link to this heading"></a></h3>
 <p>示例设备实际配置的流策略名为 P123-PBR。下列回显用于核对策略关联的分类器和行为。</p>
+<p>本页实测节选保留旧版端口名。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display traffic policy user-defined P123-PBR
 User Defined Traffic Policy Information:
     Policy: P123-PBR

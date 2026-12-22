@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3302,7 +3302,7 @@
 </tr>
 </tbody>
 </table>
-<p>双栈管理 SSH 的完整配置与查询入口保留在 <a class="reference internal" href="../"><span class="std std-doc">专题概览</span></a>，三端组网与真实回显见 <a class="reference internal" href="../cases/dual-stack-input/"><span class="std std-doc">本机访问控制案例</span></a>。两套案例的地址、规则名和采样不混用。</p>
+<p>双栈管理 SSH 的完整配置与查询入口保留在 <a class="reference internal" href="../"><span class="std std-doc">专题概览</span></a>，三端组网与真实回显见 <a class="reference internal" href="../cases/dual-stack-input/"><span class="std std-doc">本机访问控制案例</span></a>。</p>
 <p>配置显示时，链级的 <code class="docutils literal notranslate"><span class="pre">default-action</span> <span class="pre">drop</span></code>、<code class="docutils literal notranslate"><span class="pre">default-action</span> <span class="pre">conntrack</span> <span class="pre">permit</span></code> 位于该链的编号规则之前。配置排版不改变报文匹配顺序：连接状态放行在编号规则前执行，普通默认动作在所有规则未命中时生效。</p>
 </section>
 <section id="control-plane-policy-packet-match">
@@ -3336,9 +3336,22 @@
 </table>
 <p>地址可写为主机地址、CIDR 或地址加前缀长度。IPv4 也支持地址加点分掩码。规则只查询同地址族的地址集，集合名称保留大小写。匹配多个连续端口时，规则中的端口和端口集中的成员都写成 <code class="docutils literal notranslate"><span class="pre">LOW-HIGH</span></code>，包括两端，例如 <code class="docutils literal notranslate"><span class="pre">destination</span> <span class="pre">port</span> <span class="pre">2222-2224</span></code>。</p>
 <p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">this</span></code>、规则查询、当前配置和保存的 CFG 都用单个地址回显主机，用 <code class="docutils literal notranslate"><span class="pre">ADDRESS</span> <span class="pre">LENGTH</span></code> 回显网段，用 <code class="docutils literal notranslate"><span class="pre">LOW-HIGH</span></code> 回显端口区间。规则视图中的 <code class="docutils literal notranslate"><span class="pre">undo</span></code> 需要带完整条件，例如 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">address</span> <span class="pre">192.0.2.0</span> <span class="pre">24</span></code> 或 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">source</span> <span class="pre">address-set</span> <span class="pre">not</span> <span class="pre">name</span> <span class="pre">MANAGEMENT</span></code>。</p>
-</section>
 <section id="id4">
-<h2>查询与撤销<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<h3>接口与接口集<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>规则中的 <code class="docutils literal notranslate"><span class="pre">interface</span> <span class="pre">GE0/0/1</span></code> 使用受管接口名。设备按当前映射匹配 Linux 侧接口。若要直接匹配 Linux 网卡名，在支持接口条件的规则中使用 <code class="docutils literal notranslate"><span class="pre">interface</span> <span class="pre">linux</span> <span class="pre">docker0</span></code>。名称合法但接口尚不存在时，设备会提示，配置仍可保留。接口出现后再用实际报文检查命中情况。</p>
+<p>系统视图下也可以创建同时包含两种接口的集合。</p>
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>control-plane interface-set name ACCESS
+ interface GE0/0/1
+ interface linux docker0
+#
+return
+</pre></div>
+</div>
+<p>删除指定成员时保留原来的限定词，例如在集合视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">interface</span> <span class="pre">linux</span> <span class="pre">docker0</span></code>。引用 Linux 接口不会创建或管理该网桥。</p>
+</section>
+</section>
+<section id="id5">
+<h2>查询与撤销<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display control-plane policy
 display control-plane policy ip chain input rule 10
 display control-plane policy statistics
@@ -3354,8 +3367,11 @@ display control-plane policy statistics
     <ul>
 <li><a class="reference internal" href="#">地址集、端口集与策略配置</a><ul>
 <li><a class="reference internal" href="#id2">配置次序</a></li>
-<li><a class="reference internal" href="#control-plane-policy-packet-match">源和目的匹配</a></li>
-<li><a class="reference internal" href="#id4">查询与撤销</a></li>
+<li><a class="reference internal" href="#control-plane-policy-packet-match">源和目的匹配</a><ul>
+<li><a class="reference internal" href="#id4">接口与接口集</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">查询与撤销</a></li>
 </ul>
 </li>
 </ul>

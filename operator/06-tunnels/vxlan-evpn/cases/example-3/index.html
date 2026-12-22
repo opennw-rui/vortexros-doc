@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,7 +3274,7 @@
 <h1>普通 VLAN 与BD 并存、隔离及恢复<a class="headerlink" href="#vlan-bd" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="三台 PE、两个业务桥域与独立客户终端" src="../../../../../_images/example-35.svg" /></p>
+<p><img alt="三台 PE、两个业务桥域与独立客户终端" src="../../../../../_images/example-31.svg" /></p>
 <p>P1、P3 经 P2 互联，三个 LoopBack0 的 VTEP 地址为10.255.0.1、.2、.3。VNI65010对应BD65536，VNI65020对应BD65537；普通 VLAN101/102及VNI5010/5020同时保留。BD65536/65537直接关联业务口，不使用 <code class="docutils literal notranslate"><span class="pre">l2</span> <span class="pre">binding</span> <span class="pre">vlan</span></code>，也不借用普通 VID 编码桥域。</p>
 <table class="docutils align-default">
 <thead>
@@ -3286,27 +3286,27 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>BD65536 / VNI65010</p></td>
-<td><p>Ethernet7</p></td>
-<td><p>Ethernet4</p></td>
+<td><p>GE0/0/8</p></td>
+<td><p>GE0/0/5</p></td>
 <td><p>198.19.43.11、.33；2001:db8:43::11、::33</p></td>
 </tr>
 <tr class="row-odd"><td><p>BD65537 / VNI65020</p></td>
-<td><p>Ethernet8</p></td>
-<td><p>Ethernet5</p></td>
+<td><p>GE0/0/9</p></td>
+<td><p>GE0/0/6</p></td>
 <td><p>同上，使用另一对独立终端</p></td>
 </tr>
 <tr class="row-even"><td><p>普通 VLAN101/102</p></td>
-<td><p>Ethernet6</p></td>
-<td><p>Ethernet3</p></td>
+<td><p>GE0/0/7</p></td>
+<td><p>GE0/0/4</p></td>
 <td><p>保留普通 VLAN 接入，按各自 VLAN 的地址规划</p></td>
 </tr>
 </tbody>
 </table>
-<p>两个桥域使用独立终端，允许地址重叠；不能把重叠网段放在同一终端的同一路由表中再用路由选出口。P2另外以Ethernet7接入BD65536，可作为第三站点的组播订阅端。</p>
+<p>两个桥域使用独立终端，允许地址重叠；不能把重叠网段放在同一终端的同一路由表中再用路由选出口。P2另外以GE0/0/8接入BD65536，可作为第三站点的组播订阅端。</p>
 </section>
 <section id="pe">
 <h2>三台 PE 的完整配置<a class="headerlink" href="#pe" title="Link to this heading"></a></h2>
-<p>先按图准备接口并激活数据面。分别在各设备的系统视图输入对应配置并提交，用 <code class="docutils literal notranslate"><span class="pre">return</span></code> 返回用户视图，验证后执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。下面的接口名与图中的 EthernetX 对应。</p>
+<p>先按图准备接口并激活数据面。分别在各设备的系统视图输入对应配置并提交，用 <code class="docutils literal notranslate"><span class="pre">return</span></code> 返回用户视图，验证后执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。</p>
 <p><strong>P1</strong></p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>#
 sysname P1
@@ -3347,30 +3347,30 @@ bridge-domain 65537
   vpn-target 65000:65020 export-extcommunity
   vpn-target 65000:65020 import-extcommunity
 #
-interface Ethernet4
+interface GE0/0/5
 #
-interface Ethernet5
+interface GE0/0/6
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.201.12.1 255.255.255.0
 #
-interface Ethernet6
+interface GE0/0/7
  portswitch
  port link-type trunk
  port trunk pvid vlan 101
  port trunk allow-pass vlan 101 to 102
 #
-interface Ethernet7
+interface GE0/0/8
  bridge-domain 65536
 #
-interface Ethernet8
+interface GE0/0/9
  bridge-domain 65537
 #
-interface Ethernet1
+interface GE0/0/2
 #
-interface Ethernet2
+interface GE0/0/3
 #
-interface Ethernet3
+interface GE0/0/4
 #
 interface LoopBack0
  ip address 10.255.0.1 255.255.255.255
@@ -3418,24 +3418,24 @@ bridge-domain 65536
   vpn-target 65000:65010 export-extcommunity
   vpn-target 65000:65010 import-extcommunity
 #
-interface Ethernet4
+interface GE0/0/5
 #
-interface Ethernet5
+interface GE0/0/6
 #
-interface Ethernet6
+interface GE0/0/7
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.201.12.2 255.255.255.0
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 10.201.23.2 255.255.255.0
 #
-interface Ethernet7
+interface GE0/0/8
  bridge-domain 65536
 #
-interface Ethernet2
+interface GE0/0/3
 #
-interface Ethernet3
+interface GE0/0/4
 #
 interface LoopBack0
  ip address 10.255.0.2 255.255.255.255
@@ -3503,24 +3503,24 @@ bridge-domain 65537
   vpn-target 65000:65020 export-extcommunity
   vpn-target 65000:65020 import-extcommunity
 #
-interface Ethernet2
+interface GE0/0/3
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.201.23.3 255.255.255.0
 #
-interface Ethernet3
+interface GE0/0/4
  portswitch
  port link-type trunk
  port trunk pvid vlan 101
  port trunk allow-pass vlan 101 to 102
 #
-interface Ethernet4
+interface GE0/0/5
  bridge-domain 65536
 #
-interface Ethernet5
+interface GE0/0/6
  bridge-domain 65537
 #
-interface Ethernet1
+interface GE0/0/2
 #
 interface LoopBack0
  ip address 10.255.0.3 255.255.255.255
@@ -3554,7 +3554,7 @@ return
 </section>
 <section id="id2">
 <h2>客户终端<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>每个业务域分别使用两台终端，终端Ethernet0直接接上表对应业务口。左端与右端分别执行：</p>
+<p>每个业务域分别使用两台终端，终端的 Ethernet0 直接接上表对应业务口。左端与右端分别执行：</p>
 <p><strong>PC-A1、PC-A2（各自在独立设备上）</strong></p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">198</span>.19.43.11/24<span class="w"> </span>dev<span class="w"> </span>Ethernet0
 sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">2001</span>:db8:43::11/64<span class="w"> </span>dev<span class="w"> </span>Ethernet0
@@ -3567,11 +3567,12 @@ sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>
 sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>Ethernet0<span class="w"> </span>up
 </pre></div>
 </div>
-<p>从左端执行 <code class="docutils literal notranslate"><span class="pre">ping</span> <span class="pre">198.19.43.33</span></code>、<code class="docutils literal notranslate"><span class="pre">ping</span> <span class="pre">-6</span> <span class="pre">2001:db8:43::33</span></code>；从右端探测 .11、::11。此处为同域二层通信，不需要默认路由。</p>
+<p>在左侧 Linux 终端执行 <code class="docutils literal notranslate"><span class="pre">ping</span> <span class="pre">198.19.43.33</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ping</span> <span class="pre">-6</span> <span class="pre">2001:db8:43::33</span></code>，在右侧终端反向探测 198.19.43.11 和 2001:db8:43::11。此处为同域二层通信，不需要默认路由。</p>
 </section>
 <section id="display">
 <h2>Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下是当前版本在完成学习、撤销和恢复后采集的结果。物理端口名按同一映射整理，MAC、远端VTEP和表项保留实测值。</p>
+<p>本例的历史回显中，<code class="docutils literal notranslate"><span class="pre">Ethernet7</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/8</span></code>，<code class="docutils literal notranslate"><span class="pre">Ethernet8</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/9</span></code>。</p>
+<p>以下分别列出学习、撤销和恢复后的 MAC 表项和远端 VTEP。</p>
 <p><strong>P1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display bridge-domain 65536
 Forwarding      : on    Unknown unicast flood : off    Learning      : on

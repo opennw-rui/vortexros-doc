@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3275,12 +3275,12 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="RIP 与 RIPng 双栈引入策略拓扑" src="../../../../../_images/redistribution-policy.svg" /></p>
-<p>R1 与 R2 的 Ethernet0 直接相连。R2 有两个双栈 LoopBack，策略最初只允许第一个前缀进入 RIP/RIPng 通告。接口已就绪，两端属于同一公共路由实例；本案例不使用 VPN 实例。</p>
+<p>R1 与 R2 的 GE0/0/1 直接相连。R2 有两个双栈 LoopBack，策略最初只允许第一个前缀进入 RIP/RIPng 通告。接口已就绪，两端属于同一公共路由实例；本案例不使用 VPN 实例。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>设备</p></th>
-<th class="head"><p>Ethernet0 IPv4</p></th>
-<th class="head"><p>Ethernet0 IPv6</p></th>
+<th class="head"><p>GE0/0/1 IPv4</p></th>
+<th class="head"><p>GE0/0/1 IPv6</p></th>
 <th class="head"><p>业务前缀</p></th>
 </tr>
 </thead>
@@ -3303,7 +3303,7 @@
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>分别加载并提交以下 CFG；<code class="docutils literal notranslate"><span class="pre">#</span></code> 是配置分节符。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 198.18.220.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::1 64
@@ -3328,7 +3328,7 @@ route-policy RIP_RED4 permit node 10
 route-policy RIP_RED6 permit node 10
  if-match ipv6 address prefix-list RIP6
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.254 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::fe 64
@@ -3366,6 +3366,7 @@ Destination/Mask                            Cost  NextHop                       
 Total Routes: 1
 </pre></div>
 </div>
+<p>本例的历史回显中，<code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/1</span></code>。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ripng 1 route
 RIPng Process 1 Routing Table
 Destination/Mask                            Cost  NextHop                                  Interface/Source       Tag  TimeLeft
@@ -3409,7 +3410,7 @@ route-policy RIP_RED4 permit node 10
 route-policy RIP_RED6 permit node 10
  if-match ipv6 address prefix-list RIP6
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.254 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::fe 64

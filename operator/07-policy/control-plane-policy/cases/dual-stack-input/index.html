@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,17 +3274,17 @@
 <section id="id2">
 <h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p><img alt="客户端、R1 与服务器的设备互联" src="../../../../../_images/dual-stack-input.svg" /></p>
-<p>客户端通过 R1 Ethernet0 访问 Ethernet1 后面的服务器。R1 已完成数据面激活，使用独立 Console 配置。两端 Linux 终端的网卡名为 Ethernet0；实际系统的名称不同时相应替换。需要吞吐或 TCP 握手验证时，两端提前安装 iperf3，服务器安装 tcpdump。</p>
+<p>客户端通过 R1 GE0/0/1 访问 GE0/0/2 后面的服务器。R1 已完成数据面激活，使用独立 Console 配置。两端 Linux 终端的网卡名为 Ethernet0；实际系统的名称不同时相应替换。需要吞吐或 TCP 握手验证时，两端提前安装 iperf3，服务器安装 tcpdump。</p>
 </section>
 <section id="id3">
 <h2>完整配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p><strong>R1</strong>，在系统视图录入，最后 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>：</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  ip address 192.0.2.1 255.255.255.0
  ipv6 address 2001:db8:10::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ip address 198.51.100.1 255.255.255.0
  ipv6 address 2001:db8:20::1 64
@@ -3333,15 +3333,21 @@ ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><s
 </section>
 <section id="display">
 <h2>Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下节选对应当前版本的本页配置。</p>
+<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">control-plane</span> <span class="pre">policy</span></code> 在 <code class="docutils literal notranslate"><span class="pre">Default</span></code> 后列出 <code class="docutils literal notranslate"><span class="pre">Conntrack</span></code>。<code class="docutils literal notranslate"><span class="pre">Enabled</span></code> 表示链首允许已建立连接及其相关流量，<code class="docutils literal notranslate"><span class="pre">-</span></code> 表示该链不适用。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display control-plane policy
-Family   Chain     Status        Default      Rules Statistics
-IPv4     input     Active        Permit           1          1
-IPv4     forward   Inactive      Permit           0          0
-IPv4     output    Inactive      Permit           0          0
-IPv6     input     Active        Permit           1          1
-IPv6     forward   Inactive      Permit           0          0
-IPv6     output    Inactive      Permit           0          0
+Family   Chain        Status        Default         Conntrack     Rules Statistics
+IPv4     input        Active        Permit          Disabled          1          1
+IPv4     forward      Inactive      Permit          Disabled          0          0
+IPv4     output       Inactive      Permit          Disabled          0          0
+IPv4     prerouting   Inactive      No translation  -                 0          0
+IPv4     postrouting  Inactive      No translation  -                 0          0
+IPv6     input        Active        Permit          Disabled          1          1
+IPv6     forward      Inactive      Permit          Disabled          0          0
+IPv6     output       Inactive      Permit          Disabled          0          0
+IPv6     prerouting   Inactive      No translation  -                 0          0
+IPv6     postrouting  Inactive      No translation  -                 0          0
+Link     ingress      Inactive      Permit          -                 0          0
+Link     egress       Inactive      Permit          -                 0          0
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display control-plane policy ip statistics chain input rule 10

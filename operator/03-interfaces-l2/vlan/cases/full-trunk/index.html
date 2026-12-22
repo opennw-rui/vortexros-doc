@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3275,7 +3275,7 @@
 <p>此案例用于核对 Trunk 批量配置、保存回放和高、低 VID 转发。请在独立测试设备或维护窗口执行。</p>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="两个标签端点通过 R1 的 Ethernet0、Ethernet1 互连" src="../../../../../_images/full-trunk.svg" /></p>
+<p><img alt="两个标签端点通过 R1 的 GE0/0/1、GE0/0/2 互连" src="../../../../../_images/full-trunk.svg" /></p>
 <p>终端 A 和终端 B 各连接一条 Trunk。两端均能发送和接收 802.1Q 帧，分别建立 VID 2 与 4094 的测试子接口。</p>
 <table class="docutils align-default">
 <thead>
@@ -3306,12 +3306,12 @@
 </pre></div>
 </div>
 <p>再从系统视图配置两条 Trunk。</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet 0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">portswitch</span>
 <span class="w"> </span><span class="na">port link-type trunk</span>
 <span class="w"> </span><span class="na">port trunk allow-pass vlan all</span>
 <span class="c1">#</span>
-<span class="na">interface Ethernet 1</span>
+<span class="na">interface GE0/0/2</span>
 <span class="w"> </span><span class="na">portswitch</span>
 <span class="w"> </span><span class="na">port link-type trunk</span>
 <span class="w"> </span><span class="na">port trunk allow-pass vlan all</span>
@@ -3355,23 +3355,26 @@ display vlan 2
 display vlan 4094
 </pre></div>
 </div>
-<p>签名开发镜像的实测节选如下。<code class="docutils literal notranslate"><span class="pre">TG</span></code> 表示出端带标签，<code class="docutils literal notranslate"><span class="pre">U</span></code> 表示端口 Up。列表中第二个端口沿用同一标签类型。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display vlan 4094
-VID     Type      Status    MAC-LRN    Description      Ports
--------------------------------------------------------------------------------------
-4094    common    enable    enable     VLAN 4094        TG:Ethernet0(U)  Ethernet1(U)
--------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------
+U: Up;         D: Down;         TG: Tagged;         UT: Untagged;         ST: VLAN Stacking;
+--------------------------------------------------------------------------------------------
+
+VID     Statistics    Description      Ports
+--------------------------------------------------------------------------------------------
+4094    disable       VLAN 4094        TG:GE0/0/1(U)  GE0/0/2(U)
+--------------------------------------------------------------------------------------------
 </pre></div>
 </div>
-<p>从两个终端分别对同 VLAN 的地址发起 Ping。该拓扑实测两个 VID 每方向均收到 2/2 回应。确认结果后执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。在维护窗口重启后，再次查询成员并测试两个 VID。</p>
+<p>从两个终端分别对同 VLAN 的地址发起 Ping。两个 VID 均从 A 到 B 收到 3/3 应答，从 B 到 A 收到 2/2 应答。确认结果后执行 <code class="docutils literal notranslate"><span class="pre">save</span></code>。在维护窗口重启后，再次查询成员并测试两个 VID。</p>
 </section>
 <section id="id5">
 <h2>撤销和复查<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <p>先清除两端口的放行列表，再删除这次用于实验的 VLAN 2–4094。若同一设备上的其他业务也使用这些 VLAN，只撤除本案例的 Trunk 放行，保留相关 VLAN。</p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet 0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">undo port trunk allow-pass vlan all</span>
 <span class="c1">#</span>
-<span class="na">interface Ethernet 1</span>
+<span class="na">interface GE0/0/2</span>
 <span class="w"> </span><span class="na">undo port trunk allow-pass vlan all</span>
 <span class="c1">#</span>
 <span class="na">undo vlan batch 2 to 4094</span>

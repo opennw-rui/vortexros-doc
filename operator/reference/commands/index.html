@@ -565,7 +565,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1982,7 +1982,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3269,7 +3269,7 @@
   <section id="vortexros">
 <h1>VortexROS 全命令参考<a class="headerlink" href="#vortexros" title="Link to this heading"></a></h1>
 <p>本页列出当前版本实际提供的CLI。每条命令路径只出现一次；同一命令在不同视图中的合法写法会合并展示。配置命令先保存在当前登录会话中，执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code> 成功后生效；显示命令不会改变设备配置。</p>
-<p>本参考包含 <strong>1276</strong> 条规范命令路径。</p>
+<p>本参考包含 <strong>1287</strong> 条规范命令路径。</p>
 <section id="id1">
 <h2>阅读说明<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -3290,6 +3290,20 @@
 <li><p>CLI 帮助：validate and apply the current session configuration</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>commit
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="commit-check">
+<h3><code class="docutils literal notranslate"><span class="pre">commit</span> <span class="pre">check</span></code><a class="headerlink" href="#commit-check" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：即时运维命令</p></li>
+<li><p>执行效果：立即执行受权限控制的运维动作，不写入配置。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
+<li><p>CLI 帮助：validate the merged candidate without applying or saving it</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>commit check
 </pre></div>
 </div>
 </li>
@@ -4096,6 +4110,20 @@
 </li>
 </ul>
 </section>
+<section id="screen-length">
+<h3><code class="docutils literal notranslate"><span class="pre">screen-length</span></code><a class="headerlink" href="#screen-length" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">ui-console0</span></code>、<code class="docutils literal notranslate"><span class="pre">ui-vty</span></code></p></li>
+<li><p>CLI 帮助：Set initial terminal output policy</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>screen-length LINES
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="ssh-server-port">
 <h3><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">server</span> <span class="pre">port</span></code><a class="headerlink" href="#ssh-server-port" title="Link to this heading"></a></h3>
 <ul>
@@ -4161,6 +4189,20 @@
 <li><p>CLI 帮助：Control live logs on this terminal</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>terminal monitor
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="terminal-monitor-default">
+<h3><code class="docutils literal notranslate"><span class="pre">terminal</span> <span class="pre">monitor</span> <span class="pre">default</span></code><a class="headerlink" href="#terminal-monitor-default" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">ui-console0</span></code>、<code class="docutils literal notranslate"><span class="pre">ui-vty</span></code></p></li>
+<li><p>CLI 帮助：Set initial terminal output policy</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>terminal monitor default {enable | disable}
 </pre></div>
 </div>
 </li>
@@ -4348,6 +4390,20 @@
 </li>
 </ul>
 </section>
+<section id="undo-screen-length">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">screen-length</span></code><a class="headerlink" href="#undo-screen-length" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">ui-console0</span></code>、<code class="docutils literal notranslate"><span class="pre">ui-vty</span></code></p></li>
+<li><p>CLI 帮助：Set initial terminal output policy</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo screen-length
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-ssh-server-port">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ssh</span> <span class="pre">server</span> <span class="pre">port</span></code><a class="headerlink" href="#undo-ssh-server-port" title="Link to this heading"></a></h3>
 <ul>
@@ -4413,6 +4469,20 @@
 <li><p>CLI 帮助：Control live logs on this terminal</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo terminal monitor
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-terminal-monitor-default">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">terminal</span> <span class="pre">monitor</span> <span class="pre">default</span></code><a class="headerlink" href="#undo-terminal-monitor-default" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">ui-console0</span></code>、<code class="docutils literal notranslate"><span class="pre">ui-vty</span></code></p></li>
+<li><p>CLI 帮助：Set initial terminal output policy</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo terminal monitor default
 </pre></div>
 </div>
 </li>
@@ -4777,7 +4847,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">dataplane</span></code></p></li>
 <li><p>CLI 帮助：Assign a physical PCI port to an Ethernet interface</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>device { PCI-BDF name Ethernet NUMBER | name IFNAME }
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>device { PCI-BDF name PORT-NAME | name IFNAME }
 </pre></div>
 </div>
 </li>
@@ -5127,7 +5197,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：Display active dataplane resources</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display dataplane [verbose|interfaces [topological]|cpu [topological]|memory|iommu|tables]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display dataplane [verbose|interface mapping|interfaces [topological]|cpu [topological]|memory|iommu|tables]
 </pre></div>
 </div>
 </li>
@@ -5141,7 +5211,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：display aggregate interface state</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display eth-trunk [INTEGER&lt;0-9&gt;]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display eth-trunk [INTEGER&lt;0-99&gt;]
 </pre></div>
 </div>
 </li>
@@ -5295,7 +5365,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：display the MAC address table</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display mac-address [MAC | vlan VLAN-ID | bridge-domain BD | interface IF | static | dynamic]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display mac-address [MAC | vlan VLAN-ID | bridge-domain BD | interface IF [static | dynamic] | static | dynamic] [verbose]
 </pre></div>
 </div>
 </li>
@@ -5393,7 +5463,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
 <li><p>CLI 帮助：join an aggregate interface</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>eth-trunk INTEGER&lt;0-9&gt;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>eth-trunk INTEGER&lt;0-99&gt;
 </pre></div>
 </div>
 </li>
@@ -5545,15 +5615,15 @@
 </li>
 </ul>
 </section>
-<section id="ip-binding-vpn-instance">
-<h3><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">binding</span> <span class="pre">vpn-instance</span></code><a class="headerlink" href="#ip-binding-vpn-instance" title="Link to this heading"></a></h3>
+<section id="ip-bind-vpn">
+<h3><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">bind</span> <span class="pre">vpn</span></code><a class="headerlink" href="#ip-bind-vpn" title="Link to this heading"></a></h3>
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
 <li><p>CLI 帮助：bind the interface to a VPN instance</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ip binding vpn-instance NAME
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ip bind vpn NAME
 </pre></div>
 </div>
 </li>
@@ -5778,20 +5848,6 @@
 <li><p>CLI 帮助：configure a prefix advertised in RA</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ipv6 nd ra prefix IP PREFIXLEN VALID PREFERRED [no-autoconfig] [off-link]
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="ipv6-route-static-group-name">
-<h3><code class="docutils literal notranslate"><span class="pre">ipv6</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">name</span></code><a class="headerlink" href="#ipv6-route-static-group-name" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code>（也可从其他配置视图直接调用）</p></li>
-<li><p>CLI 帮助：enter an IPv6 static route group</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ipv6 route-static group name GROUP
 </pre></div>
 </div>
 </li>
@@ -6055,7 +6111,7 @@
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
-<li><p>CLI 帮助：create a same-name Linux control-plane interface mapping</p></li>
+<li><p>CLI 帮助：create the Linux control-plane interface mapping</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>lcp host HOST-IF [tap|tun]
 </pre></div>
@@ -6072,6 +6128,34 @@
 <li><p>CLI 帮助：enable LLDP on this physical interface</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>lldp enable
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="log-threshold-input-rate">
+<h3><code class="docutils literal notranslate"><span class="pre">log-threshold</span> <span class="pre">input-rate</span></code><a class="headerlink" href="#log-threshold-input-rate" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Set or reset the bandwidth alarm threshold</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>log-threshold input-rate HIGH resume-rate LOW
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="log-threshold-output-rate">
+<h3><code class="docutils literal notranslate"><span class="pre">log-threshold</span> <span class="pre">output-rate</span></code><a class="headerlink" href="#log-threshold-output-rate" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Set or reset the bandwidth alarm threshold</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>log-threshold output-rate HIGH resume-rate LOW
 </pre></div>
 </div>
 </li>
@@ -7002,9 +7086,9 @@
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code>（也可从其他配置视图直接调用）</p></li>
-<li><p>CLI 帮助：enter an IPv4 static route group</p></li>
+<li><p>CLI 帮助：Enter an IPv4 or IPv6 static route group</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>route-static group name GROUP
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>route-static group [ipv6] GROUP
 </pre></div>
 </div>
 </li>
@@ -7758,7 +7842,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
 <li><p>CLI 帮助：leave the aggregate interface</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo eth-trunk [INTEGER&lt;0-9&gt;]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo eth-trunk [INTEGER&lt;0-99&gt;]
 </pre></div>
 </div>
 </li>
@@ -7862,15 +7946,15 @@
 </li>
 </ul>
 </section>
-<section id="undo-ip-binding-vpn-instance">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">binding</span> <span class="pre">vpn-instance</span></code><a class="headerlink" href="#undo-ip-binding-vpn-instance" title="Link to this heading"></a></h3>
+<section id="undo-ip-bind-vpn">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">bind</span> <span class="pre">vpn</span></code><a class="headerlink" href="#undo-ip-bind-vpn" title="Link to this heading"></a></h3>
 <ul>
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
 <li><p>CLI 帮助：unbind the interface from a VPN instance</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ip binding vpn-instance
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ip bind vpn NAME
 </pre></div>
 </div>
 </li>
@@ -8081,20 +8165,6 @@
 <li><p>CLI 帮助：remove an advertised prefix or all explicit RA prefixes</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ipv6 nd ra prefix [IP PREFIXLEN]
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
-<section id="undo-ipv6-route-static-group-name">
-<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ipv6</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">name</span></code><a class="headerlink" href="#undo-ipv6-route-static-group-name" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：配置命令</p></li>
-<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code>（也可从其他配置视图直接调用）</p></li>
-<li><p>CLI 帮助：delete an IPv6 static route group</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ipv6 route-static group name GROUP
 </pre></div>
 </div>
 </li>
@@ -8361,6 +8431,34 @@
 <li><p>CLI 帮助：disable LLDP on this physical interface</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo lldp enable
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-log-threshold-input-rate">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">log-threshold</span> <span class="pre">input-rate</span></code><a class="headerlink" href="#undo-log-threshold-input-rate" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Set or reset the bandwidth alarm threshold</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo log-threshold input-rate
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-log-threshold-output-rate">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">log-threshold</span> <span class="pre">output-rate</span></code><a class="headerlink" href="#undo-log-threshold-output-rate" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">接口视图</span></code></p></li>
+<li><p>CLI 帮助：Set or reset the bandwidth alarm threshold</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo log-threshold output-rate
 </pre></div>
 </div>
 </li>
@@ -9176,9 +9274,9 @@
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">系统视图</span></code>（也可从其他配置视图直接调用）</p></li>
-<li><p>CLI 帮助：delete an IPv4 static route group</p></li>
+<li><p>CLI 帮助：Delete an IPv4 or IPv6 static route group</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo route-static group name GROUP
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo route-static group [ipv6] GROUP
 </pre></div>
 </div>
 </li>
@@ -9646,7 +9744,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：display the effective VPP IPv4 forwarding table</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ip fib [vpn-instance VRF]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ip fib [vpn-instance VRF] [ADDRESS [LENGTH | MASK] | PREFIX/LENGTH]
 </pre></div>
 </div>
 </li>
@@ -9716,7 +9814,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：display IPv4 static route group applications</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ip routing-table group [name GROUP] [route PREFIX] [verbose]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ip routing-table group [GROUP] [route PREFIX] [verbose]
 </pre></div>
 </div>
 </li>
@@ -9772,7 +9870,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：display IPv6 FIB information</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ipv6 fib [vpn-instance VRF]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ipv6 fib [vpn-instance VRF] [ADDRESS [LENGTH] | PREFIX/LENGTH]
 </pre></div>
 </div>
 </li>
@@ -9876,20 +9974,6 @@
 </li>
 </ul>
 </section>
-<section id="display-ipv6-route-static-group">
-<h3><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">route-static</span> <span class="pre">group</span></code><a class="headerlink" href="#display-ipv6-route-static-group" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：只读显示命令</p></li>
-<li><p>执行效果：显示设备配置或运行状态，不修改配置。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
-<li><p>CLI 帮助：display IPv6 static route groups</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ipv6 route-static group [name GROUP] [verbose]
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
 <section id="display-ipv6-routing-table">
 <h3><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span></code><a class="headerlink" href="#display-ipv6-routing-table" title="Link to this heading"></a></h3>
 <ul>
@@ -9912,7 +9996,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：display IPv6 static route group applications</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ipv6 routing-table group [name GROUP] [route PREFIX] [verbose]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display ipv6 routing-table group [GROUP] [route PREFIX] [verbose]
 </pre></div>
 </div>
 </li>
@@ -9938,9 +10022,9 @@
 <li><p>类别：只读显示命令</p></li>
 <li><p>执行效果：显示设备配置或运行状态，不修改配置。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
-<li><p>CLI 帮助：display IPv4 static route groups</p></li>
+<li><p>CLI 帮助：Display IPv4/IPv6 static route groups</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display route-static group [name GROUP] [verbose]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display route-static group [ipv6] [GROUP] [verbose]
 </pre></div>
 </div>
 </li>
@@ -10653,6 +10737,20 @@
 <li><p>CLI 帮助：Set the key authentication algorithm</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>algorithm { hmac-sha-256 | md5 }
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="allow-as-set">
+<h3><code class="docutils literal notranslate"><span class="pre">allow-as-set</span></code><a class="headerlink" href="#allow-as-set" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP地址族视图</span></code>、<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code></p></li>
+<li><p>CLI 帮助：permit AS_SET for all peers and families while an as-set aggregate exists</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>allow-as-set
 </pre></div>
 </div>
 </li>
@@ -11404,6 +11502,20 @@
 <li><p>CLI 帮助：Configure routing authentication</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>domain-authentication-mode { simple | md5 } { plain | cipher } KEY
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="ebgp-requires-policy">
+<h3><code class="docutils literal notranslate"><span class="pre">ebgp-requires-policy</span></code><a class="headerlink" href="#ebgp-requires-policy" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP地址族视图</span></code>、<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code></p></li>
+<li><p>CLI 帮助：require explicit import and export policies for eBGP across this instance (may withdraw routes)</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ebgp-requires-policy
 </pre></div>
 </div>
 </li>
@@ -12688,6 +12800,20 @@
 </li>
 </ul>
 </section>
+<section id="undo-allow-as-set">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">allow-as-set</span></code><a class="headerlink" href="#undo-allow-as-set" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP地址族视图</span></code>、<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code></p></li>
+<li><p>CLI 帮助：withdraw instance-wide permission for AS_SET</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo allow-as-set
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="undo-apply-as-path">
 <h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">apply</span> <span class="pre">as-path</span></code><a class="headerlink" href="#undo-apply-as-path" title="Link to this heading"></a></h3>
 <ul>
@@ -13190,6 +13316,20 @@
 <li><p>CLI 帮助：Disable routing authentication</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo domain-authentication-mode
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="undo-ebgp-requires-policy">
+<h3><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ebgp-requires-policy</span></code><a class="headerlink" href="#undo-ebgp-requires-policy" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：配置命令</p></li>
+<li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">BGP地址族视图</span></code>、<code class="docutils literal notranslate"><span class="pre">BGP视图</span></code></p></li>
+<li><p>CLI 帮助：restore the default eBGP policy requirement (disabled)</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo ebgp-requires-policy
 </pre></div>
 </div>
 </li>
@@ -15855,7 +15995,7 @@
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destination address [not] &lt;VALUE&gt;
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destination address { IP MASK | IP/LEN | IP }
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destination address { IP MASK | IP/LEN | IP | any }
 </pre></div>
 </div>
 </li>
@@ -15895,7 +16035,7 @@
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match destination port；match a transport port or range</p></li>
+<li><p>CLI 帮助：Match destination port；match destination port</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>destination port [not] &lt;VALUE&gt;
 </pre></div>
@@ -17559,7 +17699,7 @@
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source address [not] &lt;VALUE&gt;
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source address { IP MASK | IP/LEN | IP }
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source address { IP MASK | IP/LEN | IP | any }
 </pre></div>
 </div>
 </li>
@@ -17599,7 +17739,7 @@
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：修改当前会话配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match source port；match a transport port or range</p></li>
+<li><p>CLI 帮助：Match source port；match source port</p></li>
 <li><p>合法语法：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source port [not] &lt;VALUE&gt;
 </pre></div>
@@ -17930,12 +18070,12 @@
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match destination address；clear destination address match</p></li>
+<li><p>CLI 帮助：Match destination address；remove destination address matches</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination address
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination address [not] &lt;VALUE&gt;
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination address [not] &lt;VALUE&gt;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination address [{ IP MASK | IP/LEN | IP }]
 </pre></div>
 </div>
 </li>
@@ -17975,12 +18115,12 @@
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match destination port；clear the transport port match</p></li>
+<li><p>CLI 帮助：Match destination port；remove destination port matches</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination port
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination port [not] &lt;VALUE&gt;
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination port [not] &lt;VALUE&gt;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo destination port [{ PORT | LOW-HIGH }]
 </pre></div>
 </div>
 </li>
@@ -19430,12 +19570,12 @@
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match source address；clear source address match</p></li>
+<li><p>CLI 帮助：Match source address；remove source address matches</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source address
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source address [not] &lt;VALUE&gt;
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source address [not] &lt;VALUE&gt;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source address [{ IP MASK | IP/LEN | IP }]
 </pre></div>
 </div>
 </li>
@@ -19475,12 +19615,12 @@
 <li><p>类别：配置命令</p></li>
 <li><p>执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。</p></li>
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">NAT规则视图</span></code>、<code class="docutils literal notranslate"><span class="pre">control-plane-rule</span></code></p></li>
-<li><p>CLI 帮助：Match source port；clear the transport port match</p></li>
+<li><p>CLI 帮助：Match source port；remove source port matches</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source port
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source port [not] &lt;VALUE&gt;
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source port [not] &lt;VALUE&gt;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undo source port [{ PORT | LOW-HIGH }]
 </pre></div>
 </div>
 </li>
@@ -21048,6 +21188,20 @@
 </li>
 </ul>
 </section>
+<section id="display-traffic-policy-applied-record">
+<h3><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">traffic-policy</span> <span class="pre">applied-record</span></code><a class="headerlink" href="#display-traffic-policy-applied-record" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：只读显示命令</p></li>
+<li><p>执行效果：显示设备配置或运行状态，不修改配置。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
+<li><p>CLI 帮助：Display actual MQC attachments and match counters</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display traffic-policy applied-record
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="display-urpf">
 <h3><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">urpf</span></code><a class="headerlink" href="#display-urpf" title="Link to this heading"></a></h3>
 <ul>
@@ -21062,6 +21216,20 @@
 </li>
 </ul>
 </section>
+<section id="display-user-interface">
+<h3><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">user-interface</span></code><a class="headerlink" href="#display-user-interface" title="Link to this heading"></a></h3>
+<ul>
+<li><p>类别：只读显示命令</p></li>
+<li><p>执行效果：显示设备配置或运行状态，不修改配置。</p></li>
+<li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
+<li><p>CLI 帮助：Display active terminal policies</p></li>
+<li><p>合法语法：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display user-interface [vty | console 0]
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="display-version">
 <h3><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">version</span></code><a class="headerlink" href="#display-version" title="Link to this heading"></a></h3>
 <ul>
@@ -21070,7 +21238,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：display vortexros, system, VPP, DPDK and FRRouting version information</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display version
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display version [verbose]
 </pre></div>
 </div>
 </li>
@@ -21174,20 +21342,6 @@
 </li>
 </ul>
 </section>
-<section id="reset-dataplane">
-<h3><code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">dataplane</span></code><a class="headerlink" href="#reset-dataplane" title="Link to this heading"></a></h3>
-<ul>
-<li><p>类别：即时运维命令</p></li>
-<li><p>执行效果：立即执行受权限控制的运维动作，不写入配置。</p></li>
-<li><p>视图：<code class="docutils literal notranslate"><span class="pre">用户视图</span></code>、<code class="docutils literal notranslate"><span class="pre">系统视图</span></code></p></li>
-<li><p>CLI 帮助：Activate saved dataplane settings</p></li>
-<li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>reset dataplane
-</pre></div>
-</div>
-</li>
-</ul>
-</section>
 <section id="reset-ip-arp">
 <h3><code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">ip</span> <span class="pre">arp</span></code><a class="headerlink" href="#reset-ip-arp" title="Link to this heading"></a></h3>
 <ul>
@@ -21210,7 +21364,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：reload an IPv6 route-static group external list</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>reset ipv6 route-static group {name GROUP|all}
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>reset ipv6 route-static group {GROUP|all}
 </pre></div>
 </div>
 </li>
@@ -21266,7 +21420,7 @@
 <li><p>视图：<code class="docutils literal notranslate"><span class="pre">任意允许视图</span></code></p></li>
 <li><p>CLI 帮助：reload an IPv4 route-static group external list</p></li>
 <li><p>合法语法：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>reset route-static group {name GROUP|all}
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>reset route-static group {GROUP|all}
 </pre></div>
 </div>
 </li>
@@ -21423,6 +21577,7 @@
 <li><a class="reference internal" href="#id1">阅读说明</a></li>
 <li><a class="reference internal" href="#clicandidate">CLI、Candidate 与配置管理</a><ul>
 <li><a class="reference internal" href="#commit"><code class="docutils literal notranslate"><span class="pre">commit</span></code></a></li>
+<li><a class="reference internal" href="#commit-check"><code class="docutils literal notranslate"><span class="pre">commit</span> <span class="pre">check</span></code></a></li>
 <li><a class="reference internal" href="#end"><code class="docutils literal notranslate"><span class="pre">end</span></code></a></li>
 <li><a class="reference internal" href="#export-configuration"><code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">configuration</span></code></a></li>
 <li><a class="reference internal" href="#import-configuration"><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">configuration</span></code></a></li>
@@ -21483,11 +21638,13 @@
 <li><a class="reference internal" href="#rsa-peer-public-key"><code class="docutils literal notranslate"><span class="pre">rsa</span> <span class="pre">peer-public-key</span></code></a></li>
 <li><a class="reference internal" href="#run-bash"><code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">bash</span></code></a></li>
 <li><a class="reference internal" href="#scp-server-enable"><code class="docutils literal notranslate"><span class="pre">scp</span> <span class="pre">server</span> <span class="pre">enable</span></code></a></li>
+<li><a class="reference internal" href="#screen-length"><code class="docutils literal notranslate"><span class="pre">screen-length</span></code></a></li>
 <li><a class="reference internal" href="#ssh-server-port"><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">server</span> <span class="pre">port</span></code></a></li>
 <li><a class="reference internal" href="#ssh-user"><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">user</span></code></a></li>
 <li><a class="reference internal" href="#stelnet-server-enable"><code class="docutils literal notranslate"><span class="pre">stelnet</span> <span class="pre">server</span> <span class="pre">enable</span></code></a></li>
 <li><a class="reference internal" href="#sysname"><code class="docutils literal notranslate"><span class="pre">sysname</span></code></a></li>
 <li><a class="reference internal" href="#terminal-monitor"><code class="docutils literal notranslate"><span class="pre">terminal</span> <span class="pre">monitor</span></code></a></li>
+<li><a class="reference internal" href="#terminal-monitor-default"><code class="docutils literal notranslate"><span class="pre">terminal</span> <span class="pre">monitor</span> <span class="pre">default</span></code></a></li>
 <li><a class="reference internal" href="#undo-clock-timezone"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">clock</span> <span class="pre">timezone</span></code></a></li>
 <li><a class="reference internal" href="#undo-dns-domain"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns</span> <span class="pre">domain</span></code></a></li>
 <li><a class="reference internal" href="#undo-dns-resolve"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dns</span> <span class="pre">resolve</span></code></a></li>
@@ -21501,11 +21658,13 @@
 <li><a class="reference internal" href="#undo-local-user"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">local-user</span></code></a></li>
 <li><a class="reference internal" href="#undo-rsa-peer-public-key"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">rsa</span> <span class="pre">peer-public-key</span></code></a></li>
 <li><a class="reference internal" href="#undo-scp-server-enable"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">scp</span> <span class="pre">server</span> <span class="pre">enable</span></code></a></li>
+<li><a class="reference internal" href="#undo-screen-length"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">screen-length</span></code></a></li>
 <li><a class="reference internal" href="#undo-ssh-server-port"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ssh</span> <span class="pre">server</span> <span class="pre">port</span></code></a></li>
 <li><a class="reference internal" href="#undo-ssh-user"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ssh</span> <span class="pre">user</span></code></a></li>
 <li><a class="reference internal" href="#undo-stelnet-server-enable"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">stelnet</span> <span class="pre">server</span> <span class="pre">enable</span></code></a></li>
 <li><a class="reference internal" href="#undo-sysname"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">sysname</span></code></a></li>
 <li><a class="reference internal" href="#undo-terminal-monitor"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">terminal</span> <span class="pre">monitor</span></code></a></li>
+<li><a class="reference internal" href="#undo-terminal-monitor-default"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">terminal</span> <span class="pre">monitor</span> <span class="pre">default</span></code></a></li>
 <li><a class="reference internal" href="#undo-user-interface-maximum-vty"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">user-interface</span> <span class="pre">maximum-vty</span></code></a></li>
 <li><a class="reference internal" href="#undo-vpp-startup-config"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">vpp</span> <span class="pre">startup-config</span></code></a></li>
 <li><a class="reference internal" href="#user-interface-console-0"><code class="docutils literal notranslate"><span class="pre">user-interface</span> <span class="pre">console</span> <span class="pre">0</span></code></a></li>
@@ -21588,7 +21747,7 @@
 <li><a class="reference internal" href="#iommu-enable"><code class="docutils literal notranslate"><span class="pre">iommu</span> <span class="pre">enable</span></code></a></li>
 <li><a class="reference internal" href="#ip-address"><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">address</span></code></a></li>
 <li><a class="reference internal" href="#ip-address-dhcp-alloc"><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">address</span> <span class="pre">dhcp-alloc</span></code></a></li>
-<li><a class="reference internal" href="#ip-binding-vpn-instance"><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">binding</span> <span class="pre">vpn-instance</span></code></a></li>
+<li><a class="reference internal" href="#ip-bind-vpn"><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">bind</span> <span class="pre">vpn</span></code></a></li>
 <li><a class="reference internal" href="#ip-pool"><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">pool</span></code></a></li>
 <li><a class="reference internal" href="#ip-urpf"><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">urpf</span></code></a></li>
 <li><a class="reference internal" href="#ip-vpn-instance"><code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">vpn-instance</span></code></a></li>
@@ -21605,7 +21764,6 @@
 <li><a class="reference internal" href="#ipv6-nd-ra-halt"><code class="docutils literal notranslate"><span class="pre">ipv6</span> <span class="pre">nd</span> <span class="pre">ra</span> <span class="pre">halt</span></code></a></li>
 <li><a class="reference internal" href="#ipv6-nd-ra-lifetime"><code class="docutils literal notranslate"><span class="pre">ipv6</span> <span class="pre">nd</span> <span class="pre">ra</span> <span class="pre">lifetime</span></code></a></li>
 <li><a class="reference internal" href="#ipv6-nd-ra-prefix"><code class="docutils literal notranslate"><span class="pre">ipv6</span> <span class="pre">nd</span> <span class="pre">ra</span> <span class="pre">prefix</span></code></a></li>
-<li><a class="reference internal" href="#ipv6-route-static-group-name"><code class="docutils literal notranslate"><span class="pre">ipv6</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">name</span></code></a></li>
 <li><a class="reference internal" href="#ipv6-urpf"><code class="docutils literal notranslate"><span class="pre">ipv6</span> <span class="pre">urpf</span></code></a></li>
 <li><a class="reference internal" href="#isis"><code class="docutils literal notranslate"><span class="pre">isis</span></code></a></li>
 <li><a class="reference internal" href="#isis-authentication-mode"><code class="docutils literal notranslate"><span class="pre">isis</span> <span class="pre">authentication-mode</span></code></a></li>
@@ -21626,6 +21784,8 @@
 <li><a class="reference internal" href="#l2-binding-vlan"><code class="docutils literal notranslate"><span class="pre">l2</span> <span class="pre">binding</span> <span class="pre">vlan</span></code></a></li>
 <li><a class="reference internal" href="#lcp-host"><code class="docutils literal notranslate"><span class="pre">lcp</span> <span class="pre">host</span></code></a></li>
 <li><a class="reference internal" href="#lldp-enable"><code class="docutils literal notranslate"><span class="pre">lldp</span> <span class="pre">enable</span></code></a></li>
+<li><a class="reference internal" href="#log-threshold-input-rate"><code class="docutils literal notranslate"><span class="pre">log-threshold</span> <span class="pre">input-rate</span></code></a></li>
+<li><a class="reference internal" href="#log-threshold-output-rate"><code class="docutils literal notranslate"><span class="pre">log-threshold</span> <span class="pre">output-rate</span></code></a></li>
 <li><a class="reference internal" href="#mac-address"><code class="docutils literal notranslate"><span class="pre">mac-address</span></code></a></li>
 <li><a class="reference internal" href="#mac-address-aging-time"><code class="docutils literal notranslate"><span class="pre">mac-address</span> <span class="pre">aging-time</span></code></a></li>
 <li><a class="reference internal" href="#mac-address-learn-limit"><code class="docutils literal notranslate"><span class="pre">mac-address</span> <span class="pre">learn-limit</span></code></a></li>
@@ -21752,7 +21912,7 @@
 <li><a class="reference internal" href="#undo-iommu-enable"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">iommu</span> <span class="pre">enable</span></code></a></li>
 <li><a class="reference internal" href="#undo-ip-address"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">address</span></code></a></li>
 <li><a class="reference internal" href="#undo-ip-address-dhcp-alloc"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">address</span> <span class="pre">dhcp-alloc</span></code></a></li>
-<li><a class="reference internal" href="#undo-ip-binding-vpn-instance"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">binding</span> <span class="pre">vpn-instance</span></code></a></li>
+<li><a class="reference internal" href="#undo-ip-bind-vpn"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">bind</span> <span class="pre">vpn</span></code></a></li>
 <li><a class="reference internal" href="#undo-ip-pool"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">pool</span></code></a></li>
 <li><a class="reference internal" href="#undo-ip-urpf"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ip</span> <span class="pre">urpf</span></code></a></li>
 <li><a class="reference internal" href="#undo-ipv6-address"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ipv6</span> <span class="pre">address</span></code></a></li>
@@ -21768,7 +21928,6 @@
 <li><a class="reference internal" href="#undo-ipv6-nd-ra-halt"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ipv6</span> <span class="pre">nd</span> <span class="pre">ra</span> <span class="pre">halt</span></code></a></li>
 <li><a class="reference internal" href="#undo-ipv6-nd-ra-lifetime"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ipv6</span> <span class="pre">nd</span> <span class="pre">ra</span> <span class="pre">lifetime</span></code></a></li>
 <li><a class="reference internal" href="#undo-ipv6-nd-ra-prefix"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ipv6</span> <span class="pre">nd</span> <span class="pre">ra</span> <span class="pre">prefix</span></code></a></li>
-<li><a class="reference internal" href="#undo-ipv6-route-static-group-name"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ipv6</span> <span class="pre">route-static</span> <span class="pre">group</span> <span class="pre">name</span></code></a></li>
 <li><a class="reference internal" href="#undo-ipv6-urpf"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ipv6</span> <span class="pre">urpf</span></code></a></li>
 <li><a class="reference internal" href="#undo-isis-authentication-mode"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">isis</span> <span class="pre">authentication-mode</span></code></a></li>
 <li><a class="reference internal" href="#undo-isis-bfd"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">isis</span> <span class="pre">bfd</span></code></a></li>
@@ -21788,6 +21947,8 @@
 <li><a class="reference internal" href="#undo-l2-binding-vlan"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">l2</span> <span class="pre">binding</span> <span class="pre">vlan</span></code></a></li>
 <li><a class="reference internal" href="#undo-lcp-host"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">lcp</span> <span class="pre">host</span></code></a></li>
 <li><a class="reference internal" href="#undo-lldp-enable"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">lldp</span> <span class="pre">enable</span></code></a></li>
+<li><a class="reference internal" href="#undo-log-threshold-input-rate"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">log-threshold</span> <span class="pre">input-rate</span></code></a></li>
+<li><a class="reference internal" href="#undo-log-threshold-output-rate"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">log-threshold</span> <span class="pre">output-rate</span></code></a></li>
 <li><a class="reference internal" href="#undo-mac-address"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">mac-address</span></code></a></li>
 <li><a class="reference internal" href="#undo-mac-address-aging-time"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">mac-address</span> <span class="pre">aging-time</span></code></a></li>
 <li><a class="reference internal" href="#undo-mac-address-learn-limit"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">mac-address</span> <span class="pre">learn-limit</span></code></a></li>
@@ -21898,7 +22059,6 @@
 <li><a class="reference internal" href="#display-ipv6-pathmtu"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">pathmtu</span></code></a></li>
 <li><a class="reference internal" href="#display-ipv6-pool"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">pool</span></code></a></li>
 <li><a class="reference internal" href="#display-ipv6-prefix"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">prefix</span></code></a></li>
-<li><a class="reference internal" href="#display-ipv6-route-static-group"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">route-static</span> <span class="pre">group</span></code></a></li>
 <li><a class="reference internal" href="#display-ipv6-routing-table"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span></code></a></li>
 <li><a class="reference internal" href="#display-ipv6-routing-table-group"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span> <span class="pre">group</span></code></a></li>
 <li><a class="reference internal" href="#display-ipv6-urpf"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">urpf</span></code></a></li>
@@ -21956,6 +22116,7 @@
 <li><a class="reference internal" href="#aggregate"><code class="docutils literal notranslate"><span class="pre">aggregate</span></code></a></li>
 <li><a class="reference internal" href="#aggregate-address"><code class="docutils literal notranslate"><span class="pre">aggregate-address</span></code></a></li>
 <li><a class="reference internal" href="#algorithm"><code class="docutils literal notranslate"><span class="pre">algorithm</span></code></a></li>
+<li><a class="reference internal" href="#allow-as-set"><code class="docutils literal notranslate"><span class="pre">allow-as-set</span></code></a></li>
 <li><a class="reference internal" href="#apply-as-path"><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">as-path</span></code></a></li>
 <li><a class="reference internal" href="#apply-comm-filter"><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">comm-filter</span></code></a></li>
 <li><a class="reference internal" href="#apply-community"><code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">community</span></code></a></li>
@@ -22009,6 +22170,7 @@
 <li><a class="reference internal" href="#display-route-policy"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">route-policy</span></code></a></li>
 <li><a class="reference internal" href="#display-vrrp"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">vrrp</span></code></a></li>
 <li><a class="reference internal" href="#domain-authentication-mode"><code class="docutils literal notranslate"><span class="pre">domain-authentication-mode</span></code></a></li>
+<li><a class="reference internal" href="#ebgp-requires-policy"><code class="docutils literal notranslate"><span class="pre">ebgp-requires-policy</span></code></a></li>
 <li><a class="reference internal" href="#filter-ip-prefix"><code class="docutils literal notranslate"><span class="pre">filter</span> <span class="pre">ip-prefix</span></code></a></li>
 <li><a class="reference internal" href="#filter-ipv6-prefix"><code class="docutils literal notranslate"><span class="pre">filter</span> <span class="pre">ipv6-prefix</span></code></a></li>
 <li><a class="reference internal" href="#filter-policy"><code class="docutils literal notranslate"><span class="pre">filter-policy</span></code></a></li>
@@ -22098,6 +22260,7 @@
 <li><a class="reference internal" href="#undo-advertise-l2vpn-evpn"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">advertise</span> <span class="pre">l2vpn</span> <span class="pre">evpn</span></code></a></li>
 <li><a class="reference internal" href="#undo-aggregate"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">aggregate</span></code></a></li>
 <li><a class="reference internal" href="#undo-aggregate-address"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">aggregate-address</span></code></a></li>
+<li><a class="reference internal" href="#undo-allow-as-set"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">allow-as-set</span></code></a></li>
 <li><a class="reference internal" href="#undo-apply-as-path"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">apply</span> <span class="pre">as-path</span></code></a></li>
 <li><a class="reference internal" href="#undo-apply-comm-filter"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">apply</span> <span class="pre">comm-filter</span></code></a></li>
 <li><a class="reference internal" href="#undo-apply-community"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">apply</span> <span class="pre">community</span></code></a></li>
@@ -22134,6 +22297,7 @@
 <li><a class="reference internal" href="#undo-detect-multiplier"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">detect-multiplier</span></code></a></li>
 <li><a class="reference internal" href="#undo-deterministic-med"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">deterministic-med</span></code></a></li>
 <li><a class="reference internal" href="#undo-domain-authentication-mode"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">domain-authentication-mode</span></code></a></li>
+<li><a class="reference internal" href="#undo-ebgp-requires-policy"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">ebgp-requires-policy</span></code></a></li>
 <li><a class="reference internal" href="#undo-filter"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter</span></code></a></li>
 <li><a class="reference internal" href="#undo-filter-policy-import"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter-policy</span> <span class="pre">import</span></code></a></li>
 <li><a class="reference internal" href="#undo-filter-policy-ip-prefix"><code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">filter-policy</span> <span class="pre">ip-prefix</span></code></a></li>
@@ -22699,7 +22863,9 @@
 <li><a class="reference internal" href="#display-system-software"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">system-software</span></code></a></li>
 <li><a class="reference internal" href="#display-system-software-operation"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">system-software</span> <span class="pre">operation</span></code></a></li>
 <li><a class="reference internal" href="#display-this"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">this</span></code></a></li>
+<li><a class="reference internal" href="#display-traffic-policy-applied-record"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">traffic-policy</span> <span class="pre">applied-record</span></code></a></li>
 <li><a class="reference internal" href="#display-urpf"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">urpf</span></code></a></li>
+<li><a class="reference internal" href="#display-user-interface"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">user-interface</span></code></a></li>
 <li><a class="reference internal" href="#display-version"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">version</span></code></a></li>
 <li><a class="reference internal" href="#display-vrrp6"><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">vrrp6</span></code></a></li>
 <li><a class="reference internal" href="#import-system-software"><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">system-software</span></code></a></li>
@@ -22708,7 +22874,6 @@
 <li><a class="reference internal" href="#poweroff"><code class="docutils literal notranslate"><span class="pre">poweroff</span></code></a></li>
 <li><a class="reference internal" href="#reboot"><code class="docutils literal notranslate"><span class="pre">reboot</span></code></a></li>
 <li><a class="reference internal" href="#reset-aaa-user"><code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">aaa</span> <span class="pre">user</span></code></a></li>
-<li><a class="reference internal" href="#reset-dataplane"><code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">dataplane</span></code></a></li>
 <li><a class="reference internal" href="#reset-ip-arp"><code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">ip</span> <span class="pre">arp</span></code></a></li>
 <li><a class="reference internal" href="#reset-ipv6-route-static-group"><code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">ipv6</span> <span class="pre">route-static</span> <span class="pre">group</span></code></a></li>
 <li><a class="reference internal" href="#reset-mac-address"><code class="docutils literal notranslate"><span class="pre">reset</span> <span class="pre">mac-address</span></code></a></li>

@@ -566,7 +566,7 @@
   
   
   
-<a href="../../operator/04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../operator/04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3271,7 +3271,7 @@
   <section id="id1">
 <h1>系统服务与状态<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <p><span id="overview"></span></p>
-<p>启动完成后，通过设备 CLI 核对服务、日志和监听端口。</p>
+<p>遇到登录或协议异常时，先确认受影响的服务，再检查对应日志和监听端口。</p>
 <p><span id="principles"></span></p>
 <section id="id2">
 <h2>工作原理<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -3282,7 +3282,7 @@
 <h2>配置与验证<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <section id="id4">
 <h3>操作流程<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
-<p><img alt="已启动设备 → CLI 查询服务 → 管理端点验证" src="../../_images/cases3.svg" /></p>
+<p><img alt="已启动设备 → CLI 查询服务 → 管理端点验证" src="../../_images/cases10.svg" /></p>
 </section>
 <section id="case-conditions-installation-04-system-services">
 <span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-installation-04-system-services" title="Link to this heading"></a></h3>
@@ -3290,15 +3290,9 @@
 </section>
 <section id="id6">
 <h3>配置步骤<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
-<p>启动完成后，通过设备 CLI 核对服务、日志和监听端口。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display service
-&lt;VortexROS&gt; display health
-&lt;VortexROS&gt; display logbuffer
-&lt;VortexROS&gt; display process listen
-</pre></div>
-</div>
+<p>查看 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">logbuffer</span></code>。路由邻接异常时，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">logbuffer</span> <span class="pre">service</span> <span class="pre">frr</span></code> 检查协议信息。普通路由表尚未就绪时，查看 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">logbuffer</span> <span class="pre">service</span> <span class="pre">route-zapi</span></code>。</p>
 <p>OpenSSH 负责受管登录，设备本地 AAA 决定访问权限。FRR 和数据面服务由系统按启动依赖编排。NTP 使用配置中的时间源，日志中心可显示接口和协议状态变化。</p>
-<p>配置修改经 Candidate 提交并保存。使用整机镜像入口维护受管系统软件。时区、DNS、NTP、SSH 和日志的配置见<a class="reference internal" href="../../operator/02-system-services/"><span class="std std-doc">系统与访问管理</span></a>。</p>
+<p>用 <code class="docutils literal notranslate"><span class="pre">commit</span></code> 提交配置，再用 <code class="docutils literal notranslate"><span class="pre">save</span></code> 保存。使用整机镜像入口维护受管系统软件。时区、DNS、NTP、SSH 和日志的配置见<a class="reference internal" href="../../operator/02-system-services/"><span class="std std-doc">系统与访问管理</span></a>。</p>
 </section>
 <section id="case-verification-installation-04-system-services">
 <span id="id7"></span><h3>验证方法<a class="headerlink" href="#case-verification-installation-04-system-services" title="Link to this heading"></a></h3>

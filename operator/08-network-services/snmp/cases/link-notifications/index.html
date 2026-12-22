@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3274,18 +3274,18 @@
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p><img alt="接收真实接口 LinkDown 与 LinkUp 通知" src="../../../../../_images/link-notifications.svg" /></p>
-<p>R1 Ethernet0 为 192.0.2.1/24，接收端 Ethernet0 为 192.0.2.2/24，接收 UDP 1162。使用独立 Console 关闭、恢复 R1 的备用 Ethernet1；Ethernet0 始终承载通知。</p>
+<p>R1 GE0/0/1 为 192.0.2.1/24，接收端 GE0/0/1 为 192.0.2.2/24，接收 UDP 1162。使用独立 Console 关闭、恢复 R1 的备用 GE0/0/2；GE0/0/1 始终承载通知。</p>
 </section>
 <section id="id2">
 <h2>完整配置与操作<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.1 24
 #
 snmp-agent
 snmp-agent sys-info version v2c
 snmp-agent community read ExampleRead2026
-snmp-agent protocol source-interface Ethernet0
-snmp-agent trap source Ethernet0
+snmp-agent protocol source-interface GE0/0/1
+snmp-agent trap source GE0/0/1
 snmp-agent target-host trap address udp-domain 192.0.2.2 udp-port 1162 params securityname ExampleRead2026 v2c
 snmp-agent trap enable standard
 #
@@ -3298,7 +3298,7 @@ return
 </pre></div>
 </div>
 <p>本例接收程序用于一次测试，最长运行五分钟；持续监控使用正式网管接收器。</p>
-<p>R1 提交后，将 Ethernet1 <code class="docutils literal notranslate"><span class="pre">shutdown</span></code> 并提交，保持超过 60 秒，再 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">shutdown</span></code> 并提交。当前接口通知按约 60 秒轮询观察；不能用小于轮询周期的短暂抖动断言未发送通知。</p>
+<p>R1 提交后，将 GE0/0/2 <code class="docutils literal notranslate"><span class="pre">shutdown</span></code> 并提交，保持超过 60 秒，再 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">shutdown</span></code> 并提交。当前接口通知按约 60 秒轮询观察；不能用小于轮询周期的短暂抖动断言未发送通知。</p>
 </section>
 <section id="id3">
 <h2>实测结果<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>

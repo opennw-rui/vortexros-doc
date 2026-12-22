@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3273,8 +3273,8 @@
 <h1>主动端与自动学习端点的应答端<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
 <h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><img alt="R1、R2 的物理链路与加密隧道" src="../../../../../_images/example-219.svg" /></p>
-<p>R1 Ethernet0 为 192.0.2.1/24，R2 Ethernet0 为 192.0.2.2/24。两端以 UDP/51820 建立 Tunnel10，隧道内为 10.44.0.0/30、2001:db8:44::/64。各自的 LoopBack0 模拟远端业务，额外使用静态路由指向隧道。先完成数据面激活及底层连通，再配置加密隧道。</p>
+<p><img alt="R1、R2 的物理链路与加密隧道" src="../../../../../_images/example-213.svg" /></p>
+<p>R1 GE0/0/1 为 192.0.2.1/24，R2 GE0/0/1 为 192.0.2.2/24。两端以 UDP/51820 建立 Tunnel10，隧道内为 10.44.0.0/30、2001:db8:44::/64。各自的 LoopBack0 模拟远端业务，额外使用静态路由指向隧道。先完成数据面激活及底层连通，再配置加密隧道。</p>
 </section>
 <section id="id3">
 <h2>准备密钥<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -3290,7 +3290,7 @@ wg<span class="w"> </span>pubkey<span class="w"> </span>&lt;<span class="w"> </s
 <h2>完整配置<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <p>本例沿用相同物理地址和业务前缀。R1 为主动端，省略 <code class="docutils literal notranslate"><span class="pre">source-port</span></code>，使用动态源端口；R2 监听 UDP/51820，Peer 不配置 <code class="docutils literal notranslate"><span class="pre">destination</span></code>，从通过认证的主动端报文学习实际端点。两端仍需要公钥、Allowed IP 和业务路由。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 192.0.2.1 255.255.255.0</span>
 <span class="c1">#</span>
 <span class="na">interface LoopBack0</span>
@@ -3325,7 +3325,7 @@ wg<span class="w"> </span>pubkey<span class="w"> </span>&lt;<span class="w"> </s
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 192.0.2.2 255.255.255.0</span>
 <span class="c1">#</span>
 <span class="na">interface LoopBack0</span>
@@ -3362,7 +3362,7 @@ wg<span class="w"> </span>pubkey<span class="w"> </span>&lt;<span class="w"> </s
 </section>
 <section id="display">
 <h2>Display 与业务实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
-<p>以下是当前版本上按上述主动/应答配置采集的结果。应答端未声明目的地址，因此配置查询中的 Destination 为空，这是自动学习场景的配置含义；查询没有输出最近握手时间，不能用它判断握手是否完成。实际业务在主动端发起后从两侧测试。</p>
+<p>应答端未声明目的地址，因此配置查询中的 Destination 为空，这是自动学习场景的配置含义；查询没有输出最近握手时间，不能用它判断握手是否完成。实际业务在主动端发起后从两侧测试。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 198.51.100.2
 PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.

@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3273,8 +3273,8 @@
 <h1>双端 WireGuard 与业务前缀<a class="headerlink" href="#wireguard" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="R1、R2 的物理链路与加密隧道" src="../../../../../_images/example-113.svg" /></p>
-<p>R1 Ethernet0 为 192.0.2.1/24，R2 Ethernet0 为 192.0.2.2/24。两端以 UDP/51820 建立 Tunnel10，隧道内为 10.44.0.0/30、2001:db8:44::/64。各自的 LoopBack0 模拟远端业务，额外使用静态路由指向隧道。先完成数据面激活及底层连通，再配置加密隧道。</p>
+<p><img alt="R1、R2 的物理链路与加密隧道" src="../../../../../_images/example-112.svg" /></p>
+<p>R1 GE0/0/1 为 192.0.2.1/24，R2 GE0/0/1 为 192.0.2.2/24。两端以 UDP/51820 建立 Tunnel10，隧道内为 10.44.0.0/30、2001:db8:44::/64。各自的 LoopBack0 模拟远端业务，额外使用静态路由指向隧道。先完成数据面激活及底层连通，再配置加密隧道。</p>
 </section>
 <section id="id2">
 <h2>准备密钥<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -3290,7 +3290,7 @@ wg<span class="w"> </span>pubkey<span class="w"> </span>&lt;<span class="w"> </s
 <h2>完整配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>分别在系统视图录入，最后执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code>、<code class="docutils literal notranslate"><span class="pre">return</span></code>。配置中的 <code class="docutils literal notranslate"><span class="pre">#</span></code> 是视图分节；逐行交互时用 <code class="docutils literal notranslate"><span class="pre">quit</span></code> 返回正确层级。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 192.0.2.1 255.255.255.0</span>
 <span class="c1">#</span>
 <span class="na">interface LoopBack0</span>
@@ -3326,7 +3326,7 @@ wg<span class="w"> </span>pubkey<span class="w"> </span>&lt;<span class="w"> </s
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 192.0.2.2 255.255.255.0</span>
 <span class="c1">#</span>
 <span class="na">interface LoopBack0</span>
@@ -3424,6 +3424,7 @@ Interface : Tunnel10
   Profile : LINK
 </pre></div>
 </div>
+<p>以下隧道详情保留旧版格式。当前 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span></code> 在 <code class="docutils literal notranslate"><span class="pre">Input</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Output</span></code> 行分别列出收发包数和字节数。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface Tunnel10
 Tunnel10 current state : UP

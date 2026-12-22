@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3296,7 +3296,7 @@
 <p>会话筛选按原始五元组解释，多个筛选条件同时满足。No-NAT 和静态 NAT 为无状态处理，不列入活动会话。规则统计、会话统计及接口流量是不同口径，某一处统计关闭时显示缺省占位不能当成零。</p>
 <p>清理操作包括 <code class="docutils literal notranslate"><span class="pre">clear</span> <span class="pre">nat-policy</span> <span class="pre">sessions</span></code>、<code class="docutils literal notranslate"><span class="pre">clear</span> <span class="pre">nat-policy</span> <span class="pre">counters</span></code>。它们与撤销规则是不同动作：清会话会影响活动业务，清计数只重置统计；修改规则后仍应使用新连接验证。策略的 <code class="docutils literal notranslate"><span class="pre">session-limit</span></code> 与每 worker 容量分别规划；核对限额和超时时，应同时观察新建连接、已有连接和回收后的容量。</p>
 <p><a class="reference internal" href="../cases/example-1/"><span class="std std-doc">接口 PAT 案例</span></a>包含实际会话和规则统计，<a class="reference internal" href="../cases/outbound-pat/"><span class="std std-doc">地址池 PAT 案例</span></a>包含真实回程与转换结果。它们不覆盖所有 NAT 动作和运维边界。</p>
-<p><a class="reference internal" href="../cases/session-quota-expiry/"><span class="std std-doc">完整配置与当前版本实测</span></a>：含允许、限制、撤销与对应的真实结果。</p>
+<p><a class="reference internal" href="../cases/session-quota-expiry/"><span class="std std-doc">完整配置与实测</span></a>：含允许、限制、撤销与对应的真实结果。</p>
 </section>
 
 

@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3299,7 +3299,6 @@ display mpls forwarding-table
 </div>
 <p>在 PE 核对远端 VPN 前缀及标签路径。从两端客户设备分别测试 IPv4 与 IPv6 的双向转发。</p>
 <p><span id="observed"></span></p>
-<p>实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。</p>
 </section>
 <section id="vpnv4-6vpe">
 <span id="recorded-result-10-mpls-l3vpn-l3vpn"></span><h3>VPNv4 和 6VPE 的实测结果<a class="headerlink" href="#vpnv4-6vpe" title="Link to this heading"></a></h3>
@@ -3308,6 +3307,7 @@ display mpls forwarding-table
 <section id="query-result-10-mpls-l3vpn-l3vpn">
 <span id="id5"></span><h3>命令回显实测节选<a class="headerlink" href="#query-result-10-mpls-l3vpn-l3vpn" title="Link to this heading"></a></h3>
 <p>在测试租户 CUST-A 中核对 IPv6 路由。BGP 安装了远端 IPv6 路由，下一跳使用 IPv4 映射形式。实际双向转发还应从租户 CE 发包验证。</p>
+<p>本页实测节选保留旧版端口名。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;P1&gt; display ipv6 routing-table vpn-instance CUST-A
 Destination  : 2001:db8:4::             PrefixLength : 64
 NextHop      : ::ffff:4.4.4.4            Preference   : 254

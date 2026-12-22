@@ -14,11 +14,11 @@
     <text x="748" y="35">DHCPv6 服务器</text><text x="748" y="264">默认表对照终端</text>
   </g>
   <g font-size="14">
-    <text x="284" y="117">Ethernet1 · QARELAY6</text>
+    <text x="284" y="117">GE0/0/2 · QARELAY6</text>
     <text x="284" y="169">2001:db8:1810:1::1/64</text>
-    <text x="580" y="81">Ethernet2 · QARELAY6</text>
+    <text x="580" y="81">GE0/0/3 · QARELAY6</text>
     <text x="810" y="122">2001:db8:1810:2::53/64</text>
-    <text x="598" y="231">Ethernet3 · default</text>
+    <text x="598" y="231">GE0/0/4 · default</text>
     <text x="748" y="286">2001:db8:1810:2::53/64</text>
   </g>
 </g>

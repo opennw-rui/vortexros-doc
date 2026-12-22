@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3275,7 +3275,7 @@
 <h1>指定地址中继的完整租约案例<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
 <h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><img alt="服务器R1、中继R2与Linux客户端的三层连接" src="../../../../../_images/example-119.svg" /></p>
+<p><img alt="服务器R1、中继R2与Linux客户端的三层连接" src="../../../../../_images/example-110.svg" /></p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>角色</p></th>
@@ -3285,19 +3285,19 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>R1 服务器</p></td>
-<td><p>Ethernet0：2001:db8:252:12::1/64</p></td>
+<td><p>GE0/0/1：2001:db8:252:12::1/64</p></td>
 <td><p>监听DHCPv6，向远端客户链路分配地址</p></td>
 </tr>
 <tr class="row-odd"><td><p>R2 中继上联</p></td>
-<td><p>Ethernet0：2001:db8:252:12::2/64</p></td>
+<td><p>GE0/0/1：2001:db8:252:12::2/64</p></td>
 <td><p>到达显式配置的服务器地址</p></td>
 </tr>
 <tr class="row-even"><td><p>R2 客户接口</p></td>
-<td><p>Ethernet1：2001:db8:252:23::1/64</p></td>
+<td><p>GE0/0/2：2001:db8:252:23::1/64</p></td>
 <td><p>接收客户端消息，填入链路信息后中继</p></td>
 </tr>
 <tr class="row-odd"><td><p>PC 客户端</p></td>
-<td><p>Ethernet0接R2 Ethernet1</p></td>
+<td><p>GE0/0/1接R2 GE0/0/2</p></td>
 <td><p>从2001:db8:252:23::/120取得IA_NA地址</p></td>
 </tr>
 </tbody>
@@ -3314,22 +3314,22 @@ dhcpv6 pool RELAY6
  address prefix 2001:db8:252:23::/120 life-time 3600 1800
  excluded-address 2001:db8:252:23::1
 #
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:252:12::1 64
  dhcpv6 server RELAY6
 #
-ipv6 route-static 2001:db8:252:23:: 64 2001:db8:252:12::2 Ethernet0
+ipv6 route-static 2001:db8:252:23:: 64 2001:db8:252:12::2 GE0/0/1
 #
 return
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:252:12::2 64
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ipv6 address 2001:db8:252:23::1 64
  dhcpv6 relay destination 2001:db8:252:12::1
@@ -3365,6 +3365,7 @@ sudo<span class="w"> </span>busybox<span class="w"> </span>udhcpc6<span class="w
 </section>
 <section id="display">
 <h2>Display 与租约实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
+<p>本例的历史回显中，<code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/1</span></code>，<code class="docutils literal notranslate"><span class="pre">Ethernet1</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">GE0/0/2</span></code>。</p>
 <p>本例分配的地址为 <code class="docutils literal notranslate"><span class="pre">2001:db8:252:23::5</span></code>。设备的实际租约地址和 DUID 会变化。同一 DUID 可拥有不同 IAID 的租约，按客户端地址核对对应记录。<code class="docutils literal notranslate"><span class="pre">Used</span></code> 统计租约条目。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dhcp service verbose
@@ -3447,7 +3448,7 @@ rtt min/avg/max/mdev = 0.375/0.582/0.952/0.262 ms
 <section id="id4">
 <h2>撤销与注意事项<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <p>在R2客户接口撤销显式目的地址并提交：</p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet1
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/2
  undo dhcpv6 relay destination 2001:db8:252:12::1
 #
 return

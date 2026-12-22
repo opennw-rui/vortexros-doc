@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3453,7 +3453,7 @@
 <span id="id4"></span><h2>配置与验证<a class="headerlink" href="#section-operator-05-dynamic-routing-route-policy-3" title="Link to this heading"></a></h2>
 <section id="section-operator-05-dynamic-routing-route-policy-4">
 <span id="id5"></span><h3>操作流程<a class="headerlink" href="#section-operator-05-dynamic-routing-route-policy-4" title="Link to this heading"></a></h3>
-<p><img alt="R1、R2、R3 的设备互联" src="../../../_images/cases27.svg" /></p>
+<p><img alt="R1、R2、R3 的设备互联" src="../../../_images/cases28.svg" /></p>
 </section>
 <section id="case-conditions-05-dynamic-routing-route-policy">
 <span id="id6"></span><h3>配置条件<a class="headerlink" href="#case-conditions-05-dynamic-routing-route-policy" title="Link to this heading"></a></h3>
@@ -3520,12 +3520,28 @@ Denied 1
 </pre></div>
 </div>
 <p>Permitted 和 Denied 分别累计实际命中 permit 和 deny 条目的次数。未匹配任何条目的拒绝没有计数。策略重算或路由刷新可能再次求值，因此同一前缀可以计入多次。未使用的列表显示 0；查看单条规则的次数可用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">ip-prefix</span> <span class="pre">NAME</span> <span class="pre">verbose</span></code>，IPv6 使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">ipv6-prefix</span> <span class="pre">NAME</span> <span class="pre">verbose</span></code>。 用前缀列表筛选 BGP 路由时，查询本身不增加命中次数。使用 <code class="docutils literal notranslate"><span class="pre">|</span> <span class="pre">include</span></code> 或 <code class="docutils literal notranslate"><span class="pre">|</span> <span class="pre">exclude</span></code> 筛选列表行时保留标题、描述和统计。</p>
+</section>
+<section id="id10">
+<h3>对应案例的当前版本回显<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>以下节选取自 <a class="reference internal" href="cases/descriptions-and-static-preference/"><span class="std std-doc">路由描述与静态路由默认优先级</span></a> 的实际查询，地址、接口及运行状态均对应链接中的案例。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display route-policy META
+Route-policy : META
+  permit : 10
+    Description : Changed customer import
+    Match clauses :
+      if-match ip-prefix META4
+    Apply clauses :
+      apply local-preference 140
+  deny : 20
+    Description : Reject the remaining routes
+</pre></div>
+</div>
 <p><span id="precautions"></span></p>
 </section>
 <section id="bgp">
 <span id="section-operator-05-dynamic-routing-route-policy-7"></span><h3>按 BGP 下一跳匹配<a class="headerlink" href="#bgp" title="Link to this heading"></a></h3>
 <p>在策略节点引用同地址族的前缀列表，按 BGP 路径的下一跳地址筛选路由。下一跳按主机地址匹配，IPv4 使用 <code class="docutils literal notranslate"><span class="pre">/32</span></code>，IPv6 使用 <code class="docutils literal notranslate"><span class="pre">/128</span></code>。IPv6 路径同时携带全局和链路本地下一跳时，任一个地址命中即可。</p>
-<p>以下是接收设备的策略片段。接收设备 Ethernet0、Ethernet1 分别连接两台发送设备的 Ethernet0。两台对端分别用 <code class="docutils literal notranslate"><span class="pre">198.18.242.2</span></code>、<code class="docutils literal notranslate"><span class="pre">198.18.243.2</span></code> 和 <code class="docutils literal notranslate"><span class="pre">2001:db8:242::2</span></code>、<code class="docutils literal notranslate"><span class="pre">2001:db8:243::2</span></code> 通告 IPv4、IPv6 路由。在对应 BGP 邻居的单播地址族引用本策略作为入策略。</p>
+<p>以下是接收设备的策略片段。接收设备 GE0/0/1、GE0/0/2 分别连接两台发送设备的 GE0/0/1。两台对端分别用 <code class="docutils literal notranslate"><span class="pre">198.18.242.2</span></code>、<code class="docutils literal notranslate"><span class="pre">198.18.243.2</span></code> 和 <code class="docutils literal notranslate"><span class="pre">2001:db8:242::2</span></code>、<code class="docutils literal notranslate"><span class="pre">2001:db8:243::2</span></code> 通告 IPv4、IPv6 路由。在对应 BGP 邻居的单播地址族引用本策略作为入策略。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ip ip-prefix QA-NH index 10 permit 198.18.242.2 32
 ip ipv6-prefix QA-NH index 10 permit 2001:db8:242::2 128
 #
@@ -3541,7 +3557,8 @@ route-policy NEXTHOP6 permit node 20
 #
 </pre></div>
 </div>
-<p>提交后用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">routing-table</span></code> 和 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span></code> 核对两族接收的前缀。实测中，以 <code class="docutils literal notranslate"><span class="pre">198.18.242.2</span></code> 为下一跳的 <code class="docutils literal notranslate"><span class="pre">192.0.2.242/32</span></code> 被拒绝，另一条前缀仍安装在 Ethernet1。IPv6 对应的两条路由得到相同的筛选结果，保留的双栈路由各通过 3 次探测。</p>
+<p>提交后用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">routing-table</span></code> 和 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">bgp</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span></code> 核对两族接收的前缀。实测中，以 <code class="docutils literal notranslate"><span class="pre">198.18.242.2</span></code> 为下一跳的 <code class="docutils literal notranslate"><span class="pre">192.0.2.242/32</span></code> 被拒绝，另一条前缀仍安装在 GE0/0/2。IPv6 对应的两条路由得到相同的筛选结果，保留的双栈路由各通过 3 次探测。</p>
+<p>本页实测节选保留旧版端口名。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display ip routing-table 192.0.2.243
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
   192.0.2.243/32   BGP     254  0         D    198.18.243.2     Ethernet1       default
@@ -3552,7 +3569,7 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 <section id="bgp-route-target">
 <h3>为 BGP 路由追加 Route Target<a class="headerlink" href="#bgp-route-target" title="Link to this heading"></a></h3>
 <p>在策略节点使用 <code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">extcommunity</span> <span class="pre">rt</span> <span class="pre">RT</span> <span class="pre">[rt</span> <span class="pre">RT</span> <span class="pre">...]</span> <span class="pre">additive</span></code> 为 BGP 路径追加一至十六个 Route Target。这个动作保留路径已经携带的 RT。一个节点再次配置此命令时，会替换该节点配置的追加列表。</p>
-<p>实测中，发送设备从 Ethernet0 向接收设备的 Ethernet0 通告 IPv4 和 IPv6 路由，两族均带原始 RT <code class="docutils literal notranslate"><span class="pre">65202:7</span></code>。接收设备在 IPv4 邻居入方向使用以下策略片段。</p>
+<p>实测中，发送设备从 GE0/0/1 向接收设备的 GE0/0/1 通告 IPv4 和 IPv6 路由，两族均带原始 RT <code class="docutils literal notranslate"><span class="pre">65202:7</span></code>。接收设备在 IPv4 邻居入方向使用以下策略片段。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>route-policy RT4 permit node 10
  apply extcommunity rt 65201:101 rt 192.0.2.42:13 additive
 #
@@ -3568,8 +3585,8 @@ Route-policy : RT4
 </div>
 <p>该路由同时保留 <code class="docutils literal notranslate"><span class="pre">65202:7</span></code> 并带有两个新目标。IPv6 邻居可引用另外一个策略。实测时两族路由分别通过 3 次探测。要恢复原始 RT，在节点视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">apply</span> <span class="pre">extcommunity</span></code> 并提交，再检查对应地址族路由。撤销 IPv4 策略的动作与 IPv6 独立。</p>
 </section>
-<section id="id10">
-<h3>删除指定的大团体<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<section id="id11">
+<h3>删除指定的大团体<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
 <p>先创建大团体过滤器，再在处理该邻居路由的策略节点引用它。基本过滤器每条写一个值。过滤器按编号检查每个大团体值，首条匹配为 <code class="docutils literal notranslate"><span class="pre">permit</span></code> 时删除该值，为 <code class="docutils literal notranslate"><span class="pre">deny</span></code> 时保留。高级过滤器可用正则检查同一个值。</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ip large-community-filter basic DELETE index 10 deny 65556</span><span class="o">:</span><span class="s">20:2</span>
 <span class="na">ip large-community-filter basic DELETE index 20 permit 65556</span><span class="o">:</span><span class="s">10:1</span>
@@ -3597,8 +3614,8 @@ display bgp ipv6 routing-table large-community 65556:30:3
 <p>在策略节点使用 <code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">community</span> <span class="pre">no-export-subconfed</span></code> 设置该团体。已有配置使用的 <code class="docutils literal notranslate"><span class="pre">local-as</span></code> 含义相同。实测两种配置均产生同一个路由团体值 <code class="docutils literal notranslate"><span class="pre">65535:65283</span></code>。撤销动作后路由保持可达，团体值消失。使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">apply</span> <span class="pre">community</span></code> 撤销节点中的团体动作。</p>
 <p>当前版本的团体赋值接受数值及已支持的团体名称。输入 <code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">community</span> <span class="pre">internet</span></code> 会提示该动作不可用。</p>
 </section>
-<section id="id11">
-<h3>在许可后继续检查节点<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<section id="id12">
+<h3>在许可后继续检查节点<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">goto</span> <span class="pre">next-node</span></code> 从当前许可节点继续顺序检查后续节点。命中后续拒绝节点时，路由会被拒绝。指定编号时从该节点继续，编号必须大于当前节点且已存在。使用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">goto</span> <span class="pre">next-node</span></code> 恢复在当前许可节点结束检查。</p>
 <p>两台设备建立 IPv4 eBGP 后，发送端从 <code class="docutils literal notranslate"><span class="pre">198.18.242.2</span></code> 发布 <code class="docutils literal notranslate"><span class="pre">203.0.113.91/32</span></code> 和 <code class="docutils literal notranslate"><span class="pre">203.0.113.92/32</span></code>。接收端将以下策略用于邻居入方向。</p>
 <div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">ip ip-prefix NEXT-PERMITTED index 10 permit 203.0.113.91 32</span>
@@ -3627,8 +3644,8 @@ display bgp ipv6 routing-table large-community 65556:30:3
 </div>
 <p>在节点 10 改用 <code class="docutils literal notranslate"><span class="pre">goto</span> <span class="pre">next-node</span> <span class="pre">40</span></code>，再提交查询。两个前缀都保留，MED 均为 0，本地优先级仍为 91。撤销跳转同样保留两个前缀，处理在节点 10 结束。</p>
 </section>
-<section id="id12">
-<h3>查看 BGP 策略节点评估次数<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<section id="id13">
+<h3>查看 BGP 策略节点评估次数<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">route-policy</span> <span class="pre">NAME</span> <span class="pre">verbose</span></code> 按节点显示 BGP 策略评估次数。路由重新计算时可能再次计数。执行继续节点后，设备会评估指定节点，即使该路由随后在别的节点通过。</p>
 <p>以下是实测节选。该路由由节点 5 跳转到节点 10。节点 10 的条件未命中，最终由节点 20 允许。三行评估次数均为 1。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display route-policy QACOUNT verbose
@@ -3643,16 +3660,16 @@ Node  Action  Evaluations
 </div>
 </section>
 </section>
-<section id="id13">
-<h2>注意事项<a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
+<section id="id14">
+<h2>注意事项<a class="headerlink" href="#id14" title="Link to this heading"></a></h2>
 <p>修改节点前先查所有调用者。验证时同时检查命中和未命中的前缀；删除前先解除引用。</p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-05-dynamic-routing-route-policy">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-05-dynamic-routing-route-policy">验证配置</a></p>
 </section>
-<section id="id14">
-<h2>从 BGP 路径删除指定扩展团体<a class="headerlink" href="#id14" title="Link to this heading"></a></h2>
+<section id="id15">
+<h2>从 BGP 路径删除指定扩展团体<a class="headerlink" href="#id15" title="Link to this heading"></a></h2>
 <p>在已应用到 BGP 邻居的许可节点，使用 <code class="docutils literal notranslate"><span class="pre">apply</span> <span class="pre">extcommunity-filter</span> <span class="pre">NAME</span> <span class="pre">delete</span></code>。基本过滤器每条规则指定一个 Route Target。高级过滤器的正则对各扩展团体值分别匹配，许可的属性会删除。已有其他 RT 可继续保留。</p>
 <p>下例在接收 IPv4 路由的设备上删除 RT 65253:999。路由策略 REMOVE4 已绑定至该邻居的入方向。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>ip extcommunity-filter basic REMOVE index 10 permit rt 65253:999
@@ -3705,16 +3722,17 @@ return
 <li><a class="reference internal" href="#section-operator-05-dynamic-routing-route-policy-5">配置步骤</a></li>
 <li><a class="reference internal" href="#case-verification-05-dynamic-routing-route-policy">验证方法</a></li>
 <li><a class="reference internal" href="#section-operator-05-dynamic-routing-route-policy-6">运行查询实测节选</a></li>
+<li><a class="reference internal" href="#id10">对应案例的当前版本回显</a></li>
 <li><a class="reference internal" href="#bgp">按 BGP 下一跳匹配</a></li>
 <li><a class="reference internal" href="#bgp-route-target">为 BGP 路由追加 Route Target</a></li>
-<li><a class="reference internal" href="#id10">删除指定的大团体</a></li>
+<li><a class="reference internal" href="#id11">删除指定的大团体</a></li>
 <li><a class="reference internal" href="#no-export-subconfed">设置 NO_EXPORT_SUBCONFED 团体</a></li>
-<li><a class="reference internal" href="#id11">在许可后继续检查节点</a></li>
-<li><a class="reference internal" href="#id12">查看 BGP 策略节点评估次数</a></li>
+<li><a class="reference internal" href="#id12">在许可后继续检查节点</a></li>
+<li><a class="reference internal" href="#id13">查看 BGP 策略节点评估次数</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id13">注意事项</a></li>
-<li><a class="reference internal" href="#id14">从 BGP 路径删除指定扩展团体</a></li>
+<li><a class="reference internal" href="#id14">注意事项</a></li>
+<li><a class="reference internal" href="#id15">从 BGP 路径删除指定扩展团体</a></li>
 <li><a class="reference internal" href="#ebgp-as">排除 eBGP 路径中的指定 AS</a></li>
 </ul>
 </li>

@@ -566,7 +566,7 @@
   
   
   
-<a href="../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3320,7 +3320,7 @@
 </section>
 <section id="case-verification-08-network-services-dhcpv6-client">
 <span id="id5"></span><h3>通用验证<a class="headerlink" href="#case-verification-08-network-services-dhcpv6-client" title="Link to this heading"></a></h3>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcpv6 client interface Ethernet 1
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcpv6 client interface GE0/0/2
 display dhcpv6 client prefix name CPE-PREFIX
 display ipv6 interface brief
 </pre></div>
@@ -3331,10 +3331,11 @@ display ipv6 interface brief
 </section>
 <section id="recorded-result-08-network-services-dhcpv6-client">
 <span id="id6"></span><h3>已获得租约的实测回显<a class="headerlink" href="#recorded-result-08-network-services-dhcpv6-client" title="Link to this heading"></a></h3>
-<p>测试客户端的 Ethernet1 取得地址后，查询在同一行显示 <code class="docutils literal notranslate"><span class="pre">running</span></code> 和实际租约地址。请核对地址确实落在服务端地址池内。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dhcpv6 client interface Ethernet1
-
-Ethernet1  IPv6            client                default       running  2001:db8:82::57/128  -
+<p>测试客户端的 GE0/0/2 取得地址后，查询在同一行显示 <code class="docutils literal notranslate"><span class="pre">running</span></code> 和实际租约地址。请核对地址确实落在服务端地址池内。</p>
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcpv6 client interface GE0/0/2
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Ethernet1  IPv6            client                default       running  2001:db8:82::57/128  -
 </pre></div>
 </div>
 <p><span id="precautions"></span></p>

@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3285,17 +3285,17 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>R1</p></td>
-<td><p>Ethernet0 192.0.2.2/24</p></td>
+<td><p>GE0/0/1 192.0.2.2/24</p></td>
 <td><p>198.18.159.2/24</p></td>
 <td><p>2001:db8:159::2/64</p></td>
 </tr>
 <tr class="row-odd"><td><p>R2</p></td>
-<td><p>Ethernet0 192.0.2.1/24、Ethernet1 198.51.100.1/24</p></td>
+<td><p>GE0/0/1 192.0.2.1/24、GE0/0/2 198.51.100.1/24</p></td>
 <td><p>198.18.159.1/24</p></td>
 <td><p>2001:db8:159::1/64</p></td>
 </tr>
 <tr class="row-even"><td><p>R3</p></td>
-<td><p>Ethernet0 198.51.100.2/24</p></td>
+<td><p>GE0/0/1 198.51.100.2/24</p></td>
 <td><p>198.18.159.3/24</p></td>
 <td><p>2001:db8:159::3/64</p></td>
 </tr>
@@ -3306,7 +3306,7 @@
 <h2>完整配置<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>先在三台设备各自配置底层接口、profile 和 Tunnel159。录入 <code class="docutils literal notranslate"><span class="pre">privatekey</span> <span class="pre">auto</span></code> 后回到系统视图，通过 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">configuration</span> <span class="pre">candidate</span></code> 记录 Tunnel159 的 <code class="docutils literal notranslate"><span class="pre">publickey</span></code> 值。保留候选配置，接着添加对端。</p>
 <p><strong>R1</strong></p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 192.0.2.2 255.255.255.0</span>
 <span class="c1">#</span>
 <span class="na">wireguard profile QAWG159</span>
@@ -3324,10 +3324,10 @@
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 192.0.2.1 255.255.255.0</span>
 <span class="c1">#</span>
-<span class="na">interface Ethernet1</span>
+<span class="na">interface GE0/0/2</span>
 <span class="w"> </span><span class="na">ip address 198.51.100.1 255.255.255.0</span>
 <span class="c1">#</span>
 <span class="na">wireguard profile QAWG159</span>
@@ -3345,7 +3345,7 @@
 </pre></div>
 </div>
 <p><strong>R3</strong></p>
-<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface Ethernet0</span>
+<div class="highlight-cfg notranslate"><div class="highlight"><pre><span></span><span class="na">interface GE0/0/1</span>
 <span class="w"> </span><span class="na">ip address 198.51.100.2 255.255.255.0</span>
 <span class="c1">#</span>
 <span class="na">wireguard profile QAWG159</span>

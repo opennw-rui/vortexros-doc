@@ -566,7 +566,7 @@
   
   
   
-<a href="../../operator/04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../operator/04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3271,7 +3271,7 @@
   <section id="id1">
 <h1>系统与数据面组件<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <p><span id="overview"></span></p>
-<p>开发镜像自带 Linux、FRR、VPP、Kea、Chrony 和 OpenSSH。FRR 承载动态路由协议，Linux 管理系统的标准网络视图。启用 DPDK 接管时，VPP 负责已接管接口的转发。</p>
+<p>安装镜像包含路由、转发、地址分配、校时和远程登录服务。</p>
 <p><span id="principles"></span></p>
 <section id="id2">
 <h2>工作原理<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -3282,7 +3282,7 @@
 <h2>配置与验证<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <section id="id4">
 <h3>操作流程<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
-<p><img alt="物理网口 → Linux 或 DPDK 模式 → 业务与受管服务" src="../../_images/cases2.svg" /></p>
+<p><img alt="物理网口 → Linux 或 DPDK 模式 → 业务与受管服务" src="../../_images/cases9.svg" /></p>
 </section>
 <section id="case-conditions-installation-02-backends">
 <span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-installation-02-backends" title="Link to this heading"></a></h3>
@@ -3290,7 +3290,7 @@
 </section>
 <section id="id6">
 <h3>配置步骤<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
-<p>开发镜像自带 Linux、FRR、VPP、Kea、Chrony 和 OpenSSH。FRR 承载动态路由协议，Linux 管理系统的标准网络视图。启用 DPDK 接管时，VPP 负责已接管接口的转发。</p>
+<p>系统自带 Linux、FRR、VPP、Kea、Chrony 和 OpenSSH。FRR 承载动态路由协议，Linux 管理系统的标准网络视图。启用 DPDK 接管时，VPP 负责已接管接口的转发。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>组件</p></th>
@@ -3298,24 +3298,38 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>整机软件与内核</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">version</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">startup</span></code></p></td>
+<tr class="row-even"><td><p>整机软件、内核与启动镜像</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">version</span> <span class="pre">verbose</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">startup</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Linux 或 DPDK 端口归属</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interfaces</span> <span class="pre">topological</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interfaces</span> <span class="pre">topological</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interface</span> <span class="pre">mapping</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>控制面和后端服务</p></td>
+<tr class="row-even"><td><p>控制面和系统服务</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">service</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">health</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>路由和转发</p></td>
+<tr class="row-odd"><td><p>IPv4、IPv6 路由表</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">routing-table</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">routing-table</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>管理和时钟</p></td>
+<tr class="row-even"><td><p>VPP 转发表</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">fib</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">fib</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>管理和时钟</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">users</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ntp-service</span> <span class="pre">status</span></code></p></td>
 </tr>
 </tbody>
 </table>
-<p>操作系统、配套服务与受管配置由签名整机镜像统一更新。开发版的具体内核和软件版本以设备回显和对应镜像的版本记录为准。</p>
+<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">version</span></code> 显示产品版本、设备信息和运行状态。加 <code class="docutils literal notranslate"><span class="pre">verbose</span></code> 后，查看 <code class="docutils literal notranslate"><span class="pre">Components</span></code> 下的内核、DPDK 以及 FRR 和 VPP 版本。<code class="docutils literal notranslate"><span class="pre">Runtime</span> <span class="pre">Version</span></code> 是运行版本，<code class="docutils literal notranslate"><span class="pre">Package</span> <span class="pre">Version</span></code> 是已安装的软件包版本。</p>
+<p>以下是虚拟机上的版本查询节选。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display version verbose
+Components
+  Linux Kernel : Linux 7.3.8 x86_64
+  DPDK Runtime Version : DPDK 26.07.0
+  FRR Runtime Version : v10.7.1-0.1.0-dev
+  FRR Package Version : 10.7.1-0.1.0~dev7
+  VPP Runtime Version : v26.10-0.1.0-dev
+  VPP Package Version : 26.10-0.1.0~dev7
+</pre></div>
+</div>
 </section>
 <section id="case-verification-installation-02-backends">
 <span id="id7"></span><h3>验证方法<a class="headerlink" href="#case-verification-installation-02-backends" title="Link to this heading"></a></h3>
@@ -3329,7 +3343,7 @@ display ip routing-table
 </section>
 <section id="linux">
 <span id="closeout-result-installation-02-backends"></span><h3>Linux 数据面的实测回显<a class="headerlink" href="#linux" title="Link to this heading"></a></h3>
-<p>示例设备在未启用 DPDK 的虚拟机中，接口由 Linux 持有。数据面归属以 Interface dataplane owner 字段为准。DPDK 装机的对应读回见 <a class="reference internal" href="../03-install-vortexros/#case-verification-installation-03-install-vortexros"><span class="std std-ref">安装结果</span></a>。</p>
+<p>以下是未启用 DPDK 的虚拟机上的 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">health</span></code> 节选。<code class="docutils literal notranslate"><span class="pre">Interface</span> <span class="pre">dataplane</span> <span class="pre">owner</span></code> 显示整机接口管理状态。混合模式下，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interface</span> <span class="pre">mapping</span></code> 的 <code class="docutils literal notranslate"><span class="pre">Backend</span></code> 列逐口核对归属，见<a class="reference internal" href="../05-vpp-startup/"><span class="std std-doc">接口映射示例</span></a>。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display health
 Health state              : ready
 Interface dataplane owner : linux

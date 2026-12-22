@@ -566,7 +566,7 @@
   
   
   
-<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">普通静态路由与路由组共同提供两条下一跳</a>
+<a href="../../../../04-ip-routing/static-route-groups/cases/example-3/">核对普通静态路由与路由组的同前缀选路</a>
 
   
   
@@ -1983,7 +1983,7 @@
   
   
   
-<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 队列并核对失败回退</a>
+<a href="../../../../../installation/05-vpp-startup/cases/queue-reset-recovery/">调整 DPDK 描述符并检查双向转发</a>
 
   
   
@@ -3276,7 +3276,7 @@
 <section id="id2">
 <h2>拓扑与配置条件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p><img alt="192.0.2.1/24 → 分配 192.0.2.100–110，默认路由 preference 90" src="../../../../../_images/lease-options-route-shutdown.svg" /></p>
-<p>两台设备使用当前版本。R1 为服务端，R2 为客户端，Ethernet0 直连。由独立 Console 配置，避免改变地址或停用租约时失去管理连接。服务端已开启 DHCPv4，且接口选用全局地址池。DNS 和域名为下发选项，本例不要求示例 DNS 地址上实际运行服务。</p>
+<p>两台设备使用当前版本。R1 为服务端，R2 为客户端，GE0/0/1 直连。由独立 Console 配置，避免改变地址或停用租约时失去管理连接。服务端已开启 DHCPv4，且接口选用全局地址池。DNS 和域名为下发选项，本例不要求示例 DNS 地址上实际运行服务。</p>
 </section>
 <section id="id3">
 <h2>完整配置<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -3292,7 +3292,7 @@ ip pool LAN
  domain-name example.test
  lease day 0 hour 0 minute 1
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.1 24
  dhcp select global
 #
@@ -3300,7 +3300,7 @@ return
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
-<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface Ethernet0
+<div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address dhcp-alloc
  dhcp client default-route preference 90
 #
@@ -3310,13 +3310,15 @@ return
 </section>
 <section id="id4">
 <h2>操作与实测验证<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>以下是同配置的真实查询与业务结果。</p>
+<p>在 R2 检查客户端和路由表，在 R1 核对同一地址的租约。</p>
 <section id="id5">
 <h3>首次取得租约<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
 <p><strong>R2</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dhcp client interface Ethernet0
-Interface  Address-Family  Role    Pool/Servers  VPN-Instance  State    Address         Delegated-Prefix
-Ethernet0  IPv4            client  -             default       running  192.0.2.100/24  -
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcp client interface GE0/0/1
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Interface  Address-Family  Role    Pool/Servers  VPN-Instance  State    Address         Delegated-Prefix
+GE0/0/1    IPv4            client  -             default       running  192.0.2.100/24  -
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
@@ -3328,9 +3330,9 @@ Routing Table : default
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
-      0.0.0.0/0    Kernel  90   0         D    192.0.2.1        Ethernet0       default
-    192.0.2.0/24   Direct  0    0         D    -                Ethernet0       default
-  192.0.2.100/32   Direct  0    0         D    -                Ethernet0       default
+      0.0.0.0/0    Kernel  90   0         D    192.0.2.1        GE0/0/1         default
+    192.0.2.0/24   Direct  0    0         D    -                GE0/0/1         default
+  192.0.2.100/32   Direct  0    0         D    -                GE0/0/1         default
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
@@ -3341,34 +3343,34 @@ LAN        global  default       192.0.2.0/24  1         0         0            
 Lease 0
   Pool/Interface      : LAN
   IP address          : 192.0.2.100
-  MAC address         : 52:54:00:56:01:00
+  MAC address         : 52:54:00:42:11:00
   Gateway             : 192.0.2.1
   DNS-Server          : 198.51.100.53
   Range               : 192.0.2.100 - 192.0.2.110
   Domain              : example.test
-  Client ID           : 01:52:54:00:56:01:00
+  Client ID           : 01:52:54:00:42:11:00
   Hostname            : -
   VPN-Instance        : default
   Server instance     : v4-30c2ca90cadc
   Subnet ID           : 602296399
   State               : used
-  Last transaction    : 2026-11-29 16:35:16 UTC
-  Expire time         : 2026-11-29 16:36:16 UTC
+  Last transaction    : 2026-12-22 09:34:02 UTC
+  Expire time         : 2026-12-22 09:35:02 UTC
   Valid lifetime      : 60s
-  Remaining lease     : 58s
+  Remaining lease     : 50s
 Total: 1
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 192.0.2.1
 PING 192.0.2.1 (192.0.2.1) 56(84) bytes of data.
-64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=3.25 ms
-64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.652 ms
-64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.784 ms
+64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=2.85 ms
+64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.820 ms
+64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.841 ms
 
 --- 192.0.2.1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2024ms
-rtt min/avg/max/mdev = 0.652/1.561/3.248/1.193 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2034ms
+rtt min/avg/max/mdev = 0.820/1.503/2.848/0.951 ms
 </pre></div>
 </div>
 </section>
@@ -3384,19 +3386,21 @@ Routing Table : default
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
-      0.0.0.0/0    Kernel  60   0         D    192.0.2.1        Ethernet0       default
-    192.0.2.0/24   Direct  0    0         D    -                Ethernet0       default
-  192.0.2.100/32   Direct  0    0         D    -                Ethernet0       default
+      0.0.0.0/0    Kernel  60   0         D    192.0.2.1        GE0/0/1         default
+    192.0.2.0/24   Direct  0    0         D    -                GE0/0/1         default
+  192.0.2.100/32   Direct  0    0         D    -                GE0/0/1         default
 </pre></div>
 </div>
 </section>
 <section id="id7">
 <h3>停用客户端<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
-<p>R2 Ethernet0 视图执行 <code class="docutils literal notranslate"><span class="pre">dhcp</span> <span class="pre">client-relay</span> <span class="pre">shutdown</span></code> 并提交。停用运行客户端，保留配置。</p>
+<p>R2 GE0/0/1 视图执行 <code class="docutils literal notranslate"><span class="pre">dhcp</span> <span class="pre">client-relay</span> <span class="pre">shutdown</span></code> 并提交。停用运行客户端，保留配置。</p>
 <p><strong>R2</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dhcp client interface Ethernet0
-Interface  Address-Family  Role    Pool/Servers  VPN-Instance  State     Address  Delegated-Prefix
-Ethernet0  IPv4            client  -             default       shutdown  -        -
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcp client interface GE0/0/1
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Interface  Address-Family  Role    Pool/Servers  VPN-Instance  State     Address  Delegated-Prefix
+GE0/0/1    IPv4            client  -             default       shutdown  -        -
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
@@ -3405,24 +3409,28 @@ Ethernet0  IPv4            client  -             default       shutdown  -      
 ^down: standby down
 (s): spoofing
 
-The number of interface that is UP in Physical is 2
+The number of interface that is UP in Physical is 4
 The number of interface that is DOWN in Physical is 0
 The number of interface that is UP in Protocol is 0
-The number of interface that is DOWN in Protocol is 2
+The number of interface that is DOWN in Protocol is 4
 
 Interface               IP Address/Mask     Physical  Protocol  VPN-Instance
-Ethernet0               unassigned          up        down      default
-Ethernet1               unassigned          up        down      default
+GE0/0/1                 unassigned          up        down      default
+GE0/0/2                 unassigned          up        down      default
+GE0/0/3                 unassigned          up        down      default
+GE0/0/4                 unassigned          up        down      default
 </pre></div>
 </div>
 </section>
 <section id="id8">
 <h3>重新启用客户端<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
-<p>R2 Ethernet0 视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dhcp</span> <span class="pre">client-relay</span> <span class="pre">shutdown</span></code> 并提交。</p>
+<p>R2 GE0/0/1 视图执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">dhcp</span> <span class="pre">client-relay</span> <span class="pre">shutdown</span></code> 并提交。</p>
 <p><strong>R2</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dhcp client interface Ethernet0
-Interface  Address-Family  Role    Pool/Servers  VPN-Instance  State    Address         Delegated-Prefix
-Ethernet0  IPv4            client  -             default       running  192.0.2.100/24  -
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dhcp client interface GE0/0/1
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Interface  Address-Family  Role    Pool/Servers  VPN-Instance  State    Address         Delegated-Prefix
+GE0/0/1    IPv4            client  -             default       running  192.0.2.100/24  -
 </pre></div>
 </div>
 <p><strong>R2</strong></p>
@@ -3434,9 +3442,9 @@ Routing Table : default
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
-      0.0.0.0/0    Kernel  60   0         D    192.0.2.1        Ethernet0       default
-    192.0.2.0/24   Direct  0    0         D    -                Ethernet0       default
-  192.0.2.100/32   Direct  0    0         D    -                Ethernet0       default
+      0.0.0.0/0    Kernel  60   0         D    192.0.2.1        GE0/0/1         default
+    192.0.2.0/24   Direct  0    0         D    -                GE0/0/1         default
+  192.0.2.100/32   Direct  0    0         D    -                GE0/0/1         default
 </pre></div>
 </div>
 <p><strong>R1</strong></p>
@@ -3447,21 +3455,21 @@ LAN        global  default       192.0.2.0/24  1         0         0            
 Lease 0
   Pool/Interface      : LAN
   IP address          : 192.0.2.100
-  MAC address         : 52:54:00:56:01:00
+  MAC address         : 52:54:00:42:11:00
   Gateway             : 192.0.2.1
   DNS-Server          : 198.51.100.53
   Range               : 192.0.2.100 - 192.0.2.110
   Domain              : example.test
-  Client ID           : 01:52:54:00:56:01:00
+  Client ID           : 01:52:54:00:42:11:00
   Hostname            : -
   VPN-Instance        : default
   Server instance     : v4-30c2ca90cadc
   Subnet ID           : 602296399
   State               : used
-  Last transaction    : 2026-11-29 16:35:34 UTC
-  Expire time         : 2026-11-29 16:36:34 UTC
+  Last transaction    : 2026-12-22 09:34:23 UTC
+  Expire time         : 2026-12-22 09:35:23 UTC
   Valid lifetime      : 60s
-  Remaining lease     : 57s
+  Remaining lease     : 50s
 Total: 1
 </pre></div>
 </div>
