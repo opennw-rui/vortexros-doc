@@ -7,7 +7,7 @@ nav_title: 用接口变更核对日志与告警
 
 ## 网络拓扑
 
-![测试主机经 Ethernet0、Vlanif20 和 Ethernet1 转发](example-2.svg)
+![测试主机经 GE0/0/1、Vlanif20 和 GE0/0/2 转发](example-2.svg)
 
 ## 配置条件
 
@@ -22,11 +22,11 @@ enable switch
 #
 vlan 20
 #
-interface Ethernet0
+interface GE0/0/1
  portswitch
  port default vlan 20
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.82.1 24
  ipv6 enable
  ipv6 address 2001:db8:82::1 64
@@ -62,7 +62,7 @@ display logbuffer service control last 1000 reverse
 
 ## 验证方法
 
-下列为本案例的实际节选。恢复后，筛选仍保留图例和列名，数据区只剩 Vlanif20。
+以下简表保留旧版格式。恢复后，检查筛选结果中 `Vlanif20` 的 `PHY` 和 `Proto` 是否均为 `up`。
 
 ```text
 <VortexROS> display interface brief | include Vlanif20

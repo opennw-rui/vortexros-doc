@@ -13,7 +13,7 @@ nav_title: RIPng 两端交换 IPv6 环回
 
 准备已配置 IPv6 的链路。如果使用 BLUE，先创建并配置相应的 IPv6 VPN 实例。
 
-R1 与 R2 的 Ethernet0 接入 2001:db8:12::/64。各自通告 LoopBack0 的 /128。
+R1 与 R2 的 GE0/0/1 接入 2001:db8:12::/64。各自通告 LoopBack0 的 /128。
 
 ## 配置步骤
 
@@ -22,7 +22,7 @@ R1 与 R2 的 Ethernet0 接入 2001:db8:12::/64。各自通告 LoopBack0 的 /12
 **R1**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:12::1 64
 #
@@ -40,7 +40,7 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:12::2 64
 #
@@ -67,20 +67,20 @@ R1 应学到 2001:db8:2::1/128，下一跳为 R2 的链路本地地址，R2 可�
 
 ## 对应配置的实测结果
 
-以下节选对应上面两台设备的配置，使用 VortexROS 0.1.0-dev（当前版本）。地址与端口未作替换；时间、计数和动态学习结果会随实际环境变化。
+以下为两台设备的查询节选。
 
 **R1**
 
 ```text
 <VortexROS> ping ipv6 -c 3 2001:db8:2::1
 PING 2001:db8:2::1 (2001:db8:2::1) 56 data bytes
-64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=2.92 ms
-64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.964 ms
-64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=0.614 ms
+64 bytes from 2001:db8:2::1: icmp_seq=1 ttl=64 time=0.540 ms
+64 bytes from 2001:db8:2::1: icmp_seq=2 ttl=64 time=0.824 ms
+64 bytes from 2001:db8:2::1: icmp_seq=3 ttl=64 time=1.70 ms
 
 --- 2001:db8:2::1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2002ms
-rtt min/avg/max/mdev = 0.614/1.499/2.919/1.014 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2026ms
+rtt min/avg/max/mdev = 0.540/1.022/1.702/0.494 ms
 ```
 
 **R2**
@@ -88,13 +88,13 @@ rtt min/avg/max/mdev = 0.614/1.499/2.919/1.014 ms
 ```text
 <VortexROS> ping ipv6 -c 3 2001:db8:1::1
 PING 2001:db8:1::1 (2001:db8:1::1) 56 data bytes
-64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=3.35 ms
-64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.744 ms
-64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=0.622 ms
+64 bytes from 2001:db8:1::1: icmp_seq=1 ttl=64 time=0.921 ms
+64 bytes from 2001:db8:1::1: icmp_seq=2 ttl=64 time=0.920 ms
+64 bytes from 2001:db8:1::1: icmp_seq=3 ttl=64 time=1.05 ms
 
 --- 2001:db8:1::1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2056ms
-rtt min/avg/max/mdev = 0.622/1.571/3.349/1.257 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+rtt min/avg/max/mdev = 0.920/0.963/1.049/0.060 ms
 ```
 
 **R1**
@@ -103,8 +103,8 @@ rtt min/avg/max/mdev = 0.622/1.571/3.349/1.257 ms
 <VortexROS> display ripng 2 interface
 RIPng Process 2, VPN-Instance Public
 Interface                Send  Receive Authentication
-Ethernet0                1     1       -
 LoopBack0                1     1       -
+GE0/0/1                  1     1       -
 ```
 
 **R1**
@@ -113,7 +113,7 @@ LoopBack0                1     1       -
 <VortexROS> display ripng 2 route
 RIPng Process 2 Routing Table
 Destination/Mask                            Cost  NextHop                                  Interface/Source       Tag  TimeLeft
-2001:db8:2::1/128                           2     fe80::5054:ff:fe56:100                   Ethernet0              0    02:41
+2001:db8:2::1/128                           2     fe80::5054:ff:fe42:1100                  GE0/0/1                0    02:50
 Total Routes: 1
 ```
 
@@ -134,8 +134,8 @@ Ripng routing table status : <Active>
 <VortexROS> display ripng 2 interface
 RIPng Process 2, VPN-Instance Public
 Interface                Send  Receive Authentication
-Ethernet0                1     1       -
 LoopBack0                1     1       -
+GE0/0/1                  1     1       -
 ```
 
 **R2**
@@ -144,7 +144,7 @@ LoopBack0                1     1       -
 <VortexROS> display ripng 2 route
 RIPng Process 2 Routing Table
 Destination/Mask                            Cost  NextHop                                  Interface/Source       Tag  TimeLeft
-2001:db8:1::1/128                           2     fe80::5054:ff:fe56:0                     Ethernet0              0    02:58
+2001:db8:1::1/128                           2     fe80::5054:ff:fe42:1000                  GE0/0/1                0    02:49
 Total Routes: 1
 ```
 

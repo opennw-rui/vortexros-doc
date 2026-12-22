@@ -12,9 +12,9 @@ R2 有一个 Tunnel159 和两个对端。更换 R1 的密钥时，从 R2 逐个�
 
 | 设备 | 底层接口地址 | Tunnel159 IPv4 | Tunnel159 IPv6 |
 | --- | --- | --- | --- |
-| R1 | Ethernet0 192.0.2.2/24 | 198.18.159.2/24 | 2001:db8:159::2/64 |
-| R2 | Ethernet0 192.0.2.1/24、Ethernet1 198.51.100.1/24 | 198.18.159.1/24 | 2001:db8:159::1/64 |
-| R3 | Ethernet0 198.51.100.2/24 | 198.18.159.3/24 | 2001:db8:159::3/64 |
+| R1 | GE0/0/1 192.0.2.2/24 | 198.18.159.2/24 | 2001:db8:159::2/64 |
+| R2 | GE0/0/1 192.0.2.1/24、GE0/0/2 198.51.100.1/24 | 198.18.159.1/24 | 2001:db8:159::1/64 |
+| R3 | GE0/0/1 198.51.100.2/24 | 198.18.159.3/24 | 2001:db8:159::3/64 |
 
 ## 完整配置
 
@@ -23,7 +23,7 @@ R2 有一个 Tunnel159 和两个对端。更换 R1 的密钥时，从 R2 逐个�
 **R1**
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
 #
 wireguard profile QAWG159
@@ -43,10 +43,10 @@ interface Tunnel159
 **R2**
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.51.100.1 255.255.255.0
 #
 wireguard profile QAWG159
@@ -66,7 +66,7 @@ interface Tunnel159
 **R3**
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  ip address 198.51.100.2 255.255.255.0
 #
 wireguard profile QAWG159

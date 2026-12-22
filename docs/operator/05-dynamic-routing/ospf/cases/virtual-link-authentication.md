@@ -10,9 +10,9 @@ nav_title: OSPF 虚连接 MD5 认证
 
 | 设备 | 连接 | 环回 |
 | --- | --- | --- |
-| R1 | Ethernet0 `198.18.215.1/24`，Area 0 | `203.0.113.11/32`，Area 0 |
-| R2 | Ethernet0 `198.18.215.2/24`，Area 0。Ethernet1 `198.18.216.2/24`，Area 7 | 无 |
-| R3 | Ethernet0 `198.18.216.3/24`，Area 7 | `203.0.113.33/32`，Area 8 |
+| R1 | GE0/0/1 `198.18.215.1/24`，Area 0 | `203.0.113.11/32`，Area 0 |
+| R2 | GE0/0/1 `198.18.215.2/24`，Area 0。GE0/0/2 `198.18.216.2/24`，Area 7 | 无 |
+| R3 | GE0/0/1 `198.18.216.3/24`，Area 7 | `203.0.113.33/32`，Area 8 |
 
 Area 7 为普通过渡区域。R2 与 R3 在此区域分别指定对端 Router ID，建立属于 Area 0 的虚连接。两端都设置相同的 Key ID 和 MD5 密钥，密钥最多 16 字节。
 
@@ -25,7 +25,7 @@ Area 7 为普通过渡区域。R2 与 R3 在此区域分别指定对端 Router I
 ```vortexros-config
 ospf 1 router-id 198.19.215.11
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.215.1 255.255.255.0
  ospf enable 1 area 0.0.0.0
  ospf network-type p2p
@@ -46,14 +46,14 @@ ospf 1 router-id 198.19.215.22
  area 0.0.0.7
   vlink-peer 198.19.215.33 authentication-mode md5 15 plain <VLINK-KEY>
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.215.2 255.255.255.0
  ospf enable 1 area 0.0.0.0
  ospf network-type p2p
  ospf timer hello 1
  ospf timer dead 4
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.216.2 255.255.255.0
  ospf enable 1 area 0.0.0.7
  ospf network-type p2p
@@ -70,7 +70,7 @@ ospf 1 router-id 198.19.215.33
  area 0.0.0.7
   vlink-peer 198.19.215.22 authentication-mode md5 15 plain <VLINK-KEY>
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.216.3 255.255.255.0
  ospf enable 1 area 0.0.0.7
  ospf network-type p2p
@@ -89,6 +89,8 @@ return
 ## 验证配置
 
 在 R2 查询 `display ospf 1 peer brief`。实测同时显示两条物理邻接及 Area 0 的 VLINK0 邻接。
+
+以下 OSPF 邻居简表保留旧版格式。当前简表的第三列是 `Last Progress`，邻居标识列为 `Neighbor ID`。
 
 ```text
 OSPF Process 1 with Router ID 198.19.215.22

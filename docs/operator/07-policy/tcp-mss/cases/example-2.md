@@ -8,7 +8,7 @@ nav_title: 双端 GRE 的 IPv4/IPv6 MSS 调整
 
 ![本例的设备与接口连接](example-2.svg)
 
-PC-A — Ethernet1 R1 Ethernet0 — Ethernet0 R2 Ethernet1 — PC-B。两台路由器的物理底层为192.0.2.0/24；Tunnel10 承载10.44.0.0/30和2001:db8:44::/64。PC-A为10.10.1.2、2001:db8:101::2，PC-B为10.10.2.2、2001:db8:102::2。两端分别配置去远端网段的路由。
+PC-A — GE0/0/2 R1 GE0/0/1 — GE0/0/1 R2 GE0/0/2 — PC-B。两台路由器的物理底层为192.0.2.0/24；Tunnel10 承载10.44.0.0/30和2001:db8:44::/64。PC-A为10.10.1.2、2001:db8:101::2，PC-B为10.10.2.2、2001:db8:102::2。两端分别配置去远端网段的路由。
 
 ## 完整配置
 
@@ -17,10 +17,10 @@ PC-A — Ethernet1 R1 Ethernet0 — Ethernet0 R2 Ethernet1 — PC-B。两台路�
 **R1**
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.1 24
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 10.10.1.1 24
  ipv6 enable
  ipv6 address 2001:db8:101::1 64
@@ -44,10 +44,10 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.2 24
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 10.10.2.1 24
  ipv6 enable
  ipv6 address 2001:db8:102::1 64
@@ -92,7 +92,7 @@ sudo ip -6 route replace default via 2001:db8:102::1
 
 ## Display 与业务实测结果
 
-以下来自上述配置的当前版本实际输出。
+以下接口详情保留旧版格式。当前三层接口的 MTU 以字节为单位，见 `The Maximum Transmit Unit`。
 
 **R1**
 

@@ -6,16 +6,16 @@ nav_title: 分别开放 STelnet 与 SCP
 
 ## 拓扑与配置条件
 
-![管理终端经 R1 的 Ethernet0 连接 SSH 端口 22](service-access.svg)
+![管理终端经 R1 的 GE0/0/1 连接 SSH 端口 22](service-access.svg)
 
-R1 的 Ethernet0 提供三层管理接入。示例用 `192.0.2.1/24`，管理终端用 `192.0.2.2/24`。通过独立 Console 执行配置，留出关闭两个远程服务时的管理入口。R1 上的 `qatransfer` 为本例的文件传输账户。
+R1 的 GE0/0/1 提供三层管理接入。示例用 `192.0.2.1/24`，管理终端用 `192.0.2.2/24`。通过独立 Console 执行配置，留出关闭两个远程服务时的管理入口。R1 上的 `qatransfer` 为本例的文件传输账户。
 
 ## 配置设备和终端
 
 从 Console 进入系统视图，配置管理接口。若该口已有管理地址，保留原地址并用其完成验证。
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
 return

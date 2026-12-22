@@ -21,7 +21,7 @@ CPU 和内存查询用于辨别持续负载、短时峰值与数据面资源使�
 
 ### 统计口径
 
-| 查询对象 | 解释 | 不应直接推出的结论 |
+| 查询对象 | 用途 | 核对方法 |
 | --- | --- | --- |
 | 系统与各 CPU 利用率 | 对比当前值、短期平均及分钟窗口，辨别突发或持续负载。 | 在业务高峰时连续采样，排查持续负载。 |
 | 服务用量 | 用于定位主要消耗来源。 | 服务采样与整机窗口不同，不能要求各行随时精确相加。 |
@@ -80,7 +80,7 @@ display dataplane memory
 | `display cpu-usage cache` | 各级缓存的类型、容量和共享 CPU。 |
 | `display cpu-usage temperature` | CPU 当前温度，以及 3 分钟和 5 分钟平均温度。相应窗口缺少读数时显示 `Unavailable`。 |
 
-下列为当前版本在同一台 QEMU 虚拟机上取得的实测节选。该平台提供缓存信息，未提供风扇、电源及温度读数。
+以下回显来自同一台 QEMU 虚拟机。该平台提供缓存信息，未提供风扇、电源及温度读数。
 
 ```text
 <VortexROS> display device
@@ -149,9 +149,9 @@ Memory Using Percentage Is: 39%
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-09-operations-resource-usage">验证配置</a></p>
 
-## 当前版本资源查询实测
+## 资源查询实测
 
-以下来自同一台已安装的当前版本虚拟机。数值反映该次采样，不是吞吐基准。
+以下为同一台虚拟机的历史回显。
 
 ```text
 <VortexROS> display cpu-usage
@@ -202,6 +202,8 @@ cpu3            6%       7%       2%       1%     88%  2026-11-29 15:25:34
               10        20        30        40        50        60
         System CPU usage for the last 60 minutes (per minute)
 ```
+
+以下节选中，节点计数表带有 `Severity` 列。只读到汇总计数时，表中仅有 `Count`、`Node` 和 `Reason`。判断丢包时要看 `Reason`，例如 `processed` 记录已处理的报文。
 
 ```text
 <VortexROS> display cpu-usage vpp verbose

@@ -8,11 +8,11 @@ nav_title: RIPv2 具名密钥链
 
 两台设备在通过 Ethernet 接口直连的链路上交换 RIPv2 路由。R1 和 R2 分别发布各自的 LoopBack190。两端采用同一密钥 ID 和密钥。配置前请替换示例中的 `<RIP-KEY>`，并在两端使用相同的值。
 
-![R1 Ethernet2 连接 R2 Ethernet0](../../isis/cases/routing-authentication.svg)
+![R1 GE0/0/3 连接 R2 GE0/0/1](../../isis/cases/routing-authentication.svg)
 
 | 参数 | R1 | R2 |
 | --- | --- | --- |
-| 接口 | Ethernet2 | Ethernet0 |
+| 接口 | GE0/0/3 | GE0/0/1 |
 | 链路 IPv4 地址 | 198.19.199.1/30 | 198.19.199.2/30 |
 | 发布的 LoopBack190 地址 | 198.19.199.11/32 | 198.19.199.44/32 |
 | RIPv2 进程 | 89 | 89 |
@@ -33,7 +33,7 @@ keychain branch-rip mode absolute
 interface LoopBack190
  ip address 198.19.199.11 255.255.255.255
 #
-interface Ethernet2
+interface GE0/0/3
  ip address 198.19.199.1 255.255.255.252
  rip authentication-mode keychain branch-rip
 #
@@ -56,7 +56,7 @@ keychain branch-rip mode absolute
 interface LoopBack190
  ip address 198.19.199.44 255.255.255.255
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.19.199.2 255.255.255.252
  rip authentication-mode keychain branch-rip
 #
@@ -78,6 +78,8 @@ Keychain branch-rip
 ```
 
 执行 `display rip 89 interface`，确认链路接口的收发版本都是 2，认证列显示所绑定的链名。
+
+本例的历史回显中，`Ethernet2` 对应 `GE0/0/3`。
 
 ```text
 RIP Process 89, VPN-Instance Public
@@ -109,7 +111,7 @@ keychain branch-rip mode absolute
 interface LoopBack190
  ip address 198.19.199.44 255.255.255.255
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.19.199.2 255.255.255.252
  rip authentication-mode keychain branch-rip
 #

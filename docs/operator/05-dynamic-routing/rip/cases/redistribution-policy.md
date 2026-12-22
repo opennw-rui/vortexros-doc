@@ -4,9 +4,9 @@
 
 ![RIP 与 RIPng 双栈引入策略拓扑](redistribution-policy.svg)
 
-R1 与 R2 的 Ethernet0 直接相连。R2 有两个双栈 LoopBack，策略最初只允许第一个前缀进入 RIP/RIPng 通告。接口已就绪，两端属于同一公共路由实例；本案例不使用 VPN 实例。
+R1 与 R2 的 GE0/0/1 直接相连。R2 有两个双栈 LoopBack，策略最初只允许第一个前缀进入 RIP/RIPng 通告。接口已就绪，两端属于同一公共路由实例；本案例不使用 VPN 实例。
 
-| 设备 | Ethernet0 IPv4 | Ethernet0 IPv6 | 业务前缀 |
+| 设备 | GE0/0/1 IPv4 | GE0/0/1 IPv6 | 业务前缀 |
 | --- | --- | --- | --- |
 | R1 | 198.18.220.1/24 | 2001:db8:220::1/64 | 接收 R2 的通告 |
 | R2 | 198.18.220.254/24 | 2001:db8:220::fe/64 | LoopBack238：198.51.102.11/32、2001:db8:252::11/128；LoopBack237：198.51.102.12/32、2001:db8:252::12/128 |
@@ -20,7 +20,7 @@ RIP 与 RIPng 分别使用本族前缀列表和策略。它们的跳数与跨协
 **R1**
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::1 64
@@ -47,7 +47,7 @@ route-policy RIP_RED4 permit node 10
 route-policy RIP_RED6 permit node 10
  if-match ipv6 address prefix-list RIP6
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.254 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::fe 64
@@ -85,6 +85,8 @@ Destination/Mask                            Cost  NextHop                       
 198.51.102.11/32                            6     198.18.220.254                           198.18.220.254         0    02:52
 Total Routes: 1
 ```
+
+本例的历史回显中，`Ethernet0` 对应 `GE0/0/1`。
 
 ```text
 <VortexROS> display ripng 1 route
@@ -134,7 +136,7 @@ route-policy RIP_RED4 permit node 10
 route-policy RIP_RED6 permit node 10
  if-match ipv6 address prefix-list RIP6
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.254 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::fe 64

@@ -6,21 +6,21 @@ nav_title: 基于 ACL 的分类、CAR 与接口绑定
 
 ## 拓扑与配置条件
 
-![客户端经R1的Ethernet0和Ethernet1访问服务器](example-1.svg)
+![客户端经R1的GE0/0/1和GE0/0/2访问服务器](example-1.svg)
 
-R1两口均为三层接口，已完成数据面激活。客户端和服务器分别位于两个网段，使用Linux终端并安装iperf3、tcpdump。以下终端网卡名均为Ethernet0，按实际系统替换；服务器接R1的Ethernet1。用独立Console操作R1。
+R1 的两个三层接口分别连接客户端和服务器，服务器接 GE0/0/2。两台 Linux 终端需安装 iperf3 和 tcpdump。将命令中的 `Ethernet0` 换成终端的网卡名。
 
 ## 完整配置
 
 **R1**：在系统视图逐层录入以下配置，再执行`commit`和`return`。地址或VPN变化时先完成绑定，再配置接口地址。
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ip address 192.0.2.1 255.255.255.0
  ipv6 address 2001:db8:10::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ip address 198.51.100.1 255.255.255.0
  ipv6 address 2001:db8:20::1 64
@@ -37,7 +37,7 @@ traffic behavior WEB-BEHAVIOR
 traffic policy WEB-POLICY
  classifier WEB-CLASS behavior WEB-BEHAVIOR precedence 10
 #
-interface Ethernet0
+interface GE0/0/1
  traffic-policy WEB-POLICY inbound
 #
 return
@@ -79,7 +79,7 @@ UDP/5201 的接收速率应受到10 Mbit/s限制；TCP控制连接和其他未�
 
 ### 实测结果
 
-以下回显取自旧版验收。本页配置使用当前 ACL 语法，匹配范围仍是 IPv4 UDP 目的端口 5201。
+以下为早期设备的查询节选。本页配置使用当前 ACL 语法，匹配范围仍是 IPv4 UDP 目的端口 5201。
 
 ```text
 <VortexROS> display traffic classifier user-defined WEB-CLASS
@@ -138,4 +138,4 @@ User Defined Traffic Policy Information:
 
 ## 撤销与复查
 
-在R1的Ethernet0视图执行`undo traffic-policy inbound`，退出接口后`commit`。再次发送相同业务，核对该方向不再受该策略影响。需要删除对象时，依次解除策略关联、删除策略、行为和分类器，最后删除已无引用的ACL；不要先删仍被引用的对象。
+在R1的GE0/0/1视图执行`undo traffic-policy inbound`，退出接口后`commit`。再次发送相同业务，核对该方向不再受该策略影响。需要删除对象时，依次解除策略关联、删除策略、行为和分类器，最后删除已无引用的ACL；不要先删仍被引用的对象。

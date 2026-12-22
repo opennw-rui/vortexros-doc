@@ -40,18 +40,18 @@ Level 2 管理员查询 `display snmp-agent community` 和 `display snmp-agent t
 
 接口以 `ifIndex` 标识，`ifName` 是接口名，`ifAlias` 是接口描述。修改或撤销 `description` 只更新 `ifAlias`。监控发现使用 `ifIndex` 关联计数，使用 `ifName` 和 `ifAlias` 标注图表。
 
-固定编号版按产品接口编号保留身份。接口重建后若名称与类型相同，索引仍可复用。改变逻辑槽位或接口编号后，在网管侧重新运行接口发现，核对监控项的 OID 实例。
+物理口的 `ifIndex` 取决于安装时记录的端口位置。更改产品端口号后，用 `ifName` 和 `ifAlias` 重新核对监控项。不要从 Linux 接口名或网卡当前速率推算索引。
 
-| 接口 | 编号 | IF-MIB 索引 |
+| 接口 | 编号或位置 | IF-MIB 索引 |
 | --- | --- | --- |
-| Ethernet | 0–99 | 1 + 接口号 |
-| Eth-Trunk | 0–9 | 1,000 + 接口号 |
+| 物理口 | 位置 1–100 | 端口位置 |
+| Eth-Trunk | 0–99 | 101 + 接口号 |
 | VLAN / Vlanif | 1–4094 | 分别为 10,000 + VLAN ID、20,000 + VLAN ID |
 | LoopBack | 0–255 | 30,000 + 接口号 |
 | Tunnel | 0–9999 | 40,000 + 接口号 |
 | Vbdif | 1–16777215 | 10,000,000 + 接口号 |
-| 显式子接口 | 1–9999 | 1,000,000 + 父口槽位 × 10,000 + 子接口号。Ethernet 槽位取接口号，Eth-Trunk 槽位取 256 + 接口号 |
-| LCP 诊断行 | 由产品接口对应 | 100,000,000 + 产品接口索引 |
+| 显式子接口 | 1–9999 | 50,000 +（子接口号 − 1）× 200 + 父接口索引 − 1 |
+| LCP 诊断行 | 对应产品接口 | 100,000,000 + 产品接口索引 |
 
 (snmp-vlan-counters)=
 ### VLAN 与 Vlanif 计数
@@ -64,7 +64,7 @@ Level 2 管理员查询 `display snmp-agent community` 和 `display snmp-agent t
 
 从管理站查询同一设备的 `IF-MIB::ifName` 和 `IF-MIB::ifAlias`。例如执行 `snmpbulkwalk -v2c -c COMMUNITY DEVICE IF-MIB::ifName`，将 `COMMUNITY` 和 `DEVICE` 换成已有只读凭据与设备地址。再查询 `IF-MIB::ifAlias`，比较同一 OID 实例在修改描述前后的内容。
 
-签名整合镜像实测，`Ethernet0.37` 与 `Eth-Trunk0.37` 分别返回索引 `1000037` 和 `3560037`。另一个实测中，同一 PCI 口从 `Ethernet1` 改编为 `Ethernet2` 后，网管读到的索引从 `2` 变为 `3`，`Ethernet0` 始终为 `1`。
+以位置 1 的 `GE0/0/1` 为例，按上表计算，`GE0/0/1.37` 的索引为 `57200`。`Eth-Trunk0` 的索引为 `101`，它的子接口 `Eth-Trunk0.37` 的索引为 `57300`。
 
 网卡驱动提供入向丢弃计数时，设备会上报该值。当前出向丢弃字段 `ifOutDiscards` 未提供，网管显示为不可用或无数据。
 

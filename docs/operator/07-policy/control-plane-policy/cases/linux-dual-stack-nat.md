@@ -4,7 +4,7 @@
 
 ![PC-C、R2 与 PC-S 的实际接口互联](linux-dual-stack-nat.svg)
 
-使用前在设备帮助中确认本例所需命令可用。R2 为 VortexROS，策略作用于 Linux 原生网络；Ethernet11/12 是 Linux 虚拟以太网端口。本例不验证 VPP 转发或物理接管。管理员从独立 Console 配置。
+R2 为 VortexROS，策略作用于 Linux 原生网络；Ethernet11/12 是 Linux 虚拟以太网端口。本例不验证 VPP 转发或物理接管。管理员从独立 Console 配置。
 
 PC-C 和 PC-S 是独立 Linux 终端。下面使用两个 Linux 网络命名空间部署这两个终端，完整建立与图中相同的连接和双栈路由；已有等效接线时按实际接口配置对应地址。使用前确认这些示例接口、命名空间与地址未被其他业务使用。
 
@@ -67,7 +67,7 @@ control-plane policy ip
  chain postrouting
   rule 10 name OUTBOUND
    source address 198.18.200.0 24
-   interface Ethernet12
+   interface linux Ethernet12
    action snat 192.0.2.77
    statistic enable
   #
@@ -85,7 +85,7 @@ control-plane policy ipv6
  chain postrouting
   rule 10 name OUTBOUND
    source address fd00:100:: 64
-   interface Ethernet12
+   interface linux Ethernet12
    action snat fd00:200::77
    statistic enable
   #
@@ -340,6 +340,8 @@ Name                : PUBLISH
 Action              : dnat fd00:200::2
 Statistics          : Enabled
 ```
+
+下方的策略概览保留旧版格式。当前 `display control-plane policy` 在 `Default` 后列出 `Conntrack`。`Enabled` 表示链首允许已建立连接及其相关流量，`-` 表示该链不适用。
 
 **重启控制服务并重新登录后**
 

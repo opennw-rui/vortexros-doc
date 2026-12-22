@@ -10,8 +10,8 @@ nav_title: 双 BD 的接入与独立撤销
 
 | 对象 | R1 / PC-A | R2 / PC-B |
 | --- | --- | --- |
-| 底层 Ethernet0 | 192.0.2.1/24 | 192.0.2.2/24 |
-| 业务 Ethernet1 | Trunk，PVID101，允许101/102 | 相同 |
+| 底层 GE0/0/1 | 192.0.2.1/24 | 192.0.2.2/24 |
+| 业务 GE0/0/2 | Trunk，PVID101，允许101/102 | 相同 |
 | VLAN101 / BD101 / VNI5010 | PC-A 203.0.113.11、2001:db8:101::11 | PC-B 203.0.113.12、2001:db8:101::12 |
 | VLAN102 / BD102 / VNI5020 | PC-A 198.18.2.11、2001:db8:102::11 | PC-B 198.18.2.12、2001:db8:102::12 |
 
@@ -19,7 +19,7 @@ nav_title: 双 BD 的接入与独立撤销
 
 ## 完整配置
 
-先完成[接口命名与数据面激活](../../../../installation/05-vpp-startup.md)，确认底层Ethernet0可达。分别在系统视图录入以下配置，再执行 `commit`、`return`；业务验证后执行 `save`。
+先完成[接口命名与数据面激活](../../../../installation/05-vpp-startup.md)，确认底层GE0/0/1可达。分别在系统视图录入以下配置，再执行 `commit`、`return`；业务验证后执行 `save`。
 
 **R1**
 
@@ -28,7 +28,7 @@ enable switch
 #
 vlan batch 101 102
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.1 24
 #
 evpn-overlay enable
@@ -55,7 +55,7 @@ bridge-domain 102
   vpn-target 65000:5020 import-extcommunity
   vpn-target 65000:5020 export-extcommunity
 #
-interface Ethernet1
+interface GE0/0/2
  portswitch
  port link-type trunk
  port trunk pvid vlan 101
@@ -76,7 +76,7 @@ enable switch
 #
 vlan batch 101 102
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.2 24
 #
 evpn-overlay enable
@@ -103,7 +103,7 @@ bridge-domain 102
   vpn-target 65000:5020 import-extcommunity
   vpn-target 65000:5020 export-extcommunity
 #
-interface Ethernet1
+interface GE0/0/2
  portswitch
  port link-type trunk
  port trunk pvid vlan 101
@@ -119,7 +119,7 @@ return
 
 ## 两端终端
 
-以下命令在两台独立Linux终端操作。Ethernet0连接本端VTEP的Ethernet1；子接口只用于VLAN102。应从无重复地址、无同名子接口的测试终端开始。
+以下命令在两台独立Linux终端操作。GE0/0/1连接本端VTEP的GE0/0/2；子接口只用于VLAN102。应从无重复地址、无同名子接口的测试终端开始。
 
 **PC-A**
 
@@ -146,6 +146,8 @@ sudo ip -6 addr add 2001:db8:102::12/64 dev Ethernet0.102
 ```
 
 ## Display 实测结果
+
+本例的历史回显中，`Ethernet1` 对应 `GE0/0/2`。
 
 下面是本例的查询回显。两个 PC 的子接口沿用各自物理口的 MAC，同一 PC 的 MAC 可分别出现在两个桥域。查询时同时核对桥域编号和 MAC。隧道编号、计数和计时随运行状态变化。
 

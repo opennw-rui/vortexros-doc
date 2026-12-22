@@ -13,7 +13,7 @@ nav_title: 默认路由表中的双端 GRE
 
 准备两台三层设备。各端的本机外层地址必须存在，且能在选定底层路由表中到达对端地址。规划独立的隧道内层网段。
 
-R1、R2 用 Ethernet0 上的 192.0.2.1 和 192.0.2.2 作为外层地址，经 Tunnel1 承载 10.0.12.0/30。双方 GRE key 均为 100。
+R1、R2 用 GE0/0/1 上的 192.0.2.1 和 192.0.2.2 作为外层地址，经 Tunnel1 承载 10.0.12.0/30。双方 GRE key 均为 100。
 
 ## 配置步骤
 
@@ -22,7 +22,7 @@ R1、R2 用 Ethernet0 上的 192.0.2.1 和 192.0.2.2 作为外层地址，经 Tu
 **R1**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
 interface Tunnel 1
@@ -39,7 +39,7 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
 #
 interface Tunnel 1
@@ -60,19 +60,11 @@ display interface Tunnel 1
 display ip routing-table protocol direct
 ```
 
-R1 执行 `display interface Tunnel 1` 的预期回显节选如下。
-
-```text
-Tunnel1 current state : UP
-Line protocol current state : UP
-Internet Address is 10.0.12.1/30
-```
-
 两端隧道为 up，10.0.12.0/30 为直连。R1 ping 10.0.12.2，R2 ping 10.0.12.1。撤掉某端底层可达路径后检查状态变化，恢复路径时复查双向流量。
 
 ## 对应配置的实测结果
 
-以下节选对应上面两台设备的配置，使用 VortexROS 0.1.0-dev（当前版本）。地址与端口未作替换；时间、计数和动态学习结果会随实际环境变化。
+以下为两台设备的查询节选。
 
 **R1**
 
@@ -81,33 +73,27 @@ Internet Address is 10.0.12.1/30
 Tunnel1 current state : UP
 Line protocol current state : UP
 Description:
-Route Port,The Maximum Transmit Unit is 1472
+Route Port, The Maximum Transmit Unit is 1472 bytes
 Internet Address is 10.0.12.1/30
-IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 0000-0000-0000
-Last physical up time   : 2026-11-29 11:38:05 UTC+00:00
-Last physical down time : -
+Hardware address : 0000-0000-0000
+Last physical up time   : 2026-12-22 09:33:41 UTC+00:00
 Physical is GRE tunnel
 VPN-Instance Name is default
 Tunnel protocol: gre
 Source: 192.0.2.1
 Destination: 192.0.2.2
 GRE key: 100
-Current system time: 2026-11-29 11:38:15+00:00
+Current system time: 2026-12-22 09:34:09 UTC+00:00
 Current input rate 0 bits/sec, 0 packets/sec
 Current output rate 0 bits/sec, 0 packets/sec
-Last 300 seconds input rate -- bits/sec, -- packets/sec
-Last 300 seconds output rate -- bits/sec, -- packets/sec
 
-Input:  3 packets, 228 bytes
-Output: 3 packets, 312 bytes
-
-    Input bandwidth utilization  : --
-    Output bandwidth utilization : --
+Input:  5 packets, 420 bytes
+Output: 11 packets, 1192 bytes
 
 Dataplane statistics:
   Detailed counters     : disabled
   Flow steering         : disabled
-  Dropped packets       : 3
+  Punted packets        : 0
   Receive errors        : 0
   Transmit errors       : 0
 ```
@@ -128,8 +114,8 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 
     10.0.12.0/30   Direct  0    0         D    -                Tunnel1         default
     10.0.12.1/32   Direct  0    0         D    -                Tunnel1         default
-    192.0.2.0/24   Direct  0    0         D    -                Ethernet0       default
-    192.0.2.1/32   Direct  0    0         D    -                Ethernet0       default
+    192.0.2.0/24   Direct  0    0         D    -                GE0/0/1         default
+    192.0.2.1/32   Direct  0    0         D    -                GE0/0/1         default
 ```
 
 **R2**
@@ -139,33 +125,27 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 Tunnel1 current state : UP
 Line protocol current state : UP
 Description:
-Route Port,The Maximum Transmit Unit is 1472
+Route Port, The Maximum Transmit Unit is 1472 bytes
 Internet Address is 10.0.12.2/30
-IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 0000-0000-0000
-Last physical up time   : 2026-11-29 11:38:05 UTC+00:00
-Last physical down time : -
+Hardware address : 0000-0000-0000
+Last physical up time   : 2026-12-22 09:33:41 UTC+00:00
 Physical is GRE tunnel
 VPN-Instance Name is default
 Tunnel protocol: gre
 Source: 192.0.2.2
 Destination: 192.0.2.1
 GRE key: 100
-Current system time: 2026-11-29 11:38:17+00:00
+Current system time: 2026-12-22 09:34:10 UTC+00:00
 Current input rate 0 bits/sec, 0 packets/sec
 Current output rate 0 bits/sec, 0 packets/sec
-Last 300 seconds input rate -- bits/sec, -- packets/sec
-Last 300 seconds output rate -- bits/sec, -- packets/sec
 
-Input:  1 packets, 76 bytes
-Output: 3 packets, 312 bytes
-
-    Input bandwidth utilization  : --
-    Output bandwidth utilization : --
+Input:  5 packets, 420 bytes
+Output: 10 packets, 1080 bytes
 
 Dataplane statistics:
   Detailed counters     : disabled
   Flow steering         : disabled
-  Dropped packets       : 1
+  Punted packets        : 0
   Receive errors        : 0
   Transmit errors       : 0
 ```
@@ -186,8 +166,8 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 
     10.0.12.0/30   Direct  0    0         D    -                Tunnel1         default
     10.0.12.2/32   Direct  0    0         D    -                Tunnel1         default
-    192.0.2.0/24   Direct  0    0         D    -                Ethernet0       default
-    192.0.2.2/32   Direct  0    0         D    -                Ethernet0       default
+    192.0.2.0/24   Direct  0    0         D    -                GE0/0/1         default
+    192.0.2.2/32   Direct  0    0         D    -                GE0/0/1         default
 ```
 
 **R1**
@@ -195,13 +175,13 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 ```text
 <VortexROS> ping -c 3 10.0.12.2
 PING 10.0.12.2 (10.0.12.2) 56(84) bytes of data.
-64 bytes from 10.0.12.2: icmp_seq=1 ttl=64 time=1.91 ms
-64 bytes from 10.0.12.2: icmp_seq=2 ttl=64 time=0.868 ms
-64 bytes from 10.0.12.2: icmp_seq=3 ttl=64 time=0.873 ms
+64 bytes from 10.0.12.2: icmp_seq=1 ttl=64 time=0.466 ms
+64 bytes from 10.0.12.2: icmp_seq=2 ttl=64 time=0.670 ms
+64 bytes from 10.0.12.2: icmp_seq=3 ttl=64 time=0.788 ms
 
 --- 10.0.12.2 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2045ms
-rtt min/avg/max/mdev = 0.868/1.217/1.912/0.490 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2073ms
+rtt min/avg/max/mdev = 0.466/0.641/0.788/0.133 ms
 ```
 
 **R2**
@@ -209,11 +189,11 @@ rtt min/avg/max/mdev = 0.868/1.217/1.912/0.490 ms
 ```text
 <VortexROS> ping -c 3 10.0.12.1
 PING 10.0.12.1 (10.0.12.1) 56(84) bytes of data.
-64 bytes from 10.0.12.1: icmp_seq=1 ttl=64 time=0.920 ms
-64 bytes from 10.0.12.1: icmp_seq=2 ttl=64 time=0.722 ms
-64 bytes from 10.0.12.1: icmp_seq=3 ttl=64 time=0.785 ms
+64 bytes from 10.0.12.1: icmp_seq=1 ttl=64 time=1.21 ms
+64 bytes from 10.0.12.1: icmp_seq=2 ttl=64 time=1.54 ms
+64 bytes from 10.0.12.1: icmp_seq=3 ttl=64 time=0.910 ms
 
 --- 10.0.12.1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2006ms
-rtt min/avg/max/mdev = 0.722/0.809/0.920/0.082 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 0.910/1.219/1.538/0.256 ms
 ```

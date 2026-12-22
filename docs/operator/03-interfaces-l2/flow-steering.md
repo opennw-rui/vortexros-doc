@@ -24,13 +24,13 @@
 ## 配置与验证
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  flow-steering enable
 #
 return
 ```
 
-提交后用 `display flow-steering interface Ethernet0` 查看运行模式，用 `display dataplane` 核对 worker 和队列。发送多条业务流，再查看各 worker 的报文处理计数。
+提交后用 `display flow-steering interface GE0/0/1` 查看运行模式，用 `display dataplane` 核对 worker 和队列。发送多条业务流，再查看各 worker 的报文处理计数。
 
 完整两端配置、GRE 内层 IPv4/IPv6 多流、实际查询与撤销见[配置案例](flow-steering/cases/gre-inner-flow.md)。
 

@@ -82,9 +82,9 @@ display ip routing-table
 (recorded-result-05-dynamic-routing-rip)=
 ### 查询邻居与指定目的路由
 
-`display rip 1 neighbor` 显示向本机发送 RIP 更新的来源。用 `display rip 1 neighbor verbose` 加看该来源的错误包数、错误路由数和优先级。需要核对某个目的时，可用 `display rip 1 route PREFIX` 查询学习到的精确前缀。IPv4 也接受地址与单独的位数或点分掩码。用 `display rip 1 database PREFIX` 可在协议数据库中查找同一前缀。
+`display rip 1 neighbor` 显示向本机发送 RIP 更新的来源。用 `display rip 1 neighbor verbose` 加看该来源的错误包数、错误路由数和优先级。需要核对某个目的时，可用 `display rip 1 route 192.0.2.244/32` 查询学习到的精确前缀。IPv4 也接受地址与单独的位数或点分掩码。用 `display rip 1 database 192.0.2.244/32` 可在协议数据库中查找同一前缀。
 
-两台设备通过 Ethernet0 直连。接收设备从 `198.18.243.1` 学到对端引入的 LoopBack 路由，使用以下实际回显核对来源和前缀。
+两台设备通过 GE0/0/1 直连。接收设备从 `198.18.243.1` 学到对端引入的 LoopBack 路由，使用以下实际回显核对来源和前缀。
 
 ```text
 <VortexROS> display rip 1 neighbor verbose
@@ -102,7 +102,9 @@ Total Routes: 1
 
 ### 按接口查询运行状态
 
-`display rip 1 interface Ethernet 0` 和 `display ripng 1 interface Ethernet 0` 分别查询活动的 RIPv4 与 RIPng 接口。省略接口名查看该进程的全部活动接口。
+`display rip 1 interface GE0/0/1` 和 `display ripng 1 interface GE0/0/1` 分别查询活动的 RIPv4 与 RIPng 接口。省略接口名查看该进程的全部活动接口。
+
+本页实测节选保留旧版端口名。
 
 ```text
 RIP Process 1, VPN-Instance Public
@@ -131,7 +133,7 @@ Total Routes: 5
 
 RIP 和 RIPng 可分别过滤收到或发送的路由。先创建对应地址族的前缀列表。使用 `import` 限制邻居更新进入本地路由表，使用 `export` 限制本机对外发送的更新。未命中允许条目的路由会被过滤。在同一进程和方向重新指定列表时，替换原有列表。
 
-两台路由器通过 `R1 Ethernet0 ── Ethernet0 R2` 直连。R1 已经向 R2 发布测试用 IPv4 和 IPv6 环回前缀。以下配置使 R1 只发送指定 IPv4 前缀，R2 只接收指定 IPv6 前缀。
+两台路由器通过 `R1 GE0/0/1 ── GE0/0/1 R2` 直连。R1 已经向 R2 发布测试用 IPv4 和 IPv6 环回前缀。以下配置使 R1 只发送指定 IPv4 前缀，R2 只接收指定 IPv6 前缀。
 
 R1
 
@@ -170,10 +172,10 @@ Total Routes: 1
 
 在对应进程执行 `undo filter-policy ip-prefix SEND4A export` 或 `undo filter-policy ipv6-prefix RECEIVE6A import` 恢复原有收发。更换列表后，已学习且不再允许的路由可能保留到超时和清理计时器结束。用查询及业务探测核对收敛。
 
-RIPv4 可在 `import` 或 `export` 后指定三层接口名。以下配置在 R1 的 Ethernet0 上拒绝向 R2 通告指定前缀，Ethernet1 继续向 R3 通告。
+RIPv4 可在 `import` 或 `export` 后指定三层接口名。以下配置在 R1 的 GE0/0/1 上拒绝向 R2 通告指定前缀，GE0/0/2 继续向 R3 通告。
 
 ```text
-R2 Ethernet0 ── Ethernet0 R1 Ethernet1 ── Ethernet0 R3
+R2 GE0/0/1 ── GE0/0/1 R1 GE0/0/2 ── GE0/0/1 R3
 ```
 
 ```text
@@ -181,7 +183,7 @@ ip ip-prefix FILTER-OUT index 10 deny 192.0.2.244 32
 ip ip-prefix FILTER-OUT index 20 permit 0.0.0.0 0 less-equal 32
 #
 rip 1
- filter-policy ip-prefix FILTER-OUT export Ethernet0
+ filter-policy ip-prefix FILTER-OUT export GE0/0/1
 #
 ```
 
@@ -193,7 +195,7 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
   192.0.2.244/32   RIP     100  2         D    198.18.243.1     Ethernet0       default
 ```
 
-执行 `undo filter-policy ip-prefix FILTER-OUT export Ethernet0` 撤销此接口的过滤。
+执行 `undo filter-policy ip-prefix FILTER-OUT export GE0/0/1` 撤销此接口的过滤。
 
 <span id="precautions"></span>
 
@@ -203,7 +205,7 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 三层接口默认可以接收和发送 RIP 更新。使用 `undo rip input` 停止接收，使用 `undo rip output` 停止发送。关闭接收后，已学习的路由按 RIP 定时器老化。以下配置保留接收，仅停止发送。
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  undo rip output
 #
 ```

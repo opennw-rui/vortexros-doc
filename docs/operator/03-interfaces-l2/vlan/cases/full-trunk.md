@@ -4,7 +4,7 @@
 
 ## 拓扑与配置条件
 
-![两个标签端点通过 R1 的 Ethernet0、Ethernet1 互连](full-trunk.svg)
+![两个标签端点通过 R1 的 GE0/0/1、GE0/0/2 互连](full-trunk.svg)
 
 终端 A 和终端 B 各连接一条 Trunk。两端均能发送和接收 802.1Q 帧，分别建立 VID 2 与 4094 的测试子接口。
 
@@ -27,12 +27,12 @@ commit
 再从系统视图配置两条 Trunk。
 
 ```cfg
-interface Ethernet 0
+interface GE0/0/1
  portswitch
  port link-type trunk
  port trunk allow-pass vlan all
 #
-interface Ethernet 1
+interface GE0/0/2
  portswitch
  port link-type trunk
  port trunk allow-pass vlan all
@@ -81,7 +81,7 @@ display vlan 2
 display vlan 4094
 ```
 
-签名开发镜像的实测节选如下。`TG` 表示出端带标签，`U` 表示端口 Up。列表中第二个端口沿用同一标签类型。
+下方的 VLAN 表保留旧版格式。当前 `display vlan` 用 `Statistics` 表示是否启用流量统计，端口和标签方式见 `Ports`。`TG` 表示出端带标签，`U` 表示端口 Up。列表中第二个端口沿用同一标签类型。
 
 ```text
 <VortexROS> display vlan 4094
@@ -98,10 +98,10 @@ VID     Type      Status    MAC-LRN    Description      Ports
 先清除两端口的放行列表，再删除这次用于实验的 VLAN 2–4094。若同一设备上的其他业务也使用这些 VLAN，只撤除本案例的 Trunk 放行，保留相关 VLAN。
 
 ```cfg
-interface Ethernet 0
+interface GE0/0/1
  undo port trunk allow-pass vlan all
 #
-interface Ethernet 1
+interface GE0/0/2
  undo port trunk allow-pass vlan all
 #
 undo vlan batch 2 to 4094

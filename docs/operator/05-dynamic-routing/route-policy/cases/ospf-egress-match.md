@@ -4,7 +4,7 @@ nav_title: 按出接口引入 OSPF 路由
 
 # 按出接口引入 OSPF 路由
 
-R2 的两个环回各有一条 IPv4 直连路由。R2 的 OSPF 重分发策略只发布指定环回的直连路由。R1 为接收端。两台设备的 Ethernet0 直接相连，建立骨干区邻接。
+R2 的两个环回各有一条 IPv4 直连路由。R2 的 OSPF 重分发策略只发布指定环回的直连路由。R1 为接收端。两台设备的 GE0/0/1 直接相连，建立骨干区邻接。
 
 ![按出接口引入 OSPF 路由](ospf-egress-match.svg)
 
@@ -13,7 +13,7 @@ R2 的两个环回各有一条 IPv4 直连路由。R2 的 OSPF 重分发策略�
 ```cfg
 ospf 1 router-id 198.18.229.1
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.229.1 255.255.255.252
  ospf enable 1 area 0.0.0.0
  ospf network-type p2p
@@ -36,7 +36,7 @@ route-policy QA-A09-EGRESS permit node 10
 ospf 1 router-id 198.18.229.2
  import-route direct route-policy QA-A09-EGRESS
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.229.2 255.255.255.252
  ospf enable 1 area 0.0.0.0
  ospf network-type p2p
@@ -44,11 +44,13 @@ interface Ethernet0
 return
 ```
 
-提交两台设备上的配置。R2 的环回接口作为直连路由来源，只有设备间 Ethernet0 启用 OSPF。
+提交两台设备上的配置。R2 的环回接口作为直连路由来源，只有设备间 GE0/0/1 启用 OSPF。
 
 ## 验证
 
-R1 运行 `display ip routing-table`，实测只从 OSPF 收到 LoopBack233 的前缀。标志 D 表示已安装到转发表。三个 ICMP 探测均收到应答。
+R1 运行 `display ip routing-table`，实测只从 OSPF 收到 LoopBack233 的前缀。`D` 表示 Zebra 报告该路由已安装。用 `display ip fib` 核对 VPP 的实际路径。三个 ICMP 探测均收到应答。
+
+本例的历史回显中，`Ethernet0` 对应 `GE0/0/1`。
 
 ```text
 <VortexROS> display ip routing-table

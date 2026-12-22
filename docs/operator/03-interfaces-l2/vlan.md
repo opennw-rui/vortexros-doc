@@ -40,7 +40,7 @@ VLAN 把同一台设备上的二层交换范围分开。Access 端口连接无�
 (case-conditions-03-interfaces-l2-vlan)=
 ### 配置条件
 
-SW1 和 SW2 的 Ethernet1 互联，各自的 Ethernet2 接入一个无标签终端。终端 A 用 `192.0.2.11/24`，终端 B 用 `192.0.2.12/24`。两端都属于 VLAN 100。VLAN 200 在两台设备之间预留。
+本例使用 VPP 转发的交换端口。SW1 和 SW2 的 GE0/0/2 互联，各自的 GE0/0/3 接入一个无标签终端。终端 A 用 `192.0.2.11/24`，终端 B 用 `192.0.2.12/24`。两端都属于 VLAN 100。VLAN 200 在两台设备之间预留。
 
 (section-operator-03-interfaces-l2-vlan-5)=
 ### 配置步骤
@@ -51,12 +51,12 @@ SW1 和 SW2 的 Ethernet1 互联，各自的 Ethernet2 接入一个无标签终�
 enable switch
 vlan batch 100 200
 #
-interface Ethernet 1
+interface GE0/0/2
  portswitch
  port link-type trunk
  port trunk allow-pass vlan 100 200
 #
-interface Ethernet 2
+interface GE0/0/3
  portswitch
  port link-type access
  port default vlan 100
@@ -78,41 +78,30 @@ display vlan 200
 display mac-address vlan 100
 ```
 
-`display vlan` 同时显示 VLAN 状态、MAC 学习状态、描述和端口成员。`U/D` 表示端口 up/down，`TG/UT` 表示出端带标签/不带标签。两条链路均 up 时，本案例的预期回显中应包含以下两行。
+`display vlan` 依次列出 `VID`、`Statistics`、`Description` 和 `Ports`。`Statistics` 表示是否启用 VLAN 流量统计。`Ports` 中，`TG` 表示发出时带标签，`UT` 表示发出时不带标签，`ST` 表示 VLAN 堆叠。括号内的 `U` 和 `D` 表示端口链路状态。
 
-```text
------------------------------------------------------------------
-U: Up;         D: Down;         TG: Tagged;         UT: Untagged;
------------------------------------------------------------------
+两条链路均正常时，VLAN 100 的 `TG` 成员应有 GE0/0/2，`UT` 成员应有 GE0/0/3。VLAN 200 只在 GE0/0/2 上带标签通过。
 
-VID  Type    Status  MAC-LRN  Description    Ports
------------------------------------------------------------------
-100  common  enable  enable   VLAN 100       TG:Ethernet1(U)  UT:Ethernet2(U)
-200  common  enable  enable   VLAN 200       TG:Ethernet1(U)
------------------------------------------------------------------
-```
-
-先让终端 A、B 互相 Ping，再在两台设备查询 VLAN 100 的 MAC 表。预期设备从本端 Ethernet2 学到本地终端，从 Ethernet1 学到对端终端。跨 VLAN 通信需经三层网关。
+先让终端 A、B 互相 Ping，再在两台设备查询 VLAN 100 的 MAC 表。预期设备从本端 GE0/0/3 学到本地终端，从 GE0/0/2 学到对端终端。跨 VLAN 通信需经三层网关。
 
 <span id="observed"></span>
-
-实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。
 
 (section-operator-03-interfaces-l2-vlan-6)=
 ### 运行查询实测节选
 
-示例设备接入口划入 VLAN 200 后，查询显示该 VLAN 的状态及出端标签方式。
+另一台虚拟机上的 VLAN 308 有两个成员。2.5GE0/0/1 发出无标签帧，2.5GE0/0/3 发出带标签帧。两个端口均已上线，VLAN 统计未开启。
 
 ```text
-<VortexROS> display vlan 200
---------------------------------------------------------------------------------------
-U: Up;         D: Down;         TG: Tagged;         UT: Untagged;
---------------------------------------------------------------------------------------
+<VortexROS> display vlan 308
+--------------------------------------------------------------------------------------------
+U: Up;         D: Down;         TG: Tagged;         UT: Untagged;         ST: VLAN Stacking;
+--------------------------------------------------------------------------------------------
 
-VID    Type      Status    MAC-LRN    Description      Ports
---------------------------------------------------------------------------------------
-200    common    enable    enable     VLAN 200         UT:Ethernet2(U)  Ethernet3(U)
---------------------------------------------------------------------------------------
+VID    Statistics    Description      Ports
+--------------------------------------------------------------------------------------------
+308    disable       VLAN 308         UT:2.5GE0/0/1(U)
+                                      TG:2.5GE0/0/3(U)
+--------------------------------------------------------------------------------------------
 ```
 
 (vlan-traffic-statistics)=

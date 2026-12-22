@@ -13,7 +13,7 @@ nav_title: 双栈主机路由与回程
 
 确认下一跳在正确的路由表内可达。使用跨 VPN 下一跳时先创建相应 VPN。
 
-R1 与 R2 的 Ethernet0 用 192.0.2.0/24 和 2001:db8:12::/64 对接。两端通过静态路由到达对方 LoopBack0 的 198.51.100.x/32 和 2001:db8:x::1/128。
+R1 与 R2 的 GE0/0/1 用 192.0.2.0/24 和 2001:db8:12::/64 对接。两端通过静态路由到达对方 LoopBack0 的 198.51.100.x/32 和 2001:db8:x::1/128。
 
 ## 配置步骤
 
@@ -22,7 +22,7 @@ R1 与 R2 的 Ethernet0 用 192.0.2.0/24 和 2001:db8:12::/64 对接。两端通
 **R1**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:12::1 64
@@ -42,7 +42,7 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:12::2 64
@@ -72,7 +72,7 @@ display ipv6 fib
 
 ## 对应配置的实测结果
 
-以下节选对应上面两台设备的配置，使用 VortexROS 0.1.0-dev（当前版本）。地址与端口未作替换；时间、计数和动态学习结果会随实际环境变化。
+以下为两台设备的查询节选。
 
 **R1**
 
@@ -88,7 +88,7 @@ Static routing table status : <Active>
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
- 198.51.100.2/32   Static  60   0         DR   192.0.2.2        Ethernet0       default
+ 198.51.100.2/32   Static  60   0         DR   192.0.2.2        GE0/0/1         default
 ```
 
 **R1**
@@ -101,86 +101,80 @@ Routing Table : default
 Static routing table status : <Active>
          Destinations : 1        Routes : 1
 
-Destination  : 2001:db8:2::1                           PrefixLength : 128
-NextHop      : 2001:db8:12::2                          Preference   : 60
-Cost         : 0                                       Protocol     : Static
-RelayNextHop : 2001:db8:12::2                          Flags        : DR
-Interface    : Ethernet0                               VPN-Instance : default
+Destination  : 2001:db8:2::1                            PrefixLength : 128
+NextHop      : 2001:db8:12::2                           Preference   : 60
+Cost         : 0                                        Protocol     : Static
+RelayNextHop : 2001:db8:12::2                           Flags        : DR
+Interface    : GE0/0/1                                  VPN-Instance : default
 ```
 
-下面的原始回显保留早期镜像的 FIB 列名。当前签名镜像的表头、路径标志和跨表字段见[静态路由查询](../../static-routes.md)。
+表头、路径标志和跨表字段见[静态路由查询](../../static-routes.md)。
 
 **R1**
 
 ```text
 <VortexROS> display ip fib
-IPv4 Forwarding Information Base
---------------------------------------------------------------------------------
-Routing Table : default
-         Destinations : 12        Paths : 12
+Route Flags: G - Gateway, H - Host, B - Black Hole
+IPv4 FIB Table: default
+Destinations: 11    Paths: 11
 
-Destination/Mask      Type      Pre    Weight    Flags    NextHop         Interface    Lookup-Table
-0.0.0.0/0             drop      0      1         -        -               -            -
-0.0.0.0/32            drop      0      1         -        -               -            -
-192.0.2.0/24          normal    0      1         -        -               Ethernet0    -
-192.0.2.0/32          drop      0      1         -        -               -            -
-192.0.2.1/32          local     0      1         -        192.0.2.1       Ethernet0    -
-192.0.2.2/32          normal    0      1         -        192.0.2.2       Ethernet0    -
-192.0.2.255/32        local     0      1         -        -               Ethernet0    -
-198.51.100.1/32       local     0      1         -        198.51.100.1    LoopBack0    -
-198.51.100.2/32       normal    20     1         -        192.0.2.2       Ethernet0    -
-224.0.0.0/4           drop      0      1         -        -               -            -
-240.0.0.0/4           drop      0      1         -        -               -            -
-255.255.255.255/32    local     0      1         -        -               local0       -
+Destination/Mask    NextHop       Flag  Interface  PathType  Pre  Weight  Lookup-Table  PathFlags
+0.0.0.0/0           -             B     -          drop      0    1       -             -
+0.0.0.0/32          -             HB    -          drop      0    1       -             -
+192.0.2.0/24        -             -     GE0/0/1    normal    0    1       -             -
+192.0.2.1/32        192.0.2.1     H     GE0/0/1    local     0    1       -             -
+192.0.2.2/32        192.0.2.2     GH    GE0/0/1    normal    0    1       -             -
+192.0.2.255/32      -             H     GE0/0/1    local     0    1       -             -
+198.51.100.1/32     198.51.100.1  H     LoopBack0  local     0    1       -             -
+198.51.100.2/32     192.0.2.2     GH    GE0/0/1    normal    20   1       -             -
+224.0.0.0/4         -             B     -          drop      0    1       -             -
+240.0.0.0/4         -             B     -          drop      0    1       -             -
+255.255.255.255/32  -             H     local0     local     0    1       -             -
 ```
 
 **R1**
 
 ```text
 <VortexROS> display ipv6 fib
-Routing Table : default
-         Destinations : 7         Routes : 7
+Route Flags: G - Gateway, H - Host, B - Black Hole
+IPv6 FIB Table: default
+Destinations: 6    Paths: 6
 
-Destination  : ::                                      PrefixLength : 0
-NextHop      : -                                       Preference   : 0
-Weight       : 1                                       PathType     : drop
-Interface    : -                                       Flags        : -
-LookupTable  : -                                       VPN-Instance : default
+Destination  : ::                                       PrefixLength : 0
+NextHop      : -                                        Flag         : B
+Interface    : -                                        PathType     : drop
+Preference   : 0                                        Weight       : 1
+LookupTable  : -                                        PathFlags    : -
 
-Destination  : 2001:db8:1::1                           PrefixLength : 128
-NextHop      : 2001:db8:1::1                           Preference   : 0
-Weight       : 1                                       PathType     : local
-Interface    : LoopBack0                               Flags        : -
-LookupTable  : -                                       VPN-Instance : default
+Destination  : 2001:db8:1::1                            PrefixLength : 128
+NextHop      : 2001:db8:1::1                            Flag         : H
+Interface    : LoopBack0                                PathType     : local
+Preference   : 0                                        Weight       : 1
+LookupTable  : -                                        PathFlags    : -
 
-Destination  : 2001:db8:2::1                           PrefixLength : 128
-NextHop      : 2001:db8:12::2                          Preference   : 20
-Weight       : 1                                       PathType     : normal
-Interface    : Ethernet0                               Flags        : -
-LookupTable  : -                                       VPN-Instance : default
+Destination  : 2001:db8:2::1                            PrefixLength : 128
+NextHop      : 2001:db8:12::2                           Flag         : GH
+Interface    : GE0/0/1                                  PathType     : normal
+Preference   : 20                                       Weight       : 1
+LookupTable  : -                                        PathFlags    : -
 
-Destination  : 2001:db8:12::                           PrefixLength : 64
-NextHop      : -                                       Preference   : 0
-Weight       : 1                                       PathType     : normal
-Interface    : Ethernet0                               Flags        : -
-LookupTable  : -                                       VPN-Instance : default
+Destination  : 2001:db8:12::                            PrefixLength : 64
+NextHop      : -                                        Flag         : -
+Interface    : GE0/0/1                                  PathType     : normal
+Preference   : 0                                        Weight       : 1
+LookupTable  : -                                        PathFlags    : -
 
-Destination  : 2001:db8:12::1                          PrefixLength : 128
-NextHop      : 2001:db8:12::1                          Preference   : 0
-Weight       : 1                                       PathType     : local
-LookupTable  : -                                       VPN-Instance : default
+Destination  : 2001:db8:12::1                           PrefixLength : 128
+NextHop      : 2001:db8:12::1                           Flag         : H
+Interface    : GE0/0/1                                  PathType     : local
+Preference   : 0                                        Weight       : 1
+LookupTable  : -                                        PathFlags    : -
 
-Destination  : 2001:db8:12::2                          PrefixLength : 128
-NextHop      : 2001:db8:12::2                          Preference   : 0
-Weight       : 1                                       PathType     : normal
-Interface    : Ethernet0                               Flags        : -
-LookupTable  : -                                       VPN-Instance : default
-
-Destination  : fe80::                                  PrefixLength : 10
-NextHop      : -                                       Preference   : 0
-Weight       : 1                                       PathType     : normal
-Interface    : -                                       Flags        : -
-LookupTable  : -                                       VPN-Instance : default
+Destination  : fe80::                                   PrefixLength : 10
+NextHop      : -                                        Flag         : -
+Interface    : -                                        PathType     : normal
+Preference   : 0                                        Weight       : 1
+LookupTable  : -                                        PathFlags    : -
 ```
 
 **R2**
@@ -197,7 +191,7 @@ Static routing table status : <Active>
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
- 198.51.100.1/32   Static  60   0         DR   192.0.2.1        Ethernet0       default
+ 198.51.100.1/32   Static  60   0         DR   192.0.2.1        GE0/0/1         default
 ```
 
 **R2**
@@ -210,84 +204,78 @@ Routing Table : default
 Static routing table status : <Active>
          Destinations : 1        Routes : 1
 
-Destination  : 2001:db8:1::1                           PrefixLength : 128
-NextHop      : 2001:db8:12::1                          Preference   : 60
-Cost         : 0                                       Protocol     : Static
-RelayNextHop : 2001:db8:12::1                          Flags        : DR
-Interface    : Ethernet0                               VPN-Instance : default
+Destination  : 2001:db8:1::1                            PrefixLength : 128
+NextHop      : 2001:db8:12::1                           Preference   : 60
+Cost         : 0                                        Protocol     : Static
+RelayNextHop : 2001:db8:12::1                           Flags        : DR
+Interface    : GE0/0/1                                  VPN-Instance : default
 ```
 
 **R2**
 
 ```text
 <VortexROS> display ip fib
-IPv4 Forwarding Information Base
---------------------------------------------------------------------------------
-Routing Table : default
-         Destinations : 12        Paths : 12
+Route Flags: G - Gateway, H - Host, B - Black Hole
+IPv4 FIB Table: default
+Destinations: 11    Paths: 11
 
-Destination/Mask      Type      Pre    Weight    Flags    NextHop         Interface    Lookup-Table
-0.0.0.0/0             drop      0      1         -        -               -            -
-0.0.0.0/32            drop      0      1         -        -               -            -
-192.0.2.0/24          normal    0      1         -        -               Ethernet0    -
-192.0.2.0/32          drop      0      1         -        -               -            -
-192.0.2.1/32          normal    0      1         -        192.0.2.1       Ethernet0    -
-192.0.2.2/32          local     0      1         -        192.0.2.2       Ethernet0    -
-192.0.2.255/32        local     0      1         -        -               Ethernet0    -
-198.51.100.1/32       normal    20     1         -        192.0.2.1       Ethernet0    -
-198.51.100.2/32       local     0      1         -        198.51.100.2    LoopBack0    -
-224.0.0.0/4           drop      0      1         -        -               -            -
-240.0.0.0/4           drop      0      1         -        -               -            -
-255.255.255.255/32    local     0      1         -        -               local0       -
+Destination/Mask    NextHop       Flag  Interface  PathType  Pre  Weight  Lookup-Table  PathFlags
+0.0.0.0/0           -             B     -          drop      0    1       -             -
+0.0.0.0/32          -             HB    -          drop      0    1       -             -
+192.0.2.0/24        -             -     GE0/0/1    normal    0    1       -             -
+192.0.2.1/32        192.0.2.1     GH    GE0/0/1    normal    0    1       -             -
+192.0.2.2/32        192.0.2.2     H     GE0/0/1    local     0    1       -             -
+192.0.2.255/32      -             H     GE0/0/1    local     0    1       -             -
+198.51.100.1/32     192.0.2.1     GH    GE0/0/1    normal    20   1       -             -
+198.51.100.2/32     198.51.100.2  H     LoopBack0  local     0    1       -             -
+224.0.0.0/4         -             B     -          drop      0    1       -             -
+240.0.0.0/4         -             B     -          drop      0    1       -             -
+255.255.255.255/32  -             H     local0     local     0    1       -             -
 ```
 
 **R2**
 
 ```text
 <VortexROS> display ipv6 fib
-Routing Table : default
-         Destinations : 7         Routes : 7
+Route Flags: G - Gateway, H - Host, B - Black Hole
+IPv6 FIB Table: default
+Destinations: 6    Paths: 6
 
-Destination  : ::                                      PrefixLength : 0
-NextHop      : -                                       Preference   : 0
-Weight       : 1                                       PathType     : drop
-Interface    : -                                       Flags        : -
-LookupTable  : -                                       VPN-Instance : default
+Destination  : ::                                       PrefixLength : 0
+NextHop      : -                                        Flag         : B
+Interface    : -                                        PathType     : drop
+Preference   : 0                                        Weight       : 1
+LookupTable  : -                                        PathFlags    : -
 
-Destination  : 2001:db8:1::1                           PrefixLength : 128
-NextHop      : 2001:db8:12::1                          Preference   : 20
-Weight       : 1                                       PathType     : normal
-Interface    : Ethernet0                               Flags        : -
-LookupTable  : -                                       VPN-Instance : default
+Destination  : 2001:db8:1::1                            PrefixLength : 128
+NextHop      : 2001:db8:12::1                           Flag         : GH
+Interface    : GE0/0/1                                  PathType     : normal
+Preference   : 20                                       Weight       : 1
+LookupTable  : -                                        PathFlags    : -
 
-Destination  : 2001:db8:2::1                           PrefixLength : 128
-NextHop      : 2001:db8:2::1                           Preference   : 0
-Weight       : 1                                       PathType     : local
-Interface    : LoopBack0                               Flags        : -
-LookupTable  : -                                       VPN-Instance : default
+Destination  : 2001:db8:2::1                            PrefixLength : 128
+NextHop      : 2001:db8:2::1                            Flag         : H
+Interface    : LoopBack0                                PathType     : local
+Preference   : 0                                        Weight       : 1
+LookupTable  : -                                        PathFlags    : -
 
-Destination  : 2001:db8:12::                           PrefixLength : 64
-NextHop      : -                                       Preference   : 0
-Weight       : 1                                       PathType     : normal
-Interface    : Ethernet0                               Flags        : -
-LookupTable  : -                                       VPN-Instance : default
+Destination  : 2001:db8:12::                            PrefixLength : 64
+NextHop      : -                                        Flag         : -
+Interface    : GE0/0/1                                  PathType     : normal
+Preference   : 0                                        Weight       : 1
+LookupTable  : -                                        PathFlags    : -
 
-Destination  : 2001:db8:12::1                          PrefixLength : 128
-NextHop      : 2001:db8:12::1                          Preference   : 0
-Weight       : 1                                       PathType     : normal
-LookupTable  : -                                       VPN-Instance : default
+Destination  : 2001:db8:12::2                           PrefixLength : 128
+NextHop      : 2001:db8:12::2                           Flag         : H
+Interface    : GE0/0/1                                  PathType     : local
+Preference   : 0                                        Weight       : 1
+LookupTable  : -                                        PathFlags    : -
 
-Destination  : 2001:db8:12::2                          PrefixLength : 128
-NextHop      : 2001:db8:12::2                          Preference   : 0
-Weight       : 1                                       PathType     : local
-Interface    : Ethernet0                               Flags        : -
-LookupTable  : -                                       VPN-Instance : default
-
-Destination  : fe80::                                  PrefixLength : 10
-NextHop      : -                                       Preference   : 0
-Weight       : 1                                       PathType     : normal
-Interface    : -                                       Flags        : -
-LookupTable  : -                                       VPN-Instance : default
+Destination  : fe80::                                   PrefixLength : 10
+NextHop      : -                                        Flag         : -
+Interface    : -                                        PathType     : normal
+Preference   : 0                                        Weight       : 1
+LookupTable  : -                                        PathFlags    : -
 ```
 
 **R1**
@@ -295,13 +283,13 @@ LookupTable  : -                                       VPN-Instance : default
 ```text
 <VortexROS> ping -c 3 198.51.100.2
 PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.
-64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=1.80 ms
-64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=1.15 ms
-64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.683 ms
+64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=0.949 ms
+64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.826 ms
+64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.717 ms
 
 --- 198.51.100.2 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2002ms
-rtt min/avg/max/mdev = 0.683/1.210/1.801/0.458 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2010ms
+rtt min/avg/max/mdev = 0.717/0.830/0.949/0.094 ms
 ```
 
 **R2**
@@ -309,11 +297,11 @@ rtt min/avg/max/mdev = 0.683/1.210/1.801/0.458 ms
 ```text
 <VortexROS> ping -c 3 198.51.100.1
 PING 198.51.100.1 (198.51.100.1) 56(84) bytes of data.
-64 bytes from 198.51.100.1: icmp_seq=1 ttl=64 time=0.901 ms
-64 bytes from 198.51.100.1: icmp_seq=2 ttl=64 time=0.768 ms
-64 bytes from 198.51.100.1: icmp_seq=3 ttl=64 time=0.661 ms
+64 bytes from 198.51.100.1: icmp_seq=1 ttl=64 time=0.732 ms
+64 bytes from 198.51.100.1: icmp_seq=2 ttl=64 time=0.587 ms
+64 bytes from 198.51.100.1: icmp_seq=3 ttl=64 time=0.638 ms
 
 --- 198.51.100.1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2058ms
-rtt min/avg/max/mdev = 0.661/0.776/0.901/0.098 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2065ms
+rtt min/avg/max/mdev = 0.587/0.652/0.732/0.060 ms
 ```

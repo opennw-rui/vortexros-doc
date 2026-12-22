@@ -4,13 +4,13 @@
 
 ![附加 IPv4、IPv6 地址的增加与撤销](remove-additional-addresses.svg)
 
-R1 / R2 Ethernet0 直连。主 IPv4 为 192.0.2.1/.2，IPv6 为 2001:db8:12::1/::2；附加 IPv4 为 198.18.10.1/.2，附加 IPv6 为 2001:db8:110::1/::2。
+R1 / R2 GE0/0/1 直连。主 IPv4 为 192.0.2.1/.2，IPv6 为 2001:db8:12::1/::2；附加 IPv4 为 198.18.10.1/.2，附加 IPv6 为 2001:db8:110::1/::2。
 
 ## 完整配置与操作
 
 **R1**：
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.1 24
  ip address 198.18.10.1 24 sub
  ipv6 enable
@@ -21,7 +21,7 @@ return
 ```
 **R2**：
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.2 24
  ip address 198.18.10.2 24 sub
  ipv6 enable
@@ -30,7 +30,7 @@ interface Ethernet0
 #
 return
 ```
-提交后从 R2 分别探测两个附加地址。随后只在 R1 Ethernet0 下执行 `undo ip address 198.18.10.1 24` 和 `undo ipv6 address 2001:db8:110::1 64`，提交后再次查询、探测。
+提交后从 R2 分别探测两个附加地址。随后只在 R1 GE0/0/1 下执行 `undo ip address 198.18.10.1 24` 和 `undo ipv6 address 2001:db8:110::1 64`，提交后再次查询、探测。
 
 ## 实测结果
 
@@ -61,8 +61,13 @@ rtt min/avg/max/mdev = 0.552/0.797/1.043/0.245 ms
 
 ### 附加地址已配置 · R1
 
+以下为旧版接口详情。当前物理口按方向显示 `Total Error`，接收方向的 `CRC` 单独列出，无法取得时显示 `-`。
+
+```vortexros-cli
+display interface GE0/0/1
+```
+
 ```text
-<VortexROS> display interface Ethernet0
 Ethernet0 current state : UP
 Line protocol current state : UP
 Description:
@@ -108,8 +113,11 @@ Dataplane statistics:
   Transmit errors       : 0
 ```
 
+```vortexros-cli
+display ipv6 interface GE0/0/1
+```
+
 ```text
-<VortexROS> display ipv6 interface Ethernet0
 Ethernet0 current state : UP
 IPv6 protocol current state : UP
   IPv6 configured      : enabled
@@ -128,8 +136,11 @@ IPv6 protocol current state : UP
 
 ### 附加地址已删除 · R1
 
+```vortexros-cli
+display interface GE0/0/1
+```
+
 ```text
-<VortexROS> display interface Ethernet0
 Ethernet0 current state : UP
 Line protocol current state : UP
 Description:
@@ -160,7 +171,7 @@ Input:  1590 packets, 2165040 bytes
 Output: 631 packets, 135464 bytes
   Unicast:                        -    Multicast:                      -
   Broadcast:                      -    Total Error:                    0
----more---          
+---more---
     Input bandwidth utilization  : --
     Output bandwidth utilization : --
 
@@ -173,8 +184,11 @@ Dataplane statistics:
   Transmit errors       : 0
 ```
 
+```vortexros-cli
+display ipv6 interface GE0/0/1
+```
+
 ```text
-<VortexROS> display ipv6 interface Ethernet0
 Ethernet0 current state : UP
 IPv6 protocol current state : UP
   IPv6 configured      : enabled

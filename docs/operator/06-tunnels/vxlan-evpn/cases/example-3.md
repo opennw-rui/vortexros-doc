@@ -12,15 +12,15 @@ P1、P3 经 P2 互联，三个 LoopBack0 的 VTEP 地址为10.255.0.1、.2、.3�
 
 | 业务 | P1 接入口 | P3 接入口 | 两端客户地址 |
 | --- | --- | --- | --- |
-| BD65536 / VNI65010 | Ethernet7 | Ethernet4 | 198.19.43.11、.33；2001:db8:43::11、::33 |
-| BD65537 / VNI65020 | Ethernet8 | Ethernet5 | 同上，使用另一对独立终端 |
-| 普通 VLAN101/102 | Ethernet6 | Ethernet3 | 保留普通 VLAN 接入，按各自 VLAN 的地址规划 |
+| BD65536 / VNI65010 | GE0/0/8 | GE0/0/5 | 198.19.43.11、.33；2001:db8:43::11、::33 |
+| BD65537 / VNI65020 | GE0/0/9 | GE0/0/6 | 同上，使用另一对独立终端 |
+| 普通 VLAN101/102 | GE0/0/7 | GE0/0/4 | 保留普通 VLAN 接入，按各自 VLAN 的地址规划 |
 
-两个桥域使用独立终端，允许地址重叠；不能把重叠网段放在同一终端的同一路由表中再用路由选出口。P2另外以Ethernet7接入BD65536，可作为第三站点的组播订阅端。
+两个桥域使用独立终端，允许地址重叠；不能把重叠网段放在同一终端的同一路由表中再用路由选出口。P2另外以GE0/0/8接入BD65536，可作为第三站点的组播订阅端。
 
 ## 三台 PE 的完整配置
 
-先按图准备接口并激活数据面。分别在各设备的系统视图输入对应配置并提交，用 `return` 返回用户视图，验证后执行 `save`。下面的接口名与图中的 EthernetX 对应。
+先按图准备接口并激活数据面。分别在各设备的系统视图输入对应配置并提交，用 `return` 返回用户视图，验证后执行 `save`。
 
 **P1**
 
@@ -64,30 +64,30 @@ bridge-domain 65537
   vpn-target 65000:65020 export-extcommunity
   vpn-target 65000:65020 import-extcommunity
 #
-interface Ethernet4
+interface GE0/0/5
 #
-interface Ethernet5
+interface GE0/0/6
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.201.12.1 255.255.255.0
 #
-interface Ethernet6
+interface GE0/0/7
  portswitch
  port link-type trunk
  port trunk pvid vlan 101
  port trunk allow-pass vlan 101 to 102
 #
-interface Ethernet7
+interface GE0/0/8
  bridge-domain 65536
 #
-interface Ethernet8
+interface GE0/0/9
  bridge-domain 65537
 #
-interface Ethernet1
+interface GE0/0/2
 #
-interface Ethernet2
+interface GE0/0/3
 #
-interface Ethernet3
+interface GE0/0/4
 #
 interface LoopBack0
  ip address 10.255.0.1 255.255.255.255
@@ -137,24 +137,24 @@ bridge-domain 65536
   vpn-target 65000:65010 export-extcommunity
   vpn-target 65000:65010 import-extcommunity
 #
-interface Ethernet4
+interface GE0/0/5
 #
-interface Ethernet5
+interface GE0/0/6
 #
-interface Ethernet6
+interface GE0/0/7
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.201.12.2 255.255.255.0
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 10.201.23.2 255.255.255.0
 #
-interface Ethernet7
+interface GE0/0/8
  bridge-domain 65536
 #
-interface Ethernet2
+interface GE0/0/3
 #
-interface Ethernet3
+interface GE0/0/4
 #
 interface LoopBack0
  ip address 10.255.0.2 255.255.255.255
@@ -224,24 +224,24 @@ bridge-domain 65537
   vpn-target 65000:65020 export-extcommunity
   vpn-target 65000:65020 import-extcommunity
 #
-interface Ethernet2
+interface GE0/0/3
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.201.23.3 255.255.255.0
 #
-interface Ethernet3
+interface GE0/0/4
  portswitch
  port link-type trunk
  port trunk pvid vlan 101
  port trunk allow-pass vlan 101 to 102
 #
-interface Ethernet4
+interface GE0/0/5
  bridge-domain 65536
 #
-interface Ethernet5
+interface GE0/0/6
  bridge-domain 65537
 #
-interface Ethernet1
+interface GE0/0/2
 #
 interface LoopBack0
  ip address 10.255.0.3 255.255.255.255
@@ -274,7 +274,7 @@ return
 
 ## 客户终端
 
-每个业务域分别使用两台终端，终端Ethernet0直接接上表对应业务口。左端与右端分别执行：
+每个业务域分别使用两台终端，终端的 Ethernet0 直接接上表对应业务口。左端与右端分别执行：
 
 **PC-A1、PC-A2（各自在独立设备上）**
 
@@ -292,11 +292,13 @@ sudo ip -6 addr add 2001:db8:43::33/64 dev Ethernet0
 sudo ip link set Ethernet0 up
 ```
 
-从左端执行 `ping 198.19.43.33`、`ping -6 2001:db8:43::33`；从右端探测 .11、::11。此处为同域二层通信，不需要默认路由。
+在左侧 Linux 终端执行 `ping 198.19.43.33` 和 `ping -6 2001:db8:43::33`，在右侧终端反向探测 198.19.43.11 和 2001:db8:43::11。此处为同域二层通信，不需要默认路由。
 
 ## Display 实测结果
 
-以下是当前版本在完成学习、撤销和恢复后采集的结果。物理端口名按同一映射整理，MAC、远端VTEP和表项保留实测值。
+本例的历史回显中，`Ethernet7` 对应 `GE0/0/8`，`Ethernet8` 对应 `GE0/0/9`。
+
+以下分别列出学习、撤销和恢复后的 MAC 表项和远端 VTEP。
 
 **P1**
 

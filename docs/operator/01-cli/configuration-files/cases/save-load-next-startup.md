@@ -4,14 +4,14 @@
 
 ![Console 管理 R1](save-load-next-startup.svg)
 
-R1 使用当前版本，由独立 Console 操作。管理员为 Level 3。本例只改变 Ethernet1 的描述，不改变管理地址。所选配置文件必须位于 `/vortexros/config`，先核对完整配置，再将其设为下次启动文件。
+R1 使用当前版本，由独立 Console 操作。管理员为 Level 3。本例只改变 GE0/0/2 的描述，不改变管理地址。所选配置文件必须位于 `/vortexros/config`，先核对完整配置，再将其设为下次启动文件。
 
 ## 配置及操作
 
 R1 初始业务配置：
 
 ```vortexros-config
-interface Ethernet1
+interface GE0/0/2
  description SAVED-LINK
 #
 return
@@ -51,6 +51,8 @@ LocalDevice:
 ```
 
 ### 加载到候选后
+
+以下回显保留旧版端口名。`Ethernet1` 对应本例的 `GE0/0/2`。
 
 **R1**
 

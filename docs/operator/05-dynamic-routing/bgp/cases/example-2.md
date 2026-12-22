@@ -8,7 +8,7 @@ nav_title: 邻居组与 TCP MD5 认证
 
 ![R1 与 R2 的设备互联](example-2.svg)
 
-Ethernet0 直连两个不同 AS。组配置认证，成员继承；双方的共享密钥必须一致。示例口令应替换。已完成[数据面激活](../../../../installation/05-vpp-startup.md)，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。
+GE0/0/1 直连两个不同 AS。组配置认证，成员继承；双方的共享密钥必须一致。示例口令应替换。已完成[数据面激活](../../../../installation/05-vpp-startup.md)，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。
 
 ## 完整配置
 
@@ -17,7 +17,7 @@ Ethernet0 直连两个不同 AS。组配置认证，成员继承；双方的共�
 **R1**
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:12::1 64
@@ -41,7 +41,7 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:12::2 64
@@ -64,7 +64,7 @@ return
 
 ## Display 与业务实测结果
 
-以下节选来自上述配置的当前版本实测。端口与地址未替换，动态计时和计数以自己的设备为准。
+以下为查询节选。
 
 **R1**
 

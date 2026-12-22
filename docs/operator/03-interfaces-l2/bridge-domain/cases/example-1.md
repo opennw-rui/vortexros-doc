@@ -8,7 +8,7 @@ nav_title: 普通 VLAN 接入桥域与 Vbdif 网关
 
 ![终端 A、R1 和终端 B 的设备互联](example-1.svg)
 
-终端 A 接 R1 Ethernet0，终端 B 接 R1 Ethernet1。R1 已完成数据面激活；两端使用支持 802.1Q 的 Linux 网卡，下文均记为 Ethernet0。对照标签层次创建终端子接口，不要把 R1 的业务子接口号当作线上标签的唯一依据。
+终端 A 接 R1 GE0/0/1，终端 B 接 R1 GE0/0/2。R1 已完成数据面激活；两端使用支持 802.1Q 的 Linux 网卡，下文均记为 `Ethernet0`。对照标签层次创建终端子接口，不要把 R1 的业务子接口号当作线上标签的唯一依据。
 
 两端无标签进入 VLAN100，VLAN100 与显式 BD11 关联，Vbdif11 提供 192.0.2.1 网关。本例表示同一二层业务的显式绑定，不是让同号普通 VLAN 与独立 BD 隐式共用状态。
 
@@ -23,12 +23,12 @@ vlan 100
 bridge-domain 11
  l2 binding vlan 100
 #
-interface Ethernet0
+interface GE0/0/1
  portswitch
  port link-type access
  port default vlan 100
 #
-interface Ethernet1
+interface GE0/0/2
  portswitch
  port link-type access
  port default vlan 100
@@ -55,7 +55,7 @@ sudo ip addr add 192.0.2.22/24 dev Ethernet0
 
 ## Display 实测结果
 
-以下为上述配置在当前版本上的实际回显，端口与地址保持一致。
+下方的 VLAN 表保留旧版格式。当前 `display vlan` 用 `Statistics` 表示是否启用流量统计，端口和标签方式见 `Ports`。
 
 ```text
 <VortexROS> display vlan 100
@@ -92,6 +92,8 @@ VLANIDs  State
 -------------------------------------------------------------------------------
 Total number of ports: 0
 ```
+
+以下为旧版接口详情。当前逻辑接口的 `Input` 和 `Output` 分别汇总接收和发送的报文数、字节数。
 
 ```text
 <VortexROS> display interface Vbdif11

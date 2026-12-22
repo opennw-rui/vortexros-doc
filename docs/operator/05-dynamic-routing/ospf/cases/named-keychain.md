@@ -6,14 +6,14 @@ nav_title: OSPF 具名密钥链与轮换
 
 ## 拓扑与配置条件
 
-![R1 和 R2 的 Ethernet0 直连，运行 Area 0 的 IPv4 和 IPv6 OSPF](dual-stack-authentication.svg)
+![R1 和 R2 的 GE0/0/1 直连，运行 Area 0 的 IPv4 和 IPv6 OSPF](dual-stack-authentication.svg)
 
-| 设备 | Ethernet0 | LoopBack9 |
+| 设备 | GE0/0/1 | LoopBack9 |
 | --- | --- | --- |
 | R1 | `198.18.9.1/30`、`2001:db8:9::1/64` | `198.19.9.1/32`、`2001:db8:19::1/128` |
 | R2 | `198.18.9.2/30`、`2001:db8:9::2/64` | `198.19.9.2/32`、`2001:db8:19::2/128` |
 
-两端时钟要正确。绝对时间窗以 UTC 输入。算法、Key ID、密钥和收发窗口必须兼容。本例的同一条链用于 OSPFv2 的 Ethernet0 接口和 OSPFv3 的 Area 0，在两台设备上使用相同密钥。
+两端时钟要正确。绝对时间窗以 UTC 输入。算法、Key ID、密钥和收发窗口必须兼容。本例的同一条链用于 OSPFv2 的 GE0/0/1 接口和 OSPFv3 的 Area 0，在两台设备上使用相同密钥。
 
 ## 配置两端
 
@@ -36,7 +36,7 @@ ospfv3 1 router-id 198.18.9.1
  area 0.0.0.0
   authentication-mode keychain of09-lab
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.9.1 255.255.255.252
  ipv6 enable
  ipv6 address 2001:db8:9::1 64
@@ -77,7 +77,7 @@ ospfv3 1 router-id 198.18.9.2
  area 0.0.0.0
   authentication-mode keychain of09-lab
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.9.2 255.255.255.252
  ipv6 enable
  ipv6 address 2001:db8:9::2 64
@@ -114,6 +114,8 @@ Keychain of09-lab
 ```
 
 用 `display ospf peer` 和 `display ospfv3 peer` 验证两族邻居均为 Full。下面是 OSPFv3 的实际回显。
+
+以下为旧版 OSPFv3 邻居简表。当前简表在 `Interface` 后列出 `Neighbor ID` 和 `State`，`State Duration` 表示当前状态的持续时间。
 
 ```text
 OSPFv3 Process (1)

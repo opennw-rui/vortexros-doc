@@ -34,7 +34,7 @@ Type-5 为租户发布 IPv4、IPv6 IP 前缀，并按 L3VNI 与 RT 区分业务�
 (case-conditions-06-tunnels-evpn-type5)=
 ### 配置条件
 
-PE1 与 PE2 的 Ethernet0 以 192.0.2.0/24 相连，均使用租户 BLUE 和 L3VNI 50000。两端 RT 相同、RD 各自唯一。
+PE1 与 PE2 的 GE0/0/1 以 192.0.2.0/24 相连，均使用租户 BLUE 和 L3VNI 50000。两端 RT 相同、RD 各自唯一。
 
 同一 PE 为一个 L3VNI 通告两个地址族时，IPv4 和 IPv6 的 RD 及导入、导出 RT 使用相同值。
 
@@ -47,7 +47,7 @@ PE1 与 PE2 的 Ethernet0 以 192.0.2.0/24 相连，均使用租户 BLUE 和 L3V
 
 ```vortexros-config
 enable switch
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
 evpn-overlay enable
@@ -63,7 +63,7 @@ ip vpn-instance BLUE
   vpn-target 65000:50000 both
 #
 interface LoopBack 100
- ip binding vpn-instance BLUE
+ ip bind vpn BLUE
  ip address 198.51.100.1 255.255.255.255
  ipv6 enable
  ipv6 address 2001:db8:1::1 128
@@ -92,7 +92,7 @@ return
 
 ```vortexros-config
 enable switch
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
 #
 evpn-overlay enable
@@ -108,7 +108,7 @@ ip vpn-instance BLUE
   vpn-target 65000:50000 both
 #
 interface LoopBack 100
- ip binding vpn-instance BLUE
+ ip bind vpn BLUE
  ip address 198.51.100.2 255.255.255.255
  ipv6 enable
  ipv6 address 2001:db8:2::1 128
@@ -147,7 +147,7 @@ display ipv6 routing-table vpn-instance BLUE
 EVPN 邻居应建立，远端 Type-5 的下一跳是对端 VTEP。PE1 的 BLUE 应有 198.51.100.2/32 与 2001:db8:2::1/128，PE2 应有反向前缀。从 BLUE 测试双栈连通。撤销 PE2 相应地址族的 `advertise l2vpn evpn` 并提交后，PE1 应撤掉该地址族的远端前缀。
 
 
-## 对应配置的当前版本实测结果
+## 对应配置的实测结果
 
 以下结果对应本页地址和端口。动态计数、时间和隧道编号以实际设备为准。
 
@@ -402,7 +402,7 @@ Total: 1
 
 ## 邻居长时间优雅重启
 
-对端共同启用 GR 和 LLGR 后，使用 `display bgp peer PEER graceful-restart` 检查 EVPN 的实际协商值。以下为两端已建立邻居时的实测节选。
+对端共同启用 GR 和 LLGR 后，使用 `display bgp peer 198.18.252.2 graceful-restart` 检查 EVPN 的实际协商值。以下为两端已建立邻居时的实测节选。
 
 ```text
 <VortexROS> display bgp peer 198.18.252.2 graceful-restart

@@ -4,20 +4,20 @@
 
 ![直连网络的 Tracert 与 MTR](tracert-mtr.svg)
 
-R1 Ethernet0 使用 `192.0.2.1/24`，R2 Ethernet0 使用 `192.0.2.2/24`。两端接口均已启用，直连接线，路径为一跳。
+R1 GE0/0/1 使用 `192.0.2.1/24`，R2 GE0/0/1 使用 `192.0.2.2/24`。两端接口均已启用，直连接线，路径为一跳。
 
 ## 完整配置与操作
 
 **R1**：
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.1 24
 #
 return
 ```
 **R2**：
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.2 24
 #
 return

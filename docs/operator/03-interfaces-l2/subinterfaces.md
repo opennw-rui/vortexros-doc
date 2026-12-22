@@ -17,17 +17,16 @@ nav_feature: true
 (section-operator-03-interfaces-l2-subinterfaces-2)=
 ## 工作原理
 
-多个带标签的业务可共用一条物理链路。收包时按封装标记选择子接口，之后按该子接口的二层桥域或三层配置处理。选错标签通常表现为父口已 up，但预期子接口没有收到业务。
+子接口号与 VLAN ID 分开配置。`GE0/0/1.123` 中的 `123` 是子接口号，`vlan-type dot1q 100` 指定线上使用 VLAN 100。每个父口下的子接口号为 1 至 9999。
 
-子接口实例编号与标签独立。三层子接口终结标签，二层子接口按配置匹配帧并接入桥域。
-
-| 父接口与子接口 | 固定编号版本的配置范围 |
+| 父接口 | 可用的封装与业务 |
 | --- | --- |
-| Ethernet 物理口 | `Ethernet0` 至 `Ethernet99` |
-| Eth-Trunk 聚合口 | `Eth-Trunk0` 至 `Eth-Trunk9` |
-| 显式子接口 | 每个父口下 `.1` 至 `.9999`。例如 `Ethernet99.9999`、`Eth-Trunk9.9999` |
+| 由 Linux 驱动管理的受管物理口 | 三层单标签 802.1Q。即使其他端口使用 DPDK，该子接口仍由 Linux 处理 |
+| DPDK 物理口、VPP 的 Eth-Trunk | 三层单标签或双标签终结。二层业务另见 [QinQ 二层接入](qinq.md) |
 
-在目标镜像上核对启动配置的方法见{ref}`签名镜像升级 <fixed-interface-and-cfg-check>`。挂载的 VLAN 标签仍按封装命令的编号范围配置。
+Linux 物理口下不支持二层子接口、QinQ 或接入 VPP 桥域。自行在 Linux 创建的 VLAN 和桥不随设备配置保存或恢复。
+
+只创建三层子接口而未配置封装时，可以提交、保存和重启。接口处于 `STANDBY DOWN`，简表显示 `^down`。此时地址和依赖该子接口的路由不生效。配置封装并提交后再检查地址和路由。若已配置 `shutdown`，还需执行 `undo shutdown` 才能启用接口。
 
 <span id="examples"></span>
 
@@ -47,8 +46,8 @@ nav_feature: true
 ### 通用验证
 
 ```vortexros-cli
-display interface Ethernet 1.100
-display interface Ethernet 1.200
+display interface GE0/0/2.100
+display interface GE0/0/2.200
 display ip routing-table protocol direct
 ```
 
@@ -56,12 +55,10 @@ display ip routing-table protocol direct
 
 <span id="observed"></span>
 
-实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。
-
 (recorded-result-03-interfaces-l2-subinterfaces)=
 ### 运行查询实测节选
 
-示例设备同一物理链路上的三个子接口。前两项的协议已就绪，第三项 PHY 已 up 而 Proto 为 down。以下只保留表头和三个子接口。
+以下是旧版简表中同一父口下的三个子接口。前两个子接口的协议已就绪，第三个的 `PHY` 为 `up`、`Proto` 为 `down`。当前版本在 `MaxSize` 列显示三层子接口的 IP MTU。
 
 ```text
 <VortexROS> display interface brief
@@ -76,7 +73,7 @@ Ethernet1.321           up     down     0.0%    0.0%   --    SubInterface  1500
 (section-operator-03-interfaces-l2-subinterfaces-4)=
 ## 注意事项
 
-核对两端标签和端口模式。多内层或 any 匹配时须显式配置需要的标签改写方式。
+切换父口驱动前，先核对目标模式支持的封装。重启后用 `display dataplane interface mapping` 检查父口和子接口，再检查两端 VLAN ID、地址及双向收发。
 
 父口切换 VPN 时，三层子接口保留各自的 VPN、地址和管理状态。切换可能短暂中断经父口转发的报文。提交后分别查询父口和子接口的状态、地址与 VPN，再测试业务。只迁移子接口的业务时，在对应子接口配置 VPN。
 

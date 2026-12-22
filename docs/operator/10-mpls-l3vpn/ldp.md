@@ -55,13 +55,14 @@ display mpls forwarding-table
 (query-result-10-mpls-l3vpn-ldp)=
 ### 命令回显实测节选
 
-四节点线性网络中间设备 P2 的 LDP 查询。两端均进入 OPERATIONAL。邻居建立后可沿同一核心校验标签绑定。
+以下节选来自另一组三节点网络。R2 的两个 IPv4 邻居均为 `OPERATIONAL`。按 `Peer ID` 确认邻居，再核对 `Transport Address`。
 
 ```text
-<P2> display mpls ldp peer
-AF   ID              State       Remote Address  Uptime
-ipv4 1.1.1.1         OPERATIONAL 1.1.1.1         00:00:08
-ipv4 3.3.3.3         OPERATIONAL 3.3.3.3         00:01:15
+<R2> display mpls ldp peer
+Peer ID          Address-Family  Transport Address                State         Uptime
+10.255.0.1       ipv4            10.255.0.1                       OPERATIONAL   00:00:19
+10.255.0.3       ipv4            10.255.0.3                       OPERATIONAL   00:00:15
+Total: 2
 ```
 
 <span id="precautions"></span>

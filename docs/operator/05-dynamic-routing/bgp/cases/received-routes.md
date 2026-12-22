@@ -8,7 +8,7 @@ nav_title: 保留并查询双栈邻居接收路由
 
 ![双栈 BGP 设备互联](received-routes.svg)
 
-R1 与 R2 已完成接口激活，Ethernet0 直接相连。两端分别使用 AS 65022、65023，R2 发布两个 LoopBack 的双栈主机路由。先核对现有 BGP AS，避免与已有进程冲突；管理账号沿用安装时设置的凭据。
+R1 与 R2 已完成接口激活，GE0/0/1 直接相连。两端分别使用 AS 65022、65023，R2 发布两个 LoopBack 的双栈主机路由。先核对现有 BGP AS，避免与已有进程冲突；管理账号沿用安装时设置的凭据。
 
 `received-routes` 查看邻居原始接收记录，必须在对应地址族配置 `keep-all-routes`。保留记录会额外占用内存；普通 BGP 路由表与原始接收记录不是同一个查询范围。
 
@@ -17,7 +17,7 @@ R1 与 R2 已完成接口激活，Ethernet0 直接相连。两端分别使用 AS
 **R1**：
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::1 64
@@ -41,7 +41,7 @@ return
 **R2**：
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.254 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::fe 64

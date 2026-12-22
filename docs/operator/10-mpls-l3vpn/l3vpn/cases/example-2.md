@@ -10,14 +10,14 @@ nav_title: IPv4 核心上的 VPNv4、VPNv6 与 6PE
 
 | 设备 | LoopBack0 / LSR ID | 核心链路 | 客户侧或备用链路 |
 | --- | --- | --- | --- |
-| P1 | 1.1.1.1/32 | Ethernet0 10.0.12.1/30 | Ethernet1 192.0.2.1/24，2001:db8:1::1/64 |
-| P2 | 2.2.2.2/32 | Ethernet0 10.0.12.2/30；Ethernet1 10.0.23.1/30 | 无客户 VPN |
-| P3 | 3.3.3.3/32 | Ethernet0 10.0.23.2/30；Ethernet1 10.0.34.1/30 | 无客户 VPN |
-| P4 | 4.4.4.4/32 | Ethernet0 10.0.34.2/30 | Ethernet1 198.51.100.1/24，2001:db8:4::1/64 |
+| P1 | 1.1.1.1/32 | GE0/0/1 10.0.12.1/30 | GE0/0/2 192.0.2.1/24，2001:db8:1::1/64 |
+| P2 | 2.2.2.2/32 | GE0/0/1 10.0.12.2/30；GE0/0/2 10.0.23.1/30 | 无客户 VPN |
+| P3 | 3.3.3.3/32 | GE0/0/1 10.0.23.2/30；GE0/0/2 10.0.34.1/30 | 无客户 VPN |
+| P4 | 4.4.4.4/32 | GE0/0/1 10.0.34.2/30 | GE0/0/2 198.51.100.1/24，2001:db8:4::1/64 |
 
 两端客户接口属于 CUST-A；两个地址族使用 RT65000:100，RD 按 PE 和地址族区分。PE 的 LoopBack1 用于公网 6PE 业务，分别是 2001:db8:101::1/128、2001:db8:104::1/128。底层核心只有 IPv4 路由和 LDP，不依赖核心口 IPv6 地址。
 
-各设备已完成接口准备和数据面激活。线性网络各节点至少需要两口；环网两端 PE 另需 Ethernet2。先开通 OSPF 与 LDP，再核对 MP-BGP 和两个客户地址族。别把公网 IPv6 前缀与 CUST-A 的 VPNv6 前缀混为同一张表。
+各设备已完成接口准备和数据面激活。线性网络各节点至少需要两口；环网两端 PE 另需 GE0/0/3。先开通 OSPF 与 LDP，再核对 MP-BGP 和两个客户地址族。别把公网 IPv6 前缀与 CUST-A 的 VPNv6 前缀混为同一张表。
 
 ## 全部设备配置
 
@@ -44,13 +44,13 @@ ip vpn-instance CUST-A
   vpn-target 65000:100 export-extcommunity
   vpn-target 65000:100 import-extcommunity
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
- ip binding vpn-instance CUST-A
+ ip bind vpn CUST-A
  ip address 192.0.2.1 255.255.255.0
  ipv6 address 2001:db8:1::1 64
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.0.12.1 255.255.255.252
  mpls
  mpls ldp
@@ -110,13 +110,13 @@ mpls
 #
 mpls ldp
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.0.12.2 255.255.255.252
  mpls
  mpls ldp
  ospf network-type p2p
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 10.0.23.1 255.255.255.252
  mpls
  mpls ldp
@@ -145,13 +145,13 @@ mpls
 #
 mpls ldp
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.0.23.2 255.255.255.252
  mpls
  mpls ldp
  ospf network-type p2p
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 10.0.34.1 255.255.255.252
  mpls
  mpls ldp
@@ -190,13 +190,13 @@ ip vpn-instance CUST-A
   vpn-target 65000:100 export-extcommunity
   vpn-target 65000:100 import-extcommunity
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
- ip binding vpn-instance CUST-A
+ ip bind vpn CUST-A
  ip address 198.51.100.1 255.255.255.0
  ipv6 address 2001:db8:4::1 64
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.0.34.2 255.255.255.252
  mpls
  mpls ldp
@@ -267,7 +267,9 @@ sudo ip -6 route replace default via 2001:db8:4::1
 
 ## Display 实测结果
 
-下面是上述拓扑的查询回显，接口名与图中 EthernetX 对应。标签编号和邻居运行时间随启动顺序变化。
+本例的历史回显中，`Ethernet0` 对应 `GE0/0/1`，`Ethernet1` 对应 `GE0/0/2`。
+
+下面是上述拓扑的查询回显。标签编号和邻居运行时间随启动顺序变化。
 
 **P2**
 

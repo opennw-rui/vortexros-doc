@@ -4,20 +4,20 @@
 
 ![接收真实接口 LinkDown 与 LinkUp 通知](link-notifications.svg)
 
-R1 Ethernet0 为 192.0.2.1/24，接收端 Ethernet0 为 192.0.2.2/24，接收 UDP 1162。使用独立 Console 关闭、恢复 R1 的备用 Ethernet1；Ethernet0 始终承载通知。
+R1 GE0/0/1 为 192.0.2.1/24，接收端 GE0/0/1 为 192.0.2.2/24，接收 UDP 1162。使用独立 Console 关闭、恢复 R1 的备用 GE0/0/2；GE0/0/1 始终承载通知。
 
 ## 完整配置与操作
 
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.1 24
 #
 snmp-agent
 snmp-agent sys-info version v2c
 snmp-agent community read ExampleRead2026
-snmp-agent protocol source-interface Ethernet0
-snmp-agent trap source Ethernet0
+snmp-agent protocol source-interface GE0/0/1
+snmp-agent trap source GE0/0/1
 snmp-agent target-host trap address udp-domain 192.0.2.2 udp-port 1162 params securityname ExampleRead2026 v2c
 snmp-agent trap enable standard
 #
@@ -32,7 +32,7 @@ go build -o trap-receiver trap-receiver.go
 
 本例接收程序用于一次测试，最长运行五分钟；持续监控使用正式网管接收器。
 
-R1 提交后，将 Ethernet1 `shutdown` 并提交，保持超过 60 秒，再 `undo shutdown` 并提交。当前接口通知按约 60 秒轮询观察；不能用小于轮询周期的短暂抖动断言未发送通知。
+R1 提交后，将 GE0/0/2 `shutdown` 并提交，保持超过 60 秒，再 `undo shutdown` 并提交。当前接口通知按约 60 秒轮询观察；不能用小于轮询周期的短暂抖动断言未发送通知。
 
 ## 实测结果
 

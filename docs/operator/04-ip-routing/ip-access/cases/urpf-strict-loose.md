@@ -8,7 +8,7 @@ nav_title: 双栈 uRPF 严格与宽松模式
 
 ![双栈终端经过 R1、R2](urpf-strict-loose.svg)
 
-两台设备均使用当前版本的 DPDK 三层接口。PC-A、PC-B 是独立 Linux 终端，只通过图中的设备互通。使用独立 Console 管理设备；终端网卡名按实际替换。
+两台设备均使用 DPDK 三层接口。PC-A、PC-B 是独立 Linux 终端，只通过图中的设备互通。使用独立 Console 管理设备；终端网卡名按实际替换。
 
 ## 完整基础配置
 
@@ -17,12 +17,12 @@ nav_title: 双栈 uRPF 严格与宽松模式
 **R1**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.1 24
  ipv6 enable
  ipv6 address 2001:db8:12::1 64
 #
-interface Ethernet 1
+interface GE0/0/2
  ip address 203.0.113.1 24
  ipv6 enable
  ipv6 address 2001:db8:101::1 64
@@ -36,12 +36,12 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.2 24
  ipv6 enable
  ipv6 address 2001:db8:12::2 64
 #
-interface Ethernet 1
+interface GE0/0/2
  ip address 198.51.100.1 24
  ipv6 enable
  ipv6 address 2001:db8:102::1 64
@@ -74,7 +74,7 @@ sudo ip -6 route replace default via 2001:db8:102::1
 
 ## 构造合法与反向接口不一致的源
 
-先在 PC-A 追加两个专用测试源地址。在 R1 将这些源前缀的返回路径指向 Ethernet0；它们实际从 Ethernet1 进入，因此严格模式应丢弃，宽松模式仅要求路由存在。该组合专门用于对照，不是可用的对称业务回程。
+先在 PC-A 追加两个专用测试源地址。在 R1 将这些源前缀的返回路径指向 GE0/0/1；它们实际从 GE0/0/2 进入，因此严格模式应丢弃，宽松模式仅要求路由存在。该组合专门用于对照，不是可用的对称业务回程。
 
 ```sh
 sudo ip address add 198.18.1.11/32 dev Ethernet0
@@ -87,7 +87,7 @@ sudo ip -6 address add 2001:db8:bad::11/128 dev Ethernet0
 ip route-static 198.18.1.0 24 192.0.2.2
 ipv6 route-static 2001:db8:bad:: 64 2001:db8:12::2
 #
-interface Ethernet 1
+interface GE0/0/2
  ip urpf strict
  ipv6 urpf strict
 #
@@ -108,6 +108,8 @@ ping -6 -I 2001:db8:bad::11 -c 3 -W 1 2001:db8:102::11
 判断依据是 PC-B 是否收到请求，不能要求这组非对称测试地址收到 Ping 回复。普通源地址仍应双向可达。
 
 ## Display 与业务实测结果
+
+本例的历史回显中，`Ethernet1` 对应 `GE0/0/2`。
 
 以下是本例的实际查询和探测结果，分别列出邻居解析和后续业务探测。
 
@@ -329,4 +331,4 @@ Interface  AF  Dir  Mode  Table
 
 ## 撤销与注意事项
 
-在 R1 Ethernet1 撤销 `undo ip urpf` 与 `undo ipv6 urpf`，提交后已采集查询。再撤销两条测试源静态路由和终端附加地址。真实非对称网络不能直接套用 strict；先核对源前缀的返回接口。抓包无请求与 Ping 无回复含义不同。
+在 R1 GE0/0/2 撤销 `undo ip urpf` 与 `undo ipv6 urpf`，提交后已采集查询。再撤销两条测试源静态路由和终端附加地址。真实非对称网络不能直接套用 strict；先核对源前缀的返回接口。抓包无请求与 Ping 无回复含义不同。

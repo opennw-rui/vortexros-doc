@@ -4,7 +4,7 @@
 
 ![客户端通过 R1 访问 Echo 服务器](udp-tcp-idle-timeouts.svg)
 
-客户端 Ethernet0 为 192.0.2.2/24，默认网关 192.0.2.1；R1 Ethernet0 为内侧，Ethernet1 为 198.51.100.1/24；服务器 Ethernet0 为 198.51.100.2/24，默认网关 198.51.100.1。R1 使用已激活的 DPDK 三层接口。先确认邻居已解析和基础路径可用，再观察短超时。UDP Echo 使用 19090，TCP Echo 使用 19092。
+客户端 Ethernet0 为 192.0.2.2/24，默认网关 192.0.2.1；R1 GE0/0/1 为内侧，GE0/0/2 为 198.51.100.1/24；服务器 Ethernet0 为 198.51.100.2/24，默认网关 198.51.100.1。R1 使用已激活的 DPDK 三层接口。先确认邻居已解析和基础路径可用，再观察短超时。UDP Echo 使用 19090，TCP Echo 使用 19092。
 
 本例使用短超时，必须在隔离环境进行，不能照抄到生产设备。超时作用于每一条会话；持续传输的数据连接不能为另一条空闲控制连接续期。
 
@@ -13,10 +13,10 @@
 **R1**：
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.1 24
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.51.100.1 24
 #
 nat-policy timeout udp 6
@@ -29,7 +29,7 @@ nat-policy name IDLE
   source address 192.0.2.0/24
   action snat pat interface
 #
-interface Ethernet1
+interface GE0/0/2
  nat-policy IDLE outbound
 #
 return
@@ -74,7 +74,7 @@ go build -o tcp-echo tcp-echo.go
 
 ## Display 实测结果
 
-UDP 实际 2 发 2 收，其应答包含服务器看到的转换后源地址。以下先显示活动会话，再显示超过空闲时间后的清理。TCP 以同一连接持续读写；超过 8 秒仍存在，关闭后按短关闭超时回收。
+以下为历史回显。`Ethernet1` 对应 R1 的 `GE0/0/2`。UDP 实际 2 发 2 收，其应答包含服务器看到的转换后源地址。以下先显示活动会话，再显示超过空闲时间后的清理。TCP 以同一连接持续读写；超过 8 秒仍存在，关闭后按短关闭超时回收。
 
 ### UDP 活动时
 

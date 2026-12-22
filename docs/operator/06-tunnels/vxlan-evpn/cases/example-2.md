@@ -13,7 +13,7 @@ nav_title: 两个 VTEP 的BD 与动态学习
 
 先配置两端底层接口、BGP EVPN 邻居和 VTEP 源。两个站点的 VNI 与 RT 相同，RD 分别配置。
 
-R1、R2 通过各自的 Ethernet0 直连，地址分别为 192.0.2.1/24 和 192.0.2.2/24。终端 A 接 R1 的 Ethernet1，地址为 203.0.113.11/24，示例 MAC 为 `0200-0001-0011`。终端 B 接 R2 的 Ethernet1，地址为 203.0.113.12/24，示例 MAC 为 `0200-0002-0012`。两端同用BD 65536 和 VNI 65010，并选不同 RD。
+R1、R2 通过各自的 GE0/0/1 直连，地址分别为 192.0.2.1/24 和 192.0.2.2/24。终端 A 接 R1 的 GE0/0/2，地址为 203.0.113.11/24，示例 MAC 为 `0200-0001-0011`。终端 B 接 R2 的 GE0/0/2，地址为 203.0.113.12/24，示例 MAC 为 `0200-0002-0012`。两端同用BD 65536 和 VNI 65010，并选不同 RD。
 
 ## 配置步骤
 
@@ -23,7 +23,7 @@ R1、R2 通过各自的 Ethernet0 直连，地址分别为 192.0.2.1/24 和 192.
 
 ```vortexros-config
 enable switch
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
 evpn-overlay enable
@@ -41,7 +41,7 @@ bridge-domain 65536
   vpn-target 65000:65010 import-extcommunity
   vpn-target 65000:65010 export-extcommunity
 #
-interface Ethernet 1
+interface GE0/0/2
  bridge-domain 65536
 #
 interface Nve 1
@@ -55,7 +55,7 @@ return
 
 ```vortexros-config
 enable switch
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
 #
 evpn-overlay enable
@@ -73,7 +73,7 @@ bridge-domain 65536
   vpn-target 65000:65010 import-extcommunity
   vpn-target 65000:65010 export-extcommunity
 #
-interface Ethernet 1
+interface GE0/0/2
  bridge-domain 65536
 #
 interface Nve 1
@@ -87,6 +87,8 @@ return
 
 对照{ref}`本功能页的实测结果 <recorded-result-06-tunnels-vxlan-evpn>`可以核对设备实际显示的字段或业务表现。不同拓扑请按本案例的地址和接口检查。
 
+本例的历史回显中，`Ethernet1` 对应 `GE0/0/2`。
+
 ```vortexros-cli
 display bgp evpn all routing-table inclusive-route
 display bgp evpn all routing-table mac-route
@@ -98,13 +100,13 @@ display mac-address bridge-domain 65536
 先检查 Type-3 路由和对端 VTEP。终端 A 向终端 B 发起 ping 并收到响应后，用 Type-2 路由和 MAC 表核对两端的学习结果。
 
 
-在 R2 上，终端 B 的 MAC 对应本地 `Ethernet1`，终端 A 的 MAC 对应远端 VTEP `192.0.2.1`。本例只做同网段二层互联，可在终端查看对端的 ARP 表项，并在 VTEP 上用 MAC 表验证转发路径。
+在 R2 上，终端 B 的 MAC 对应本地 `GE0/0/2`，终端 A 的 MAC 对应远端 VTEP `192.0.2.1`。本例只做同网段二层互联，可在终端查看对端的 ARP 表项，并在 VTEP 上用 MAC 表验证转发路径。
 
 撤销 R2 的 NVE 下 VNI 65010 动态对等项，确认远端路径撤销且本地接入配置仍在。重新添加后，确认远端 MAC 和终端互通恢复。
 
 ## 终端完整配置
 
-终端 A 接 R1 Ethernet1，终端 B 接 R2 Ethernet1；Linux 网卡名按实际系统替换。
+终端 A 接 R1 GE0/0/2，终端 B 接 R2 GE0/0/2；Linux 网卡名按实际系统替换。
 
 **终端 A**：
 
@@ -126,7 +128,7 @@ sudo ip -6 address add 2001:db8:43::12/64 dev Ethernet0
 
 示例 MAC 仅用于核对表项，实际网络应使用终端自己的唯一单播 MAC。本例为同网段二层延伸，不需要配置默认网关。
 
-## 对应配置的当前版本实测结果
+## 对应配置的实测结果
 
 以下结果对应本页地址和端口。动态计数、时间和隧道编号以实际设备为准。
 

@@ -47,6 +47,8 @@ nav_feature: true
 (case-verification-08-network-services-dhcpv6-relay)=
 ### 通用验证
 
+本页实测节选保留旧版端口名。
+
 ```vortexros-cli
 display dhcpv6 relay
 display ipv6 routing-table
@@ -59,10 +61,13 @@ display ipv6 routing-table
 (recorded-result-08-network-services-dhcpv6-relay)=
 ### 中继运行状态的实测回显
 
-在另一套双栈拓扑中，指定的中继上联为 Ethernet1。行中的 `running` 表示中继正在运行。客户端能否取得地址仍用实际租约验证。
+在另一套双栈拓扑中，指定的中继上联为 GE0/0/2。行中的 `running` 表示中继正在运行。客户端能否取得地址仍用实际租约验证。
+
+```vortexros-cli
+display dhcpv6 relay interface GE0/0/1
+```
 
 ```text
-<VortexROS> display dhcpv6 relay interface Ethernet0
 Interface  Address-Family  Role   Pool/Servers         VPN-Instance  State    Address  Delegated-Prefix
 Ethernet0  IPv6            relay  interface Ethernet1  default       running  -        -
 ```

@@ -8,7 +8,7 @@ nav_title: 内侧客户端通过发布地址访问自身服务
 
 ![PC-A 经 R1 访问发布地址或 R2](hairpin-published-service.svg)
 
-R1、R2 使用当前版本和 DPDK 三层接口。PC-A 是独立 Linux 终端，Ethernet0 接 R1 Ethernet1；R1、R2 的 Ethernet0 直连。配置从独立 Console 录入。PC-A 同时运行客户端和 TCP/5201 服务端，本例请求先到 R1，再经同一个内侧端口返回 PC-A，不在 PC-A 本地直接访问服务。
+R1、R2 使用当前版本和 DPDK 三层接口。PC-A 是独立 Linux 终端，Ethernet0 接 R1 GE0/0/2；R1、R2 的 GE0/0/1 直连。配置从独立 Console 录入。PC-A 同时运行客户端和 TCP/5201 服务端，本例请求先到 R1，再经同一个内侧端口返回 PC-A，不在 PC-A 本地直接访问服务。
 
 ## 完整配置
 
@@ -17,10 +17,10 @@ R1、R2 使用当前版本和 DPDK 三层接口。PC-A 是独立 Linux 终端，
 **R1**
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.10.1 24
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.20.1 24
 #
 nat-policy hairpin enable
@@ -35,10 +35,10 @@ nat-policy name PUBLISH
 #
 nat-policy name CLIENT-IN
 #
-interface Ethernet0
+interface GE0/0/1
  nat-policy PUBLISH inbound
 #
-interface Ethernet1
+interface GE0/0/2
  nat-policy CLIENT-IN inbound
 #
 return
@@ -47,7 +47,7 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.10.2 24
 #
 ip route-static 198.18.20.0 24 198.18.10.1
@@ -77,19 +77,19 @@ iperf3 -s -p 5201
 iperf3 -c 198.18.10.1 -p 55201 -t 1 -b 1M --connect-timeout 1500 -J
 ```
 
-R1 两个 Hairpin 开关都应开启。内侧 Ethernet1 还要绑定 CLIENT-IN，让请求进入 NAT 处理入口；该空策略保留隐式 No-NAT，之后才查找允许回流的发布映射。回流自动使用内侧接口地址作源 PAT，避免服务器绕过 R1 直接回复客户端。
+R1 两个 Hairpin 开关都应开启。内侧 GE0/0/2 还要绑定 CLIENT-IN，让请求进入 NAT 处理入口；该空策略保留隐式 No-NAT，之后才查找允许回流的发布映射。回流自动使用内侧接口地址作源 PAT，避免服务器绕过 R1 直接回复客户端。
 
 改变接口地址后，先在 R1 用户视图刷新接口 PAT，再建立新连接。
 
 ```vortexros-cli
-refresh nat-policy interface-pat Ethernet1
+refresh nat-policy interface-pat GE0/0/2
 ```
 
 两种关闭对照分别进行：先在系统视图 `undo nat-policy hairpin enable` 并提交；恢复全局后，在 PUBLISH 视图 `undo hairpin enable` 并提交。每次都发起新连接。最后重新执行策略内 `hairpin enable` 并提交。
 
 ## Display 与实际业务结果
 
-以下来自上述配置在当前版本的真实记录。iperf3 JSON 仅摘取原始 `end.sum_received` 或 `error` 字段，未把格式重排当作设备原生表格。其余查询和 Ping 保留实际值。
+以下为本例的历史记录。iperf3 结果只列出 JSON 中的 `end.sum_received` 或 `error`。
 
 ### 全局与策略均开启
 

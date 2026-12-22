@@ -8,7 +8,7 @@ nav_title: 本地权限等级、账户停用与恢复
 
 ![Linux 管理终端直连 EDGE-01](levels-and-state.svg)
 
-设备使用当前版本，以独立 Console 配置；Linux 终端与设备 Ethernet0 直连，地址分别为 192.0.2.2/24 和 192.0.2.1/24。沿用安装时建立的 Level 3 管理员 vortexros 及其口令，未修改 SSH 端口，使用默认 TCP/22。设备名称为 EDGE-01。
+设备使用当前版本，以独立 Console 配置；Linux 终端与设备 GE0/0/1 直连，地址分别为 192.0.2.2/24 和 192.0.2.1/24。沿用安装时建立的 Level 3 管理员 vortexros 及其口令，未修改 SSH 端口，使用默认 TCP/22。设备名称为 EDGE-01。
 
 Linux 终端设置地址：
 
@@ -22,7 +22,7 @@ sudo ip address add 192.0.2.2/24 dev Ethernet0
 管理员 vortexros 已具有 Level 3 权限。设备接口和 STelnet 按下列配置启用；本例只使用本地认证。
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
 aaa

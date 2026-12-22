@@ -7,10 +7,10 @@
 <text x="420" y="45">OSPFv2 Area 0</text>
 <text class="note" x="265" y="72">198.18.240.0/30</text>
 <text class="note" x="575" y="72">198.18.240.4/30</text>
-<text class="port" x="179" y="91">Ethernet0</text>
-<text class="port" x="347" y="91">Ethernet0</text>
-<text class="port" x="493" y="91">Ethernet1</text>
-<text class="port" x="661" y="91">Ethernet0</text>
+<text class="port" x="179" y="91">GE0/0/1</text>
+<text class="port" x="347" y="91">GE0/0/1</text>
+<text class="port" x="493" y="91">GE0/0/2</text>
+<text class="port" x="661" y="91">GE0/0/1</text>
 <use href="#router" x="110" y="96"/>
 <use href="#router" x="420" y="96"/>
 <use href="#router" x="730" y="96"/>

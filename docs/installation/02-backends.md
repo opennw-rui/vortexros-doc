@@ -9,7 +9,7 @@ nav_feature: true
 
 <span id="overview"></span>
 
-开发镜像自带 Linux、FRR、VPP、Kea、Chrony 和 OpenSSH。FRR 承载动态路由协议，Linux 管理系统的标准网络视图。启用 DPDK 接管时，VPP 负责已接管接口的转发。
+安装镜像包含路由、转发、地址分配、校时和远程登录服务。
 
 <span id="principles"></span>
 
@@ -32,17 +32,31 @@ Linux、DPDK 和所管理的系统服务可通过设备状态命令查询。
 
 ### 配置步骤
 
-开发镜像自带 Linux、FRR、VPP、Kea、Chrony 和 OpenSSH。FRR 承载动态路由协议，Linux 管理系统的标准网络视图。启用 DPDK 接管时，VPP 负责已接管接口的转发。
+系统自带 Linux、FRR、VPP、Kea、Chrony 和 OpenSSH。FRR 承载动态路由协议，Linux 管理系统的标准网络视图。启用 DPDK 接管时，VPP 负责已接管接口的转发。
 
 | 组件 | 常用检查 |
 | --- | --- |
-| 整机软件与内核 | `display version`、`display startup` |
-| Linux 或 DPDK 端口归属 | `display dataplane interfaces topological` |
-| 控制面和后端服务 | `display service`、`display health` |
-| 路由和转发 | `display ip routing-table`、`display ipv6 routing-table` |
+| 整机软件、内核与启动镜像 | `display version verbose`、`display startup` |
+| Linux 或 DPDK 端口归属 | `display dataplane interfaces topological`、`display dataplane interface mapping` |
+| 控制面和系统服务 | `display service`、`display health` |
+| IPv4、IPv6 路由表 | `display ip routing-table`、`display ipv6 routing-table` |
+| VPP 转发表 | `display ip fib`、`display ipv6 fib` |
 | 管理和时钟 | `display users`、`display ntp-service status` |
 
-操作系统、配套服务与受管配置由签名整机镜像统一更新。开发版的具体内核和软件版本以设备回显和对应镜像的版本记录为准。
+`display version` 显示产品版本、设备信息和运行状态。加 `verbose` 后，查看 `Components` 下的内核、DPDK 以及 FRR 和 VPP 版本。`Runtime Version` 是运行版本，`Package Version` 是已安装的软件包版本。
+
+以下是虚拟机上的版本查询节选。
+
+```text
+<VortexROS> display version verbose
+Components
+  Linux Kernel : Linux 7.3.8 x86_64
+  DPDK Runtime Version : DPDK 26.07.0
+  FRR Runtime Version : v10.7.1-0.1.0-dev
+  FRR Package Version : 10.7.1-0.1.0~dev7
+  VPP Runtime Version : v26.10-0.1.0-dev
+  VPP Package Version : 26.10-0.1.0~dev7
+```
 
 (case-verification-installation-02-backends)=
 ### 验证方法
@@ -60,7 +74,7 @@ display ip routing-table
 (closeout-result-installation-02-backends)=
 ### Linux 数据面的实测回显
 
-示例设备在未启用 DPDK 的虚拟机中，接口由 Linux 持有。数据面归属以 Interface dataplane owner 字段为准。DPDK 装机的对应读回见 {ref}`安装结果 <case-verification-installation-03-install-vortexros>`。
+以下是未启用 DPDK 的虚拟机上的 `display health` 节选。`Interface dataplane owner` 显示整机接口管理状态。混合模式下，用 `display dataplane interface mapping` 的 `Backend` 列逐口核对归属，见[接口映射示例](05-vpp-startup.md)。
 
 ```text
 <VortexROS> display health

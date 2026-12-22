@@ -6,8 +6,8 @@
 <path class="wire" d="M145 80H695"/>
 <text x="420" y="60" class="note" text-anchor="middle">Area 0 · IPv4 OSPF 与 OSPFv3</text>
 <text x="420" y="104" class="note" text-anchor="middle">198.18.9.0/30 · 2001:db8:9::/64</text>
-<text x="190" y="78" class="port" text-anchor="middle">Ethernet0</text>
-<text x="650" y="78" class="port" text-anchor="middle">Ethernet0</text>
+<text x="190" y="78" class="port" text-anchor="middle">GE0/0/1</text>
+<text x="650" y="78" class="port" text-anchor="middle">GE0/0/1</text>
 <use href="#router" x="120" y="80"/>
 <text x="120" y="123" class="name" text-anchor="middle">R1</text>
 <text x="120" y="142" class="note" text-anchor="middle">198.18.9.1 · 2001:db8:9::1</text>

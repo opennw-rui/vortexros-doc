@@ -61,7 +61,7 @@ display mac-address bridge-domain 101
 (section-operator-06-tunnels-evpn-multihoming-6)=
 ### 当前镜像实测
 
-当前版本在上述四节点拓扑通过：Type-1/Type-4、DF状态、客户实际转发、分别关闭P1/P2接入成员，以及两台PE的独立VPP重启恢复。完整公开查询与三个阶段的3/3业务回显在[同一案例](evpn-multihoming/cases/all-active-rr.md)中，不使用另一套全互联拓扑的回显替代。
+[四节点案例](evpn-multihoming/cases/all-active-rr.md)记录了 Type-1 和 Type-4 路由、DF 状态及客户侧转发结果。分别关闭 P1、P2 的接入成员后，核对剩余路径。两台 PE 各自重启 VPP 后，检查业务是否恢复。
 
 <span id="precautions"></span>
 

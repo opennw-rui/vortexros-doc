@@ -4,26 +4,26 @@
 
 ![真实 Packet Too Big 与路径 MTU 学习](packet-too-big.svg)
 
-Linux 客户端 Ethernet0：2001:db8:12::2/64，接 R1 Ethernet0：2001:db8:12::1/64。R1 Ethernet1：2001:db8:20::1/64、MTU 1280，接服务器 Ethernet0：2001:db8:20::2/64、MTU 1280。两个网段通过 R1 路由，不能让客户端直接拥有目的地址。
+客户端的 GE0/0/1：2001:db8:12::2/64，接 R1 GE0/0/1：2001:db8:12::1/64。R1 GE0/0/2：2001:db8:20::1/64、MTU 1280，接服务器 Ethernet0：2001:db8:20::2/64、MTU 1280。两个网段通过 R1 路由，不能让客户端直接拥有目的地址。
 
 ## 完整配置与操作
 
 **R1**：
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:12::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  mtu 1280
  ipv6 enable
  ipv6 address 2001:db8:20::1 64
 #
 return
 ```
-**Linux 客户端（使用 VortexROS Linux 接口配置）**：
+**客户端（VortexROS，Linux 模式）**：
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:12::2 64
 #

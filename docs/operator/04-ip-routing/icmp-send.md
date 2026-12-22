@@ -16,12 +16,12 @@ nav_feature: true
 
 ### 验证三层接口对 Ping 的本机应答
 
-![测试终端通过 Ethernet0 连接 R1](icmp-send/echo.svg)
+![测试终端通过 GE0/0/1 连接 R1](icmp-send/echo.svg)
 
-R1 的 Ethernet0 为 `192.0.2.1/24`，对端测试终端为 `192.0.2.2/24`。先确认对端能够 Ping 到 R1，并从独立管理连接配置该端口。
+R1 的 GE0/0/1 为 `192.0.2.1/24`，对端测试终端为 `192.0.2.2/24`。先确认对端能够 Ping 到 R1，并从独立管理连接配置该端口。
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
  undo icmp name echo-reply
 #
@@ -31,13 +31,13 @@ return
 ```vortexros-cli
 commit
 return
-display icmp interface Ethernet 0
+display icmp interface GE0/0/1
 ```
 
-预期规则列表有 `name echo-reply`，`Configured` 显示 `deny`，实际负责本机发包的后端显示安装状态。有些设备的 VPP 不运行，按当前数据面核对相应列。对端再 Ping `192.0.2.1`，本机 Echo Reply 应停止。要确认普通业务正常，可另用已知可达的远端目的地址做经过 R1 的转发对照。
+预期规则列表有 `name echo-reply`，`Configured` 显示 `deny`，实际发送报文的一侧显示安装状态。有些设备的 VPP 不运行，按当前数据面核对相应列。对端再 Ping `192.0.2.1`，本机 Echo Reply 应停止。要确认普通业务正常，可另用已知可达的远端目的地址做经过 R1 的转发对照。
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  icmp name echo-reply
 #
 return
@@ -46,13 +46,13 @@ return
 ```vortexros-cli
 commit
 return
-display icmp interface Ethernet 0
+display icmp interface GE0/0/1
 ```
 
-撤销后复测 Ping。开发版的非对称回程实测还验证了另一种场景。仅在入接口禁用 TTL 超时反馈时仍收到 ICMP 11/0。改成实际出接口禁用后，反馈停止，同路径的普通 UDP 继续转发。
+撤销后复测 Ping。在非对称回程场景中，仅在入接口禁用 TTL 超时反馈时仍收到 ICMP 11/0。改成实际出接口禁用后，反馈停止，同路径的普通 UDP 继续转发。
 
 ## 注意事项
 
 限制 `fragmentneed-dfset`（Type 3、Code 4）可能影响 IPv4 路径 MTU 探测。远程设备修改前保留独立管理通道。两端验证后再保存。
 
-[完整配置与当前版本实测案例](ip-access/cases/icmp-local-reply.md)。
+[完整配置与实测案例](ip-access/cases/icmp-local-reply.md)。

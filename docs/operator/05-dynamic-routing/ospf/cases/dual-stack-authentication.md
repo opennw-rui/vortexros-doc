@@ -6,9 +6,9 @@ nav_title: OSPF 双栈邻接认证
 
 ## 拓扑与配置条件
 
-![R1 与 R2 的 Ethernet0 直连，运行 Area 0 的 IPv4 和 IPv6 OSPF](dual-stack-authentication.svg)
+![R1 与 R2 的 GE0/0/1 直连，运行 Area 0 的 IPv4 和 IPv6 OSPF](dual-stack-authentication.svg)
 
-| 设备 | Ethernet0 | LoopBack9 |
+| 设备 | GE0/0/1 | LoopBack9 |
 | --- | --- | --- |
 | R1 | `198.18.9.1/30`、`2001:db8:9::1/64` | `198.19.9.1/32`、`2001:db8:19::1/128` |
 | R2 | `198.18.9.2/30`、`2001:db8:9::2/64` | `198.19.9.2/32`、`2001:db8:19::2/128` |
@@ -30,7 +30,7 @@ ospfv3 1 router-id 198.18.9.1
  area 0.0.0.0
   authentication-mode hmac-sha-256 9 plain <OSPFV3-KEY>
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.9.1 255.255.255.252
  ipv6 enable
  ipv6 address 2001:db8:9::1 64
@@ -64,7 +64,7 @@ ospfv3 1 router-id 198.18.9.2
  area 0.0.0.0
   authentication-mode hmac-sha-256 9 plain <OSPFV3-KEY>
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.9.2 255.255.255.252
  ipv6 enable
  ipv6 address 2001:db8:9::2 64
@@ -93,6 +93,8 @@ return
 
 R1 的两个查询均显示对端达到 Full，以下为实测节选。
 
+以下为旧版 OSPFv3 邻居简表。当前简表在 `Interface` 后列出 `Neighbor ID` 和 `State`，`State Duration` 表示当前状态的持续时间。
+
 ```text
 OSPF Process 1 with Router ID 198.18.9.1
                  Neighbors
@@ -107,8 +109,8 @@ Neighbor ID     Pri  State          Dead Time  Interface
 198.18.9.2      1    Full/PointToPoint 00:00:03   Ethernet0
 ```
 
-使用 `display ip routing-table 198.19.9.2 32` 和 `display ipv6 routing-table 2001:db8:19::2` 核对两条环回路由均从 Ethernet0 安装。R1 探测 R2 的两个环回，R2 探测 R1 的两个环回，实测每组 3 发 3 收。
+使用 `display ip routing-table 198.19.9.2 32` 和 `display ipv6 routing-table 2001:db8:19::2` 核对两条环回路由均从 GE0/0/1 安装。R1 探测 R2 的两个环回，R2 探测 R1 的两个环回，实测每组 3 发 3 收。
 
 ## 修改与撤销
 
-可以在两端的 Ethernet0 配置 `ospf authentication-mode md5 15 plain <OSPFV2-MD5-KEY>`，以接口 MD5 覆盖区域简单认证。两端同时使用相同的 ID 及密钥，MD5 密钥最多 16 字节。错配会断开 OSPFv2 邻接并撤销学习的路由。接口下执行 `undo ospf authentication-mode` 恢复区域认证。若要停用自动继承的认证，在对应的两个进程区域执行 `undo authentication-mode` 并重新核对邻居和转发。
+可以在两端的 GE0/0/1 配置 `ospf authentication-mode md5 15 plain <OSPFV2-MD5-KEY>`，以接口 MD5 覆盖区域简单认证。两端同时使用相同的 ID 及密钥，MD5 密钥最多 16 字节。错配会断开 OSPFv2 邻接并撤销学习的路由。接口下执行 `undo ospf authentication-mode` 恢复区域认证。若要停用自动继承的认证，在对应的两个进程区域执行 `undo authentication-mode` 并重新核对邻居和转发。

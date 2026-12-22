@@ -28,7 +28,7 @@ MQC 将匹配、动作和应用位置分开。可按业务流分类，对匹配�
 (case-conditions-07-policy-mqc)=
 ### 配置条件
 
-根据业务选择分类条件、动作和应用位置。只有跨 VPN 案例需要 BLUE；普通分类、CAR 和重标记不需要额外创建 VPN。完整案例均给出两端地址、接口配置与验证结果。
+在 VPP 转发的业务接口上，按方向选择分类条件和动作。只有跨 VPN 案例需要 BLUE；普通分类、CAR 和重标记不需要额外创建 VPN。完整案例均给出两端地址、接口配置与验证结果。
 
 [查看配置案例](/examples/07-policy-mqc.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
@@ -49,18 +49,19 @@ MQC 将匹配、动作和应用位置分开。可按业务流分类，对匹配�
 display traffic classifier user-defined WEB-CLASS
 display traffic behavior user-defined WEB-BEHAVIOR
 display traffic policy user-defined WEB-POLICY
+display traffic-policy applied-record
 ```
 
-检查分类条件、动作及绑定。让命中和未命中的业务分别通过设备，检查出口和限速效果。
+用 `display traffic-policy applied-record` 核对策略实际挂载的接口、方向和命中计数。分别发送匹配和不匹配的流量，检查出口、报文标记或限速效果。重建子接口或重启设备后，按接口名称重新核对挂载。撤销策略后，确认相应方向的记录已消失。
 
 <span id="observed"></span>
-
-实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。
 
 (recorded-result-07-policy-mqc)=
 ### 运行查询实测节选
 
 示例设备实际配置的流策略名为 P123-PBR。下列回显用于核对策略关联的分类器和行为。
+
+本页实测节选保留旧版端口名。
 
 ```text
 <VortexROS> display traffic policy user-defined P123-PBR

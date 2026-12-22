@@ -55,13 +55,13 @@ RIPng 的下一跳通常为链路本地地址，必须连同出接口验证。[R
 
 在 RIPng 视图配置 `filter-policy ipv6-prefix NAME import` 过滤收到的路由，或用 `export` 过滤发给邻居的路由。命令末尾可以指定当前 VPN 的三层接口，只过滤该接口的相应方向。没有接口名时，策略应用于整个 RIPng 进程。同一方向设有两种范围的策略时，路由须同时匹配。先建立包含规则的 IPv6 前缀列表，再绑定。为其他前缀保留通告时，列表须包含允许这些前缀的规则。
 
-使用 `display this` 查看绑定，使用 `display ripng 1 route PREFIX` 在接收设备查看指定前缀及出接口。出方向过滤需到对端核对。入方向策略改变后，等待此前学习的路径老化，再查看路由和实际转发。使用 `undo filter-policy ipv6-prefix NAME import IF` 或相应的 `export` 命令撤销原接口绑定；撤销进程级策略时省略接口。
+使用 `display this` 查看绑定，使用 `display ripng 1 route 2001:db8:243:1::1/128` 在接收设备查看指定前缀及出接口。出方向过滤需到对端核对。入方向策略改变后，等待此前学习的路径老化，再查看路由和实际转发。使用 `undo filter-policy ipv6-prefix NAME import IF` 或相应的 `export` 命令撤销原接口绑定；撤销进程级策略时省略接口。
 
 [双链路接口前缀过滤案例](ripng/cases/interface-prefix-filter.md)给出两端配置、出接口验证和撤销步骤。
 
 ### 从 OSPFv3 引入路由
 
-拓扑为 OSPFv3 路由器的 Ethernet0 接边界路由器的 Ethernet0，边界的 Ethernet1 接 RIPng 路由器的 Ethernet0。边界先从 OSPFv3 学到源路由，RIPng 进程再将它发布给下游。
+拓扑为 OSPFv3 路由器的 GE0/0/1 接边界路由器的 GE0/0/1，边界的 GE0/0/2 接 RIPng 路由器的 GE0/0/1。边界先从 OSPFv3 学到源路由，RIPng 进程再将它发布给下游。
 
 ```cfg
 ripng 1
@@ -77,14 +77,16 @@ Destination  : 2001:db8:186::2                         PrefixLength : 128
 Cost         : 6                                       Protocol     : RIP
 ```
 
-使用 `ping ipv6 -c 3 2001:db8:186::2` 验证。实测三个报文收到回复。执行 `undo import-route ospfv3` 后，复查下游路由已撤销。旧配置的 `import-route ospf` 仍可加载。
+使用 `ping ipv6 -c 3 2001:db8:186::2` 验证。实测三个报文收到回复。执行 `undo import-route ospfv3` 后，复查下游路由已撤销。
 
 (case-verification-05-dynamic-routing-ripng)=
 ### 查询邻居与指定目的路由
 
-`display ripng 2 neighbor` 中的邻居使用链路本地 IPv6 地址。加 `verbose` 查看每个更新源的错误包数、错误路由数和优先级。用 `display ripng 2 route PREFIX` 精确核对学习到的 IPv6 前缀，也可在地址后输入独立的前缀长度。要核对 RIPng 数据库，可使用 `display ripng 2 database PREFIX`。
+`display ripng 2 neighbor` 中的邻居使用链路本地 IPv6 地址。加 `verbose` 查看每个更新源的错误包数、错误路由数和优先级。用 `display ripng 2 route 2001:db8:243:1::1/128` 精确核对学习到的 IPv6 前缀，也可在地址后输入独立的前缀长度。要核对 RIPng 数据库，可使用 `display ripng 2 database 2001:db8:243:1::1/128`。
 
-两台设备通过 Ethernet0 直连并运行进程 1。接收设备从邻居的链路本地地址学习到对端 LoopBack 前缀，实际回显如下。
+两台设备通过 GE0/0/1 直连并运行进程 1。接收设备从邻居的链路本地地址学习到对端 LoopBack 前缀，实际回显如下。
+
+本页实测节选保留旧版端口名。
 
 ```text
 <VortexROS> display ripng 1 neighbor verbose
@@ -110,8 +112,6 @@ display ipv6 routing-table vpn-instance BLUE
 确认学到的前缀出现在对应 VPN 和接口。撤销进程后，相关学到的路由应退出路由表。
 
 <span id="observed"></span>
-
-实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。
 
 (recorded-result-05-dynamic-routing-ripng)=
 ### 运行查询实测节选

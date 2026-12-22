@@ -8,7 +8,7 @@ nav_title: 启用 LLDP 并识别两条直连链路
 
 ![R1 与 R2 的设备互联](example-1.svg)
 
-两台设备的 Ethernet0、Ethernet1 分别直连；两台都启用 LLDP。已完成[数据面激活](../../../../installation/05-vpp-startup.md)，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。
+两台设备的 GE0/0/1、GE0/0/2 分别直连；两台都启用 LLDP。已完成[数据面激活](../../../../installation/05-vpp-startup.md)，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。
 
 ## 完整配置
 
@@ -17,7 +17,7 @@ nav_title: 启用 LLDP 并识别两条直连链路
 **R1**
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:12::1 64
@@ -29,7 +29,7 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:12::2 64
@@ -40,20 +40,20 @@ return
 
 ## Display 与业务实测结果
 
-以下节选来自上述配置的当前版本实测。端口与地址未替换，动态计时和计数以自己的设备为准。
+本次采集时两台设备另有两条直连链路。按 `Local Intf` 查找本例的 GE0/0/1 和 GE0/0/2，再核对对端端口。
 
 **R1**
 
 ```text
 <VortexROS> ping -c 3 192.0.2.2
 PING 192.0.2.2 (192.0.2.2) 56(84) bytes of data.
-64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=1.39 ms
-64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=0.721 ms
-64 bytes from 192.0.2.2: icmp_seq=3 ttl=64 time=0.729 ms
+64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=1.68 ms
+64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=0.806 ms
+64 bytes from 192.0.2.2: icmp_seq=3 ttl=64 time=1.10 ms
 
 --- 192.0.2.2 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2016ms
-rtt min/avg/max/mdev = 0.721/0.946/1.389/0.313 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2017ms
+rtt min/avg/max/mdev = 0.806/1.192/1.675/0.361 ms
 ```
 
 **R1**
@@ -61,13 +61,13 @@ rtt min/avg/max/mdev = 0.721/0.946/1.389/0.313 ms
 ```text
 <VortexROS> ping ipv6 -c 3 2001:db8:12::2
 PING 2001:db8:12::2 (2001:db8:12::2) 56 data bytes
-64 bytes from 2001:db8:12::2: icmp_seq=1 ttl=64 time=1.97 ms
-64 bytes from 2001:db8:12::2: icmp_seq=2 ttl=64 time=0.774 ms
-64 bytes from 2001:db8:12::2: icmp_seq=3 ttl=64 time=0.758 ms
+64 bytes from 2001:db8:12::2: icmp_seq=1 ttl=64 time=0.869 ms
+64 bytes from 2001:db8:12::2: icmp_seq=2 ttl=64 time=0.847 ms
+64 bytes from 2001:db8:12::2: icmp_seq=3 ttl=64 time=3.08 ms
 
 --- 2001:db8:12::2 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2025ms
-rtt min/avg/max/mdev = 0.758/1.166/1.966/0.565 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2009ms
+rtt min/avg/max/mdev = 0.847/1.598/3.078/1.046 ms
 ```
 
 **R2**
@@ -75,13 +75,13 @@ rtt min/avg/max/mdev = 0.758/1.166/1.966/0.565 ms
 ```text
 <VortexROS> ping -c 3 192.0.2.1
 PING 192.0.2.1 (192.0.2.1) 56(84) bytes of data.
-64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=1.09 ms
-64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.561 ms
-64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.617 ms
+64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=0.512 ms
+64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.833 ms
+64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.650 ms
 
 --- 192.0.2.1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2011ms
-rtt min/avg/max/mdev = 0.561/0.756/1.092/0.238 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2057ms
+rtt min/avg/max/mdev = 0.512/0.665/0.833/0.131 ms
 ```
 
 **R2**
@@ -89,13 +89,13 @@ rtt min/avg/max/mdev = 0.561/0.756/1.092/0.238 ms
 ```text
 <VortexROS> ping ipv6 -c 3 2001:db8:12::1
 PING 2001:db8:12::1 (2001:db8:12::1) 56 data bytes
-64 bytes from 2001:db8:12::1: icmp_seq=1 ttl=64 time=1.24 ms
-64 bytes from 2001:db8:12::1: icmp_seq=2 ttl=64 time=0.768 ms
-64 bytes from 2001:db8:12::1: icmp_seq=3 ttl=64 time=0.924 ms
+64 bytes from 2001:db8:12::1: icmp_seq=1 ttl=64 time=0.919 ms
+64 bytes from 2001:db8:12::1: icmp_seq=2 ttl=64 time=0.677 ms
+64 bytes from 2001:db8:12::1: icmp_seq=3 ttl=64 time=11.1 ms
 
 --- 2001:db8:12::1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2046ms
-rtt min/avg/max/mdev = 0.768/0.976/1.238/0.195 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2015ms
+rtt min/avg/max/mdev = 0.677/4.227/11.086/4.850 ms
 ```
 
 **R1**
@@ -104,41 +104,62 @@ rtt min/avg/max/mdev = 0.768/0.976/1.238/0.195 ms
 <VortexROS> display lldp neighbor brief
 Local Intf  Neighbor Dev    Neighbor Intf  Exptime (sec)
 -------------------------------------------------------------------------------
-Ethernet0   5254-0056-0100  Ethernet0      97
-Ethernet1   5254-0056-0101  Ethernet1      97
+GE0/0/1     5254-0042-1100  GE0/0/1        114
+GE0/0/2     5254-0042-1101  GE0/0/2        114
+GE0/0/3     5254-0042-1102  GE0/0/3        114
+GE0/0/4     5254-0042-1103  GE0/0/4        114
 -------------------------------------------------------------------------------
 ```
 
 **R1**
 
+```vortexros-cli
+display lldp neighbor interface GE0/0/1
+```
+
 ```text
-<VortexROS> display lldp neighbor interface Ethernet0
-Ethernet0 has 1 neighbor(s):
+GE0/0/1 has 1 neighbor(s):
 
 Neighbor index                     : 1
 Chassis type                       : macAddress
-Chassis ID                         : 5254-0056-0100
+Chassis ID                         : 5254-0042-1100
 Port ID type                       : interfaceName
-Port ID                            : Ethernet0
-Expired time                       : 96s
-Last heard                         : 24.8s ago
-Last sent                          : 24.8s ago
+Port ID                            : GE0/0/1
+Expired time                       : 114s
+Last heard                         : 7.3s ago
+Last sent                          : 7.4s ago
 ```
 
 **R2**
 
 ```text
 <VortexROS> display lldp neighbor brief
-Info: No LLDP neighbor.
+Local Intf  Neighbor Dev    Neighbor Intf  Exptime (sec)
+-------------------------------------------------------------------------------
+GE0/0/1     5254-0042-1000  GE0/0/1        114
+GE0/0/2     5254-0042-1001  GE0/0/2        114
+GE0/0/3     5254-0042-1002  GE0/0/3        114
+GE0/0/4     5254-0042-1003  GE0/0/4        114
+-------------------------------------------------------------------------------
 ```
 
 **R2**
 
-```text
-<VortexROS> display lldp neighbor interface Ethernet0
-Ethernet0 has 0 neighbor(s):
+```vortexros-cli
+display lldp neighbor interface GE0/0/1
+```
 
-  (no active neighbor; last state inactive(timeout))
+```text
+GE0/0/1 has 1 neighbor(s):
+
+Neighbor index                     : 1
+Chassis type                       : macAddress
+Chassis ID                         : 5254-0042-1000
+Port ID type                       : interfaceName
+Port ID                            : GE0/0/1
+Expired time                       : 113s
+Last heard                         : 7.5s ago
+Last sent                          : 7.5s ago
 ```
 
 ## 撤销与注意事项

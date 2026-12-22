@@ -27,12 +27,12 @@ DHCPv6 服务器可向客户端分配 IPv6 地址，也可在支持的地址池�
 (section-operator-08-network-services-dhcpv6-server-4)=
 ### 拓扑
 
-![R1 和 R2 通过 Ethernet0 直连，由 R1 分配 IPv6 地址](dhcpv6-server/direct.svg)
+![R1 和 R2 通过 GE0/0/1 直连，由 R1 分配 IPv6 地址](dhcpv6-server/direct.svg)
 
 (case-conditions-08-network-services-dhcpv6-server)=
 ### 配置条件
 
-R1 和 R2 的 Ethernet0 均为三层口。R1 使用 `2001:db8:252:10::1/120`，R2 从 R1 获得 IA_NA 地址。本例使用静态链路路由验证连通性。实际网络也可通过 [RA](../04-ip-routing/ipv6-router-advertisement.md) 提供链路信息和默认路由。
+R1 和 R2 的 GE0/0/1 均为三层口。R1 使用 `2001:db8:252:10::1/120`，R2 从 R1 获得 IA_NA 地址。本例使用静态链路路由验证连通性。实际网络也可通过 [RA](../04-ip-routing/ipv6-router-advertisement.md) 提供链路信息和默认路由。
 
 (section-operator-08-network-services-dhcpv6-server-5)=
 ### 配置步骤
@@ -46,7 +46,7 @@ dhcpv6 pool LAN6
  address prefix 2001:db8:252:10::/120 life-time 3600 1800
  excluded-address 2001:db8:252:10::1
 #
-interface Ethernet 0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:252:10::1 120
  dhcpv6 server LAN6
@@ -62,11 +62,11 @@ return
 在 R2 申请租约。DHCPv6 分配的是单个地址，本例加一条到该链路前缀的直连静态路由。
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ipv6 enable
  ipv6 address auto dhcp
 #
-ipv6 route-static 2001:db8:252:10:: 120 Ethernet 0
+ipv6 route-static 2001:db8:252:10:: 120 GE0/0/1
 #
 return
 ```
@@ -90,7 +90,7 @@ display ipv6 pool name LAN6 all
 在 R2 核对客户端地址和业务可达性。
 
 ```vortexros-cli
-display dhcpv6 client interface Ethernet 0
+display dhcpv6 client interface GE0/0/1
 display ipv6 interface brief
 ping ipv6 2001:db8:252:10::1
 ```

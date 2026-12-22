@@ -28,14 +28,14 @@ ip vpn-instance BLUE
 ospf 2 router-id 198.51.100.1 vpn-instance BLUE
  area 0.0.0.200
 #
-interface Ethernet 0
- ip binding vpn-instance BLUE
+interface GE0/0/1
+ ip bind vpn BLUE
  ip address 192.0.2.1 255.255.255.0
  ospf enable 2 area 0.0.0.200
  ospf network-type p2p
 #
 interface LoopBack 0
- ip binding vpn-instance BLUE
+ ip bind vpn BLUE
  ip address 198.51.100.1 255.255.255.255
  ospf enable 2 area 0.0.0.200
 #
@@ -51,14 +51,14 @@ ip vpn-instance BLUE
 ospf 2 router-id 198.51.100.2 vpn-instance BLUE
  area 0.0.0.200
 #
-interface Ethernet 0
- ip binding vpn-instance BLUE
+interface GE0/0/1
+ ip bind vpn BLUE
  ip address 192.0.2.2 255.255.255.0
  ospf enable 2 area 0.0.0.200
  ospf network-type p2p
 #
 interface LoopBack 0
- ip binding vpn-instance BLUE
+ ip bind vpn BLUE
  ip address 198.51.100.2 255.255.255.255
  ospf enable 2 area 0.0.0.200
 #
@@ -79,21 +79,21 @@ display ip routing-table vpn-instance BLUE protocol ospf
 
 ## 对应配置的实测结果
 
-以下是上述配置在当前版本上重新采集的稳定状态。CLI 节选只去除命令回显和提示符，动态计数、计时和会话编号以实际设备为准。
-
 ### 配置后
+
+简表的第三列是 `Last Progress`，邻居标识列为 `Neighbor ID`。
 
 **R1**
 
 ```text
 <VortexROS> display ospf 2 peer brief
 OSPF Process 2 with Router ID 198.51.100.1
-                  Peer Statistic Information
- ---------------------------------------------------------------------------------------------
- Area Id    Pri   Up Time        Dead Time       Interface         Neighbor id      State
+ VPN-Instance : BLUE
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   Last Progress   Dead Time       Interface         Neighbor ID      State
 
- 0.0.0.200  1     2.126s         34.823s         Ethernet0         198.51.100.2     Full
- ---------------------------------------------------------------------------------------------
+ 0.0.0.200       1     7.748s          32.245s         GE0/0/1           198.51.100.2     Full
+----------------------------------------------------------------------------------------------------
  Total Peer(s):     1
 ```
 
@@ -108,7 +108,7 @@ Routing Table : BLUE
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
- 198.51.100.2/32   OSPF    10   20        D    192.0.2.2        Ethernet0       BLUE
+ 198.51.100.2/32   OSPF    10   1         D    192.0.2.2        GE0/0/1         BLUE
 ```
 
 **R1**
@@ -125,7 +125,7 @@ OSPF routing table status : <Active>
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
- 198.51.100.2/32   OSPF    10   20        D    192.0.2.2        Ethernet0       BLUE
+ 198.51.100.2/32   OSPF    10   1         D    192.0.2.2        GE0/0/1         BLUE
 ```
 
 **R1**
@@ -133,13 +133,13 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 ```text
 <VortexROS> ping -vpn-instance BLUE -c 3 198.51.100.2
 PING 198.51.100.2 (198.51.100.2) 56(84) bytes of data.
-64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=0.836 ms
-64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.752 ms
-64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.899 ms
+64 bytes from 198.51.100.2: icmp_seq=1 ttl=64 time=0.937 ms
+64 bytes from 198.51.100.2: icmp_seq=2 ttl=64 time=0.639 ms
+64 bytes from 198.51.100.2: icmp_seq=3 ttl=64 time=0.916 ms
 
 --- 198.51.100.2 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2032ms
-rtt min/avg/max/mdev = 0.752/0.829/0.899/0.060 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2026ms
+rtt min/avg/max/mdev = 0.639/0.830/0.937/0.135 ms
 ```
 
 **R2**
@@ -147,12 +147,12 @@ rtt min/avg/max/mdev = 0.752/0.829/0.899/0.060 ms
 ```text
 <VortexROS> display ospf 2 peer brief
 OSPF Process 2 with Router ID 198.51.100.2
-                  Peer Statistic Information
- ---------------------------------------------------------------------------------------------
- Area Id    Pri   Up Time        Dead Time       Interface         Neighbor id      State
+ VPN-Instance : BLUE
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   Last Progress   Dead Time       Interface         Neighbor ID      State
 
- 0.0.0.200  1     10.109s        39.888s         Ethernet0         198.51.100.1     Full
- ---------------------------------------------------------------------------------------------
+ 0.0.0.200       1     7.712s          32.498s         GE0/0/1           198.51.100.1     Full
+----------------------------------------------------------------------------------------------------
  Total Peer(s):     1
 ```
 
@@ -167,7 +167,7 @@ Routing Table : BLUE
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
- 198.51.100.1/32   OSPF    10   20        D    192.0.2.1        Ethernet0       BLUE
+ 198.51.100.1/32   OSPF    10   1         D    192.0.2.1        GE0/0/1         BLUE
 ```
 
 **R2**
@@ -184,7 +184,7 @@ OSPF routing table status : <Active>
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
- 198.51.100.1/32   OSPF    10   20        D    192.0.2.1        Ethernet0       BLUE
+ 198.51.100.1/32   OSPF    10   1         D    192.0.2.1        GE0/0/1         BLUE
 ```
 
 **R2**
@@ -192,13 +192,13 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 ```text
 <VortexROS> ping -vpn-instance BLUE -c 3 198.51.100.1
 PING 198.51.100.1 (198.51.100.1) 56(84) bytes of data.
-64 bytes from 198.51.100.1: icmp_seq=1 ttl=64 time=0.769 ms
-64 bytes from 198.51.100.1: icmp_seq=2 ttl=64 time=0.660 ms
-64 bytes from 198.51.100.1: icmp_seq=3 ttl=64 time=0.675 ms
+64 bytes from 198.51.100.1: icmp_seq=1 ttl=64 time=2.49 ms
+64 bytes from 198.51.100.1: icmp_seq=2 ttl=64 time=0.792 ms
+64 bytes from 198.51.100.1: icmp_seq=3 ttl=64 time=0.943 ms
 
 --- 198.51.100.1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2027ms
-rtt min/avg/max/mdev = 0.660/0.701/0.769/0.048 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2061ms
+rtt min/avg/max/mdev = 0.792/1.409/2.492/0.768 ms
 ```
 
 ## 撤销与复查

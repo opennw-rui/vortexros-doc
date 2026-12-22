@@ -8,13 +8,13 @@ nav_title: 双栈接口过滤与规则匹配统计
 
 ![客户端经过 R1 访问服务器](interface-statistics.svg)
 
-R1 的 Ethernet0 面向客户端，Ethernet1 面向服务器；两端终端各使用 Ethernet0。终端的其他网卡名称按实际环境替换。客户端默认网关为 R1，服务器配置三个本机目标地址。使用独立管理入口，先验证未挂过滤时双栈可达，再开始计数。
+R1 的 GE0/0/1 面向客户端，GE0/0/2 面向服务器；两台 Linux 终端的网卡在例中均记为 `Ethernet0`。客户端默认网关为 R1，服务器配置三个本机目标地址。使用独立管理入口，先验证未挂过滤时双栈可达，再开始计数。
 
 | 设备/接口 | IPv4 | IPv6 | 默认网关 |
 | --- | --- | --- | --- |
 | 客户端 Ethernet0 | 198.18.220.2/24 | 2001:db8:220::2/64 | 198.18.220.1 / 2001:db8:220::1 |
-| R1 Ethernet0 | 198.18.220.1/24 | 2001:db8:220::1/64 | 按实际管理网络配置 |
-| R1 Ethernet1 | 198.18.221.1/24 | 2001:db8:221::1/64 | 同上 |
+| R1 GE0/0/1 | 198.18.220.1/24 | 2001:db8:220::1/64 | 按实际管理网络配置 |
+| R1 GE0/0/2 | 198.18.221.1/24 | 2001:db8:221::1/64 | 同上 |
 | 服务器 Ethernet0 | 198.18.221.2/24、.3/24、.4/24 | 2001:db8:221::2/64、::3/64、::4/64 | 198.18.221.1 / 2001:db8:221::1 |
 
 本例先挂 IPv4 ACL，撤销后再挂 IPv6 ACL。同一接口方向需要同时过滤 IPv4 和 IPv6 时，把两族规则配置在同一个具名 ACL 中。
@@ -24,12 +24,12 @@ R1 的 Ethernet0 面向客户端，Ethernet1 面向服务器；两端终端各�
 R1 的接口及两份 ACL：
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.221.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:221::1 64
@@ -72,7 +72,7 @@ ip -6 route add default via 2001:db8:221::1
 先在 R1 挂 IPv4 ACL，然后执行 `commit`：
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  traffic-filter inbound acl R22-IN4
 #
 return
@@ -117,7 +117,7 @@ Rule                    Packets                Bytes
 先撤销入方向过滤并提交，再挂 IPv6 ACL 并提交；两步分别执行，避免把配置片段误解成同时挂两份。
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  undo traffic-filter inbound
 #
 return
@@ -128,7 +128,7 @@ commit
 ```
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  traffic-filter inbound acl R22-IN6
 #
 return
@@ -155,16 +155,22 @@ display acl name R22-IN6 statistics
 
 以下实测回显保留采样版本的 IPv6 查询格式。
 
+```vortexros-cli
+display acl name R22-IN6
+```
+
 ```text
-<VortexROS> display acl ipv6 name R22-IN6
 Advanced IPv6 Name ACL R22-IN6, 2 rules
 ACL's step is 5
  rule 5 permit icmpv6 destination 2001:db8:221::2 icmp6-type 128 0 (5 times matched)
  rule 10 deny icmpv6 destination 2001:db8:221::3 icmp6-type 128 0 (3 times matched)
 ```
 
+```vortexros-cli
+display acl name R22-IN6 statistics
+```
+
 ```text
-<VortexROS> display acl ipv6 name R22-IN6 statistics
 Advanced IPv6 Name ACL R22-IN6, 2 rules
 ACL's step is 5
 Interface traffic-filter statistics (all interfaces and directions)
@@ -176,14 +182,14 @@ Rule                    Packets                Bytes
 ## 计数范围、重启与撤销
 
 - 这里统计接口 `traffic-filter` 的匹配，跨该 ACL 的接口和方向汇总。MQC 使用同名 ACL 分类时，仍查看 MQC 自己的计数，不混入上述统计。
-- 一条逻辑规则在后端展开时，显示仍按用户规则编号汇总；没有绑定到接口时显示未应用，读取失败报告错误，不用 0 代替未知。
+- 一条逻辑规则匹配多个报文条件时，显示仍按用户规则编号汇总；没有绑定到接口时显示未应用，读取失败报告错误，不用 0 代替未知。
 - 单独重启控制层会保留正在运行的 VPP 计数。重启 VPP 或替换规则后，按新实例重新计数。检查端到端投递时，在目标端核对实际收包。
 - 首次解析邻居可能丢失探测包，计数验证应先确认邻居就绪，再统计实际发送和接收数量。
 
 撤销过滤并提交后，再删除不被其他功能引用的 ACL：
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  undo traffic-filter inbound
 #
 undo acl name R22-IN4

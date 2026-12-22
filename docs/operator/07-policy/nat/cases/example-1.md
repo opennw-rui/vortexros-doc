@@ -8,19 +8,19 @@ nav_title: 使用接口地址进行 PAT
 
 ![内部客户端、R1和外部服务器](example-1.svg)
 
-PC-A Ethernet0使用192.0.2.2/24，经R1 Ethernet0的192.0.2.1访问服务器PC-B。R1 Ethernet1为198.51.100.1/24，PC-B为198.51.100.2/24。TCP服务使用5201端口，策略只匹配该协议和端口。本例为IPv4 NAT。
+PC-A Ethernet0使用192.0.2.2/24，经R1 GE0/0/1的192.0.2.1访问服务器PC-B。R1 GE0/0/2为198.51.100.1/24，PC-B为198.51.100.2/24。TCP服务使用5201端口，策略只匹配该协议和端口。本例为IPv4 NAT。
 
 ## 完整配置
 
 R1完成数据面激活，在系统视图录入后 `commit`、`return`。
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ip address 192.0.2.1 255.255.255.0
  ipv6 address 2001:db8:10::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ip address 198.51.100.1 255.255.255.0
  ipv6 address 2001:db8:20::1 64
@@ -37,7 +37,7 @@ nat-policy name INTERNET
   protocol tcp
   action snat pat interface
 #
-interface Ethernet1
+interface GE0/0/2
  nat-policy INTERNET outbound
 #
 return
@@ -63,7 +63,7 @@ sudo ip route replace default via 198.51.100.1
 
 ## Display 实测结果
 
-以下来自上述配置的当前版本，动态端口、计数和会话剩余时间以实际设备为准。
+以下是本例的历史回显。动态端口、计数和会话剩余时间随连接变化。
 
 ```text
 <VortexROS> display nat-policy sessions protocol tcp destination-port 5201 name INTERNET
@@ -119,6 +119,6 @@ reading from file /tmp/manual-nat.pcap, link-type EN10MB (Ethernet), snapshot le
 
 ## 撤销和统计
 
-在 R1 Ethernet1 下执行 `undo nat-policy INTERNET outbound` 并提交，重新建立连接。撤销后新连接沿原始路由到达，服务端接收 `1755054080` 字节。删除策略和地址对象前先解除接口引用。
+在 R1 GE0/0/2 下执行 `undo nat-policy INTERNET outbound` 并提交，重新建立连接。撤销后新连接沿原始路由到达，服务端接收 `1755054080` 字节。删除策略和地址对象前先解除接口引用。
 
 统计默认关闭，本例显式执行 `statistic enable`。需要重新观察命中时，可执行 `clear nat-policy counters`，确认后重建业务，再执行 `display nat-policy statistics name INTERNET`。已有连接按会话状态处理，规则热改后的验证应另建新连接。

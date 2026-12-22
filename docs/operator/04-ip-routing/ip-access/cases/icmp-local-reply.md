@@ -8,7 +8,7 @@ nav_title: 限制本机 ICMP 应答并保留过境转发
 
 ![双栈终端经过 R1、R2](icmp-local-reply.svg)
 
-两台设备均使用当前版本的 DPDK 三层接口。PC-A、PC-B 是独立 Linux 终端，只通过图中的设备互通。使用独立 Console 管理设备；终端网卡名按实际替换。
+两台设备均使用 DPDK 三层接口。PC-A、PC-B 是独立 Linux 终端，只通过图中的设备互通。使用独立 Console 管理设备；终端网卡名按实际替换。
 
 ## 完整基础配置
 
@@ -17,12 +17,12 @@ nav_title: 限制本机 ICMP 应答并保留过境转发
 **R1**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.1 24
  ipv6 enable
  ipv6 address 2001:db8:12::1 64
 #
-interface Ethernet 1
+interface GE0/0/2
  ip address 203.0.113.1 24
  ipv6 enable
  ipv6 address 2001:db8:101::1 64
@@ -36,12 +36,12 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.2 24
  ipv6 enable
  ipv6 address 2001:db8:12::2 64
 #
-interface Ethernet 1
+interface GE0/0/2
  ip address 198.51.100.1 24
  ipv6 enable
  ipv6 address 2001:db8:102::1 64
@@ -74,10 +74,10 @@ sudo ip -6 route replace default via 2001:db8:102::1
 
 ## 禁止本机应答并恢复
 
-正向命令表示允许该类型发送；`undo` 表示禁止。R1 向 PC-A 发应答的实际出接口是 Ethernet1。
+正向命令表示允许该类型发送；`undo` 表示禁止。R1 向 PC-A 发应答的实际出接口是 GE0/0/2。
 
 ```vortexros-config
-interface Ethernet 1
+interface GE0/0/2
  undo icmp name echo-reply
 #
 return
@@ -86,7 +86,7 @@ return
 提交后从 PC-A Ping `203.0.113.1`，再 Ping 远端 `198.51.100.11` 作过境对照。恢复本机应答使用：
 
 ```vortexros-config
-interface Ethernet 1
+interface GE0/0/2
  icmp name echo-reply
 #
 return
@@ -118,8 +118,11 @@ rtt min/avg/max/mdev = 0.380/0.419/0.486/0.047 ms
 
 **R1**
 
+```vortexros-cli
+display icmp interface GE0/0/2
+```
+
 ```text
-<VortexROS> display icmp interface Ethernet 1
 Interface: Ethernet1
 IPv4 ICMP send policy: egress, locally generated only
 Scope: locally generated IPv4 ICMP, including MPLS return paths, and Linux local output.
@@ -155,8 +158,11 @@ rtt min/avg/max/mdev = 0.480/0.631/0.913/0.199 ms
 
 **R1**
 
+```vortexros-cli
+display icmp interface GE0/0/2
+```
+
 ```text
-<VortexROS> display icmp interface Ethernet 1
 Interface: Ethernet1
 IPv4 ICMP send policy: egress, locally generated only
 Scope: locally generated IPv4 ICMP, including MPLS return paths, and Linux local output.

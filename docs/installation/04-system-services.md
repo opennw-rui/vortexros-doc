@@ -9,7 +9,7 @@ nav_feature: true
 
 <span id="overview"></span>
 
-启动完成后，通过设备 CLI 核对服务、日志和监听端口。
+遇到登录或协议异常时，先确认受影响的服务，再检查对应日志和监听端口。
 
 <span id="principles"></span>
 
@@ -32,18 +32,11 @@ CLI 提供服务、健康状态与日志查询，可查看网络端口、时钟�
 
 ### 配置步骤
 
-启动完成后，通过设备 CLI 核对服务、日志和监听端口。
-
-```text
-<VortexROS> display service
-<VortexROS> display health
-<VortexROS> display logbuffer
-<VortexROS> display process listen
-```
+查看 `display logbuffer`。路由邻接异常时，用 `display logbuffer service frr` 检查协议信息。普通路由表尚未就绪时，查看 `display logbuffer service route-zapi`。
 
 OpenSSH 负责受管登录，设备本地 AAA 决定访问权限。FRR 和数据面服务由系统按启动依赖编排。NTP 使用配置中的时间源，日志中心可显示接口和协议状态变化。
 
-配置修改经 Candidate 提交并保存。使用整机镜像入口维护受管系统软件。时区、DNS、NTP、SSH 和日志的配置见[系统与访问管理](../operator/02-system-services.md)。
+用 `commit` 提交配置，再用 `save` 保存。使用整机镜像入口维护受管系统软件。时区、DNS、NTP、SSH 和日志的配置见[系统与访问管理](../operator/02-system-services.md)。
 
 (case-verification-installation-04-system-services)=
 ### 验证方法

@@ -64,16 +64,14 @@ display bfd session all
 display bfd statistics
 ```
 
-先确认会话 Up。受控断开链路后，检查会话 Down 和引用该会话的协议是否切换，恢复链路后复查。
+用 `display bfd session all` 核对会话状态和收发间隔，用 `display bfd statistics` 比较控制报文收发计数。会话处于 `Up` 时，按维护计划断开链路，检查会话是否转为 `Down`、引用该会话的协议是否切换。恢复链路后复查。
 
 <span id="observed"></span>
-
-实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。
 
 (recorded-result-05-dynamic-routing-bfd)=
 ### 动态 BFD 检测故障的实测结果
 
-在 OSPFv3 主路径使用动态单跳 BFD。会话建立后，超时的原因显示 `control-expired`。此时业务走备路径，恢复主链路后会话重新进入 up。实际协议事件节选如下。
+在 OSPFv3 主路径使用动态单跳 BFD。会话建立后，超时的原因显示 `control-expired`。此时业务走备路径，恢复主链路后会话重新进入 up。以下为历史协议事件节选。
 
 ```text
 2026/11/26 06:15:33 BFD: [NQM5A-CJBHQ] Session-Change: [mhop:no peer:fe80::ff:fe02:1202 local:fe80::ff:fe01:1201 vrf:default ifname:Ethernet0] init -> up
@@ -84,21 +82,21 @@ display bfd statistics
 (section-operator-05-dynamic-routing-bfd-4)=
 ### 会话建立后的实际回显
 
-三节点中 R1 的 IPv6 动态会话进入 Up。对照 Peer、Interface 和 State，可确认故障前接受探测的链路。
+以下为[OSPFv3 联动 BFD](bfd/cases/example-4.md)案例中 R1 的会话简表。主链路上的动态会话处于 `Up` 状态，检测时间为 900 毫秒。
 
 ```text
 <VortexROS> display bfd session all
 BFD Session Brief Information
--------------------------------------------------------------------------------------------
-Name     Peer                Local      Remote     VPN      Interface   Mode        State
-dynamic  fe80::ff:fe02:1202  259268339  148741797  default  Ethernet0   Single-hop  Up
--------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------------------------------
+Name     Peer                     Local       Remote      VPN      Interface  Mode        Tx(ms)    Rx(ms)    Detect(ms)  State
+dynamic  fe80::5054:ff:fe42:1100  1671859282  3918224391  default  GE0/0/1    Single-hop  300       300       900         Up
+-------------------------------------------------------------------------------------------------------------------------------
 Total session(s): 1
 ```
 
 ### 三节点链路与 VRRP 对照
 
-在同一组 P1–P2–P3 接线上，P2 的 IPv4 邻居是 `10.201.12.1` 和 `10.201.23.3`。两条链路分别建立 BFD；同组另配置 VLAN 200 的双栈 VRRP。改变链路或成员状态时，分别检查路由邻居与虚拟网关角色。以下为 P2 会话的实测字段节选。
+在同一组 P1–P2–P3 接线上，P2 的 IPv4 邻居是 `10.201.12.1` 和 `10.201.23.3`。两条链路分别建立 BFD；同组另配置 VLAN 200 的双栈 VRRP。改变链路或成员状态时，分别检查路由邻居与虚拟网关角色。下方保留 P2 的旧版统计节选。当前检测时间请看会话简表的 `Detect(ms)` 列。
 
 ```text
 10.201.12.1      Up          3000        1000    1000    3

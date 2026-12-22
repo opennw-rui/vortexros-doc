@@ -24,7 +24,7 @@ nav_title: 流行为
 | 分类限速 | `car cir ...` | 对命中业务实施 CAR。 |
 | DSCP 标记 | `remark dscp 16` | 修改命中 IP 报文的 DSCP。 |
 | 下一跳 | `redirect ip-nexthop 198.51.100.2` | 为 IPv4 流量选择指定下一跳；IPv6 使用 `ipv6-nexthop`。 |
-| 出接口 | `redirect interface Ethernet1` | 按所指定接口转发。 |
+| 出接口 | `redirect interface GE0/0/2` | 按所指定接口转发。 |
 | VPN 查路 | `redirect vpn-instance BLUE` | 保留目的地址，改在 BLUE 中查路。 |
 
 CAR、重标记与重定向可以组合。下一跳、出接口和 VPN 查路属于互斥的重定向方式，一个行为只选择其中一种。仅重定向 IPv4 下一跳的配置不能推导 IPv6 下一跳也已经设置。

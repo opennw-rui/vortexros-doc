@@ -8,7 +8,7 @@ nav_title: 双 VTEP 的桥域网关
 
 ![两端接入终端通过两台 VTEP 互联，R1 提供桥域网关](two-pe.svg)
 
-R1、R2 的 Ethernet0 直连并承载底层，Ethernet1 各接一台 Linux 终端。终端 A 使用 203.0.113.11/24、2001:db8:43::11/64，终端 B 使用 .12 和 ::12。两端使用相同的 BD 65536、VNI 65010 和 RT，R1 在 Vbdif65536 上提供 .254 与 ::fe 网关。预先完成数据面激活。
+R1、R2 的 GE0/0/1 直连并承载底层，GE0/0/2 各接一台 Linux 终端。终端 A 使用 203.0.113.11/24、2001:db8:43::11/64，终端 B 使用 .12 和 ::12。两端使用相同的 BD 65536、VNI 65010 和 RT，R1 在 Vbdif65536 上提供 .254 与 ::fe 网关。预先完成数据面激活。
 
 ## 完整配置
 
@@ -18,7 +18,7 @@ R1、R2 的 Ethernet0 直连并承载底层，Ethernet1 各接一台 Linux 终�
 
 ```vortexros-config
 enable switch
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
 evpn-overlay enable
@@ -36,7 +36,7 @@ bridge-domain 65536
   vpn-target 65000:65010 import-extcommunity
   vpn-target 65000:65010 export-extcommunity
 #
-interface Ethernet 1
+interface GE0/0/2
  bridge-domain 65536
 #
 interface Nve 1
@@ -56,7 +56,7 @@ return
 
 ```vortexros-config
 enable switch
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
 #
 evpn-overlay enable
@@ -74,7 +74,7 @@ bridge-domain 65536
   vpn-target 65000:65010 import-extcommunity
   vpn-target 65000:65010 export-extcommunity
 #
-interface Ethernet 1
+interface GE0/0/2
  bridge-domain 65536
 #
 interface Nve 1
@@ -104,7 +104,7 @@ sudo ip route replace default via 203.0.113.254
 sudo ip -6 route replace default via 2001:db8:43::fe
 ```
 
-## 对应配置的当前版本实测结果
+## 对应配置的实测结果
 
 以下结果对应本页地址和端口。动态计数、时间和隧道编号以实际设备为准。
 
@@ -178,6 +178,8 @@ Tunnel ID   Source                                    Destination               
  Number of vxlan tunnel :
  Total: 1    Static: 0    L2 dynamic: 1    L3 dynamic: 0    Unmanaged: 0
 ```
+
+本例的历史回显中，`Ethernet1` 对应 `GE0/0/2`。
 
 **R1**
 

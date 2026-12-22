@@ -4,7 +4,7 @@ nav_title: 使用独立策略筛选 BGP 入方向路由
 
 # 使用独立策略筛选 BGP 入方向路由
 
-R2 通告两个环回前缀。R3 的入策略统一设置 MED，再调用另一份策略决定接收哪个前缀并设置本地优先级。两台设备的 Ethernet1 直接相连。示例地址用于隔离的测试网络。
+R2 通告两个环回前缀。R3 的入策略统一设置 MED，再调用另一份策略决定接收哪个前缀并设置本地优先级。两台设备的 GE0/0/2 直接相连。示例地址用于隔离的测试网络。
 
 ![调用子策略的 eBGP 入向过滤](independent-policy-call.svg)
 
@@ -16,7 +16,7 @@ R2 通告两个环回前缀。R3 的入策略统一设置 MED，再调用另一�
 ## 配置 R2
 
 ```cfg
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.227.1 255.255.255.252
 #
 interface LoopBack227
@@ -40,7 +40,7 @@ return
 ## 配置 R3
 
 ```cfg
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.227.2 255.255.255.252
 #
 ip ip-prefix QA-A14-BLOCK index 10 permit 198.19.227.11 32

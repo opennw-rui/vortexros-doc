@@ -49,18 +49,18 @@ VLAN 限速与同号 Vlanif 限速独立。按业务的实际入口、出口和�
 同一接口方向已经绑定 MQC 时，录入接口限速会提示存在策略叠加。只需限制某项业务时，在 MQC 分类后使用 CAR。需要同时限制整口及个别业务时，分别设置接口限速和相应分类的 CAR。
 
 ```text
-interface Ethernet 1
+interface GE0/0/2
  qos lr outbound cir 1000000 pir 1000000 cbs 187500000 pbs 312500000 green pass yellow pass red discard
 ```
 
-上述配置对 Ethernet1 出向限速。对应的入向命令为 `qos lr inbound`，在相同位置录入速率和颜色参数。在已进入目标接口视图时可用 `display this` 核对方向。
+上述配置对 GE0/0/2 出向限速。对应的入向命令为 `qos lr inbound`，在相同位置录入速率和颜色参数。在已进入目标接口视图时可用 `display this` 核对方向。
 
 ```vortexros-cli
-display interface Ethernet 1
+display interface GE0/0/2
 ```
 
 ```text
-interface Ethernet 1
+interface GE0/0/2
  undo qos lr outbound
 commit
 ```
@@ -70,7 +70,7 @@ commit
 
 ```vortexros-cli
 display current-configuration | include qos lr
-display interface Ethernet 1
+display interface GE0/0/2
 ```
 
 从对端发送低于和高于限速的流量，核对接口方向、测得吞吐和丢包计数。

@@ -22,7 +22,7 @@ CAR 对某一类业务限制速率。它适合限制选定地址、协议或端�
 ```vortexros-cli
 display traffic behavior user-defined WEB-BEHAVIOR
 display traffic policy user-defined WEB-POLICY
-display interface Ethernet0
+display interface GE0/0/1
 ```
 
 先确认单位与颜色动作，再比较同一方向、相同发送速率下的接收结果。必须同时保留未匹配业务对照，避免把物理链路瓶颈当成 CAR 效果。

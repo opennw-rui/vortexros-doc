@@ -6,9 +6,9 @@ nav_title: 按 TCP 端口选择 VPN 的出口
 
 ## 拓扑与配置条件
 
-![客户端经R1的Ethernet0和Ethernet1访问服务器](example-2.svg)
+![客户端经R1的GE0/0/1和GE0/0/2访问服务器](example-2.svg)
 
-R1两口均为三层接口，已完成数据面激活。客户端和服务器分别位于两个网段，使用Linux终端并安装iperf3、tcpdump。以下终端网卡名均为Ethernet0，按实际系统替换；服务器接R1的Ethernet1。用独立Console操作R1。
+R1 的两个三层接口分别连接客户端和服务器，服务器接 GE0/0/2。两台 Linux 终端需安装 iperf3 和 tcpdump。将命令中的 `Ethernet0` 换成终端的网卡名。
 
 ## 完整配置
 
@@ -19,13 +19,13 @@ ip vpn-instance BLUE
  ipv4-family
  ipv6-family
 #
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ip address 192.0.2.1 255.255.255.0
  ipv6 address 2001:db8:10::1 64
 #
-interface Ethernet1
- ip binding vpn-instance BLUE
+interface GE0/0/2
+ ip bind vpn BLUE
  ipv6 enable
  ip address 198.51.100.1 255.255.255.0
  ipv6 address 2001:db8:20::1 64
@@ -43,7 +43,7 @@ traffic behavior WEB-BEHAVIOR
 traffic policy WEB-POLICY
  classifier WEB-CLASS behavior WEB-BEHAVIOR precedence 10
 #
-interface Ethernet0
+interface GE0/0/1
  traffic-policy WEB-POLICY inbound
 #
 return
@@ -78,11 +78,11 @@ display ip routing-table vpn-instance BLUE
 display ipv6 routing-table vpn-instance BLUE
 ```
 
-TCP/5201 命中后进入BLUE查路，并从Ethernet1到服务器。BLUE中的跨VPN回程把回复送回客户端。未匹配端口仍查默认表，默认表没有服务器网段时不能到达。
+TCP/5201 命中后进入BLUE查路，并从GE0/0/2到服务器。BLUE中的跨VPN回程把回复送回客户端。未匹配端口仍查默认表，默认表没有服务器网段时不能到达。
 
 
 
-### 对应配置的当前版本实测结果
+### 对应配置的实测结果
 
 以下是同一配置在当前签名安装系统上的实测。分类器直接匹配 TCP 协议号和目的端口，因而同时适用于 IPv4、IPv6；不是使用 IPv4 ACL 去推断 IPv6 也命中。正常查询由管理员账户直接执行。
 
@@ -178,10 +178,10 @@ iperf3 -c 2001:db8:20::2 -p 5201 -t 2 -b 5M -J
 
 ## 撤销与复查
 
-在 R1 Ethernet0 视图撤销入方向绑定，提交后检查新连接：
+在 R1 GE0/0/1 视图撤销入方向绑定，提交后检查新连接：
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  undo traffic-policy inbound
 #
 return

@@ -52,7 +52,7 @@ interface Vlanif100
 - `loose`：源地址只需在路由表中可达；
 - `disable`或对应的`undo ip urpf`、`undo ipv6 urpf`：关闭该地址族检查。
 
-IPv4和IPv6 uRPF是两个独立配置对象，修改或撤销其中一个不会覆盖另一个。使用 `display urpf` 查看全部地址族，使用`display ipv6 urpf`只查看IPv6接口模式；通过`display ip routing-table ... verbose`或`display ipv6 routing-table ... verbose`检查作为判断依据的路由。
+IPv4 和 IPv6 的 uRPF 模式可分别配置和撤销。`display urpf` 显示两个地址族，`display ipv6 urpf` 只显示 IPv6。按报文的源地址查反向路由，例如 `display ip routing-table 192.0.2.1 verbose` 或 `display ipv6 routing-table 2001:db8::1 verbose`。
 
 (case-verification-04-ip-routing-urpf)=
 ### 验证方法
@@ -84,4 +84,4 @@ GRE 组合测试的 VPP 统计中，IPv4 严格反向检查记录了 4 个 uRPF 
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-04-ip-routing-urpf">验证配置</a></p>
 
-[完整配置与当前版本实测案例](ip-access/cases/urpf-strict-loose.md)。
+[完整配置与实测案例](ip-access/cases/urpf-strict-loose.md)。

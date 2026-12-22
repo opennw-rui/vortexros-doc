@@ -8,7 +8,7 @@ nav_title: 两端建立 MPLS 与 LDP 标签路径
 
 ![R1 与 R2 的设备互联](example-2.svg)
 
-R1 与 R2 的 Ethernet0 直连，分别以 LoopBack0 作为唯一 LSR ID，OSPF 发布环回和核心链路，LDP 在核心链路建邻。需要观察中转标签交换时，使用四节点 MPLS 业务案例。已完成[数据面激活](../../../../installation/05-vpp-startup.md)，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。
+R1 与 R2 的 GE0/0/1 直连，分别以 LoopBack0 作为唯一 LSR ID，OSPF 发布环回和核心链路，LDP 在核心链路建邻。需要观察中转标签交换时，使用四节点 MPLS 业务案例。已完成[数据面激活](../../../../installation/05-vpp-startup.md)，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。
 
 ## 完整配置
 
@@ -25,7 +25,7 @@ mpls ldp
 interface LoopBack0
  ip address 192.0.2.1 32
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.51.100.1 30
  mpls
  mpls ldp
@@ -50,7 +50,7 @@ mpls ldp
 interface LoopBack0
  ip address 192.0.2.2 32
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.51.100.2 30
  mpls
  mpls ldp
@@ -66,20 +66,20 @@ return
 
 ## Display 与业务实测结果
 
-以下节选来自上述配置的当前版本实测。端口与地址未替换，动态计时和计数以自己的设备为准。
+以下为查询节选。
 
 **R1**
 
 ```text
 <VortexROS> ping -c 3 192.0.2.2
 PING 192.0.2.2 (192.0.2.2) 56(84) bytes of data.
-64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=0.621 ms
-64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=0.756 ms
-64 bytes from 192.0.2.2: icmp_seq=3 ttl=64 time=0.616 ms
+64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=0.575 ms
+64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=0.615 ms
+64 bytes from 192.0.2.2: icmp_seq=3 ttl=64 time=0.671 ms
 
 --- 192.0.2.2 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2042ms
-rtt min/avg/max/mdev = 0.616/0.664/0.756/0.064 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2068ms
+rtt min/avg/max/mdev = 0.575/0.620/0.671/0.039 ms
 ```
 
 **R2**
@@ -87,13 +87,13 @@ rtt min/avg/max/mdev = 0.616/0.664/0.756/0.064 ms
 ```text
 <VortexROS> ping -c 3 192.0.2.1
 PING 192.0.2.1 (192.0.2.1) 56(84) bytes of data.
-64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=0.527 ms
-64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.657 ms
-64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.640 ms
+64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=2.09 ms
+64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.861 ms
+64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.824 ms
 
 --- 192.0.2.1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2040ms
-rtt min/avg/max/mdev = 0.527/0.608/0.657/0.057 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2047ms
+rtt min/avg/max/mdev = 0.824/1.257/2.087/0.586 ms
 ```
 
 **R1**
@@ -102,7 +102,7 @@ rtt min/avg/max/mdev = 0.527/0.608/0.657/0.057 ms
 <VortexROS> display mpls interface
 Interface  MPLS
 -------------------------------------------------------------------------------
-Ethernet0  enabled
+GE0/0/1    enabled
 -------------------------------------------------------------------------------
 Total: 1
 ```
@@ -112,7 +112,7 @@ Total: 1
 ```text
 <VortexROS> display mpls ldp interface
 Interface               Address-Family  State         Uptime       Hello/Hold  Adjacencies
-Ethernet0               ipv4            ACTIVE        00:00:24         5/15             1
+GE0/0/1                 ipv4            ACTIVE        00:00:52         5/15             1
 Total: 1
 ```
 
@@ -121,7 +121,7 @@ Total: 1
 ```text
 <VortexROS> display mpls ldp peer
 Peer ID          Address-Family  Transport Address                State         Uptime
-192.0.2.2        ipv4            192.0.2.2                        OPERATIONAL   00:00:05
+192.0.2.2        ipv4            192.0.2.2                        OPERATIONAL   00:00:37
 Total: 1
 ```
 
@@ -141,7 +141,7 @@ Total: 3
 ```text
 <VortexROS> display mpls lsp
 In Label  Out Label  Type         Next Hop                        Interface               Distance  State
-16        3          LDP          198.51.100.2                    Ethernet0               150       installed
+16        3          LDP          198.51.100.2                    GE0/0/1                 150       installed
 Total: 1
 ```
 
@@ -169,7 +169,7 @@ Total: 8
 <VortexROS> display mpls interface
 Interface  MPLS
 -------------------------------------------------------------------------------
-Ethernet0  enabled
+GE0/0/1    enabled
 -------------------------------------------------------------------------------
 Total: 1
 ```
@@ -179,7 +179,7 @@ Total: 1
 ```text
 <VortexROS> display mpls ldp interface
 Interface               Address-Family  State         Uptime       Hello/Hold  Adjacencies
-Ethernet0               ipv4            ACTIVE        00:00:29         5/15             1
+GE0/0/1                 ipv4            ACTIVE        00:00:52         5/15             1
 Total: 1
 ```
 
@@ -188,7 +188,7 @@ Total: 1
 ```text
 <VortexROS> display mpls ldp peer
 Peer ID          Address-Family  Transport Address                State         Uptime
-192.0.2.1        ipv4            192.0.2.1                        OPERATIONAL   00:00:10
+192.0.2.1        ipv4            192.0.2.1                        OPERATIONAL   00:00:37
 Total: 1
 ```
 
@@ -208,7 +208,7 @@ Total: 3
 ```text
 <VortexROS> display mpls lsp
 In Label  Out Label  Type         Next Hop                        Interface               Distance  State
-16        3          LDP          198.51.100.1                    Ethernet0               150       installed
+16        3          LDP          198.51.100.1                    GE0/0/1                 150       installed
 Total: 1
 ```
 

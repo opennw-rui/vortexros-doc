@@ -112,7 +112,7 @@ return
 
 ### 接口过滤挂载状态实测
 
-该规则仅定义时，统计显示 `not applied`，挂载状态为 `no interface attachment`。在 `Ethernet0` 录入 `traffic-filter inbound acl DOC-CHECK` 并提交后，显示 `installed`。此时未发送匹配探测，读到的计数是 0。
+该规则仅定义时，统计显示 `not applied`，挂载状态为 `no interface attachment`。在 `GE0/0/1` 录入 `traffic-filter inbound acl DOC-CHECK` 并提交后，显示 `installed`。此时未发送匹配探测，读到的计数是 0。
 
 ```text
 [~VortexROS] display acl name DOC-CHECK statistics
@@ -187,7 +187,7 @@ acl name BLOCK-TELNET advance
 配置接口白名单时，在允许规则之后为每个受限地址族添加拒绝规则。IPv4 使用 `deny ip`，IPv6 使用 `deny ipv6`。上例 WEB-IN 的 `rule 20 deny ip` 会丢弃其余 IPv4 报文。
 
 如果旧版本的接口白名单依赖未命中时的隐式拒绝，升级前先补齐对应地址族的末尾拒绝规则。否则升级后，未命中的报文会继续进入后续处理。
-从 r8 等旧镜像迁移到当前开发分支前，先改写 CFG 中带 `ip protocol` 或 `ipv6 protocol` 的 ACL 规则，再用目标版本校验整份 CFG。设备不会自动改写已有规则。
+升级前检查 CFG 中的 ACL 规则，按上表的协议写法调整后，在目标版本上校验配置。
 
 ```vortexros-cli
 display acl name WEB-IN

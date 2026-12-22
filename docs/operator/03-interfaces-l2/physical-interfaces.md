@@ -17,11 +17,11 @@ nav_feature: true
 (section-operator-03-interfaces-l2-physical-interfaces-2)=
 ## 工作原理
 
-在接口编号固定的镜像中，物理口编号为 `Ethernet0` 至 `Ethernet99`。接口编号由逻辑槽位决定。网卡换到映射为不同编号的槽位后，监控以新接口身份采集。子接口范围见[802.1Q 与 QinQ 三层子接口](subinterfaces.md)。
+在 `display dataplane interface mapping` 中，用 PCI 地址找到端口。`NOS Interface` 是配置命令使用的名称，`VPP Interface` 和 `Linux Interface` 用于核对实际接口，`Backend` 显示当前归属。切换驱动后重新查询这张表。
 
-接口简表的 PHY 表示物理链路或管理状态，Proto 表示接口可承载上层协议的状态。先确认管理开关和线侧载波，再检查三层地址或二层成员资格。网卡从 Linux 切换到 VPP 后，用 Type 和数据面拓扑表确认当前归属。
+端口名由类型和编号组成。例如 `2.5GE0/0/1` 表示 2.5 Gbit/s 类型的端口。设备根据网卡支持的最高速率识别类型，实际协商速率可以更低。类型包括 `Ethernet`、`GE`、`2.5GE`、`5GE`、`10GE`、`25GE`、`40GE`、`100GE` 和 `200GE`。端口号从 1 开始。虚拟机常用的 Virtio 网卡默认识别为 `GE`。
 
-物理接口可在三层地址配置与二层交换之间切换，支持查询链路、错误、MTU 和网卡卸载能力。
+Linux 驱动管理的端口保留系统网卡名。DPDK 端口的 Linux 对应接口可显示为 `eth1` 等名称，聚合口可显示为 `bond1`。不要从端口号推算 Linux 名称。子接口的配置范围见[三层子接口](subinterfaces.md)。
 
 <span id="examples"></span>
 
@@ -44,7 +44,7 @@ nav_feature: true
 **R1**
 
 ```vortexros-config
-interface Ethernet 1
+interface GE0/0/2
  description uplink
  mtu 9000
  ip address 192.0.2.2 255.255.255.0
@@ -53,12 +53,12 @@ interface Ethernet 1
 return
 ```
 
-录入前在 R1 执行 `display interface hardware offload Ethernet1`，确认支持示例中的卸载项。示例同时关闭 TSO 及收发校验和卸载。只配置链路地址和 MTU 时可省略卸载命令。用 `hardware offload` 加对应选项重新启用卸载。
+录入前在 R1 执行 `display interface hardware offload GE0/0/2`，确认支持示例中的卸载项。示例同时关闭 TSO 及收发校验和卸载。只配置链路地址和 MTU 时可省略卸载命令。用 `hardware offload` 加对应选项重新启用卸载。
 
 **R2**
 
 ```vortexros-config
-interface Ethernet 1
+interface GE0/0/2
  description to-R1
  mtu 9000
  ip address 192.0.2.1 255.255.255.0
@@ -78,44 +78,46 @@ ping -f -s 8972 192.0.2.1
 
 ```vortexros-cli
 display interface brief
-display interface Ethernet 1
-display interface hardware offload Ethernet1
+display interface GE0/0/2
+display interface hardware offload GE0/0/2
 ```
 
-设备只允许一个转发平面管理物理接口。VPP未启用时，可在CLI中配置Linux能够识别的物理口；VPP接管完成后，只允许配置设备已经识别的业务接口。接管过程中接口配置暂时只读，避免同一接口同时由两套转发平面管理。
+用 `display dataplane interfaces topological` 核对网卡和驱动。仅出现在硬件清单中的网卡不一定已纳入设备配置。切换步骤见[配置和激活数据面](/installation/05-vpp-startup.md)。
 
-```vortexros-cli
-display vpp interface-ownership verbose
-display interface brief
-display ip interface brief
-display ipv6 interface brief
-```
+执行 `display interface brief`，按接口名找到要检查的端口。
 
-状态含义：`^down`表示配置对象已创建但尚不满足底层数据面创建条件；普通`down`表示底层对象存在但链路或协议条件未满足。接口无IP不应因此down。
+| 字段 | 含义 |
+| --- | --- |
+| `PHY`、`Proto` | 物理状态和协议状态。`*down` 表示已手动关闭，`^down` 表示等待创建条件满足 |
+| `InUti`、`OutUti` | 最近 300 秒的平均入、出方向带宽利用率 |
+| `InErrors`、`OutErrors` | 接收和发送方向的硬件错误计数 |
+| `MaxSize` | 二层口的最大帧长或三层口的 IP MTU，单位为字节 |
 
-`display interface brief`中的`CRC`只显示网卡驱动提供的硬件CRC/FCS坏帧计数；驱动或虚拟接口不支持该计数时显示`--`。它不会把接口down期间的发送尝试、转发丢弃或其他软件错误混入CRC。使用`display interface <接口>`查看CRC/FCS、丢弃、punt以及收发方向的软件错误明细。
+`-` 表示数据不可用或该项不适用。用 `display interface GE0/0/2` 查看错误和丢弃明细。
+
+物理口可用 `undo hardware offload` 关闭指定卸载项，用 `hardware offload` 恢复按能力启用。`gso` 控制软件分段，`tso` 控制 TCP 硬件分段。关闭 `rx-checksum` 或 `tx-checksum` 前须先关闭 TSO，也可在同一条命令中关闭。恢复时先恢复两项校验和卸载。`multi-segs` 用于多段报文。用 `display interface hardware offload` 分别核对能力、配置和活动状态。
 
 IPv6 简表每个接口先列物理状态、协议状态和 VPN，随后逐行列出 IPv6 地址和前缀长度。接口之间空一行，保留表头。链路本地地址到接口详情中查看。`Unassigned` 表示没有 IPv6 地址，`Unavailable` 表示暂时无法读取地址，接口恢复后可重新查询。通过 `| section` 匹配任何一个 IPv6 地址时，同接口的其他地址也会显示。详见 [IP 地址查询](../04-ip-routing/ip-addresses.md)。
 
-本例预期两端 Ethernet1 均为 `up`，`MTU` 为 `9000`。若执行了卸载配置，检查 R1 对应的活动卸载状态。只看到接口 Up 时，从实际对端再确认收发。
+本例中，两端 GE0/0/2 的 `PHY` 和 `Proto` 应均为 `up`，`MaxSize` 应为 `9000`。若调整了卸载项，再核对 R1 的活动卸载状态。最后从对端发包验证双向连通性。
 
-`display interface`中的最近up/down时间来自接口实际状态变化，不会因为执行display而重置。设备无法确认的历史时间显示 `-`；修改时区只会改变时间的显示方式。
+`display interface` 显示最近一次链路上线和下线的时间。没有历史记录时显示 `-`。修改时区只改变时间的显示方式。
 
-InUti/OutUti 为最近 300 秒的平均速率占比。完整观察窗口形成前，摘要可能显示 0.0%。
+在物理口或 Eth-Trunk 视图执行 `log-threshold input-rate 90 resume-rate 80`，将入方向告警和恢复阈值设为 90% 和 80%。出方向使用 `output-rate`。恢复阈值必须低于告警阈值。用 `undo log-threshold input-rate` 或 `undo log-threshold output-rate` 恢复默认值 80% 和 75%。
 
 ### 批量配置同类端口
 
-下面在同一台设备上为已存在的 Ethernet2 和 Ethernet3 设置公共描述。范围包含两端口。所选接口需要属于同一类型与命令分区，各自不同的配置请进入单个端口设置。
+下面在同一台设备上为已存在的 GE0/0/3 和 GE0/0/4 设置公共描述。范围包含起止端口。请选择同一类型、同一用途的接口。聚合成员、独立二层口和独立三层口应分别配置。
 
 ```console
 system-view
-interface range Ethernet2 to Ethernet3
+interface range GE0/0/3 to GE0/0/4
  description access-row-a
  quit
 commit
 return
-display interface Ethernet 2
-display interface Ethernet 3
+display interface GE0/0/3
+display interface GE0/0/4
 ```
 
 预期两个端口都显示 `Description: access-row-a`。若这两个端口起初没有描述，可在同一范围使用 `undo description` 并提交。端口原有描述不同的，逐个恢复。
@@ -123,15 +125,52 @@ display interface Ethernet 3
 <span id="observed"></span>
 
 (section-operator-03-interfaces-l2-physical-interfaces-6)=
-### 两口已接管的实测回显
+### 接口简表实测回显
 
-两块 Virtio 口交给 DPDK 后，接口简表的 Type 为 DPDK。链接状态和接口模式应分别核对。
+以下回显来自 QEMU 虚拟机，端口和 MTU 与上面的配置示例不同。四个物理口和一个三层子接口的 `MaxSize` 均为 `1500`。物理口的收发错误计数为 `0`，子接口的这两项显示 `-`。
 
 ```text
 <VortexROS> display interface brief
-Interface               PHY    Proto   InUti  OutUti  CRC    Type      MTU
-Ethernet0               up     up       0.0%    0.0%   --    DPDK      1500
-Ethernet1               up     up       0.0%    0.0%   --    DPDK      1500
+PHY: Physical
+*down: administratively down
+^down: standby down
+(s): spoofing
+InUti, OutUti: 300-second average bandwidth utilization
+MaxSize: L2 maximum frame length or L3 IP MTU, in bytes
+-: unavailable or not applicable
+
+Interface               PHY    Proto   InUti  OutUti  InErrors  OutErrors  MaxSize
+2.5GE0/0/1              up     up          -       -         0          0     1500
+2.5GE0/0/2              up     up          -       -         0          0     1500
+2.5GE0/0/3              up     up          -       -         0          0     1500
+2.5GE0/0/4              up     up          -       -         0          0     1500
+2.5GE0/0/4.123          up     up          -       -         -          -     1500
+```
+
+用 `display dataplane interface mapping` 查看 `Backend`，用 `display dataplane interfaces topological` 核对 `Active` 和 `Driver`。
+
+以下节选显示同一台虚拟机上 `2.5GE0/0/1` 的卸载能力。`Supported` 表示是否支持，`Control` 表示控制方式，`Active` 表示当前是否启用。例如，`RX TCP LRO` 的 `Control` 为 `prohibited`，`Active` 为 `no`。
+
+```text
+<VortexROS> display interface hardware offload
+Interface: 2.5GE0/0/1
+
+--------------------------------------------------------
+Offload                 Supported   Control       Active
+--------------------------------------------------------
+RX VLAN Strip           yes         driver        no
+RX UDP Checksum         yes         online        yes
+RX TCP Checksum         yes         online        yes
+RX TCP LRO              yes         prohibited    no
+RX VLAN Filter          yes         driver        no
+RX Scatter              yes         online        yes
+TX VLAN Insert          yes         driver        no
+TX UDP Checksum         yes         online        yes
+TX TCP Checksum         yes         online        yes
+TX TCP Segmentation     yes         online        yes
+TX Multi-Segment        yes         online        yes
+Software GSO            yes         online        yes
+--------------------------------------------------------
 ```
 
 (physical-link-mode)=
@@ -140,7 +179,7 @@ Ethernet1               up     up       0.0%    0.0%   --    DPDK      1500
 接口视图下使用 `speed`、`duplex` 和 `negotiation auto` 配置链路模式。先用各命令的 `?` 查看选项，再根据两端网卡与驱动能力选择参数。关闭自协商时，同时指定速率和双工。下面以支持固定 10 Gbit/s 全双工的链路为例，两端设置相同的速率和双工。
 
 ```vortexros-config
-interface Ethernet0
+interface 10GE0/0/1
  speed 10000
  duplex full
  undo negotiation auto
@@ -150,8 +189,8 @@ return
 
 | 端口归属 | 生效步骤 | 查询 |
 | --- | --- | --- |
-| Linux | 执行 `commit`，检查实际链路状态 | `display interface Ethernet0` |
-| DPDK | 执行 `commit` 和 `save`，在维护窗口执行 `reset dataplane`。重置期间转发会中断 | `display dataplane interfaces` |
+| Linux | 执行 `commit`，检查实际链路状态 | `display interface 10GE0/0/1` |
+| DPDK | 执行 `commit` 和 `save`，在维护窗口重启设备。重启期间转发中断 | `display dataplane interfaces` |
 
 执行 `negotiation auto` 恢复自协商。执行 `undo speed` 和 `undo duplex` 撤销固定值，然后按端口归属应用配置。
 
@@ -166,7 +205,7 @@ return
 
 ### PHY 失配告警
 
-在使用 DPDK 的双 Virtio 口设备上，Ethernet0 配置关闭自协商，接通后设备仍报告开启。Ethernet1 则读回一致。下面是该场景的实际回显。
+在使用 DPDK 的双 Virtio 口设备上，GE0/0/1 配置关闭自协商，接通后设备仍报告开启。GE0/0/2 则读回一致。下面是该场景的实际回显。
 
 ```text
 <VortexROS> display dataplane interfaces
@@ -193,11 +232,11 @@ Dataplane interfaces
 
 卸载选项依网卡和活动驱动而异。调整 MTU、端口模式和硬件卸载前先核对对端及当前管理链路。
 
-迁移旧 CFG 时，把 `interface user-defined` 开头的旧物理口配置改为普通 `interface` 配置。先确认相应物理口已可见，再加载配置。端口交还 Linux 后，按实际归属核对 PHY 设置。DPDK 激活失败回退后，用 `display dataplane interfaces` 核对旧端口与驱动是否恢复，并复测业务。
+将端口交还 Linux 后，核对驱动、网卡名、地址和管理回程。
 
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-03-interfaces-l2-physical-interfaces">配置准备</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-03-interfaces-l2-physical-interfaces">验证配置</a></p>
 
-匹配配置、实际能力、GSO 关闭/恢复及双栈 GRE 实测见[卸载生命周期案例](hardware-offload/cases/gso-lifecycle.md)。本页的 9000 MTU 是通用配置示例，下方 1500 简表来自已接管基线，不是该示例的配置后回显。
+[关闭和恢复 GSO](hardware-offload/cases/gso-lifecycle.md)介绍如何在双栈 GRE 链路上核对分段卸载与业务收发。

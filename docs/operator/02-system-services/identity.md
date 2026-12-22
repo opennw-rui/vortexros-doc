@@ -60,19 +60,23 @@ display version
 <span id="observed"></span>
 
 (closeout-result-operator-02-system-services-identity)=
-### 首启时的设备名称回显
+### 核对设备名称
 
-空盘安装后默认设备名称为 VortexROS。用 `System name` 核对设备名称。另用 `display startup` 核对本次运行的具体系统镜像。
+`display version` 的 `Device` 部分列出 `System Name`。按上例改名后，应显示 `EDGE-01`。以下节选来自使用默认名称的虚拟机。用 `display startup` 核对本次启动的镜像。
 
 ```text
-<VortexROS> display version
-VortexROS software, Version 0.1.0-dev
+<VortexROS> display version verbose
+VortexROS Software
 Copyright (C) 2026 VortexROS Project. All rights reserved.
 
-System
-  System name         : VortexROS
-  Kernel              : Linux 7.3.6 x86_64
-  Architecture        : amd64
+Software
+  Product Version      : 0.1.0-dev
+  Release Channel      : Development
+  FRR Version          : v10.7.1-0.1.0-dev
+  VPP Version          : v26.10-0.1.0-dev
+
+Device
+  System Name          : VortexROS
 ```
 
 <span id="precautions"></span>

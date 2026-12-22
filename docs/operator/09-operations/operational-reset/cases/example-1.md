@@ -8,16 +8,16 @@ nav_title: 恢复 BGP 并核对邻居和业务
 
 ![R1与R2直连并发布业务环回](example-1.svg)
 
-先使用独立 Console 管理，确保重启服务不会失去唯一的操作入口。两端由Ethernet0直连，BGP发布各自的业务LoopBack0。恢复命令会中断对应服务，维护前确认当前配置已保存。
+先使用独立 Console 管理，确保重启服务不会失去唯一的操作入口。两端由GE0/0/1直连，BGP发布各自的业务LoopBack0。恢复命令会中断对应服务，维护前确认当前配置已保存。
 
-## 完整基线配置
+## 初始配置
 
 分别在系统视图录入以下配置并提交。
 
 **R1**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
 interface LoopBack 0
@@ -36,7 +36,7 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
 #
 interface LoopBack 0
@@ -56,8 +56,6 @@ return
 
 
 ## 操作与实测结果
-
-以下是上述配置在当前版本上重新采集的稳定状态。CLI 节选只去除命令回显和提示符，动态计数、计时和会话编号以实际设备为准。
 
 ### 操作前
 

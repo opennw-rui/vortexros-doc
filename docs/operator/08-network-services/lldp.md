@@ -38,20 +38,20 @@ LLDP 发现直连设备与端口，可查询本端和邻居信息。
 
 ```vortexros-cli
 display lldp neighbor brief
-display lldp neighbor interface Ethernet0
+display lldp neighbor interface GE0/0/1
 ```
 
-检查本地 Ethernet0 对应的远端设备和端口，等待下一个通告周期后复查变更。
+检查本地 GE0/0/1 对应的远端设备和端口，等待下一个通告周期后复查变更。
 
 <span id="observed"></span>
-
-实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。
 
 (recorded-result-08-network-services-lldp)=
 (lab-result-operator-08-network-services-lldp)=
 ### 两台设备交换邻居信息的实测回显
 
 三节点测试中，两台设备经两条独立链路发送 LLDP。P1 实测回显节选如下。通过 Local Intf 和 Neighbor Intf 核对每条链路的实际接线。
+
+本页实测节选保留旧版端口名。
 
 ```text
 <P1> display lldp neighbor brief

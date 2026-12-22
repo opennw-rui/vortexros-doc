@@ -17,11 +17,11 @@ WireGuard 用于在站点或终端之间建立加密三层连接。可按对端�
 (section-operator-06-tunnels-wireguard-2)=
 ## 工作原理
 
-公钥标识对端，Allowed IPs 约束哪些内层地址允许与该对端关联。外层端点和底层路由负责送达加密 UDP。最近握手、有效内层地址和实际转发需要分别确认。
+公钥标识对端，Allowed IPs 约束哪些内层地址允许与该对端关联。外层端点和底层路由负责送达加密 UDP。
 
 隧道用本机私钥标识自己，按对端公钥分别建立会话。目的地址属于多个允许前缀时，使用最长的匹配前缀选择 peer。显式配置外层源地址时，该地址须属于指定的底层路由表。
 
-PHY up 要求 profile 和密钥就绪且隧道已启用，Protocol up 还需要有效的内层地址。检查单个 peer 是否已经握手时，查看其握手时间及收发计数。
+隧道已启用且 WireGuard Profile 和密钥就绪时，`PHY` 可显示 `up`。协议状态还取决于内层地址。`display wireguard peer` 显示对端配置，未提供最近握手时间或每个对端的收发计数。
 
 <span id="examples"></span>
 
@@ -31,9 +31,7 @@ PHY up 要求 profile 和密钥就绪且隧道已启用，Protocol up 还需要�
 (case-conditions-06-tunnels-wireguard)=
 ### 配置条件
 
-交换公钥，规划内层地址、外层路由及监听 UDP 端口。准备每端独立生成的私钥。
-
-交换两端公钥，规划底层 VPN、业务前缀及 UDP 端口。配置备份可能含有密钥，按凭据保护。
+两端分别生成私钥，只交换公钥。提前规划内层地址、业务前缀、底层 VPN、外层路由及 UDP 端口。配置备份可能含有密钥，按凭据保护。
 
 [查看配置案例](/examples/06-tunnels-wireguard.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
@@ -44,11 +42,12 @@ PHY up 要求 profile 和密钥就绪且隧道已启用，Protocol up 还需要�
 
 ```vortexros-cli
 display wireguard interface
+display wireguard peer
 display interface Tunnel 10
 display ip routing-table
 ```
 
-确认对端握手、收发计数和业务路径。分别验证隧道地址与远端业务网段。
+先用 `Profile` 核对隧道绑定的配置，再按 `Peer` 核对 `Destination` 和 `Allowed-IP`。分别探测隧道地址和远端业务网段，对照探测前后 Tunnel10 的 `Input`、`Output` 计数。
 
 <span id="observed"></span>
 
@@ -62,7 +61,7 @@ display ip routing-table
 (section-operator-06-tunnels-wireguard-4)=
 ## 注意事项
 
-仅交换公钥。若响应侧没有固定的 peer 目的地址，应配置固定监听端口。自动源的路径变化后复查握手时间。
+响应侧没有固定的对端目的地址时，应配置固定监听端口。自动选源的路径变化后，重新检查底层路由和双向连通性。
 
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#principles">功能特性</a></p>

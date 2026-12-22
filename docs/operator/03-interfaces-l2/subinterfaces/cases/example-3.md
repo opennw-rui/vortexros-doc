@@ -8,9 +8,9 @@ nav_title: 灵活 QinQ 二层接入与不匹配流量
 
 ![终端 A、R1 和终端 B 的设备互联](example-3.svg)
 
-终端 A 接 R1 Ethernet0，终端 B 接 R1 Ethernet1。R1 已完成数据面激活；两端使用支持 802.1Q 的 Linux 网卡，下文均记为 Ethernet0。对照标签层次创建终端子接口，不要把 R1 的业务子接口号当作线上标签的唯一依据。
+终端 A 接 R1 GE0/0/1，终端 B 接 R1 GE0/0/2。R1 的两个业务口均由 VPP 管理；两端使用支持 802.1Q 的 Linux 网卡，下文均记为 `Ethernet0`。对照标签层次创建终端子接口，不要把 R1 的业务子接口号当作线上标签的唯一依据。
 
-Ethernet0.200按外层200、内层20–29匹配，rewrite pop none保留原标签。Ethernet1作为BD20的普通成员承接原双标签帧，终端B按同样标签收发。内层30不应进入该子接口。
+GE0/0/1.200按外层200、内层20–29匹配，rewrite pop none保留原标签。GE0/0/2作为BD20的普通成员承接原双标签帧，终端B按同样标签收发。内层30不应进入该子接口。
 
 ## 完整配置
 
@@ -20,12 +20,12 @@ Ethernet0.200按外层200、内层20–29匹配，rewrite pop none保留原标�
 enable switch
 bridge-domain 20
 #
-interface Ethernet0.200 mode l2
+interface GE0/0/1.200 mode l2
  encapsulation qinq vid 200 ce-vid 20 to 29
  rewrite pop none
  bridge-domain 20
 #
-interface Ethernet1
+interface GE0/0/2
  bridge-domain 20
 #
 return
@@ -67,10 +67,13 @@ sudo ip addr add 203.0.113.22/24 dev Ethernet0.30
 
 ## Display 实测结果
 
-以下为上述配置在当前版本上的实际回显，端口与地址保持一致。
+以下接口详情保留旧版格式。当前三层接口的 MTU 以字节为单位，见 `The Maximum Transmit Unit`。
+
+```vortexros-cli
+display interface GE0/0/1.200
+```
 
 ```text
-<VortexROS> display interface Ethernet0.200
 Ethernet0.200 current state : UP
 Line protocol current state : UP
 Description:

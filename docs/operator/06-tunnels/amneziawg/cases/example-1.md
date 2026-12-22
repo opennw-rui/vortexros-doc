@@ -8,7 +8,7 @@ nav_title: 双端 AmneziaWG 2.0 参数与业务前缀
 
 ![R1、R2 的物理链路与加密隧道](example-1.svg)
 
-R1 Ethernet0 为 192.0.2.1/24，R2 Ethernet0 为 192.0.2.2/24。两端以 UDP/51820 建立 Tunnel10，隧道内为 10.44.0.0/30、2001:db8:44::/64。各自的 LoopBack0 模拟远端业务，额外使用静态路由指向隧道。先完成数据面激活及底层连通，再配置加密隧道。
+R1 GE0/0/1 为 192.0.2.1/24，R2 GE0/0/1 为 192.0.2.2/24。两端以 UDP/51820 建立 Tunnel10，隧道内为 10.44.0.0/30、2001:db8:44::/64。各自的 LoopBack0 模拟远端业务，额外使用静态路由指向隧道。先完成数据面激活及底层连通，再配置加密隧道。
 
 ## 准备密钥
 
@@ -29,7 +29,7 @@ wg pubkey < private.key > public.key
 **R1**
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
 interface LoopBack0
@@ -77,7 +77,7 @@ return
 **R2**
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
 #
 interface LoopBack0

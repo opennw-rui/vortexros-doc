@@ -36,6 +36,8 @@ EVPN Type-3 让同一 VNI 的 VTEP 发现彼此。Type-2 通告客户 MAC，携�
 (case-verification-06-tunnels-vxlan-evpn)=
 ### 通用验证
 
+本页实测节选保留旧版端口名。
+
 ```vortexros-cli
 display bgp evpn peer
 display bgp evpn all routing-table mac-route
@@ -58,8 +60,6 @@ display bgp evpn all routing-table statistics
 预期第一条显示具有该目的的各个 RD，第二条只显示 RD `65000:301`。统计按路由类型计数。VNI 表的 `Local L2 VNI` 列表示本地二层 VNI 的活动状态。用 `display vxlan tunnel`、MAC 表和双端探测检查实际转发。
 
 <span id="observed"></span>
-
-实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。
 
 (recorded-result-06-tunnels-vxlan-evpn)=
 ### 运行查询实测节选
@@ -94,7 +94,7 @@ BGP local router ID : 10.255.0.1
 (section-operator-06-tunnels-vxlan-evpn-4)=
 ### 动态 VXLAN 隧道和实际 MAC 学习
 
-示例设备的同一拓扑中，从 10.255.0.1 到 10.255.0.3 的两条二层动态隧道均为 up。下方 MAC 表记录了 Ethernet6 在 BD 101 和 BD 102 中的本地学习结果。
+示例设备的同一拓扑中，从 10.255.0.1 到 10.255.0.3 的两条二层动态隧道均为 up。下方 MAC 表记录了 GE0/0/7 在 BD 101 和 BD 102 中的本地学习结果。
 
 ```text
 <VortexROS> display vxlan tunnel

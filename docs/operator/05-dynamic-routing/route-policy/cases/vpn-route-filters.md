@@ -4,7 +4,7 @@
 
 ![双路由器的 VPNv4 与 VPNv6 查询拓扑](vpn-route-filters.svg)
 
-R1 与 R2 通过 Ethernet0 建立 MP-BGP，分别使用 AS 65022、65023。两端 BLUE 使用不同 RD，共用导入/导出 RT 65000:1。R2 的两个 LoopBack 同时配置 IPv4、IPv6，第一个发布前缀携带 65023:10，另一个携带 65023:20。
+R1 与 R2 通过 GE0/0/1 建立 MP-BGP，分别使用 AS 65022、65023。两端 BLUE 使用不同 RD，共用导入/导出 RT 65000:1。R2 的两个 LoopBack 同时配置 IPv4、IPv6，第一个发布前缀携带 65023:10，另一个携带 65023:20。
 
 本案例验证 VPN 路由交换和查询：`all` 查看全局 VPN RIB，`vpn-instance BLUE` 查看该实例单播 RIB，不能互换。业务跨骨干转发还需要相应隧道与标签配置，见 [MPLS L3VPN](/operator/10-mpls-l3vpn/l3vpn.md)；本案例不以查询表中有路由代替转发验证。
 
@@ -35,7 +35,7 @@ ip vpn-instance BLUE
   vpn-target 65000:1 import-extcommunity
  #
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.1 255.255.255.0
 #
 bgp 65022
@@ -75,17 +75,17 @@ ip vpn-instance BLUE
   vpn-target 65000:1 import-extcommunity
  #
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.254 255.255.255.0
 #
 interface LoopBack240
- ip binding vpn-instance BLUE
+ ip bind vpn BLUE
  ip address 198.51.101.11 255.255.255.255
  ipv6 enable
  ipv6 address 2001:db8:251::11 128
 #
 interface LoopBack239
- ip binding vpn-instance BLUE
+ ip bind vpn BLUE
  ip address 198.51.101.12 255.255.255.255
  ipv6 enable
  ipv6 address 2001:db8:251::12 128

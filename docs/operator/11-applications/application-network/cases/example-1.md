@@ -39,9 +39,9 @@ sudo docker rm box-a box-b
 sudo docker network rm example-net
 ```
 
-## 当前版本实测回显
+## 实测回显
 
-以下是本案例在当前版本上的实际输出。Docker 使用原生命令查询，不提供 `display application` 命令。
+在 Linux 终端用 Docker 命令检查容器及网络。
 
 ```text
 $ docker network inspect --format '{{.Internal}} {{.EnableIPv6}}' example-net

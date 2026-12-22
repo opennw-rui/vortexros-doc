@@ -34,7 +34,7 @@ nav_feature: true
 | forward | 入接口 | inbound 或 outbound |
 | Link ingress、egress | 对应入、出设备 | 无 |
 
-prerouting/postrouting 还需要支持 [Linux NAT](linux-nat.md) 的软件。使用 NOS 物理接口名时按设备的 Linux 端映射匹配。Linux 原生部署所用的设备名以当前 Linux 接口为准。VPN 匹配本机 Linux VRF 及其成员；forward 使用入接口所属 VPN。
+prerouting/postrouting 还需要支持 [Linux NAT](linux-nat.md) 的软件。默认按受管接口的当前映射匹配。直接填写 Linux 网卡名时须加 `linux`，见[接口与接口集](configuration.md)。VPN 匹配本机 Linux VRF 及其成员；forward 使用入接口所属 VPN。
 
 ## 规则顺序、限速与统计
 
@@ -69,4 +69,4 @@ Matched                               1               42
 
 ## 注意事项
 
-Link 可绑定到受管的 Linux 以太网及对应的 LCP TAP。TUN 和回环接口不承载以太网帧。没有可绑定接口时显示 `Unbound`。排查策略时结合 ingress 规则计数和接收端结果，AF_PACKET 抓包可能先于 ingress 策略收到副本。撤销 Link 规则与链尾丢弃后解除挂接。
+Link 默认只选择受管 Linux 以太网口和对应的 LCP TAP。未纳管的物理网卡不会因出现在拓扑清单中而自动加入。TUN 和回环接口不承载以太网帧。没有可绑定接口时显示 `Unbound`。排查策略时结合 ingress 规则计数和接收端结果，AF_PACKET 抓包可能先于 ingress 策略收到副本。撤销 Link 规则与链尾丢弃后解除挂接。

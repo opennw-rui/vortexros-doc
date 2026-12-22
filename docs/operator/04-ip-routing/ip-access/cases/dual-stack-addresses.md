@@ -8,7 +8,7 @@ nav_title: IPv4 主从地址与多个 IPv6 地址
 
 ![双栈终端经过 R1、R2](dual-stack-addresses.svg)
 
-两台设备均使用当前版本的 DPDK 三层接口。PC-A、PC-B 是独立 Linux 终端，只通过图中的设备互通。使用独立 Console 管理设备；终端网卡名按实际替换。
+两台设备均使用 DPDK 三层接口。PC-A、PC-B 是独立 Linux 终端，只通过图中的设备互通。使用独立 Console 管理设备；终端网卡名按实际替换。
 
 ## 完整基础配置
 
@@ -17,12 +17,12 @@ nav_title: IPv4 主从地址与多个 IPv6 地址
 **R1**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.1 24
  ipv6 enable
  ipv6 address 2001:db8:12::1 64
 #
-interface Ethernet 1
+interface GE0/0/2
  ip address 203.0.113.1 24
  ipv6 enable
  ipv6 address 2001:db8:101::1 64
@@ -36,12 +36,12 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.2 24
  ipv6 enable
  ipv6 address 2001:db8:12::2 64
 #
-interface Ethernet 1
+interface GE0/0/2
  ip address 198.51.100.1 24
  ipv6 enable
  ipv6 address 2001:db8:102::1 64
@@ -74,12 +74,12 @@ sudo ip -6 route replace default via 2001:db8:102::1
 
 ## 添加和查询附加地址
 
-两端 Ethernet0 已有主地址，再追加同一测试链路上的 IPv4 从地址和另一个 IPv6 地址。IPv6 不使用 `sub` 后缀。以下片段分别提交。
+两端 GE0/0/1 已有主地址，再追加同一测试链路上的 IPv4 从地址和另一个 IPv6 地址。IPv6 不使用 `sub` 后缀。以下片段分别提交。
 
 **R1**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.101 24 sub
  ipv6 enable
  ipv6 address 2001:db8:12::101 64
@@ -90,7 +90,7 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.102 24 sub
  ipv6 enable
  ipv6 address 2001:db8:12::102 64
@@ -98,9 +98,11 @@ interface Ethernet 0
 return
 ```
 
-用 `display interface Ethernet0` 核对两端接口的全部地址，再双向探测本例新增的地址。
+用 `display interface GE0/0/1` 核对两端接口的全部地址，再双向探测本例新增的地址。
 
 ## Display 与业务实测结果
+
+下方的 IPv6 接口简表为旧版格式。当前简表将各地址和前缀长度逐行列在所属接口下，见[多地址示例](../../ip-addresses.md)。
 
 下面是本例拓扑的查询和探测结果。IPv6 简表回显使用较早的列式布局，当前简表在接口行下逐个列出地址。邻居解析后，两端各发送三个探测请求。
 

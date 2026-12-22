@@ -10,12 +10,12 @@ IS-IS 的接口认证校验 Hello 报文，决定对端能否建立邻接。区�
 
 ## 拓扑与配置条件
 
-![R1 Ethernet2 连接 R2 Ethernet0](routing-authentication.svg)
+![R1 GE0/0/3 连接 R2 GE0/0/1](routing-authentication.svg)
 
 | 设备 | 互联端口 | 互联地址 | LoopBack190 |
 | --- | --- | --- | --- |
-| R1 | Ethernet2 | `198.19.199.1/30` | `198.19.199.11/32` |
-| R2 | Ethernet0 | `198.19.199.2/30` | `198.19.199.44/32` |
+| R1 | GE0/0/3 | `198.19.199.1/30` | `198.19.199.11/32` |
+| R2 | GE0/0/1 | `198.19.199.2/30` | `198.19.199.44/32` |
 
 ## 配置两端
 
@@ -32,7 +32,7 @@ interface LoopBack190
  ip address 198.19.199.11 255.255.255.255
  isis enable 89
 #
-interface Ethernet2
+interface GE0/0/3
  ip address 198.19.199.1 255.255.255.252
  isis enable 89
  isis circuit-type p2p
@@ -54,7 +54,7 @@ interface LoopBack190
  ip address 198.19.199.44 255.255.255.255
  isis enable 89
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.19.199.2 255.255.255.252
  isis enable 89
  isis circuit-type p2p
@@ -68,6 +68,8 @@ return
 ## 验证配置
 
 R1 使用 `display isis 89 peer` 确认邻接，再执行 `display ip routing-table 198.19.199.44`。实测表项如下。
+
+本例的历史回显中，`Ethernet2` 对应 `GE0/0/3`。
 
 ```text
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance

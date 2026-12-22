@@ -4,7 +4,7 @@
 
 ![路由、BFD 与双栈 VRRP 的状态日志](routing-bfd-vrrp.svg)
 
-R1 与 R2 的 Ethernet0 直连，同时建立 OSPF、OSPFv3、BFD 和双栈 VRRP，R1 优先级为 120，R2 为 100。两台设备各用独立控制台。本例通过关闭接口观察协议状态和日志。
+R1 与 R2 的 GE0/0/1 直连，同时建立 OSPF、OSPFv3、BFD 和双栈 VRRP，R1 优先级为 120，R2 为 100。两台设备各用独立控制台。本例通过关闭接口观察协议状态和日志。
 
 ## 完整配置与操作
 
@@ -17,7 +17,7 @@ ospf 1 router-id 192.0.2.1
 ospfv3 1 router-id 192.0.2.1
  area 0.0.0.0
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.1 24
  ipv6 enable
  ipv6 address 2001:db8:10::1 64
@@ -45,7 +45,7 @@ ospf 1 router-id 192.0.2.2
 ospfv3 1 router-id 192.0.2.2
  area 0.0.0.0
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.2 24
  ipv6 enable
  ipv6 address 2001:db8:10::2 64
@@ -62,7 +62,7 @@ interface Ethernet0
 #
 return
 ```
-分别提交。稳定后，在 R1 Ethernet0 执行 `shutdown` 并提交，查询 R2 接管；随后 R1 `undo shutdown` 并提交，查询邻接与主设备恢复。
+分别提交。稳定后，在 R1 GE0/0/1 执行 `shutdown` 并提交，查询 R2 接管；随后 R1 `undo shutdown` 并提交，查询邻接与主设备恢复。
 
 ## 实测结果
 
@@ -267,6 +267,8 @@ OSPF Process 1 with Router ID 192.0.2.1
    Dead timer due in 37.893s
    Neighbor is up for 2.103s
 ```
+
+下方的 OSPFv3 和 BFD 表格保留旧版格式。当前 OSPFv3 简表在 `Neighbor ID` 后显示 `State`。BFD 检测时间见 `display bfd session all` 的 `Detect(ms)`，控制报文收发数见 `display bfd statistics`。
 
 ```text
 <VortexROS> display ospfv3 peer

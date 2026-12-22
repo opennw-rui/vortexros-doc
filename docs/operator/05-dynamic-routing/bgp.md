@@ -23,6 +23,12 @@ BGP 按地址族建立路由交换，支持邻居组、策略和受支持的 VPN
 
 传输邻居和地址族各有作用。一个 IPv6 传输邻居可以同时承载普通 IPv6 和 VPNv6；撤销普通 IPv6 单播族时，仍供 VPNv6 使用的共同邻居定义与该族路由保留。保存并加载配置后，也不会因为传输地址为 IPv6 就重新创建已经撤销的普通单播族。相应地址族的策略、接收副本与其他属性分别配置，不互相替代。
 
+### eBGP 策略与路由聚合
+
+在 BGP 实例视图执行 `ebgp-requires-policy` 后，eBGP 路由的接收和发布需要相应方向的显式策略。先检查各邻居的导入和导出策略，避免启用时撤销现有路由。`undo ebgp-requires-policy` 恢复默认设置。
+
+聚合路由使用 `as-set` 前，先在所属实例中配置 `allow-as-set`。该开关影响实例内的全部邻居和地址族。停用时先移除聚合中的 `as-set`，再执行 `undo allow-as-set`。公网实例在 BGP 视图配置，具名 VPN 在对应 VPN 地址族视图配置。
+
 ### 团体属性的通告
 
 团体属性由路由策略赋值，邻居的通告开关决定向对端发送哪些类别。开关按地址族配置，可用于邻居或邻居组；成员可以覆盖所属组的设置。
@@ -133,23 +139,7 @@ display bgp vpnv4 vpn-instance BLUE routing-table
 display bgp tcp-protection verbose
 ```
 
-默认TCP保护只接受已经配置的BGP邻居源地址。需要关闭时：
-
-```text
-bgp 64512
- undo default tcp-protected
-```
-
-精确删除邻居或单项参数：
-
-```text
-bgp 64512
- undo peer 10.0.0.2 route-policy RP-IN import
- undo peer 10.0.0.2 description
- undo peer 10.0.0.2
-undo bgp 64512
-commit
-```
+默认 TCP 保护只允许已配置的邻居源地址接入。用 `display bgp tcp-protection verbose` 检查允许的地址。要查看邻居发来的原始路由，先在对应地址族为该邻居配置 `keep-all-routes`。
 
 <span id="observed"></span>
 
@@ -328,7 +318,7 @@ bgp 65202
 
 在单播地址族的 `aggregate` 命令中，`suppress-policy` 选择不向邻居通告的明细，`attribute-policy` 设置聚合路由的属性。被抑制的明细仍可在本机用于转发。需要抑制所有明细时使用 `detail-suppressed`，两种抑制方式只能选一种。
 
-实测拓扑中，R1 Ethernet0 与 R2 Ethernet0 建立 EBGP。R1 通告 `192.0.2.0/24` 和两个本地的 /32 前缀。设置以下配置后，R2 只收到聚合与未命中抑制策略的明细。
+实测拓扑中，R1 GE0/0/1 与 R2 GE0/0/1 建立 EBGP。R1 通告 `192.0.2.0/24` 和两个本地的 /32 前缀。设置以下配置后，R2 只收到聚合与未命中抑制策略的明细。
 
 ```text
 ip ip-prefix COMPONENT4 index 10 permit 192.0.2.1 32
@@ -564,7 +554,9 @@ bgp 65201
 
 用 `display ip routing-table` 的 `Pre` 列和 `display ipv6 routing-table <目的地址>` 的 `Preference` 字段验证。执行 `undo preference` 恢复当前地址族的默认值。BGP 路径之间的优选继续按各项路径属性比较。
 
-以下为已学习的 IPv4 EBGP 和 IBGP 路由实测节选。两个前缀分别通过 Ethernet0 和 Ethernet1 学到。
+以下为已学习的 IPv4 EBGP 和 IBGP 路由实测节选。两个前缀分别通过 GE0/0/1 和 GE0/0/2 学到。
+
+本页实测节选保留旧版端口名。
 
 ```text
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
@@ -617,31 +609,13 @@ bgp 65201
 (section-operator-05-dynamic-routing-bgp-6)=
 ### 验证与撤销
 
-```vortexros-cli
-display bgp peer
-display bgp routing-table
-display bgp routing-table peer 10.0.0.2 received-routes
-display bgp vpnv4 vpn-instance BLUE routing-table
-display bgp tcp-protection verbose
-```
+按{ref}`邻居和路由查询步骤 <section-operator-05-dynamic-routing-bgp-4>`检查会话和收发的前缀。按需选择以下一项，提交后再核对结果。
 
-默认TCP保护只接受已经配置的BGP邻居源地址。需要关闭时：
+- 取消入方向策略绑定时，在原配置视图执行 `undo peer 10.0.0.2 route-policy RP-IN import`。
+- 只删除描述时，在 BGP 视图执行 `undo peer 10.0.0.2 description`。
+- 删除整个邻居时，在 BGP 视图执行 `undo peer 10.0.0.2`。该邻居的会话将中断。
 
-```text
-bgp 64512
- undo default tcp-protected
-```
-
-精确删除邻居或单项参数：
-
-```text
-bgp 64512
- undo peer 10.0.0.2 route-policy RP-IN import
- undo peer 10.0.0.2 description
- undo peer 10.0.0.2
-undo bgp 64512
-commit
-```
+在 BGP 视图执行 `undo default tcp-protected` 会关闭监听端口的邻居源地址限制。删除单个邻居无需关闭此保护。
 
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-05-dynamic-routing-bgp">配置准备</a></p>

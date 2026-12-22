@@ -22,6 +22,7 @@ display traffic policy
 display traffic classifier user-defined WEB-CLASS
 display traffic behavior user-defined WEB-BEHAVIOR
 display traffic policy user-defined WEB-POLICY
+display traffic-policy applied-record
 display current-configuration configuration interface
 ```
 
@@ -37,4 +38,4 @@ display current-configuration configuration interface
 
 ## 注意事项
 
-当前公开 CLI 没有独立的通用 `display traffic statistics` 命令。VPN 重定向的部分运行计数随行为查询显示，不要引用 VPP 内部命令作为产品 CLI。计数与业务状态以实际读取为准。
+在 `display traffic-policy applied-record` 中，`Applied To` 和 `Direction` 给出接口和方向。`Applied` 表示策略已挂载，`Not applied` 表示尚未挂载，`Unsupported` 表示该位置不支持。`Matched Packets` 为 `Unknown` 时，设备未读到可靠计数，不能据此判断流量未命中。

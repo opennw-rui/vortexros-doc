@@ -1,6 +1,8 @@
 # VortexROS 用户手册
 
-本手册的配置命令以 VortexROS `v0.1.0-dev` 开发分支为准。实测回显保留采样镜像的格式。使用 RC2 r8 等已签名镜像时，先用 `display version` 和命令的 `?` 核对实际支持的写法。升级前按[目标镜像检查](installation/software-upgrade.md)验证启动配置。
+本手册适用于 VortexROS `v0.1.0-dev`。首次安装使用 ISO，已安装的设备使用签名升级包。升级前请[核对启动配置](installation/software-upgrade.md)。
+
+示例用 `GE0/0/1`、`GE0/0/2` 表示设备的前两个端口。用 `display dataplane interface mapping` 核对本机接口名，按接线替换。早期回显中的 `Ethernet0`、`Ethernet1` 依次对应示例中的这两个端口。Linux 终端命令使用终端自身的网卡名。
 
 ## 开始使用
 

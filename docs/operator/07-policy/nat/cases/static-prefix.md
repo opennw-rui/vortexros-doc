@@ -17,10 +17,10 @@ R1 使用已安装当前版本的 DPDK 三层业务接口。PC-A、PC-B 是两�
 **R1**：按 CFG 缩进及 `#` 录入配置，在系统视图执行 `commit`，验证后再 `save`。
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.51.100.1 255.255.255.0
 #
 nat-policy name INTERNET
@@ -30,7 +30,7 @@ nat-policy name INTERNET
   source address 192.0.2.0/24
   action static-nat 203.0.114.0/24
 #
-interface Ethernet1
+interface GE0/0/2
  nat-policy INTERNET outbound
 #
 return
@@ -57,7 +57,7 @@ sudo ip route replace 203.0.114.0/24 via 198.51.100.1
 
 ## Display 与业务实测结果
 
-以下为上述配置在当前版本上的实际采样。动态端口、计数和剩余时间会变化；静态 NAT 和 No-NAT 不要求活动转换会话。
+以下是本例的历史回显。静态 NAT 和 No-NAT 不要求存在活动转换会话。
 
 **PC-B 报文节选**
 

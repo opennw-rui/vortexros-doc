@@ -6,8 +6,8 @@ R1 已向 R2 通告一条明细，另有一条本机静态缺省。使用不同�
 
 | 设备与接口 | IPv4 地址 | 用途 |
 | --- | --- | --- |
-| R1 Ethernet1 | `198.18.226.1/24` | OSPF 邻接 |
-| R2 Ethernet1 | `198.18.226.2/24` | OSPF 邻接 |
+| R1 GE0/0/2 | `198.18.226.1/24` | OSPF 邻接 |
+| R2 GE0/0/2 | `198.18.226.2/24` | OSPF 邻接 |
 | R1 LoopBack225 | `192.0.2.226/32` | 通过缺省路由探测 |
 | R1 LoopBack226 | `203.0.113.226/32` | 独立通告的明细 |
 
@@ -32,7 +32,7 @@ ospf 1 router-id 244.0.226.1
  import-route direct route-policy OF4REDIST
  default-route-advertise route-policy OF4CANDIDATE
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.226.1 255.255.255.0
  ospf enable 1 area 0
  ospf network-type p2p
@@ -54,7 +54,7 @@ R2 配置同一区域的点到点邻接。
 ```vortexros-config
 ospf 1 router-id 244.0.226.2
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.226.2 255.255.255.0
  ospf enable 1 area 0
  ospf network-type p2p
@@ -85,6 +85,8 @@ ip ip-prefix OF4CANDIDATE index 10 permit 0.0.0.0 0
 ```
 
 在 R2 查询缺省。实测开销为 106，`D` 表示路由已下发到转发面。
+
+本例的历史回显中，`Ethernet1` 对应 `GE0/0/2`。
 
 ```text
 <VortexROS> display ip routing-table 0.0.0.0 0

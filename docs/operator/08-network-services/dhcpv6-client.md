@@ -50,7 +50,7 @@ DHCPv6 客户端可请求 IPv6 地址或可委派前缀。前缀委派用于给�
 ### 通用验证
 
 ```vortexros-cli
-display dhcpv6 client interface Ethernet 1
+display dhcpv6 client interface GE0/0/2
 display dhcpv6 client prefix name CPE-PREFIX
 display ipv6 interface brief
 ```
@@ -64,10 +64,13 @@ display ipv6 interface brief
 (recorded-result-08-network-services-dhcpv6-client)=
 ### 已获得租约的实测回显
 
-测试客户端的 Ethernet1 取得地址后，查询在同一行显示 `running` 和实际租约地址。请核对地址确实落在服务端地址池内。
+测试客户端的 GE0/0/2 取得地址后，查询在同一行显示 `running` 和实际租约地址。请核对地址确实落在服务端地址池内。
+
+```vortexros-cli
+display dhcpv6 client interface GE0/0/2
+```
 
 ```text
-<VortexROS> display dhcpv6 client interface Ethernet1
 
 Ethernet1  IPv6            client                default       running  2001:db8:82::57/128  -
 ```

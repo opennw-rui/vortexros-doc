@@ -8,7 +8,7 @@ nav_title: Hybrid 接口的带标签与无标签业务
 
 ![终端 A、R1 和终端 B 的设备互联](hybrid.svg)
 
-终端 A 接 R1 Ethernet0，终端 B 接 R1 Ethernet1。R1 已完成数据面激活；两端使用支持 802.1Q 的 Linux 网卡，下文均记为 Ethernet0。对照标签层次创建终端子接口，不要把 R1 的业务子接口号当作线上标签的唯一依据。
+终端 A 接 R1 GE0/0/1，终端 B 接 R1 GE0/0/2。R1 已完成数据面激活；两端使用支持 802.1Q 的 Linux 网卡，下文均记为 `Ethernet0`。对照标签层次创建终端子接口，不要把 R1 的业务子接口号当作线上标签的唯一依据。
 
 终端 A 的无标签流量属于 VLAN681，终端 B 的无标签流量属于 VLAN682；另一侧对应业务使用带标签子接口。VLAN681 与 VLAN682 分别保持独立。
 
@@ -20,7 +20,7 @@ nav_title: Hybrid 接口的带标签与无标签业务
 enable switch
 vlan batch 681 682
 #
-interface Ethernet0
+interface GE0/0/1
  portswitch
  port link-type hybrid
  undo port hybrid untagged vlan 1
@@ -28,7 +28,7 @@ interface Ethernet0
  port hybrid untagged vlan 681
  port hybrid tagged vlan 682
 #
-interface Ethernet1
+interface GE0/0/2
  portswitch
  port link-type hybrid
  undo port hybrid untagged vlan 1
@@ -61,7 +61,7 @@ sudo ip addr add 192.0.2.22/24 dev Ethernet0.681
 
 ## Display 实测结果
 
-以下为上述配置在当前版本上的实际回显，端口与地址保持一致。
+下方的 VLAN 表保留旧版格式。当前 `display vlan` 用 `Statistics` 表示是否启用流量统计，端口和标签方式见 `Ports`。
 
 ```text
 <VortexROS> display vlan 681

@@ -16,8 +16,8 @@ IS-IS 流量工程扩展在链路状态报文中携带链路参数。设备把�
 
 | 设备 | 互联接口 | 互联地址 | LoopBack188 | Prefix SID |
 | --- | --- | --- | --- | --- |
-| R1 | Ethernet2 | `198.19.188.1/30` | `198.19.188.11/32` | `16101` |
-| R2 | Ethernet0 | `198.19.188.2/30` | `198.19.188.44/32` | `16104` |
+| R1 | GE0/0/3 | `198.19.188.1/30` | `198.19.188.11/32` | `16101` |
+| R2 | GE0/0/1 | `198.19.188.2/30` | `198.19.188.44/32` | `16104` |
 
 ## 配置两端
 
@@ -40,7 +40,7 @@ interface LoopBack188
  isis enable 88
  isis prefix-sid index 101 no-php
 #
-interface Ethernet2
+interface GE0/0/3
  ip address 198.19.188.1 255.255.255.252
  isis enable 88
  isis circuit-type p2p
@@ -69,7 +69,7 @@ interface LoopBack188
  isis enable 88
  isis prefix-sid index 104 no-php
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.19.188.2 255.255.255.252
  isis enable 88
  isis circuit-type p2p

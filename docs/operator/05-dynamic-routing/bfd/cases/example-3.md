@@ -13,7 +13,7 @@ nav_title: 直连双端独立 BFD 会话
 
 确保两端已经具有可用的三层路径。按链路条件确定计时及检测次数。
 
-两个 Ethernet0 位于 192.0.2.0/24。两端本地地址和对端地址互换，检测间隔 300 ms、倍数 3。
+两个 GE0/0/1 位于 192.0.2.0/24。两端本地地址和对端地址互换，检测间隔 300 ms、倍数 3。
 
 ## 配置步骤
 
@@ -22,12 +22,12 @@ nav_title: 直连双端独立 BFD 会话
 **R1**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
 bfd
 #
-bfd TO-R2 bind peer-ip 192.0.2.2 source-ip 192.0.2.1 interface Ethernet 0
+bfd TO-R2 bind peer-ip 192.0.2.2 source-ip 192.0.2.1 interface GE0/0/1
  min-tx-interval 300
  min-rx-interval 300
  log-session-changes
@@ -38,12 +38,12 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
 #
 bfd
 #
-bfd TO-R1 bind peer-ip 192.0.2.1 source-ip 192.0.2.2 interface Ethernet 0
+bfd TO-R1 bind peer-ip 192.0.2.1 source-ip 192.0.2.2 interface GE0/0/1
  min-tx-interval 300
  min-rx-interval 300
  log-session-changes
@@ -62,17 +62,19 @@ display bfd statistics
 
 ## 对应配置的实测结果
 
-以下节选对应上面两台设备的配置，使用 VortexROS 0.1.0-dev（当前版本）。地址与端口未作替换；时间、计数和动态学习结果会随实际环境变化。
+以下为两台设备的查询节选。
+
+`display bfd session all` 列出收发间隔和检测时间，`display bfd statistics` 列出控制报文收发数。
 
 **R1**
 
 ```text
 <VortexROS> display bfd session all
 BFD Session Brief Information
------------------------------------------------------------------------------------
-Name     Peer       Local       Remote      VPN      Interface  Mode        State
-TO-R2    192.0.2.2  3588868387  3588868387  default  Ethernet0  Single-hop  Up
------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------
+Name     Peer       Local       Remote      VPN      Interface  Mode        Tx(ms)    Rx(ms)    Detect(ms)  State
+TO-R2    192.0.2.2  1958002747  3020518279  default  GE0/0/1    Single-hop  300       300       900         Up
+-----------------------------------------------------------------------------------------------------------------
 Total session(s): 1
 ```
 
@@ -81,10 +83,10 @@ Total session(s): 1
 ```text
 <VortexROS> display bfd statistics
 BFD Session Statistic Information
---------------------------------------------------------------------------------
-Peer             State       Detect(ms)  Rx(ms)  Tx(ms)  Multiplier
-192.0.2.2        Up          900         300     300     3
---------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------
+Name     Peer       Local       Source     VPN      Interface  Mode        Control Tx  Control Rx
+TO-R2    192.0.2.2  1958002747  192.0.2.1  default  GE0/0/1    Single-hop          39          39
+-------------------------------------------------------------------------------------------------
 Total session(s): 1
 ```
 
@@ -93,10 +95,10 @@ Total session(s): 1
 ```text
 <VortexROS> display bfd session all
 BFD Session Brief Information
------------------------------------------------------------------------------------
-Name     Peer       Local       Remote      VPN      Interface  Mode        State
-TO-R1    192.0.2.1  3588868387  3588868387  default  Ethernet0  Single-hop  Up
------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------
+Name     Peer       Local       Remote      VPN      Interface  Mode        Tx(ms)    Rx(ms)    Detect(ms)  State
+TO-R1    192.0.2.1  3020518279  1958002747  default  GE0/0/1    Single-hop  300       300       900         Up
+-----------------------------------------------------------------------------------------------------------------
 Total session(s): 1
 ```
 
@@ -105,10 +107,10 @@ Total session(s): 1
 ```text
 <VortexROS> display bfd statistics
 BFD Session Statistic Information
---------------------------------------------------------------------------------
-Peer             State       Detect(ms)  Rx(ms)  Tx(ms)  Multiplier
-192.0.2.1        Up          900         300     300     3
---------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------
+Name     Peer       Local       Source     VPN      Interface  Mode        Control Tx  Control Rx
+TO-R1    192.0.2.1  3020518279  192.0.2.2  default  GE0/0/1    Single-hop          39          39
+-------------------------------------------------------------------------------------------------
 Total session(s): 1
 ```
 
@@ -117,13 +119,13 @@ Total session(s): 1
 ```text
 <VortexROS> ping -c 3 192.0.2.2
 PING 192.0.2.2 (192.0.2.2) 56(84) bytes of data.
-64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=0.712 ms
-64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=0.546 ms
-64 bytes from 192.0.2.2: icmp_seq=3 ttl=64 time=0.601 ms
+64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=0.573 ms
+64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=0.605 ms
+64 bytes from 192.0.2.2: icmp_seq=3 ttl=64 time=0.790 ms
 
 --- 192.0.2.2 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2087ms
-rtt min/avg/max/mdev = 0.546/0.619/0.712/0.069 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2043ms
+rtt min/avg/max/mdev = 0.573/0.656/0.790/0.095 ms
 ```
 
 **R2**
@@ -131,11 +133,11 @@ rtt min/avg/max/mdev = 0.546/0.619/0.712/0.069 ms
 ```text
 <VortexROS> ping -c 3 192.0.2.1
 PING 192.0.2.1 (192.0.2.1) 56(84) bytes of data.
-64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=0.356 ms
-64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.386 ms
-64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.416 ms
+64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=0.752 ms
+64 bytes from 192.0.2.1: icmp_seq=2 ttl=64 time=0.578 ms
+64 bytes from 192.0.2.1: icmp_seq=3 ttl=64 time=0.678 ms
 
 --- 192.0.2.1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2071ms
-rtt min/avg/max/mdev = 0.356/0.386/0.416/0.024 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2083ms
+rtt min/avg/max/mdev = 0.578/0.669/0.752/0.071 ms
 ```

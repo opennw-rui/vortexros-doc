@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" role="img" aria-labelledby="title">
-<title id="title">R1 和 R2 通过 Ethernet0 建立 OSPFv3 邻接</title>
+<title id="title">R1 和 R2 通过 GE0/0/1 建立 OSPFv3 邻接</title>
 <style>text{font:14px Arial,'Microsoft YaHei',sans-serif;fill:#2d2d2d}.title{font-size:18px;font-weight:bold}.device{fill:#f2f2f2;stroke:#595959;stroke-width:2}.symbol{fill:none;stroke:#595959;stroke-width:2}.port{font:13px Consolas,monospace}.note{font-size:13px;fill:#565656}</style>
 <rect x="1" y="1" width="838" height="248" rx="12" fill="#fdfdfd" stroke="#d9d9d9"/>
 <path d="M175 102 H665" stroke="#626262" stroke-width="3"/>
@@ -10,12 +10,12 @@
 <path class="symbol" d="M688 102 H732 M723 95 L732 102 L723 109 M710 80 V124 M703 115 L710 124 L717 115"/>
 <text x="130" y="37" text-anchor="middle" class="title">R1</text>
 <text x="710" y="37" text-anchor="middle" class="title">R2</text>
-<text x="190" y="96" class="port">Ethernet0</text>
-<text x="650" y="96" text-anchor="end" class="port">Ethernet0</text>
+<text x="190" y="96" class="port">GE0/0/1</text>
+<text x="650" y="96" text-anchor="end" class="port">GE0/0/1</text>
 <text x="130" y="173" text-anchor="middle" class="note">Router ID 73.0.0.1</text>
 <text x="710" y="173" text-anchor="middle" class="note">Router ID 73.0.0.2</text>
-<text x="130" y="197" text-anchor="middle" class="port">Ethernet0 ::1/64</text>
-<text x="710" y="197" text-anchor="middle" class="port">Ethernet0 ::fe/64</text>
+<text x="130" y="197" text-anchor="middle" class="port">GE0/0/1 ::1/64</text>
+<text x="710" y="197" text-anchor="middle" class="port">GE0/0/1 ::fe/64</text>
 <text x="130" y="223" text-anchor="middle" class="note">LoopBack248 2001:db8:73::1/128</text>
 <text x="710" y="223" text-anchor="middle" class="note">LoopBack248 2001:db8:73::2/128</text>
 </svg>

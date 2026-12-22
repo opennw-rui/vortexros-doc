@@ -40,7 +40,7 @@ nav_feature: true
 ### 配置步骤
 
 ```text
-interface Ethernet 1
+interface GE0/0/2
  ip address dhcp-alloc
 commit
 display dhcp client
@@ -49,7 +49,7 @@ display dhcp client
 客户端只接收和维护IPv4地址、默认路由、classless route及租约生命周期。撤销：
 
 ```text
-interface Ethernet 1
+interface GE0/0/2
  undo ip address dhcp-alloc
 commit
 ```
@@ -57,7 +57,7 @@ commit
 默认会安装DHCP学习到的默认路由，默认优先级为60。可以调整优先级，或显式禁止默认路由：
 
 ```text
-interface Ethernet 1
+interface GE0/0/2
  dhcp client default-route preference 80
  # 如不需要上游默认路由：
  undo dhcp client default-route enable
@@ -81,10 +81,13 @@ display ip routing-table
 (section-operator-08-network-services-dhcpv4-client-6)=
 ### 已获得租约的实测回显
 
-测试客户端的 Ethernet1 取得地址后，查询在同一行显示 `running` 和实际租约地址。请核对地址确实落在服务端地址池内。
+测试客户端的 GE0/0/2 取得地址后，查询在同一行显示 `running` 和实际租约地址。请核对地址确实落在服务端地址池内。
+
+```vortexros-cli
+display dhcp client interface GE0/0/2
+```
 
 ```text
-<VortexROS> display dhcp client interface Ethernet1
 
 Ethernet1  IPv4            client  -             default       running  198.18.82.59/24  -
 ```

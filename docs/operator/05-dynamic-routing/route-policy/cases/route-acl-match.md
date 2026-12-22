@@ -4,14 +4,14 @@ nav_title: 使用 ACL 筛选双栈 BGP 路由
 
 # 使用 ACL 筛选双栈 BGP 路由
 
-R2 从两个环回发布双栈前缀。R3 用 IPv4 编号 ACL 和 IPv6 具名 ACL 筛选接收的前缀。两台设备的 Ethernet1 直接相连，使用隔离的测试网络。
+R2 从两个环回发布双栈前缀。R3 用 IPv4 编号 ACL 和 IPv6 具名 ACL 筛选接收的前缀。两台设备的 GE0/0/2 直接相连，使用隔离的测试网络。
 
 ![用 ACL 筛选双栈 eBGP 路由](route-acl-match.svg)
 
 ## 配置 R2
 
 ```cfg
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.228.1 255.255.255.252
  ipv6 enable
  ipv6 address 2001:db8:228::1 64
@@ -47,7 +47,7 @@ return
 ## 配置 R3
 
 ```cfg
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.228.2 255.255.255.252
  ipv6 enable
  ipv6 address 2001:db8:228::2 64

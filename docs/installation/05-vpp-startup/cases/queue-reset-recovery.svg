@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 182" role="img" aria-labelledby="title">
-  <title id="title">R1 Ethernet0 到 R2 Ethernet0，R2 Ethernet1 到 R3 Ethernet0 的双栈组网</title>
+  <title id="title">R1 GE0/0/1 到 R2 GE0/0/1，R2 GE0/0/2 到 R3 GE0/0/1 的双栈组网</title>
   <g fill="#f4f4f4" stroke="#727272" stroke-width="2">
     <rect x="20" y="50" width="150" height="70" rx="8" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(31.50 68.00) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g>
     <rect x="325" y="50" width="150" height="70" rx="8" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(336.50 68.00) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g>
@@ -12,8 +12,8 @@
     </g>
     <g font-size="14">
       <text x="95" y="103">Linux</text><text x="400" y="103">DPDK</text><text x="705" y="103">Linux</text>
-      <text x="157" y="42">Ethernet0</text><text x="337" y="42">Ethernet0</text>
-      <text x="463" y="42">Ethernet1</text><text x="643" y="42">Ethernet0</text>
+      <text x="157" y="42">GE0/0/1</text><text x="337" y="42">GE0/0/1</text>
+      <text x="463" y="42">GE0/0/2</text><text x="643" y="42">GE0/0/1</text>
       <text x="248" y="138">198.18.1.0/24</text><text x="248" y="159">2001:db8:1::/64</text>
       <text x="552" y="138">198.18.2.0/24</text><text x="552" y="159">2001:db8:2::/64</text>
     </g>

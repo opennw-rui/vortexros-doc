@@ -141,7 +141,7 @@ display interface Tunnel20
 
 普通 WireGuard 使用独立的 `tunnel-protocol wireguard`。需要与普通 WireGuard 对接时，优先按该功能页配置，不要依靠遗留 Profile 中的默认值猜测是否已关闭全部额外机制。
 
-## 当前版本参数组合实测
+## 参数组合实测
 
 同一对设备分别应用下列代际的参数组合。每组均双向测试隧道地址和远端 LoopBack0，IPv4、IPv6 每次各发送3个请求。它验证本机按这些参数收发，不扩大为所有第三方应用版本的认证清单。
 

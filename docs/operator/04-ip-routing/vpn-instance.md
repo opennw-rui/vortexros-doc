@@ -17,9 +17,11 @@ VPN 实例提供独立的路由表。在一台设备上可隔离不同租户的�
 (section-operator-04-ip-routing-vpn-instance-2)=
 ## 工作原理
 
-VPN 实例为业务分开三层接口和路由表。相同地址可在隔离的实例中分别使用。绑定接口、分配地址和检查下一跳应按正确的顺序在相同实例中完成。
+接口绑定到 VPN 后，直连路由进入该 VPN 的路由表。不同 VPN 可以使用重叠的地址。RD 和 RT 用于交换 VPN 路由。只在本机隔离三层业务时，先规划地址族和接口归属。
 
-VPN 实例为各租户提供独立路由表，可使用重叠地址规划。RD 和 RT 用于相应 VPN 路由交换。
+在接口视图执行 `ip bind vpn BLUE`。首次绑定、切换 VPN 或解除绑定会清除该接口候选配置中的 IPv4 和 IPv6 地址、RA 设置、静态 IPv6 邻居，以及相关 DHCP 服务端和中继配置。与目标 VPN 不一致的 OSPF、OSPFv3 接口配置也会移除。DHCP 客户端配置保留，使用前缀委派时须复查上下游接口的 VPN。
+
+先绑定，再配置地址。修改管理口前准备独立控制台，并在同次提交中补齐地址和回程路由。父口与三层子接口分别绑定。
 
 <span id="examples"></span>
 
@@ -46,14 +48,14 @@ ip vpn-instance BLUE
   vpn-target 65000:100 both
  ipv6-family
 #
-interface Ethernet 1
- ip binding vpn-instance BLUE
+interface GE0/0/2
+ ip bind vpn BLUE
  ip address 192.0.2.2 255.255.255.0
 #
 return
 ```
 
-录入并提交。仍有接口、路由或动态协议引用时，应先解除引用，再删除 VPN 实例。
+提交后检查接口和路由表。解除绑定时，在原接口视图执行 `undo ip bind vpn BLUE`，名称须与当前绑定一致。重新配置所需地址后提交。删除 VPN 前解除接口、路由和协议引用。
 
 (case-verification-04-ip-routing-vpn-instance)=
 ### 验证方法
@@ -64,7 +66,7 @@ display ip vpn-instance interface
 display ip routing-table vpn-instance BLUE
 ```
 
-确认 Ethernet1 属于 BLUE，并检查该路由表中的直连路径。从对应 VPN 发起连通性测试。
+确认 GE0/0/2 属于 BLUE，并检查该路由表中的直连路径。从对应 VPN 发起连通性测试。
 
 <span id="observed"></span>
 

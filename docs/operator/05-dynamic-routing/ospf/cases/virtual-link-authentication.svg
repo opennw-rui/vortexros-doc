@@ -8,10 +8,10 @@
 <text x="580" y="42" class="note" text-anchor="middle">VLINK0 · Area 0 · MD5</text>
 <text x="265" y="81" class="note" text-anchor="middle">Area 0 · 198.18.215.0/24</text>
 <text x="580" y="81" class="note" text-anchor="middle">Area 7 · 198.18.216.0/24</text>
-<text x="181" y="102" class="port" text-anchor="middle">Ethernet0</text>
-<text x="350" y="102" class="port" text-anchor="middle">Ethernet0</text>
-<text x="490" y="102" class="port" text-anchor="middle">Ethernet1</text>
-<text x="660" y="102" class="port" text-anchor="middle">Ethernet0</text>
+<text x="181" y="102" class="port" text-anchor="middle">GE0/0/1</text>
+<text x="350" y="102" class="port" text-anchor="middle">GE0/0/1</text>
+<text x="490" y="102" class="port" text-anchor="middle">GE0/0/2</text>
+<text x="660" y="102" class="port" text-anchor="middle">GE0/0/1</text>
 <use href="#router" x="110" y="110"/>
 <text x="110" y="153" class="name" text-anchor="middle">R1</text>
 <text x="110" y="172" class="note" text-anchor="middle">LoopBack215 · 203.0.113.11/32</text>
