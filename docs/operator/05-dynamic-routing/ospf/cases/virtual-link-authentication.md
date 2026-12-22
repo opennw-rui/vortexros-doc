@@ -10,9 +10,9 @@ nav_title: OSPF 虚连接 MD5 认证
 
 | 设备 | 连接 | 环回 |
 | --- | --- | --- |
-| R1 | Ethernet0 `198.18.215.1/24`，Area 0 | `203.0.113.11/32`，Area 0 |
-| R2 | Ethernet0 `198.18.215.2/24`，Area 0。Ethernet1 `198.18.216.2/24`，Area 7 | 无 |
-| R3 | Ethernet0 `198.18.216.3/24`，Area 7 | `203.0.113.33/32`，Area 8 |
+| R1 | GE0/0/1 `198.18.215.1/24`，Area 0 | `203.0.113.11/32`，Area 0 |
+| R2 | GE0/0/1 `198.18.215.2/24`，Area 0。GE0/0/2 `198.18.216.2/24`，Area 7 | 无 |
+| R3 | GE0/0/1 `198.18.216.3/24`，Area 7 | `203.0.113.33/32`，Area 8 |
 
 Area 7 为普通过渡区域。R2 与 R3 在此区域分别指定对端 Router ID，建立属于 Area 0 的虚连接。两端都设置相同的 Key ID 和 MD5 密钥，密钥最多 16 字节。
 
@@ -25,7 +25,7 @@ Area 7 为普通过渡区域。R2 与 R3 在此区域分别指定对端 Router I
 ```vortexros-config
 ospf 1 router-id 198.19.215.11
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.215.1 255.255.255.0
  ospf enable 1 area 0.0.0.0
  ospf network-type p2p
@@ -46,14 +46,14 @@ ospf 1 router-id 198.19.215.22
  area 0.0.0.7
   vlink-peer 198.19.215.33 authentication-mode md5 15 plain <VLINK-KEY>
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.215.2 255.255.255.0
  ospf enable 1 area 0.0.0.0
  ospf network-type p2p
  ospf timer hello 1
  ospf timer dead 4
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.216.2 255.255.255.0
  ospf enable 1 area 0.0.0.7
  ospf network-type p2p
@@ -70,7 +70,7 @@ ospf 1 router-id 198.19.215.33
  area 0.0.0.7
   vlink-peer 198.19.215.22 authentication-mode md5 15 plain <VLINK-KEY>
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.216.3 255.255.255.0
  ospf enable 1 area 0.0.0.7
  ospf network-type p2p
@@ -91,26 +91,31 @@ return
 在 R2 查询 `display ospf 1 peer brief`。实测同时显示两条物理邻接及 Area 0 的 VLINK0 邻接。
 
 ```text
+<VortexROS> display ospf 1 peer brief
 OSPF Process 1 with Router ID 198.19.215.22
-                  Peer Statistic Information
- ---------------------------------------------------------------------------------------------
- Area Id    Pri   Up Time        Dead Time       Interface         Neighbor id      State
+ VPN-Instance : default
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   Last Progress   Dead Time       Interface         Neighbor ID      State
 
- 0.0.0.0    1     2m07s          3.650s          Ethernet0         198.19.215.11    Full
- 0.0.0.7    1     1m26s          3.587s          Ethernet1         198.19.215.33    Full
- 0.0.0.0    1     1.311s         34.784s         VLINK0            198.19.215.33    Full
- ---------------------------------------------------------------------------------------------
+ 0.0.0.0         1     54.856s         3.725s          GE0/0/1           198.19.215.11    Full
+ 0.0.0.0         1     49.797s         30.200s         VLINK0            198.19.215.33    Full
+ 0.0.0.7         1     54.854s         3.730s          GE0/0/2           198.19.215.33    Full
+----------------------------------------------------------------------------------------------------
  Total Peer(s):     3
 ```
 
 在 R1 用 `display ip routing-table 203.0.113.33 32` 查询 R3 环回。实测 RIB 摘录如下。
 
 ```text
+<VortexROS> display ip routing-table 203.0.113.33 32
+Route Flags: R - relay, D - download to fib, T - nexthop VPN instance, B - black hole route
+-----------------------------------------------------------------------------------------------
+Routing Table : default
          Destinations : 1         Routes : 1
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
- 203.0.113.33/32   OSPF    10   2         D    198.18.215.2     Ethernet0       default
+ 203.0.113.33/32   OSPF    10   2         D    198.18.215.2     GE0/0/1         default
 ```
 
 在 R1 探测 `203.0.113.33`，在 R3 探测 `203.0.113.11`。实测双向各 3 发 3 收。使用不同密钥时，Area 7 的物理邻接仍为 Full，VLINK0 和 R1 的远端环回路由随虚连接撤销。改回相同密钥后恢复。

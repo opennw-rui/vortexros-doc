@@ -36,7 +36,7 @@ nav_feature: true
 
 准备 IPv4 掩码和 IPv6 前缀长度。接口必须处于三层模式。要使用 VPN，先绑定 VPN 再设地址。
 
-下例将 R1 和 R2 的 Ethernet1 直连。主 IPv4 网段为 `192.0.2.0/24`，从地址使用 `198.51.100.0/24`。同一物理链路同时承载这两个 IPv4 网段和一个 IPv6 网段。
+下例将 R1 和 R2 的 GE0/0/2 直连。主 IPv4 网段为 `192.0.2.0/24`，从地址使用 `198.51.100.0/24`。同一物理链路同时承载这两个 IPv4 网段和一个 IPv6 网段。
 
 (section-operator-04-ip-routing-ip-addresses-5)=
 ### 配置步骤
@@ -44,7 +44,7 @@ nav_feature: true
 **R1**
 
 ```vortexros-config
-interface Ethernet 1
+interface GE0/0/2
  ip address 192.0.2.2 255.255.255.0
  ip address 198.51.100.2 255.255.255.0 sub
  ipv6 enable
@@ -61,7 +61,7 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet 1
+interface GE0/0/2
  ip address 192.0.2.1 255.255.255.0
  ip address 198.51.100.1 255.255.255.0 sub
  ipv6 enable
@@ -82,7 +82,7 @@ display ip routing-table protocol direct
 display ipv6 routing-table protocol direct
 ```
 
-两端 Ethernet1 在线时，IPv4 直连路由应同时包含 `192.0.2.0/24` 和 `198.51.100.0/24`，IPv6 应有 `2001:db8:10::/64`。从 R1 指定源地址测试各个网段。
+两端 GE0/0/2 在线时，IPv4 直连路由应同时包含 `192.0.2.0/24` 和 `198.51.100.0/24`，IPv6 应有 `2001:db8:10::/64`。从 R1 指定源地址测试各个网段。
 
 ```vortexros-cli
 ping -a 192.0.2.2 192.0.2.1
@@ -92,9 +92,9 @@ ping ipv6 2001:db8:10::1
 
 ### 查看接口的多个 IPv6 地址
 
-接口简表列出每个接口的全局 IPv6 地址和前缀长度。使用 `display interface Ethernet0` 可查看链路本地地址。`| section` 可按组内任意一个地址查找整组。
+接口简表列出每个接口的全局 IPv6 地址和前缀长度。用 `display ipv6 interface GE0/0/2` 查看链路本地地址。`| section` 可按组内任意一个地址查找整组。
 
-下面是不同拓扑的实测节选。Ethernet0 有三个 IPv6 地址，Ethernet1 有一个。各接口的地址都列在自己的状态行下面。
+R1 的 `GE0/0/2` 有一个全局 IPv6 地址，`LoopBack0` 有两个。
 
 ```text
 <VortexROS> display ipv6 interface brief
@@ -102,19 +102,27 @@ ping ipv6 2001:db8:10::1
 ^down: standby down
 (s): spoofing
 
-The number of interface that is UP in Physical is 2
+The number of interface that is UP in Physical is 5
 The number of interface that is DOWN in Physical is 0
 The number of interface that is UP in Protocol is 2
-The number of interface that is DOWN in Protocol is 0
+The number of interface that is DOWN in Protocol is 3
 
 Interface                Physical  Protocol  VPN-Instance
-Ethernet0                up        up        default
-[IPv6 Address] 2001:db8:10::1/64
-[IPv6 Address] 2001:db8:11::1/64
-[IPv6 Address] 2001:db8:1::1/64
+GE0/0/1                  up        down      default
+[IPv6 Address] Unassigned
 
-Ethernet1                up        up        default
-[IPv6 Address] 2001:db8:2::1/64
+GE0/0/2                  up        up        default
+[IPv6 Address] 2001:db8:10::2/64
+
+GE0/0/3                  up        down      default
+[IPv6 Address] Unassigned
+
+GE0/0/4                  up        down      default
+[IPv6 Address] Unassigned
+
+LoopBack0                up        up(s)     default
+[IPv6 Address] 2001:db8:100::1/64
+[IPv6 Address] 2001:db8:200::1/64
 ```
 
 <span id="observed"></span>
@@ -122,7 +130,7 @@ Ethernet1                up        up        default
 (section-operator-04-ip-routing-ip-addresses-6)=
 ### 运行查询实测节选
 
-示例设备三节点用于配置检查的 IPv4 接口简表节选。根据实际接口名找对应行，并核对两列 up/down。
+在 R1 查询 IPv4 接口简表，核对 GE0/0/2 的主地址和链路状态。
 
 ```text
 <VortexROS> display ip interface brief
@@ -130,16 +138,17 @@ Ethernet1                up        up        default
 ^down: standby down
 (s): spoofing
 
-The number of interface that is UP in Physical is 11
+The number of interface that is UP in Physical is 5
 The number of interface that is DOWN in Physical is 0
-The number of interface that is UP in Protocol is 8
-The number of interface that is DOWN in Protocol is 3
+The number of interface that is UP in Protocol is 1
+The number of interface that is DOWN in Protocol is 4
 
 Interface               IP Address/Mask     Physical  Protocol  VPN-Instance
-Nve1                    10.201.12.1/32      up        up        default
-Tunnel0                 192.0.2.1/30        up        up        default
-Vbdif101                192.0.2.5/30        up        up        default
-Vbdif310                203.0.113.1/30      up        up        default
+GE0/0/1                 unassigned          up        down      default
+GE0/0/2                 192.0.2.2/24        up        up        default
+GE0/0/3                 unassigned          up        down      default
+GE0/0/4                 unassigned          up        down      default
+LoopBack0               unassigned          up        down      default
 ```
 
 <span id="precautions"></span>
@@ -154,6 +163,6 @@ Vbdif310                203.0.113.1/30      up        up        default
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#case-verification-04-ip-routing-ip-addresses">验证配置</a></p>
 
-[完整配置与当前版本实测案例](ip-access/cases/dual-stack-addresses.md)。
+[完整配置与实测案例](ip-access/cases/dual-stack-addresses.md)。
 
 [附加地址撤销案例](../03-interfaces-l2/ip-addresses/cases/remove-additional-addresses.md)给出同一接口主/附加地址配置、实际访问及删除后的查询。

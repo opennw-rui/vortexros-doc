@@ -8,7 +8,7 @@ nav_title: 策略会话配额、撤销与 ICMP 空闲到期
 
 ![PC-A 经 R1 访问发布地址或 R2](session-quota-expiry.svg)
 
-R1、R2 使用当前版本和 DPDK 三层接口。PC-A 是独立 Linux 终端，Ethernet0 接 R1 Ethernet1；R1、R2 的 Ethernet0 直连。配置从独立 Console 录入。R2 是 ICMP 目的端。三条并发流用不同 Echo ID，避免把同一会话重复发包误当作三个会话。
+R1、R2 使用当前版本和 DPDK 三层接口。PC-A 是独立 Linux 终端，Ethernet0 接 R1 GE0/0/2；R1、R2 的 GE0/0/1 直连。配置从独立 Console 录入。R2 是 ICMP 目的端。三条并发流用不同 Echo ID，避免把同一会话重复发包误当作三个会话。
 
 ## 完整配置
 
@@ -17,10 +17,10 @@ R1、R2 使用当前版本和 DPDK 三层接口。PC-A 是独立 Linux 终端，
 **R1**
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.10.1 24
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.20.1 24
 #
 nat-policy timeout icmp 5
@@ -32,7 +32,7 @@ nat-policy name QUOTA
   source address 198.18.20.0/24
   action snat pat interface
 #
-interface Ethernet0
+interface GE0/0/1
  nat-policy QUOTA outbound
 #
 return
@@ -41,7 +41,7 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.10.2 24
 #
 ip route-static 198.18.20.0 24 198.18.10.1
@@ -73,7 +73,7 @@ ping -e 31003 -c 4 -i 0.4 -W 1 198.18.10.2
 
 ## Display 与实际业务结果
 
-以下来自上述配置在当前版本的真实记录。iperf3 JSON 仅摘取原始 `end.sum_received` 或 `error` 字段，未把格式重排当作设备原生表格。其余查询和 Ping 保留实际值。
+以下为本例的历史记录。iperf3 结果只列出 JSON 中的 `end.sum_received` 或 `error`。
 
 ### 配额为 2
 
@@ -262,4 +262,4 @@ rtt min/avg/max/mdev = 0.444/0.503/0.565/0.047 ms
 
 ## 撤销与注意事项
 
-先撤销 Ethernet0 的 QUOTA 绑定并提交，再删除策略；`undo nat-policy timeout icmp` 恢复全局默认超时。全局 timeout 会影响其他相关业务，不能在共享生产设备上直接套用本例的短超时。三流是否恰好有哪两条先成功取决于到达次序。
+先撤销 GE0/0/1 的 QUOTA 绑定并提交，再删除策略；`undo nat-policy timeout icmp` 恢复全局默认超时。全局 timeout 会影响其他相关业务，不能在共享生产设备上直接套用本例的短超时。三流是否恰好有哪两条先成功取决于到达次序。

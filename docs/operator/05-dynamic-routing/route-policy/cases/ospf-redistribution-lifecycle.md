@@ -31,7 +31,7 @@ ospfv3 1 router-id 192.0.2.2
  area 0.0.0.1
   nssa
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.60.2 255.255.255.252
  ipv6 enable
  ipv6 address 2001:db8:60::2 64
@@ -57,14 +57,14 @@ ospfv3 1 router-id 192.0.2.1
  area 0.0.0.1
   nssa
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.60.1 255.255.255.252
  ipv6 enable
  ipv6 address 2001:db8:60::1 64
  ospf enable 1 area 0.0.0.1
  ospfv3 1 area 0.0.0.1
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.62.1 255.255.255.252
  ipv6 enable
  ipv6 address 2001:db8:62::1 64
@@ -81,7 +81,7 @@ ospf 1 router-id 192.0.2.3
 #
 ospfv3 1 router-id 192.0.2.3
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.62.2 255.255.255.252
  ipv6 enable
  ipv6 address 2001:db8:62::2 64
@@ -94,6 +94,8 @@ return
 ## 匹配与实际转发
 
 直连路由的匹配度量为 0，两个策略当前均允许重分发。下面保留同一拓扑的实际查询值。R2 应有到 R1 的下一跳，R3 应经 R2；两处都要看到 OSPF 路由和实际回应。
+
+本例的历史回显中，`Ethernet0` 对应 `GE0/0/1`。
 
 **R2**
 

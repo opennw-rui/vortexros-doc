@@ -27,7 +27,7 @@ sudo ls -l /vortexros/install/support-01.tar.gz
 sudo tar -tzf /vortexros/install/support-01.tar.gz
 ```
 
-预期文件权限为 `0600`。开发版实测归档只有 `system.json` 和 `journal-timeline.txt` 两项。同名文件已经存在时，另选文件名。提交给协助排查的人前，可以查看两项内容，确认需要的时间段和镜像信息齐全。
+预期文件权限为 `0600`。本例导出的归档包含 `system.json` 和 `journal-timeline.txt` 两项。同名文件已经存在时，另选文件名。提交给协助排查的人前，可以查看两项内容，确认需要的时间段和镜像信息齐全。
 
 (encrypted-device-backup)=
 ### 导出并离线验证加密设备备份
@@ -54,7 +54,7 @@ tar -tf branch-gateway.tar
 
 系统软件回退、导入设备配置和恢复备份是不同的操作。配置导入见[配置备份、导入与启动文件](../01-cli/configuration-files.md)，系统不可用时见[通过控制台进入救援](../../installation/system-recovery.md)。备份中的授权仍按实际设备身份校验。
 
-## 当前版本支持包导出实测
+## 支持包导出实测
 
 下列回显展示如何确认设备已生成脱敏支持包。
 

@@ -21,7 +21,7 @@ nav_feature: true
 
 按桥域转发的 MAC 表可显示动态学习与静态条目。可全局调整动态 MAC 老化时间。
 
-VPP 数据面的全局动态 MAC 学习上限默认是 102,400 条。在 `dataplane` 视图用 `mac-address learn-limit NUMBER` 覆盖默认值。提交并保存后，在维护窗口用 `reset dataplane` 激活。`undo mac-address learn-limit` 恢复默认。全局限额与各桥域的学习上限共同生效。
+VPP 数据面的全局动态 MAC 学习上限默认是 102,400 条。在 `dataplane` 视图用 `mac-address learn-limit NUMBER` 覆盖默认值。提交并保存后，在维护窗口重启设备使配置生效。`undo mac-address learn-limit` 恢复默认。全局限额与各桥域的学习上限共同生效。
 
 <span id="examples"></span>
 
@@ -47,12 +47,12 @@ display current-configuration | include aging-time
 
 <span id="observed"></span>
 
-实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。
-
 (recorded-result-03-interfaces-l2-mac-table)=
 ### 精确查询的实测回显
 
 测试设备在 VLAN 200 配置静态 MAC 后执行精确查询。命中时只有一项，查询未配置的地址时总数为 0。
+
+本页实测节选保留旧版端口名。
 
 ```text
 <VortexROS> display mac-address 0200-0011-0402

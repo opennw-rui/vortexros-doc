@@ -8,7 +8,7 @@ nav_title: PD-only 前缀委派与下游地址
 
 ![本例的设备与接口连接](example-2.svg)
 
-R1 Ethernet0 与 R2 Ethernet0 直连，地址为2001:db8:20::1/64和::2/64。R1 从2001:db8:100::/56分配/64，R2 使用命名前缀 CPE-PREFIX 派生到 Ethernet1，PC 接这个下游接口。本例只申请 IA_PD，不申请 IA_NA。
+R1 GE0/0/1 与 R2 GE0/0/1 直连，地址为2001:db8:20::1/64和::2/64。R1 从2001:db8:100::/56分配/64，R2 使用命名前缀 CPE-PREFIX 派生到 GE0/0/2，PC 接这个下游接口。本例只申请 IA_PD，不申请 IA_NA。
 
 ## 完整配置
 
@@ -22,7 +22,7 @@ enable dhcp server
 dhcpv6 pool PD
  prefix-delegation 2001:db8:100::/56 64 life-time 3600 1800
 #
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:20::1 64
  dhcpv6 server PD
@@ -33,12 +33,12 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:20::2 64
  dhcpv6 client pd CPE-PREFIX
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ipv6 address dhcpv6-prefix CPE-PREFIX ::1/64
 #
@@ -59,14 +59,12 @@ DHCPv6 本身不分配默认路由。需要自动给 PC 配置默认路由时，
 
 ## Display 与业务实测结果
 
-以下来自上述配置的当前版本实际输出。
-
 **R2**
 
 ```text
 <VortexROS> display dhcpv6 client prefix
 Prefix-Name  Interface  Delegated-Prefix     VPN-Instance  State
-CPE-PREFIX   Ethernet0  2001:db8:100:1::/64  default       running
+CPE-PREFIX   GE0/0/1    2001:db8:100:1::/64  default       running
 ```
 
 **R2**
@@ -77,27 +75,38 @@ CPE-PREFIX   Ethernet0  2001:db8:100:1::/64  default       running
 ^down: standby down
 (s): spoofing
 
-The number of interface that is UP in Physical is 2
+The number of interface that is UP in Physical is 4
 The number of interface that is DOWN in Physical is 0
 The number of interface that is UP in Protocol is 2
-The number of interface that is DOWN in Protocol is 0
+The number of interface that is DOWN in Protocol is 2
 
-Interface               IPv6 Address/Mask        Physical  Protocol  VPN-Instance
-Ethernet0               2001:db8:20::2/64        up        up        default
-Ethernet1               2001:db8:100:1::1/64     up        up        default
+Interface                Physical  Protocol  VPN-Instance
+GE0/0/1                  up        up        default
+[IPv6 Address] 2001:db8:20::2/64
+
+GE0/0/2                  up        up        default
+[IPv6 Address] 2001:db8:100:1::1/64
+
+GE0/0/3                  up        down      default
+[IPv6 Address] Unassigned
+
+GE0/0/4                  up        down      default
+[IPv6 Address] Unassigned
 ```
 
 **R2**
 
+```vortexros-cli
+display ipv6 interface GE0/0/2
+```
+
 ```text
-<VortexROS> display ipv6 interface Ethernet1
-Ethernet1 current state : UP
+GE0/0/2 current state : UP
 IPv6 protocol current state : UP
   IPv6 configured      : enabled
   VPN instance         : default
   IPv6 addresses (actual):
     2001:db8:100:1::1/64
-    fe80::5054:ff:fe56:101/64
   SLAAC configured     : disabled
   RA default learning  : disabled
   Temporary addresses  : disabled
@@ -105,6 +114,8 @@ IPv6 protocol current state : UP
   RA flags configured  : M=false O=false
   RA router lifetime   : 1800 seconds
 ```
+
+以下为原案例下游 PC 的历史探测记录。
 
 ```text
 $ ping -6 -c 3 -W 2 2001:db8:100:1::1

@@ -8,24 +8,24 @@ nav_title: 按 VPN 或接口定位邻居
 
 ![按 VPN 或接口定位邻居的设备互联](example-2.svg)
 
-R1的Ethernet0连接终端A，Ethernet1连接终端B或服务器。R1已按[数据面激活步骤](../../../../installation/05-vpp-startup.md)完成接口准备。两端使用Linux，下面的终端网卡名Ethernet0应按实际系统替换。地址、桥域与VPN须与既有业务分开。
+R1 的 GE0/0/1 连接终端 A，GE0/0/2 连接终端 B 或服务器。先按[数据面激活步骤](../../../../installation/05-vpp-startup.md)准备 R1 的端口。将两台 Linux 终端命令中的 `Ethernet0` 换成各自的网卡名。
 
 ## 完整配置
 
-**R1**：在系统视图逐层录入后执行`commit`、`return`。确认实际业务后再`save`。
+**R1** 在系统视图逐级录入配置，执行 `commit`、`return`，验证业务后再执行 `save`。
 
 ```vortexros-config
 ip vpn-instance BLUE
  ipv4-family
  ipv6-family
 #
-interface Ethernet0
- ip binding vpn-instance BLUE
+interface GE0/0/1
+ ip bind vpn BLUE
  ipv6 enable
  ip address 192.0.2.1 255.255.255.0
  ipv6 address 2001:db8:10::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ip address 198.51.100.1 255.255.255.0
  ipv6 address 2001:db8:20::1 64
@@ -56,49 +56,78 @@ sudo ip -6 route replace default via 2001:db8:20::1
 
 ## Display实测结果
 
-以下结果对应上面的配置和端口；运行计数、采样时间及接口状态会随实际设备变化。
-
 ```text
 <VortexROS> display ipv6 neighbors vpn-instance BLUE
 -------------------------------------------------------------------------------
-IPv6 Address : 2001:db8:10::2
-Link-layer   : 5254-0056-0100                       State     : -
-Interface    : Ethernet0                            Age       : 3
-VLAN         : -                                    CEVLAN    : -
-VPN name     : BLUE                                 Is Router : -
+IPv6 Address : 2001:db8:10::2                           VPN-Instance : BLUE
+Link-layer   : 5254-0056-0100                           Interface    : GE0/0/1
+Type         : Dynamic                                  State        : Delay
+Age          : Unknown                                  Is Router    : -
+VLAN         : -                                        CEVLAN       : -
 Secure FLAG  : -
 -------------------------------------------------------------------------------
-Total: 1        Dynamic: 1      Static: 0
+IPv6 Address : fe80::5054:ff:fe56:100                   VPN-Instance : BLUE
+Link-layer   : 5254-0056-0100                           Interface    : GE0/0/1
+Type         : Dynamic                                  State        : Stale
+Age          : Unknown                                  Is Router    : -
+VLAN         : -                                        CEVLAN       : -
+Secure FLAG  : -
+-------------------------------------------------------------------------------
+IPv6 Address : fe80::a05f:37ff:fe6a:505a                VPN-Instance : BLUE
+Link-layer   : da32-f1fa-33d2                           Interface    : GE0/0/1
+Type         : Dynamic                                  State        : Stale
+Age          : Unknown                                  Is Router    : -
+VLAN         : -                                        CEVLAN       : -
+Secure FLAG  : -
+-------------------------------------------------------------------------------
+Total: 3        Dynamic: 3      Static: 0
+```
+
+```vortexros-cli
+display ipv6 neighbors interface GE0/0/1
 ```
 
 ```text
-<VortexROS> display ipv6 neighbors interface Ethernet0
+<VortexROS> display ipv6 neighbors interface GE0/0/1
 -------------------------------------------------------------------------------
-IPv6 Address : 2001:db8:10::2
-Link-layer   : 5254-0056-0100                       State     : -
-Interface    : Ethernet0                            Age       : 3
-VLAN         : -                                    CEVLAN    : -
-VPN name     : BLUE                                 Is Router : -
+IPv6 Address : 2001:db8:10::2                           VPN-Instance : BLUE
+Link-layer   : 5254-0056-0100                           Interface    : GE0/0/1
+Type         : Dynamic                                  State        : Delay
+Age          : Unknown                                  Is Router    : -
+VLAN         : -                                        CEVLAN       : -
 Secure FLAG  : -
 -------------------------------------------------------------------------------
-Total: 1        Dynamic: 1      Static: 0
+IPv6 Address : fe80::5054:ff:fe56:100                   VPN-Instance : BLUE
+Link-layer   : 5254-0056-0100                           Interface    : GE0/0/1
+Type         : Dynamic                                  State        : Stale
+Age          : Unknown                                  Is Router    : -
+VLAN         : -                                        CEVLAN       : -
+Secure FLAG  : -
+-------------------------------------------------------------------------------
+IPv6 Address : fe80::a05f:37ff:fe6a:505a                VPN-Instance : BLUE
+Link-layer   : da32-f1fa-33d2                           Interface    : GE0/0/1
+Type         : Dynamic                                  State        : Stale
+Age          : Unknown                                  Is Router    : -
+VLAN         : -                                        CEVLAN       : -
+Secure FLAG  : -
+-------------------------------------------------------------------------------
+Total: 3        Dynamic: 3      Static: 0
 ```
 
 ## 实际业务验证
 
-在R1或对应终端执行的查询与业务结果：
-
 ```text
+<VortexROS> ping ipv6 vpn-instance BLUE -c 3 2001:db8:10::2
 PING 2001:db8:10::2 (2001:db8:10::2) 56 data bytes
-64 bytes from 2001:db8:10::2: icmp_seq=1 ttl=64 time=2.36 ms
-64 bytes from 2001:db8:10::2: icmp_seq=2 ttl=64 time=0.798 ms
-64 bytes from 2001:db8:10::2: icmp_seq=3 ttl=64 time=0.965 ms
+64 bytes from 2001:db8:10::2: icmp_seq=1 ttl=64 time=2.44 ms
+64 bytes from 2001:db8:10::2: icmp_seq=2 ttl=64 time=0.605 ms
+64 bytes from 2001:db8:10::2: icmp_seq=3 ttl=64 time=0.463 ms
 
 --- 2001:db8:10::2 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2025ms
-rtt min/avg/max/mdev = 0.798/1.375/2.362/0.701 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2057ms
+rtt min/avg/max/mdev = 0.463/1.169/2.441/0.900 ms
 ```
 
 ## 撤销与复查
 
-用对应的`undo`命令撤销本例新增的功能配置并提交，重新查询相同对象及业务。删除桥域、VLAN或VPN之前，先解除接口和策略引用；不要删除仍被其他业务使用的对象。
+按配置的相反顺序，用 `undo` 撤销本例新增的配置并提交。

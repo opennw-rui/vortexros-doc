@@ -8,7 +8,7 @@ nav_title: IPv4 主从地址与多个 IPv6 地址
 
 ![双栈终端经过 R1、R2](dual-stack-addresses.svg)
 
-两台设备均使用当前版本的 DPDK 三层接口。PC-A、PC-B 是独立 Linux 终端，只通过图中的设备互通。使用独立 Console 管理设备；终端网卡名按实际替换。
+两台设备均使用 DPDK 三层接口。PC-A、PC-B 是独立 Linux 终端，只通过图中的设备互通。使用独立 Console 管理设备；终端网卡名按实际替换。
 
 ## 完整基础配置
 
@@ -17,12 +17,12 @@ nav_title: IPv4 主从地址与多个 IPv6 地址
 **R1**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.1 24
  ipv6 enable
  ipv6 address 2001:db8:12::1 64
 #
-interface Ethernet 1
+interface GE0/0/2
  ip address 203.0.113.1 24
  ipv6 enable
  ipv6 address 2001:db8:101::1 64
@@ -36,12 +36,12 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.2 24
  ipv6 enable
  ipv6 address 2001:db8:12::2 64
 #
-interface Ethernet 1
+interface GE0/0/2
  ip address 198.51.100.1 24
  ipv6 enable
  ipv6 address 2001:db8:102::1 64
@@ -74,12 +74,12 @@ sudo ip -6 route replace default via 2001:db8:102::1
 
 ## 添加和查询附加地址
 
-两端 Ethernet0 已有主地址，再追加同一测试链路上的 IPv4 从地址和另一个 IPv6 地址。IPv6 不使用 `sub` 后缀。以下片段分别提交。
+两端 GE0/0/1 已有主地址，再追加同一测试链路上的 IPv4 从地址和另一个 IPv6 地址。IPv6 不使用 `sub` 后缀。以下片段分别提交。
 
 **R1**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.101 24 sub
  ipv6 enable
  ipv6 address 2001:db8:12::101 64
@@ -90,7 +90,7 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.102 24 sub
  ipv6 enable
  ipv6 address 2001:db8:12::102 64
@@ -98,11 +98,11 @@ interface Ethernet 0
 return
 ```
 
-用 `display interface Ethernet0` 核对两端接口的全部地址，再双向探测本例新增的地址。
+用 `display interface GE0/0/1` 核对两端接口的全部地址，再双向探测本例新增的地址。
 
 ## Display 与业务实测结果
 
-下面是本例拓扑的查询和探测结果。IPv6 简表回显使用较早的列式布局，当前简表在接口行下逐个列出地址。邻居解析后，两端各发送三个探测请求。
+下面是本例拓扑的查询和探测结果。邻居解析后，两端各发送三个探测请求。
 
 ### 附加地址生效后
 
@@ -114,14 +114,16 @@ return
 ^down: standby down
 (s): spoofing
 
-The number of interface that is UP in Physical is 2
+The number of interface that is UP in Physical is 4
 The number of interface that is DOWN in Physical is 0
 The number of interface that is UP in Protocol is 2
-The number of interface that is DOWN in Protocol is 0
+The number of interface that is DOWN in Protocol is 2
 
 Interface               IP Address/Mask     Physical  Protocol  VPN-Instance
-Ethernet0               192.0.2.1/24        up        up        default
-Ethernet1               203.0.113.1/24      up        up        default
+GE0/0/1                 192.0.2.1/24        up        up        default
+GE0/0/2                 203.0.113.1/24      up        up        default
+GE0/0/3                 unassigned          up        down      default
+GE0/0/4                 unassigned          up        down      default
 ```
 
 **R1**
@@ -132,14 +134,24 @@ Ethernet1               203.0.113.1/24      up        up        default
 ^down: standby down
 (s): spoofing
 
-The number of interface that is UP in Physical is 2
+The number of interface that is UP in Physical is 4
 The number of interface that is DOWN in Physical is 0
 The number of interface that is UP in Protocol is 2
-The number of interface that is DOWN in Protocol is 0
+The number of interface that is DOWN in Protocol is 2
 
-Interface               IPv6 Address/Mask      Physical  Protocol  VPN-Instance
-Ethernet0               2001:db8:12::1/64      up        up        default
-Ethernet1               2001:db8:101::1/64     up        up        default
+Interface                Physical  Protocol  VPN-Instance
+GE0/0/1                  up        up        default
+[IPv6 Address] 2001:db8:12::1/64
+[IPv6 Address] 2001:db8:12::101/64
+
+GE0/0/2                  up        up        default
+[IPv6 Address] 2001:db8:101::1/64
+
+GE0/0/3                  up        down      default
+[IPv6 Address] Unassigned
+
+GE0/0/4                  up        down      default
+[IPv6 Address] Unassigned
 ```
 
 **R2**
@@ -150,14 +162,16 @@ Ethernet1               2001:db8:101::1/64     up        up        default
 ^down: standby down
 (s): spoofing
 
-The number of interface that is UP in Physical is 2
+The number of interface that is UP in Physical is 4
 The number of interface that is DOWN in Physical is 0
 The number of interface that is UP in Protocol is 2
-The number of interface that is DOWN in Protocol is 0
+The number of interface that is DOWN in Protocol is 2
 
 Interface               IP Address/Mask     Physical  Protocol  VPN-Instance
-Ethernet0               192.0.2.102/24      up        up        default
-Ethernet1               198.51.100.1/24     up        up        default
+GE0/0/1                 192.0.2.102/24      up        up        default
+GE0/0/2                 198.51.100.1/24     up        up        default
+GE0/0/3                 unassigned          up        down      default
+GE0/0/4                 unassigned          up        down      default
 ```
 
 **R2**
@@ -168,14 +182,24 @@ Ethernet1               198.51.100.1/24     up        up        default
 ^down: standby down
 (s): spoofing
 
-The number of interface that is UP in Physical is 2
+The number of interface that is UP in Physical is 4
 The number of interface that is DOWN in Physical is 0
 The number of interface that is UP in Protocol is 2
-The number of interface that is DOWN in Protocol is 0
+The number of interface that is DOWN in Protocol is 2
 
-Interface               IPv6 Address/Mask       Physical  Protocol  VPN-Instance
-Ethernet0               2001:db8:12::102/64     up        up        default
-Ethernet1               2001:db8:102::1/64      up        up        default
+Interface                Physical  Protocol  VPN-Instance
+GE0/0/1                  up        up        default
+[IPv6 Address] 2001:db8:12::102/64
+[IPv6 Address] 2001:db8:12::2/64
+
+GE0/0/2                  up        up        default
+[IPv6 Address] 2001:db8:102::1/64
+
+GE0/0/3                  up        down      default
+[IPv6 Address] Unassigned
+
+GE0/0/4                  up        down      default
+[IPv6 Address] Unassigned
 ```
 
 **R1**
@@ -183,13 +207,13 @@ Ethernet1               2001:db8:102::1/64      up        up        default
 ```text
 <VortexROS> ping -c 3 192.0.2.102
 PING 192.0.2.102 (192.0.2.102) 56(84) bytes of data.
-64 bytes from 192.0.2.102: icmp_seq=1 ttl=64 time=1.27 ms
-64 bytes from 192.0.2.102: icmp_seq=2 ttl=64 time=0.635 ms
-64 bytes from 192.0.2.102: icmp_seq=3 ttl=64 time=0.630 ms
+64 bytes from 192.0.2.102: icmp_seq=1 ttl=64 time=1.38 ms
+64 bytes from 192.0.2.102: icmp_seq=2 ttl=64 time=0.894 ms
+64 bytes from 192.0.2.102: icmp_seq=3 ttl=64 time=0.855 ms
 
 --- 192.0.2.102 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2013ms
-rtt min/avg/max/mdev = 0.630/0.844/1.267/0.299 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 0.855/1.042/1.377/0.237 ms
 ```
 
 **R1**
@@ -197,13 +221,13 @@ rtt min/avg/max/mdev = 0.630/0.844/1.267/0.299 ms
 ```text
 <VortexROS> ping ipv6 -c 3 2001:db8:12::102
 PING 2001:db8:12::102 (2001:db8:12::102) 56 data bytes
-64 bytes from 2001:db8:12::102: icmp_seq=1 ttl=64 time=0.853 ms
-64 bytes from 2001:db8:12::102: icmp_seq=2 ttl=64 time=1.10 ms
-64 bytes from 2001:db8:12::102: icmp_seq=3 ttl=64 time=0.730 ms
+64 bytes from 2001:db8:12::102: icmp_seq=1 ttl=64 time=3.12 ms
+64 bytes from 2001:db8:12::102: icmp_seq=2 ttl=64 time=0.813 ms
+64 bytes from 2001:db8:12::102: icmp_seq=3 ttl=64 time=0.799 ms
 
 --- 2001:db8:12::102 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2055ms
-rtt min/avg/max/mdev = 0.730/0.895/1.102/0.154 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2009ms
+rtt min/avg/max/mdev = 0.799/1.576/3.116/1.088 ms
 ```
 
 **R2**
@@ -211,13 +235,13 @@ rtt min/avg/max/mdev = 0.730/0.895/1.102/0.154 ms
 ```text
 <VortexROS> ping -c 3 192.0.2.101
 PING 192.0.2.101 (192.0.2.101) 56(84) bytes of data.
-64 bytes from 192.0.2.101: icmp_seq=1 ttl=64 time=0.756 ms
-64 bytes from 192.0.2.101: icmp_seq=2 ttl=64 time=0.671 ms
-64 bytes from 192.0.2.101: icmp_seq=3 ttl=64 time=0.629 ms
+64 bytes from 192.0.2.101: icmp_seq=1 ttl=64 time=1.21 ms
+64 bytes from 192.0.2.101: icmp_seq=2 ttl=64 time=0.799 ms
+64 bytes from 192.0.2.101: icmp_seq=3 ttl=64 time=0.823 ms
 
 --- 192.0.2.101 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2077ms
-rtt min/avg/max/mdev = 0.629/0.685/0.756/0.052 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2054ms
+rtt min/avg/max/mdev = 0.799/0.943/1.209/0.187 ms
 ```
 
 **R2**
@@ -225,13 +249,13 @@ rtt min/avg/max/mdev = 0.629/0.685/0.756/0.052 ms
 ```text
 <VortexROS> ping ipv6 -c 3 2001:db8:12::101
 PING 2001:db8:12::101 (2001:db8:12::101) 56 data bytes
-64 bytes from 2001:db8:12::101: icmp_seq=1 ttl=64 time=0.811 ms
-64 bytes from 2001:db8:12::101: icmp_seq=2 ttl=64 time=0.698 ms
-64 bytes from 2001:db8:12::101: icmp_seq=3 ttl=64 time=0.692 ms
+64 bytes from 2001:db8:12::101: icmp_seq=1 ttl=64 time=0.684 ms
+64 bytes from 2001:db8:12::101: icmp_seq=2 ttl=64 time=0.792 ms
+64 bytes from 2001:db8:12::101: icmp_seq=3 ttl=64 time=1.07 ms
 
 --- 2001:db8:12::101 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2055ms
-rtt min/avg/max/mdev = 0.692/0.733/0.811/0.054 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2072ms
+rtt min/avg/max/mdev = 0.684/0.847/1.066/0.160 ms
 ```
 
 ## 撤销与注意事项

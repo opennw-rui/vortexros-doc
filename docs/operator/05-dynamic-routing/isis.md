@@ -85,7 +85,9 @@ isis 1
 
 在对端执行 `display isis 1 route ipv4 level-2` 和 `display isis 1 route ipv6 level-1`。分别确认 `0.0.0.0/0` 和 `::/0` 出现在指定级别。用地址族对应的 `ping` 检查缺省路径上的实际可达性。两种地址族配置独立，使用 `undo default-route-advertise` 或 `undo ipv6 default-route-advertise` 分别撤销。
 
-双节点实测中，两台设备通过 Ethernet0 相连，链路地址为 `198.18.244.1/24`、`198.18.244.2/24` 和 `2001:db8:244::1/64`、`2001:db8:244::2/64`。发布设备具有 IPv4 缺省路由，接收设备学到两个地址族的缺省路由。对发布设备上未在 IS-IS 发布的两个 LoopBack 地址分别发起探测，均收到 3 个应答。
+双节点实测中，两台设备通过 GE0/0/1 相连，链路地址为 `198.18.244.1/24`、`198.18.244.2/24` 和 `2001:db8:244::1/64`、`2001:db8:244::2/64`。发布设备具有 IPv4 缺省路由，接收设备学到两个地址族的缺省路由。对发布设备上未在 IS-IS 发布的两个 LoopBack 地址分别发起探测，均收到 3 个应答。
+
+本页实测节选保留旧版端口名。
 
 ```text
 <VortexROS> display isis 1 route ipv4 level-2
@@ -114,18 +116,21 @@ Route information for ISIS(1)
 下面的配置片段用在启用两个级别的广播接口上。
 
 ```text
-interface Ethernet0
+interface GE0/0/1
  isis timer hello 4 level-1
  isis timer hello 7 level-2
 #
 ```
 
-提交后用 `display isis interface Ethernet0 verbose` 检查两个级别的 `Hello interval`，再用 `display isis peer interface Ethernet0` 确认邻接仍为 Up。调小发送间隔会增加控制报文数量。设备用各级别配置值安排发送，成为 DIS 时沿用原间隔。
+提交后用 `display isis interface GE0/0/1 verbose` 检查两个级别的 `Hello interval`，再用 `display isis peer interface GE0/0/1` 确认邻接仍为 Up。调小发送间隔会增加控制报文数量。设备用各级别配置值安排发送，成为 DIS 时沿用原间隔。
 
 双栈广播链路上，设备的实际查询结果如下。两个级别的邻接均处于活动状态。
 
+```vortexros-cli
+display isis interface GE0/0/1 verbose 1
+```
+
 ```text
-<VortexROS> display isis interface Ethernet0 verbose 1
 Interface information for ISIS(1)
                        -----------------------------------
  Interface       Id      IPV4.State IPV6.State   MTU  Type  DIS
@@ -150,16 +155,19 @@ Interface information for ISIS(1)
 
 ### 按接口查看邻接与计时
 
-使用 `display isis peer interface Ethernet0 verbose` 查看指定接口的邻接。邻接明细包括正在运行的地址族、链路类型和最近一次邻接变化。广播链路上的对端设备如果在同一个区域内同时运行 Level-1 和 Level-2，简表和明细都会为这两个级别各显示一行。检查邻接时应同时核对接口、级别与状态。
+使用 `display isis peer interface GE0/0/1 verbose` 查看指定接口的邻接。邻接明细包括正在运行的地址族、链路类型和最近一次邻接变化。广播链路上的对端设备如果在同一个区域内同时运行 Level-1 和 Level-2，简表和明细都会为这两个级别各显示一行。检查邻接时应同时核对接口、级别与状态。
 
-使用 `display isis interface Ethernet0 verbose` 查看同一个接口的运行状态。明细按级别列出接口成本、活动邻接数量和接口实际使用的 Hello、CSNP、PSNP 定时器。通过明细核对成本时，应查看该接口和目标路由使用的同一级别。
+使用 `display isis interface GE0/0/1 verbose` 查看同一个接口的运行状态。明细按级别列出接口成本、活动邻接数量和接口实际使用的 Hello、CSNP、PSNP 定时器。通过明细核对成本时，应查看该接口和目标路由使用的同一级别。
 
-设备存在多个 IS-IS 进程时，可以在查询末尾加上进程编号或 `vpn-instance NAME`。例如 `display isis peer interface Ethernet0 verbose 1`。现有的 `display isis 1 peer` 仍可用来查看进程内全部邻接。
+设备存在多个 IS-IS 进程时，可以在查询末尾加上进程编号或 `vpn-instance NAME`。例如 `display isis peer interface GE0/0/1 verbose 1`。现有的 `display isis 1 peer` 仍可用来查看进程内全部邻接。
 
-在一条双栈广播链路上，两台设备的 Ethernet0 分别建立了 Level-1 和 Level-2 邻接。以下查询节选显示同一系统 ID 的两个级别，`Type` 列区分级别，`Total Peer(s)` 统计邻接条目。收到对端通告的动态主机名后，`System Id` 列也可能显示主机名。
+在一条双栈广播链路上，两台设备的 GE0/0/1 分别建立了 Level-1 和 Level-2 邻接。以下查询节选显示同一系统 ID 的两个级别，`Type` 列区分级别，`Total Peer(s)` 统计邻接条目。收到对端通告的动态主机名后，`System Id` 列也可能显示主机名。
+
+```vortexros-cli
+display isis peer interface GE0/0/1 verbose 1
+```
 
 ```text
-<VortexROS> display isis peer interface Ethernet 0 verbose 1
 Peer information for ISIS(1)
                           ------------------------------
  System Id        Interface       Circuit Id   State HoldTime Type PRI
@@ -180,8 +188,11 @@ Peer information for ISIS(1)
 
 对同一接口执行详细查询时，`Active peers` 按级别计数，两个级别各有一个邻接。
 
+```vortexros-cli
+display isis interface GE0/0/1 verbose 1
+```
+
 ```text
-<VortexROS> display isis interface Ethernet 0 verbose 1
 Interface information for ISIS(1)
                        -----------------------------------
  Interface       Id      IPV4.State IPV6.State   MTU  Type  DIS
@@ -241,8 +252,6 @@ Total LSP(s): 1
 
 <span id="observed"></span>
 
-实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。
-
 (recorded-result-05-dynamic-routing-isis)=
 ### 运行查询实测节选
 
@@ -258,6 +267,19 @@ Peer information for ISIS(20)
  Total Peer(s): 2
 ```
 
+### 对应案例的当前版本回显
+
+以下节选取自 [在指定 VPN 启用双栈 IS-IS](isis/cases/example-1.md) 的实际查询，地址、接口及运行状态均对应链接中的案例。
+
+```text
+<VortexROS> display isis 10 peer
+                          Peer information for ISIS(10)
+                          ------------------------------
+ System Id        Interface       Circuit Id   State HoldTime Type PRI
+ VortexROS        GE0/0/1         2020.2020.2020 Up    28s      2    -
+ Total Peer(s): 1
+```
+
 <span id="precautions"></span>
 
 (section-operator-05-dynamic-routing-isis-4)=
@@ -265,10 +287,10 @@ Peer information for ISIS(20)
 
 同一广播链路的 Level-1 与 Level-2 分别选举 DIS。优先级越高越优先，缺省为 64。省略级别时设置两级。在本例中，对端两级优先级均为 70。本端的 Level-1 优先级为 95，Level-2 为 10，因此本端担任 Level-1 DIS，对端担任 Level-2 DIS。
 
-先配置带 NET 的 IS-IS 进程，并在 Ethernet0 下用 `isis enable 1` 启用该进程，再应用以下接口增量。
+先配置带 NET 的 IS-IS 进程，并在 GE0/0/1 下用 `isis enable 1` 启用该进程，再应用以下接口增量。
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  isis priority 95 level-1
  isis priority 10 level-2
 #
@@ -276,8 +298,11 @@ interface Ethernet0
 
 查询两级运行值。以下是选举收敛后的实测节选。
 
+```vortexros-cli
+display isis 1 interface GE0/0/1 verbose
+```
+
 ```text
-<VortexROS> display isis 1 interface Ethernet0 verbose
    L1:
      Cost            : 10
      Active peers    : 1
@@ -298,10 +323,10 @@ interface Ethernet0
 
 广播链路由 DIS 定期发送完整序列号报文，让邻居核对链路状态数据库。如果接口同时运行 Level-1 和 Level-2，可以分级配置 CSNP 间隔。合法范围为 1 至 600 秒，默认 10 秒。这是设定的调度间隔，实际发送时间受协议抖动影响。
 
-先配置带 NET 的 IS-IS 进程，并在 Ethernet0 下用 `isis enable 1` 启用该进程，再应用以下接口增量。
+先配置带 NET 的 IS-IS 进程，并在 GE0/0/1 下用 `isis enable 1` 启用该进程，再应用以下接口增量。
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  isis timer csnp 2 level-1
  isis timer csnp 5 level-2
 #
@@ -309,8 +334,11 @@ interface Ethernet0
 
 以下是本端担任两级 DIS 时的实测节选。
 
+```vortexros-cli
+display isis 1 interface GE0/0/1 verbose
+```
+
 ```text
-<VortexROS> display isis 1 interface Ethernet0 verbose
    L1:
      CSNP interval   : 2 s
    L2:
@@ -323,17 +351,20 @@ interface Ethernet0
 
 PSNP 用于确认接收或请求缺失的链路状态通告。`isis timer psnp` 的默认值为 2 秒，范围为 1 至 120 秒。点到点接口的两级使用同一个间隔。示例将 PSNP 调度改为 4 秒，并将 CSNP 调度改为 5 秒。
 
-先配置带 NET 的 IS-IS 进程，并在 Ethernet0 下用 `isis enable 1` 启用该进程，再应用以下接口增量。
+先配置带 NET 的 IS-IS 进程，并在 GE0/0/1 下用 `isis enable 1` 启用该进程，再应用以下接口增量。
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  isis timer csnp 5
  isis timer psnp 4
 #
 ```
 
+```vortexros-cli
+display isis 1 interface GE0/0/1 verbose
+```
+
 ```text
-<VortexROS> display isis 1 interface Ethernet0 verbose
    L1:
      Cost            : 10
      Active peers    : 1

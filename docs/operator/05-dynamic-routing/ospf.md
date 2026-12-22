@@ -90,7 +90,7 @@ display ip routing-table protocol ospf
 
 `display ospf 1 lsdb area 42` 只查看进程 1 在区域 `0.0.0.42` 的数据库。区域号可以写成十进制或点分形式。在区域号后可再指定 LSA 类型、Link State ID、发起 Router ID 和年龄条件。无匹配时会显示 `Total LSAs: 0`。
 
-以下用两条点到点链路连接 R1 与 R2。两端的 `Ethernet0` 属于区域 `0.0.0.0`，`Ethernet1` 属于区域 `0.0.0.42`。两条链路邻接为 Full 后，在 R1 查询 R2 在区域 `0.0.0.42` 发布的 Router LSA。
+以下用两条点到点链路连接 R1 与 R2。两端的 `GE0/0/1` 属于区域 `0.0.0.0`，`GE0/0/2` 属于区域 `0.0.0.42`。两条链路邻接为 Full 后，在 R1 查询 R2 在区域 `0.0.0.42` 发布的 Router LSA。
 
 ```vortexros-cli
 display ospf 1 lsdb area 0.0.0.42 router 244.0.0.2 originate-router 244.0.0.2
@@ -123,34 +123,16 @@ display ospf 1 lsdb
 display ospf 1 routing
 ```
 
-`display ospf peer brief`按以下顺序显示，Interface位于Neighbor id左侧：
+`display ospf 1 peer brief` 先显示进程、Router ID 和 VPN，再按 `Area Id`、`Pri`、`Last Progress`、`Dead Time`、`Interface`、`Neighbor ID`、`State` 的顺序列出邻居。用接口名和邻居 Router ID 找到同一条邻接，再检查状态和失效倒计时。
 
-```text
-Area Id    Pri  Up Time   Dead Time  Interface   Neighbor id  State
-0.0.0.0      1  00:12:31  00:00:38   Vlanif12    10.0.0.2     Full
-```
-
-修改与删除示例：
-
-```text
-interface Vlanif 12
- undo ospf dr-priority
- undo ospf network-type
- undo ospf enable 1
-undo ospf 1
-commit
-```
-
-撤销接口激活只影响该接口；删除进程会撤销该进程的全部邻居和路由。
+只取消 Vlanif12 上对进程 1 的显式激活时，在该接口视图执行 `undo ospf enable 1` 并提交。要恢复默认的 DR 优先级或网络类型，分别执行 `undo ospf dr-priority` 或 `undo ospf network-type`。
 
 <span id="observed"></span>
-
-实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。
 
 (recorded-result-05-dynamic-routing-ospf)=
 ### 运行查询实测节选
 
-三节点 IPv4 OSPF 实测。P2 在区域 0 中与 1.1.1.1 和 3.3.3.3 都到达 Full。
+以下邻居简表为旧版格式。P2 在区域 0 中与 1.1.1.1 和 3.3.3.3 都到达 Full。
 
 ```text
 <VortexROS> display ospf 1 peer brief
@@ -196,7 +178,7 @@ ospf 1
 
 在 NBMA 网络上，使用对端接口的 IPv4 地址配置静态邻居。接口的 DR 优先级决定本端的选举资格。`peer` 的 `dr-priority` 记录该邻居的初始优先级，收到 Hello 后可在 `display ospf peer` 检查对端实际通告的优先级。
 
-下例连接 R1 Ethernet0 与 R2 Ethernet0。两个接口处于同一 IPv4 子网、同一 OSPF 区域，Hello 与 Dead 间隔一致。
+下例连接 R1 GE0/0/1 与 R2 GE0/0/1。两个接口处于同一 IPv4 子网、同一 OSPF 区域，Hello 与 Dead 间隔一致。
 
 R1
 
@@ -218,11 +200,15 @@ ospf 1
 
 ```text
 <VortexROS> display ospf 1 peer
-OSPF Process 1 with Router ID 227.0.0.2
+
+         OSPF Process 1 with Router ID 227.0.0.2
                  Neighbors
- Area 0 interface 198.18.227.2(Ethernet0)'s neighbors
+
+ Area 0.0.0.0 interface 198.18.227.2(GE0/0/1)'s neighbors
  Router ID: 227.0.0.1          Address: 198.18.227.1
    State: Full  Priority: 50
+   Dead timer due in 3.124s
+   Neighbor is up for 18.848s
 ```
 
 `undo peer` 撤销该邻居的静态配置。已有邻接可能继续由 Hello 维持，可用 `display ospf 1 peer` 观察实际状态。完整拓扑和双栈验证见 [NBMA 静态邻居案例](ospf/cases/nbma-static-neighbors.md)。
@@ -479,7 +465,7 @@ ospf 1 router-id 192.0.2.191
 return
 ```
 
-R1 与 R3 的物理邻接仍在 Area 7。用 `display ospf 1 peer brief` 检查运行中的虚连接，再用 `display ip routing-table` 验证远端区域的实际前缀。两端需要为虚连接设置独立 MD5 认证时，参见[OSPF 虚连接 MD5 认证](ospf/cases/virtual-link-authentication.md)。此次三节点实测的邻接行如下。
+下方的旧版简表中，R1 与 R3 的物理邻接仍在 Area 7。用 `display ospf 1 peer brief` 检查运行中的虚连接，再用 `display ip routing-table` 验证远端区域的实际前缀。两端需要为虚连接设置独立 MD5 认证时，参见[OSPF 虚连接 MD5 认证](ospf/cases/virtual-link-authentication.md)。此次三节点实测的邻接行如下。
 
 ```text
  Area Id    Pri   Up Time        Dead Time       Interface         Neighbor id      State
@@ -495,34 +481,7 @@ R1 与 R3 的物理邻接仍在 Area 7。用 `display ospf 1 peer brief` 检查�
 (section-operator-05-dynamic-routing-ospf-6)=
 ### 验证与撤销
 
-```vortexros-cli
-display ospf 1 brief
-display ospf 1 peer brief
-display ospf 1 peer 10.0.0.2
-display ospf 1 interface
-display ospf 1 lsdb
-display ospf 1 routing
-```
-
-`display ospf peer brief`按以下顺序显示，Interface位于Neighbor id左侧：
-
-```text
-Area Id    Pri  Up Time   Dead Time  Interface   Neighbor id  State
-0.0.0.0      1  00:12:31  00:00:38   Vlanif12    10.0.0.2     Full
-```
-
-修改与删除示例：
-
-```text
-interface Vlanif 12
- undo ospf dr-priority
- undo ospf network-type
- undo ospf enable 1
-undo ospf 1
-commit
-```
-
-撤销接口激活只影响该接口。删除进程会撤销该进程的全部邻居和路由。
+按{ref}`进程和接口查询步骤 <section-operator-05-dynamic-routing-ospf-4>`检查邻接和路由。要删除整个进程，在系统视图执行 `undo ospf 1` 并提交。该进程的全部邻接和路由都会撤销。
 
 在用户视图执行 `reset ospf 1 process` 可重置进程 1。该操作仅在整机已提交配置中只有一个 OSPFv2 进程时可用。设备同时配置公网和具名 VPN 的 OSPFv2 进程，或配置多个具名进程时，会拒绝重置。操作前查看 Running 中的进程数量，操作后用 `display ospf peer` 核对邻接恢复。
 
@@ -537,7 +496,7 @@ commit
 | `log-adjacency-changes` 或 `undo log-adjacency-changes detail` | 记录邻居进入 Full 和状态回退。 |
 | `undo log-adjacency-changes` | 关闭该进程的邻接状态日志。 |
 
-使用 `display ospf peer` 查询当前状态，用 `display logbuffer service ospf` 查看状态变化的时间、接口、邻居 ID 和原因。配置中没有日志设置行时，使用默认详细模式。正常 DBD 交换和 LSA 调度记录可在原始 journal 中查看。邻接状态、回退原因和协议故障仍可从日志中心查看。
+使用 `display ospf peer` 查询当前状态，用 `display logbuffer service frr | include OSPF` 查看状态变化的时间、接口、邻居 ID 和原因。配置中没有日志设置行时，使用默认详细模式。正常 DBD 交换和 LSA 调度记录可在原始 journal 中查看。邻接状态、回退原因和协议故障仍可从日志中心查看。
 
 <p data-legacy-id="id1" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#case-conditions-05-dynamic-routing-ospf">配置准备</a></p>
@@ -561,7 +520,7 @@ commit
 | OSPF | `filter ip-prefix NAME import` 或 `filter ip-prefix NAME export` | `undo filter import` 或 `undo filter export` |
 | OSPFv3 | `filter ipv6-prefix NAME import` 或 `filter ipv6-prefix NAME export` | `undo filter import` 或 `undo filter export` |
 
-例如，R1 的 Ethernet0 接入 Area 0，Ethernet1 接入 Area 7。Area 0 的设备发布两个环回 192.0.2.211/32 和 192.0.2.212/32。要让 Area 7 保留 192.0.2.212/32，可在 R1 配置：
+例如，R1 的 GE0/0/1 接入 Area 0，GE0/0/2 接入 Area 7。Area 0 的设备发布两个环回 192.0.2.211/32 和 192.0.2.212/32。要让 Area 7 保留 192.0.2.212/32，可在 R1 配置：
 
 ```vortexros-config
 ip ip-prefix OF11-IN4 index 5 deny 192.0.2.211 32

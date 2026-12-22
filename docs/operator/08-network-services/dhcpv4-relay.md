@@ -54,6 +54,8 @@ IPv4 DHCP 服务器使用 `giaddr` 识别客户端链路。核对服务器路径
 (case-verification-08-network-services-dhcpv4-relay)=
 ### 通用验证
 
+本页实测节选保留旧版端口名。
+
 ```vortexros-cli
 display dhcp relay
 display ip interface brief
@@ -68,8 +70,11 @@ display ip interface brief
 
 在另一套双栈拓扑中，中继目标是服务器 198.18.82.2。行中的 `running` 表示中继正在运行。客户端能否取得地址仍用实际租约验证。
 
+```vortexros-cli
+display dhcp relay interface GE0/0/1
+```
+
 ```text
-<VortexROS> display dhcp relay interface Ethernet0
 Interface  Address-Family  Role   Pool/Servers  VPN-Instance  State    Address  Delegated-Prefix
 Ethernet0  IPv4            relay  198.18.82.2   default       running  -        -
 ```

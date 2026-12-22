@@ -17,7 +17,7 @@ nav_feature: true
 (section-installation-05-vpp-startup-2)=
 ## 工作原理
 
-可按 PCI 设备选择 DPDK 模式，并配置队列、CPU 和大页。保存后通过 reset dataplane 激活。
+每个受管物理口可以选择 `kernel` 或 `dpdk`。在同一台设备上，Linux 和 VPP 可以分别管理不同的端口。修改驱动模式、队列、描述符或启动资源后，先提交并保存，再重启设备。重启前，端口仍按当前启动时的配置工作。
 
 <span id="examples"></span>
 
@@ -32,7 +32,17 @@ nav_feature: true
 (case-conditions-installation-05-vpp-startup)=
 ### 配置条件
 
-在系统视图进入 `dataplane`，根据实际 PCI 设备设置所需模式。用 `device ?` 查找可选设备或参数，已有受管设备可通过 `device name Ethernet3` 进入对应视图。先核对网卡驱动、IOMMU 分组、CPU 与内存，再设置队列、描述符或大页。
+从独立控制台核对 PCI 地址、当前驱动、IOMMU 分组和管理链路。将管理口切换为 DPDK 会中断远程登录。
+
+```vortexros-cli
+display dataplane interfaces topological
+display dataplane interface mapping
+display dataplane cpu topological
+display dataplane memory
+display dataplane iommu
+```
+
+`interfaces topological` 还列出未纳管的 Linux PCI 网卡。`interface mapping` 显示当前接口对应关系。`Backend` 为 `Kernel` 或 `VPP` 时分别表示 Linux 或 VPP。显示 `-` 时，尚未读到对应的活动接口。配置 CPU 时使用 `CPU` 列的编号，同一插槽、同一物理核心的逻辑 CPU 共享核心资源。按网卡所在 NUMA 节点核对 CPU 与大页。节点未知时，不要将其当作节点 0。
 
 (section-installation-05-vpp-startup-5)=
 ### 配置步骤
@@ -41,7 +51,7 @@ nav_feature: true
 
 ```vortexros-config
 dataplane
- device 0000:03:00.0 name Ethernet 0
+ device 0000:03:00.0 name GE0/0/1
   mode dpdk
   queues rx 2 tx 2
   descriptors rx 1024 tx 1024
@@ -49,49 +59,46 @@ dataplane
 return
 ```
 
-录入后依次执行`commit`、`return`、`save`并确认保存，再执行`reset dataplane`。该操作可能短时中断相关链路及业务。
+上面是配置文件片段。在终端逐级进入视图，用 `quit` 返回系统视图后执行以下命令。保存时按提示确认，安排好维护窗口再重启。
 
 ```vortexros-cli
+commit check
 commit
 return
 save
-reset dataplane
+reboot
 ```
 
-看到 `Saved boot settings ... Reboot is required before these settings can be used` 时，引导参数已保存，等待重启生效。通过控制台执行 `reboot`，重新登录后再次执行 `reset dataplane`，再用 `display dataplane` 核对活动模式和端口归属。初次从 Linux 切换到 DPDK 时，先执行激活命令写入引导参数，再按提示重启。
-
-只有`display dataplane interfaces topological`中目标端口的`Active`为DPDK、驱动为实际使用的DPDK绑定驱动，并且`display interface brief`与实际收发均正确，才完成接管。`Desired=dpdk`只表示配置目标。
+修改已配置端口时，在 `dataplane` 视图执行 `device name GE0/0/1` 即可进入设备视图。要让该口改由 Linux 驱动，在设备视图执行 `mode kernel`，再提交、保存并重启。
 
 (case-verification-installation-05-vpp-startup)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
-```text
-<VortexROS> display dataplane interfaces topological
-<VortexROS> display interface brief
-<VortexROS> display interface hardware offload Ethernet0
+```vortexros-cli
+display dataplane interfaces topological
+display dataplane interface mapping
+display interface brief
+display interface hardware offload GE0/0/1
 ```
 
-接口已被 VPP 接管时，在接口摘要及数据面拓扑中核对 DPDK 类型或活动模式。要回到 Linux，调整目标设备模式、提交、保存，再执行 `reset dataplane`，从独立控制台复查驱动、地址和双向转发。
+核对目标 PCI 设备的 `Desired`、`Active`、`Driver` 和队列数。`Desired` 仅表示配置目标。改回 Linux 后，检查实际网卡名、管理地址和回程路由。用对端双向发包确认业务恢复。
 
 [接口](../operator/interfaces.md) · [二层交换](../operator/layer2-switching.md)
 
-[调整 DPDK 队列并核对失败回退](05-vpp-startup/cases/queue-reset-recovery.md)提供双栈设备拓扑、三台设备的网络配置及实际回显。
+[调整 DPDK 描述符并检查双向转发](05-vpp-startup/cases/queue-reset-recovery.md)提供双栈设备拓扑、三台设备的网络配置及实际回显。
 
 <span id="observed"></span>
 
 (section-installation-05-vpp-startup-6)=
 ### 接口已接管的实测回显
 
-两块 Virtio 口在空盘启动后绑定 `vfio-pci`。`Desired` 表示配置目标，`Active` 和 `Driver` 用于确认当前运行结果。
+以下节选来自 QEMU 虚拟机的 `display dataplane interface mapping`。PCI 地址 `0000:00:10.0` 对应的端口由 VPP 管理，Linux 侧的接口名为 `eth1`。
 
 ```text
-<VortexROS> display dataplane interfaces topological
-Dataplane interfaces
-  PCI            Interface       NUMA     Group    Desired    Active       Driver           RX queues
-  0000:00:08.0   Ethernet0       unknown  3        dpdk       DPDK         vfio-pci         1/1
-  0000:00:09.0   Ethernet1       unknown  4        dpdk       DPDK         vfio-pci         1/1
+------------------------------------------------------------------------------
+NOS Interface      VPP Interface     Linux Interface   PCI Address     Backend
+------------------------------------------------------------------------------
+2.5GE0/0/1         2.5GE0/0/1        eth1              0000:00:10.0    VPP
 ```
 
 <span id="precautions"></span>
@@ -99,7 +106,7 @@ Dataplane interfaces
 (section-installation-05-vpp-startup-7)=
 ## 注意事项
 
-激活可能中断转发和远程登录。核对物理拓扑、队列和 IOMMU，需要时安排重启。
+如果重启后端口归属不符合预期，先从控制台检查 `display health` 和 `display vpp interface-ownership verbose`，再核对保存的 PCI 地址、驱动模式和队列设置。
 
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-installation-05-vpp-startup">配置准备</a></p>

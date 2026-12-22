@@ -50,8 +50,6 @@ display mpls forwarding-table
 
 <span id="observed"></span>
 
-实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。
-
 (recorded-result-10-mpls-l3vpn-l3vpn)=
 ### VPNv4 和 6VPE 的实测结果
 
@@ -61,6 +59,8 @@ display mpls forwarding-table
 ### 命令回显实测节选
 
 在测试租户 CUST-A 中核对 IPv6 路由。BGP 安装了远端 IPv6 路由，下一跳使用 IPv4 映射形式。实际双向转发还应从租户 CE 发包验证。
+
+本页实测节选保留旧版端口名。
 
 ```text
 <P1> display ipv6 routing-table vpn-instance CUST-A

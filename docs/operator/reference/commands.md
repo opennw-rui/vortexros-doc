@@ -2,7 +2,7 @@
 
 本页列出当前版本实际提供的CLI。每条命令路径只出现一次；同一命令在不同视图中的合法写法会合并展示。配置命令先保存在当前登录会话中，执行 `commit` 成功后生效；显示命令不会改变设备配置。
 
-本参考包含 **1276** 条规范命令路径。
+本参考包含 **1287** 条规范命令路径。
 
 ## 阅读说明
 
@@ -23,6 +23,18 @@
 
   ```text
   commit
+  ```
+
+### `commit check`
+
+- 类别：即时运维命令
+- 执行效果：立即执行受权限控制的运维动作，不写入配置。
+- 视图：`任意允许视图`
+- CLI 帮助：validate the merged candidate without applying or saving it
+- 合法语法：
+
+  ```text
+  commit check
   ```
 
 ### `end`
@@ -711,6 +723,18 @@
   scp server enable
   ```
 
+### `screen-length`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`ui-console0`、`ui-vty`
+- CLI 帮助：Set initial terminal output policy
+- 合法语法：
+
+  ```text
+  screen-length LINES
+  ```
+
 ### `ssh server port`
 
 - 类别：配置命令
@@ -769,6 +793,18 @@
 
   ```text
   terminal monitor
+  ```
+
+### `terminal monitor default`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`ui-console0`、`ui-vty`
+- CLI 帮助：Set initial terminal output policy
+- 合法语法：
+
+  ```text
+  terminal monitor default {enable | disable}
   ```
 
 ### `undo clock timezone`
@@ -927,6 +963,18 @@
   undo scp server enable
   ```
 
+### `undo screen-length`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`ui-console0`、`ui-vty`
+- CLI 帮助：Set initial terminal output policy
+- 合法语法：
+
+  ```text
+  undo screen-length
+  ```
+
 ### `undo ssh server port`
 
 - 类别：配置命令
@@ -985,6 +1033,18 @@
 
   ```text
   undo terminal monitor
+  ```
+
+### `undo terminal monitor default`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`ui-console0`、`ui-vty`
+- CLI 帮助：Set initial terminal output policy
+- 合法语法：
+
+  ```text
+  undo terminal monitor default
   ```
 
 ### `undo user-interface maximum-vty`
@@ -1298,7 +1358,7 @@
 - 合法语法：
 
   ```text
-  device { PCI-BDF name Ethernet NUMBER | name IFNAME }
+  device { PCI-BDF name PORT-NAME | name IFNAME }
   ```
 
 ### `dhcp client classless-route enable`
@@ -1598,7 +1658,7 @@
 - 合法语法：
 
   ```text
-  display dataplane [verbose|interfaces [topological]|cpu [topological]|memory|iommu|tables]
+  display dataplane [verbose|interface mapping|interfaces [topological]|cpu [topological]|memory|iommu|tables]
   ```
 
 ### `display eth-trunk`
@@ -1610,7 +1670,7 @@
 - 合法语法：
 
   ```text
-  display eth-trunk [INTEGER<0-9>]
+  display eth-trunk [INTEGER<0-99>]
   ```
 
 ### `display flow-steering`
@@ -1742,7 +1802,7 @@
 - 合法语法：
 
   ```text
-  display mac-address [MAC | vlan VLAN-ID | bridge-domain BD | interface IF | static | dynamic]
+  display mac-address [MAC | vlan VLAN-ID | bridge-domain BD | interface IF [static | dynamic] | static | dynamic] [verbose]
   ```
 
 ### `display vlan`
@@ -1826,7 +1886,7 @@
 - 合法语法：
 
   ```text
-  eth-trunk INTEGER<0-9>
+  eth-trunk INTEGER<0-99>
   ```
 
 ### `evpn`
@@ -1955,7 +2015,7 @@
   ip address dhcp-alloc
   ```
 
-### `ip binding vpn-instance`
+### `ip bind vpn`
 
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
@@ -1964,7 +2024,7 @@
 - 合法语法：
 
   ```text
-  ip binding vpn-instance NAME
+  ip bind vpn NAME
   ```
 
 ### `ip pool`
@@ -2157,18 +2217,6 @@
 
   ```text
   ipv6 nd ra prefix IP PREFIXLEN VALID PREFERRED [no-autoconfig] [off-link]
-  ```
-
-### `ipv6 route-static group name`
-
-- 类别：配置命令
-- 执行效果：修改当前会话配置；执行 commit 成功后生效。
-- 视图：`系统视图`（也可从其他配置视图直接调用）
-- CLI 帮助：enter an IPv6 static route group
-- 合法语法：
-
-  ```text
-  ipv6 route-static group name GROUP
   ```
 
 ### `ipv6 urpf`
@@ -2392,7 +2440,7 @@
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
 - 视图：`接口视图`
-- CLI 帮助：create a same-name Linux control-plane interface mapping
+- CLI 帮助：create the Linux control-plane interface mapping
 - 合法语法：
 
   ```text
@@ -2409,6 +2457,30 @@
 
   ```text
   lldp enable
+  ```
+
+### `log-threshold input-rate`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Set or reset the bandwidth alarm threshold
+- 合法语法：
+
+  ```text
+  log-threshold input-rate HIGH resume-rate LOW
+  ```
+
+### `log-threshold output-rate`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Set or reset the bandwidth alarm threshold
+- 合法语法：
+
+  ```text
+  log-threshold output-rate HIGH resume-rate LOW
   ```
 
 ### `mac-address`
@@ -3205,11 +3277,11 @@
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
 - 视图：`系统视图`（也可从其他配置视图直接调用）
-- CLI 帮助：enter an IPv4 static route group
+- CLI 帮助：Enter an IPv4 or IPv6 static route group
 - 合法语法：
 
   ```text
-  route-static group name GROUP
+  route-static group [ipv6] GROUP
   ```
 
 ### `shutdown`
@@ -3857,7 +3929,7 @@
 - 合法语法：
 
   ```text
-  undo eth-trunk [INTEGER<0-9>]
+  undo eth-trunk [INTEGER<0-99>]
   ```
 
 ### `undo flow-steering enable`
@@ -3944,7 +4016,7 @@
   undo ip address dhcp-alloc
   ```
 
-### `undo ip binding vpn-instance`
+### `undo ip bind vpn`
 
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
@@ -3953,7 +4025,7 @@
 - 合法语法：
 
   ```text
-  undo ip binding vpn-instance
+  undo ip bind vpn NAME
   ```
 
 ### `undo ip pool`
@@ -4134,18 +4206,6 @@
 
   ```text
   undo ipv6 nd ra prefix [IP PREFIXLEN]
-  ```
-
-### `undo ipv6 route-static group name`
-
-- 类别：配置命令
-- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
-- 视图：`系统视图`（也可从其他配置视图直接调用）
-- CLI 帮助：delete an IPv6 static route group
-- 合法语法：
-
-  ```text
-  undo ipv6 route-static group name GROUP
   ```
 
 ### `undo ipv6 urpf`
@@ -4374,6 +4434,30 @@
 
   ```text
   undo lldp enable
+  ```
+
+### `undo log-threshold input-rate`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Set or reset the bandwidth alarm threshold
+- 合法语法：
+
+  ```text
+  undo log-threshold input-rate
+  ```
+
+### `undo log-threshold output-rate`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`接口视图`
+- CLI 帮助：Set or reset the bandwidth alarm threshold
+- 合法语法：
+
+  ```text
+  undo log-threshold output-rate
   ```
 
 ### `undo mac-address`
@@ -5071,11 +5155,11 @@
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
 - 视图：`系统视图`（也可从其他配置视图直接调用）
-- CLI 帮助：delete an IPv4 static route group
+- CLI 帮助：Delete an IPv4 or IPv6 static route group
 - 合法语法：
 
   ```text
-  undo route-static group name GROUP
+  undo route-static group [ipv6] GROUP
   ```
 
 ### `undo shutdown`
@@ -5476,7 +5560,7 @@
 - 合法语法：
 
   ```text
-  display ip fib [vpn-instance VRF]
+  display ip fib [vpn-instance VRF] [ADDRESS [LENGTH | MASK] | PREFIX/LENGTH]
   ```
 
 ### `display ip interface brief`
@@ -5536,7 +5620,7 @@
 - 合法语法：
 
   ```text
-  display ip routing-table group [name GROUP] [route PREFIX] [verbose]
+  display ip routing-table group [GROUP] [route PREFIX] [verbose]
   ```
 
 ### `display ip vpn-instance`
@@ -5584,7 +5668,7 @@
 - 合法语法：
 
   ```text
-  display ipv6 fib [vpn-instance VRF]
+  display ipv6 fib [vpn-instance VRF] [ADDRESS [LENGTH] | PREFIX/LENGTH]
   ```
 
 ### `display ipv6 interface`
@@ -5671,18 +5755,6 @@
   display ipv6 prefix [NAME [verbose|first-match PREFIX]]
   ```
 
-### `display ipv6 route-static group`
-
-- 类别：只读显示命令
-- 执行效果：显示设备配置或运行状态，不修改配置。
-- 视图：`任意允许视图`
-- CLI 帮助：display IPv6 static route groups
-- 合法语法：
-
-  ```text
-  display ipv6 route-static group [name GROUP] [verbose]
-  ```
-
 ### `display ipv6 routing-table`
 
 - 类别：只读显示命令
@@ -5704,7 +5776,7 @@
 - 合法语法：
 
   ```text
-  display ipv6 routing-table group [name GROUP] [route PREFIX] [verbose]
+  display ipv6 routing-table group [GROUP] [route PREFIX] [verbose]
   ```
 
 ### `display ipv6 urpf`
@@ -5724,11 +5796,11 @@
 - 类别：只读显示命令
 - 执行效果：显示设备配置或运行状态，不修改配置。
 - 视图：`任意允许视图`
-- CLI 帮助：display IPv4 static route groups
+- CLI 帮助：Display IPv4/IPv6 static route groups
 - 合法语法：
 
   ```text
-  display route-static group [name GROUP] [verbose]
+  display route-static group [ipv6] [GROUP] [verbose]
   ```
 
 ### `import route-group ipv4`
@@ -6340,6 +6412,18 @@
 
   ```text
   algorithm { hmac-sha-256 | md5 }
+  ```
+
+### `allow-as-set`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`BGP地址族视图`、`BGP视图`
+- CLI 帮助：permit AS_SET for all peers and families while an as-set aggregate exists
+- 合法语法：
+
+  ```text
+  allow-as-set
   ```
 
 ### `apply as-path`
@@ -6985,6 +7069,18 @@
 
   ```text
   domain-authentication-mode { simple | md5 } { plain | cipher } KEY
+  ```
+
+### `ebgp-requires-policy`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`BGP地址族视图`、`BGP视图`
+- CLI 帮助：require explicit import and export policies for eBGP across this instance (may withdraw routes)
+- 合法语法：
+
+  ```text
+  ebgp-requires-policy
   ```
 
 ### `filter ip-prefix`
@@ -8088,6 +8184,18 @@
   undo aggregate-address X:X::X/M
   ```
 
+### `undo allow-as-set`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`BGP地址族视图`、`BGP视图`
+- CLI 帮助：withdraw instance-wide permission for AS_SET
+- 合法语法：
+
+  ```text
+  undo allow-as-set
+  ```
+
 ### `undo apply as-path`
 
 - 类别：配置命令
@@ -8521,6 +8629,18 @@
 
   ```text
   undo domain-authentication-mode
+  ```
+
+### `undo ebgp-requires-policy`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`BGP地址族视图`、`BGP视图`
+- CLI 帮助：restore the default eBGP policy requirement (disabled)
+- 合法语法：
+
+  ```text
+  undo ebgp-requires-policy
   ```
 
 ### `undo filter`
@@ -10809,7 +10929,7 @@
   destination address [not] <VALUE>
   ```
   ```text
-  destination address { IP MASK | IP/LEN | IP }
+  destination address { IP MASK | IP/LEN | IP | any }
   ```
 
 ### `destination address-set`
@@ -10841,7 +10961,7 @@
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
 - 视图：`NAT规则视图`、`control-plane-rule`
-- CLI 帮助：Match destination port；match a transport port or range
+- CLI 帮助：Match destination port；match destination port
 - 合法语法：
 
   ```text
@@ -12273,7 +12393,7 @@
   source address [not] <VALUE>
   ```
   ```text
-  source address { IP MASK | IP/LEN | IP }
+  source address { IP MASK | IP/LEN | IP | any }
   ```
 
 ### `source address-set`
@@ -12305,7 +12425,7 @@
 - 类别：配置命令
 - 执行效果：修改当前会话配置；执行 commit 成功后生效。
 - 视图：`NAT规则视图`、`control-plane-rule`
-- CLI 帮助：Match source port；match a transport port or range
+- CLI 帮助：Match source port；match source port
 - 合法语法：
 
   ```text
@@ -12590,14 +12710,14 @@
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
 - 视图：`NAT规则视图`、`control-plane-rule`
-- CLI 帮助：Match destination address；clear destination address match
+- CLI 帮助：Match destination address；remove destination address matches
 - 合法语法：
 
   ```text
-  undo destination address
+  undo destination address [not] <VALUE>
   ```
   ```text
-  undo destination address [not] <VALUE>
+  undo destination address [{ IP MASK | IP/LEN | IP }]
   ```
 
 ### `undo destination address-set`
@@ -12629,14 +12749,14 @@
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
 - 视图：`NAT规则视图`、`control-plane-rule`
-- CLI 帮助：Match destination port；clear the transport port match
+- CLI 帮助：Match destination port；remove destination port matches
 - 合法语法：
 
   ```text
-  undo destination port
+  undo destination port [not] <VALUE>
   ```
   ```text
-  undo destination port [not] <VALUE>
+  undo destination port [{ PORT | LOW-HIGH }]
   ```
 
 ### `undo destination port-set`
@@ -13880,14 +14000,14 @@
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
 - 视图：`NAT规则视图`、`control-plane-rule`
-- CLI 帮助：Match source address；clear source address match
+- CLI 帮助：Match source address；remove source address matches
 - 合法语法：
 
   ```text
-  undo source address
+  undo source address [not] <VALUE>
   ```
   ```text
-  undo source address [not] <VALUE>
+  undo source address [{ IP MASK | IP/LEN | IP }]
   ```
 
 ### `undo source address-set`
@@ -13919,14 +14039,14 @@
 - 类别：配置命令
 - 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
 - 视图：`NAT规则视图`、`control-plane-rule`
-- CLI 帮助：Match source port；clear the transport port match
+- CLI 帮助：Match source port；remove source port matches
 - 合法语法：
 
   ```text
-  undo source port
+  undo source port [not] <VALUE>
   ```
   ```text
-  undo source port [not] <VALUE>
+  undo source port [{ PORT | LOW-HIGH }]
   ```
 
 ### `undo source port-set`
@@ -15271,6 +15391,18 @@
   display this
   ```
 
+### `display traffic-policy applied-record`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display actual MQC attachments and match counters
+- 合法语法：
+
+  ```text
+  display traffic-policy applied-record
+  ```
+
 ### `display urpf`
 
 - 类别：只读显示命令
@@ -15283,6 +15415,18 @@
   display urpf
   ```
 
+### `display user-interface`
+
+- 类别：只读显示命令
+- 执行效果：显示设备配置或运行状态，不修改配置。
+- 视图：`任意允许视图`
+- CLI 帮助：Display active terminal policies
+- 合法语法：
+
+  ```text
+  display user-interface [vty | console 0]
+  ```
+
 ### `display version`
 
 - 类别：只读显示命令
@@ -15292,7 +15436,7 @@
 - 合法语法：
 
   ```text
-  display version
+  display version [verbose]
   ```
 
 ### `display vrrp6`
@@ -15379,18 +15523,6 @@
   reset aaa user NAME sessions
   ```
 
-### `reset dataplane`
-
-- 类别：即时运维命令
-- 执行效果：立即执行受权限控制的运维动作，不写入配置。
-- 视图：`用户视图`、`系统视图`
-- CLI 帮助：Activate saved dataplane settings
-- 合法语法：
-
-  ```text
-  reset dataplane
-  ```
-
 ### `reset ip arp`
 
 - 类别：即时运维命令
@@ -15412,7 +15544,7 @@
 - 合法语法：
 
   ```text
-  reset ipv6 route-static group {name GROUP|all}
+  reset ipv6 route-static group {GROUP|all}
   ```
 
 ### `reset mac-address`
@@ -15460,7 +15592,7 @@
 - 合法语法：
 
   ```text
-  reset route-static group {name GROUP|all}
+  reset route-static group {GROUP|all}
   ```
 
 ### `reset running-configuration`

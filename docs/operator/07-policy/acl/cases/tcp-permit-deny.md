@@ -8,19 +8,19 @@ nav_title: 按 TCP 端口允许与拒绝访问
 
 ![客户端、R1 与服务器的设备互联](tcp-permit-deny.svg)
 
-客户端通过 R1 Ethernet0 访问 Ethernet1 后面的服务器。R1 已完成数据面激活，使用独立 Console 配置。两端 Linux 终端的网卡名为 Ethernet0；实际系统的名称不同时相应替换。需要吞吐或 TCP 握手验证时，两端提前安装 iperf3，服务器安装 tcpdump。
+客户端通过 R1 GE0/0/1 访问 GE0/0/2 后面的服务器。R1 已完成数据面激活，使用独立 Console 配置。两端 Linux 终端的网卡名为 Ethernet0；实际系统的名称不同时相应替换。需要吞吐或 TCP 握手验证时，两端提前安装 iperf3，服务器安装 tcpdump。
 
 ## 完整配置
 
 **R1**，在系统视图录入，最后 `commit`、`return`：
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ip address 192.0.2.1 255.255.255.0
  ipv6 address 2001:db8:10::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ip address 198.51.100.1 255.255.255.0
  ipv6 address 2001:db8:20::1 64
@@ -29,7 +29,7 @@ acl name WEB-IN advance
  rule 10 permit tcp destination 0.0.0.0 255.255.255.255 destination-port eq 5201
  rule 20 deny ip
 #
-interface Ethernet0
+interface GE0/0/1
  traffic-filter inbound acl WEB-IN
 #
 return
@@ -73,8 +73,11 @@ acl name WEB-IN advance
  rule 20 deny ip
 ```
 
+```vortexros-cli
+display interface GE0/0/1
+```
+
 ```text
-<VortexROS> display interface Ethernet0
 Ethernet0 current state : UP
 Line protocol current state : UP
 Description:
@@ -124,4 +127,4 @@ Dataplane statistics:
 
 ## 撤销与注意事项
 
-在 Ethernet0 下执行 `undo traffic-filter inbound`，提交后用同样的流量重新验证。删除 ACL 或流量对象之前先解除引用；不要从正在受限制的远程管理链路修改其唯一放行条件。确认实际业务后再保存。
+在 GE0/0/1 下执行 `undo traffic-filter inbound`，提交后用同样的流量重新验证。删除 ACL 或流量对象之前先解除引用；不要从正在受限制的远程管理链路修改其唯一放行条件。确认实际业务后再保存。

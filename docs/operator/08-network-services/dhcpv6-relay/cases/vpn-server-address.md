@@ -10,14 +10,14 @@ nav_title: 在 VPN 实例内中继到指定服务器
 
 | 设备 | 接口或用途 | IPv6 地址 |
 | --- | --- | --- |
-| R1 | Ethernet1，客户端侧，QARELAY6 | 2001:db8:1810:1::1/64 |
-| R1 | Ethernet2，服务器侧，QARELAY6 | 2001:db8:1810:2::1/64 |
-| R1 | Ethernet3，对照网段，默认路由表 | 2001:db8:1810:2::1/64 |
-| DHCPv6 服务器 | 与 Ethernet2 直连 | 2001:db8:1810:2::53/64 |
-| 对照终端 | 与 Ethernet3 直连，只保留相同地址 | 2001:db8:1810:2::53/64 |
-| Linux 客户端 | 与 Ethernet1 直连，通过 DHCPv6 获取地址 | 2001:db8:1810:1::100 至 2001:db8:1810:1::110 |
+| R1 | GE0/0/2，客户端侧，QARELAY6 | 2001:db8:1810:1::1/64 |
+| R1 | GE0/0/3，服务器侧，QARELAY6 | 2001:db8:1810:2::1/64 |
+| R1 | GE0/0/4，对照网段，默认路由表 | 2001:db8:1810:2::1/64 |
+| DHCPv6 服务器 | 与 GE0/0/3 直连 | 2001:db8:1810:2::53/64 |
+| 对照终端 | 与 GE0/0/4 直连，只保留相同地址 | 2001:db8:1810:2::53/64 |
+| Linux 客户端 | 与 GE0/0/2 直连，通过 DHCPv6 获取地址 | 2001:db8:1810:1::100 至 2001:db8:1810:1::110 |
 
-R1 使用 Linux 数据面。三个物理口分别接入独立的二层网段。Ethernet3 用于验证重叠地址下的 VPN 隔离，部署时可省去对照网段。DHCPv6 服务器须有经 `2001:db8:1810:2::1` 返回客户端网段的路由。
+R1 使用 Linux 数据面。三个物理口分别接入独立的二层网段。GE0/0/4 用于验证重叠地址下的 VPN 隔离，部署时可省去对照网段。DHCPv6 服务器须有经 `2001:db8:1810:2::1` 返回客户端网段的路由。
 
 ## 完整配置
 
@@ -28,18 +28,18 @@ ip vpn-instance QARELAY6
  ipv6-family
  #
 #
-interface Ethernet1
- ip binding vpn-instance QARELAY6
+interface GE0/0/2
+ ip bind vpn QARELAY6
  ipv6 enable
  ipv6 address 2001:db8:1810:1::1 64
  dhcpv6 relay destination 2001:db8:1810:2::53
 #
-interface Ethernet2
- ip binding vpn-instance QARELAY6
+interface GE0/0/3
+ ip bind vpn QARELAY6
  ipv6 enable
  ipv6 address 2001:db8:1810:2::1 64
 #
-interface Ethernet3
+interface GE0/0/4
  ipv6 enable
  ipv6 address 2001:db8:1810:2::1 64
 #
@@ -69,19 +69,27 @@ ping -6 -c 2 2001:db8:1810:2::53
 
 ## Display 和业务实测结果
 
+本例的历史回显中，`Ethernet1` 对应 `GE0/0/2`。
+
+```vortexros-cli
+display dhcpv6 relay interface GE0/0/2
+```
+
 ```text
-<VortexROS> display dhcpv6 relay interface Ethernet 1
 Interface  Address-Family  Role   Pool/Servers         VPN-Instance  State    Address  Delegated-Prefix
 Ethernet1  IPv6            relay  2001:db8:1810:2::53  QARELAY6      running  -        -
 ```
 
-同一次查询对应的客户端地址为 `2001:db8:1810:1::10b/64`。服务器回复带有同一地址、300 秒有效期和 DNS 地址 `2001:db8:1810:2::54`。Ethernet2 上观察到 Relay-forward 和 Relay-reply，Ethernet3 上没有 DHCPv6 包。客户端向服务器发出的两个探测均收到回复。
+同一次查询对应的客户端地址为 `2001:db8:1810:1::10b/64`。服务器回复带有同一地址、300 秒有效期和 DNS 地址 `2001:db8:1810:2::54`。GE0/0/3 上观察到 Relay-forward 和 Relay-reply，GE0/0/4 上没有 DHCPv6 包。客户端向服务器发出的两个探测均收到回复。
 
 ## 撤销与复查
 
-进入 Ethernet1 视图，执行 `undo dhcpv6 relay destination 2001:db8:1810:2::53` 并提交。撤销后实测只剩查询表头，客户端重新请求时未取得新租约。恢复目的地址并提交后，客户端取得了新租约，两个探测再次通过。
+进入 GE0/0/2 视图，执行 `undo dhcpv6 relay destination 2001:db8:1810:2::53` 并提交。撤销后实测只剩查询表头，客户端重新请求时未取得新租约。恢复目的地址并提交后，客户端取得了新租约，两个探测再次通过。
+
+```vortexros-cli
+display dhcpv6 relay interface GE0/0/2
+```
 
 ```text
-<VortexROS> display dhcpv6 relay interface Ethernet 1
 Interface  Address-Family  Role  Pool/Servers  VPN-Instance  State  Address  Delegated-Prefix
 ```

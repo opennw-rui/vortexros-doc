@@ -154,14 +154,14 @@ nav_feature: true
 
 | 核对内容 | 命令或验证方法 | 对应功能 |
 | --- | --- | --- |
-| 模式、地址和接口状态 | `display interface Ethernet0`、`display ip interface brief`、`display ipv6 interface brief` | [物理接口](../03-interfaces-l2/physical-interfaces.md) |
+| 模式、地址和接口状态 | `display interface GE0/0/1`、`display ip interface brief`、`display ipv6 interface brief` | [物理接口](../03-interfaces-l2/physical-interfaces.md) |
 | ACL 规则与方向 | `display acl all`，并在对应接口用 `display this` 查看绑定 | [ACL](../07-policy/acl.md) |
 | uRPF 与回程 | `display urpf`，并查询相应地址族及 VPN 的源地址路由 | [uRPF](../04-ip-routing/urpf.md) |
 | 限速与流量 | `display current-configuration \| include qos lr`，从绑定方向发送可持续的业务流 | [接口限速](../07-policy/interface-qos.md) |
 | 分类、行为和策略 | `display traffic classifier`、`display traffic behavior`、`display traffic policy` | [MQC 配置案例](../07-policy/mqc/cases/index.md) |
 | NAT 会话与实际映射 | `display nat-policy sessions`、`display nat-policy statistics` | [NAT 策略](../07-policy/nat.md) |
 | TCP 握手的 MSS | 用新建 TCP 连接检查 SYN 通告的值 | [TCP MSS](../07-policy/tcp-mss.md) |
-| 接收侧分流 | `display flow-steering interface Ethernet0`、`display dataplane` | [Flow Steering](../03-interfaces-l2/flow-steering.md) |
+| 接收侧分流 | `display flow-steering interface GE0/0/1`、`display dataplane` | [Flow Steering](../03-interfaces-l2/flow-steering.md) |
 
 ## 注意事项
 

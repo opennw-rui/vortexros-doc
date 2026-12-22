@@ -8,14 +8,14 @@ nav_title: 加密备份导出、SCP 传输与离线解密
 
 ![管理终端与 EDGE-01](encrypted-export.svg)
 
-管理终端为 Linux，Ethernet0 使用 192.0.2.2/24；EDGE-01 的 Ethernet0 为 192.0.2.1/24。使用当前版本、已有的 Level 3 管理员 vortexros 和独立 Console。备份读取已经选定并保存的启动配置，先按需执行 `save`，用 `display startup` 核对文件。
+管理终端为 Linux，Ethernet0 使用 192.0.2.2/24；EDGE-01 的 GE0/0/1 为 192.0.2.1/24。使用当前版本、已有的 Level 3 管理员 vortexros 和独立 Console。备份读取已经选定并保存的启动配置，先按需执行 `save`，用 `display startup` 核对文件。
 
 ## 完整服务配置
 
 本例只需要 SCP，不要求开启 STelnet。沿用安装时设置的管理员密码，不在手册中放真实凭据。
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
 aaa

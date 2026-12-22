@@ -4,9 +4,9 @@
 <rect x="1" y="1" width="1118" height="260" rx="12" fill="#fff" stroke="#d8d8d8"/>
 <path class="line" d="M560 66 V125 H230 V136 M560 125 H890 V136"/>
 <text x="642" y="116" class="meta">交换网络</text>
-<text x="505" y="95" class="meta">Ethernet0</text>
-<text x="230" y="115" class="meta">Ethernet0</text>
-<text x="890" y="115" class="meta">Ethernet0</text>
+<text x="505" y="95" class="meta">GE0/0/1</text>
+<text x="230" y="115" class="meta">GE0/0/1</text>
+<text x="890" y="115" class="meta">GE0/0/1</text>
 <g class="device-icon" data-role="router" transform="translate(560 45)"><ellipse rx="31" ry="21" fill="#fff" stroke="#232323" stroke-width="2"/><path class="line" d="M-13 -6 H13 m-5 -5 5 5 -5 5 M13 6 H-13 m5 -5 -5 5 5 5"/></g>
 <text x="720" y="43" class="name">R1 · 路由服务器 · AS 65215</text>
 <text x="720" y="64" class="meta">198.18.215.1/24 · 2001:db8:215::1/64</text>

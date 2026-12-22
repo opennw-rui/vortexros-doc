@@ -8,19 +8,19 @@ nav_title: 双栈本机访问控制与过境转发
 
 ![客户端、R1 与服务器的设备互联](dual-stack-input.svg)
 
-客户端通过 R1 Ethernet0 访问 Ethernet1 后面的服务器。R1 已完成数据面激活，使用独立 Console 配置。两端 Linux 终端的网卡名为 Ethernet0；实际系统的名称不同时相应替换。需要吞吐或 TCP 握手验证时，两端提前安装 iperf3，服务器安装 tcpdump。
+客户端通过 R1 GE0/0/1 访问 GE0/0/2 后面的服务器。R1 已完成数据面激活，使用独立 Console 配置。两端 Linux 终端的网卡名为 Ethernet0；实际系统的名称不同时相应替换。需要吞吐或 TCP 握手验证时，两端提前安装 iperf3，服务器安装 tcpdump。
 
 ## 完整配置
 
 **R1**，在系统视图录入，最后 `commit`、`return`：
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ip address 192.0.2.1 255.255.255.0
  ipv6 address 2001:db8:10::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ip address 198.51.100.1 255.255.255.0
  ipv6 address 2001:db8:20::1 64
@@ -74,17 +74,23 @@ ping -c 3 -W 1 198.51.100.2
 
 ## Display 实测结果
 
-以下节选对应当前版本的本页配置。
+`display control-plane policy` 在 `Default` 后列出 `Conntrack`。`Enabled` 表示链首允许已建立连接及其相关流量，`-` 表示该链不适用。
 
 ```text
 <VortexROS> display control-plane policy
-Family   Chain     Status        Default      Rules Statistics
-IPv4     input     Active        Permit           1          1
-IPv4     forward   Inactive      Permit           0          0
-IPv4     output    Inactive      Permit           0          0
-IPv6     input     Active        Permit           1          1
-IPv6     forward   Inactive      Permit           0          0
-IPv6     output    Inactive      Permit           0          0
+Family   Chain        Status        Default         Conntrack     Rules Statistics
+IPv4     input        Active        Permit          Disabled          1          1
+IPv4     forward      Inactive      Permit          Disabled          0          0
+IPv4     output       Inactive      Permit          Disabled          0          0
+IPv4     prerouting   Inactive      No translation  -                 0          0
+IPv4     postrouting  Inactive      No translation  -                 0          0
+IPv6     input        Active        Permit          Disabled          1          1
+IPv6     forward      Inactive      Permit          Disabled          0          0
+IPv6     output       Inactive      Permit          Disabled          0          0
+IPv6     prerouting   Inactive      No translation  -                 0          0
+IPv6     postrouting  Inactive      No translation  -                 0          0
+Link     ingress      Inactive      Permit          -                 0          0
+Link     egress       Inactive      Permit          -                 0          0
 ```
 
 ```text

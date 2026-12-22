@@ -19,4 +19,4 @@ nav_feature: true
 
 [接口 PAT 案例](cases/example-1.md)包含实际会话和规则统计，[地址池 PAT 案例](cases/outbound-pat.md)包含真实回程与转换结果。它们不覆盖所有 NAT 动作和运维边界。
 
-[完整配置与当前版本实测](cases/session-quota-expiry.md)：含允许、限制、撤销与对应的真实结果。
+[完整配置与实测](cases/session-quota-expiry.md)：含允许、限制、撤销与对应的真实结果。

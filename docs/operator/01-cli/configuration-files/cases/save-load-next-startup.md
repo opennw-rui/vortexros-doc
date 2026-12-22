@@ -4,14 +4,14 @@
 
 ![Console 管理 R1](save-load-next-startup.svg)
 
-R1 使用当前版本，由独立 Console 操作。管理员为 Level 3。本例只改变 Ethernet1 的描述，不改变管理地址。所选配置文件必须位于 `/vortexros/config`，先核对完整配置，再将其设为下次启动文件。
+R1 使用当前版本，由独立 Console 操作。管理员为 Level 3。本例只改变 GE0/0/2 的描述，不改变管理地址。所选配置文件必须位于 `/vortexros/config`，先核对完整配置，再将其设为下次启动文件。
 
 ## 配置及操作
 
 R1 初始业务配置：
 
 ```vortexros-config
-interface Ethernet1
+interface GE0/0/2
  description SAVED-LINK
 #
 return
@@ -27,14 +27,14 @@ return
 
 ```text
 <VortexROS> display configuration storage
-Running generation     : 9
+Running generation     : 2
 Saved generation       : 1
-Actual generation      : 9
+Actual generation      : 2
 Reconcile state        : in-sync
 Default config file    : /vortexros/config/config.cfg
 Selected startup CFG   : /vortexros/config/config.cfg
-Startup CFG size       : 627 bytes
-Startup CFG modified   : 2026-11-29 11:33:22
+Startup CFG size       : 1098 bytes
+Startup CFG modified   : 2026-12-21 18:14:55
 ```
 
 **R1**
@@ -42,9 +42,9 @@ Startup CFG modified   : 2026-11-29 11:33:22
 ```text
 <VortexROS> display startup
 LocalDevice:
-  Configured startup system software:      0.1.0-dev-amd64-integrated-r20
-  Startup system software:                 0.1.0-dev-amd64-integrated-r20
-  Next startup system software:            0.1.0-dev-amd64-integrated-r20
+  Configured startup system software:      0.1.0-dev.3-qa27s-amd64
+  Startup system software:                 0.1.0-dev.3-qa27s-amd64
+  Next startup system software:            0.1.0-dev.3-qa27s-amd64
   Backup system software:                  NULL
   Startup saved-configuration file:        /vortexros/config/config.cfg
   Next startup saved-configuration file:   /vortexros/config/config.cfg
@@ -52,11 +52,13 @@ LocalDevice:
 
 ### 加载到候选后
 
+加载后，候选配置恢复 GE0/0/2 的原描述，等待提交。
+
 **R1**
 
 ```text
-<VortexROS> display configuration candidate
-interface Ethernet1
+[*VortexROS] display configuration candidate
+interface GE0/0/2
  description SAVED-LINK
 ```
 
@@ -73,8 +75,11 @@ PHY: Physical
 (s): spoofing
 
 Interface                     PHY       Protocol  Description
-Ethernet0                     up        up        --
-Ethernet1                     up        up        SAVED-LINK
+GE0/0/1                       up        up        --
+GE0/0/2                       up        up        SAVED-LINK
+GE0/0/3                       up        up        --
+GE0/0/4                       up        up        --
+GE0/0/4.123                   up        up        --
 ```
 
 **R1**
@@ -82,9 +87,9 @@ Ethernet1                     up        up        SAVED-LINK
 ```text
 <VortexROS> display startup
 LocalDevice:
-  Configured startup system software:      0.1.0-dev-amd64-integrated-r20
-  Startup system software:                 0.1.0-dev-amd64-integrated-r20
-  Next startup system software:            0.1.0-dev-amd64-integrated-r20
+  Configured startup system software:      0.1.0-dev.3-qa27s-amd64
+  Startup system software:                 0.1.0-dev.3-qa27s-amd64
+  Next startup system software:            0.1.0-dev.3-qa27s-amd64
   Backup system software:                  NULL
   Startup saved-configuration file:        /vortexros/config/config.cfg
   Next startup saved-configuration file:   /vortexros/config/handbook-lifecycle.cfg
@@ -97,9 +102,9 @@ LocalDevice:
 ```text
 <VortexROS> display startup
 LocalDevice:
-  Configured startup system software:      0.1.0-dev-amd64-integrated-r20
-  Startup system software:                 0.1.0-dev-amd64-integrated-r20
-  Next startup system software:            0.1.0-dev-amd64-integrated-r20
+  Configured startup system software:      0.1.0-dev.3-qa27s-amd64
+  Startup system software:                 0.1.0-dev.3-qa27s-amd64
+  Next startup system software:            0.1.0-dev.3-qa27s-amd64
   Backup system software:                  NULL
   Startup saved-configuration file:        /vortexros/config/handbook-lifecycle.cfg
   Next startup saved-configuration file:   /vortexros/config/handbook-lifecycle.cfg
@@ -115,8 +120,8 @@ Actual generation      : 1
 Reconcile state        : in-sync
 Default config file    : /vortexros/config/config.cfg
 Selected startup CFG   : /vortexros/config/handbook-lifecycle.cfg
-Startup CFG size       : 891 bytes
-Startup CFG modified   : 2026-11-29 16:32:46
+Startup CFG size       : 1198 bytes
+Startup CFG modified   : 2026-12-22 11:12:07
 ```
 
 **R1**
@@ -130,8 +135,11 @@ PHY: Physical
 (s): spoofing
 
 Interface                     PHY       Protocol  Description
-Ethernet0                     up        up        --
-Ethernet1                     up        up        SAVED-LINK
+GE0/0/1                       up        up        --
+GE0/0/2                       up        up        SAVED-LINK
+GE0/0/3                       up        up        --
+GE0/0/4                       up        up        --
+GE0/0/4.123                   up        up        --
 ```
 
 **R1**

@@ -36,13 +36,13 @@ R1 的 IPv4 测试阶段配置：
 acl name NAMED4 advance
  rule 10 name PROBE permit icmp source 198.18.220.2 0.0.0.255 destination 198.18.221.2 0 icmp-type echo
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.1 24
  ipv6 enable
  ipv6 address 2001:db8:220::1 64
  traffic-filter inbound acl NAMED4
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.221.1 24
  ipv6 enable
  ipv6 address 2001:db8:221::1 64
@@ -106,7 +106,7 @@ return
 提交后空 ACL 未命中，IPv4 的 3 个探测全部返回。解除接口引用后可删除 ACL：
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  undo traffic-filter inbound
 #
 undo acl name NAMED4
@@ -122,7 +122,7 @@ return
 acl name NAMED6 advance
  rule 10 name PROBE permit icmpv6 source 2001:db8:220::2 64 destination 2001:db8:221::2 128 icmp6-type echo
 #
-interface Ethernet0
+interface GE0/0/1
  traffic-filter inbound acl NAMED6
 #
 return
@@ -130,8 +130,11 @@ return
 
 发送 3 个 IPv6 请求后，实际统计如下：
 
+```vortexros-cli
+display acl name NAMED6 statistics
+```
+
 ```text
-<VortexROS> display acl ipv6 name NAMED6 statistics
 Advanced IPv6 Name ACL NAMED6, 1 rules
 ACL's step is 5
 Interface traffic-filter statistics (all interfaces and directions)
@@ -141,8 +144,11 @@ Rule                    Packets                Bytes
 
 重复上面的名称修改、按名称改为 deny、按名称撤销规则及解绑操作。当前版本用 `display acl name NAMED6` 查规则，用 `display acl name NAMED6 statistics` 查计数。上方和下方的 IPv6 回显都保留了采样版本的命令格式。
 
+```vortexros-cli
+display acl name NAMED6
+```
+
 ```text
-<VortexROS> display acl ipv6 name NAMED6
 Advanced IPv6 Name ACL NAMED6, 1 rules
 ACL's step is 5
  rule 10 name RENAMED deny icmpv6 source 2001:db8:220::2/64 destination 2001:db8:221::2/128 icmp6-type 128 0 (3 times matched)

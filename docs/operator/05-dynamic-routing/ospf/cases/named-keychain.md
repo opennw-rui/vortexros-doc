@@ -6,14 +6,14 @@ nav_title: OSPF 具名密钥链与轮换
 
 ## 拓扑与配置条件
 
-![R1 和 R2 的 Ethernet0 直连，运行 Area 0 的 IPv4 和 IPv6 OSPF](dual-stack-authentication.svg)
+![R1 和 R2 的 GE0/0/1 直连，运行 Area 0 的 IPv4 和 IPv6 OSPF](dual-stack-authentication.svg)
 
-| 设备 | Ethernet0 | LoopBack9 |
+| 设备 | GE0/0/1 | LoopBack9 |
 | --- | --- | --- |
 | R1 | `198.18.9.1/30`、`2001:db8:9::1/64` | `198.19.9.1/32`、`2001:db8:19::1/128` |
 | R2 | `198.18.9.2/30`、`2001:db8:9::2/64` | `198.19.9.2/32`、`2001:db8:19::2/128` |
 
-两端时钟要正确。绝对时间窗以 UTC 输入。算法、Key ID、密钥和收发窗口必须兼容。本例的同一条链用于 OSPFv2 的 Ethernet0 接口和 OSPFv3 的 Area 0，在两台设备上使用相同密钥。
+两端时钟要正确。绝对时间窗以 UTC 输入。算法、Key ID、密钥和收发窗口必须兼容。本例的同一条链用于 OSPFv2 的 GE0/0/1 接口和 OSPFv3 的 Area 0，在两台设备上使用相同密钥。
 
 ## 配置两端
 
@@ -36,7 +36,7 @@ ospfv3 1 router-id 198.18.9.1
  area 0.0.0.0
   authentication-mode keychain of09-lab
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.9.1 255.255.255.252
  ipv6 enable
  ipv6 address 2001:db8:9::1 64
@@ -77,7 +77,7 @@ ospfv3 1 router-id 198.18.9.2
  area 0.0.0.0
   authentication-mode keychain of09-lab
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.9.2 255.255.255.252
  ipv6 enable
  ipv6 address 2001:db8:9::2 64
@@ -108,18 +108,27 @@ return
 在 R1 执行 `display keychain of09-lab` 查看当前配置的算法和 Key ID。以下为实测节选。
 
 ```text
+<VortexROS> display keychain of09-lab
 Keychain of09-lab
   Mode: Absolute
+  Time zone: UTC
   Key ID: 19    Algorithm: hmac-sha-256
+    Send time: 2025-01-01T00:00:00 to infinite
+    Receive time: 2025-01-01T00:00:00 to 2034-12-31T23:59:59
 ```
 
 用 `display ospf peer` 和 `display ospfv3 peer` 验证两族邻居均为 Full。下面是 OSPFv3 的实际回显。
 
 ```text
-OSPFv3 Process (1)
+<VortexROS> display ospfv3 peer
+OSPFv3 Process 1 with Router ID 198.18.9.1
+ VPN-Instance : default
+----------------------------------------------------------------------------------------------------
+ Area Id         Pri   State Duration  Dead Time       Interface         Neighbor ID      State
 
-Neighbor ID     Pri  State          Dead Time  Interface
-198.18.9.2      1    Full/PointToPoint 00:00:03   Ethernet0
+ 0.0.0.0         1     00:00:54        00:00:03        GE0/0/1           198.18.9.2       Full/PointToPoint
+----------------------------------------------------------------------------------------------------
+ Total Peer(s):     1
 ```
 
 在 R1 分别探测 `198.19.9.2` 与 `2001:db8:19::2`，实测每组 3 发 3 收。两端验证成功后执行 `save`。

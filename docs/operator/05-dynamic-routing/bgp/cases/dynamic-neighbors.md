@@ -16,7 +16,7 @@ nav_title: 配置双栈动态 BGP 邻居
 
 ```cfg
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.219.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:219::1 64
@@ -53,7 +53,7 @@ return
 
 ```cfg
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.219.2 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:219::2 64

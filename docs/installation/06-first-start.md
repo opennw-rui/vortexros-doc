@@ -37,6 +37,7 @@ nav_feature: true
 ```text
 <VortexROS> display version
 <VortexROS> display startup
+<VortexROS> display dataplane interface mapping
 <VortexROS> display interface brief
 <VortexROS> display ip interface brief
 <VortexROS> display current-configuration
@@ -45,10 +46,10 @@ nav_feature: true
 (section-installation-06-first-start-5)=
 ### 配置步骤
 
-示例使用 Ethernet0 连接管理网络，网关为 192.0.2.1。请替换为实际接口、地址和网关。从 Console 进入系统视图并录入下列配置，最后提交。
+先从映射表中找到管理网线连接的端口。如果安装时跳过了网卡分配，先用 `display dataplane interfaces topological` 查找网卡，再按[配置和激活数据面](05-vpp-startup.md)完成端口分配。本例使用 GE0/0/1 连接管理网络，网关为 192.0.2.1。请替换为实际接口、地址和网关。从 Console 进入系统视图并录入下列配置，最后提交。
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
 #
 ip route-static 0.0.0.0 0.0.0.0 192.0.2.1
@@ -65,7 +66,7 @@ display ip routing-table protocol static
 ping 192.0.2.1
 ```
 
-核对 Ethernet0 的地址和状态，再确认路由表中有默认路由且网关能应答。需要远程管理时，按 [STelnet 与 VTY](../operator/02-system-services/stelnet.md) 配置并实际登录验证。通过后执行 `save`。首次恢复出厂或以空配置启动时，按 Console 提示更改初始口令。
+核对 GE0/0/1 的地址和状态，再确认路由表中有默认路由且网关能应答。需要远程管理时，按 [STelnet 与 VTY](../operator/02-system-services/stelnet.md) 配置并实际登录验证。通过后执行 `save`。首次恢复出厂或以空配置启动时，按 Console 提示更改初始口令。
 
 [配置与保存](../operator/01-cli.md) · [AAA、SSH 与 VTY](../operator/02-system-services.md)
 

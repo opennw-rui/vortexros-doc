@@ -17,9 +17,21 @@ nav_feature: true
 (section-operator-04-ip-routing-static-routes-2)=
 ## 工作原理
 
-配置的目的前缀和下一跳必须能在对应路由表解析。存在重叠前缀时，转发优先使用最长匹配。对同一目的前缀选择候选路由时才比较 preference 等属性。核对表中的前缀、出接口和下一跳，并从两个方向验证。可对照[华为 IP 路由选路原理](https://info.support.huawei.com/info-finder/encyclopedia/en/detail?action=queryEntityDetail&keyword=IP+routing)。
+转发时先按目的地址做最长前缀匹配。对同一前缀，设备根据优先级等属性选路。使用递归下一跳时，配置中的网关和实际出接口的直连下一跳可以不同。
 
-可为目的前缀指定固定下一跳或出接口，支持 IPv4、IPv6 与 VPN。路由表和转发表可分别查询。
+| 要核对的内容 | IPv4 示例 | 如何判断 |
+| --- | --- | --- |
+| 已提交的配置 | `display current-configuration` | 查看目的前缀、下一跳和优先级 |
+| 普通路由表 | `display ip routing-table` | 查看 Zebra 已选中并安装的路由。只查静态路由时加 `protocol static` |
+| 指定地址或前缀 | `display ip routing-table 192.0.2.1`、`display ip routing-table 192.0.2.0 24` | 只给地址时查最佳匹配，给出掩码长度时查指定前缀 |
+| 候选路由 | `display ip routing-table all-routes`、`display ip routing-table protocol static inactive` | 比较候选路径，或查未生效的静态路由 |
+| VPP 转发表 | `display ip fib 192.0.2.0 24` | 核对实际转发路径、出接口或继续查找的表 |
+
+IPv6 使用 `display ipv6 routing-table` 和 `display ipv6 fib`。查询 VPN 时在 `routing-table` 或 `fib` 后加 `vpn-instance BLUE`。
+
+普通路由表通过 ZAPI 接收 Zebra 的选路和安装结果。重连后需要重新同步。如果查询提示路由信息尚未就绪，请在同步完成后重查。此时无法判断路由表是否为空。`verbose` 用于查看详细属性，`all-routes` 和 `protocol static inactive` 用于查候选路径。查询到一条候选路由，不代表它已进入转发表。
+
+例如，`10.201.12.2` 位于直连网段 `10.201.12.0/29`。为 `10.201.12.2/32` 指定同一地址作为下一跳后，其他经该地址递归的路由仍使用对应的直连接口。撤销覆盖该网关的直连地址后，如果没有其他可用路径，主机路由及依赖它的路由会失效。恢复地址后，检查两级路由和双向连通性。
 
 系统视图可分别设置 `ip route-static default-preference INTEGER<1-255>` 和 `ipv6 route-static default-preference INTEGER<1-255>`，初始缺省为 60。修改只影响随后新配置且未显式指定 preference 的普通静态路由；已有路由保持原值，显式 preference 优先。`undo` 恢复全局缺省 60，也不改写已有路由。静态路由组使用自身模板。
 
@@ -78,14 +90,14 @@ display ip fib
 display ipv6 fib
 ```
 
-检查优选路由的目的前缀、下一跳和出接口。DPDK 数据面还可查看 FIB。存在多条等价路径时，核对每条有效路径并验证实际转发。
+检查优选路由的目的前缀、下一跳和出接口。在 VPP 上结合 FIB 核对转发路径。存在多条等价路径时，核对每条有效路径并验证实际转发。
 
-FIB 中同一目的前缀的等价路径集中在该前缀下。IPv4 用续行显示，IPv6 按字段分行显示。表头的 `Destinations` 是目的前缀数，`Paths` 是有效路径记录数。
+FIB 中同一目的前缀的等价路径集中在该前缀下。IPv4 用续行显示，IPv6 按字段分行显示。表头的 `Destinations` 是目的前缀数，`Paths` 是表中列出的路径记录数。
 
 | 字段 | 如何读取 |
 | --- | --- |
-| `Flag` | `G` 表示有下一跳地址，`H` 表示主机前缀，`B` 表示丢弃路径 |
-| `LookupTable` | 表示下一步在哪个 FIB 继续查找。优先显示 VPN 名称。设备无法映射名称时显示 `Unknown`，无需再次查表的路径显示 `-` |
+| `Flag` | `G` 表示带下一跳地址的 `normal` 路径，`H` 表示主机前缀，`B` 表示 `drop` 路径 |
+| IPv4 的 `Lookup-Table`、IPv6 的 `LookupTable` | 表示下一步在哪个 FIB 继续查找。优先显示 VPN 名称。设备无法映射名称时显示 `Unknown`，无需再次查表的路径显示 `-` |
 | `PathType` | 表示路径类型，例如 `normal` 或 `drop` |
 | `PathFlags` | 表示转发路径的属性 |
 
@@ -95,7 +107,7 @@ FIB 中同一目的前缀的等价路径集中在该前缀下。IPv4 用续行�
 
 ### 跨 VPN 查表实测
 
-三台设备通过两段链路互联。中间设备的 Ethernet0 属于 INT，Ethernet1 属于 BLUE，两侧各通过自己的 Ethernet0 接入。中间设备为目标网段配置了直接跨表查找。在中间设备查询从 INT 到 BLUE 的路由。表头计数针对整个 INT 表。
+三台设备通过两段链路互联。中间设备的 GE0/0/1 属于 INT，GE0/0/2 属于 BLUE，两侧各通过自己的 GE0/0/1 接入。中间设备为目标网段配置了直接跨表查找。在中间设备查询从 INT 到 BLUE 的路由。表头计数针对整个 INT 表。
 
 ```vortexros-cli
 display ip fib vpn-instance INT | section 198.18.2.0/24
@@ -144,12 +156,10 @@ Interface    : -                                        VPN-Instance : BLUE
 
 <span id="observed"></span>
 
-实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。
-
 (recorded-result-04-ip-routing-static-routes)=
 ### 运行查询实测节选
 
-示例设备三节点路由拓扑中的实际 IPv4 回显。目的前缀在默认表为 Active，Flags 含 `D`，出接口、下一跳与配置一致。
+以下为 [双栈主机路由与回程](static-routes/cases/example-2.md) 中 R1 的实际 IPv4 静态路由回显。默认表的路由处于 Active，Flags 包含 D，接口和下一跳对应该案例。
 
 ```text
 <VortexROS> display ip routing-table protocol static
@@ -163,7 +173,7 @@ Static routing table status : <Active>
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
-  10.201.23.0/24   Static  60   0         D    10.201.12.2      Ethernet0       default
+ 198.51.100.2/32   Static  60   0         DR   192.0.2.2        GE0/0/1         default
 ```
 
 ### 签名镜像的双栈 FIB 表头

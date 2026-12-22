@@ -8,20 +8,20 @@ nav_title: 桥域静态 ARP 与超时撤销
 
 ![桥域静态 ARP 与超时撤销的设备互联](example-2.svg)
 
-R1的Ethernet0连接终端A，Ethernet1连接终端B或服务器。R1已按[数据面激活步骤](../../../../installation/05-vpp-startup.md)完成接口准备。两端使用Linux，下面的终端网卡名Ethernet0应按实际系统替换。地址、桥域与VPN须与既有业务分开。
+R1 的 GE0/0/1 连接终端 A，GE0/0/2 连接终端 B 或服务器。先按[数据面激活步骤](../../../../installation/05-vpp-startup.md)准备 R1 的端口。将两台 Linux 终端命令中的 `Ethernet0` 换成各自的网卡名。
 
 ## 完整配置
 
-**R1**：在系统视图逐层录入后执行`commit`、`return`。确认实际业务后再`save`。
+**R1** 在系统视图逐级录入配置，执行 `commit`、`return`，验证业务后再执行 `save`。
 
 ```vortexros-config
 enable switch
 bridge-domain 100
 #
-interface Ethernet0
+interface GE0/0/1
  bridge-domain 100
 #
-interface Ethernet1
+interface GE0/0/2
  bridge-domain 100
 #
 interface Vbdif100
@@ -49,13 +49,11 @@ sudo ip address add 192.0.2.22/24 dev Ethernet0
 sudo ip -6 address add 2001:db8:10::22/64 dev Ethernet0
 ```
 
-静态表项使用本例终端MAC：A为`5254-0056-0100`，B为`5254-0056-0101`。在实际终端用`ip link show Ethernet0`查询MAC，并同步替换R1的静态配置，不能照抄一个不属于对端的MAC。
+本例中，终端 A 和 B 的 MAC 地址分别是 `5254-0056-0100` 和 `5254-0056-0101`。在各自的 Linux 终端执行 `ip link show Ethernet0`，用实际 MAC 地址替换 R1 静态表项中的示例值。
 
-静态 ARP 在该桥域内提供固定的 IPv4 与 MAC 映射。下面的对照先在终端 B 执行 `sudo ip address del 192.0.2.22/24 dev Ethernet0`，让终端 B 暂停对该地址的 ARP 应答。终端 A 清除缓存并探测目标，核对实际学到的 MAC。撤销静态 ARP 后重复查询。
+静态 ARP 在该桥域内提供固定的 IPv4 与 MAC 映射。下面的对照先在终端 B 执行 `sudo ip address del 192.0.2.22/24 dev Ethernet0`，让终端 B 暂停对该地址的 ARP 应答。终端 A 清除缓存并探测目标，核对实际学到的 MAC。在系统视图执行 `undo arp static 192.0.2.22 5254-0056-0101 bridge-domain 100` 并提交，再清除终端 A 的缓存并重复查询。
 
 ## Display实测结果
-
-以下结果对应上面的配置和端口；运行计数、采样时间及接口状态会随实际设备变化。
 
 ```text
 <VortexROS> display arp static
@@ -75,30 +73,23 @@ Redirect:0
 Vbdif100 current state : UP
 Line protocol current state : UP
 Description:
-VLAN Port,The Maximum Transmit Unit is 1500
+VLAN Port, The Maximum Transmit Unit is 1500 bytes
 Internet Address is 192.0.2.1/24
-IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is aac5-c0eb-d486
-Last physical up time   : 2026-11-29 12:07:47 UTC+00:00
-Last physical down time : -
+Hardware address : 42d7-5af8-e9f2
+Last physical up time   : 2026-12-22 11:40:09 UTC+00:00
 Physical is BVI
 VPN-Instance Name is default
 Bridge-domain: 100 (bvi)
-Current system time: 2026-11-29 12:08:00+00:00
-Current input rate 0 bits/sec, 0 packets/sec
-Current output rate 0 bits/sec, 0 packets/sec
-Last 300 seconds input rate -- bits/sec, -- packets/sec
-Last 300 seconds output rate -- bits/sec, -- packets/sec
+Current system time: 2026-12-22 11:40:15 UTC+00:00
+Current input rate 1119 bits/sec, 1 packets/sec
+Current output rate 1567 bits/sec, 1 packets/sec
 
-Input:  4 packets, 304 bytes
-Output: 6 packets, 612 bytes
-
-    Input bandwidth utilization  : --
-    Output bandwidth utilization : --
+Input:  30 packets, 2240 bytes
+Output: 16 packets, 1504 bytes
 
 Dataplane statistics:
   Detailed counters     : disabled
   Flow steering         : disabled
-  Dropped packets       : 7
   Punted packets        : 0
   Receive errors        : 0
   Transmit errors       : 0
@@ -118,13 +109,9 @@ Redirect:0
 
 ## 实际业务验证
 
-在R1或对应终端执行的查询与业务结果：
-
 ```text
 192.0.2.22 dev Ethernet0 lladdr 52:54:00:56:01:01 REACHABLE
 ```
-
-在R1或对应终端执行的查询与业务结果：
 
 ```text
 192.0.2.22 dev Ethernet0 FAILED
@@ -132,4 +119,4 @@ Redirect:0
 
 ## 撤销与复查
 
-用对应的`undo`命令撤销本例新增的功能配置并提交，重新查询相同对象及业务。删除桥域、VLAN或VPN之前，先解除接口和策略引用；不要删除仍被其他业务使用的对象。
+按配置的相反顺序，用 `undo` 撤销本例新增的配置并提交。

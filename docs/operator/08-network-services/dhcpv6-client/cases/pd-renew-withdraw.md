@@ -4,14 +4,14 @@
 
 ![DHCPv6 服务端与前缀委派客户端](pd-renew-withdraw.svg)
 
-本例使用一个可控 DHCPv6 服务端和一台 VortexROS 客户端，Ethernet0 直连。管理使用独立 Console。服务端委派 `2001:db8:120:100::/56`，客户端不请求 IA_NA；LoopBack123 从该前缀派生地址。正常 Reply 的有效期为 120 秒，首选期为 90 秒，T1 为 30 秒，T2 为 60 秒。撤销时，服务端在 Renew 的 Reply 中将该前缀的两种寿命均置为零。
+本例使用一个可控 DHCPv6 服务端和一台 VortexROS 客户端，GE0/0/1 直连。管理使用独立 Console。服务端委派 `2001:db8:120:100::/56`，客户端不请求 IA_NA；LoopBack123 从该前缀派生地址。正常 Reply 的有效期为 120 秒，首选期为 90 秒，T1 为 30 秒，T2 为 60 秒。撤销时，服务端在 Renew 的 Reply 中将该前缀的两种寿命均置为零。
 
 本例通过有效期为零的回复撤销前缀。关闭服务器或断开链路时，应按已有租约的剩余有效期复查。
 
 ## 客户端完整配置
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  dhcpv6 client pd R15-PD
 #
@@ -64,6 +64,8 @@ input=5, xid=95632a, prefix=2001:db8:120:100::/56, valid=0, ia_na=False, destina
 Prefix-Name  Interface  Delegated-Prefix       VPN-Instance  State
 R15-PD       Ethernet0  2001:db8:120:100::/56  default       running
 ```
+
+以下接口详情保留旧版格式。当前三层接口的 MTU 以字节为单位，见 `The Maximum Transmit Unit`。
 
 ```text
 <VortexROS> display interface LoopBack123

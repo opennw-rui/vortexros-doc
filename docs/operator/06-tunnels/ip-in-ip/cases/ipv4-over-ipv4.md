@@ -13,7 +13,7 @@ nav_title: IPv4 业务经 IPv4 底层
 
 准备两个可达的三层外层端点，并按内层和外层地址族选择相同的封装模式。隧道网络与底层链路使用不同网段。
 
-R1 与 R2 的 Ethernet0 互联。外层使用两端真实接口地址，内层通过 Tunnel2 组成独立的业务网段。以下模式分别部署，不在同一个 Tunnel2 上叠加。
+R1 与 R2 的 GE0/0/1 互联。外层使用两端真实接口地址，内层通过 Tunnel2 组成独立的业务网段。以下模式分别部署，不在同一个 Tunnel2 上叠加。
 
 ## 配置步骤
 
@@ -22,7 +22,7 @@ R1 与 R2 的 Ethernet0 互联。外层使用两端真实接口地址，内层�
 **R1**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.1 255.255.255.0
 #
 interface Tunnel 2
@@ -37,7 +37,7 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
 #
 interface Tunnel 2
@@ -68,13 +68,13 @@ display ip routing-table protocol direct
 ```text
 <VortexROS> ping -c 3 10.0.12.2
 PING 10.0.12.2 (10.0.12.2) 56(84) bytes of data.
-64 bytes from 10.0.12.2: icmp_seq=1 ttl=64 time=1.40 ms
-64 bytes from 10.0.12.2: icmp_seq=2 ttl=64 time=1.06 ms
-64 bytes from 10.0.12.2: icmp_seq=3 ttl=64 time=0.685 ms
+64 bytes from 10.0.12.2: icmp_seq=1 ttl=64 time=1.66 ms
+64 bytes from 10.0.12.2: icmp_seq=2 ttl=64 time=2.07 ms
+64 bytes from 10.0.12.2: icmp_seq=3 ttl=64 time=1.21 ms
 
 --- 10.0.12.2 ping statistics ---
 3 packets transmitted, 3 received, 0% packet loss, time 2003ms
-rtt min/avg/max/mdev = 0.685/1.048/1.404/0.293 ms
+rtt min/avg/max/mdev = 1.205/1.646/2.071/0.353 ms
 ```
 
 **R2**
@@ -82,13 +82,13 @@ rtt min/avg/max/mdev = 0.685/1.048/1.404/0.293 ms
 ```text
 <VortexROS> ping -c 3 10.0.12.1
 PING 10.0.12.1 (10.0.12.1) 56(84) bytes of data.
-64 bytes from 10.0.12.1: icmp_seq=1 ttl=64 time=0.807 ms
-64 bytes from 10.0.12.1: icmp_seq=2 ttl=64 time=0.677 ms
-64 bytes from 10.0.12.1: icmp_seq=3 ttl=64 time=0.606 ms
+64 bytes from 10.0.12.1: icmp_seq=1 ttl=64 time=0.478 ms
+64 bytes from 10.0.12.1: icmp_seq=2 ttl=64 time=0.720 ms
+64 bytes from 10.0.12.1: icmp_seq=3 ttl=64 time=0.799 ms
 
 --- 10.0.12.1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2088ms
-rtt min/avg/max/mdev = 0.606/0.696/0.807/0.083 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2036ms
+rtt min/avg/max/mdev = 0.478/0.665/0.799/0.136 ms
 ```
 
 **R1**
@@ -98,33 +98,27 @@ rtt min/avg/max/mdev = 0.606/0.696/0.807/0.083 ms
 Tunnel2 current state : UP
 Line protocol current state : UP
 Description:
-Route Port,The Maximum Transmit Unit is 1480
+Route Port, The Maximum Transmit Unit is 1480 bytes
 Internet Address is 10.0.12.1/30
-IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 0000-0000-0000
-Last physical up time   : 2026-11-29 11:43:06 UTC+00:00
-Last physical down time : -
+Hardware address : 0000-0000-0000
+Last physical up time   : 2026-12-22 09:28:26 UTC+00:00
 Physical is IP tunnel
 VPN-Instance Name is default
 Tunnel protocol: ipv4-ipv4
 Source: 192.0.2.1
 Destination: 192.0.2.2
-Current system time: 2026-11-29 11:43:26+00:00
-Current input rate 672 bits/sec, 1 packets/sec
-Current output rate 832 bits/sec, 1 packets/sec
-Last 300 seconds input rate -- bits/sec, -- packets/sec
-Last 300 seconds output rate -- bits/sec, -- packets/sec
+Current system time: 2026-12-22 09:28:38 UTC+00:00
+Current input rate 1345 bits/sec, 2 packets/sec
+Current output rate 1665 bits/sec, 2 packets/sec
 
-Input:  6 packets, 504 bytes
+Input:  10 packets, 808 bytes
 Output: 10 packets, 1008 bytes
-
-    Input bandwidth utilization  : --
-    Output bandwidth utilization : --
 
 Dataplane statistics:
   Detailed counters     : disabled
   Flow steering         : disabled
-  Dropped packets       : 0
   Punted packets        : 0
+  Receive errors        : 0
   Transmit errors       : 0
 ```
 
@@ -136,14 +130,16 @@ Dataplane statistics:
 ^down: standby down
 (s): spoofing
 
-The number of interface that is UP in Physical is 3
+The number of interface that is UP in Physical is 5
 The number of interface that is DOWN in Physical is 0
 The number of interface that is UP in Protocol is 2
-The number of interface that is DOWN in Protocol is 1
+The number of interface that is DOWN in Protocol is 3
 
 Interface               IP Address/Mask     Physical  Protocol  VPN-Instance
-Ethernet0               192.0.2.1/24        up        up        default
-Ethernet1               unassigned          up        down      default
+GE0/0/1                 192.0.2.1/24        up        up        default
+GE0/0/2                 unassigned          up        down      default
+GE0/0/3                 unassigned          up        down      default
+GE0/0/4                 unassigned          up        down      default
 Tunnel2                 10.0.12.1/30        up        up        default
 ```
 
@@ -163,8 +159,8 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 
     10.0.12.0/30   Direct  0    0         D    -                Tunnel2         default
     10.0.12.1/32   Direct  0    0         D    -                Tunnel2         default
-    192.0.2.0/24   Direct  0    0         D    -                Ethernet0       default
-    192.0.2.1/32   Direct  0    0         D    -                Ethernet0       default
+    192.0.2.0/24   Direct  0    0         D    -                GE0/0/1         default
+    192.0.2.1/32   Direct  0    0         D    -                GE0/0/1         default
 ```
 
 **R2**
@@ -174,33 +170,27 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 Tunnel2 current state : UP
 Line protocol current state : UP
 Description:
-Route Port,The Maximum Transmit Unit is 1480
+Route Port, The Maximum Transmit Unit is 1480 bytes
 Internet Address is 10.0.12.2/30
-IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 0000-0000-0000
-Last physical up time   : 2026-11-29 11:43:06 UTC+00:00
-Last physical down time : -
+Hardware address : 0000-0000-0000
+Last physical up time   : 2026-12-22 09:28:25 UTC+00:00
 Physical is IP tunnel
 VPN-Instance Name is default
 Tunnel protocol: ipv4-ipv4
 Source: 192.0.2.2
 Destination: 192.0.2.1
-Current system time: 2026-11-29 11:43:28+00:00
-Current input rate 0 bits/sec, 0 packets/sec
-Current output rate 0 bits/sec, 0 packets/sec
-Last 300 seconds input rate -- bits/sec, -- packets/sec
-Last 300 seconds output rate -- bits/sec, -- packets/sec
+Current system time: 2026-12-22 09:28:38 UTC+00:00
+Current input rate 1344 bits/sec, 2 packets/sec
+Current output rate 1664 bits/sec, 2 packets/sec
 
-Input:  6 packets, 504 bytes
-Output: 9 packets, 912 bytes
-
-    Input bandwidth utilization  : --
-    Output bandwidth utilization : --
+Input:  8 packets, 656 bytes
+Output: 10 packets, 1008 bytes
 
 Dataplane statistics:
   Detailed counters     : disabled
   Flow steering         : disabled
-  Dropped packets       : 0
   Punted packets        : 0
+  Receive errors        : 0
   Transmit errors       : 0
 ```
 
@@ -212,14 +202,16 @@ Dataplane statistics:
 ^down: standby down
 (s): spoofing
 
-The number of interface that is UP in Physical is 3
+The number of interface that is UP in Physical is 5
 The number of interface that is DOWN in Physical is 0
 The number of interface that is UP in Protocol is 2
-The number of interface that is DOWN in Protocol is 1
+The number of interface that is DOWN in Protocol is 3
 
 Interface               IP Address/Mask     Physical  Protocol  VPN-Instance
-Ethernet0               192.0.2.2/24        up        up        default
-Ethernet1               unassigned          up        down      default
+GE0/0/1                 192.0.2.2/24        up        up        default
+GE0/0/2                 unassigned          up        down      default
+GE0/0/3                 unassigned          up        down      default
+GE0/0/4                 unassigned          up        down      default
 Tunnel2                 10.0.12.2/30        up        up        default
 ```
 
@@ -239,6 +231,6 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 
     10.0.12.0/30   Direct  0    0         D    -                Tunnel2         default
     10.0.12.2/32   Direct  0    0         D    -                Tunnel2         default
-    192.0.2.0/24   Direct  0    0         D    -                Ethernet0       default
-    192.0.2.2/32   Direct  0    0         D    -                Ethernet0       default
+    192.0.2.0/24   Direct  0    0         D    -                GE0/0/1         default
+    192.0.2.2/32   Direct  0    0         D    -                GE0/0/1         default
 ```

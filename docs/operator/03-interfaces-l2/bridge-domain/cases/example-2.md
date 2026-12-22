@@ -8,7 +8,7 @@ nav_title: 桥域与 Vbdif 网关
 
 ![R1 与 R2 的设备互联](example-2.svg)
 
-Ethernet0 是桥域的二层成员，三层地址配置在同号 Vbdif。桥域不占用普通 VLAN ID；不为桥域配置 STP/MSTP。已完成[数据面激活](../../../../installation/05-vpp-startup.md)，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。
+GE0/0/1 是桥域的二层成员，三层地址配置在同号 Vbdif。桥域不占用普通 VLAN ID；不为桥域配置 STP/MSTP。已完成[数据面激活](../../../../installation/05-vpp-startup.md)，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。
 
 ## 完整配置
 
@@ -20,7 +20,7 @@ Ethernet0 是桥域的二层成员，三层地址配置在同号 Vbdif。桥域�
 enable switch
 bridge-domain 65536
 #
-interface Ethernet0
+interface GE0/0/1
  bridge-domain 65536
 #
 interface Vbdif65536
@@ -37,7 +37,7 @@ return
 enable switch
 bridge-domain 65536
 #
-interface Ethernet0
+interface GE0/0/1
  bridge-domain 65536
 #
 interface Vbdif65536
@@ -50,7 +50,9 @@ return
 
 ## Display 与业务实测结果
 
-以下节选来自上述配置的当前版本实测。端口与地址未替换，动态计时和计数以自己的设备为准。
+以下回显保留旧版格式。两端 Vbdif65536 的 MAC 地址必须不同。
+
+以下为查询节选。
 
 **R1**
 
@@ -133,6 +135,8 @@ VLANIDs  State
 -------------------------------------------------------------------------------
 Total number of ports: 1
 ```
+
+逻辑接口的 `Input` 和 `Output` 分别汇总接收和发送的报文数、字节数。
 
 **R1**
 

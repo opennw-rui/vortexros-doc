@@ -6,11 +6,11 @@ nav_title: 双栈 DNS 与搜索后缀
 
 ## 拓扑与配置条件
 
-![R1 的 Ethernet0 直连双栈 DNS 服务器](example-2.svg)
+![R1 的 GE0/0/1 直连双栈 DNS 服务器](example-2.svg)
 
 | 设备 | 接口 | IPv4 | IPv6 |
 | --- | --- | --- | --- |
-| R1 | Ethernet0 | 10.0.2.15/24 | 2001:db8:206::1/64 |
+| R1 | GE0/0/1 | 10.0.2.15/24 | 2001:db8:206::1/64 |
 | DNS 服务器 | Linux 网卡 | 10.0.2.2/24 | 2001:db8:206::2/64 |
 
 R1 通过默认路由表访问 DNS 服务器。使用自有服务器时，替换地址、记录和搜索后缀。案例中 `probe.qa-dns.test` 有一条 A 记录和一条 AAAA 记录。
@@ -34,7 +34,7 @@ sudo dnsmasq --keep-in-foreground --conf-file=/dev/null \
 **R1** 在系统视图配置并提交。先确认地址和解析状态，再执行 `save`。
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 10.0.2.15 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:206::1 64

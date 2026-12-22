@@ -17,6 +17,8 @@ nav_feature: true
 (section-operator-09-operations-service-health-2)=
 ## 工作原理
 
+`display health` 分别显示基础、路由和服务恢复状态。基础服务就绪后，协议仍可能在建立邻接。通过 `display service` 找到异常服务，再结合日志和对应的业务查询判断影响。
+
 服务状态判断进程是否运行和就绪。监听端口确定本机在哪个地址、协议及端口接收请求。告警和登录日志用于核对服务报错或认证失败。以 SSH 为例，监听地址正确后再从远端发起新会话，区分路径问题和凭据问题。
 
 <span id="examples"></span>
@@ -64,7 +66,7 @@ display alarm active
 (section-operator-09-operations-service-health-6)=
 ### 控制层与数据面就绪的实测回显
 
-本例正常启动后，配置代次一致，VPP API 已连接，依赖项就绪。
+下方回显已在当前开发版的隔离虚拟机启动后核对。配置代次一致，VPP API 已连接，依赖项就绪。
 
 ```text
 <VortexROS> display health
@@ -92,9 +94,9 @@ Services recovery         : ready
 <p data-legacy-id="id4" class="manual-previous-section" data-section-moved><a href="#examples">配置案例</a></p>
 <p data-legacy-id="id5" class="manual-previous-section" data-section-moved><a href="#case-verification-09-operations-service-health">验证配置</a></p>
 
-## 当前版本监听端口实测
+## 监听端口实测
 
-以下来自同一台已安装的当前版本虚拟机。数值反映该次采样，不是吞吐基准。
+以下为同一台虚拟机的历史回显。
 
 ```text
 <VortexROS> display process listen

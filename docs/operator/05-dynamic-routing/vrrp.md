@@ -61,16 +61,11 @@ display vrrp statistics
 display vrrp6 brief
 ```
 
-brief输出示例：
+`display vrrp brief` 和 `display vrrp6 brief` 分别列出 IPv4 和 IPv6 组。先看主备组数，再按 `VRID`、`Interface` 和 `Virtual IP` 找到目标组，核对 `State`。`Type` 列显示组类型。
 
-```text
-VRID  State   Interface  Type  Virtual IP      Priority  RunPri  Adv
-10    Master  Vlanif100  IPv4  10.100.0.254   120       120     1.00s
-```
+用 `display vrrp 10` 查看组 10 的详情。`PriorityConfig` 和 `PriorityRun` 分别是配置优先级和运行优先级，`TimerConfig` 和 `TimerRun` 分别是配置和运行通告间隔。组尚未创建时，简表显示 `Pending`，详情显示 `Initialize (Pending)`。此时检查接口模式、地址和服务健康状态。
 
-详细输出会显示状态、版本、地址族、虚拟IP、配置优先级、运行优先级、虚拟MAC、通告间隔和抢占状态。配置已经提交但VRRP组尚未创建时，State显示 `Pending (not created in dataplane)`，应检查接口模式、地址和服务健康状态。
-
-业务验证应包括：客户端持续ping虚拟IP和外部地址；关闭Master的上联或被跟踪接口；确认Backup接管、ARP/ND更新且业务恢复；再恢复接口并观察抢占行为。
+从客户端持续探测虚拟网关和外部地址。断开主设备的受跟踪链路后，核对备用设备是否接管、ARP 或邻居表是否更新以及业务是否恢复。恢复链路后，再按抢占设置核对主备角色。
 
 <span id="observed"></span>
 

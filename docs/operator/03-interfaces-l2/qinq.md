@@ -4,7 +4,7 @@ nav_feature: true
 
 # QinQ 二层接入
 
-QinQ 在已有的客户 VLAN 标签外再加一层服务 VLAN 标签。运营商或园区汇聚可按服务 VLAN 区分客户线路，同时保留客户自己的 VLAN 编号。
+本节使用 VPP 管理的二层接入口。QinQ 在已有的客户 VLAN 标签外再加一层服务 VLAN 标签。运营商或园区汇聚可按服务 VLAN 区分客户线路，同时保留客户自己的 VLAN 编号。
 
 ## 工作原理
 
@@ -22,18 +22,18 @@ QinQ 在已有的客户 VLAN 标签外再加一层服务 VLAN 标签。运营商
 
 ![客户交换机与业务汇聚设备经 R1 连接](qinq/simple.svg)
 
-R1 的 Ethernet0 接客户交换机，Ethernet1 接服务汇聚。客户发送 VID 692 的帧，服务链路以 VID 691 承载它。对端汇聚口应放行外层 VID 691，并对双标签帧提供对应业务。测试前确认物理链路支持额外的标签长度。
+R1 的 GE0/0/1 接客户交换机，GE0/0/2 接服务汇聚。客户发送 VID 692 的帧，服务链路以 VID 691 承载它。对端汇聚口应放行外层 VID 691，并对双标签帧提供对应业务。测试前确认物理链路支持额外的标签长度。
 
 ```vortexros-config
 enable switch
 vlan batch 691 692
 #
-interface Ethernet 0
+interface GE0/0/1
  portswitch
  port link-type dot1q-tunnel
  port default vlan 691
 #
-interface Ethernet 1
+interface GE0/0/2
  portswitch
  port link-type trunk
  undo port trunk allow-pass vlan 1
@@ -49,8 +49,8 @@ return
 
 ```vortexros-cli
 display vlan 691
-display interface Ethernet 0
-display interface Ethernet 1
+display interface GE0/0/1
+display interface GE0/0/2
 display mac-address vlan 691
 ```
 

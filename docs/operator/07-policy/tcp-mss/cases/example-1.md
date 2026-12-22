@@ -8,24 +8,24 @@ nav_title: 自动与固定 TCP MSS
 
 ![客户端、R1 与服务器的设备互联](example-1.svg)
 
-客户端通过 R1 Ethernet0 访问 Ethernet1 后面的服务器。R1 已完成数据面激活，使用独立 Console 配置。两端 Linux 终端的网卡名为 Ethernet0；实际系统的名称不同时相应替换。需要吞吐或 TCP 握手验证时，两端提前安装 iperf3，服务器安装 tcpdump。
+客户端通过 R1 GE0/0/1 访问 GE0/0/2 后面的服务器。R1 已完成数据面激活，使用独立 Console 配置。两端 Linux 终端的网卡名为 Ethernet0；实际系统的名称不同时相应替换。需要吞吐或 TCP 握手验证时，两端提前安装 iperf3，服务器安装 tcpdump。
 
 ## 完整配置
 
 **R1**，在系统视图录入，最后 `commit`、`return`：
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ip address 192.0.2.1 255.255.255.0
  ipv6 address 2001:db8:10::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ip address 198.51.100.1 255.255.255.0
  ipv6 address 2001:db8:20::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  mtu 1400
  tcp mss clamp
 #
@@ -60,51 +60,49 @@ iperf3 -c 198.51.100.2 -p 12345 -t 8
 iperf3 -c 2001:db8:20::2 -p 12345 -t 8
 ```
 
-自动模式按出口 MTU 扣除各地址族的 IP/TCP 头部。本例 MTU 1400 对应 IPv4 MSS 1360、IPv6 MSS 1340；已有更小的 MSS 不会被提高。要对照固定值，在 R1 Ethernet1 下改为 `tcp mss 1200` 并提交，再建立新的连接。
+自动模式按出口 MTU 扣除各地址族的 IP/TCP 头部。本例 MTU 1400 对应 IPv4 MSS 1360、IPv6 MSS 1340；已有更小的 MSS 不会被提高。要对照固定值，在 R1 GE0/0/2 下改为 `tcp mss 1200` 并提交，再建立新的连接。
 
 ## Display 实测结果
 
-以下节选对应当前版本的本页配置。
+```vortexros-cli
+display interface GE0/0/2
+```
 
 ```text
-<VortexROS> display interface Ethernet1
-Ethernet1 current state : UP
+<VortexROS> display interface GE0/0/2
+GE0/0/2 current state : UP
 Line protocol current state : UP
 Description:
-Route Port,The Maximum Transmit Unit is 1400
+Route Port, The Maximum Transmit Unit is 1400 bytes
 Internet Address is 198.51.100.1/24
 IPv6 Address is 2001:db8:20::1/64
-IPv6 Address is fe80::5054:ff:fe56:1/64 Sub
-IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 5254-0056-0001
-Last physical up time   : 2026-11-29 12:06:13 UTC+00:00
-Last physical down time : 2026-11-29 12:06:11 UTC+00:00
-Port Mode: COMMON VIRTUAL
-Speed : -,    Loopback: NONE
-Duplex: FULL
+IPv6 Address is fe80::5054:ff:fe42:1001/64 Sub
+Hardware address : 5254-0042-1001
 Physical is DPDK virtual interface
 VPN-Instance Name is default
-Port BW: -, Duplex: FULL
-Current system time: 2026-11-29 12:19:07+00:00
-Current input rate 0 bits/sec, 0 packets/sec
-Current output rate 0 bits/sec, 0 packets/sec
-Last 300 seconds input rate 269728 bits/sec, 481 packets/sec
-Last 300 seconds output rate 56929248 bits/sec, 5104 packets/sec
+Current system time: 2026-12-22 11:43:23 UTC+00:00
+Speed : 1000 Mbps, Duplex: FULL
+Current input rate 1344 bits/sec, 2 packets/sec
+Current output rate 784 bits/sec, 1 packets/sec
+Last 300 seconds input rate 249 bits/sec, 0 packets/sec
+Last 300 seconds output rate 245 bits/sec, 0 packets/sec
 
-Input:  198750 packets, 13712564 bytes
-  Unicast:                        -    Multicast:                      -
-  Broadcast:                      -    Discard:                        0
-  Total Error:                    0    CRC:                           --
+Input:  141 packets, 11754 bytes
+  Total Error: 0
+  CRC: -
 
-Output: 2001971 packets, 2843559373 bytes
-  Unicast:                        -    Multicast:                      -
-  Broadcast:                      -    Total Error:                    0
-    Input bandwidth utilization  : --
-    Output bandwidth utilization : --
+Output: 132 packets, 12452 bytes
+  Total Error: 0
+
+    Input bandwidth utilization threshold : 80.00%
+    Output bandwidth utilization threshold: 80.00%
+
+    Input bandwidth utilization  : 0.00%
+    Output bandwidth utilization : 0.00%
 
 Dataplane statistics:
   Detailed counters     : disabled
   Flow steering         : disabled
-  Dropped packets       : 113
   Punted packets        : 0
   Receive errors        : 0
   Transmit errors       : 0
@@ -140,4 +138,4 @@ reading from file /tmp/manual-mss4.pcap, link-type EN10MB (Ethernet), snapshot l
 
 ## 撤销与注意事项
 
-在 Ethernet1 下执行 `undo tcp mss`；不再需要较小 MTU 时再恢复接口 MTU，提交后用同样的流量重新验证。删除 ACL 或流量对象之前先解除引用；不要从正在受限制的远程管理链路修改其唯一放行条件。确认实际业务后再保存。
+在 GE0/0/2 下执行 `undo tcp mss`；不再需要较小 MTU 时再恢复接口 MTU，提交后用同样的流量重新验证。删除 ACL 或流量对象之前先解除引用；不要从正在受限制的远程管理链路修改其唯一放行条件。确认实际业务后再保存。

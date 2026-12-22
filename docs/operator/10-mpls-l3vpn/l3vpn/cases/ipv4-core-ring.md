@@ -10,16 +10,16 @@ nav_title: IPv4 骨干环网、双栈业务与链路切换
 
 | 设备 | LoopBack0 / LSR ID | 核心链路 | 客户侧或备用链路 |
 | --- | --- | --- | --- |
-| P1 | 1.1.1.1/32 | Ethernet0 10.0.12.1/30 | Ethernet1 192.0.2.1/24，2001:db8:1::1/64 |
-| P2 | 2.2.2.2/32 | Ethernet0 10.0.12.2/30；Ethernet1 10.0.23.1/30 | 无客户 VPN |
-| P3 | 3.3.3.3/32 | Ethernet0 10.0.23.2/30；Ethernet1 10.0.34.1/30 | 无客户 VPN |
-| P4 | 4.4.4.4/32 | Ethernet0 10.0.34.2/30 | Ethernet1 198.51.100.1/24，2001:db8:4::1/64 |
+| P1 | 1.1.1.1/32 | GE0/0/1 10.0.12.1/30 | GE0/0/2 192.0.2.1/24，2001:db8:1::1/64 |
+| P2 | 2.2.2.2/32 | GE0/0/1 10.0.12.2/30；GE0/0/2 10.0.23.1/30 | 无客户 VPN |
+| P3 | 3.3.3.3/32 | GE0/0/1 10.0.23.2/30；GE0/0/2 10.0.34.1/30 | 无客户 VPN |
+| P4 | 4.4.4.4/32 | GE0/0/1 10.0.34.2/30 | GE0/0/2 198.51.100.1/24，2001:db8:4::1/64 |
 
 两端客户接口属于 CUST-A；两个地址族使用 RT65000:100，RD 按 PE 和地址族区分。PE 的 LoopBack1 用于公网 6PE 业务，分别是 2001:db8:101::1/128、2001:db8:104::1/128。底层核心只有 IPv4 路由和 LDP，不依赖核心口 IPv6 地址。
 
-各设备已完成接口准备和数据面激活。线性网络各节点至少需要两口；环网两端 PE 另需 Ethernet2。先开通 OSPF 与 LDP，再核对 MP-BGP 和两个客户地址族。别把公网 IPv6 前缀与 CUST-A 的 VPNv6 前缀混为同一张表。
+各设备已完成接口准备和数据面激活。线性网络各节点至少需要两口；环网两端 PE 另需 GE0/0/3。先开通 OSPF 与 LDP，再核对 MP-BGP 和两个客户地址族。别把公网 IPv6 前缀与 CUST-A 的 VPNv6 前缀混为同一张表。
 
-P1 Ethernet2 为10.0.14.1/30，P4 Ethernet2 为10.0.14.2/30，OSPF成本1000。正常优先走三段主链路，主路中间链路失效后使用备用直连链路。
+P1 GE0/0/3 为10.0.14.1/30，P4 GE0/0/3 为10.0.14.2/30，OSPF成本1000。正常优先走三段主链路，主路中间链路失效后使用备用直连链路。
 
 ## 全部设备配置
 
@@ -40,13 +40,13 @@ mpls ldp
 interface LoopBack0
  ip address 1.1.1.1 255.255.255.255
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.0.12.1 255.255.255.252
  mpls
  mpls ldp
  ospf network-type p2p
 #
-interface Ethernet2
+interface GE0/0/3
  ip address 10.0.14.1 255.255.255.252
  mpls
  mpls ldp
@@ -76,8 +76,8 @@ ip vpn-instance CUST-A
   route-distinguisher 65000:201
   vpn-target 65000:100 both
 #
-interface Ethernet1
- ip binding vpn-instance CUST-A
+interface GE0/0/2
+ ip bind vpn CUST-A
  ip address 192.0.2.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:1::1 64
@@ -122,13 +122,13 @@ mpls
 #
 mpls ldp
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.0.12.2 255.255.255.252
  mpls
  mpls ldp
  ospf network-type p2p
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 10.0.23.1 255.255.255.252
  mpls
  mpls ldp
@@ -157,13 +157,13 @@ mpls
 #
 mpls ldp
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.0.23.2 255.255.255.252
  mpls
  mpls ldp
  ospf network-type p2p
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 10.0.34.1 255.255.255.252
  mpls
  mpls ldp
@@ -196,13 +196,13 @@ mpls ldp
 interface LoopBack0
  ip address 4.4.4.4 255.255.255.255
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.0.34.2 255.255.255.252
  mpls
  mpls ldp
  ospf network-type p2p
 #
-interface Ethernet2
+interface GE0/0/3
  ip address 10.0.14.2 255.255.255.252
  mpls
  mpls ldp
@@ -232,8 +232,8 @@ ip vpn-instance CUST-A
   route-distinguisher 65000:204
   vpn-target 65000:100 both
 #
-interface Ethernet1
- ip binding vpn-instance CUST-A
+interface GE0/0/2
+ ip bind vpn CUST-A
  ip address 198.51.100.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:4::1 64
@@ -289,7 +289,9 @@ sudo ip -6 route replace default via 2001:db8:4::1
 
 ## Display 实测结果
 
-下面是上述拓扑的查询回显，接口名与图中 EthernetX 对应。标签编号和邻居运行时间随启动顺序变化。
+本例的历史回显中，`Ethernet0` 对应 `GE0/0/1`，`Ethernet2` 对应 `GE0/0/3`。
+
+下面是上述拓扑的查询回显。标签编号和邻居运行时间随启动顺序变化。
 
 **P1**
 
@@ -305,7 +307,7 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
       4.4.4.4/32   OSPF    10   40        D    10.0.12.2        Ethernet0       default
 ```
 
-断开 P2 Ethernet1 — P3 Ethernet0，等待路由收敛后重查：
+断开 P2 GE0/0/2 — P3 GE0/0/1，等待路由收敛后重查：
 
 **P1**
 
@@ -381,4 +383,4 @@ rtt min/avg/max/mdev = 29.191/32.875/38.846/4.260 ms
 
 先停止不再需要的业务发布，确认远端客户路由撤销，再删除客户接口、VPN和MP-BGP地址族。LDP和核心MPLS承载上层业务，应最后撤销。业务RT不匹配时，相应租户路由不能导入；不要通过修改默认表绕过VPN隔离。
 
-撤销备用链路时，先确保主路恢复，在两端撤销 Ethernet2 对应的 OSPF 发布和 MPLS/LDP，再检查客户双栈仍可达。只删除备用链路配置，不删除客户VPN。
+撤销备用链路时，先确保主路恢复，在两端撤销 GE0/0/3 对应的 OSPF 发布和 MPLS/LDP，再检查客户双栈仍可达。只删除备用链路配置，不删除客户VPN。

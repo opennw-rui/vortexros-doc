@@ -4,13 +4,13 @@
 
 ![原生 Docker 命名卷跨系统升级与回退](upgrade-volume.svg)
 
-通过独立 Console 操作 R1。业务对端与 R1 Ethernet0 直连，升级前后用双栈探测核对网络；容器本身使用 --network none，卷的持久化不依赖 NAT 或 DNS。R1 Ethernet0 为 198.19.70.1/24、2001:db8:70::1/64；对端为 .2 / ::2。
+通过独立 Console 操作 R1。业务对端与 R1 GE0/0/1 直连，升级前后用双栈探测核对网络；容器本身使用 --network none，卷的持久化不依赖 NAT 或 DNS。R1 GE0/0/1 为 198.19.70.1/24、2001:db8:70::1/64；对端为 .2 / ::2。
 
 ## 完整配置与操作
 
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 198.19.70.1 24
  ipv6 enable
  ipv6 address 2001:db8:70::1 64

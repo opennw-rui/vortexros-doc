@@ -57,8 +57,6 @@ display ip pool used
 
 <span id="observed"></span>
 
-实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。
-
 (recorded-result-08-network-services-dhcpv4-server)=
 (result-operator-08-network-services-dhcpv4-server)=
 ### 直连、中继和独立 VPN 的实测结果
@@ -70,9 +68,21 @@ display ip pool used
 
 服务端在 VPN 实例 ALL 中分配 IPv4 租约。隔离客户端读到的实际地址为 10.253.10.105/24。结合服务端的地址池和客户端显示，可核对同一个租约与 VPN。
 
+本页实测节选保留旧版端口名。
+
 ```text
 Interface   Address-Family  Role    Pool/Servers  VPN-Instance  State    Address           Delegated-Prefix
 Ethernet2   IPv4            client  -             ALL           running  10.253.10.105/24  -
+```
+
+### 对应案例的当前版本回显
+
+以下节选取自 [接口地址池与直连客户端](dhcpv4-server/cases/example-1.md) 的实际查询，地址、接口及运行状态均对应链接中的案例。
+
+```text
+<VortexROS> display dhcp client interface GE0/0/1
+Interface  Address-Family  Role    Pool/Servers  VPN-Instance  State    Address          Delegated-Prefix
+GE0/0/1    IPv4            client  -             default       running  10.252.10.21/24  -
 ```
 
 <span id="precautions"></span>

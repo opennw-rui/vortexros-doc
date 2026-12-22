@@ -2,9 +2,9 @@
 
 ## 拓扑与配置条件
 
-![两台设备通过 Ethernet0 互联](descriptions-and-static-preference.svg)
+![两台设备通过 GE0/0/1 互联](descriptions-and-static-preference.svg)
 
-R1 与 R2 的 Ethernet0 使用三层模式，已完成数据面配置。两端互联地址分别为 `198.18.220.1/24`、`198.18.220.254/24` 和 `2001:db8:220::1/64`、`2001:db8:220::fe/64`。R2 提供三个 IPv4、三个 IPv6 LoopBack 地址作为探测目标。
+R1 与 R2 的 GE0/0/1 使用三层模式，已完成数据面配置。两端互联地址分别为 `198.18.220.1/24`、`198.18.220.254/24` 和 `2001:db8:220::1/64`、`2001:db8:220::fe/64`。R2 提供三个 IPv4、三个 IPv6 LoopBack 地址作为探测目标。
 
 本案例验证列表与节点的独立描述，以及缺省优先级、单条路由显式优先级的关系。描述不参与选路；创建策略本身不会影响流量，只有在协议入口引用后才生效。
 
@@ -29,7 +29,7 @@ route-policy META permit node 10
 route-policy META deny node 20
  description Reject the remaining routes
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::1 64
@@ -47,7 +47,7 @@ ipv6 route-static 2001:db8:240::3 128 2001:db8:220::fe preference 60
 **R2**
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.254 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::fe 64
@@ -80,7 +80,7 @@ interface LoopBack243
 
 ## Display 实测结果
 
-以下来自两台设备同一次验证，保留实际字段与回显。
+在 R1 上核对策略描述和两条静态路由的优先级。
 
 ```text
 <VortexROS> display route-policy META
@@ -98,10 +98,10 @@ Route-policy : META
 ```text
 <VortexROS> display ip ip-prefix META4
 Prefix-list META4
-Permitted 1
+Description Changed IPv4 prefix description
+Permitted 0
 Denied 0
-Description: Changed IPv4 prefix description
-        index: 10               permit  203.0.113.0/24
+        index: 10            permit  203.0.113.0/24
 ```
 
 ```text
@@ -113,7 +113,7 @@ Routing Table : default
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop           Interface       VPN-Instance
 
-203.0.113.242/32   Static  120  0         DR   198.18.220.254    Ethernet0       default
+203.0.113.242/32   Static  120  0         D    198.18.220.254    GE0/0/1         default
 ```
 
 ```text
@@ -121,11 +121,11 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop           Interface      
 Routing Table : default
          Destinations : 1         Routes : 1
 
-Destination  : 2001:db8:240::2                         PrefixLength : 128
-NextHop      : 2001:db8:220::fe                        Preference   : 130
-Cost         : 0                                       Protocol     : Static
-RelayNextHop : 2001:db8:220::fe                        Flags        : DR
-Interface    : Ethernet0                               VPN-Instance : default
+Destination  : 2001:db8:240::2                          PrefixLength : 128
+NextHop      : 2001:db8:220::fe                         Preference   : 130
+Cost         : 0                                        Protocol     : Static
+RelayNextHop : 2001:db8:220::fe                         Flags        : D
+Interface    : GE0/0/1                                  VPN-Instance : default
 ```
 
 ## 业务验证与恢复

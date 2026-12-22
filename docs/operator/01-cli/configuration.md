@@ -17,7 +17,9 @@ nav_feature: true
 (section-operator-01-cli-configuration-2)=
 ## 工作原理
 
-每个登录会话持有自己的候选修改。commit 应用候选配置，save 将当前运行配置写入启动文件。
+用 `display configuration candidate` 查看本会话尚未提交的修改。`commit check` 会合并当前运行配置与候选修改，检查冲突和配置是否有效。它保留待提交内容，不下载远程列表，也不检查链路和协议是否就绪。
+
+检查通过后执行 `commit`。提交被拒绝时，按错误提示修改候选配置后再提交。用 `display current-configuration` 核对生效的设置，检查实际业务，再执行 `save`。
 
 <span id="examples"></span>
 
@@ -28,7 +30,7 @@ nav_feature: true
 
 手册的配置片段使用与 CFG 一致的缩进和 `#` 分节。缩进表示所属视图，`#` 分开配置段，末尾 `return` 表示配置结束。片段不混入 `commit`、`save` 或查询输出，这些操作单独列出。
 
-`#` 不是交互终端里的 `quit`。在终端逐条配置时，仍需按视图进入、返回；按文件导入时使用配置载入流程。涉及中间提交、交互口令或故障切换步骤的地方保留必要的交互命令，避免改变操作先后。
+在终端逐条输入时，跳过 `#`，用 `quit` 逐级退出视图。到片段末尾，先执行 `commit`，提交成功后再执行 `return` 回到用户视图。需要中途提交或交互输入口令时，按案例步骤操作。
 
 (section-operator-01-cli-configuration-4)=
 ### 操作流程
@@ -45,13 +47,14 @@ nav_feature: true
 
 每个登录会话都有独立的待提交配置。另一个会话提交配置后，本会话中互不相关的修改仍可继续提交；如果两个会话修改同一参数、同时删除和修改同一对象，设备会拒绝提交并指出冲突位置。
 
-| 步骤 | 输入命令 | 待提交配置变化 | commit后效果 | 验证命令 |
-|---|---|---|---|---|
-| 1 | `system-view` | 进入系统视图并取得当前配置副本 | 无 | `display configuration candidate` |
-| 2 | 输入任意配置 | 只改当前会话，提示符出现 `*` | 无 | `display configuration candidate` |
-| 3 | `commit` | 检查并提交本会话修改 | 查看提交是否被接受，以及运行状态是否已与配置一致 | `display current-configuration`、`display health` |
-| 4 | `save` | 不改 待提交配置 | 原子写入启动配置 | `display configuration storage` |
-| 5 | `clear configuration candidate` | 丢弃本会话未提交修改 | 不影响 运行配置 | 再次显示 待提交配置 |
+| 操作 | 命令 | 检查结果 |
+| --- | --- | --- |
+| 进入系统视图并修改配置 | `system-view` | 有未提交修改时提示符出现 `*` |
+| 查看修改 | `display configuration candidate` | 确认接口、地址和引用的对象 |
+| 预检查 | `commit check` | 处理冲突或配置错误 |
+| 提交 | `commit` | 查看 `display current-configuration` 和 `display health` |
+| 保存 | `save` | 用 `display saved-configuration` 核对下次启动的配置 |
+| 在配置视图放弃本会话未提交的修改 | `clear configuration candidate` | 当前运行配置不变 |
 
 退出到用户视图时若有未提交配置：
 

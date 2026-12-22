@@ -6,10 +6,10 @@ R1 根据本机选中的 IPv6 缺省路由决定是否向 R3 发布缺省。R2 �
 
 | 链路或用途 | 接口 | IPv6 地址 |
 | --- | --- | --- |
-| R1 到上联 | R1 Ethernet0 | `2001:db8:230::1/64` |
-| R2 到 R1 | R2 Ethernet0 | `2001:db8:230::2/64` |
-| R1 到分支 | R1 Ethernet1 | `2001:db8:231::1/64` |
-| R3 到 R1 | R3 Ethernet0 | `2001:db8:231::3/64` |
+| R1 到上联 | R1 GE0/0/1 | `2001:db8:230::1/64` |
+| R2 到 R1 | R2 GE0/0/1 | `2001:db8:230::2/64` |
+| R1 到分支 | R1 GE0/0/2 | `2001:db8:231::1/64` |
+| R3 到 R1 | R3 GE0/0/1 | `2001:db8:231::3/64` |
 | 上联探测目的 | R2 LoopBack247 | `2001:db8:244:7::2/128` |
 
 各接口使用三层模式。进入系统视图后，按缩进进入各自的配置视图。每台完成后执行 `commit`。R2 的环回地址保持在 OSPFv3 之外，R3 必须经缺省路由访问它。
@@ -28,7 +28,7 @@ route-policy OF6SOURCE permit node 10
 ospfv3 1 router-id 244.7.0.1
  default-route-advertise route-policy OF6SOURCE type 2
 #
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:230::1 64
  ospfv3 1 area 0
@@ -36,7 +36,7 @@ interface Ethernet0
  ospfv3 timer hello 2
  ospfv3 timer dead 8
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ipv6 address 2001:db8:231::1 64
  ospfv3 1 area 0
@@ -53,7 +53,7 @@ R2 配置链路和探测地址。
 ```vortexros-config
 ospfv3 1 router-id 244.7.0.2
 #
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:230::2 64
  ospfv3 1 area 0
@@ -72,7 +72,7 @@ R3 只配置 OSPFv3 链路。
 ```vortexros-config
 ospfv3 1 router-id 244.7.0.3
 #
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:231::3 64
  ospfv3 1 area 0
@@ -85,6 +85,8 @@ interface Ethernet0
 ## 验证发布与撤销
 
 在 R1 使用 `display ospfv3 peer` 确认两侧邻接为 Full。在 R3 查询缺省路由，实测开销为 106，`D` 表示已下发到转发面。
+
+本例的历史回显中，`Ethernet0` 对应 `GE0/0/1`。
 
 ```text
 <VortexROS> display ipv6 routing-table :: 0

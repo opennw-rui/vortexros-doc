@@ -8,24 +8,24 @@ nav_title: 三层出口限速与撤销
 
 ![客户端、R1 与服务器的设备互联](outbound-car.svg)
 
-客户端通过 R1 Ethernet0 访问 Ethernet1 后面的服务器。R1 已完成数据面激活，使用独立 Console 配置。两端 Linux 终端的网卡名为 Ethernet0；实际系统的名称不同时相应替换。需要吞吐或 TCP 握手验证时，两端提前安装 iperf3，服务器安装 tcpdump。
+客户端通过 R1 GE0/0/1 访问 GE0/0/2 后面的服务器。R1 已完成数据面激活，使用独立 Console 配置。两端 Linux 终端的网卡名为 Ethernet0；实际系统的名称不同时相应替换。需要吞吐或 TCP 握手验证时，两端提前安装 iperf3，服务器安装 tcpdump。
 
 ## 完整配置
 
 **R1**，在系统视图录入，最后 `commit`、`return`：
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ip address 192.0.2.1 255.255.255.0
  ipv6 address 2001:db8:10::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ip address 198.51.100.1 255.255.255.0
  ipv6 address 2001:db8:20::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  qos lr outbound cir 10000 pir 10000 cbs 125000 pbs 125000 green pass yellow pass red discard
 #
 return
@@ -59,10 +59,13 @@ iperf3 -c 198.51.100.2 -p 5201 -u -b 50M -t 8 -J
 
 ## Display 实测结果
 
-以下节选对应当前版本的本页配置。
+以下为旧版接口详情。当前物理口按方向显示 `Total Error`，接收方向的 `CRC` 单独列出，无法取得时显示 `-`。
+
+```vortexros-cli
+display interface GE0/0/2
+```
 
 ```text
-<VortexROS> display interface Ethernet1
 Ethernet1 current state : UP
 Line protocol current state : UP
 Description:
@@ -114,4 +117,4 @@ Dataplane statistics:
 
 ## 撤销与注意事项
 
-在 Ethernet1 下执行 `undo qos lr outbound`，提交后用同样的流量重新验证。删除 ACL 或流量对象之前先解除引用；不要从正在受限制的远程管理链路修改其唯一放行条件。确认实际业务后再保存。
+在 GE0/0/2 下执行 `undo qos lr outbound`，提交后用同样的流量重新验证。删除 ACL 或流量对象之前先解除引用；不要从正在受限制的远程管理链路修改其唯一放行条件。确认实际业务后再保存。

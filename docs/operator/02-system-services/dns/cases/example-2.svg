@@ -11,7 +11,7 @@ text {font: 14px Arial, 'Microsoft YaHei', sans-serif; fill: #203b52; text-ancho
 <rect width="850" height="210" fill="#fcfdff"/>
 <path d="M208 81H644" class="wire"/>
 <text x="426" y="48" class="">双栈 DNS 查询</text>
-<text x="426" y="71" class="port">Ethernet0 ↔ Linux 网卡</text>
+<text x="426" y="71" class="port">GE0/0/1 ↔ Linux 网卡</text>
 <ellipse cx="170" cy="81" rx="38" ry="25" class="body"/>
 <g class="icon" aria-hidden="true" transform="translate(154 65) scale(1.6)"><path d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g>
 <text x="170" y="134" class="label">R1</text>

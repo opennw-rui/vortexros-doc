@@ -61,28 +61,94 @@ display ipv6 routing-table
 
 <span id="observed"></span>
 
-实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。
-
 (recorded-result-04-ip-routing-ipv6-router-advertisement)=
 (r4-ra-slaac-result)=
 ### RA、SLAAC 和缺省路由的实测回显
 
-示例设备三节点中，第一台从专用三层链路发布 `2001:db8:20::/64`。第二台在对端口自动获得同一前缀的地址，缺省路由从该口指向上游的 IPv6 链路本地地址。直接探测上游地址收到 3/3 回应。撤销自动配置后，自动地址和所学缺省路由均消失。以下保留实际回显中的相关行。
+在两台直连设备上，上游发布 `2001:db8:20::/64`。下游 GE0/0/1 获得该前缀的地址，缺省路由指向上游链路本地地址。探测上游收到 3/3 应答。撤销自动配置后，自动地址和缺省路由均消失。
 
 ```text
 <VortexROS> display ipv6 interface brief
-Interface               IPv6 Address/Mask                      Physical  Protocol  VPN-Instance
-Ethernet4               2001:db8:20:0:fe:b5ff:fe44:9b03/64     up        up        default
+*down: administratively down
+^down: standby down
+(s): spoofing
+
+The number of interface that is UP in Physical is 4
+The number of interface that is DOWN in Physical is 0
+The number of interface that is UP in Protocol is 1
+The number of interface that is DOWN in Protocol is 3
+
+Interface                Physical  Protocol  VPN-Instance
+GE0/0/1                  up        up        default
+[IPv6 Address] 2001:db8:20:0:5054:ff:fe42:1100/64
+
+GE0/0/2                  up        down      default
+[IPv6 Address] Unassigned
+
+GE0/0/3                  up        down      default
+[IPv6 Address] Unassigned
+
+GE0/0/4                  up        down      default
+[IPv6 Address] Unassigned
 ```
 
 ```text
 <VortexROS> display ipv6 routing-table
 Routing Table : default
-Destination  : ::                                      PrefixLength : 0
-NextHop      : fe80::fe:2cff:fe2d:b091                 Preference   : 0
-Cost         : 1024                                    Protocol     : Kernel
-RelayNextHop : fe80::fe:2cff:fe2d:b091                 Flags        : D
-Interface    : Ethernet4                               VPN-Instance : default
+         Destinations : 4         Routes : 4
+
+Destination  : ::                                       PrefixLength : 0
+NextHop      : fe80::5054:ff:fe42:1000                  Preference   : 0
+Cost         : 1024                                     Protocol     : Kernel
+RelayNextHop : fe80::5054:ff:fe42:1000                  Flags        : D
+Interface    : GE0/0/1                                  VPN-Instance : default
+
+Destination  : 2001:db8:20::                            PrefixLength : 64
+NextHop      : -                                        Preference   : 0
+Cost         : 0                                        Protocol     : Direct
+RelayNextHop : -                                        Flags        : D
+Interface    : GE0/0/1                                  VPN-Instance : default
+
+Destination  : 2001:db8:20:0:5054:ff:fe42:1100          PrefixLength : 128
+NextHop      : -                                        Preference   : 0
+Cost         : 0                                        Protocol     : Direct
+RelayNextHop : -                                        Flags        : D
+Interface    : GE0/0/1                                  VPN-Instance : default
+
+Destination  : fe80::                                   PrefixLength : 64
+NextHop      : -                                        Preference   : 0
+Cost         : 0                                        Protocol     : Direct
+RelayNextHop : -                                        Flags        : D
+Interface    : GE0/0/1                                  VPN-Instance : default
+```
+
+### 对应案例的当前版本回显
+
+以下节选取自 [接收 RA 并取得 SLAAC 地址](ipv6-router-advertisement/cases/example-1.md) 的实际查询，地址、接口及运行状态均对应链接中的案例。
+
+```text
+<VortexROS> display ipv6 interface brief
+*down: administratively down
+^down: standby down
+(s): spoofing
+
+The number of interface that is UP in Physical is 4
+The number of interface that is DOWN in Physical is 0
+The number of interface that is UP in Protocol is 1
+The number of interface that is DOWN in Protocol is 3
+
+Interface                Physical  Protocol  VPN-Instance
+GE0/0/1                  up        up        default
+[IPv6 Address] 2001:db8:12:0:5054:ff:fe42:1100/64
+
+GE0/0/2                  up        down      default
+[IPv6 Address] Unassigned
+
+GE0/0/3                  up        down      default
+[IPv6 Address] Unassigned
+
+GE0/0/4                  up        down      default
+[IPv6 Address] Unassigned
 ```
 
 <span id="precautions"></span>

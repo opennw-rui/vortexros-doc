@@ -10,8 +10,8 @@ nav_title: 三节点 NSSA 与双栈外部路由
 
 | 链路或业务 | IPv4 | IPv6 |
 | --- | --- | --- |
-| EDGE Ethernet0 — ABR Ethernet0 | 198.18.60.2/30 — 198.18.60.1/30 | 2001:db8:60::2/64 — ::1/64 |
-| ABR Ethernet1 — CORE Ethernet0 | 198.18.62.1/30 — 198.18.62.2/30 | 2001:db8:62::1/64 — ::2/64 |
+| EDGE GE0/0/1 — ABR GE0/0/1 | 198.18.60.2/30 — 198.18.60.1/30 | 2001:db8:60::2/64 — ::1/64 |
+| ABR GE0/0/2 — CORE GE0/0/1 | 198.18.62.1/30 — 198.18.62.2/30 | 2001:db8:62::1/64 — ::2/64 |
 | EDGE LoopBack61 | 198.19.61.2/32 | 2001:db8:61::2/128 |
 
 EDGE 与 ABR 的区域1同时使用 IPv4 OSPF 和 IPv6 OSPFv3 NSSA；ABR 与 CORE 位于骨干区域0。EDGE 把环回业务作为外部路由导入，CORE 经 ABR 学习。本例接口使用三层模式，已完成数据面激活。
@@ -37,7 +37,7 @@ ospfv3 1
  area 0.0.0.1
   nssa
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.60.2 30
  ipv6 enable
  ipv6 address 2001:db8:60::2 64
@@ -78,14 +78,14 @@ ospfv3 1
  area 0.0.0.1
   nssa
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.60.1 30
  ipv6 enable
  ipv6 address 2001:db8:60::1 64
  ospf enable 1 area 0.0.0.1
  ospfv3 1 area 0.0.0.1
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.62.1 30
  ipv6 enable
  ipv6 address 2001:db8:62::1 64
@@ -107,7 +107,7 @@ ospf 1 router-id 192.0.2.3
 #
 ospfv3 1 router-id 192.0.2.3
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.62.2 30
  ipv6 enable
  ipv6 address 2001:db8:62::2 64
@@ -123,6 +123,8 @@ return
 ```
 
 ## Display 与业务实测结果
+
+本例的历史回显中，`Ethernet0` 对应 `GE0/0/1`。
 
 下面是三节点组网的实际回显。检查骨干侧路由表，目标环回应显示为外部路由。
 
@@ -182,7 +184,7 @@ PING 2001:db8:61::2 (2001:db8:61::2) 56 data bytes
 rtt min/avg/max/mdev = 1.034/1.090/1.157/0.050 ms
 ```
 
-IPv4 路由的 Preference 150 与 IPv6 的 Protocol OSPF、Preference 150 对应本例外部路径。IPv6 下一跳为 ABR Ethernet1 的链路本地地址，并关联 CORE Ethernet0；链路本地地址必须与出接口一起解释。
+IPv4 路由的 Preference 150 与 IPv6 的 Protocol OSPF、Preference 150 对应本例外部路径。IPv6 下一跳为 ABR GE0/0/2 的链路本地地址，并关联 CORE GE0/0/1；链路本地地址必须与出接口一起解释。
 
 ## 路由策略热改与撤销
 

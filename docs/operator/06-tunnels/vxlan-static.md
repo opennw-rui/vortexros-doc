@@ -19,7 +19,7 @@ VXLAN 在 IP 网络上延伸二层业务。静态模式从 NVE 手动指定远�
 
 静态 VXLAN 依赖显式 VTEP 对端列表和一致的 VNI。报文在入端桥域进入隧道，到达对端后按相同 VNI 映射至对应桥域。检查 NVE 源、VNI 与对端可达性，再验证远端 MAC 学习和实际帧。
 
-NVE 指定本端 VTEP 地址，并为每个 VNI 配置远端 VTEP 列表。发送广播、未知单播或组播时，本端向该 VNI 中的静态对端复制报文。用 `display vxlan tunnel` 查看实际隧道，用 `display vxlan statistics` 查看对应 VNI 和对端的收发量。
+NVE 指定本端 VTEP 地址，并为每个 VNI 配置远端 VTEP 列表。发送广播、未知单播或组播时，本端向该 VNI 中的静态对端复制报文。用 `display vxlan tunnel` 核对隧道。要统计指定隧道的收发量，填写本端和对端的 VTEP 地址。例如，`display vxlan statistics source 192.0.2.1 peer 192.0.2.2 vni 1011` 只查询 VNI 1011。
 
 ### 本地接入与远端延伸
 
@@ -42,9 +42,7 @@ NVE 指定本端 VTEP 地址，并为每个 VNI 配置远端 VTEP 列表。发�
 (case-conditions-06-tunnels-vxlan-static)=
 ### 配置条件
 
-两端 VTEP 的底层地址彼此可达，启用相应的桥域和数据面。选择相同 VNI，并规划每端本地接入口。
-
-为两台设备规划可达的 VTEP 地址，预建相同的 VNI 与本地桥域。
+先确认两端的 VTEP 地址彼此可达，再在两端配置相同的 VNI，分别关联本地桥域和接入口。
 
 [查看配置案例](/examples/06-tunnels-vxlan-static.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 

@@ -12,12 +12,12 @@ P1、P2、P3使用VortexROS，P4是运行FRR的独立路由反射器。它只处
 
 | 设备 | 底层连接 | VTEP / Router ID | 客户接入 |
 | --- | --- | --- | --- |
-| P1 | Ethernet0：10.201.12.1/24→P2 | 10.255.0.1/32 | Ethernet7加入Eth-Trunk1；Ethernet6保留单归接入口 |
-| P2 | Ethernet0：10.201.12.2/24；Ethernet1：10.201.23.2/24；Ethernet8：10.201.24.2/24 | 10.255.0.2/32 | Ethernet7加入Eth-Trunk1 |
-| P3 | Ethernet0：10.201.23.3/24→P2 | 10.255.0.3/32 | Ethernet3连接H3 |
-| P4 RR | Ethernet0：10.201.24.4/24→P2 | 10.255.0.4/32 | 无客户接入 |
-| CE | Ethernet0→P1 Ethernet7；Ethernet1→P2 Ethernet7 | Eth-Trunk1：192.0.2.12/24 | MAC0200-0000-1212 |
-| H3 | Ethernet0→P3 Ethernet3 | 192.0.2.3/24 | 单归终端 |
+| P1 | GE0/0/1：10.201.12.1/24→P2 | 10.255.0.1/32 | GE0/0/8加入Eth-Trunk1；GE0/0/7保留单归接入口 |
+| P2 | GE0/0/1：10.201.12.2/24；GE0/0/2：10.201.23.2/24；GE0/0/9：10.201.24.2/24 | 10.255.0.2/32 | GE0/0/8加入Eth-Trunk1 |
+| P3 | GE0/0/1：10.201.23.3/24→P2 | 10.255.0.3/32 | GE0/0/4连接H3 |
+| P4 RR | GE0/0/1：10.201.24.4/24→P2 | 10.255.0.4/32 | 无客户接入 |
+| CE | Ethernet0→P1 GE0/0/8；Ethernet1→P2 GE0/0/8 | Eth-Trunk1：192.0.2.12/24 | MAC0200-0000-1212 |
+| H3 | Ethernet0→P3 GE0/0/4 | 192.0.2.3/24 | 单归终端 |
 
 三台PE使用AS65000。P1/P2的ESI相同，业务VLAN101、BD101、VNI5010及RT一致，RD各自唯一。CE两口属于同一个静态聚合，不能独立配置相同IP后冒充聚合。先完成三层底层及LoopBack0可达，再配置EVPN。
 
@@ -62,27 +62,27 @@ interface Eth-Trunk1
  port trunk pvid vlan 101
  port trunk allow-pass vlan 101
 #
-interface Ethernet4
+interface GE0/0/5
 #
-interface Ethernet5
+interface GE0/0/6
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.201.12.1 255.255.255.0
 #
-interface Ethernet6
+interface GE0/0/7
  portswitch
  port link-type trunk
  port trunk pvid vlan 101
  port trunk allow-pass vlan 101 to 102
 #
-interface Ethernet7
+interface GE0/0/8
  eth-trunk 1
 #
-interface Ethernet1
+interface GE0/0/2
 #
-interface Ethernet2
+interface GE0/0/3
 #
-interface Ethernet3
+interface GE0/0/4
 #
 interface LoopBack0
  ip address 10.255.0.1 255.255.255.255
@@ -139,27 +139,27 @@ interface Eth-Trunk1
  port trunk pvid vlan 101
  port trunk allow-pass vlan 101
 #
-interface Ethernet4
+interface GE0/0/5
 #
-interface Ethernet5
+interface GE0/0/6
 #
-interface Ethernet6
+interface GE0/0/7
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.201.12.2 255.255.255.0
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 10.201.23.2 255.255.255.0
 #
-interface Ethernet8
+interface GE0/0/9
  ip address 10.201.24.2 255.255.255.0
 #
-interface Ethernet7
+interface GE0/0/8
  eth-trunk 1
 #
-interface Ethernet2
+interface GE0/0/3
 #
-interface Ethernet3
+interface GE0/0/4
 #
 interface LoopBack0
  ip address 10.255.0.2 255.255.255.255
@@ -213,18 +213,18 @@ bridge-domain 102
   vpn-target 65000:5020 export-extcommunity
   vpn-target 65000:5020 import-extcommunity
 #
-interface Ethernet2
+interface GE0/0/3
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 10.201.23.3 255.255.255.0
 #
-interface Ethernet3
+interface GE0/0/4
  portswitch
  port link-type trunk
  port trunk pvid vlan 101
  port trunk allow-pass vlan 101 to 102
 #
-interface Ethernet1
+interface GE0/0/2
 #
 interface LoopBack0
  ip address 10.255.0.3 255.255.255.255
@@ -325,7 +325,7 @@ sudo ip link set Ethernet0.102 up
 sudo ip addr add 198.18.2.3/24 dev Ethernet0.102
 ```
 
-**H1（Linux）**：保留P1 Ethernet6上的单归终端及另一个普通VLAN。本例的多归属业务探测使用VLAN101。
+**H1（Linux）**：保留P1 GE0/0/7上的单归终端及另一个普通VLAN。本例的多归属业务探测使用VLAN101。
 
 ```sh
 sudo ip link set Ethernet0 up
@@ -338,7 +338,7 @@ sudo ip addr add 198.18.2.1/24 dev Ethernet0.102
 
 ## 初始 Display 实测结果
 
-以下采集于当前版本的上述拓扑。只整理物理端口显示名；ESI、DF角色、MAC和下一跳保留原值。
+以下为本例的历史回显，物理端口名已按拓扑图整理。
 
 **P1**
 
@@ -452,7 +452,7 @@ P3 上的 CE MAC `0200-0000-1212` 对应多归属下一跳组，`Learned-From` �
 先在P1关闭接入成员，再在CE上关闭连接P1的对应口。后者用于明确只保留CE到P2的可用物理路径。
 
 ```vortexros-config
-interface Ethernet7
+interface GE0/0/8
  shutdown
 #
 return
@@ -535,7 +535,7 @@ PING 192.0.2.3 (192.0.2.3) 56(84) bytes of data.
 rtt min/avg/max/mdev = 13.428/17.055/18.978/2.566 ms
 ```
 
-恢复时在 P1 Ethernet7 下执行 `undo shutdown` 并提交，在 CE 上执行 `sudo ip link set Ethernet0 up`。重新查询 Type-1、Type-4 和 ES 状态，并从 CE 发流确认恢复。本例在 P2 成员链路故障和两台 PE 分别重启 VPP 后，也按这三项确认了恢复。
+恢复时在 P1 GE0/0/8 下执行 `undo shutdown` 并提交，在 CE 上执行 `sudo ip link set Ethernet0 up`。重新查询 Type-1、Type-4 和 ES 状态，并从 CE 发流确认恢复。本例在 P2 成员链路故障和两台 PE 分别重启 VPP 后，也按这三项确认了恢复。
 
 ## 撤销与注意事项
 

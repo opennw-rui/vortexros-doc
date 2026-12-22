@@ -26,7 +26,7 @@ nav_feature: true
 | 报文长度 | `if-match packet-length 128 to 1500` | 对长度区间分类。 |
 | TCP 标志 | `if-match tcp syn-flag`、`if-match tcp-flags 0x02 mask 0x12` | 按 TCP 标志值和掩码匹配。 |
 | VXLAN | `if-match vxlan-vni 5010` | 匹配 VNI，不能与 BD 编号混用。 |
-| 接口 | `if-match inbound-interface Ethernet0`、`if-match outbound-interface Ethernet1` | 入、出接口是独立条件；按实际应用方向核对。 |
+| 接口 | `if-match inbound-interface GE0/0/1`、`if-match outbound-interface GE0/0/2` | 入、出接口是独立条件；按实际应用方向核对。 |
 | 条件取反 | `if-match not source-ip 192.0.2.0/24` | 只反转该条件，不反转整个分类器。 |
 
 协议号条件使用可解析的上层协议。带 Hop-by-Hop 头的 MLDv2 报告可以按 ICMPv6 58 匹配。IPv6 扩展头检查限于报文首缓冲区及从 IPv6 头起算的 256 字节。无法在该范围内到达上层头时，协议号条件无法命中。

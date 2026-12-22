@@ -4,7 +4,7 @@
 
 ![委派前缀池与客户端租约查询](pd-pool-query.svg)
 
-服务端 R1 Ethernet0 2001:db8:20::1/64，客户端 R2 Ethernet0 2001:db8:20::2/64；客户端仅请求 IA_PD，并在 LoopBack123 派生地址。
+服务端 R1 GE0/0/1 2001:db8:20::1/64，客户端 R2 GE0/0/1 2001:db8:20::2/64；客户端仅请求 IA_PD，并在 LoopBack123 派生地址。
 
 ## 完整配置与操作
 
@@ -15,7 +15,7 @@ enable dhcp server
 dhcpv6 pool PD
  prefix-delegation 2001:db8:100::/56 64 life-time 120 60
 #
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:20::1 64
  dhcpv6 server PD
@@ -24,7 +24,7 @@ return
 ```
 **R2**：
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:20::2 64
  dhcpv6 client pd CPE-PREFIX

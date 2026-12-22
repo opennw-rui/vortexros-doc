@@ -8,9 +8,9 @@ nav_title: 双栈 VRRPv3 单播与恢复
 
 ![两台网关的 VLAN100 与独立接入端口](dual-stack-vrrp-unicast.svg)
 
-R1、R2 用 Ethernet0 的 VLAN100 Tagged 链路互联。各自 Ethernet1 为该 VLAN 的 Access 口，PC 接 R2 Ethernet1。两台网关分别使用 10.100.0.1/.2 和 2001:db8:100::1/::2，VRID 为10。PC 使用真实地址10.100.0.101、2001:db8:100::101，按本例地址族把虚拟地址配置为默认网关。
+R1、R2 用 GE0/0/1 的 VLAN100 Tagged 链路互联。各自 GE0/0/2 为该 VLAN 的 Access 口，PC 接 R2 GE0/0/2。两台网关分别使用 10.100.0.1/.2 和 2001:db8:100::1/::2，VRID 为10。PC 使用真实地址10.100.0.101、2001:db8:100::101，按本例地址族把虚拟地址配置为默认网关。
 
-R1 优先级120并跟踪自己的 Ethernet1，链路断开时降低30；R2 优先级100。本例显式开启 accept-mode，用于验证 Master 自身对 VIP 的应答。先完成数据面激活与接线。
+R1 优先级120并跟踪自己的 GE0/0/2，链路断开时降低30；R2 优先级100。本例显式开启 accept-mode，用于验证 Master 自身对 VIP 的应答。先完成数据面激活与接线。
 
 ## 完整配置
 
@@ -25,12 +25,12 @@ vlan 100
 #
 vrrp version v3
 #
-interface Ethernet0
+interface GE0/0/1
  portswitch
  port link-type trunk
  port trunk allow-pass vlan 100
 #
-interface Ethernet1
+interface GE0/0/2
  portswitch
  port link-type access
  port default vlan 100
@@ -42,12 +42,12 @@ interface Vlanif100
  vrrp vrid 10 virtual-ip 10.100.0.254
  vrrp vrid 10 priority 120
  vrrp vrid 10 accept-mode enable
- vrrp vrid 10 track interface Ethernet1 reduced 30
+ vrrp vrid 10 track interface GE0/0/2 reduced 30
  vrrp6 vrid 10 virtual-ip fe80::fe
  vrrp6 vrid 10 virtual-ip 2001:db8:100::fe
  vrrp6 vrid 10 priority 120
  vrrp6 vrid 10 accept-mode enable
- vrrp6 vrid 10 track interface Ethernet1 reduced 30
+ vrrp6 vrid 10 track interface GE0/0/2 reduced 30
  vrrp vrid 10 peer-ip 10.100.0.2
  vrrp6 vrid 10 peer-ip fe80::acea:51ff:fe3a:e8f0
 #
@@ -63,12 +63,12 @@ vlan 100
 #
 vrrp version v3
 #
-interface Ethernet0
+interface GE0/0/1
  portswitch
  port link-type trunk
  port trunk allow-pass vlan 100
 #
-interface Ethernet1
+interface GE0/0/2
  portswitch
  port link-type access
  port default vlan 100
@@ -100,11 +100,11 @@ sudo ip link set Ethernet0 up
 
 ## 选举、切换与恢复实测
 
-以下输出按初始状态、关闭 R1 Ethernet1、恢复 R1 Ethernet1 的顺序采集于当前版本。关闭及恢复命令只操作 R1 的被跟踪端口，PC 仍接在 R2。
+以下历史回显依次记录初始状态、关闭 R1 的 GE0/0/2 和恢复该口后的主备角色。PC 始终接在 R2。
 
 ```console
 system-view
-interface Ethernet1
+interface GE0/0/2
 shutdown
 commit
 return

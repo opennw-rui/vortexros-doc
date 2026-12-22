@@ -16,9 +16,9 @@ nav_title: OSPFv2 流量工程通告
 
 | 设备 | LoopBack240 | 互联接口 |
 | --- | --- | --- |
-| R1 | `192.0.2.240/32` | Ethernet0 `198.18.240.1/30`，Ethernet1 `198.18.240.5/30` |
-| R2 | `192.0.2.241/32` | Ethernet0 `198.18.240.2/30` |
-| R3 | `192.0.2.242/32` | Ethernet0 `198.18.240.6/30` |
+| R1 | `192.0.2.240/32` | GE0/0/1 `198.18.240.1/30`，GE0/0/2 `198.18.240.5/30` |
+| R2 | `192.0.2.241/32` | GE0/0/1 `198.18.240.2/30` |
+| R3 | `192.0.2.242/32` | GE0/0/1 `198.18.240.6/30` |
 
 ## 配置三台设备
 
@@ -37,14 +37,14 @@ interface LoopBack240
  ip address 192.0.2.240 255.255.255.255
  ospf enable 1 area 0.0.0.0
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.240.1 255.255.255.252
  mpls
  mpls te
  ospf enable 1 area 0.0.0.0
  ospf network-type p2p
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.240.5 255.255.255.252
  mpls
  mpls te
@@ -69,7 +69,7 @@ interface LoopBack240
  ip address 192.0.2.241 255.255.255.255
  ospf enable 1 area 0.0.0.0
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.240.2 255.255.255.252
  mpls
  mpls te
@@ -94,7 +94,7 @@ interface LoopBack240
  ip address 192.0.2.242 255.255.255.255
  ospf enable 1 area 0.0.0.0
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.240.6 255.255.255.252
  mpls
  mpls te

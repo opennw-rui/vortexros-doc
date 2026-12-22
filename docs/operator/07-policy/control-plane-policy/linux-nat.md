@@ -5,7 +5,7 @@ nav_feature: true
 
 # Linux NAT
 
-此功能需要设备提供 `chain prerouting` 和 `chain postrouting`。使用前需确认设备已安装包含这些命令的软件包。它处理 Linux 收发和转发路径，VPP 中的 NAT-Policy 使用其原有配置。
+Linux NAT 处理经过 Linux 协议栈的流量。在 `chain prerouting` 配置目的地址转换，在 `chain postrouting` 配置源地址转换。VPP 转发的流量使用 NAT-Policy。
 
 ## 功能介绍与处理顺序
 
@@ -45,7 +45,7 @@ control-plane policy ip
  chain postrouting
   rule 10 name OUTBOUND
    source address 198.18.200.0 24
-   interface Ethernet12
+   interface linux Ethernet12
    action snat masquerade
    statistic enable
   #
@@ -54,7 +54,7 @@ control-plane policy ip
 return
 ```
 
-上例两个方向的规则彼此独立。若出口地址固定，可将 masquerade 改为 `action snat 192.0.2.77`。IPv6 使用相同命令结构及 IPv6 地址。出口有多个地址时，masquerade 的选源遵循 Linux 规则，不能假定固定取第一条地址。
+上例中的 `Ethernet12` 是 Linux 出口的原名，配置时换成本机的出口名。两个方向的规则彼此独立。若出口地址固定，可将 masquerade 改为 `action snat 192.0.2.77`。IPv6 使用相同命令结构及 IPv6 地址。出口有多个地址时，masquerade 的选源遵循 Linux 规则，不能假定固定取第一条地址。
 
 NAT 链内 `action permit` 表示跳过当前阶段的转换，可作排除例外；它不放行其他过滤链。NAT 链不接受 drop、reject、limit 或链尾丢弃。需要过滤或限速时，在 input、forward、output 中配置。
 

@@ -62,14 +62,14 @@ nav_feature: true
 (section-installation-03-install-vortexros-8)=
 ### 6. 核对硬件拓扑
 
-先查看在线 CPU、插槽、核心、NUMA 内存与网卡的 PCI 地址、驱动和 IOMMU 组。系统启动时关闭 SMT，因此只从在线 CPU 选择主核与工作核。用 PCI 地址和当前检测到的 Linux 接口判断实际接线，尤其要区分管理口与业务口。
+在 `Configure dataplane interfaces now` 选择 `Y` 后，先查看在线 CPU、插槽、核心、NUMA 内存与网卡的 PCI 地址、驱动和 IOMMU 组。只从在线 CPU 中选择主核和工作核。用 PCI 地址和当前检测到的 Linux 接口判断实际接线，尤其要区分管理口与业务口。
 
 ![安装器的 CPU、NUMA 内存、PCI 网卡和 IOMMU 组](03-install-vortexros/screens/05-device-topology.png)
 
 (section-installation-03-install-vortexros-9)=
 ### 7. 选择网卡模式和队列
 
-首次使用或只需先接通管理网络时，可在 `Configure dataplane interfaces now` 选择 `N`，保留 Linux 管理网卡。现在就配置 DPDK 时选择 `Y`。同类网卡使用同一组参数时选择批量设置，有单独管理口或设备能力不同时逐口设置。
+首次使用或只需先接通管理网络时，可在 `Configure dataplane interfaces now` 选择 `N`，暂不分配端口。选择 `Y` 后可将管理口指定为 `kernel`。`Recommended mode` 列中的 `unavailable` 表示该设备不能在向导中分配。同类网卡使用同一组参数时选择批量设置，有单独管理口或设备能力不同时逐口设置。
 
 | 项目 | 如何选择 |
 | --- | --- |
@@ -82,7 +82,7 @@ nav_feature: true
 (section-installation-03-install-vortexros-10)=
 ### 8. 设置 CPU、大页和 IOMMU
 
-确认 PCI 地址和 `Ethernet` 名称对应正确。主核处理 VPP 主线程，工作核处理报文，使用不同在线 CPU。CPU 隔离会在目标系统启动时生效。大页按数据面 NUMA 节点预留，本例 512 个 2 MiB 页占用 1 GiB。设置前确认各 NUMA 节点的可用内存，尤其是小内存设备。给 VFIO 接管网卡时保留 IOMMU 打开，并确认固件启用了相应的 IOMMU 功能。
+核对 PCI 地址与产品端口名的对应关系。主核处理 VPP 主线程，工作核处理报文，使用不同在线 CPU。CPU 隔离会在目标系统启动时生效。大页按数据面 NUMA 节点预留，本例 512 个 2 MiB 页占用 1 GiB。设置前确认各 NUMA 节点的可用内存，尤其是小内存设备。给 VFIO 接管网卡时保留 IOMMU 打开，并确认固件启用了相应的 IOMMU 功能。
 
 ![已选择的接口模式和主核、工作核、隔离、大页及 IOMMU 参数](03-install-vortexros/screens/07-cpu-memory-iommu.png)
 
@@ -122,7 +122,9 @@ LocalDevice:
   Next startup saved-configuration file:   /vortexros/config/config.cfg
 ```
 
-再执行 `display interface brief`。本例接管两个 Virtio 口后的实测节选如下。选择 Linux 模式的接口会显示实际驱动类型。未接线的口可能保持 down。
+执行 `display interface brief` 查看 `PHY` 和 `Proto`。未接线的口可能显示 `down`。用 `display dataplane interfaces topological` 核对实际模式和驱动，分别查看 `Active` 和 `Driver`。
+
+下方是早期版本接管两个 Virtio 口后的原始回显。当前{ref}`接口简表 <section-operator-03-interfaces-l2-physical-interfaces-6>`的最后三列为 `InErrors`、`OutErrors` 和 `MaxSize`。
 
 ```text
 <VortexROS> display interface brief

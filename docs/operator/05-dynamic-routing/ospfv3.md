@@ -92,11 +92,11 @@ display ospfv3 routing
 display ipv6 routing-table
 ```
 
-确认邻接建立、远端 IPv6 前缀可见并在相应实例中从端点完成测试。
+`display ospfv3 peer` 先显示进程、Router ID 和 VPN，再列出 `Area Id`、`Pri`、`State Duration`、`Dead Time`、`Interface`、`Neighbor ID` 和 `State`。`State Duration` 是邻居保持当前状态的时间。确认邻接建立后，核对远端 IPv6 前缀并在所属 VPN 中测试连通性。
 
 ### 定向查询邻居与接口
 
-`display ospfv3 1 peer Ethernet 0` 按接口筛选邻居。`display ospfv3 1 peer 248.0.0.2` 按邻居 Router ID 筛选。以下是两台路由器通过 Ethernet0 建立点到点邻接后的实测节选。
+`display ospfv3 1 peer GE0/0/1` 按接口筛选邻居。`display ospfv3 1 peer 248.0.0.2` 按邻居 Router ID 筛选。以下旧版简表记录了两台路由器建立点到点邻接后的状态。
 
 ```text
 OSPFv3 Process (1)
@@ -105,12 +105,15 @@ Neighbor ID     Pri  State          Dead Time  Interface
 248.0.0.2       1    Full/PointToPoint 00:00:36   Ethernet0
 ```
 
-`display ospfv3 1 interface area 0 Ethernet 0` 同时匹配区域和接口，无交集时显示空表。仅指定 `area` 可列出区域内所有参与接口。
+`display ospfv3 1 interface area 0 GE0/0/1` 同时匹配区域和接口，无交集时显示空表。仅指定 `area` 可列出区域内所有参与接口。
 
-在 `peer` 查询最后加 `verbose` 查看邻居详情。可以先指定接口或 Router ID。以下是通过 Ethernet0 建立邻接后的实测节选。
+在 `peer` 查询最后加 `verbose` 查看邻居详情。可以先指定接口或 Router ID。以下是通过 GE0/0/1 建立邻接后的实测节选。
+
+```vortexros-cli
+display ospfv3 1 peer GE0/0/1 verbose
+```
 
 ```text
-<VortexROS> display ospfv3 1 peer Ethernet0 verbose
 OSPFv3 Process 1
 
  Area 0.0.0.0 interface Ethernet0's neighbors
@@ -147,8 +150,6 @@ OSPFv3 认证可在区域统一启用，也可在三层接口覆盖区域配置�
 查询不存在的区域、发布者或标识返回零条，不会改查全部对象。完整两端配置和实测节选见[按区域、发布者和类型查询 LSDB](ospfv3/cases/lsdb-selectors.md)。
 
 <span id="observed"></span>
-
-实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。
 
 (recorded-result-05-dynamic-routing-ospfv3)=
 #### 查看一条链路状态通告的详情
@@ -190,7 +191,7 @@ Total LSAs: 1
 (section-operator-05-dynamic-routing-ospfv3-4)=
 ### 运行查询实测节选
 
-三节点 IPv6 OSPF 的实际邻接回显节选。对端 Router ID、接口和状态须与拓扑相符。
+以下是三节点组网的旧版邻居简表。核对对端 Router ID、接口和邻接状态。
 
 ```text
 <VortexROS> display ospfv3 1 peer brief
@@ -412,10 +413,10 @@ Active neighbors: 1
 
 ## 非广播点到多点
 
-链路无法传送组播时，在已启用 OSPFv3 的三层口上配置非广播点到多点。对端地址使用同链路的 IPv6 链路本地地址，可先执行 `display ipv6 interface Ethernet0` 查询。两端使用一致的 Hello 与 Dead 定时。以下配置为 R1 的对应接口片段。对端配置同一模式和定时，静态邻居指向 R1 的 fe80::5054:ff:fe56:0。
+链路无法传送组播时，在已启用 OSPFv3 的三层口上配置非广播点到多点。对端地址使用同链路的 IPv6 链路本地地址，可先执行 `display ipv6 interface GE0/0/1` 查询。两端使用一致的 Hello 与 Dead 定时。以下配置为 R1 的对应接口片段。对端配置同一模式和定时，静态邻居指向 R1 的 fe80::5054:ff:fe56:0。
 
 ```vortexros-config
-interface Ethernet 0
+interface GE0/0/1
  ipv6 enable
  ospfv3 1 area 0.0.0.0
  ospfv3 network-type p2mp non-broadcast
@@ -426,7 +427,7 @@ interface Ethernet 0
 return
 ```
 
-同一链路两端实测邻接如下。
+以下为同一链路上点到多点邻接的旧版回显。
 
 ```text
 <VortexROS> display ospfv3 1 peer
@@ -436,7 +437,7 @@ Neighbor ID     Pri  State          Dead Time  Interface
 244.0.215.2     1    Full/PtMultipoint 00:00:06   Ethernet0
 ```
 
-使用 `display ipv6 routing-table` 和 `ping ipv6` 核对对端路由与连通性。用 `undo ospfv3 peer ADDRESS` 撤销单个静态邻居。已有邻接可以继续发送单播 Hello，链路重建后无静态邻居时无法从两端启动新邻接。恢复组播时使用 `ospfv3 network-type p2mp`。
+用 `display ipv6 routing-table` 查看学到的路由。若对端发布了环回地址 `2001:db8::2/128`，可用 `ping ipv6 2001:db8::2` 测试连通性。用 `undo ospfv3 peer ADDRESS` 撤销单个静态邻居。已有邻接可以继续发送单播 Hello，链路重建后无静态邻居时无法从两端启动新邻接。恢复组播时使用 `ospfv3 network-type p2mp`。
 
 ### 本端计划重启
 
@@ -444,7 +445,7 @@ Neighbor ID     Pri  State          Dead Time  Interface
 
 两节点使用 52 秒等待时间，在对端看到活动协助邻居后实际重新启动 OSPFv3 进程。对端路径持续可达，实测 24 个探测全部返回。维护时在对侧观察 `display ospfv3 1 graceful-restart helper`、`display ospfv3 1 peer` 和业务路由。
 
-允许非计划协助时，实际进程异常退出并恢复期间也有 24 个连续探测全部返回。命名 VPN 的进程同样可以配置重启和协助。下列实测回显摘自 VPN BLUE 的邻居和业务探测。查询路由可用 `display ipv6 routing-table vpn-instance BLUE 2001:db8:217:2::2 128`，协助状态查询适用于默认实例。
+允许非计划协助时，实际进程异常退出并恢复期间也有 24 个连续探测全部返回。命名 VPN 的进程同样可以配置重启和协助。下方保留 VPN BLUE 的旧版邻居简表和业务探测结果。查询路由可用 `display ipv6 routing-table vpn-instance BLUE 2001:db8:217:2::2 128`，协助状态查询适用于默认实例。
 
 ```text
 <VortexROS> display ospfv3 2 peer

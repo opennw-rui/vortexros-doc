@@ -19,7 +19,7 @@ nav_feature: true
 
 手工聚合依赖两端一致的成员和模式。LACP 通过周期性交互判断哪些成员可参与收发。聚合成员变化后先看可用成员，再用跨对端流量验证聚合仍可转发。单条流量的速率还受它所选成员链路限制。
 
-支持手工聚合和 LACP。成员集中归属于聚合口，接口简表将成员显示在 Eth-Trunk 项下。在接口编号固定的镜像中，聚合口编号为 `Eth-Trunk0` 至 `Eth-Trunk9`。
+支持手工聚合和 LACP。成员集中归属于聚合口，接口简表将成员显示在 Eth-Trunk 项下。聚合口编号为 `Eth-Trunk0` 至 `Eth-Trunk99`。在聚合口上配置 VLAN、IP、VPN、ACL、MQC 和接口限速。成员口用于链路管理和统计。
 
 <span id="examples"></span>
 
@@ -29,7 +29,7 @@ nav_feature: true
 (case-conditions-03-interfaces-l2-eth-trunk)=
 ### 配置条件
 
-示例使用 Ethernet1 和 Ethernet2。先移除成员上独立的二三层业务配置，并确保对端采用相同模式及 MTU。
+双链路示例使用 GE0/0/1 和 GE0/0/2。先移除成员上独立的二三层业务配置，并确保对端采用相同模式及 MTU。
 
 [查看配置案例](/examples/03-interfaces-l2-eth-trunk.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
@@ -37,46 +37,60 @@ nav_feature: true
 ### 通用验证
 
 ```vortexros-cli
-display eth-trunk 1
+display eth-trunk 10
 display interface brief
 ```
 
-确认成员状态符合预期。检查 Eth-Trunk1 及其成员，再断开一根链路验证剩余成员是否仍能转发。
+确认 Eth-Trunk10 和两个成员均已上线。在允许中断一条链路的条件下，断开该链路，验证剩余成员能否继续转发。
 
 <span id="observed"></span>
-
-实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。
 
 (recorded-result-03-interfaces-l2-eth-trunk)=
 (r4-result-operator-03-interfaces-l2-eth-trunk)=
 ### 成员加入、迁移和退出时的实测回显
 
-以下历史回显使用固定编号前的组号。三个配置步骤在示例设备逐次核对，成员加入 Eth-Trunk10 后缩进显示在该组下面。迁至 Eth-Trunk11 后只在新组下出现，撤销时恢复为独立行。下面的对照只检查本机显示和成员关系，未在对端完成 LACP，聚合口读回 down。
+成员加入 Eth-Trunk10 后，在该组下缩进显示。迁至 Eth-Trunk11 后只在新组下出现，退出后恢复为独立行。本例中对端未完成 LACP 协商，聚合口显示为 `down`。以下为未协商时的简表，核对成员时看 `Interface` 列的缩进。
 
 ```text
 <VortexROS> display interface brief
-Interface               PHY    Proto   InUti  OutUti  CRC    Type          MTU
-Eth-Trunk10             down   down     0.0%    0.0%   --    bond          1500
-  Ethernet4             up     up       0.0%    0.0%   --    AF-Packet     1500
-  Ethernet5             up     up       0.0%    0.0%   --    AF-Packet     1500
+PHY: Physical
+*down: administratively down
+^down: standby down
+(s): spoofing
+InUti, OutUti: 300-second average bandwidth utilization
+MaxSize: L2 maximum frame length or L3 IP MTU, in bytes
+-: unavailable or not applicable
+
+Interface               PHY    Proto   InUti  OutUti  InErrors  OutErrors  MaxSize
+Eth-Trunk10             down   down        -       -         0          0     1500
+  GE0/0/1               up     up      0.00%   0.00%         0          0     1500
+  GE0/0/2               up     up      0.00%   0.00%         0          0     1500
+GE0/0/3                 up     up      0.00%   0.00%         0          0     1500
+GE0/0/4                 up     up      0.00%   0.00%         0          0     1500
 ```
 
 (lab-result-operator-03-interfaces-l2-eth-trunk)=
 ### 双端聚合进入转发状态后的实测回显
 
-历史组网中，两台设备都启用静态 LACP，聚合端口实际 Up，两条成员处于 Selected。实测断开一条成员后仍能转发，恢复链路后两条成员重新入组。以下为首端节选。
+历史组网中两台设备启用静态 LACP，断开一条成员后仍能转发，恢复链路后两条成员重新入组。以下为 [两台设备双链路 LACP](eth-trunk/cases/example-2.md) 的当版实际聚合状态，两条成员均处于 Selected。断链和恢复的记录沿用原历史组网。
 
 ```text
-<P1> display eth-trunk 10
+<VortexROS> display eth-trunk 10
 Eth-Trunk10's state information is:
 Local:
 LAG ID: 10                  WorkingMode: STATIC
-System Priority: 65535      System ID: 02fe-c51c-ad7d
+System Priority: 65535      System ID: 5254-0042-1000
 Operate status: up          Number Of Up Port In Trunk: 2
 --------------------------------------------------------------------------------
 ActorPortName          Status   PortPri PortNo PortKey PortState Weight
-Ethernet4              Selected 255     1      31      00111111  1
-Ethernet5              Selected 255     2      31      00111111  1
+GE0/0/1                Selected 255     1      9       00111111  1
+GE0/0/2                Selected 255     2      9       00111111  1
+
+Partner:
+--------------------------------------------------------------------------------
+ActorPortName          SysPri   SystemID        PortPri PortNo PortKey PortState
+GE0/0/1                65535    5254-0042-1100  255     1      9       00111111
+GE0/0/2                65535    5254-0042-1100  255     2      9       00111111
 ```
 
 <span id="precautions"></span>

@@ -4,24 +4,24 @@
 
 ![双栈 DHCP 中继的运行状态查询](runtime-query.svg)
 
-中继设备的 Ethernet0 为服务器侧，Ethernet1 为客户端侧。地址规划沿用三节点租约案例。IPv4 上联为 `10.252.12.0/24`，下联为 `10.252.23.0/24`。IPv6 上联为 `2001:db8:252:12::/64`，下联为 `2001:db8:252:23::/64`。用中继查询核对转发状态，并在客户端查看获得的租约。
+中继设备的 GE0/0/1 为服务器侧，GE0/0/2 为客户端侧。地址规划沿用三节点租约案例。IPv4 上联为 `10.252.12.0/24`，下联为 `10.252.23.0/24`。IPv6 上联为 `2001:db8:252:12::/64`，下联为 `2001:db8:252:23::/64`。用中继查询核对转发状态，并在客户端查看获得的租约。
 
 ## 完整配置与操作
 
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 10.252.12.2 24
  ipv6 enable
  ipv6 address 2001:db8:252:12::2 64
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 10.252.23.1 24
  ipv6 enable
  ipv6 address 2001:db8:252:23::1 64
  dhcp select relay
  dhcp relay server-ip 10.252.12.1
- dhcpv6 relay interface Ethernet0
+ dhcpv6 relay interface GE0/0/1
 #
 return
 ```
@@ -32,14 +32,22 @@ return
 
 ### 操作结果 · R2
 
+本例的历史回显中，`Ethernet0` 对应 `GE0/0/1`，`Ethernet1` 对应 `GE0/0/2`。
+
+```vortexros-cli
+display dhcp relay interface GE0/0/2
+```
+
 ```text
-<VortexROS> display dhcp relay interface Ethernet1
 Interface  Address-Family  Role   Pool/Servers  VPN-Instance  State    Address  Delegated-Prefix
 Ethernet1  IPv4            relay  10.252.12.1   default       running  -        -
 ```
 
+```vortexros-cli
+display dhcpv6 relay interface GE0/0/2
+```
+
 ```text
-<VortexROS> display dhcpv6 relay interface Ethernet1
 Interface  Address-Family  Role   Pool/Servers         VPN-Instance  State    Address  Delegated-Prefix
 Ethernet1  IPv6            relay  interface Ethernet0  default       running  -        -
 ```

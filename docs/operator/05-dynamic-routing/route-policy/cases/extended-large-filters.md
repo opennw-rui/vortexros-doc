@@ -2,9 +2,9 @@
 
 ## 拓扑与配置条件
 
-![R1 与 R2 通过 Ethernet0 建立 MP-BGP](vpn-route-filters.svg)
+![R1 与 R2 通过 GE0/0/1 建立 MP-BGP](vpn-route-filters.svg)
 
-R1 的 AS 为 65022、Ethernet0 为 198.18.220.1/24；R2 的 AS 为 65023、Ethernet0 为 198.18.220.254/24。两端 BLUE 的 RT 都为 65000:1，RD 分别为 65000:22 和 65000:23。R2 发布两条 VPNv4 路由，分别携带不同的大团体。
+R1 的 AS 为 65022、GE0/0/1 为 198.18.220.1/24；R2 的 AS 为 65023、GE0/0/1 为 198.18.220.254/24。两端 BLUE 的 RT 都为 65000:1，RD 分别为 65000:22 和 65000:23。R2 发布两条 VPNv4 路由，分别携带不同的大团体。
 
 本例展示如何筛选路由、修改策略和撤销。跨骨干转发时，按组网配置对应的 MPLS 或隧道，再从业务端点验证。
 
@@ -30,15 +30,15 @@ ip vpn-instance BLUE
   vpn-target 65000:1 import-extcommunity
  #
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.254 24
 #
 interface LoopBack240
- ip binding vpn-instance BLUE
+ ip bind vpn BLUE
  ip address 198.51.101.11 32
 #
 interface LoopBack239
- ip binding vpn-instance BLUE
+ ip bind vpn BLUE
  ip address 198.51.101.12 32
 #
 bgp 65023
@@ -75,7 +75,7 @@ ip vpn-instance BLUE
   vpn-target 65000:1 import-extcommunity
  #
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.1 24
 #
 bgp 65022

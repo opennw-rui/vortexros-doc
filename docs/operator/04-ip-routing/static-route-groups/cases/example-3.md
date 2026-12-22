@@ -1,31 +1,31 @@
 ---
-nav_title: 普通静态路由与路由组共同提供两条下一跳
+nav_title: 核对普通静态路由与路由组的同前缀选路
 ---
 
-# 普通静态路由与路由组共同提供两条下一跳
+# 核对普通静态路由与路由组的同前缀选路
 
 ## 拓扑与配置条件
 
-![普通静态路由与路由组共同提供两条下一跳的设备互联](example-3.svg)
+![核对普通静态路由与路由组的同前缀选路的设备互联](example-3.svg)
 
-R1的Ethernet0连接终端A，Ethernet1连接终端B或服务器。R1已按[数据面激活步骤](../../../../installation/05-vpp-startup.md)完成接口准备。两端使用Linux，下面的终端网卡名Ethernet0应按实际系统替换。地址、桥域与VPN须与既有业务分开。
+R1 的 GE0/0/1 连接终端 A，GE0/0/2 连接终端 B 或服务器。先按[数据面激活步骤](../../../../installation/05-vpp-startup.md)准备 R1 的端口。将两台 Linux 终端命令中的 `Ethernet0` 换成各自的网卡名。
 
 ## 完整配置
 
-**R1**：在系统视图逐层录入后执行`commit`、`return`。确认实际业务后再`save`。
+**R1** 在系统视图逐级录入配置，执行 `commit`、`return`，验证业务后再执行 `save`。
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ip address 192.0.2.1 255.255.255.0
  ipv6 address 2001:db8:10::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ip address 198.51.100.1 255.255.255.0
  ipv6 address 2001:db8:20::1 64
 #
-route-static group name CDN
+route-static group CDN
  route 198.18.0.0/24
 #
 ip route-static group CDN 192.0.2.2
@@ -59,18 +59,32 @@ sudo ip address add 198.18.0.1/32 dev lo
 
 ## Display实测结果
 
-以下结果对应上面的配置和端口；运行计数、采样时间及接口状态会随实际设备变化。
+```vortexros-cli
+display route-static group CDN verbose
+```
 
 ```text
-<VortexROS> display route-static group name CDN verbose
-Group            AF   Members Bind Config  Apply Install  Fail State
-CDN              IPv4       1    1      1      1       1     0 installed
-  Members: manual 1  external 0  effective 1
-  Running generation: 23  Last sample: 2026-11-29T11:53:49Z
+<VortexROS> display route-static group CDN verbose
+Group         : CDN
+Address family: IPv4
+Description   : -
+State         : applied
+
+Manual members   : 1
+External members : 0
+Effective members: 1
+Bindings         : 1
+Configured       : 1
+Applied          : 1
+Installed        : -
+Failed           : 0
+  Running generation: 8  Last sample: -
   Last transaction: routes 1  batches 1  batch-paths 1  batch-bytes 0  edit-window 0
   ZAPI timing: prepare 0ms  encode 0ms  enqueue 0ms  converge -  total 0ms
   Route operations: add success 1  failed 0  delete success 0  failed 0
-  198.18.0.0/24
+
+Prefix                                      Source
+198.18.0.0/24                               manual
 ```
 
 ```text
@@ -82,24 +96,40 @@ Routing Table : default
 
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
 
-   198.18.0.0/24   Static  60   0         RD   192.0.2.2        -               default
+   198.18.0.0/24   Static  60   0         D    198.51.100.2     GE0/0/2         default
+```
+
+本次路由组状态为 `applied`，安装数显示为 `-`。RIB 和 FIB 均只列出普通静态路由的下一跳 `198.51.100.2`。两台终端都配置了目标地址，单凭 Ping 成功无法判断实际出口。
+
+```text
+<VortexROS> display ip fib 198.18.0.0 24
+Destination         : 198.18.0.0/24           VPN-Instance    : default
+Table ID            : 0                       Paths           : 1
+
+Path                : 1/1                     Path Type       : normal
+NextHop             : 198.51.100.2            OutIf           : GE0/0/2
+Path Preference     : 20                      Weight          : 1
+Lookup VPN-Instance : -                       Lookup Table ID : -
+Encap               : -                       VNI             : -
+Out Labels          : -                       Flags           : G
+OutIf MTU           : 1500                    MPLS MTU        : -
+Outer VLAN          : -                       Inner VLAN      : -
 ```
 
 ## 实际业务验证
 
-在R1或对应终端执行的查询与业务结果：
-
 ```text
+<VortexROS> ping -c 3 198.18.0.1
 PING 198.18.0.1 (198.18.0.1) 56(84) bytes of data.
-64 bytes from 198.18.0.1: icmp_seq=1 ttl=64 time=3.49 ms
-64 bytes from 198.18.0.1: icmp_seq=2 ttl=64 time=1.02 ms
-64 bytes from 198.18.0.1: icmp_seq=3 ttl=64 time=0.878 ms
+64 bytes from 198.18.0.1: icmp_seq=1 ttl=64 time=0.904 ms
+64 bytes from 198.18.0.1: icmp_seq=2 ttl=64 time=0.340 ms
+64 bytes from 198.18.0.1: icmp_seq=3 ttl=64 time=0.348 ms
 
 --- 198.18.0.1 ping statistics ---
-3 packets transmitted, 3 received, 0% packet loss, time 2003ms
-rtt min/avg/max/mdev = 0.878/1.794/3.488/1.199 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2058ms
+rtt min/avg/max/mdev = 0.340/0.530/0.904/0.264 ms
 ```
 
 ## 撤销与复查
 
-用对应的`undo`命令撤销本例新增的功能配置并提交，重新查询相同对象及业务。删除桥域、VLAN或VPN之前，先解除接口和策略引用；不要删除仍被其他业务使用的对象。
+在系统视图执行 `undo ip route-static group CDN 192.0.2.2`，再用 `undo route-static group CDN` 删除组并提交。用 `display ip routing-table 198.18.0.0 24` 确认经 198.51.100.2 的普通静态路由仍在。

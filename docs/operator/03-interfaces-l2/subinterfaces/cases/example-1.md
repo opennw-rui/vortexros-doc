@@ -8,22 +8,29 @@ nav_title: 双标签 QinQ 三层终结
 
 ![终端 A、R1 和终端 B 的设备互联](example-1.svg)
 
-终端 A 接 R1 Ethernet0，终端 B 接 R1 Ethernet1。R1 已完成数据面激活；两端使用支持 802.1Q 的 Linux 网卡，下文均记为 Ethernet0。对照标签层次创建终端子接口，不要把 R1 的业务子接口号当作线上标签的唯一依据。
+终端 A 接 R1 GE0/0/1，终端 B 接 R1 GE0/0/2。R1 已完成数据面激活；两端使用支持 802.1Q 的 Linux 网卡，下文均记为 `Ethernet0`。对照标签层次创建终端子接口，不要把 R1 的业务子接口号当作线上标签的唯一依据。
 
-终端 A 发送外层200、内层20的双标签流量；R1在Ethernet0.200终结两层标签后路由至Ethernet1上的服务器。
+终端 A 发送外层200、内层20的双标签流量；R1在GE0/0/1.200终结两层标签后路由至GE0/0/2上的服务器。
 
 ## 完整配置
+
+下列配置以 PCI 设备 `0000:03:00.0` 对应 `GE0/0/1` 为例。按本机映射替换 PCI 地址和接口名。端口已在 DPDK 模式下工作时，沿用原有的 `dataplane` 配置。首次切换模式请先[保存并重启设备](/installation/05-vpp-startup.md)。
 
 **R1**，系统视图录入，最后执行 `commit`、`return`：
 
 ```vortexros-config
-interface Ethernet0.200
+dataplane
+ device 0000:03:00.0 name GE0/0/1
+  mode dpdk
+ #
+#
+interface GE0/0/1.200
  vlan-type dot1q 200 inner 20
  ip address 192.0.2.1 24
  ipv6 enable
  ipv6 address 2001:db8:10::1 64
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.51.100.1 24
  ipv6 enable
  ipv6 address 2001:db8:20::1 64
@@ -57,10 +64,13 @@ sudo ip -6 route replace default via 2001:db8:20::1
 
 ## Display 实测结果
 
-以下为上述配置在当前版本上的实际回显，端口与地址保持一致。
+以下接口详情保留旧版格式。当前三层接口的 MTU 以字节为单位，见 `The Maximum Transmit Unit`。
+
+```vortexros-cli
+display interface GE0/0/1.200
+```
 
 ```text
-<VortexROS> display interface Ethernet0.200
 Ethernet0.200 current state : UP
 Line protocol current state : UP
 Description:

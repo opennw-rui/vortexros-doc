@@ -4,14 +4,14 @@
 
 ![R1 与 R2 的 BGP 和 SSH 连接](bgp-ssh-audit.svg)
 
-两端 Ethernet0 已激活，使用独立 Console 管理 R1。账号 vortexros 使用安装时设置的口令；本例配置保留该凭据，不创建无口令账号。日志时间使用设备配置的时区，本例为 UTC。
+两端 GE0/0/1 已激活，使用独立 Console 管理 R1。账号 vortexros 使用安装时设置的口令；本例配置保留该凭据，不创建无口令账号。日志时间使用设备配置的时区，本例为 UTC。
 
 ## 完整配置
 
 **R1**：
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::1 64
@@ -42,7 +42,7 @@ return
 **R2**：
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.254 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::fe 64

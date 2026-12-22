@@ -56,12 +56,12 @@ display arp interface Vlanif 100
 
 <span id="observed"></span>
 
-实测节选中的物理接口按文档端口编号记为 EthernetX。其他表项保留原始验证值。
-
 (recorded-result-03-interfaces-l2-arp)=
 ### 三层邻居和桥域条目的实测回显
 
 在同一台设备上分别查询三层动态 ARP 和桥域静态 ARP。核对 `TYPE/VLAN` 中的 `D/-` 与 `S/200`。
+
+本页实测节选保留旧版端口名。
 
 ```text
 <VortexROS> display arp 10.201.12.2

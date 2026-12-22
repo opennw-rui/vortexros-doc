@@ -8,12 +8,12 @@ RIPv2 进程使用 `version 2`，再按三层链路启用认证。`simple` 兼�
 
 ## 拓扑与配置条件
 
-![R1 Ethernet2 连接 R2 Ethernet0](../../isis/cases/routing-authentication.svg)
+![R1 GE0/0/3 连接 R2 GE0/0/1](../../isis/cases/routing-authentication.svg)
 
 | 设备 | 互联端口 | 互联地址 | LoopBack190 |
 | --- | --- | --- | --- |
-| R1 | Ethernet2 | `198.19.199.1/30` | `198.19.199.11/32` |
-| R2 | Ethernet0 | `198.19.199.2/30` | `198.19.199.44/32` |
+| R1 | GE0/0/3 | `198.19.199.1/30` | `198.19.199.11/32` |
+| R2 | GE0/0/1 | `198.19.199.2/30` | `198.19.199.44/32` |
 
 本场景只运行 RIPv2。两端分别替换 `<RIP-KEY>` 为同一密钥，并使用相同 Key ID。
 
@@ -29,7 +29,7 @@ rip 89
 interface LoopBack190
  ip address 198.19.199.11 255.255.255.255
 #
-interface Ethernet2
+interface GE0/0/3
  ip address 198.19.199.1 255.255.255.252
  rip authentication-mode md5 nonstandard plain <RIP-KEY> 20
 #
@@ -46,7 +46,7 @@ rip 89
 interface LoopBack190
  ip address 198.19.199.44 255.255.255.255
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.19.199.2 255.255.255.252
  rip authentication-mode md5 nonstandard plain <RIP-KEY> 20
 #
@@ -54,6 +54,8 @@ return
 ```
 
 提交后，从 R1 执行 `display ip routing-table 198.19.199.44` 确认 RIP 路由。实测表项如下。
+
+本例的历史回显中，`Ethernet2` 对应 `GE0/0/3`。
 
 ```text
 Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance

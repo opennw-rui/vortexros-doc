@@ -12,11 +12,11 @@ R2 在 QALEFT、QARIGHT 中各连接一台路由器。每个 VPN 只配置到另
 
 | 设备 | 接口 | VPN | IPv4 | IPv6 |
 | --- | --- | --- | --- | --- |
-| R1 | Ethernet0 | default | 192.0.2.2/24 | 2001:db8:641::2/64 |
+| R1 | GE0/0/1 | default | 192.0.2.2/24 | 2001:db8:641::2/64 |
 | R1 | LoopBack163 | default | 198.18.63.2/32 | 2001:db8:643::2/128 |
-| R2 | Ethernet0 | QALEFT | 192.0.2.1/24 | 2001:db8:641::1/64 |
-| R2 | Ethernet1 | QARIGHT | 198.51.100.1/24 | 2001:db8:642::1/64 |
-| R3 | Ethernet0 | default | 198.51.100.2/24 | 2001:db8:642::2/64 |
+| R2 | GE0/0/1 | QALEFT | 192.0.2.1/24 | 2001:db8:641::1/64 |
+| R2 | GE0/0/2 | QARIGHT | 198.51.100.1/24 | 2001:db8:642::1/64 |
+| R3 | GE0/0/1 | default | 198.51.100.2/24 | 2001:db8:642::2/64 |
 | R3 | LoopBack164 | default | 198.18.64.2/32 | 2001:db8:644::2/128 |
 
 ## 完整配置
@@ -26,7 +26,7 @@ R2 在 QALEFT、QARIGHT 中各连接一台路由器。每个 VPN 只配置到另
 **R1**
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:641::2 64
@@ -53,14 +53,14 @@ ip vpn-instance QARIGHT
  ipv4-family
  ipv6-family
 #
-interface Ethernet0
- ip binding vpn-instance QALEFT
+interface GE0/0/1
+ ip bind vpn QALEFT
  ip address 192.0.2.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:641::1 64
 #
-interface Ethernet1
- ip binding vpn-instance QARIGHT
+interface GE0/0/2
+ ip bind vpn QARIGHT
  ip address 198.51.100.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:642::1 64
@@ -76,7 +76,7 @@ return
 **R3**
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 198.51.100.2 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:642::2 64
@@ -93,6 +93,8 @@ return
 ```
 
 ## Display 实测结果
+
+本例的历史回显中，`Ethernet1` 对应 `GE0/0/2`。
 
 在 R2 查询。表头的 `QALEFT` 是目的路由所在的表，静态路由行的 `QARIGHT` 是解析下一跳的 VPN。标志 `T` 表示指定了下一跳 VPN。以下只保留目标静态表项。
 
@@ -120,7 +122,7 @@ RelayNextHop : 2001:db8:642::2                          Flags        : DRT
 Interface    : Ethernet1                                VPN-Instance : QARIGHT
 ```
 
-反向查 `display ip routing-table vpn-instance QARIGHT` 和 `display ipv6 routing-table vpn-instance QARIGHT`。到 R1 的 IPv4、IPv6 主机路由经 Ethernet0，下一跳 VPN 为 QALEFT。
+反向查 `display ip routing-table vpn-instance QARIGHT` 和 `display ipv6 routing-table vpn-instance QARIGHT`。到 R1 的 IPv4、IPv6 主机路由经 GE0/0/1，下一跳 VPN 为 QALEFT。
 
 ## 实际业务与撤销
 

@@ -4,13 +4,13 @@
 
 ![附加 IPv4、IPv6 地址的增加与撤销](remove-additional-addresses.svg)
 
-R1 / R2 Ethernet0 直连。主 IPv4 为 192.0.2.1/.2，IPv6 为 2001:db8:12::1/::2；附加 IPv4 为 198.18.10.1/.2，附加 IPv6 为 2001:db8:110::1/::2。
+R1 / R2 GE0/0/1 直连。主 IPv4 为 192.0.2.1/.2，IPv6 为 2001:db8:12::1/::2；附加 IPv4 为 198.18.10.1/.2，附加 IPv6 为 2001:db8:110::1/::2。
 
 ## 完整配置与操作
 
 **R1**：
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.1 24
  ip address 198.18.10.1 24 sub
  ipv6 enable
@@ -21,7 +21,7 @@ return
 ```
 **R2**：
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ip address 192.0.2.2 24
  ip address 198.18.10.2 24 sub
  ipv6 enable
@@ -30,7 +30,7 @@ interface Ethernet0
 #
 return
 ```
-提交后从 R2 分别探测两个附加地址。随后只在 R1 Ethernet0 下执行 `undo ip address 198.18.10.1 24` 和 `undo ipv6 address 2001:db8:110::1 64`，提交后再次查询、探测。
+提交后从 R2 分别探测两个附加地址。随后只在 R1 GE0/0/1 下执行 `undo ip address 198.18.10.1 24` 和 `undo ipv6 address 2001:db8:110::1 64`，提交后再次查询、探测。
 
 ## 实测结果
 
@@ -40,84 +40,81 @@ return
 ```text
 <VortexROS> ping -c 2 198.18.10.1
 PING 198.18.10.1 (198.18.10.1) 56(84) bytes of data.
-64 bytes from 198.18.10.1: icmp_seq=1 ttl=64 time=1.06 ms
-64 bytes from 198.18.10.1: icmp_seq=2 ttl=64 time=0.497 ms
+64 bytes from 198.18.10.1: icmp_seq=1 ttl=64 time=1.93 ms
+64 bytes from 198.18.10.1: icmp_seq=2 ttl=64 time=0.740 ms
 
 --- 198.18.10.1 ping statistics ---
 2 packets transmitted, 2 received, 0% packet loss, time 1001ms
-rtt min/avg/max/mdev = 0.497/0.779/1.062/0.282 ms
+rtt min/avg/max/mdev = 0.740/1.333/1.926/0.593 ms
 ```
 
 ```text
 <VortexROS> ping ipv6 -c 2 2001:db8:110::1
 PING 2001:db8:110::1 (2001:db8:110::1) 56 data bytes
-64 bytes from 2001:db8:110::1: icmp_seq=1 ttl=64 time=1.04 ms
-64 bytes from 2001:db8:110::1: icmp_seq=2 ttl=64 time=0.552 ms
+64 bytes from 2001:db8:110::1: icmp_seq=1 ttl=64 time=1.44 ms
+64 bytes from 2001:db8:110::1: icmp_seq=2 ttl=64 time=0.904 ms
 
 --- 2001:db8:110::1 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1001ms
-rtt min/avg/max/mdev = 0.552/0.797/1.043/0.245 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.904/1.173/1.442/0.269 ms
 ```
 
 ### 附加地址已配置 · R1
 
+```vortexros-cli
+display interface GE0/0/1
+```
+
 ```text
-<VortexROS> display interface Ethernet0
-Ethernet0 current state : UP
+<VortexROS> display interface GE0/0/1
+GE0/0/1 current state : UP
 Line protocol current state : UP
 Description:
-Route Port,The Maximum Transmit Unit is 1500
+Route Port, The Maximum Transmit Unit is 1500 bytes
 Internet Address is 192.0.2.1/24
 Internet Address is 198.18.10.1/24 Sub
 IPv6 Address is 2001:db8:110::1/64
 IPv6 Address is 2001:db8:12::1/64 Sub
-IPv6 Address is fe80::5054:ff:fe56:0/64 Sub
-IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 5254-0056-0000
-Last physical up time   : 2026-11-29 19:25:12 UTC+00:00
-Last physical down time : -
-Port Mode: COMMON VIRTUAL
-Speed : -,    Loopback: NONE
-Duplex: FULL
+IPv6 Address is fe80::5054:ff:fe42:1000/64 Sub
+Hardware address : 5254-0042-1000
 Physical is DPDK virtual interface
 VPN-Instance Name is default
-Port BW: -, Duplex: FULL
-Current system time: 2026-11-29 19:46:31+00:00
+Current system time: 2026-12-22 11:40:11 UTC+00:00
+Speed : 1000 Mbps, Duplex: FULL
 Current input rate 0 bits/sec, 0 packets/sec
 Current output rate 0 bits/sec, 0 packets/sec
-Last 300 seconds input rate 216 bits/sec, 0 packets/sec
-Last 300 seconds output rate 209 bits/sec, 0 packets/sec
 
-Input:  1590 packets, 2165040 bytes
-  Unicast:                        -    Multicast:                      -
-  Broadcast:                      -    Discard:                        0
-  Total Error:                    0    CRC:                           --
+Input:  316 packets, 36924 bytes
+  Total Error: 0
+  CRC: -
 
-Output: 631 packets, 135464 bytes
----more---            Unicast:                        -    Multicast:                      -
-  Broadcast:                      -    Total Error:                    0
+Output: 288 packets, 34640 bytes
+  Total Error: 0
 
-    Input bandwidth utilization  : --
-    Output bandwidth utilization : --
+    Input bandwidth utilization threshold : 80.00%
+    Output bandwidth utilization threshold: 80.00%
 
 Dataplane statistics:
   Detailed counters     : disabled
   Flow steering         : disabled
-  Dropped packets       : 31
   Punted packets        : 0
   Receive errors        : 0
   Transmit errors       : 0
 ```
 
+```vortexros-cli
+display ipv6 interface GE0/0/1
+```
+
 ```text
-<VortexROS> display ipv6 interface Ethernet0
-Ethernet0 current state : UP
+<VortexROS> display ipv6 interface GE0/0/1
+GE0/0/1 current state : UP
 IPv6 protocol current state : UP
   IPv6 configured      : enabled
   VPN instance         : default
   IPv6 addresses (actual):
     2001:db8:110::1/64
     2001:db8:12::1/64
-    fe80::5054:ff:fe56:0/64
   SLAAC configured     : disabled
   RA default learning  : disabled
   Temporary addresses  : disabled
@@ -128,60 +125,57 @@ IPv6 protocol current state : UP
 
 ### 附加地址已删除 · R1
 
+```vortexros-cli
+display interface GE0/0/1
+```
+
 ```text
-<VortexROS> display interface Ethernet0
-Ethernet0 current state : UP
+<VortexROS> display interface GE0/0/1
+GE0/0/1 current state : UP
 Line protocol current state : UP
 Description:
-Route Port,The Maximum Transmit Unit is 1500
+Route Port, The Maximum Transmit Unit is 1500 bytes
 Internet Address is 192.0.2.1/24
 IPv6 Address is 2001:db8:12::1/64
-IPv6 Address is fe80::5054:ff:fe56:0/64 Sub
-IP Sending Frames' Format is PKTFMT_ETHNT_2, Hardware address is 5254-0056-0000
-Last physical up time   : 2026-11-29 19:25:12 UTC+00:00
-Last physical down time : -
-Port Mode: COMMON VIRTUAL
-Speed : -,    Loopback: NONE
-Duplex: FULL
+IPv6 Address is fe80::5054:ff:fe42:1000/64 Sub
+Hardware address : 5254-0042-1000
 Physical is DPDK virtual interface
 VPN-Instance Name is default
-Port BW: -, Duplex: FULL
-Current system time: 2026-11-29 19:46:37+00:00
-Current input rate 0 bits/sec, 0 packets/sec
-Current output rate 0 bits/sec, 0 packets/sec
-Last 300 seconds input rate 216 bits/sec, 0 packets/sec
-Last 300 seconds output rate 209 bits/sec, 0 packets/sec
+Current system time: 2026-12-22 11:40:14 UTC+00:00
+Speed : 1000 Mbps, Duplex: FULL
+Current input rate 943 bits/sec, 0 packets/sec
+Current output rate 943 bits/sec, 0 packets/sec
 
-Input:  1590 packets, 2165040 bytes
-  Unicast:                        -    Multicast:                      -
-  Broadcast:                      -    Discard:                        0
-  Total Error:                    0    CRC:                           --
+Input:  323 packets, 37554 bytes
+  Total Error: 0
+  CRC: -
 
-Output: 631 packets, 135464 bytes
-  Unicast:                        -    Multicast:                      -
-  Broadcast:                      -    Total Error:                    0
----more---          
-    Input bandwidth utilization  : --
-    Output bandwidth utilization : --
+Output: 294 packets, 35200 bytes
+  Total Error: 0
+
+    Input bandwidth utilization threshold : 80.00%
+    Output bandwidth utilization threshold: 80.00%
 
 Dataplane statistics:
   Detailed counters     : disabled
   Flow steering         : disabled
-  Dropped packets       : 31
   Punted packets        : 0
   Receive errors        : 0
   Transmit errors       : 0
 ```
 
+```vortexros-cli
+display ipv6 interface GE0/0/1
+```
+
 ```text
-<VortexROS> display ipv6 interface Ethernet0
-Ethernet0 current state : UP
+<VortexROS> display ipv6 interface GE0/0/1
+GE0/0/1 current state : UP
 IPv6 protocol current state : UP
   IPv6 configured      : enabled
   VPN instance         : default
   IPv6 addresses (actual):
     2001:db8:12::1/64
-    fe80::5054:ff:fe56:0/64
   SLAAC configured     : disabled
   RA default learning  : disabled
   Temporary addresses  : disabled
@@ -197,7 +191,7 @@ IPv6 protocol current state : UP
 PING 198.18.10.1 (198.18.10.1) 56(84) bytes of data.
 
 --- 198.18.10.1 ping statistics ---
-2 packets transmitted, 0 received, 100% packet loss, time 1057ms
+2 packets transmitted, 0 received, 100% packet loss, time 1010ms
 ```
 
 ```text
@@ -205,7 +199,7 @@ PING 198.18.10.1 (198.18.10.1) 56(84) bytes of data.
 PING 2001:db8:110::1 (2001:db8:110::1) 56 data bytes
 
 --- 2001:db8:110::1 ping statistics ---
-2 packets transmitted, 0 received, 100% packet loss, time 1047ms
+2 packets transmitted, 0 received, 100% packet loss, time 1037ms
 ```
 
 ## 撤销与注意事项

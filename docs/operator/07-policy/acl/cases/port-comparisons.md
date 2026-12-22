@@ -38,13 +38,13 @@ R1 的 IPv4 测试阶段配置：
 acl name PORTS4 advance
  rule 10 name PORT-MATCH deny udp destination 0.0.0.0 255.255.255.255 destination-port gt 40001
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.1 24
  ipv6 enable
  ipv6 address 2001:db8:220::1 64
  traffic-filter inbound acl PORTS4
 #
-interface Ethernet1
+interface GE0/0/2
  ip address 198.18.221.1 24
  ipv6 enable
  ipv6 address 2001:db8:221::1 64
@@ -94,7 +94,7 @@ Rule                    Packets                Bytes
 先解除 IPv4 ACL 引用并删除测试对象，再测试 IPv6：
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  undo traffic-filter inbound
 #
 undo acl name PORTS4
@@ -102,7 +102,7 @@ undo acl name PORTS4
 acl name PORTS6 advance
  rule 10 name PORT-MATCH deny udp destination :: 0 source-port neq 30001 destination-port neq 40001
 #
-interface Ethernet0
+interface GE0/0/1
  traffic-filter inbound acl PORTS6
 #
 return
@@ -110,8 +110,11 @@ return
 
 源端口和目的端口条件取交集。只有源端口不是 30001，且目的端口不是 40001 的四个组合被拒绝，共 12 个请求。其余 15 个请求全部收到响应。当前版本用 `display acl name PORTS6 statistics` 查询。以下回显保留采样版本的命令格式。
 
+```vortexros-cli
+display acl name PORTS6 statistics
+```
+
 ```text
-<VortexROS> display acl ipv6 name PORTS6 statistics
 Advanced IPv6 Name ACL PORTS6, 1 rules
 ACL's step is 5
 Interface traffic-filter statistics (all interfaces and directions)
@@ -126,7 +129,7 @@ Rule                    Packets                Bytes
 使用同样的源、目的端口组合提供 TCP 回应服务，每个组合建立三次独立连接。先撤销前面的 IPv6 ACL，再配置：
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  undo traffic-filter inbound
 #
 undo acl name PORTS6
@@ -134,7 +137,7 @@ undo acl name PORTS6
 acl name TCPPORTS4 advance
  rule 10 name CONNECT deny tcp destination 0.0.0.0 255.255.255.255 source-port neq 30001 destination-port neq 40001
 #
-interface Ethernet0
+interface GE0/0/1
  traffic-filter inbound acl TCPPORTS4
 #
 return
@@ -176,7 +179,7 @@ Rule                    Packets                Bytes
 ## 撤销与注意事项
 
 ```cfg
-interface Ethernet0
+interface GE0/0/1
  undo traffic-filter inbound
 #
 undo acl name TCPPORTS4

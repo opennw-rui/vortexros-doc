@@ -17,7 +17,7 @@ nav_feature: true
 (section-operator-01-cli-navigation-2)=
 ## 工作原理
 
-问号给出当前命令上下文的帮助，Tab 补齐唯一匹配项。显示命令可用管道筛选，分页中断保留终端会话。
+登录后进入用户视图。用 `system-view` 进入系统视图，再选择接口、协议或其他配置对象。`quit` 返回上一级，`return` 从配置视图回到用户视图。
 
 <span id="examples"></span>
 
@@ -48,13 +48,17 @@ nav_feature: true
 
 `?` 先列出当前位置的参数类型，再列可用关键字。`<IMAGE-FILE>` 这样的尖括号标签表示要填写的值，下面列出的文件名可以直接使用。看到 `<cr>` 就可以直接按回车，页面上也可能同时列出子命令。Tab 在唯一匹配时补齐词并进入下一词位。命令关键字可以缩写到当前上下文中的唯一前缀。接口视图的二层和三层命令随当前候选配置变化，例如切到 `portswitch` 后，帮助不列出三层地址和 DHCP 命令。
 
-分页默认每 30 行显示 `---more---`：空格下一页、Enter下一行、`q`或 Ctrl+C结束显示。结束分页不会关闭会话，也不会产生多余空行。
+在用户视图输入 `dis?` 查看以 `dis` 开头的关键字，输入 `display ?` 查看可查询的项目。缩写有多个匹配时，继续输入字符或用 `?` 选择。复制配置时请使用完整关键字。
+
+默认每页显示 30 行。看到 `---more---` 时按空格翻页，按回车显示下一行，按 `q` 或 Ctrl+C 结束本次显示。用 `display user-interface` 查看 Console 和 VTY 的分页及日志设置。
+
+在系统视图进入 `user-interface console 0` 或 `user-interface vty`。`screen-length 50` 将每页设为 50 行，`screen-length 0` 关闭分页，`undo screen-length` 恢复默认值。`terminal monitor default enable` 和 `terminal monitor default disable` 控制新会话是否接收实时日志。`undo terminal monitor default` 恢复默认设置，Console 开启，VTY 关闭。
 
 输出过滤：
 
 ```vortexros-cli
 display current-configuration | include ospf
-display interface brief | include eth
+display interface brief | include GE0/0/
 ```
 
 表格过滤保留标题、图例、列名、分隔线和已有表尾。没有数据匹配时仍显示表头，合计代表筛选前的范围。可以连续使用多个过滤条件，后续条件在前一步保留的数据中查找。
@@ -73,8 +77,6 @@ IPv6 接口简表把接口状态和全部地址作为一组。IPv4 与 IPv6 FIB 
 (case-verification-01-cli-navigation)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display current-configuration | include ospf
 display interface brief
@@ -82,7 +84,7 @@ display interface brief
 
 核对接口和配置摘要。进入三层接口时使用问号查看可用命令，切换为交换接口后对照两种模式的帮助。
 
-输入 `display system-software ?` 时可继续输入 `operation` 查询任务，也可按回车查看已安装软件。查询单一接口的 ICMP 策略时，`Ethernet0` 和 `Ethernet 0` 都可使用。完整接口名后可直接按回车。
+输入 `display system-software ?` 时可继续输入 `operation` 查询任务，也可按回车查看已安装软件。查询接口时输入映射表中的完整接口名，例如 `display interface GE0/0/1`。
 
 ### 连续 Tab 的串口实测
 

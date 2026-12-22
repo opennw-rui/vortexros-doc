@@ -15,7 +15,7 @@ nav_feature: true
 | 4 | 动作与统计 | 放行管理来源；需要观察命中时启用 statistic enable。 |
 | 5 | 提交并重新建立连接 | 分别使用允许和不允许的来源，不用已有 SSH 连接代替新连接测试。 |
 
-双栈管理 SSH 的完整配置与查询入口保留在 [专题概览](../control-plane-policy.md)，三端组网与真实回显见 [本机访问控制案例](cases/dual-stack-input.md)。两套案例的地址、规则名和采样不混用。
+双栈管理 SSH 的完整配置与查询入口保留在 [专题概览](../control-plane-policy.md)，三端组网与真实回显见 [本机访问控制案例](cases/dual-stack-input.md)。
 
 配置显示时，链级的 `default-action drop`、`default-action conntrack permit` 位于该链的编号规则之前。配置排版不改变报文匹配顺序：连接状态放行在编号规则前执行，普通默认动作在所有规则未命中时生效。
 
@@ -34,6 +34,22 @@ nav_feature: true
 地址可写为主机地址、CIDR 或地址加前缀长度。IPv4 也支持地址加点分掩码。规则只查询同地址族的地址集，集合名称保留大小写。匹配多个连续端口时，规则中的端口和端口集中的成员都写成 `LOW-HIGH`，包括两端，例如 `destination port 2222-2224`。
 
 `display this`、规则查询、当前配置和保存的 CFG 都用单个地址回显主机，用 `ADDRESS LENGTH` 回显网段，用 `LOW-HIGH` 回显端口区间。规则视图中的 `undo` 需要带完整条件，例如 `undo source address 192.0.2.0 24` 或 `undo source address-set not name MANAGEMENT`。
+
+### 接口与接口集
+
+规则中的 `interface GE0/0/1` 使用受管接口名。设备按当前映射匹配 Linux 侧接口。若要直接匹配 Linux 网卡名，在支持接口条件的规则中使用 `interface linux docker0`。名称合法但接口尚不存在时，设备会提示，配置仍可保留。接口出现后再用实际报文检查命中情况。
+
+系统视图下也可以创建同时包含两种接口的集合。
+
+```vortexros-config
+control-plane interface-set name ACCESS
+ interface GE0/0/1
+ interface linux docker0
+#
+return
+```
+
+删除指定成员时保留原来的限定词，例如在集合视图执行 `undo interface linux docker0`。引用 Linux 接口不会创建或管理该网桥。
 
 ## 查询与撤销
 

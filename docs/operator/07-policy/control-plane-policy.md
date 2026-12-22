@@ -44,12 +44,12 @@ IPv4 用 `control-plane policy ip`，IPv6 用 `control-plane policy ipv6`。每�
 
 [查看配置案例](/examples/07-policy-control-plane-policy.md)：拓扑、完整配置、Display 实测结果与撤销步骤。
 
-从 Console 配置。例中管理终端经管理网络接入 R1 的 `Ethernet0`，R1 已启用 SSH 并监听 TCP/2222。把示例网段换成实际允许的管理网段。
+从 Console 配置。例中管理终端经管理网络接入 R1 的 `GE0/0/1`，R1 已启用 SSH 并监听 TCP/2222。把示例网段换成实际允许的管理网段。
 
 | 设备 | IPv4 | IPv6 |
 | --- | --- | --- |
 | 管理终端 | 192.0.2.10/24 | 2001:db8:10::10/64 |
-| R1 Ethernet0 | 192.0.2.1/24 | 2001:db8:10::1/64 |
+| R1 GE0/0/1 | 192.0.2.1/24 | 2001:db8:10::1/64 |
 
 ```text
 管理终端 ── 管理网络 ── Ethernet0 [R1]

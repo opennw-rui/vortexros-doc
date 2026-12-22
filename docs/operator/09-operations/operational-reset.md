@@ -74,7 +74,7 @@ Actual generation      : 22
 (section-operator-09-operations-operational-reset-4)=
 ## 注意事项
 
-重置之前保留基线和管理入口。使用最小范围的操作，完成后检查相关协议及转发。
+重置前记录当前状态并保留管理连接。只重置目标对象，完成后检查协议邻接和报文转发。
 
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
 <p data-legacy-id="id3" class="manual-previous-section" data-section-moved><a href="#case-conditions-09-operations-operational-reset">配置准备</a></p>

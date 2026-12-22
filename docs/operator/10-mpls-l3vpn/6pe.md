@@ -88,8 +88,6 @@ return
 (case-verification-10-mpls-l3vpn-6pe)=
 ### 验证方法
 
-对照以下命令和预期结果核对设备状态。
-
 ```vortexros-cli
 display bgp ipv6 routing-table
 display bgp ipv6 routing-table label

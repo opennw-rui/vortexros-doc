@@ -4,7 +4,7 @@
 
 ![R1 与 R2 的双栈 BGP 互联](bgp-filter-lifecycle.svg)
 
-两端 Ethernet0 已完成三层数据面配置。R1 使用 AS 65022，R2 使用 AS 65023；IPv4 和 IPv6 使用各自的传输邻居。R2 发布两个 /32 和两个 /128，第一组携带 `65023:10`，第二组携带 `65023:20`，因此可区分命中与被排除的路由。
+两端 GE0/0/1 已完成三层数据面配置。R1 使用 AS 65022，R2 使用 AS 65023；IPv4 和 IPv6 使用各自的传输邻居。R2 发布两个 /32 和两个 /128，第一组携带 `65023:10`，第二组携带 `65023:20`，因此可区分命中与被排除的路由。
 
 ## 完整业务配置
 
@@ -26,7 +26,7 @@ route-policy IMPORT permit node 10
  if-match community-filter CUST
  apply local-preference 200
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::1 64
@@ -56,7 +56,7 @@ route-policy MARK10 permit node 10
 route-policy MARK20 permit node 10
  apply community 65023:20
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.254 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::fe 64
@@ -176,7 +176,7 @@ route-policy IMPORT permit node 10
  if-match community-filter CUST
  apply local-preference 200
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::1 64
@@ -221,7 +221,7 @@ route-policy IMPORT permit node 10
  if-match community-filter CUST
  apply local-preference 200
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.220.1 255.255.255.0
  ipv6 enable
  ipv6 address 2001:db8:220::1 64

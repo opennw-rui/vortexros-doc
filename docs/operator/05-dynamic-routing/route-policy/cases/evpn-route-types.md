@@ -30,7 +30,7 @@ bridge-domain 2222
  l2 binding vlan 2222
  vxlan vni 12222
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.222.1 255.255.255.252
 #
 interface Vbdif2222
@@ -57,7 +57,7 @@ R2 配置 EVPN 邻居。用两条路由表查询分别确认已收到一条 MAC/
 
 ```cfg
 #
-interface Ethernet0
+interface GE0/0/1
  ip address 198.18.222.2 255.255.255.252
 #
 bgp 65222

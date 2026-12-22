@@ -10,10 +10,10 @@ nav_title: 指定地址中继的完整租约案例
 
 | 角色 | 接口与地址 | 用途 |
 | --- | --- | --- |
-| R1 服务器 | Ethernet0：2001:db8:252:12::1/64 | 监听DHCPv6，向远端客户链路分配地址 |
-| R2 中继上联 | Ethernet0：2001:db8:252:12::2/64 | 到达显式配置的服务器地址 |
-| R2 客户接口 | Ethernet1：2001:db8:252:23::1/64 | 接收客户端消息，填入链路信息后中继 |
-| PC 客户端 | Ethernet0接R2 Ethernet1 | 从2001:db8:252:23::/120取得IA_NA地址 |
+| R1 服务器 | GE0/0/1：2001:db8:252:12::1/64 | 监听DHCPv6，向远端客户链路分配地址 |
+| R2 中继上联 | GE0/0/1：2001:db8:252:12::2/64 | 到达显式配置的服务器地址 |
+| R2 客户接口 | GE0/0/2：2001:db8:252:23::1/64 | 接收客户端消息，填入链路信息后中继 |
+| PC 客户端 | GE0/0/1接R2 GE0/0/2 | 从2001:db8:252:23::/120取得IA_NA地址 |
 
 所有接口都是三层接口。只有R1启用全局DHCP服务器；R2不需要启用服务器。R1地址池对应客户所在的23链路，不是服务器直连的12链路。R1显式配置到23链路的返回路由。通过独立Console配置，先提交R1，再提交R2，最后让PC申请租约。
 
@@ -30,12 +30,12 @@ dhcpv6 pool RELAY6
  address prefix 2001:db8:252:23::/120 life-time 3600 1800
  excluded-address 2001:db8:252:23::1
 #
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:252:12::1 64
  dhcpv6 server RELAY6
 #
-ipv6 route-static 2001:db8:252:23:: 64 2001:db8:252:12::2 Ethernet0
+ipv6 route-static 2001:db8:252:23:: 64 2001:db8:252:12::2 GE0/0/1
 #
 return
 ```
@@ -43,11 +43,11 @@ return
 **R2**
 
 ```vortexros-config
-interface Ethernet0
+interface GE0/0/1
  ipv6 enable
  ipv6 address 2001:db8:252:12::2 64
 #
-interface Ethernet1
+interface GE0/0/2
  ipv6 enable
  ipv6 address 2001:db8:252:23::1 64
  dhcpv6 relay destination 2001:db8:252:12::1
@@ -87,6 +87,8 @@ sudo busybox udhcpc6 -f -n -q -i Ethernet0 -s "$PWD/dhcp6-address.sh"
 `-q` 表示取得租约后退出，适合本例的单次核验；这个简短脚本不维护持续续租和客户端地址到期，长期运行应使用操作系统的正常网络管理服务。DHCPv6不提供默认路由，本例仅添加客户链路路由以验证网关可达；需要外部网络时另配置RA或静态路由。
 
 ## Display 与租约实测结果
+
+本例的历史回显中，`Ethernet0` 对应 `GE0/0/1`，`Ethernet1` 对应 `GE0/0/2`。
 
 本例分配的地址为 `2001:db8:252:23::5`。设备的实际租约地址和 DUID 会变化。同一 DUID 可拥有不同 IAID 的租约，按客户端地址核对对应记录。`Used` 统计租约条目。
 
@@ -186,7 +188,7 @@ rtt min/avg/max/mdev = 0.375/0.582/0.952/0.262 ms
 在R2客户接口撤销显式目的地址并提交：
 
 ```vortexros-config
-interface Ethernet1
+interface GE0/0/2
  undo dhcpv6 relay destination 2001:db8:252:12::1
 #
 return

@@ -203,6 +203,23 @@ Denied 1
 
 Permitted 和 Denied 分别累计实际命中 permit 和 deny 条目的次数。未匹配任何条目的拒绝没有计数。策略重算或路由刷新可能再次求值，因此同一前缀可以计入多次。未使用的列表显示 0；查看单条规则的次数可用 `display ip ip-prefix NAME verbose`，IPv6 使用 `display ip ipv6-prefix NAME verbose`。 用前缀列表筛选 BGP 路由时，查询本身不增加命中次数。使用 `| include` 或 `| exclude` 筛选列表行时保留标题、描述和统计。
 
+### 对应案例的当前版本回显
+
+以下节选取自 [路由描述与静态路由默认优先级](route-policy/cases/descriptions-and-static-preference.md) 的实际查询，地址、接口及运行状态均对应链接中的案例。
+
+```text
+<VortexROS> display route-policy META
+Route-policy : META
+  permit : 10
+    Description : Changed customer import
+    Match clauses :
+      if-match ip-prefix META4
+    Apply clauses :
+      apply local-preference 140
+  deny : 20
+    Description : Reject the remaining routes
+```
+
 <span id="precautions"></span>
 
 (section-operator-05-dynamic-routing-route-policy-7)=
@@ -210,7 +227,7 @@ Permitted 和 Denied 分别累计实际命中 permit 和 deny 条目的次数。
 
 在策略节点引用同地址族的前缀列表，按 BGP 路径的下一跳地址筛选路由。下一跳按主机地址匹配，IPv4 使用 `/32`，IPv6 使用 `/128`。IPv6 路径同时携带全局和链路本地下一跳时，任一个地址命中即可。
 
-以下是接收设备的策略片段。接收设备 Ethernet0、Ethernet1 分别连接两台发送设备的 Ethernet0。两台对端分别用 `198.18.242.2`、`198.18.243.2` 和 `2001:db8:242::2`、`2001:db8:243::2` 通告 IPv4、IPv6 路由。在对应 BGP 邻居的单播地址族引用本策略作为入策略。
+以下是接收设备的策略片段。接收设备 GE0/0/1、GE0/0/2 分别连接两台发送设备的 GE0/0/1。两台对端分别用 `198.18.242.2`、`198.18.243.2` 和 `2001:db8:242::2`、`2001:db8:243::2` 通告 IPv4、IPv6 路由。在对应 BGP 邻居的单播地址族引用本策略作为入策略。
 
 ```text
 ip ip-prefix QA-NH index 10 permit 198.18.242.2 32
@@ -228,7 +245,9 @@ route-policy NEXTHOP6 permit node 20
 #
 ```
 
-提交后用 `display bgp routing-table` 和 `display bgp ipv6 routing-table` 核对两族接收的前缀。实测中，以 `198.18.242.2` 为下一跳的 `192.0.2.242/32` 被拒绝，另一条前缀仍安装在 Ethernet1。IPv6 对应的两条路由得到相同的筛选结果，保留的双栈路由各通过 3 次探测。
+提交后用 `display bgp routing-table` 和 `display bgp ipv6 routing-table` 核对两族接收的前缀。实测中，以 `198.18.242.2` 为下一跳的 `192.0.2.242/32` 被拒绝，另一条前缀仍安装在 GE0/0/2。IPv6 对应的两条路由得到相同的筛选结果，保留的双栈路由各通过 3 次探测。
+
+本页实测节选保留旧版端口名。
 
 ```text
 <VortexROS> display ip routing-table 192.0.2.243
@@ -242,7 +261,7 @@ Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       
 
 在策略节点使用 `apply extcommunity rt RT [rt RT ...] additive` 为 BGP 路径追加一至十六个 Route Target。这个动作保留路径已经携带的 RT。一个节点再次配置此命令时，会替换该节点配置的追加列表。
 
-实测中，发送设备从 Ethernet0 向接收设备的 Ethernet0 通告 IPv4 和 IPv6 路由，两族均带原始 RT `65202:7`。接收设备在 IPv4 邻居入方向使用以下策略片段。
+实测中，发送设备从 GE0/0/1 向接收设备的 GE0/0/1 通告 IPv4 和 IPv6 路由，两族均带原始 RT `65202:7`。接收设备在 IPv4 邻居入方向使用以下策略片段。
 
 ```text
 route-policy RT4 permit node 10
