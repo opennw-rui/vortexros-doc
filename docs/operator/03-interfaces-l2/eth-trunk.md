@@ -26,6 +26,8 @@ nav_feature: true
 (section-operator-03-interfaces-l2-eth-trunk-3)=
 ## 配置与验证
 
+本页的接口简表保留旧版图例。当前版本仍按 `MaxSize` 列查看最大帧长或 IP MTU。
+
 (case-conditions-03-interfaces-l2-eth-trunk)=
 ### 配置条件
 

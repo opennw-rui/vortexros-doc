@@ -35,7 +35,7 @@ nav_feature: true
 从独立控制台核对 PCI 地址、当前驱动、IOMMU 分组和管理链路。将管理口切换为 DPDK 会中断远程登录。
 
 ```vortexros-cli
-display dataplane interfaces topological
+display dataplane interface topological
 display dataplane interface mapping
 display dataplane cpu topological
 display dataplane memory
@@ -75,13 +75,24 @@ reboot
 ### 验证方法
 
 ```vortexros-cli
-display dataplane interfaces topological
+display dataplane interface topological
 display dataplane interface mapping
 display interface brief
 display interface hardware offload GE0/0/1
 ```
 
 核对目标 PCI 设备的 `Desired`、`Active`、`Driver` 和队列数。`Desired` 仅表示配置目标。改回 Linux 后，检查实际网卡名、管理地址和回程路由。用对端双向发包确认业务恢复。
+
+下例是虚拟机上 `display dataplane interface topological` 的回显。第一块网卡由 DPDK 接管，驱动为 `uio_pci_generic`。其余三块使用 Linux 的 `virtio-pci` 驱动。
+
+```text
+Dataplane interfaces
+  PCI            Interface       NUMA     Group    Desired    Active       Driver           RX queues  PHY mode
+  0000:00:10.0   GE0/0/1         0(sole)  -        dpdk       DPDK         uio_pci_generic  1/1        -
+  0000:00:11.0   GE0/0/2         0(sole)  -        kernel     Kernel       virtio-pci       -          -
+  0000:00:12.0   GE0/0/3         0(sole)  -        kernel     Kernel       virtio-pci       -          -
+  0000:00:13.0   GE0/0/4         0(sole)  -        kernel     Kernel       virtio-pci       -          -
+```
 
 [接口](../operator/interfaces.md) · [二层交换](../operator/layer2-switching.md)
 

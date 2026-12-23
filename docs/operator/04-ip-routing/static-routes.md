@@ -31,6 +31,15 @@ IPv6 使用 `display ipv6 routing-table` 和 `display ipv6 fib`。查询 VPN 时
 
 普通路由表通过 ZAPI 接收 Zebra 的选路和安装结果。重连后需要重新同步。如果查询提示路由信息尚未就绪，请在同步完成后重查。此时无法判断路由表是否为空。`verbose` 用于查看详细属性，`all-routes` 和 `protocol static inactive` 用于查候选路径。查询到一条候选路由，不代表它已进入转发表。
 
+IPv4 路由简表中，同一条已选中并安装的路由有多个等价下一跳时，只在首行显示目的前缀。续行保留各自的下一跳和出接口。筛选命中其中一条路径时，整组一起显示。下例执行 `display ip routing-table | include 192.0.2.3`，同时看到了经 192.0.2.2 的路径。
+
+```text
+Destination/Mask   Proto   Pre  Cost    Flags  NextHop          Interface       VPN-Instance
+
+  203.0.113.0/24   Static  60   0         DR   192.0.2.2        GE0/0/1         default
+                   Static  60   0         DR   192.0.2.3        GE0/0/1         default
+```
+
 例如，`10.201.12.2` 位于直连网段 `10.201.12.0/29`。为 `10.201.12.2/32` 指定同一地址作为下一跳后，其他经该地址递归的路由仍使用对应的直连接口。撤销覆盖该网关的直连地址后，如果没有其他可用路径，主机路由及依赖它的路由会失效。恢复地址后，检查两级路由和双向连通性。
 
 系统视图可分别设置 `ip route-static default-preference INTEGER<1-255>` 和 `ipv6 route-static default-preference INTEGER<1-255>`，初始缺省为 60。修改只影响随后新配置且未显式指定 preference 的普通静态路由；已有路由保持原值，显式 preference 优先。`undo` 恢复全局缺省 60，也不改写已有路由。静态路由组使用自身模板。

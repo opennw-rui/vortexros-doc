@@ -136,7 +136,19 @@ route-policy RP-IN permit node 10
  apply local-preference 200
 ```
 
-配置完成后，输入 `display ip ip-prefix ?`、`display route-policy ?` 或在协议中输入 `route-policy ?`，会同时显示参数说明和已经存在的对象名称。
+在 BGP、OSPF 或 OSPFv3 中引用路由策略时，`route-policy ?` 和 Tab 提示本会话候选配置中的策略名。查询已提交的策略配置时，使用 `display current-configuration configuration route-policy NAME`。尚未提交的增删不会改变查询结果。
+
+以下为 `display current-configuration configuration route-policy import-direct` 的实测回显。加上 `| include node` 可只看这个策略的节点行。
+
+```text
+#
+route-policy import-direct permit node 10
+ if-match ip-prefix import-direct
+#
+route-policy import-direct deny node 100
+#
+return
+```
 
 命令关键字不区分大小写；用户定义的对象名按输入原样保存并区分大小写。例如`RP-IN`和`rp-in`是两个不同策略，引用时必须使用定义时的大小写。同一个route-policy节点只能有一个IPv4前缀列表条件和一个IPv6前缀列表条件；再次输入同地址族的`if-match`会替换原条件。需要匹配多个前缀时，应在同一个前缀列表中增加多条规则，或者使用不同的策略节点。
 

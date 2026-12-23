@@ -46,7 +46,7 @@ nav_feature: true
 (section-installation-06-first-start-5)=
 ### 配置步骤
 
-先从映射表中找到管理网线连接的端口。如果安装时跳过了网卡分配，先用 `display dataplane interfaces topological` 查找网卡，再按[配置和激活数据面](05-vpp-startup.md)完成端口分配。本例使用 GE0/0/1 连接管理网络，网关为 192.0.2.1。请替换为实际接口、地址和网关。从 Console 进入系统视图并录入下列配置，最后提交。
+先从映射表中找到管理网线连接的端口。如果安装时跳过了网卡分配，先用 `display dataplane interface topological` 查找网卡，再按[配置和激活数据面](05-vpp-startup.md)完成端口分配。本例使用 GE0/0/1 连接管理网络，网关为 192.0.2.1。请替换为实际接口、地址和网关。从 Console 进入系统视图并录入下列配置，最后提交。
 
 ```vortexros-config
 interface GE0/0/1

@@ -122,7 +122,7 @@ LocalDevice:
   Next startup saved-configuration file:   /vortexros/config/config.cfg
 ```
 
-执行 `display interface brief` 查看 `PHY` 和 `Proto`。未接线的口可能显示 `down`。用 `display dataplane interfaces topological` 核对实际模式和驱动，分别查看 `Active` 和 `Driver`。
+执行 `display interface brief` 查看 `PHY` 和 `Proto`。未接线的口可能显示 `down`。用 `display dataplane interface topological` 核对实际模式和驱动，分别查看 `Active` 和 `Driver`。
 
 下方是早期版本接管两个 Virtio 口后的原始回显。当前{ref}`接口简表 <section-operator-03-interfaces-l2-physical-interfaces-6>`的最后三列为 `InErrors`、`OutErrors` 和 `MaxSize`。
 

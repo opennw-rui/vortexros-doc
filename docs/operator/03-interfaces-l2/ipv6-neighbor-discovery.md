@@ -55,6 +55,21 @@ display ipv6 neighbors interface Vlanif10
 
 确认老化时间、容量和回收策略符合预期。静态列表应出现配置的 IPv6、MAC 与接口。使用实际流量核对转发。
 
+在 `display ipv6 neighbors` 中，Linux 管理的动态邻居的 `Age` 表示距上次更新的时间。`0 s` 表示刚更新，无法获取时显示 `Unknown`。静态邻居的年龄显示 `-`。`Is Router` 的 `Yes` 和 `No` 表示邻居是否带有路由器标志，`-` 表示无法确定。仅由 VPP 维护的邻居沿用其报告的年龄。
+
+以下为虚拟机上 Vlanif20 的动态邻居节选。
+
+```text
+-------------------------------------------------------------------------------
+IPv6 Address : 2001:db8:20::2                           VPN-Instance : default
+Link-layer   : d6d1-242f-5f41                           Interface    : Vlanif20
+Type         : Dynamic                                  State        : Delay
+Age          : 0 s                                      Is Router    : No
+VLAN         : 20                                       CEVLAN       : -
+Secure FLAG  : -
+-------------------------------------------------------------------------------
+```
+
 <span id="observed"></span>
 
 (recorded-result-03-interfaces-l2-ipv6-neighbor-discovery)=

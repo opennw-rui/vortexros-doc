@@ -113,9 +113,19 @@ ping ipv6 2001:db8:252:10::1
 (section-operator-08-network-services-dhcpv6-server-6)=
 ## 注意事项
 
-在接口视图执行 `shutdown` 并提交后，服务器保留子网和租约，暂停该接口的监听。同一实例的其他接口继续服务。最后一个监听接口关闭后，实例停止运行，租约文件仍保留。
+Vlanif 没有活动成员时，可以先配置地址和地址池。首次监听需要 IPv6 协议已就绪且业务地址可用。只有链路本地地址时，服务器仍会等待。
 
-回到系统视图，执行 `display dhcp service verbose`。在 `Waiting for interface` 下核对等待启用的接口。在接口视图执行 `undo shutdown` 并提交，接口就绪后系统自动恢复监听。重新查询服务状态，并在客户端确认地址分配。
+用 `display dhcp service verbose` 检查监听状态。以下为虚拟机上的查询节选。Vlanif20 失去活动成员后，DHCPv6 进程仍在运行，但服务尚未就绪。
+
+```text
+Instance                 Kind    Family  VPN-Instance  Interface  Running  Ready  Subnets
+v4-30c2ca90cadc          server  ipv4    default                  true     false  2
+  Waiting for interface  Vlanif20
+v6-219b290bbddb          server  ipv6  default    true  false  1
+  Waiting for interface  Vlanif20
+```
+
+执行 `shutdown` 关闭最后一个监听接口后，实例可以停止，子网和租约仍保留。恢复接口和 VLAN 成员后，确认等待列表中已无该接口，检查 `Ready`，再从客户端申请租约。
 
 首选期不应超过有效期。IPv6 默认网关另用 RA 或静态配置。撤销时先移除接口下的 `dhcpv6 server LAN6` 绑定，再删除已无其他引用的地址池。在客户端撤销自动地址和本例的静态路由，提交后复查客户端地址。
 

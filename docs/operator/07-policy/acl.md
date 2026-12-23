@@ -44,7 +44,20 @@ ACL 规则按顺序匹配。绑定至接口方向或给其它策略引用后才�
 
 ### 规则编号、名称和地址写法
 
-规则编号范围为 0～4294967294。未指定编号时按步长 5 自动分配。名称在同一 ACL 内唯一。使用名称修改规则时保留原编号，使用编号修改已有具名规则时保留名称。删除可按编号或名称进行。
+规则编号范围为 0～4294967294。省略编号时，系统选取大于现有最大编号的下一个步长倍数，默认步长为 5。在 ACL 视图中用 `step 10` 将步长改为 10，用 `undo step` 恢复默认值。修改步长不改变已有编号。执行 `rule renumber` 才会按当前匹配顺序重新编号。例如步长为 10 时，从 10、20、30 依次编号。规则的名称、描述、动作和命中计数仍对应原规则。
+
+规则名在同一 ACL 内唯一。按名称修改会保留编号，按编号修改具名规则会保留名称。可按编号或名称删除规则。用 `rule 10 description TEXT` 添加或修改描述，用 `undo rule 10 description` 清除描述。
+
+下例在虚拟机上执行 `rule name description permit ip`，再用 `rule 5 description allow clients` 添加描述。保存并重启后，`display acl name EDGE` 显示规则名为 `description`，描述为 `allow clients`。
+
+```text
+Advanced Name ACL EDGE, 2 rules
+ACL's step is 5
+ rule 5 description allow clients
+ rule 5 name description permit ip (4 times matched)
+ rule 10 name LAST deny ip (0 times matched)
+Interface attachment: installed
+```
 
 ```vortexros-config
 acl name EDGE advance
@@ -73,13 +86,15 @@ return
 
 | 条件 | 当前范围 |
 | --- | --- |
-| 协议 | IPv4/IPv6、TCP、UDP、ICMP、ICMPv6，以及帮助中列出的协议别名和 1～255 协议号 |
+| 协议 | IPv4/IPv6、TCP、UDP、ICMP、ICMPv6、帮助中列出的协议别名及 1～255 的协议号。`pim` 对应 103，`vrrp` 对应 112 |
 | 地址 | 源、目的前缀与 IPv4 连续反掩码 |
 | 端口 | TCP/UDP 源、目的端口，支持 eq、range、gt、lt、neq |
-| ICMP | IPv4 使用 `icmp-type`，IPv6 使用 `icmp6-type`。名称匹配指定类型和代码。数字类型可附带代码，IPv6 也接受 `icmp6-type 133 to 136`。 |
-| TCP 标志 | ACK、FIN、PSH、RST、SYN、URG；established 匹配 ACK 或 RST |
+| ICMP | IPv4 用 `icmp-type`，IPv6 用 `icmp6-type`。数字类型和代码均可指定闭区间，如 `icmp-type 3 to 4 code 0 to 2`、`icmp6-type 133 to 136` |
+| TCP 标志 | ACK、FIN、PSH、RST、SYN、URG、ECE、CWR。多个标志可组合，如 `tcp-flag ece cwr`。`established` 匹配 ACK 或 RST |
 
 当前接口 ACL 不提供 DSCP、ToS、优先级、TTL、报文长度、分片类型、时间范围、地址池或 VPN 实例匹配。SCTP 可按协议号匹配，不能按端口匹配。`zero` 不作为协议号 0 的匹配入口。不要把 MQC 的分类条件当作接口 ACL 已支持的字段。
+
+端口可以用服务名表示。TCP 支持 `ssh`、`telnet`、`smtp`、`dns`、`http`、`https`、`bgp`，UDP 支持 `dns`、`bootps`、`bootpc`、`ntp`、`snmp`、`snmptrap`。例如 TCP 的 `destination-port eq https` 保存为 `destination-port eq 443`，按端口匹配。
 
 | 端口写法 | 匹配范围 |
 | --- | --- |
@@ -92,6 +107,8 @@ return
 源端口和目的端口条件同时配置时取交集；一项 `neq` 的两侧均属于同一条逻辑规则，命中统计仍按原规则显示。`gt 65535`、`lt 0` 没有可匹配端口，配置会被拒绝。`neq 0` 和 `neq 65535` 可分别匹配边界之外的其余端口。源、目的端口只适用于 TCP/UDP，不能将这种写法用于 SCTP 或任意 IP 协议条件。
 
 ### 规则命中统计
+
+用 `display acl name WEB applied-record` 查找引用 WEB 的接口及方向、流分类器、路由策略节点和 RIPng 偏移规则。要看接口实际命中数，用 `display acl name WEB statistics`。
 
 `display acl name NAME` 按规则编号显示两族规则，每条规则后显示 `(N times matched)`。追加 `statistics` 可查看各规则的 Packets 和 Bytes。
 

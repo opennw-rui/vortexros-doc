@@ -19,6 +19,8 @@ VLAN 把同一台设备上的二层交换范围分开。Access 端口连接无�
 
 未打标签帧在入端按端口默认 VLAN 归类，带标签帧按标签和允许列表归类。转发只在命中的 VLAN 内查表和泛洪，出端再按端口配置决定保留或去除标签。
 
+在 Linux 和 DPDK 混合模式下，只有由 VPP 接管的物理口才能执行 `portswitch` 切换为二层口。用 `display dataplane interface mapping` 查看当前归属。若已计划在下次启动时将二层口交还 Linux，先撤销该口的二层业务和 `portswitch` 配置。
+
 | 端口模式 | 适用场景 | 配置重点 |
 | --- | --- | --- |
 | Access | 接入发送无标签帧的终端。 | `port default vlan` 指定接入的 VLAN。 |
