@@ -58,7 +58,7 @@ display ip routing-table protocol direct
 (recorded-result-03-interfaces-l2-subinterfaces)=
 ### 运行查询实测节选
 
-以下是接口简表中同一父口下的三个子接口。前两个子接口的协议已就绪，第三个的 `PHY` 为 `up`、`Proto` 为 `down`。当前版本在 `MaxSize` 列显示三层子接口的 IP MTU。
+以下是旧版接口简表中同一父口下的三个子接口。前两个子接口的协议已就绪，第三个的 `PHY` 为 `up`、`Proto` 为 `down`。当前版本在 `MaxSize` 列显示三层子接口的 IP MTU。
 
 ```text
 <VortexROS> display interface brief

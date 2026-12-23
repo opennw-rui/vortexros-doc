@@ -82,7 +82,7 @@ display interface GE0/0/2
 display interface hardware offload GE0/0/2
 ```
 
-用 `display dataplane interfaces topological` 核对网卡和驱动。仅出现在硬件清单中的网卡不一定已纳入设备配置。切换步骤见[配置和激活数据面](/installation/05-vpp-startup.md)。
+用 `display dataplane interface topological` 核对网卡和驱动。仅出现在硬件清单中的网卡不一定已纳入设备配置。切换步骤见[配置和激活数据面](/installation/05-vpp-startup.md)。
 
 执行 `display interface brief`，按接口名找到要检查的端口。
 
@@ -101,7 +101,17 @@ IPv6 简表每个接口先列物理状态、协议状态和 VPN，随后逐行�
 
 本例中，两端 GE0/0/2 的 `PHY` 和 `Proto` 应均为 `up`，`MaxSize` 应为 `9000`。若调整了卸载项，再核对 R1 的活动卸载状态。最后从对端发包验证双向连通性。
 
-`display interface` 显示最近一次链路上线和下线的时间。没有历史记录时显示 `-`。修改时区只改变时间的显示方式。
+物理口的 `Last physical up time` 和 `Last physical down time` 分别记录最近一次上线和下线时间。首次观测时只登记当时的状态，另一项显示 `-`。修改时区只改变时间的显示方式。
+
+`display interface` 逐行列出 IPv6 地址和前缀长度，链路本地地址单列为 `IPv6 Link-local Address`。`Sub` 只标记附加的 IPv4 地址。以下是虚拟机上 `display interface GE0/0/1` 的地址节选。
+
+```text
+Internet Address is 192.0.2.1/24
+Internet Address is 198.51.1.1/24 Sub
+IPv6 Address is 2001:db8:1::1/64
+IPv6 Address is fd00:1::1/64
+IPv6 Link-local Address is fe80::5054:ff:fe42:1000/64
+```
 
 在物理口或 Eth-Trunk 视图执行 `log-threshold input-rate 90 resume-rate 80`，将入方向告警和恢复阈值设为 90% 和 80%。出方向使用 `output-rate`。恢复阈值必须低于告警阈值。用 `undo log-threshold input-rate` 或 `undo log-threshold output-rate` 恢复默认值 80% 和 75%。
 
@@ -127,29 +137,82 @@ display interface GE0/0/4
 (section-operator-03-interfaces-l2-physical-interfaces-6)=
 ### 接口简表实测回显
 
-以下回显来自 QEMU 虚拟机，端口和 MTU 与上面的配置示例不同。四个物理口和一个三层子接口的 `MaxSize` 均为 `1500`。物理口的收发错误计数为 `0`，子接口的这两项显示 `-`。
+以下是虚拟机上 `display interface brief` 的实测回显。前两个接口正常，后两个接口已手动关闭。
 
 ```text
-<VortexROS> display interface brief
 PHY: Physical
 *down: administratively down
 ^down: standby down
 (s): spoofing
-InUti, OutUti: 300-second average bandwidth utilization
-MaxSize: L2 maximum frame length or L3 IP MTU, in bytes
--: unavailable or not applicable
 
 Interface               PHY    Proto   InUti  OutUti  InErrors  OutErrors  MaxSize
-2.5GE0/0/1              up     up          -       -         0          0     1500
-2.5GE0/0/2              up     up          -       -         0          0     1500
-2.5GE0/0/3              up     up          -       -         0          0     1500
-2.5GE0/0/4              up     up          -       -         0          0     1500
-2.5GE0/0/4.123          up     up          -       -         -          -     1500
+GE0/0/1                 up     up          -       -         0          0     1500
+GE0/0/2                 up     up          -       -         0          0     1500
+GE0/0/3                 *down  down        -       -         0          0     1500
+GE0/0/4                 *down  down        -       -         0          0     1500
 ```
 
-用 `display dataplane interface mapping` 查看 `Backend`，用 `display dataplane interfaces topological` 核对 `Active` 和 `Driver`。
+用 `display dataplane interface` 查看端口的配置和实际状态，加 `topological` 还可查看未纳入数据面管理的 Linux PCI 网卡，加 `mapping` 查看名称和归属。以下是同一台虚拟机的映射表。GE0/0/1 由 VPP 接管，对应的 Linux 接口为 eth1。其余三个端口由 Linux 管理。
 
-以下节选显示同一台虚拟机上 `2.5GE0/0/1` 的卸载能力。`Supported` 表示是否支持，`Control` 表示控制方式，`Active` 表示当前是否启用。例如，`RX TCP LRO` 的 `Control` 为 `prohibited`，`Active` 为 `no`。
+```text
+------------------------------------------------------------------------------
+NOS Interface      VPP Interface     Linux Interface   PCI Address     Backend
+------------------------------------------------------------------------------
+GE0/0/1            GE0/0/1           eth1              0000:00:10.0    VPP
+GE0/0/2            -                 enp0s17           0000:00:11.0    Kernel
+GE0/0/3            -                 enp0s18           0000:00:12.0    Kernel
+GE0/0/4            -                 enp0s19           0000:00:13.0    Kernel
+------------------------------------------------------------------------------
+```
+
+在另一组二层配置中，GE0/0/1 的简表 `MaxSize` 为 `9728`。`display interface GE0/0/1` 将最大帧长和二层载荷 MTU 分开显示，单位为字节。
+
+```text
+Switch Port, Link-type : access(configured),
+PVID :    1, TPID : 8100(Hex)
+The Maximum Frame Length is 9728 bytes
+L2 Payload MTU : 9706 bytes
+```
+
+### 物理口收发统计
+
+下面是另一台虚拟机上 `display interface GE0/0/1` 的实测节选。当前采样没有流量，最近 300 秒仍有流量。统计窗口未满时，300 秒平均速率显示 `-`。
+
+```text
+Current input rate 0 bits/sec, 0 packets/sec
+Current output rate 0 bits/sec, 0 packets/sec
+Last 300 seconds input rate 1561 bits/sec, 2 packets/sec
+Last 300 seconds output rate 1555 bits/sec, 2 packets/sec
+
+Input:  652 packets, 62908 bytes
+  Unicast:                        -,  Multicast:                      -
+  Broadcast:                      -,  Total Error:                    0
+  CRC:                            -
+  RX queue discards:              0
+  RX buffer allocation failures:  0
+
+Output: 656 packets, 63672 bytes
+  Unicast:                        -,  Multicast:                      -
+  Broadcast:                      -,  Total Error:                    0
+
+    Input bandwidth utilization threshold : 80.00%
+    Output bandwidth utilization threshold: 80.00%
+    Input bandwidth utilization           : 0.00%
+    Output bandwidth utilization          : 0.00%
+
+Dataplane statistics:
+  Detailed counters     : disabled
+  Flow steering         : disabled
+  Punted packets        : 0
+  Receive errors        : 0
+  Transmit errors       : 0
+```
+
+`Total Error`、`CRC`、接收队列丢包和缓冲区分配失败分别统计。末尾的 `Receive errors`、`Transmit errors` 是数据面处理错误。`Flow steering` 只在物理口的数据面统计中显示。
+
+### 硬件卸载状态
+
+以下节选显示虚拟机上 `2.5GE0/0/1` 的卸载能力。`Supported` 表示是否支持，`Control` 表示控制方式，`Active` 表示当前是否启用。例如，`RX TCP LRO` 的 `Control` 为 `prohibited`，`Active` 为 `no`。
 
 ```text
 <VortexROS> display interface hardware offload
@@ -190,7 +253,7 @@ return
 | 端口归属 | 生效步骤 | 查询 |
 | --- | --- | --- |
 | Linux | 执行 `commit`，检查实际链路状态 | `display interface 10GE0/0/1` |
-| DPDK | 执行 `commit` 和 `save`，在维护窗口重启设备。重启期间转发中断 | `display dataplane interfaces` |
+| DPDK | 执行 `commit` 和 `save`，在维护窗口重启设备。重启期间转发中断 | `display dataplane interface` |
 
 执行 `negotiation auto` 恢复自协商。执行 `undo speed` 和 `undo duplex` 撤销固定值，然后按端口归属应用配置。
 
@@ -205,7 +268,7 @@ return
 
 ### PHY 失配告警
 
-在使用 DPDK 的双 Virtio 口设备上，GE0/0/1 配置关闭自协商，接通后设备仍报告开启。GE0/0/2 则读回一致。下面是该场景的实际回显。
+在使用 DPDK 的双 Virtio 口设备上，GE0/0/1 配置关闭自协商，接通后设备仍报告开启。GE0/0/2 则读回一致。以下为旧版实测回显。当前命令为 `display dataplane interface`。
 
 ```text
 <VortexROS> display dataplane interfaces
@@ -228,7 +291,7 @@ Dataplane interfaces
 
 分类计数显示 `-` 表示当前没有可靠数据。物理口存在子接口时，软件发送分类可能不完整，缺少对应硬件计数的类别显示 `-`。数值 `0` 表示计数可用且为零。总包数和分类计数可能来自不同来源，差额不能直接认定为丢包。
 
-各类报文只显示直接计数。系统不会用总数减去其他分类来推算单播。
+单播包数优先使用网卡的直接计数。对于使用 `igc` 驱动的网卡，缺少直接计数时，可用同一方向的硬件有效包数减去组播和广播包数。各项必须来自同一次采样且统计范围一致。
 
 卸载选项依网卡和活动驱动而异。调整 MTU、端口模式和硬件卸载前先核对对端及当前管理链路。
 

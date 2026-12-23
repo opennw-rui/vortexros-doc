@@ -55,6 +55,8 @@ sudo ip -6 address add 2001:db8:10::22/64 dev Ethernet0
 
 ## Display实测结果
 
+本例保留旧版接口详情。当前版本只在物理口显示 `Flow steering`。
+
 ```text
 <VortexROS> display arp static
 ARP Entry Types: D - Dynamic, S - Static, I - Interface, RD - Redirect

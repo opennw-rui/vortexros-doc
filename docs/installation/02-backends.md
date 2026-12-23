@@ -37,7 +37,7 @@ Linux、DPDK 和所管理的系统服务可通过设备状态命令查询。
 | 组件 | 常用检查 |
 | --- | --- |
 | 整机软件、内核与启动镜像 | `display version verbose`、`display startup` |
-| Linux 或 DPDK 端口归属 | `display dataplane interfaces topological`、`display dataplane interface mapping` |
+| Linux 或 DPDK 端口归属 | `display dataplane interface topological`、`display dataplane interface mapping` |
 | 控制面和系统服务 | `display service`、`display health` |
 | IPv4、IPv6 路由表 | `display ip routing-table`、`display ipv6 routing-table` |
 | VPP 转发表 | `display ip fib`、`display ipv6 fib` |
@@ -45,7 +45,16 @@ Linux、DPDK 和所管理的系统服务可通过设备状态命令查询。
 
 `display version` 显示产品版本、设备信息和运行状态。加 `verbose` 后，查看 `Components` 下的内核、DPDK 以及 FRR 和 VPP 版本。`Runtime Version` 是运行版本，`Package Version` 是已安装的软件包版本。
 
-以下是虚拟机上的版本查询节选。
+在 `Operational Status` 中依次查看管理面、路由平面和转发面的运行状态。以下是虚拟机上 `display version` 的实测节选。
+
+```text
+Operational Status
+  Management Plane     : Running
+  Routing Plane        : Running
+  Forwarding Plane     : Running
+```
+
+以下是另一版本虚拟机上的组件信息节选。
 
 ```text
 <VortexROS> display version verbose
@@ -62,7 +71,7 @@ Components
 ### 验证方法
 
 ```vortexros-cli
-display dataplane interfaces topological
+display dataplane interface topological
 display health
 display ip routing-table
 ```

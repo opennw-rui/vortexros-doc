@@ -65,6 +65,8 @@ display ipv6 routing-table protocol direct
 
 ## 对应配置的实测结果
 
+本例保留旧版接口详情。当前版本只在物理口显示 `Flow steering`。IPv6 地址不再标记 `Sub`，链路本地地址单独列出。
+
 核对隧道内层地址时，在简表的 `Tunnel2` 下查看 `[IPv6 Address]` 行。
 
 下面是两端的实际探测及隧道查询回显。

@@ -56,6 +56,8 @@ sudo ip -6 route replace default via 2001:db8:20::1
 
 ## Display实测结果
 
+本例保留旧版邻居回显。当前版本可查看动态邻居距上次更新的时间及路由器标志，见{ref}`邻居查询 <case-verification-03-interfaces-l2-ipv6-neighbor-discovery>`。
+
 ```text
 <VortexROS> display ipv6 neighbors vpn-instance BLUE
 -------------------------------------------------------------------------------

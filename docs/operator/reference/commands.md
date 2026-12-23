@@ -2,7 +2,7 @@
 
 本页列出当前版本实际提供的CLI。每条命令路径只出现一次；同一命令在不同视图中的合法写法会合并展示。配置命令先保存在当前登录会话中，执行 `commit` 成功后生效；显示命令不会改变设备配置。
 
-本参考包含 **1287** 条规范命令路径。
+本参考包含 **1289** 条规范命令路径。
 
 ## 阅读说明
 
@@ -1658,7 +1658,7 @@
 - 合法语法：
 
   ```text
-  display dataplane [verbose|interface mapping|interfaces [topological]|cpu [topological]|memory|iommu|tables]
+  display dataplane [verbose|interface [mapping|topological]|cpu [topological]|memory|iommu|tables]
   ```
 
 ### `display eth-trunk`
@@ -5800,7 +5800,7 @@
 - 合法语法：
 
   ```text
-  display route-static group [ipv6] [GROUP] [verbose]
+  display route-static group { download | [ipv6] [GROUP] [verbose] }
   ```
 
 ### `import route-group ipv4`
@@ -10767,7 +10767,7 @@
 - 合法语法：
 
   ```text
-  car cir CIR [kbps|mbps] [pir PIR [kbps|mbps]] [cbs CBS [pbs PBS]] [green|yellow|red pass|discard|remark dscp DSCP]
+  car cir CIR [kbps|mbps] [pir PIR [kbps|mbps]] [cbs CBS [pbs PBS]] [green|yellow|red pass|discard|remark dscp DSCP] [shared]
   ```
 
 ### `chain`
@@ -11040,7 +11040,7 @@
 - 合法语法：
 
   ```text
-  display acl [all | name NAME] [statistics]
+  display acl [all | name NAME] [statistics] | display acl name NAME applied-record
   ```
 
 ### `display control-plane address-set ip`
@@ -12366,7 +12366,7 @@
   rule ID
   ```
   ```text
-  rule [ID] [name NAME] {permit|deny} {ip|ipv6|PROTOCOL} [source ...] [destination ...] [source-port ...] [destination-port ...]
+  rule renumber | rule ID description TEXT | rule [ID] [name NAME] {permit|deny} {ip|ipv6|PROTOCOL} [source ...] [destination ...] [source-port ...] [destination-port ...]
   ```
 
 ### `session-limit`
@@ -12493,6 +12493,18 @@
 
   ```text
   source-mac-set [not] <VALUE>
+  ```
+
+### `step`
+
+- 类别：配置命令
+- 执行效果：修改当前会话配置；执行 commit 成功后生效。
+- 视图：`ACL视图`
+- CLI 帮助：Set the automatic ACL rule numbering step
+- 合法语法：
+
+  ```text
+  step INTEGER
   ```
 
 ### `undo acl name`
@@ -13980,7 +13992,7 @@
   undo rule ID
   ```
   ```text
-  undo rule ID | undo rule name NAME
+  undo rule ID [description] | undo rule name NAME
   ```
 
 ### `undo session-limit`
@@ -14107,6 +14119,18 @@
 
   ```text
   undo source-mac-set [not] <VALUE>
+  ```
+
+### `undo step`
+
+- 类别：配置命令
+- 执行效果：在当前会话中撤销对应配置；执行 commit 成功后生效。
+- 视图：`ACL视图`
+- CLI 帮助：Set the automatic ACL rule numbering step
+- 合法语法：
+
+  ```text
+  undo step
   ```
 
 ### `undo traffic behavior`

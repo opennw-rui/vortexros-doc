@@ -62,6 +62,8 @@ display logbuffer service control last 1000 reverse
 
 ## 验证方法
 
+以下为旧版接口简表回显。当前版本保留相同的统计列，省略了 `InUti`、`MaxSize` 和 `-` 的图例。
+
 ```text
 <VortexROS> display interface brief | include Vlanif20
 PHY: Physical

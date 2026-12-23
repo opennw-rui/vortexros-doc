@@ -71,6 +71,8 @@ display ip interface brief
 
 ## 对应配置的实测结果
 
+本例保留旧版接口详情。当前版本只在物理口显示 `Flow steering`。
+
 以下为两台设备的查询节选。
 
 **R1**

@@ -90,9 +90,9 @@ GE0/0/1    IPv4            client  -             default       running  10.252.1
 (section-operator-08-network-services-dhcpv4-server-4)=
 ## 注意事项
 
-在接口视图执行 `shutdown` 并提交后，服务器保留子网和租约，暂停该接口的监听。同一实例的其他接口继续服务。最后一个监听接口关闭后，实例停止运行，租约文件仍保留。
+可以先为没有活动成员的 Vlanif 配置地址和地址池。执行 `display dhcp service verbose`，在 `Waiting for interface` 下查看等待的接口。接口的 IPv4 协议状态正常且地址可用后，服务器才开始监听。
 
-回到系统视图，执行 `display dhcp service verbose`。在 `Waiting for interface` 下核对等待启用的接口。在接口视图执行 `undo shutdown` 并提交，接口就绪后系统自动恢复监听。重新查询服务状态，并在客户端确认地址分配。
+`Running` 表示进程在运行，`Ready` 表示服务就绪。链路短时中断时，进程可能仍在运行，其他可用接口继续服务。执行 `shutdown` 关闭最后一个监听接口后，实例可以停止，子网和租约仍保留。执行 `undo shutdown` 并提交，待链路和地址恢复后复查服务状态，再从客户端申请租约。
 
 排除网关、设备本机地址和保留地址。确保当前子网只有预期的地址分配服务。
 

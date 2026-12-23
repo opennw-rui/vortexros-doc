@@ -34,6 +34,8 @@ return
 
 ## 实测结果
 
+本例保留旧版接口详情。当前版本只在附加 IPv4 地址后显示 `Sub`，IPv6 链路本地地址单列为 `IPv6 Link-local Address`。
+
 
 ### 附加地址已配置 · R2
 

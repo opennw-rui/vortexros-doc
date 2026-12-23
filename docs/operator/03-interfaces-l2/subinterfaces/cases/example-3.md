@@ -67,6 +67,8 @@ sudo ip addr add 203.0.113.22/24 dev Ethernet0.30
 
 ## Display 实测结果
 
+本例保留旧版接口详情。当前版本只在物理口显示 `Flow steering`。
+
 ```vortexros-cli
 display interface GE0/0/1.200
 ```

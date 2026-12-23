@@ -61,6 +61,8 @@ display ip routing-table protocol direct
 
 ## 对应配置的实测结果
 
+本例保留旧版接口详情。当前版本只在物理口显示 `Flow steering`。
+
 下面是两端的实际探测及隧道查询回显。
 
 **R1**

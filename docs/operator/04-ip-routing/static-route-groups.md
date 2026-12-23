@@ -29,6 +29,8 @@ nav_feature: true
 | 撤销绑定 | `undo ip route-static group CDN 192.0.2.2` | `undo ipv6 route-static group CDN6 2001:db8:1::2` |
 | 删除组 | `undo route-static group CDN` | `undo route-static group ipv6 CDN6` |
 
+IPv4 和 IPv6 组可以同名。定义 IPv6 组时须写全 `ipv6`，例如 `route-static group ip` 创建的是名为 `ip` 的 IPv4 组。两族的组名都不能用 `verbose`、`route`、`vpn-instance` 或 `all`。IPv4 还保留 `ipv6` 和 `download`。要查询名为 `download` 的 IPv6 组，执行 `display route-static group ipv6 download`。
+
 以下 IPv6 示例使用手工前缀。先确认网关 `2001:db8:1::2` 在目标路由表中可达。
 
 ```vortexros-config
@@ -43,6 +45,20 @@ return
 提交后，用表中的查询命令分别核对组成员和下一跳绑定。删除组前先撤销各条绑定。
 
 配置 `source url` 后，提交会保存 URL 和下载参数。新来源显示 `awaiting-reset`，其外部成员为空，手工成员继续使用。首次下载时，执行对应地址族的刷新命令。下载成功后，有绑定的组发布新成员，已配置的自动刷新间隔从成功下载开始计算。本地文件仍在提交时读取。
+
+### 查看和取消下载
+
+用 `display route-static group download` 查看正在进行的手动和自动下载。以下是另一会话查询手动刷新进度的实测回显。
+
+```text
+<VortexROS> display route-static group download
+Group          AF    Mode    State        Received  Total     Progress  Elapsed
+EDGE           IPv4  Manual  Downloading  19.5 KiB  97.7 KiB  19%       00:00:00
+```
+
+服务器未提供文件长度时，`Total` 和 `Progress` 显示 `-`。下载完成后还要校验并应用列表，请以刷新命令的最终结果为准。
+
+在执行 `reset` 的终端按 Ctrl+C，可以请求取消正在连接、下载、校验或暂存的这次刷新。收到取消确认后才算取消成功。如果已开始更新路由，请等待命令返回。取消操作不影响其他会话或自动刷新。若下载期间其他会话提交了配置，设备拒绝使用过期的下载结果，请按当前配置重新刷新。
 
 <span id="examples"></span>
 

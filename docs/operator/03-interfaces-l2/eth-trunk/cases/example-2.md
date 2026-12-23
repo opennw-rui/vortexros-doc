@@ -42,6 +42,8 @@ return
 
 ## Display 与业务实测结果
 
+本页的接口简表保留旧版图例。当前版本仍按 `MaxSize` 列查看最大帧长或 IP MTU。
+
 检查 `Eth-Trunk10` 下的两个成员，再用 `display eth-trunk 10` 确认它们均为 `Selected`。
 
 **R1**

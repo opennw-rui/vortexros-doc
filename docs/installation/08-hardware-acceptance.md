@@ -42,7 +42,7 @@ nav_feature: true
 | 业务与恢复 | 从隔离对端验证静态与动态路由、双向转发、管理登录和重启后恢复。 |
 | 升级和回退 | 用签名包从已知版本试启动、确认后回退，并复核配置和业务。 |
 
-用 `display interface brief` 和 `display dataplane interfaces topological` 核对接口状态及归属。
+用 `display interface brief` 和 `display dataplane interface topological` 核对接口状态及归属。
 
 (case-verification-installation-08-hardware-acceptance)=
 ### 验证方法
@@ -51,7 +51,7 @@ nav_feature: true
 display version
 display startup
 display interface brief
-display dataplane interfaces topological
+display dataplane interface topological
 ```
 
 确认运行及启动镜像与计划安装的镜像一致。按接线核对接口、驱动归属和活动模式，再从业务对端交叉探测。

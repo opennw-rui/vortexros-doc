@@ -92,6 +92,8 @@ sudo ip -6 route replace default via 2001:db8:102::1
 
 ## Display 与业务实测结果
 
+本例保留旧版接口详情。当前版本只在物理口显示 `Flow steering`。IPv6 地址不再标记 `Sub`，链路本地地址单独列出。
+
 **R1**
 
 ```text

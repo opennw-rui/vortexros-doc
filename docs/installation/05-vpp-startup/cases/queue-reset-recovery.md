@@ -78,7 +78,7 @@ dataplane
 
 ```vortexros-cli
 display saved-configuration
-display dataplane interfaces
+display dataplane interface
 display interface brief
 ```
 

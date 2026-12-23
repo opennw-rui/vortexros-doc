@@ -64,6 +64,8 @@ Warning: Uncommitted configurations found, commit them before exiting? [Y(yes)/N
 
 `Y`提交，`N`丢弃本会话尚未提交的修改后退出，`C`取消退出。断线或CLI异常退出也只丢弃当前会话的修改，不影响其他用户。
 
+交互执行 `commit` 满一秒仍未返回时，终端显示 `Committing.`，之后每秒追加一个点，最多十二个点。接管设备或下载远程列表时，优先显示具体进度。按 Ctrl+C 只停止显示进度，提交仍会继续。请用 `display current-configuration` 核对最终结果。
+
 执行 `commit` 后，按提示判断配置和业务分别到了哪一步。
 
 | 提交结果 | 设备状态与处理方式 |
@@ -102,9 +104,19 @@ display current-configuration
 save
 ```
 
-`display this`和`display current-configuration`只显示已经提交的运行配置。
-未提交内容只在`display configuration candidate`中显示；使用`merge`可查看把当前
-待提交配置合并到运行配置后的完整预览。
+用 `display this` 查看当前视图已提交的配置。对象入口顶格显示，下级配置逐层缩进。在父视图可以看到已提交的子项，进入子视图后只显示该对象。以下是虚拟机在 NAT 策略的规则 10 视图中的实测回显。
+
+```text
+#
+rule 10
+ source address 192.168.10.0/24
+ source address 192.168.20.0/24
+ action snat pat interface
+#
+return
+```
+
+用 `display current-configuration` 查看运行配置，`display configuration candidate` 查看本会话未提交的修改，`display configuration candidate merge` 预览合并后的完整配置。
 
 (case-verification-01-cli-configuration)=
 ### 验证方法

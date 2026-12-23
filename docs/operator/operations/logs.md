@@ -23,6 +23,15 @@ nav_feature: true
 
 接口状态包括显式配置的 Vlanif、Vbdif、LoopBack 和 Tunnel。运行中新接口满足启用条件时显示一次 UP，随后显示关闭、依赖失效及恢复；启动初次读取状态不伪造一次故障恢复。内部派生接口不会作为用户接口通知。
 
+`IFNET/SPEED_CHANGE` 记录接口速率变化。物理口按实际链路速率记录，Eth-Trunk 按参与转发的成员口总带宽记录。首次读到速率或无法确定速率时，不报告速率变化。
+
+下例在虚拟机上执行 `display logbuffer | include SPEED_CHANGE`，最新记录在前。
+
+```text
+16:04:28.286+00:00 INFO IFNET/SPEED_CHANGE: Interface GE0/0/1 link speed changed from 1000 to 0 Mbps
+16:04:14.772+00:00 INFO IFNET/SPEED_CHANGE: Interface GE0/0/2 link speed changed from 0 to 1000 Mbps
+```
+
 NTP 首次校时可能使系统时间跳变。`WARN vpp CLOCK_SAMPLE_REJECTED` 表示本次频率校准样本被拒绝、继续使用原频率；`change_percent` 是样本偏差，不是 CPU 频率实际变化。偶发记录需结合校时事件判断，持续出现时应核对时钟来源与实际转发。
 
 <span id="examples"></span>
