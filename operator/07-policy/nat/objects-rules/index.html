@@ -3298,6 +3298,15 @@
 </table>
 <p>规则 ID 为 0–9998；9999 保留给隐式 no-nat。没有显式 priority 时按规则 ID 确定优先级，较小值先匹配。源和目的可匹配 IPv4 地址、端口、集合与 VPN；同一字段的直接值与集合引用是不同配置形式，不在一项中混合。</p>
 <p>端口条件与端口转换配合 TCP 或 UDP。动作引用的集合、地址池必须存在，删除对象前先解除规则和接口引用。</p>
+<p>可以先提交匹配条件，再配置动作。未配置动作的规则保留在配置中，暂不参与匹配。执行 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">action</span></code> 后，该规则也会停止生效。要让匹配的流量免于转换，须显式配置 <code class="docutils literal notranslate"><span class="pre">action</span> <span class="pre">no-nat</span></code>。</p>
+<p>下例为 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">nat-policy</span> <span class="pre">name</span> <span class="pre">To_CTC</span></code> 的实测结果。规则 10 已撤销动作，<code class="docutils literal notranslate"><span class="pre">STATE</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Action</span></code> 都显示 <code class="docutils literal notranslate"><span class="pre">--</span></code>。规则 20 仍执行免转换。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Rule ID               Description           STATE           Action
+-------------------------------------------------------------------------------
+10                    --                    --              --
+20                    --                    enable          no-nat
+-------------------------------------------------------------------------------
+</pre></div>
+</div>
 <p>完整对象配置可参照 <a class="reference internal" href="../cases/outbound-pat/"><span class="std std-doc">地址池 PAT 案例</span></a>。</p>
 </section>
 <section id="id3">

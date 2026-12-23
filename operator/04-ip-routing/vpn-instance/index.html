@@ -3276,6 +3276,7 @@
 <section id="section-operator-04-ip-routing-vpn-instance-2">
 <span id="id1"></span><h2>工作原理<a class="headerlink" href="#section-operator-04-ip-routing-vpn-instance-2" title="Link to this heading"></a></h2>
 <p>接口绑定到 VPN 后，直连路由进入该 VPN 的路由表。不同 VPN 可以使用重叠的地址。RD 和 RT 用于交换 VPN 路由。只在本机隔离三层业务时，先规划地址族和接口归属。</p>
+<p>系统启动时，Linux 将 IPv4 和 IPv6 的本机地址查询规则设为优先级 <code class="docutils literal notranslate"><span class="pre">32765</span></code>。数值更小的策略路由规则先匹配。创建或删除 VPN 实例不会改变这个顺序。</p>
 <p>在接口视图执行 <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">bind</span> <span class="pre">vpn</span> <span class="pre">BLUE</span></code>。首次绑定、切换 VPN 或解除绑定会清除该接口候选配置中的 IPv4 和 IPv6 地址、RA 设置、静态 IPv6 邻居，以及相关 DHCP 服务端和中继配置。与目标 VPN 不一致的 OSPF、OSPFv3 接口配置也会移除。DHCP 客户端配置保留，使用前缀委派时须复查上下游接口的 VPN。</p>
 <p>先绑定，再配置地址。修改管理口前准备独立控制台，并在同次提交中补齐地址和回程路由。父口与三层子接口分别绑定。</p>
 <p><span id="examples"></span></p>
@@ -3284,7 +3285,7 @@
 <span id="id2"></span><h2>配置与验证<a class="headerlink" href="#section-operator-04-ip-routing-vpn-instance-3" title="Link to this heading"></a></h2>
 <section id="section-operator-04-ip-routing-vpn-instance-4">
 <span id="id3"></span><h3>拓扑<a class="headerlink" href="#section-operator-04-ip-routing-vpn-instance-4" title="Link to this heading"></a></h3>
-<p><img alt="R1、R2 的设备互联" src="../../../_images/cases34.svg" /></p>
+<p><img alt="R1、R2 的设备互联" src="../../../_images/cases26.svg" /></p>
 </section>
 <section id="case-conditions-04-ip-routing-vpn-instance">
 <span id="id4"></span><h3>配置条件<a class="headerlink" href="#case-conditions-04-ip-routing-vpn-instance" title="Link to this heading"></a></h3>

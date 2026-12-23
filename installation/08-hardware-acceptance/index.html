@@ -3282,7 +3282,7 @@
 <h2>配置与验证<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <section id="id4">
 <h3>拓扑<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
-<p><img alt="管理终端或测试对端 → 部署设备 → 业务对端" src="../../_images/cases13.svg" /></p>
+<p><img alt="管理终端或测试对端 → 部署设备 → 业务对端" src="../../_images/cases6.svg" /></p>
 </section>
 <section id="case-conditions-installation-08-hardware-acceptance">
 <span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-installation-08-hardware-acceptance" title="Link to this heading"></a></h3>
@@ -3320,14 +3320,14 @@
 </tr>
 </tbody>
 </table>
-<p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span> <span class="pre">brief</span></code> 和 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interfaces</span> <span class="pre">topological</span></code> 核对接口状态及归属。</p>
+<p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span> <span class="pre">brief</span></code> 和 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interface</span> <span class="pre">topological</span></code> 核对接口状态及归属。</p>
 </section>
 <section id="case-verification-installation-08-hardware-acceptance">
 <span id="id7"></span><h3>验证方法<a class="headerlink" href="#case-verification-installation-08-hardware-acceptance" title="Link to this heading"></a></h3>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display version
 display startup
 display interface brief
-display dataplane interfaces topological
+display dataplane interface topological
 </pre></div>
 </div>
 <p>确认运行及启动镜像与计划安装的镜像一致。按接线核对接口、驱动归属和活动模式，再从业务对端交叉探测。</p>

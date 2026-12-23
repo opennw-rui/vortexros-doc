@@ -3331,6 +3331,18 @@ display ipv6 neighbors interface Vlanif10
 </pre></div>
 </div>
 <p>确认老化时间、容量和回收策略符合预期。静态列表应出现配置的 IPv6、MAC 与接口。使用实际流量核对转发。</p>
+<p>在 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ipv6</span> <span class="pre">neighbors</span></code> 中，Linux 管理的动态邻居的 <code class="docutils literal notranslate"><span class="pre">Age</span></code> 表示距上次更新的时间。<code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">s</span></code> 表示刚更新，无法获取时显示 <code class="docutils literal notranslate"><span class="pre">Unknown</span></code>。静态邻居的年龄显示 <code class="docutils literal notranslate"><span class="pre">-</span></code>。<code class="docutils literal notranslate"><span class="pre">Is</span> <span class="pre">Router</span></code> 的 <code class="docutils literal notranslate"><span class="pre">Yes</span></code> 和 <code class="docutils literal notranslate"><span class="pre">No</span></code> 表示邻居是否带有路由器标志，<code class="docutils literal notranslate"><span class="pre">-</span></code> 表示无法确定。仅由 VPP 维护的邻居沿用其报告的年龄。</p>
+<p>以下为虚拟机上 Vlanif20 的动态邻居节选。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-------------------------------------------------------------------------------
+IPv6 Address : 2001:db8:20::2                           VPN-Instance : default
+Link-layer   : d6d1-242f-5f41                           Interface    : Vlanif20
+Type         : Dynamic                                  State        : Delay
+Age          : 0 s                                      Is Router    : No
+VLAN         : 20                                       CEVLAN       : -
+Secure FLAG  : -
+-------------------------------------------------------------------------------
+</pre></div>
+</div>
 <p><span id="observed"></span></p>
 </section>
 <section id="result-operator-03-interfaces-l2-ipv6-neighbor-discovery">

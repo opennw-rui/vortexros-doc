@@ -3274,7 +3274,7 @@
 <h1>桥域静态 ARP 与超时撤销<a class="headerlink" href="#arp" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="桥域静态 ARP 与超时撤销的设备互联" src="../../../../../_images/example-226.svg" /></p>
+<p><img alt="桥域静态 ARP 与超时撤销的设备互联" src="../../../../../_images/example-22.svg" /></p>
 <p>R1 的 GE0/0/1 连接终端 A，GE0/0/2 连接终端 B 或服务器。先按<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活步骤</span></a>准备 R1 的端口。将两台 Linux 终端命令中的 <code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code> 换成各自的网卡名。</p>
 </section>
 <section id="id2">
@@ -3315,6 +3315,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>
 </section>
 <section id="display">
 <h2>Display实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
+<p>本例保留旧版接口详情。当前版本只在物理口显示 <code class="docutils literal notranslate"><span class="pre">Flow</span> <span class="pre">steering</span></code>。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display arp static
 ARP Entry Types: D - Dynamic, S - Static, I - Interface, RD - Redirect
 AGE: Time since last update VLAN: VLAN or Bridge Domain

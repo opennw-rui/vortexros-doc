@@ -3282,7 +3282,7 @@
 <span id="id3"></span><h2>配置与验证<a class="headerlink" href="#section-installation-06-first-start-3" title="Link to this heading"></a></h2>
 <section id="section-installation-06-first-start-4">
 <span id="id4"></span><h3>拓扑<a class="headerlink" href="#section-installation-06-first-start-4" title="Link to this heading"></a></h3>
-<p><img alt="本地 Console → 已安装设备的管理接口 → 远端网关和终端" src="../../_images/cases12.svg" /></p>
+<p><img alt="本地 Console → 已安装设备的管理接口 → 远端网关和终端" src="../../_images/cases5.svg" /></p>
 </section>
 <section id="case-conditions-installation-06-first-start">
 <span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-installation-06-first-start" title="Link to this heading"></a></h3>
@@ -3298,7 +3298,7 @@
 </section>
 <section id="section-installation-06-first-start-5">
 <span id="id6"></span><h3>配置步骤<a class="headerlink" href="#section-installation-06-first-start-5" title="Link to this heading"></a></h3>
-<p>先从映射表中找到管理网线连接的端口。如果安装时跳过了网卡分配，先用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interfaces</span> <span class="pre">topological</span></code> 查找网卡，再按<a class="reference internal" href="../05-vpp-startup/"><span class="std std-doc">配置和激活数据面</span></a>完成端口分配。本例使用 GE0/0/1 连接管理网络，网关为 192.0.2.1。请替换为实际接口、地址和网关。从 Console 进入系统视图并录入下列配置，最后提交。</p>
+<p>先从映射表中找到管理网线连接的端口。如果安装时跳过了网卡分配，先用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interface</span> <span class="pre">topological</span></code> 查找网卡，再按<a class="reference internal" href="../05-vpp-startup/"><span class="std std-doc">配置和激活数据面</span></a>完成端口分配。本例使用 GE0/0/1 连接管理网络，网关为 192.0.2.1。请替换为实际接口、地址和网关。从 Console 进入系统视图并录入下列配置，最后提交。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface GE0/0/1
  ip address 192.0.2.2 255.255.255.0
 #

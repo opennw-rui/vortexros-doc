@@ -3274,7 +3274,7 @@
 <h1>灵活 QinQ 二层接入与不匹配流量<a class="headerlink" href="#qinq" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="终端 A、R1 和终端 B 的设备互联" src="../../../../../_images/example-36.svg" /></p>
+<p><img alt="终端 A、R1 和终端 B 的设备互联" src="../../../../../_images/example-3.svg" /></p>
 <p>终端 A 接 R1 GE0/0/1，终端 B 接 R1 GE0/0/2。R1 的两个业务口均由 VPP 管理；两端使用支持 802.1Q 的 Linux 网卡，下文均记为 <code class="docutils literal notranslate"><span class="pre">Ethernet0</span></code>。对照标签层次创建终端子接口，不要把 R1 的业务子接口号当作线上标签的唯一依据。</p>
 <p>GE0/0/1.200按外层200、内层20–29匹配，rewrite pop none保留原标签。GE0/0/2作为BD20的普通成员承接原双标签帧，终端B按同样标签收发。内层30不应进入该子接口。</p>
 </section>
@@ -3328,6 +3328,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </spa
 </section>
 <section id="display">
 <h2>Display 实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
+<p>本例保留旧版接口详情。当前版本只在物理口显示 <code class="docutils literal notranslate"><span class="pre">Flow</span> <span class="pre">steering</span></code>。</p>
 <div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display interface GE0/0/1.200
 </pre></div>
 </div>

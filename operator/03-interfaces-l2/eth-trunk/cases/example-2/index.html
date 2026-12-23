@@ -3274,7 +3274,7 @@
 <h1>两台设备双链路 LACP<a class="headerlink" href="#lacp" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="R1 与 R2 的设备互联" src="../../../../../_images/example-228.svg" /></p>
+<p><img alt="R1 与 R2 的设备互联" src="../../../../../_images/example-24.svg" /></p>
 <p>两端 GE0/0/1 对接 GE0/0/1，GE0/0/2 对接 GE0/0/2。成员上不配置独立地址，两个口加入同一聚合。已完成<a class="reference internal" href="../../../../../installation/05-vpp-startup/"><span class="std std-doc">数据面激活</span></a>，两端使用独立 Console 管理；不要把正在使用的管理接口加入本例聚合或桥域。</p>
 </section>
 <section id="id2">
@@ -3305,6 +3305,7 @@ return
 </section>
 <section id="display">
 <h2>Display 与业务实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
+<p>本页的接口简表保留旧版图例。当前版本仍按 <code class="docutils literal notranslate"><span class="pre">MaxSize</span></code> 列查看最大帧长或 IP MTU。</p>
 <p>检查 <code class="docutils literal notranslate"><span class="pre">Eth-Trunk10</span></code> 下的两个成员，再用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">eth-trunk</span> <span class="pre">10</span></code> 确认它们均为 <code class="docutils literal notranslate"><span class="pre">Selected</span></code>。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; ping -c 3 192.0.2.2

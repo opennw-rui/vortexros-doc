@@ -3302,6 +3302,7 @@
 </tr>
 </tbody>
 </table>
+<p>可以分步配置编号规则。只提交合法的匹配条件时，规则可以保存，暂不参与匹配和统计。补上动作并提交后，规则按原编号生效。撤销动作后，匹配条件仍保留。请核对其余规则和链的默认动作，避免阻断管理连接。</p>
 <p>双栈管理 SSH 的完整配置与查询入口保留在 <a class="reference internal" href="../"><span class="std std-doc">专题概览</span></a>，三端组网与真实回显见 <a class="reference internal" href="../cases/dual-stack-input/"><span class="std std-doc">本机访问控制案例</span></a>。</p>
 <p>配置显示时，链级的 <code class="docutils literal notranslate"><span class="pre">default-action</span> <span class="pre">drop</span></code>、<code class="docutils literal notranslate"><span class="pre">default-action</span> <span class="pre">conntrack</span> <span class="pre">permit</span></code> 位于该链的编号规则之前。配置排版不改变报文匹配顺序：连接状态放行在编号规则前执行，普通默认动作在所有规则未命中时生效。</p>
 </section>

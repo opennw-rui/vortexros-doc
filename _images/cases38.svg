@@ -1,39 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 160" role="img" aria-labelledby="label">
-<title id="label">SW1 与 SW2 通过 Trunk 承载 VLAN 100 和 200</title>
-<style>text{font:14px Arial,'Microsoft YaHei',sans-serif;fill:#2d2d2d}.name{font-size:16px;font-weight:700}.port{font:13px Consolas,monospace;fill:#484848}.note{font-size:13px;fill:#565656}.device{fill:#f2f2f2;stroke:#595959;stroke-width:2}.symbol,.wire{fill:none;stroke:#626262;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}</style>
-<rect x="1" y="1" width="938" height="158" rx="12" fill="#fdfdfd" stroke="#d9d9d9"/>
-<path class="wire" d="M130 64H316.66666666666663"/>
-<text class="note" x="223.33333333333331" y="54" text-anchor="middle">Access · VLAN 100</text>
-<text class="port" x="311.66666666666663" y="85" text-anchor="end">GE0/0/3</text>
-<path class="wire" d="M376.66666666666663 64H563.3333333333333"/>
-<text class="note" x="469.99999999999994" y="54" text-anchor="middle">Trunk · VLAN 100 / 200</text>
-<text class="port" x="381.66666666666663" y="85">GE0/0/2</text>
-<text class="port" x="558.3333333333333" y="85" text-anchor="end">GE0/0/2</text>
-<path class="wire" d="M623.3333333333333 64H810"/>
-<text class="note" x="716.6666666666666" y="54" text-anchor="middle">Access · VLAN 100</text>
-<text class="port" x="628.3333333333333" y="85">GE0/0/3</text>
-<g transform="translate(100 64)">
-<rect class="device" x="-29" y="-17" width="58" height="34" rx="5" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="terminal" aria-hidden="true" transform="translate(-14.45 -14.45) scale(1.4450)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><rect style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" x="3" y="3" width="14" height="11" rx="2"/><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M10 14v3m-4 0h8"/></g>
-
-</g>
-<text class="name" x="100" y="115" text-anchor="middle">终端 A</text>
-<text class="note" x="100" y="137" text-anchor="middle">192.0.2.11/24</text>
-<g transform="translate(346.66666666666663 64)">
-<rect class="device" x="-29" y="-17" width="58" height="34" rx="5" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="switch" aria-hidden="true" transform="translate(-14.45 -14.45) scale(1.4450)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><rect style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" x="2" y="5" width="16" height="10" rx="2"/><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M5 9h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1"/></g>
-
-</g>
-<text class="name" x="346.66666666666663" y="115" text-anchor="middle">SW1</text>
-<text class="note" x="346.66666666666663" y="137" text-anchor="middle">VortexROS</text>
-<g transform="translate(593.3333333333333 64)">
-<rect class="device" x="-29" y="-17" width="58" height="34" rx="5" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="switch" aria-hidden="true" transform="translate(-14.45 -14.45) scale(1.4450)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><rect style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" x="2" y="5" width="16" height="10" rx="2"/><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M5 9h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1"/></g>
-
-</g>
-<text class="name" x="593.3333333333333" y="115" text-anchor="middle">SW2</text>
-<text class="note" x="593.3333333333333" y="137" text-anchor="middle">VortexROS</text>
-<g transform="translate(840 64)">
-<rect class="device" x="-29" y="-17" width="58" height="34" rx="5" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="terminal" aria-hidden="true" transform="translate(-14.45 -14.45) scale(1.4450)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><rect style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" x="3" y="3" width="14" height="11" rx="2"/><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M10 14v3m-4 0h8"/></g>
-
-</g>
-<text class="name" x="840" y="115" text-anchor="middle">终端 B</text>
-<text class="note" x="840" y="137" text-anchor="middle">192.0.2.12/24</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 220" role="img" aria-labelledby="label">
+<title id="label">PE1、PE2 的设备互联</title>
+<style>text{font:14px Arial,'Microsoft YaHei','PingFang SC',sans-serif;fill:#2d2d2d}.name{font-size:17px;font-weight:700}.port{font:13px Consolas,monospace;fill:#484848}.note{font-size:13px;fill:#565656}.device{fill:#f2f2f2;stroke:#595959;stroke-width:2}.symbol{fill:none;stroke:#595959;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.wire{fill:none;stroke:#626262;stroke-width:2}.logical{stroke:#696969;stroke-dasharray:7 5}</style>
+<rect x="1" y="1" width="838" height="218" rx="12" fill="#fdfdfd" stroke="#d9d9d9"/>
+<path class="wire" d="M147 106 L693 106"/>
+<text x="420" y="97" text-anchor="middle" class="note">192.0.2.0/30 · IPv4 MPLS 核心</text>
+<text x="155" y="125" text-anchor="start" class="port">GE0/0/1</text>
+<text x="685" y="125" text-anchor="end" class="port">GE0/0/1</text>
+<path class="wire logical" d="M120 84 V48 H720 V84"/>
+<text x="420" y="39" text-anchor="middle" class="note">6PE · 全局 IPv6 标签路由</text>
+<g transform="translate(120 106)"><ellipse class="device" cx="0" cy="0" rx="32" ry="21" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(-17.00 -17.00) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g></g>
+<text x="120" y="147" text-anchor="middle" class="name">PE1</text>
+<text x="120" y="167" text-anchor="middle" class="note">198.51.100.1/32</text>
+<text x="120" y="184" text-anchor="middle" class="note">2001:db8:1::1/128</text>
+<g transform="translate(720 106)"><ellipse class="device" cx="0" cy="0" rx="32" ry="21" style="fill:#fff;stroke:#232323"/><g class="device-icon" data-role="router" aria-hidden="true" transform="translate(-17.00 -17.00) scale(1.7000)" style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65"><path style="fill:none;stroke:#232323;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65" d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3"/></g></g>
+<text x="720" y="147" text-anchor="middle" class="name">PE2</text>
+<text x="720" y="167" text-anchor="middle" class="note">198.51.100.2/32</text>
+<text x="720" y="184" text-anchor="middle" class="note">2001:db8:2::1/128</text>
 </svg>

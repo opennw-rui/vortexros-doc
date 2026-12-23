@@ -3282,12 +3282,12 @@
 <span id="id3"></span><h2>配置与验证<a class="headerlink" href="#section-installation-05-vpp-startup-3" title="Link to this heading"></a></h2>
 <section id="section-installation-05-vpp-startup-4">
 <span id="id4"></span><h3>操作流程<a class="headerlink" href="#section-installation-05-vpp-startup-4" title="Link to this heading"></a></h3>
-<p><img alt="设备 PCI 网口 → 配置并激活数据面 → 接口拓扑与转发" src="../../_images/cases11.svg" /></p>
+<p><img alt="设备 PCI 网口 → 配置并激活数据面 → 接口拓扑与转发" src="../../_images/cases4.svg" /></p>
 </section>
 <section id="case-conditions-installation-05-vpp-startup">
 <span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-installation-05-vpp-startup" title="Link to this heading"></a></h3>
 <p>从独立控制台核对 PCI 地址、当前驱动、IOMMU 分组和管理链路。将管理口切换为 DPDK 会中断远程登录。</p>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dataplane interfaces topological
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dataplane interface topological
 display dataplane interface mapping
 display dataplane cpu topological
 display dataplane memory
@@ -3320,13 +3320,22 @@ reboot
 </section>
 <section id="case-verification-installation-05-vpp-startup">
 <span id="id7"></span><h3>验证方法<a class="headerlink" href="#case-verification-installation-05-vpp-startup" title="Link to this heading"></a></h3>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dataplane interfaces topological
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dataplane interface topological
 display dataplane interface mapping
 display interface brief
 display interface hardware offload GE0/0/1
 </pre></div>
 </div>
 <p>核对目标 PCI 设备的 <code class="docutils literal notranslate"><span class="pre">Desired</span></code>、<code class="docutils literal notranslate"><span class="pre">Active</span></code>、<code class="docutils literal notranslate"><span class="pre">Driver</span></code> 和队列数。<code class="docutils literal notranslate"><span class="pre">Desired</span></code> 仅表示配置目标。改回 Linux 后，检查实际网卡名、管理地址和回程路由。用对端双向发包确认业务恢复。</p>
+<p>下例是虚拟机上 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interface</span> <span class="pre">topological</span></code> 的回显。第一块网卡由 DPDK 接管，驱动为 <code class="docutils literal notranslate"><span class="pre">uio_pci_generic</span></code>。其余三块使用 Linux 的 <code class="docutils literal notranslate"><span class="pre">virtio-pci</span></code> 驱动。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Dataplane interfaces
+  PCI            Interface       NUMA     Group    Desired    Active       Driver           RX queues  PHY mode
+  0000:00:10.0   GE0/0/1         0(sole)  -        dpdk       DPDK         uio_pci_generic  1/1        -
+  0000:00:11.0   GE0/0/2         0(sole)  -        kernel     Kernel       virtio-pci       -          -
+  0000:00:12.0   GE0/0/3         0(sole)  -        kernel     Kernel       virtio-pci       -          -
+  0000:00:13.0   GE0/0/4         0(sole)  -        kernel     Kernel       virtio-pci       -          -
+</pre></div>
+</div>
 <p><a class="reference internal" href="../../operator/interfaces/"><span class="std std-doc">接口</span></a> · <a class="reference internal" href="../../operator/layer2-switching/"><span class="std std-doc">二层交换</span></a></p>
 <p><a class="reference internal" href="cases/queue-reset-recovery/"><span class="std std-doc">调整 DPDK 描述符并检查双向转发</span></a>提供双栈设备拓扑、三台设备的网络配置及实际回显。</p>
 <p><span id="observed"></span></p>

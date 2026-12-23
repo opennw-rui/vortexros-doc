@@ -3453,7 +3453,7 @@
 <span id="id4"></span><h2>配置与验证<a class="headerlink" href="#section-operator-05-dynamic-routing-route-policy-3" title="Link to this heading"></a></h2>
 <section id="section-operator-05-dynamic-routing-route-policy-4">
 <span id="id5"></span><h3>操作流程<a class="headerlink" href="#section-operator-05-dynamic-routing-route-policy-4" title="Link to this heading"></a></h3>
-<p><img alt="R1、R2、R3 的设备互联" src="../../../_images/cases28.svg" /></p>
+<p><img alt="R1、R2、R3 的设备互联" src="../../../_images/cases27.svg" /></p>
 </section>
 <section id="case-conditions-05-dynamic-routing-route-policy">
 <span id="id6"></span><h3>配置条件<a class="headerlink" href="#case-conditions-05-dynamic-routing-route-policy" title="Link to this heading"></a></h3>
@@ -3468,7 +3468,17 @@ route-policy RP-IN permit node 10
  apply local-preference 200
 </pre></div>
 </div>
-<p>配置完成后，输入 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">ip</span> <span class="pre">ip-prefix</span> <span class="pre">?</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">route-policy</span> <span class="pre">?</span></code> 或在协议中输入 <code class="docutils literal notranslate"><span class="pre">route-policy</span> <span class="pre">?</span></code>，会同时显示参数说明和已经存在的对象名称。</p>
+<p>在 BGP、OSPF 或 OSPFv3 中引用路由策略时，<code class="docutils literal notranslate"><span class="pre">route-policy</span> <span class="pre">?</span></code> 和 Tab 提示本会话候选配置中的策略名。查询已提交的策略配置时，使用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">current-configuration</span> <span class="pre">configuration</span> <span class="pre">route-policy</span> <span class="pre">NAME</span></code>。尚未提交的增删不会改变查询结果。</p>
+<p>以下为 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">current-configuration</span> <span class="pre">configuration</span> <span class="pre">route-policy</span> <span class="pre">import-direct</span></code> 的实测回显。加上 <code class="docutils literal notranslate"><span class="pre">|</span> <span class="pre">include</span> <span class="pre">node</span></code> 可只看这个策略的节点行。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#
+route-policy import-direct permit node 10
+ if-match ip-prefix import-direct
+#
+route-policy import-direct deny node 100
+#
+return
+</pre></div>
+</div>
 <p>命令关键字不区分大小写；用户定义的对象名按输入原样保存并区分大小写。例如<code class="docutils literal notranslate"><span class="pre">RP-IN</span></code>和<code class="docutils literal notranslate"><span class="pre">rp-in</span></code>是两个不同策略，引用时必须使用定义时的大小写。同一个route-policy节点只能有一个IPv4前缀列表条件和一个IPv6前缀列表条件；再次输入同地址族的<code class="docutils literal notranslate"><span class="pre">if-match</span></code>会替换原条件。需要匹配多个前缀时，应在同一个前缀列表中增加多条规则，或者使用不同的策略节点。</p>
 <p>IPv6前缀列表和策略条件使用独立命令：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ip ipv6-prefix V6-IN index 10 permit 2001:db8:: 32 greater-equal 48 less-equal 64

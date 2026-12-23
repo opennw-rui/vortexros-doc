@@ -3284,7 +3284,7 @@
 <span id="id3"></span><h2>配置与验证<a class="headerlink" href="#section-operator-03-interfaces-l2-physical-interfaces-3" title="Link to this heading"></a></h2>
 <section id="section-operator-03-interfaces-l2-physical-interfaces-4">
 <span id="id4"></span><h3>拓扑<a class="headerlink" href="#section-operator-03-interfaces-l2-physical-interfaces-4" title="Link to this heading"></a></h3>
-<p><img alt="R1、R2 的设备互联" src="../../../_images/cases36.svg" /></p>
+<p><img alt="R1、R2 的设备互联" src="../../../_images/cases19.svg" /></p>
 </section>
 <section id="case-conditions-03-interfaces-l2-physical-interfaces">
 <span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-03-interfaces-l2-physical-interfaces" title="Link to this heading"></a></h3>
@@ -3325,7 +3325,7 @@ display interface GE0/0/2
 display interface hardware offload GE0/0/2
 </pre></div>
 </div>
-<p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interfaces</span> <span class="pre">topological</span></code> 核对网卡和驱动。仅出现在硬件清单中的网卡不一定已纳入设备配置。切换步骤见<a class="reference internal" href="../../../installation/05-vpp-startup/"><span class="std std-doc">配置和激活数据面</span></a>。</p>
+<p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interface</span> <span class="pre">topological</span></code> 核对网卡和驱动。仅出现在硬件清单中的网卡不一定已纳入设备配置。切换步骤见<a class="reference internal" href="../../../installation/05-vpp-startup/"><span class="std std-doc">配置和激活数据面</span></a>。</p>
 <p>执行 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span> <span class="pre">brief</span></code>，按接口名找到要检查的端口。</p>
 <table class="docutils align-default">
 <thead>
@@ -3352,7 +3352,15 @@ display interface hardware offload GE0/0/2
 <p>物理口可用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">hardware</span> <span class="pre">offload</span></code> 关闭指定卸载项，用 <code class="docutils literal notranslate"><span class="pre">hardware</span> <span class="pre">offload</span></code> 恢复按能力启用。<code class="docutils literal notranslate"><span class="pre">gso</span></code> 控制软件分段，<code class="docutils literal notranslate"><span class="pre">tso</span></code> 控制 TCP 硬件分段。关闭 <code class="docutils literal notranslate"><span class="pre">rx-checksum</span></code> 或 <code class="docutils literal notranslate"><span class="pre">tx-checksum</span></code> 前须先关闭 TSO，也可在同一条命令中关闭。恢复时先恢复两项校验和卸载。<code class="docutils literal notranslate"><span class="pre">multi-segs</span></code> 用于多段报文。用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span> <span class="pre">hardware</span> <span class="pre">offload</span></code> 分别核对能力、配置和活动状态。</p>
 <p>IPv6 简表每个接口先列物理状态、协议状态和 VPN，随后逐行列出 IPv6 地址和前缀长度。接口之间空一行，保留表头。链路本地地址到接口详情中查看。<code class="docutils literal notranslate"><span class="pre">Unassigned</span></code> 表示没有 IPv6 地址，<code class="docutils literal notranslate"><span class="pre">Unavailable</span></code> 表示暂时无法读取地址，接口恢复后可重新查询。通过 <code class="docutils literal notranslate"><span class="pre">|</span> <span class="pre">section</span></code> 匹配任何一个 IPv6 地址时，同接口的其他地址也会显示。详见 <a class="reference internal" href="../../04-ip-routing/ip-addresses/"><span class="std std-doc">IP 地址查询</span></a>。</p>
 <p>本例中，两端 GE0/0/2 的 <code class="docutils literal notranslate"><span class="pre">PHY</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Proto</span></code> 应均为 <code class="docutils literal notranslate"><span class="pre">up</span></code>，<code class="docutils literal notranslate"><span class="pre">MaxSize</span></code> 应为 <code class="docutils literal notranslate"><span class="pre">9000</span></code>。若调整了卸载项，再核对 R1 的活动卸载状态。最后从对端发包验证双向连通性。</p>
-<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span></code> 显示最近一次链路上线和下线的时间。没有历史记录时显示 <code class="docutils literal notranslate"><span class="pre">-</span></code>。修改时区只改变时间的显示方式。</p>
+<p>物理口的 <code class="docutils literal notranslate"><span class="pre">Last</span> <span class="pre">physical</span> <span class="pre">up</span> <span class="pre">time</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Last</span> <span class="pre">physical</span> <span class="pre">down</span> <span class="pre">time</span></code> 分别记录最近一次上线和下线时间。首次观测时只登记当时的状态，另一项显示 <code class="docutils literal notranslate"><span class="pre">-</span></code>。修改时区只改变时间的显示方式。</p>
+<p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span></code> 逐行列出 IPv6 地址和前缀长度，链路本地地址单列为 <code class="docutils literal notranslate"><span class="pre">IPv6</span> <span class="pre">Link-local</span> <span class="pre">Address</span></code>。<code class="docutils literal notranslate"><span class="pre">Sub</span></code> 只标记附加的 IPv4 地址。以下是虚拟机上 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span> <span class="pre">GE0/0/1</span></code> 的地址节选。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Internet Address is 192.0.2.1/24
+Internet Address is 198.51.1.1/24 Sub
+IPv6 Address is 2001:db8:1::1/64
+IPv6 Address is fd00:1::1/64
+IPv6 Link-local Address is fe80::5054:ff:fe42:1000/64
+</pre></div>
+</div>
 <p>在物理口或 Eth-Trunk 视图执行 <code class="docutils literal notranslate"><span class="pre">log-threshold</span> <span class="pre">input-rate</span> <span class="pre">90</span> <span class="pre">resume-rate</span> <span class="pre">80</span></code>，将入方向告警和恢复阈值设为 90% 和 80%。出方向使用 <code class="docutils literal notranslate"><span class="pre">output-rate</span></code>。恢复阈值必须低于告警阈值。用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">log-threshold</span> <span class="pre">input-rate</span></code> 或 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">log-threshold</span> <span class="pre">output-rate</span></code> 恢复默认值 80% 和 75%。</p>
 </section>
 <section id="id8">
@@ -3373,26 +3381,75 @@ display interface hardware offload GE0/0/2
 </section>
 <section id="section-operator-03-interfaces-l2-physical-interfaces-6">
 <span id="id9"></span><h3>接口简表实测回显<a class="headerlink" href="#section-operator-03-interfaces-l2-physical-interfaces-6" title="Link to this heading"></a></h3>
-<p>以下回显来自 QEMU 虚拟机，端口和 MTU 与上面的配置示例不同。四个物理口和一个三层子接口的 <code class="docutils literal notranslate"><span class="pre">MaxSize</span></code> 均为 <code class="docutils literal notranslate"><span class="pre">1500</span></code>。物理口的收发错误计数为 <code class="docutils literal notranslate"><span class="pre">0</span></code>，子接口的这两项显示 <code class="docutils literal notranslate"><span class="pre">-</span></code>。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface brief
-PHY: Physical
+<p>以下是虚拟机上 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span> <span class="pre">brief</span></code> 的实测回显。前两个接口正常，后两个接口已手动关闭。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>PHY: Physical
 *down: administratively down
 ^down: standby down
 (s): spoofing
-InUti, OutUti: 300-second average bandwidth utilization
-MaxSize: L2 maximum frame length or L3 IP MTU, in bytes
--: unavailable or not applicable
 
 Interface               PHY    Proto   InUti  OutUti  InErrors  OutErrors  MaxSize
-2.5GE0/0/1              up     up          -       -         0          0     1500
-2.5GE0/0/2              up     up          -       -         0          0     1500
-2.5GE0/0/3              up     up          -       -         0          0     1500
-2.5GE0/0/4              up     up          -       -         0          0     1500
-2.5GE0/0/4.123          up     up          -       -         -          -     1500
+GE0/0/1                 up     up          -       -         0          0     1500
+GE0/0/2                 up     up          -       -         0          0     1500
+GE0/0/3                 *down  down        -       -         0          0     1500
+GE0/0/4                 *down  down        -       -         0          0     1500
 </pre></div>
 </div>
-<p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interface</span> <span class="pre">mapping</span></code> 查看 <code class="docutils literal notranslate"><span class="pre">Backend</span></code>，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interfaces</span> <span class="pre">topological</span></code> 核对 <code class="docutils literal notranslate"><span class="pre">Active</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Driver</span></code>。</p>
-<p>以下节选显示同一台虚拟机上 <code class="docutils literal notranslate"><span class="pre">2.5GE0/0/1</span></code> 的卸载能力。<code class="docutils literal notranslate"><span class="pre">Supported</span></code> 表示是否支持，<code class="docutils literal notranslate"><span class="pre">Control</span></code> 表示控制方式，<code class="docutils literal notranslate"><span class="pre">Active</span></code> 表示当前是否启用。例如，<code class="docutils literal notranslate"><span class="pre">RX</span> <span class="pre">TCP</span> <span class="pre">LRO</span></code> 的 <code class="docutils literal notranslate"><span class="pre">Control</span></code> 为 <code class="docutils literal notranslate"><span class="pre">prohibited</span></code>，<code class="docutils literal notranslate"><span class="pre">Active</span></code> 为 <code class="docutils literal notranslate"><span class="pre">no</span></code>。</p>
+<p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interface</span></code> 查看端口的配置和实际状态，加 <code class="docutils literal notranslate"><span class="pre">topological</span></code> 还可查看未纳入数据面管理的 Linux PCI 网卡，加 <code class="docutils literal notranslate"><span class="pre">mapping</span></code> 查看名称和归属。以下是同一台虚拟机的映射表。GE0/0/1 由 VPP 接管，对应的 Linux 接口为 eth1。其余三个端口由 Linux 管理。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>------------------------------------------------------------------------------
+NOS Interface      VPP Interface     Linux Interface   PCI Address     Backend
+------------------------------------------------------------------------------
+GE0/0/1            GE0/0/1           eth1              0000:00:10.0    VPP
+GE0/0/2            -                 enp0s17           0000:00:11.0    Kernel
+GE0/0/3            -                 enp0s18           0000:00:12.0    Kernel
+GE0/0/4            -                 enp0s19           0000:00:13.0    Kernel
+------------------------------------------------------------------------------
+</pre></div>
+</div>
+<p>在另一组二层配置中，GE0/0/1 的简表 <code class="docutils literal notranslate"><span class="pre">MaxSize</span></code> 为 <code class="docutils literal notranslate"><span class="pre">9728</span></code>。<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span> <span class="pre">GE0/0/1</span></code> 将最大帧长和二层载荷 MTU 分开显示，单位为字节。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Switch Port, Link-type : access(configured),
+PVID :    1, TPID : 8100(Hex)
+The Maximum Frame Length is 9728 bytes
+L2 Payload MTU : 9706 bytes
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h3>物理口收发统计<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>下面是另一台虚拟机上 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">interface</span> <span class="pre">GE0/0/1</span></code> 的实测节选。当前采样没有流量，最近 300 秒仍有流量。统计窗口未满时，300 秒平均速率显示 <code class="docutils literal notranslate"><span class="pre">-</span></code>。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Current input rate 0 bits/sec, 0 packets/sec
+Current output rate 0 bits/sec, 0 packets/sec
+Last 300 seconds input rate 1561 bits/sec, 2 packets/sec
+Last 300 seconds output rate 1555 bits/sec, 2 packets/sec
+
+Input:  652 packets, 62908 bytes
+  Unicast:                        -,  Multicast:                      -
+  Broadcast:                      -,  Total Error:                    0
+  CRC:                            -
+  RX queue discards:              0
+  RX buffer allocation failures:  0
+
+Output: 656 packets, 63672 bytes
+  Unicast:                        -,  Multicast:                      -
+  Broadcast:                      -,  Total Error:                    0
+
+    Input bandwidth utilization threshold : 80.00%
+    Output bandwidth utilization threshold: 80.00%
+    Input bandwidth utilization           : 0.00%
+    Output bandwidth utilization          : 0.00%
+
+Dataplane statistics:
+  Detailed counters     : disabled
+  Flow steering         : disabled
+  Punted packets        : 0
+  Receive errors        : 0
+  Transmit errors       : 0
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Total</span> <span class="pre">Error</span></code>、<code class="docutils literal notranslate"><span class="pre">CRC</span></code>、接收队列丢包和缓冲区分配失败分别统计。末尾的 <code class="docutils literal notranslate"><span class="pre">Receive</span> <span class="pre">errors</span></code>、<code class="docutils literal notranslate"><span class="pre">Transmit</span> <span class="pre">errors</span></code> 是数据面处理错误。<code class="docutils literal notranslate"><span class="pre">Flow</span> <span class="pre">steering</span></code> 只在物理口的数据面统计中显示。</p>
+</section>
+<section id="id11">
+<h3>硬件卸载状态<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>以下节选显示虚拟机上 <code class="docutils literal notranslate"><span class="pre">2.5GE0/0/1</span></code> 的卸载能力。<code class="docutils literal notranslate"><span class="pre">Supported</span></code> 表示是否支持，<code class="docutils literal notranslate"><span class="pre">Control</span></code> 表示控制方式，<code class="docutils literal notranslate"><span class="pre">Active</span></code> 表示当前是否启用。例如，<code class="docutils literal notranslate"><span class="pre">RX</span> <span class="pre">TCP</span> <span class="pre">LRO</span></code> 的 <code class="docutils literal notranslate"><span class="pre">Control</span></code> 为 <code class="docutils literal notranslate"><span class="pre">prohibited</span></code>，<code class="docutils literal notranslate"><span class="pre">Active</span></code> 为 <code class="docutils literal notranslate"><span class="pre">no</span></code>。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface hardware offload
 Interface: 2.5GE0/0/1
 
@@ -3417,7 +3474,7 @@ Software GSO            yes         online        yes
 </section>
 </section>
 <section id="physical-link-mode">
-<span id="id10"></span><h2>速率、双工和自协商<a class="headerlink" href="#physical-link-mode" title="Link to this heading"></a></h2>
+<span id="id12"></span><h2>速率、双工和自协商<a class="headerlink" href="#physical-link-mode" title="Link to this heading"></a></h2>
 <p>接口视图下使用 <code class="docutils literal notranslate"><span class="pre">speed</span></code>、<code class="docutils literal notranslate"><span class="pre">duplex</span></code> 和 <code class="docutils literal notranslate"><span class="pre">negotiation</span> <span class="pre">auto</span></code> 配置链路模式。先用各命令的 <code class="docutils literal notranslate"><span class="pre">?</span></code> 查看选项，再根据两端网卡与驱动能力选择参数。关闭自协商时，同时指定速率和双工。下面以支持固定 10 Gbit/s 全双工的链路为例，两端设置相同的速率和双工。</p>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>interface 10GE0/0/1
  speed 10000
@@ -3441,7 +3498,7 @@ return
 </tr>
 <tr class="row-odd"><td><p>DPDK</p></td>
 <td><p>执行 <code class="docutils literal notranslate"><span class="pre">commit</span></code> 和 <code class="docutils literal notranslate"><span class="pre">save</span></code>，在维护窗口重启设备。重启期间转发中断</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interfaces</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interface</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -3475,7 +3532,7 @@ return
 </table>
 <section id="phy">
 <h3>PHY 失配告警<a class="headerlink" href="#phy" title="Link to this heading"></a></h3>
-<p>在使用 DPDK 的双 Virtio 口设备上，GE0/0/1 配置关闭自协商，接通后设备仍报告开启。GE0/0/2 则读回一致。下面是该场景的实际回显。</p>
+<p>在使用 DPDK 的双 Virtio 口设备上，GE0/0/1 配置关闭自协商，接通后设备仍报告开启。GE0/0/2 则读回一致。以下为旧版实测回显。当前命令为 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interface</span></code>。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display dataplane interfaces
 Dataplane interfaces
   PCI            Interface       NUMA     Group    Desired    Active       Driver           RX queues  PHY mode
@@ -3492,9 +3549,9 @@ Dataplane interfaces
 </section>
 </section>
 <section id="section-operator-03-interfaces-l2-physical-interfaces-7">
-<span id="id11"></span><h2>注意事项<a class="headerlink" href="#section-operator-03-interfaces-l2-physical-interfaces-7" title="Link to this heading"></a></h2>
+<span id="id13"></span><h2>注意事项<a class="headerlink" href="#section-operator-03-interfaces-l2-physical-interfaces-7" title="Link to this heading"></a></h2>
 <p>分类计数显示 <code class="docutils literal notranslate"><span class="pre">-</span></code> 表示当前没有可靠数据。物理口存在子接口时，软件发送分类可能不完整，缺少对应硬件计数的类别显示 <code class="docutils literal notranslate"><span class="pre">-</span></code>。数值 <code class="docutils literal notranslate"><span class="pre">0</span></code> 表示计数可用且为零。总包数和分类计数可能来自不同来源，差额不能直接认定为丢包。</p>
-<p>各类报文只显示直接计数。系统不会用总数减去其他分类来推算单播。</p>
+<p>单播包数优先使用网卡的直接计数。对于使用 <code class="docutils literal notranslate"><span class="pre">igc</span></code> 驱动的网卡，缺少直接计数时，可用同一方向的硬件有效包数减去组播和广播包数。各项必须来自同一次采样且统计范围一致。</p>
 <p>卸载选项依网卡和活动驱动而异。调整 MTU、端口模式和硬件卸载前先核对对端及当前管理链路。</p>
 <p>将端口交还 Linux 后，核对驱动、网卡名、地址和管理回程。</p>
 <p data-legacy-id="id2" class="manual-previous-section" data-section-moved><a href="#overview">介绍</a></p>
@@ -3518,6 +3575,8 @@ Dataplane interfaces
 <li><a class="reference internal" href="#case-verification-03-interfaces-l2-physical-interfaces">验证方法</a></li>
 <li><a class="reference internal" href="#id8">批量配置同类端口</a></li>
 <li><a class="reference internal" href="#section-operator-03-interfaces-l2-physical-interfaces-6">接口简表实测回显</a></li>
+<li><a class="reference internal" href="#id10">物理口收发统计</a></li>
+<li><a class="reference internal" href="#id11">硬件卸载状态</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#physical-link-mode">速率、双工和自协商</a><ul>

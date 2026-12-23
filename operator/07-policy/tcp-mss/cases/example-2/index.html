@@ -3273,7 +3273,7 @@
 <h1>双端 GRE 的 IPv4/IPv6 MSS 调整<a class="headerlink" href="#gre-ipv4-ipv6-mss" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="本例的设备与接口连接" src="../../../../../_images/example-28.svg" /></p>
+<p><img alt="本例的设备与接口连接" src="../../../../../_images/example-221.svg" /></p>
 <p>PC-A — GE0/0/2 R1 GE0/0/1 — GE0/0/1 R2 GE0/0/2 — PC-B。两台路由器的物理底层为192.0.2.0/24；Tunnel10 承载10.44.0.0/30和2001:db8:44::/64。PC-A为10.10.1.2、2001:db8:101::2，PC-B为10.10.2.2、2001:db8:102::2。两端分别配置去远端网段的路由。</p>
 </section>
 <section id="id2">
@@ -3349,6 +3349,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>-6<span class="w"> </span>
 </section>
 <section id="display">
 <h2>Display 与业务实测结果<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
+<p>本例保留旧版接口详情。当前版本只在物理口显示 <code class="docutils literal notranslate"><span class="pre">Flow</span> <span class="pre">steering</span></code>。IPv6 地址不再标记 <code class="docutils literal notranslate"><span class="pre">Sub</span></code>，链路本地地址单独列出。</p>
 <p><strong>R1</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display interface Tunnel10
 Tunnel10 current state : UP

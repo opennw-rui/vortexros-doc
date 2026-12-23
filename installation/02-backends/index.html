@@ -3282,7 +3282,7 @@
 <h2>配置与验证<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <section id="id4">
 <h3>操作流程<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
-<p><img alt="物理网口 → Linux 或 DPDK 模式 → 业务与受管服务" src="../../_images/cases9.svg" /></p>
+<p><img alt="物理网口 → Linux 或 DPDK 模式 → 业务与受管服务" src="../../_images/cases2.svg" /></p>
 </section>
 <section id="case-conditions-installation-02-backends">
 <span id="id5"></span><h3>配置条件<a class="headerlink" href="#case-conditions-installation-02-backends" title="Link to this heading"></a></h3>
@@ -3302,7 +3302,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">version</span> <span class="pre">verbose</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">startup</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Linux 或 DPDK 端口归属</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interfaces</span> <span class="pre">topological</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interface</span> <span class="pre">mapping</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interface</span> <span class="pre">topological</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">dataplane</span> <span class="pre">interface</span> <span class="pre">mapping</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>控制面和系统服务</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">service</span></code>、<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">health</span></code></p></td>
@@ -3319,7 +3319,14 @@
 </tbody>
 </table>
 <p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">version</span></code> 显示产品版本、设备信息和运行状态。加 <code class="docutils literal notranslate"><span class="pre">verbose</span></code> 后，查看 <code class="docutils literal notranslate"><span class="pre">Components</span></code> 下的内核、DPDK 以及 FRR 和 VPP 版本。<code class="docutils literal notranslate"><span class="pre">Runtime</span> <span class="pre">Version</span></code> 是运行版本，<code class="docutils literal notranslate"><span class="pre">Package</span> <span class="pre">Version</span></code> 是已安装的软件包版本。</p>
-<p>以下是虚拟机上的版本查询节选。</p>
+<p>在 <code class="docutils literal notranslate"><span class="pre">Operational</span> <span class="pre">Status</span></code> 中依次查看管理面、路由平面和转发面的运行状态。以下是虚拟机上 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">version</span></code> 的实测节选。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Operational Status
+  Management Plane     : Running
+  Routing Plane        : Running
+  Forwarding Plane     : Running
+</pre></div>
+</div>
+<p>以下是另一版本虚拟机上的组件信息节选。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;VortexROS&gt; display version verbose
 Components
   Linux Kernel : Linux 7.3.8 x86_64
@@ -3333,7 +3340,7 @@ Components
 </section>
 <section id="case-verification-installation-02-backends">
 <span id="id7"></span><h3>验证方法<a class="headerlink" href="#case-verification-installation-02-backends" title="Link to this heading"></a></h3>
-<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dataplane interfaces topological
+<div class="highlight-vortexros-cli notranslate"><div class="highlight"><pre><span></span>display dataplane interface topological
 display health
 display ip routing-table
 </pre></div>

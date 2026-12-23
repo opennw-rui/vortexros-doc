@@ -3274,7 +3274,7 @@
 <h1>IPv6 VRRP 与链路跟踪切换<a class="headerlink" href="#ipv6-vrrp" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="两台网关的 VLAN100 与独立接入端口" src="../../../../../_images/example-215.svg" /></p>
+<p><img alt="两台网关的 VLAN100 与独立接入端口" src="../../../../../_images/example-216.svg" /></p>
 <p>R1、R2 用 GE0/0/1 的 VLAN100 Tagged 链路互联。各自 GE0/0/2 为该 VLAN 的 Access 口，PC 接 R2 GE0/0/2。两台网关分别使用 10.100.0.1/.2 和 2001:db8:100::1/::2，VRID 为10。PC 使用真实地址10.100.0.101、2001:db8:100::101，按本例地址族把虚拟地址配置为默认网关。</p>
 <p>R1 优先级120并跟踪自己的 GE0/0/2，链路断开时降低30；R2 优先级100。本例显式开启 accept-mode，用于验证 Master 自身对 VIP 的应答。先完成数据面激活与接线。</p>
 </section>

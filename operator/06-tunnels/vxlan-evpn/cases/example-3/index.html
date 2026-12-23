@@ -3274,7 +3274,7 @@
 <h1>普通 VLAN 与BD 并存、隔离及恢复<a class="headerlink" href="#vlan-bd" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>拓扑与配置条件<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p><img alt="三台 PE、两个业务桥域与独立客户终端" src="../../../../../_images/example-31.svg" /></p>
+<p><img alt="三台 PE、两个业务桥域与独立客户终端" src="../../../../../_images/example-35.svg" /></p>
 <p>P1、P3 经 P2 互联，三个 LoopBack0 的 VTEP 地址为10.255.0.1、.2、.3。VNI65010对应BD65536，VNI65020对应BD65537；普通 VLAN101/102及VNI5010/5020同时保留。BD65536/65537直接关联业务口，不使用 <code class="docutils literal notranslate"><span class="pre">l2</span> <span class="pre">binding</span> <span class="pre">vlan</span></code>，也不借用普通 VID 编码桥域。</p>
 <table class="docutils align-default">
 <thead>

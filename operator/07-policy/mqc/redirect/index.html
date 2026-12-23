@@ -3301,6 +3301,7 @@ display ipv6 routing-table vpn-instance BLUE
 <section id="id4">
 <h2>注意事项<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <p>重定向不替代回程路由，也不自动创建 NAT。先建立目标 VPN 及两族需要的路由。不要让目标路由再指回同一个引流入口形成业务环路。</p>
+<p>如果同时配置了 Linux 策略路由，请检查优先级数值小于 <code class="docutils literal notranslate"><span class="pre">32765</span></code> 的规则。策略表中若有缺省路由，发往管理地址或本机服务的报文可能在查询本机地址前就被转发。还要核对回程流量匹配的路由表。IPv4 和 IPv6 都遵循这一<a class="reference internal" href="../../../04-ip-routing/vpn-instance/#section-operator-04-ip-routing-vpn-instance-2"><span class="std std-ref">查询顺序</span></a>，MQC 的流分类顺序不变。</p>
 </section>
 </section>
 

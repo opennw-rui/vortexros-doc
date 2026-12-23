@@ -3318,7 +3318,17 @@
 </section>
 <section id="id3">
 <h3>规则编号、名称和地址写法<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
-<p>规则编号范围为 0～4294967294。未指定编号时按步长 5 自动分配。名称在同一 ACL 内唯一。使用名称修改规则时保留原编号，使用编号修改已有具名规则时保留名称。删除可按编号或名称进行。</p>
+<p>规则编号范围为 0～4294967294。省略编号时，系统选取大于现有最大编号的下一个步长倍数，默认步长为 5。在 ACL 视图中用 <code class="docutils literal notranslate"><span class="pre">step</span> <span class="pre">10</span></code> 将步长改为 10，用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">step</span></code> 恢复默认值。修改步长不改变已有编号。执行 <code class="docutils literal notranslate"><span class="pre">rule</span> <span class="pre">renumber</span></code> 才会按当前匹配顺序重新编号。例如步长为 10 时，从 10、20、30 依次编号。规则的名称、描述、动作和命中计数仍对应原规则。</p>
+<p>规则名在同一 ACL 内唯一。按名称修改会保留编号，按编号修改具名规则会保留名称。可按编号或名称删除规则。用 <code class="docutils literal notranslate"><span class="pre">rule</span> <span class="pre">10</span> <span class="pre">description</span> <span class="pre">TEXT</span></code> 添加或修改描述，用 <code class="docutils literal notranslate"><span class="pre">undo</span> <span class="pre">rule</span> <span class="pre">10</span> <span class="pre">description</span></code> 清除描述。</p>
+<p>下例在虚拟机上执行 <code class="docutils literal notranslate"><span class="pre">rule</span> <span class="pre">name</span> <span class="pre">description</span> <span class="pre">permit</span> <span class="pre">ip</span></code>，再用 <code class="docutils literal notranslate"><span class="pre">rule</span> <span class="pre">5</span> <span class="pre">description</span> <span class="pre">allow</span> <span class="pre">clients</span></code> 添加描述。保存并重启后，<code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">acl</span> <span class="pre">name</span> <span class="pre">EDGE</span></code> 显示规则名为 <code class="docutils literal notranslate"><span class="pre">description</span></code>，描述为 <code class="docutils literal notranslate"><span class="pre">allow</span> <span class="pre">clients</span></code>。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Advanced Name ACL EDGE, 2 rules
+ACL's step is 5
+ rule 5 description allow clients
+ rule 5 name description permit ip (4 times matched)
+ rule 10 name LAST deny ip (0 times matched)
+Interface attachment: installed
+</pre></div>
+</div>
 <div class="highlight-vortexros-config notranslate"><div class="highlight"><pre><span></span>acl name EDGE advance
  rule 10 name HTTPS permit tcp source 192.0.2.0 0.0.0.255 destination 198.51.100.10 0 destination-port eq 443
  rule 20 permit tcp source 2001:db8:10:: 64 destination-port eq 443
@@ -3348,7 +3358,7 @@ return
 </thead>
 <tbody>
 <tr class="row-even"><td><p>协议</p></td>
-<td><p>IPv4/IPv6、TCP、UDP、ICMP、ICMPv6，以及帮助中列出的协议别名和 1～255 协议号</p></td>
+<td><p>IPv4/IPv6、TCP、UDP、ICMP、ICMPv6、帮助中列出的协议别名及 1～255 的协议号。<code class="docutils literal notranslate"><span class="pre">pim</span></code> 对应 103，<code class="docutils literal notranslate"><span class="pre">vrrp</span></code> 对应 112</p></td>
 </tr>
 <tr class="row-odd"><td><p>地址</p></td>
 <td><p>源、目的前缀与 IPv4 连续反掩码</p></td>
@@ -3357,14 +3367,15 @@ return
 <td><p>TCP/UDP 源、目的端口，支持 eq、range、gt、lt、neq</p></td>
 </tr>
 <tr class="row-odd"><td><p>ICMP</p></td>
-<td><p>IPv4 使用 <code class="docutils literal notranslate"><span class="pre">icmp-type</span></code>，IPv6 使用 <code class="docutils literal notranslate"><span class="pre">icmp6-type</span></code>。名称匹配指定类型和代码。数字类型可附带代码，IPv6 也接受 <code class="docutils literal notranslate"><span class="pre">icmp6-type</span> <span class="pre">133</span> <span class="pre">to</span> <span class="pre">136</span></code>。</p></td>
+<td><p>IPv4 用 <code class="docutils literal notranslate"><span class="pre">icmp-type</span></code>，IPv6 用 <code class="docutils literal notranslate"><span class="pre">icmp6-type</span></code>。数字类型和代码均可指定闭区间，如 <code class="docutils literal notranslate"><span class="pre">icmp-type</span> <span class="pre">3</span> <span class="pre">to</span> <span class="pre">4</span> <span class="pre">code</span> <span class="pre">0</span> <span class="pre">to</span> <span class="pre">2</span></code>、<code class="docutils literal notranslate"><span class="pre">icmp6-type</span> <span class="pre">133</span> <span class="pre">to</span> <span class="pre">136</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>TCP 标志</p></td>
-<td><p>ACK、FIN、PSH、RST、SYN、URG；established 匹配 ACK 或 RST</p></td>
+<td><p>ACK、FIN、PSH、RST、SYN、URG、ECE、CWR。多个标志可组合，如 <code class="docutils literal notranslate"><span class="pre">tcp-flag</span> <span class="pre">ece</span> <span class="pre">cwr</span></code>。<code class="docutils literal notranslate"><span class="pre">established</span></code> 匹配 ACK 或 RST</p></td>
 </tr>
 </tbody>
 </table>
 <p>当前接口 ACL 不提供 DSCP、ToS、优先级、TTL、报文长度、分片类型、时间范围、地址池或 VPN 实例匹配。SCTP 可按协议号匹配，不能按端口匹配。<code class="docutils literal notranslate"><span class="pre">zero</span></code> 不作为协议号 0 的匹配入口。不要把 MQC 的分类条件当作接口 ACL 已支持的字段。</p>
+<p>端口可以用服务名表示。TCP 支持 <code class="docutils literal notranslate"><span class="pre">ssh</span></code>、<code class="docutils literal notranslate"><span class="pre">telnet</span></code>、<code class="docutils literal notranslate"><span class="pre">smtp</span></code>、<code class="docutils literal notranslate"><span class="pre">dns</span></code>、<code class="docutils literal notranslate"><span class="pre">http</span></code>、<code class="docutils literal notranslate"><span class="pre">https</span></code>、<code class="docutils literal notranslate"><span class="pre">bgp</span></code>，UDP 支持 <code class="docutils literal notranslate"><span class="pre">dns</span></code>、<code class="docutils literal notranslate"><span class="pre">bootps</span></code>、<code class="docutils literal notranslate"><span class="pre">bootpc</span></code>、<code class="docutils literal notranslate"><span class="pre">ntp</span></code>、<code class="docutils literal notranslate"><span class="pre">snmp</span></code>、<code class="docutils literal notranslate"><span class="pre">snmptrap</span></code>。例如 TCP 的 <code class="docutils literal notranslate"><span class="pre">destination-port</span> <span class="pre">eq</span> <span class="pre">https</span></code> 保存为 <code class="docutils literal notranslate"><span class="pre">destination-port</span> <span class="pre">eq</span> <span class="pre">443</span></code>，按端口匹配。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>端口写法</p></th>
@@ -3393,6 +3404,7 @@ return
 </section>
 <section id="id5">
 <h3>规则命中统计<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">acl</span> <span class="pre">name</span> <span class="pre">WEB</span> <span class="pre">applied-record</span></code> 查找引用 WEB 的接口及方向、流分类器、路由策略节点和 RIPng 偏移规则。要看接口实际命中数，用 <code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">acl</span> <span class="pre">name</span> <span class="pre">WEB</span> <span class="pre">statistics</span></code>。</p>
 <p><code class="docutils literal notranslate"><span class="pre">display</span> <span class="pre">acl</span> <span class="pre">name</span> <span class="pre">NAME</span></code> 按规则编号显示两族规则，每条规则后显示 <code class="docutils literal notranslate"><span class="pre">(N</span> <span class="pre">times</span> <span class="pre">matched)</span></code>。追加 <code class="docutils literal notranslate"><span class="pre">statistics</span></code> 可查看各规则的 Packets 和 Bytes。</p>
 <table class="docutils align-default">
 <thead>
@@ -3466,7 +3478,7 @@ Interface attachment: installed
 <p><a class="reference internal" href="cases/port-comparisons/"><span class="std std-doc">端口比较与规则统计</span></a>包含两端网络配置、gt/lt/neq 的边界、双端口组合及实测计数。</p>
 <section id="section-operator-07-policy-acl-4">
 <span id="id8"></span><h3>拓扑<a class="headerlink" href="#section-operator-07-policy-acl-4" title="Link to this heading"></a></h3>
-<p><img alt="源终端、R1、目的终端 的设备互联" src="../../../_images/cases27.svg" /></p>
+<p><img alt="源终端、R1、目的终端 的设备互联" src="../../../_images/cases30.svg" /></p>
 </section>
 <section id="case-conditions-07-policy-acl">
 <span id="id9"></span><h3>配置条件<a class="headerlink" href="#case-conditions-07-policy-acl" title="Link to this heading"></a></h3>
